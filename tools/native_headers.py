@@ -2,7 +2,7 @@
 """Fetch and verify the native test headers the consolidated CI job exports, for local runs.
 
 .github/workflows/verify.yml downloads the pinned upstream headers named by
-``oaif/native_pins.py``, checks each file against the SHA-256 and byte count the record holds, and
+``tools/native_pins.py``, checks each file against the SHA-256 and byte count the record holds, and
 exports four environment variables -- ``OAIF_ORT_INCLUDE``, ``OAIF_ORT_LIB``,
 ``OAIF_ARROW_INCLUDE`` and ``OAIF_FMI_INCLUDE`` -- before the suite runs. Off-CI those variables
 are absent, so the native header legs of the suite skip with a recorded reason instead of failing
@@ -38,7 +38,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from oaif.native_pins import ARROW_C_SDK_INPUT, FMI3_SDK_INPUT, ONNXRUNTIME_SDK_INPUT
+from tools.native_pins import ARROW_C_SDK_INPUT, FMI3_SDK_INPUT, ONNXRUNTIME_SDK_INPUT
 
 RETRIES = 3
 TIMEOUT_SECONDS = 60
@@ -74,7 +74,7 @@ def _verified(name, url, digest, size, target):
     observed = hashlib.sha256(data).hexdigest()
     if observed != digest or len(data) != size:
         raise SystemExit(f"OAIF {name} from {url} is {observed} over {len(data)} bytes, "
-                         f"oaif/native_pins.py records {digest} over {size}")
+                         f"tools/native_pins.py records {digest} over {size}")
     print(f"OAIF fetched and verified {name} ({size} bytes {digest})")
 
 

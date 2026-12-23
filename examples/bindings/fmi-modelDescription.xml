@@ -3,7 +3,7 @@
   STATUS: ILLUSTRATIVE ONLY. This description is not compiled, not packaged as
   an FMU, not XSD-validated and not read by any OAIF code path; the same
   status bindings/README.md already records for it. The fmi3_cs_u32 slice in
-  oaif/native.py exercises a C fixture built from the pinned FMI 3.0.2 public
+  tools/native.py exercises a C fixture built from the pinned FMI 3.0.2 public
   headers at exercise time; it does not load this file. The modelIdentifier
   below happens to match that fixture's identifier, which is a naming choice,
   not a binding. Do not read this as a qualified FMI model.

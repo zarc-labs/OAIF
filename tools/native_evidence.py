@@ -5,7 +5,7 @@ A profile result carries the observation the contract asked for and nothing else
 pinned library produced something cannot travel inside the document it describes. This module is
 that other half. A slice records here the measurement it read back off the harness -- an octet
 count, a dissected field, a digest the library computed -- against the artifact that produced it.
-``_result`` in ``oaif/native_ceremony.py`` refuses a value document whose profile has recorded
+``_result`` in ``tools/native_ceremony.py`` refuses a value document whose profile has recorded
 nothing, so a slice cannot answer with the number it was handed.
 
 Three states are recorded, and they are not interchangeable:

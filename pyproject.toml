@@ -13,7 +13,7 @@
 #
 # `license-files` is deliberately absent, and the reason is a contradiction in this tree rather than an
 # oversight. `NOTICE:3` states that "No third-party source is vendored, bundled or redistributed inside
-# OAIF artifacts", while `oaif/native_v2x.py:22` embeds an ETSI ITS ASN.1 type block that the wheel
+# OAIF artifacts", while `tools/native_v2x.py:22` embeds an ETSI ITS ASN.1 type block that the wheel
 # carries (`packages = ["oaif"]`). Adding `license-files = ["LICENSE", "NOTICE"]` would distribute that
 # sentence inside every built artifact, so the packaging fix is coupled to the attribution question and
 # not to the build: which upstream text the snippet reproduces, under what licence it may be

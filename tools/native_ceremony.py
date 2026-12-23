@@ -4,7 +4,7 @@ A native slice carries one observation through a pinned library and returns it a
 document. The steps of that ceremony -- plan, value, exchange, result -- are shared by all 50
 profiles, so they are stated here once and every technology module imports them. Nothing in this
 module touches a vendor library, and no exchange body lives here either: the profile -> exchange
-rows are registered by ``oaif/native.py`` beside the slice entry points they name, so a renamed
+rows are registered by ``tools/native.py`` beside the slice entry points they name, so a renamed
 exchange is an import-time NameError rather than a row that silently dispatches to nothing.
 
 A pass here is a reference-implementation observation made on the host. It is not an independent,
@@ -20,9 +20,9 @@ from tools.native_evidence import blocked, observation
 from oaif.profile_registry import NATIVE_PROFILES
 
 # One row per folded native profile: the pinned library's own exchange it dispatches to. It is
-# declared empty here and filled by ``oaif/native.py``, where the slice entry points and the profile
+# declared empty here and filled by ``tools/native.py``, where the slice entry points and the profile
 # table live, so the module that owns the sequence never has to know a technology's name. The
-# dictionary object is the one ``oaif.native.EXCHANGE_SLICES`` reads, so a caller that replaces a row
+# dictionary object is the one ``tools.native.EXCHANGE_SLICES`` reads, so a caller that replaces a row
 # is dispatching through this module.
 EXCHANGE_SLICES={}
 
@@ -86,7 +86,7 @@ def _result(contract,p,n):
 
     The document itself is the one every native slice has always returned -- format, member and
     value, nothing else, because ``schemas/value.schema.json`` admits no other property. The
-    observation step is therefore not carried inside it: ``oaif/native_evidence.py`` holds what the
+    observation step is therefore not carried inside it: ``tools/native_evidence.py`` holds what the
     harness answered, and a slice that reaches this point without having recorded one is refused
     here rather than returned. That refusal is the only behaviour this function adds; the plan,
     value and shape refusals below it are the ones it already made, in the same order.
@@ -98,7 +98,7 @@ def _result(contract,p,n):
 
 # The ceremony every pinned-library slice shared, held in one place. A folded slice declares only
 # the profile its plan must name; the exchange it runs is that profile's row in ``EXCHANGE_SLICES``,
-# which ``oaif/native.py`` fills beside the slice entry points. The sequence is the one the folded
+# which ``tools/native.py`` fills beside the slice entry points. The sequence is the one the folded
 # slices already had, in the same order: refuse a plan that is not the exact one for this profile,
 # refuse a value the contract's member range refuses, hand the checked integer to the pinned
 # library's own exchange, then return the observation as a value document. No outcome vocabulary

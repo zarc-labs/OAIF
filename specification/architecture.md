@@ -107,7 +107,7 @@ The same model serves a bare-metal static scalar property, a real-time stream, a
 
 This section describes the implementation, which the sections above do not. It is **measured, not drawn**: the graph was derived by parsing every committed `oaif/*.py` with CPython's `ast` module and resolving `import` and `from ... import` statements to modules of this package. Statements at module scope give the dependency direction; statements nested inside a `def`, `async def` or `class` body are recorded separately, because they do not make the package cyclic at import time.
 
-Measured on the merged tree at `e350fc8` on 2026-12-20 with the gate's own reader: 53 `.py` files, being 52 named modules plus `oaif/__init__.py`; 176 distinct module-scope intra-package edges; 6 nested ones; 180 distinct any-depth edges, the last figure being a set of module-to-dependee pairs rather than a sum, because two nested pairs (`__main__` on `contract`, `native_accelerator` on `wire`) are also module-scope edges. `tests/test_architecture_inventory.py` re-derives all of this from the committed tree and refuses a table that disagrees with the measurement in either direction: a dependee the code no longer imports fails, and an import the table does not list fails. These four counts are prose, not read by any test, so they are re-measured with the gate's own reader whenever the package changes shape:
+Measured on the merged tree at `e350fc8` on 2026-12-20 with the gate's own reader, a census of that revision kept as measured, with the 2026-12-23 re-measurement following it: 53 `.py` files, being 52 named modules plus `oaif/__init__.py`; 176 distinct module-scope intra-package edges; 6 nested ones; 180 distinct any-depth edges, the last figure being a set of module-to-dependee pairs rather than a sum, because two nested pairs (`__main__` on `contract`, `native_accelerator` on `wire`) are also module-scope edges. Re-measured 2026-12-23 with the same reader, after owner decision G-3 moved the lane out of the package: 32 `.py` files, being 31 named modules plus `oaif/__init__.py`; 84 distinct module-scope intra-package edges; 4 nested ones; 87 distinct any-depth edges, one nested pair (`__main__` on `contract`) also being a module-scope edge -- the second overlapping pair at the revision above, `native_accelerator` on `wire`, left with the module it was written in. The lane's intra-lane edges were most of the difference: they still exist, but they are not edges of the shipped package, and this inventory describes the package. `tests/test_architecture_inventory.py` re-derives all of this from the committed tree and refuses a table that disagrees with the measurement in either direction: a dependee the code no longer imports fails, and an import the table does not list fails. These four counts are prose, not read by any test, so they are re-measured with the gate's own reader whenever the package changes shape:
 
 ```
 python -c "import sys; sys.path[:0]=['.','tests']; import test_architecture_inventory as t;\
@@ -117,7 +117,7 @@ print(len(pairs),len(nested),len(pairs|{(m,d) for m,d,_ in nested}))"
 
 The table and the nested-site list below are gated.
 
-**Stated limitation.** The reader is static. It cannot see an edge created at run time: `_matter_import` at `oaif/native.py:323` resolves pinned third-party codecs through `importlib.import_module` at `oaif/native.py:326`, and an edge reached through attribute lookup on a module object is likewise invisible. Edges into third-party packages are out of scope entirely. The counts above are of statements resolved to a module of this package, not of import statements, and `from . import x` counts once per submodule name rather than once per statement.
+**Stated limitation.** The reader is static. It cannot see an edge created at run time: `_matter_import` at `tools/native.py:323` resolves pinned third-party codecs through `importlib.import_module` at `tools/native.py:326`, and an edge reached through attribute lookup on a module object is likewise invisible. Edges into third-party packages are out of scope entirely. The counts above are of statements resolved to a module of this package, not of import statements, and `from . import x` counts once per submodule name rather than once per statement.
 
 ### Layers
 
@@ -137,7 +137,7 @@ Every module of the package appears exactly once, with its layer and its permitt
 | Module | Layer | Permitted dependees |
 |---|---|---|
 | `__init__` | L1 | — |
-| `__main__` | L9 | `architecture`, `artifacts`, `baseline`, `catalog`, `composition`, `contract`, `digest_index`, `interop`, `models`, `native`, `payload`, `qualification`, `register`, `value`, `wire` |
+| `__main__` | L9 | `architecture`, `artifacts`, `baseline`, `catalog`, `composition`, `contract`, `digest_index`, `interop`, `models`, `payload`, `qualification`, `register`, `value`, `wire` |
 | `architecture` | L5 | `catalog`, `composition`, `contract` |
 | `artifacts` | L7 | `contract`, `payload` |
 | `baseline` | L4 | `catalog`, `contract` |
@@ -152,30 +152,9 @@ Every module of the package appears exactly once, with its layer and its permitt
 | `extensions` | L5 | `baseline`, `contract` |
 | `interop` | L8 | `contract`, `payload`, `qualification` |
 | `models` | L6 | `contract`, `profile_registry`, `semantics`, `wire` |
-| `native` | L8 | `contract`, `native_abi`, `native_accelerator`, `native_bus`, `native_ceremony`, `native_column`, `native_description`, `native_device`, `native_diagnostics`, `native_evidence`, `native_industrial`, `native_measurement`, `native_middleware`, `native_osi`, `native_pins`, `native_ros2`, `native_rpc`, `native_scenario`, `native_serialization`, `native_transport`, `native_v2x`, `wire` |
-| `native_abi` | L7 | `contract`, `native_ceremony`, `native_evidence`, `wire` |
-| `native_accelerator` | L7 | `contract`, `native_ceremony`, `native_evidence`, `wire` |
-| `native_bus` | L7 | `contract`, `native_ceremony`, `native_evidence`, `wire` |
-| `native_ceremony` | L6 | `contract`, `native_evidence`, `native_pins`, `profile_registry`, `wire` |
-| `native_column` | L7 | `contract`, `native_ceremony`, `native_evidence`, `wire` |
-| `native_description` | L7 | `contract`, `native_ceremony`, `native_evidence`, `wire` |
-| `native_device` | L7 | `contract`, `native_ceremony`, `native_evidence` |
-| `native_diagnostics` | L7 | `contract`, `native_ceremony`, `native_evidence`, `wire` |
-| `native_evidence` | L2 | `contract` |
-| `native_industrial` | L7 | `contract`, `native_ceremony`, `native_evidence` |
-| `native_measurement` | L7 | `contract`, `native_ceremony`, `native_evidence` |
-| `native_middleware` | L7 | `contract`, `native_ceremony`, `native_evidence`, `wire` |
-| `native_osi` | L7 | `contract`, `native_ceremony`, `native_evidence` |
-| `native_pins` | L1 | — |
-| `native_ros2` | L7 | `contract`, `native_ceremony`, `native_evidence` |
-| `native_rpc` | L7 | `contract`, `native_ceremony`, `native_evidence`, `wire` |
-| `native_scenario` | L7 | `contract`, `native_ceremony`, `native_evidence` |
-| `native_serialization` | L7 | `contract`, `native_ceremony`, `native_evidence`, `wire` |
-| `native_transport` | L7 | `contract`, `native_ceremony`, `native_evidence`, `wire` |
-| `native_v2x` | L7 | `contract`, `native_ceremony`, `native_evidence`, `wire` |
 | `outcome` | L2 | `contract` |
 | `payload` | L6 | `contract`, `value`, `wire` |
-| `profile_registry` | L2 | `contract`, `native_pins` |
+| `profile_registry` | L2 | `contract` |
 | `qualification` | L7 | `catalog`, `contract`, `payload` |
 | `register` | L7 | `baseline`, `contract`, `models`, `semantics` |
 | `sdk` | L2 | `contract` |
@@ -187,29 +166,50 @@ Every module of the package appears exactly once, with its layer and its permitt
 | `status_render` | L2 | `contract` |
 | `tck` | L8 | `contract`, `models`, `payload`, `register`, `value` |
 | `value` | L4 | `contract`, `semantics` |
-| `vocabulary` | L9 | `catalog`, `contract`, `models`, `native`, `wire` |
+| `vocabulary` | L9 | `catalog`, `contract`, `models`, `wire` |
 | `wire` | L5 | `contract`, `profile_registry`, `value` |
 
-`contract` is the fan-in maximum, imported by 47 of the 52 named modules. Only the six sites named below reach a module from inside a function body.
+`contract` is the fan-in maximum, imported by 27 of the 31 named modules. Only the four sites named below reach a module from inside a function body. Measured 2026-12-23 with the gate's own reader after owner decision G-3 quarantined the native lane into tools/: the departed modules had imported contract between them, which is the whole of the fall from the 47 of 52 recorded above at e350fc8.
 
 ### Nested import sites
 
-Six intra-package imports sit inside a function body. Each is a deliberate break, and each is named here so the break cannot be widened silently. Three of them (rows 1 to 3) are the only thing keeping a pair of modules out of a module-scope import cycle; one (row 4) keeps a vendor SDK off the authoring path; two (rows 5 and 6) are locality, where the module already depends on its target at module scope and the nested statement pulls a second name only where it is used. The sites and their count were read from `measured_graph()` in `tests/test_architecture_inventory.py`, which returns one entry per nested statement that resolves to a module of this package.
+Four intra-package imports sit inside a function body. Each is a deliberate break, and each is named here so the break cannot be widened silently. Three of them (rows 1 to 3) are the only thing keeping a pair of modules out of a module-scope import cycle; one (row 4) is locality, where the module already depends on its target at module scope and the nested statement pulls a second name only where it is used. The sites and their count were read from `measured_graph()` in `tests/test_architecture_inventory.py`, which returns one entry per nested statement that resolves to a module of this package. The table
+carried six rows until 2026-12-23; the two that left are recorded below rather than deleted with the
+rows, because each states a coupling a reader still has to honour.
 
 | Source | Target | Site | Why it is nested |
 |---|---|---|---|
 | `contract` | `outcome` | `oaif/contract.py:1005` | `outcome` imports `contract.fail` at module scope (`oaif/outcome.py:6`), so a module-level import of `outcome` would close a two-module cycle. Nesting the import keeps the module-scope graph acyclic: `contract` and `outcome` form one strongly connected component only when nested edges are counted. The site moved up from `oaif/contract.py:867` when the memoized resolver precondition was added above it; the statement itself is unchanged. |
 | `sdk` | `sdk_emitters` | `oaif/sdk.py:919` | `sdk_emitters` imports `sdk` at module scope (`oaif/sdk_emitters.py:33`), so the reverse module-level import would close a cycle and would point upward through the declared layers (`sdk` L2 into `sdk_emitters` L3). The tree builder pulls the emitters only when a language tree is actually built. |
 | `sdk_emitters` | `sdk_static` | `oaif/sdk_emitters.py:437` | `sdk_static` imports `sdk_emitters` at module scope (`oaif/sdk_static.py:14`), so a module-level import back would close a cycle and point upward (`sdk_emitters` L3 into `sdk_static` L4). Only the statically typed dialects need the roundtrip table, and the script dialects above that branch never reach it. The site moved down from `oaif/sdk_emitters.py:436` when the version-authority import was added above it; the statement itself is unchanged. |
-| `native` | `dds_types` | `oaif/native.py:268` | `dds_types` imports `cyclonedds` at module scope, so a module-level import would make a vendor SDK mandatory on the authoring path. `tests/test_release_gates.py::test_no_mandatory_runtime_dependencies` guards this exact site by name: it requires the four-space-indented `from .dds_types import` and forbids the unindented one. |
-| `native_accelerator` | `wire` | `oaif/native_accelerator.py:90` | The ONNX identity graph builds its varint framing locally, so the framing helper is pulled in only by the builder that needs it. This is locality rather than cycle-breaking: the module already imports `wire` at module scope (`oaif/native_accelerator.py:15`) for the envelope checker, and `wire` sits a layer below. The site moved here from `oaif/native.py` when the accelerator slice was split out; the statement itself is unchanged. |
-| `__main__` | `contract` | `oaif/__main__.py:158` | The unpack path reads a size bound only when a payload command is selected. Also locality: `__main__` imports `contract` at module scope (`oaif/__main__.py:6`) for the other commands, and this statement adds the `MAX_BYTES` name inside the branch that enforces it. |
+| `__main__` | `contract` | `oaif/__main__.py:176` | The unpack path reads a size bound only when a payload command is selected. Also locality: `__main__` imports `contract` at module scope (`oaif/__main__.py:6`) for the other commands, and this statement adds the `MAX_BYTES` name inside the branch that enforces it. The site moved down from oaif/__main__.py:158 when owner decision G-3 took the deferred native-lane import out of the module header; the statement itself is unchanged. |
+
+**Two nested sites left the table with the lane, 2026-12-23 (owner decision G-3).** Both are still in
+the tree and both are still deliberate; neither is a nested import *of the shipped package* any more,
+which is what this table is defined to enumerate. They are recorded here so the reasons do not vanish
+with the rows, and the citations are held load-bearing by `LOAD_BEARING` in
+`tests/test_architecture_inventory.py`.
+
+The first is the vendor-SDK quarantine proper: the DDS slice's `from oaif.dds_types import` sits at
+`tools/native.py:268`, inside the slice rather than at module scope, because `dds_types` imports
+`cyclonedds` at module scope and a module-level import would make a vendor SDK mandatory on the
+authoring path. `tests/test_release_gates.py::test_no_mandatory_runtime_dependencies` guards that
+exact site by name (tests/test_release_gates.py:390), and the form it pins moved with the module: it
+now requires the four-space-indented `from oaif.dds_types import` and forbids the unindented one.
+
+The second is locality rather than cycle-breaking: the ONNX identity graph builds its varint framing
+locally, so the helper is pulled in only by the builder that needs it, at `tools/native_accelerator.py:90`.
+That module already imports `wire` at module scope (`tools/native_accelerator.py:15`) for the envelope
+checker, and `wire` sits a layer below. The site had itself moved here from the facade when the
+accelerator slice was split out; the statement is unchanged in both moves.
+
+The two rows left the table without disturbing anything below them: every edit in this section is line-neutral by construction, so citations elsewhere in the repository to the sections that follow keep resolving at the numbers they were written with.
 
 ## Resource and liveness non-claims
 
-**Bounded execution: no claim is made.** The reference tool declares no bounded-execution property. No memory ceiling, CPU budget, scheduler setting, cgroup limit or `ulimit` is declared for the process or for any job in this repository; the only bound in the committed CI definition is a wall-clock job timeout (`timeout-minutes: 10` at `.github/workflows/verify.yml:32`, and one per job in `.github/workflows/publish.yml` at `publish.yml:62` and `publish.yml:267`). The `threading`, `concurrent.futures`, `asyncio` and wall-clock waiting sites that do exist are all inside function bodies of the native verification slices — `threading` in `oaif/native_bus.py` and `oaif/native_diagnostics.py`, `concurrent.futures` in `oaif/native_ceremony.py`, `asyncio` in `oaif/native_middleware.py`, `oaif/native_rpc.py` and `oaif/native_transport.py`, and the deadline loops in `oaif/native.py` and those same slices — where they bound the native verification campaign's own test run. They are scaffolding for a measurement, not a runtime resource model, and they support no claim about execution in a target system. The C peer programs under tests/peers/ use no locks, atomics or threads and therefore cannot race; that is a property of the peer code, not of OAIF. No resource consumption is estimated anywhere in this repository, and no reader may infer one.
+**Bounded execution: no claim is made.** The reference tool declares no bounded-execution property. No memory ceiling, CPU budget, scheduler setting, cgroup limit or `ulimit` is declared for the process or for any job in this repository; the only bound in the committed CI definition is a wall-clock job timeout (`timeout-minutes: 10` at `.github/workflows/verify.yml:32`, and one per job in `.github/workflows/publish.yml` at `publish.yml:62` and `publish.yml:267`). The `threading`, `concurrent.futures`, `asyncio` and wall-clock waiting sites that do exist are all inside function bodies of the native verification slices, quarantined into tools/ by owner decision G-3 on 2026-12-23 — `threading` in `tools/native_bus.py` and `tools/native_diagnostics.py`, `concurrent.futures` in `tools/native_ceremony.py`, `asyncio` in `tools/native_middleware.py`, `tools/native_rpc.py` and `tools/native_transport.py`, and the deadline loops in `tools/native.py` and those same slices — where they bound the native verification campaign's own test run. They are scaffolding for a measurement, not a runtime resource model, and they support no claim about execution in a target system. The C peer programs under tests/peers/ use no locks, atomics or threads and therefore cannot race; that is a property of the peer code, not of OAIF. No resource consumption is estimated anywhere in this repository, and no reader may infer one.
 
-**Liveness: delegated, not provided.** Liveness is not a primitive of this model. No watchdog, heartbeat or monotonic-clock primitive exists anywhere in the reference package or in any committed schema. The `monotonic` value at `schemas/interface.schema.json:757` is an ordering kind for a value series, not a clock, and the wall-clock reads in `oaif/native.py` and the native slices bound a test run only. Liveness, health supervision, watchdog policy, degraded state and recovery reporting live in the implementing system and in that system's own assurance case, outside this repository. The need is recorded as a P0 discovery row at `research/global-sdv-coverage-2026-12-18/coverage-obligations.csv:47` (GSDV-46), whose `related_candidate_requirements` column reads `UNMAPPED`. Its `proposed_disposition` value is a proposal authored during the 2026-12-18 discovery pass, **not an owner decision**. No owner disposition exists for that row and this document does not create one: assigning it is an owner act requiring a named authority, and none has been recorded. A reader must not infer liveness support from OAIF.
+**Liveness: delegated, not provided.** Liveness is not a primitive of this model. No watchdog, heartbeat or monotonic-clock primitive exists anywhere in the reference package or in any committed schema. The `monotonic` value at `schemas/interface.schema.json:757` is an ordering kind for a value series, not a clock, and the wall-clock reads in `tools/native.py` and the native slices bound a test run only. Liveness, health supervision, watchdog policy, degraded state and recovery reporting live in the implementing system and in that system's own assurance case, outside this repository. The need is recorded as a P0 discovery row at `research/global-sdv-coverage-2026-12-18/coverage-obligations.csv:47` (GSDV-46), whose `related_candidate_requirements` column reads `UNMAPPED`. Its `proposed_disposition` value is a proposal authored during the 2026-12-18 discovery pass, **not an owner decision**. No owner disposition exists for that row and this document does not create one: assigning it is an owner act requiring a named authority, and none has been recorded. A reader must not infer liveness support from OAIF.
 
 ## Viewpoints and correspondences
 

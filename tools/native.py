@@ -3,15 +3,15 @@
 These are deliberately bounded native API exercises, not a discovery/runtime
 framework. Optional SDKs are imported only for the corresponding exercise.
 
-This module is the facade over the technology families, not their implementation. The 50 slices
-live in the ``oaif/native_<technology>.py`` modules named in ``NATIVE_SLICES``; the plan ceremony
-they all run lives in ``oaif/native_ceremony.py``; what each one measured lives in
-``oaif/native_evidence.py``. Every name this facade used to define is still spelled the same way
-from ``oaif``, so ``from oaif.native import ...`` and ``oaif --native-plan`` are unchanged.
+This module is the facade over the technology families, not their implementation. The 50 slices live
+in the ``tools/native_<technology>.py`` modules named in ``NATIVE_SLICES``; the plan ceremony they all
+run lives in ``tools/native_ceremony.py``; what each measured lives in ``tools/native_evidence.py``.
+Every name is still spelled the same way and reached as ``from tools.native import ...``; owner decision
+G-3 (2026-12-23) took the lane out of the shipped package, so that import raises ModuleNotFoundError while ``oaif --native-plan`` is unchanged.
 
 Four slices stay here, and each stay is a measured consequence of a gate that reads this file's
 source text rather than its behaviour. ``dds_rtps_u32`` is the one leg that crosses the vendor-SDK
-quarantine, and tests/test_release_gates.py:218 pins the function-local ``from .dds_types import``
+quarantine, and tests/test_release_gates.py:390 pins the function-local ``from oaif.dds_types import``
 line to this module. ``cuda_host_bindings_u32``, ``rocm_host_bindings_u32`` and ``matter_tlv_u32``
 carry the measured runtime-absence refusals that tests/test_binding_catalog.py:89 credits as
 ABSENCE_REFUTED only from this module's syntax tree. Moving any of the four needs that gate moved
@@ -956,7 +956,7 @@ def rocm_host_bindings_u32(contract,p,value):
     return _exchange_slice(contract,p,value,"rocm_host_bindings_u32")
 EXCHANGE_SLICES.update(
 # One row per native slice whose entire body is the shared ceremony: the profile -> the
-# pinned library's own exchange, called with the checked observation. ``oaif/native_ceremony.py``
+# pinned library's own exchange, called with the checked observation. ``tools/native_ceremony.py``
 # holds the sequence and this is the only place a folded slice's exchange is stated, so adding a
 # slice of this shape is one row plus a three-line signature instead of a further restatement of
 # plan checking, value checking and result construction. Each value is a real reference to a
@@ -991,7 +991,7 @@ EXCHANGE_SLICES.update(
     })
 
 # One row per native profile: the slice that answers it. The families define these; this is where
-# they are collected, so ``oaif.native`` keeps the surface it had before the split and a caller can
+# they are collected, so ``tools.native`` keeps the surface it had before the split and a caller can
 # go from a profile name to the function that carries an observation, which nothing in the package
 # offered before. ``oaif/register.py`` derives a slice's module from a profile; it cannot name an
 # entry point, and this map is the authority an integrator can point ``slice_module`` at.
@@ -1066,7 +1066,7 @@ def measured_report():
     Three states, derived from the ledger the slices write: ``measured`` names the artifact and the
     values read back off it, ``blocked`` names the artifact the environment could not provide, and
     ``unevaluated`` is a profile whose slice has not run in this process. A profile is never reported
-    as measured because its slice returned the number it was handed; ``oaif/native_evidence.py``
+    as measured because its slice returned the number it was handed; ``tools/native_evidence.py``
     refuses that at the point the result document is built.
 
     This is a record of reference-implementation observations made on this host. It is not an

@@ -10,7 +10,7 @@
 # row fixed by 2.2.0 (GHSA-84m7-p3x7-pcfv, GHSA-rwrf-2pqf-9j8j, GHSA-5h93-6whr-6q8j,
 # GHSA-w4fh-qvv9-3v23, GHSA-qx49-fqc8-xw99); 2.3.0 is above that 2.x bound. Taking it was a port
 # rather than a bump: 2.x renames FastMCP to mcp.server.mcpserver.MCPServer and removes
-# mcp.shared.memory.create_connected_server_and_client_session, so oaif/native.py now builds the
+# mcp.shared.memory.create_connected_server_and_client_session, so tools/native.py now builds the
 # server either major offers and the test drives the same initialize, list, read and list-tools
 # round trip through whichever mechanism the installed major provides. 2.3.0 declares
 # mcp-types==2.3.0 as one release pair with itself, pinned below for the same reason pydantic and
@@ -19,7 +19,7 @@
 # the workflow's pins step keeps requiring every named row to be installed.
 # Outcome of the three migrations the 2026-12-20 grouped update declined, each measured against this
 # tree rather than assumed. mcp 2.3.0 and onnxruntime 1.32.0 above are taken. flatbuffers 26.12.11 is
-# declined again and stays declined: the equality guard in oaif/native_serialization.py holds 25.2.10 because that
+# declined again and stays declined: the equality guard in tools/native_serialization.py holds 25.2.10 because that
 # release is the recorded evidence of the slice's encoded buffer, so replacing the pin is an owner
 # decision and not a dependency bump. The refusal is not an API break: 26.12.11 was measured against
 # every call that slice makes -- Builder(64), ForceDefaults, StartObject, PrependUint32Slot,
@@ -92,7 +92,7 @@ pycparser==3.12
 flatbuffers==25.2.10
 # onnxruntime 1.32.0: the release the consolidated CI job's ONNX Runtime C API slice runs against.
 # Three test-environment facts move with this row as one unit and are written once, in
-# oaif/native_pins.py: the public header URL at the matching tag, its SHA-256, and the native library
+# tools/native_pins.py: the public header URL at the matching tag, its SHA-256, and the native library
 # glob the wheel's capi directory carries. The workflow step fetches and verifies them from that
 # record, the slice's test compares the header it compiled against to the same digest, and
 # test_native_onnxruntime_header_record_is_the_one_digest_source fails if the record stops naming this
