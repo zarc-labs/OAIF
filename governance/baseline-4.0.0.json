@@ -1,10 +1,10 @@
 {
   "format": "oaif.baseline/4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "49c71a84a9c5bcf92232630aca7ac1845934c743",
-  "last_settled_verdict_run": 51259521928,
+  "source_revision": "3b94f04ad88f53f80ab6654f6169ef09ebe44ca8",
+  "last_settled_verdict_run": 51276185495,
   "last_settled_verdict_tests": 1017,
-  "last_settled_verdict_revision": "03ff38262cffa96ef96c16754d59ea0b8f62a4d3",
+  "last_settled_verdict_revision": "b3ee4be66669e742033a3a48876c42e82519b568",
   "verdict_at_source_revision": false,
   "verdict_revision_relation": "STRICT_ANCESTOR_OF_FROZEN_REVISION",
   "counts": {
@@ -89,8 +89,8 @@
     },
     {
       "path": ".github/workflows/verify-portable.yml",
-      "sha256": "072d0babb90a725e8d79c0c6e3a03f1d71b8a2118431a6c72d155ede4f869320",
-      "size": 18883
+      "sha256": "63c9c4b3eefcf2672f4b93b821a378a68ae2bd70f665dd7f3777ed4457aaddc1",
+      "size": 18990
     },
     {
       "path": ".github/workflows/verify-sdk-compile.yml",
@@ -114,8 +114,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "df4fa4e790ad4d0e8e1158c4f1558c9cdc0caaf95976bf369ca3513ab2d8bfae",
-      "size": 9577
+      "sha256": "d581fe7ef6cb522c21ada181fd413be2cb5fb39b0229dd04d7be0d6671bf8d63",
+      "size": 11403
     },
     {
       "path": "CODEOWNERS",
@@ -703,6 +703,11 @@
       "size": 10890
     },
     {
+      "path": "conformance/errata.md",
+      "sha256": "4e34f165132f32476699b818e79597f5f000683adc17da586c46596a1a6031b6",
+      "size": 6896
+    },
+    {
       "path": "conformance/ics-proforma.md",
       "sha256": "c07833890b53206458867d849dc2444690e8d09ca07a2ce43fc217da0ee645f7",
       "size": 14062
@@ -719,8 +724,8 @@
     },
     {
       "path": "conformance/statement-map.md",
-      "sha256": "5c43595619f070a6b30138d4f617caa863b271d1eab43f8310a69df9e198ebc7",
-      "size": 23631
+      "sha256": "1475f6063e7c7c988b8117836fb73767d7381213187dab616ccba2dc448f35a5",
+      "size": 24110
     },
     {
       "path": "conformance/vectors/OAIF-CAN-001.json",
@@ -904,13 +909,13 @@
     },
     {
       "path": "docs/glossary.md",
-      "sha256": "14ef7a6beeb3c75c81ce1c00fd112a575734ec07c77dde4807501a2497088cd6",
-      "size": 22356
+      "sha256": "d422a417fcadbaff8facd86a855efb21c00877c29188f20c1c5419cdf731ba63",
+      "size": 22520
     },
     {
       "path": "docs/known-limitations.md",
-      "sha256": "255087a002f599a2096946a06aaef026b1da78b820e029d132415786b01fa083",
-      "size": 24310
+      "sha256": "0f3b78011caa784c9f01de680f75d97d3c60be7fc0806eba008d8bc0819d369f",
+      "size": 26280
     },
     {
       "path": "docs/mapping-guide.md",
@@ -924,8 +929,8 @@
     },
     {
       "path": "docs/release-notes.md",
-      "sha256": "5c74f17e2d48cf81a8a1f9ddc9a8166336d5ccb46552ad71ea63fae3d55d7ce1",
-      "size": 11265
+      "sha256": "3c56ac3e38827febdc6ccdd52941ea5f325af2da4228c5c790972bb0dc83c081",
+      "size": 11298
     },
     {
       "path": "docs/versioning.md",
@@ -1244,13 +1249,13 @@
     },
     {
       "path": "governance/adr/0001-normative-status-taxonomy.md",
-      "sha256": "7c5b393a69f18001c1071ae5af6480065a51d10e366b855ae64c139233816cb9",
-      "size": 4098
+      "sha256": "c3e822ad997c81b402e053966c903789b0b1d1367dddc8beac89a66a2c43a634",
+      "size": 6195
     },
     {
       "path": "governance/adr/0002-authority-resolution-order.md",
-      "sha256": "61d0606eb09fbc54a3b37aaa562fff8362690701b4f5d000406983bff1350cc5",
-      "size": 6444
+      "sha256": "756d6a1a0f00b1787f669a5e43c69493f687f1777b72e1240f769d2e7a0a4feb",
+      "size": 8535
     },
     {
       "path": "governance/adr/0003-approver-names.md",
@@ -1259,18 +1264,18 @@
     },
     {
       "path": "governance/adr/0004-maturity-ladder-thresholds.md",
-      "sha256": "e77847571eb89972c0907636a7b847a8310091231913c64b9bc4d2746c1b05ae",
-      "size": 6139
+      "sha256": "49816fb8bbe5d5fd5a3639d7fc97a672fe4e87e96449a4065bbedb0ef0c09874",
+      "size": 6310
     },
     {
       "path": "governance/adr/0005-register-derivation.md",
-      "sha256": "c063d3eed9307a4d6d5585db0b27fcdb1aead2161b678e2bb2f8712f38d76d5d",
-      "size": 5544
+      "sha256": "ef42ee3936fc463abf06f3e26b77fdf17d9f54f4cc25b3385ae2e00a01f81f2c",
+      "size": 12708
     },
     {
       "path": "governance/adr/derive-normative-status.py",
-      "sha256": "3a87ee8335079202ce9d6cedb0ad0a0bd8e27f5167108ee7c7c397b89c61968a",
-      "size": 12329
+      "sha256": "e2fe1c055ac4b739acb7106157fd092f5dfa758f3d9b15bee659095219115b76",
+      "size": 19354
     },
     {
       "path": "governance/architecture-coverage.json",
@@ -1314,8 +1319,8 @@
     },
     {
       "path": "governance/attributes/out-of-scope.md",
-      "sha256": "95ea0797ecf40e30ba5446dff56090cf9f062fa71c4c67d6fb620d1c6d81d433",
-      "size": 11708
+      "sha256": "8d7420db6003a9b58e8b02764c74bd7ef5ea0e4f1d894fcdb1b43a8f9cbc49da",
+      "size": 11762
     },
     {
       "path": "governance/attributes/regulatory-register.md",
@@ -1334,8 +1339,8 @@
     },
     {
       "path": "governance/authority-model.md",
-      "sha256": "274139870c38b9852866f3ca03890d05d35cb9c4c8f005bd2f865bf00888fe6d",
-      "size": 27327
+      "sha256": "ed6bcd2e824299092c2201b51026ba94c6bc9daee93e1af8a9af3bc674bc5636",
+      "size": 31084
     },
     {
       "path": "governance/capability-matrix.json",
@@ -1354,13 +1359,13 @@
     },
     {
       "path": "governance/completion-dashboard.md",
-      "sha256": "abc00b8093d6e0231de1de9b5f5a2542ca78912a02f81d7a39e496f9d5a79fc7",
+      "sha256": "45881e9f65d3957dab540801bdcdcf8423adf53cc33b0502a2aecfca1efae450",
       "size": 4749
     },
     {
       "path": "governance/completion-register.json",
-      "sha256": "ed140c2dc9649b5ddb355ebb176e25a808e458c3ef184f5b79627dd21d478a13",
-      "size": 789792
+      "sha256": "3d17491607ea987a88ecc61b047d642567e2241a196aaf9f4aca9f5ffa37e71a",
+      "size": 793859
     },
     {
       "path": "governance/contract-only-scope.md",
@@ -1379,12 +1384,12 @@
     },
     {
       "path": "governance/evidence-retention.md",
-      "sha256": "a4826d6b7d1c039a2a688c5003a481cfcebdf86c13858655ebc45995bc71809e",
-      "size": 27964
+      "sha256": "612eb9715057e1761c1c12e86e1623b7179660ed256dd4216637ab6b9ca857f4",
+      "size": 31700
     },
     {
       "path": "governance/external-qualification-plan.md",
-      "sha256": "44d9a45d73c48c798d34daab06cc12e71c03d75a189ef973ae76c747092f154e",
+      "sha256": "396e6c079911e29ed9c206b6e3bfd75cfddf82314ba0d078d929c315edc942e9",
       "size": 33208
     },
     {
@@ -1394,8 +1399,8 @@
     },
     {
       "path": "governance/maturity-model.md",
-      "sha256": "43b3293b0ffa4b6791abe82cdecdf3c47f5dc29471597d8297534d6d5b0e0848",
-      "size": 13169
+      "sha256": "8733889cab0c55a624028a620431f0be962c8e11cf6d5b26ae85d28d8ac38075",
+      "size": 17101
     },
     {
       "path": "governance/missions/oaif-3.0.0-global-sdv-mission.md",
@@ -1404,13 +1409,13 @@
     },
     {
       "path": "governance/normative-status.json",
-      "sha256": "82a91696156cc673c7f20011dc64cbc5636340a8e28328dbd8dd53444ab6f971",
-      "size": 152570
+      "sha256": "c8de429ba22d277c5eb88a1b357ff4cf504e4b17cce0ed3a0c586edf64c1d850",
+      "size": 176639
     },
     {
       "path": "governance/owner-decisions-2026-12-22.md",
-      "sha256": "fea103664a872838b366e5695c548b88cfbbeaf4085d9c571dc2f03f04fe7dd3",
-      "size": 17042
+      "sha256": "29fba712aa4ee741a24f04ec41d852eeda766ce55ad87932b298296d82ee192e",
+      "size": 18763
     },
     {
       "path": "governance/ownership/acquisition-register.md",
@@ -1479,8 +1484,8 @@
     },
     {
       "path": "governance/register-overlay.json",
-      "sha256": "cb58147bfb11bf2a2b1e77e680d2b76316636d62007629aecaa9f0a77b574c76",
-      "size": 26867
+      "sha256": "bd0b8d8c41900e2bdd6e6c7edb6d21e14971f1adf1aac25f53ad7ea25f0c203a",
+      "size": 27862
     },
     {
       "path": "governance/release-gates.json",
@@ -1493,14 +1498,34 @@
       "size": 13243
     },
     {
+      "path": "governance/relocation/dialect4-contract-crosswalk.json",
+      "sha256": "11a414a4e37765ace9fbee51c232a0be0a55da8317c2c56f2ba7a8e7c925c5c1",
+      "size": 202347
+    },
+    {
+      "path": "governance/relocation/dialect4-contract-crosswalk.md",
+      "sha256": "f66f3aa80ad506b7bb098454103057b4dd215cbe98f3a232d3b0846bc483aa35",
+      "size": 119526
+    },
+    {
+      "path": "governance/relocation/normative-status-ledger-seed.csv",
+      "sha256": "fe396676dfb6f5ddb3c95b6b9bb214e7cdc695cbfbb3ba43f99fc2a1b1be6f2f",
+      "size": 37494
+    },
+    {
+      "path": "governance/relocation/owner-decision-request-F-4-implementation.md",
+      "sha256": "299a9722fae7d12ce49f612ceec35e27d1b8c56faf1554db99f0d541a74b1525",
+      "size": 8271
+    },
+    {
       "path": "governance/relocation/release-acceptance-matrix-4.0.0.md",
-      "sha256": "139bcb564c5838ff7c1652c69c58831cbf3f9aa00998a2acea0b1f753befe93a",
-      "size": 15911
+      "sha256": "8e972dbe46c2ebbdad4d0a7fe7f7baa2088cd5d6eb1d7e607e7d790787dd360b",
+      "size": 28940
     },
     {
       "path": "governance/relocation/release-artifacts.md",
-      "sha256": "decf0e2dd472007c80ac447382a6419337e489f13fbdf0540096f31a0b29c69a",
-      "size": 12179
+      "sha256": "69583b600a6558a66f660f0767fe4d8b70b2f9236b227473ba546f4c4613dc8e",
+      "size": 14894
     },
     {
       "path": "governance/relocation/release-readiness-scaffold.md",
@@ -1518,24 +1543,34 @@
       "size": 51923
     },
     {
+      "path": "governance/relocation/review-census-7c32d63.csv",
+      "sha256": "40ab5ecce6cd6aa0d4bab9979b18b5ff1f4697e59d23ad4b3ddfa6111ad9eddb",
+      "size": 78020
+    },
+    {
+      "path": "governance/relocation/wp-accounting-4.0.0.md",
+      "sha256": "47d625d99134ec52be8563b7c1683e3e59972aafbaa12982de89746863b0f3fc",
+      "size": 36483
+    },
+    {
       "path": "governance/terminology.md",
       "sha256": "5da2b75dd6014113bba5c979c95fb9ba4cd41d8aa323c2417bb74f3551935691",
       "size": 16446
     },
     {
       "path": "governance/tool-qualification.md",
-      "sha256": "97ffd280d99c2e43fa6e86a7ced12d57c0e37287892a4ade7c2c4b212506ef8a",
-      "size": 12977
+      "sha256": "9937b5ce54b284bd4f48d0d1d2a0b100b6b82592dd88bef121a32e4b9d86dcfc",
+      "size": 13009
     },
     {
       "path": "governance/verification.md",
-      "sha256": "6a360edeb1d29b981220b046ec4b63ad20b6f46ffe7363d922e0f9404f6ec2cc",
-      "size": 189761
+      "sha256": "dff50e3a34a18ba58861fd8db0ae70a1bd22a8fd31098d46da2a6ea714ade525",
+      "size": 192576
     },
     {
       "path": "grammar/DECISION.md",
-      "sha256": "8786173d1836a10d03dc386b18a9581d23183268024beecf4e2ebf381e44462f",
-      "size": 21329
+      "sha256": "ea5cbf52583217405477473cf0c8f228c2e7a3dbd7568b95feff86c3983e8fab",
+      "size": 28530
     },
     {
       "path": "grammar/capability-matrix.md",
@@ -1554,13 +1589,13 @@
     },
     {
       "path": "grammar/identity-token-model.md",
-      "sha256": "8926c915d6abb92c3936d32e5a47bd1d53519b9538edde0126688310bedc503a",
-      "size": 16850
+      "sha256": "c6958a7b4db46d86866004d0f138d0298d2ac96aa98deaaf5953e3b695fc4103",
+      "size": 18481
     },
     {
       "path": "grammar/lifecycle.md",
-      "sha256": "366844be02421fb48fe3c7fd4421021b728aab476127a714b0c3924dcefcb7fc",
-      "size": 15582
+      "sha256": "690e8aa7a8038fe5ae54b65f33be489abc21afe88c7ca0689c6c066e6a51fed1",
+      "size": 15833
     },
     {
       "path": "grammar/representation-limits.md",
@@ -2329,8 +2364,8 @@
     },
     {
       "path": "specification/core.md",
-      "sha256": "7f3a0a5785e942cfcc8062b0597dc35dbf02a393f46dfdda3c77524af3c26cf3",
-      "size": 53991
+      "sha256": "7a0cc45498775631a11d0f05093db8b8f2129ff67ec9ee6dcc1732512b6b5eb6",
+      "size": 55282
     },
     {
       "path": "specification/engineering-guide.md",
@@ -2364,8 +2399,8 @@
     },
     {
       "path": "specification/requirements.md",
-      "sha256": "2ddd0a98ce3673e241506d7ae65e1300f3a60fe8fb351a95b1326f50d12b03ec",
-      "size": 104188
+      "sha256": "fe104e70445c3db925fbf3a9b82827b65759e97766f826762efc0a4db603403e",
+      "size": 106630
     },
     {
       "path": "specification/review-values.md",
@@ -2799,8 +2834,8 @@
     },
     {
       "path": "tests/test_artifact_classes.py",
-      "sha256": "19d07b075d342429bdafeaa3ee6b8c50b53a0424419b08d4db91549ee6579ea8",
-      "size": 37648
+      "sha256": "292e1bcd196fdf9a5e860e073884a0067d768496fdbb9dbe1f98cdbf91267f00",
+      "size": 47716
     },
     {
       "path": "tests/test_assurance_evidence.py",
@@ -2888,6 +2923,11 @@
       "size": 30824
     },
     {
+      "path": "tests/test_contract_crosswalk.py",
+      "sha256": "4dab214fb265a681ccb80369fd15b3e22d1e94c0ea296824794eb37f3eb2a924",
+      "size": 20571
+    },
+    {
       "path": "tests/test_contract_facets.py",
       "sha256": "f4f99823a5e8c95396bbb0e1f3f598bb1454409858107def06dee8fa27838258",
       "size": 13442
@@ -2924,8 +2964,8 @@
     },
     {
       "path": "tests/test_evidence_classes.py",
-      "sha256": "d2cea8dc6ea3bef7a99095d8d193bfb3986afa6d15286ec9641edb748afec948",
-      "size": 35471
+      "sha256": "5afe336b0775c3d8c297738b1898ac621a380aad9af127cd3c547c1fbbe4cc5d",
+      "size": 37304
     },
     {
       "path": "tests/test_evidence_retention.py",
@@ -3063,6 +3103,11 @@
       "size": 1130
     },
     {
+      "path": "tests/test_normative_status.py",
+      "sha256": "1e2e2d71dd319ad0765fd12e15f6b845be6ddbee31d79a6732e4b7a462b5f155",
+      "size": 8629
+    },
+    {
       "path": "tests/test_oem_interface_evaluation.py",
       "sha256": "3e73909ad7388c001470f435ba759de5368f432942ecb16a5e59bb705d17b02b",
       "size": 21335
@@ -3106,6 +3151,11 @@
       "path": "tests/test_research_coverage_register.py",
       "sha256": "e72d8b972d21fc50366aab0bed32caf4178acc8c337ae33c7d860353b8881084",
       "size": 17476
+    },
+    {
+      "path": "tests/test_review_census.py",
+      "sha256": "74c579ea9b3381f6f1ddb07f63eb3bf74db64115868ae2b35cb604abe80f9688",
+      "size": 21747
     },
     {
       "path": "tests/test_schema_resolution.py",
@@ -3176,6 +3226,11 @@
       "path": "tools/native_headers.py",
       "sha256": "7c8fe04661b3f33e5911a63d1fd7faf8e993314879945719d085a4e4535714be",
       "size": 6501
+    },
+    {
+      "path": "tools/review_census.py",
+      "sha256": "f240bc91936288e47806c42906a432790427b13822627ca2095731aa371d4740",
+      "size": 22923
     },
     {
       "path": "tools/version_sync.py",

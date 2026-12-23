@@ -306,7 +306,7 @@ governance/relocation/relocation-register.csv,b21704532feb4fba96df99859d86a9cff7
 governance/relocation/wp-accounting-4.0.0.md,f7c310cbf8b7d60c8e511ee01b51c104daa6ec4e,36483,208,text,UTF-8 line scan,0,0
 governance/terminology.md,cbb2bedc407456ac1eef2eba1196d0fde7c84b42,16446,199,text,UTF-8 line scan,0,0
 governance/tool-qualification.md,fb061697e9ba02870aae2afbbd11a9f7de995362,13009,168,text,UTF-8 line scan,0,0
-governance/verification.md,8b7b37187d5d9e3ef3c9995903cdc9ffa976e87a,192576,1049,text,UTF-8 line scan,0,0
+governance/verification.md,7eeb7e751f7d64bb825ee912ebe094297d63d996,194158,1050,text,UTF-8 line scan,0,0
 grammar/DECISION.md,449ae4b68bb83a24741e4b344e863a210619e505,28530,278,text,UTF-8 line scan,0,0
 grammar/capability-matrix.md,23e402a2d5e1fa532393ad2da257beccf6b7d143,26207,202,text,UTF-8 line scan,0,0
 grammar/contract-manifest.schema.json,434e1ee07af25cf012768cef1f26e443acf963dc,25340,601,text,UTF-8 line scan; JSON parse,0,0
