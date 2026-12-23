@@ -303,7 +303,7 @@ governance/relocation/normative-status-ledger-seed.csv,6ec5805a31094833f5ebdcad7
 governance/relocation/owner-decision-request-F-11-surface-budget.md,8cf3bc70621a148f5930755a4f4db3375e772bb2,10584,139,text,UTF-8 line scan,0,0
 governance/relocation/owner-decision-request-F-4-implementation.md,5d0c32b5f28089eae6dfe125505f1fec9c7d64a1,11005,150,text,UTF-8 line scan,0,0
 governance/relocation/published-surface-budget-2026-12-23.md,c23ff37d4b06061bc88ef1cb38f41e3dfea8d522,22581,158,text,UTF-8 line scan,0,0
-governance/relocation/release-acceptance-matrix-4.0.0.md,d842e24634d36ef6ca5ebf864ecd2d2890bd71fe,44780,277,text,UTF-8 line scan,0,0
+governance/relocation/release-acceptance-matrix-4.0.0.md,d3d31bffd4de9fd4869c11300ab1db09d6fe03e0,51471,333,text,UTF-8 line scan,0,0
 governance/relocation/release-artifacts.md,590c0e418f639eb3e04fc93c3b80b1ae0b168dd3,14856,173,text,UTF-8 line scan,0,0
 governance/relocation/release-readiness-scaffold.md,3d01f78452b8de45bb32f24ad9c3bbbf88b2a484,10372,114,text,UTF-8 line scan,0,0
 governance/relocation/relocation-plan.md,55931c95f58c71dce83e04ac39ce4961c76be447,26288,326,text,UTF-8 line scan,0,0
@@ -311,7 +311,7 @@ governance/relocation/relocation-register.csv,eb800c120e81c6d4410f0548cf5e157a44
 governance/relocation/wp-accounting-4.0.0.md,e6c6dcf76adeca186da56a71d849d56a47d12a60,36459,208,text,UTF-8 line scan,0,0
 governance/terminology.md,cbb2bedc407456ac1eef2eba1196d0fde7c84b42,16446,199,text,UTF-8 line scan,0,0
 governance/tool-qualification.md,7c320d1ec759cd166c632be27ffe95384c86bf11,12989,168,text,UTF-8 line scan,0,0
-governance/verification.md,d30c2658f3776fe340220e25a1663390ff196e17,221830,1093,text,UTF-8 line scan,0,0
+governance/verification.md,e9532c65a0e965fbe17e49f5609bd927647f4d5e,223857,1095,text,UTF-8 line scan,0,0
 grammar/DECISION.md,a7766bbc964160b69450f95887985e70322a8512,35511,363,text,UTF-8 line scan,0,0
 grammar/capability-matrix.md,c79eef6986e0ff8c234d918377b9ff8d38b3f824,34417,269,text,UTF-8 line scan,0,0
 grammar/contract-manifest.schema.json,51e7f82d3d4ff95ede3f2011d38c1a6d8e2d1e6a,25328,601,text,UTF-8 line scan; JSON parse,0,0
