@@ -36,7 +36,7 @@ this module's sibling gate refuses both a row for a path the tree dropped and a 
 -- so the same commit must rewrite the register, whose blob the census would otherwise pin. The live
 census family under ``governance/relocation/`` and ``governance/normative-status.json`` are therefore
 excluded too, and the recorded cost is that the census holds 642 rows for a tree tracking 645 paths. The
-historical ``collection-4.0.0/review-census-2f2a57f.csv`` keeps its own row: nothing rewrites it, and the
+historical ``collection/review-census-2f2a57f.csv`` keeps its own row: nothing rewrites it, and the
 first draft of this exclusion matched on file name alone and silently dropped it, which a row-count
 comparison against the exemption list caught.
 

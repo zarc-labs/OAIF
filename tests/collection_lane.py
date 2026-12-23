@@ -13,9 +13,14 @@ moves the collection's identities with it, or this module stops agreeing and say
 Two coupling claims are made here rather than left implicit, because a derivation asserts a
 relationship:
 
-* The collection's directory is named for the release whose contracts it demonstrates, so the
-  directory name follows the grammar identity. It is a claim about a path, and a release that renames
-  the lane without moving the grammar makes this file the place the mismatch surfaces.
+* The collection's directory was named for the release whose contracts it demonstrated, so the
+  directory name followed the grammar identity. That coupling was cut on 2026-12-23 by owner decision
+  G-2 (``governance/owner-decisions-2026-12-23.md``), which removes the version-bearing segment from
+  every active path: ``GRAMMAR_IDENTITY`` had by then become the *normative grammar* token under owner
+  decision G-1 rather than a release number, so the interpolation asserted a relationship that no
+  longer held even where it still resolved. The destination root below is a literal path and no
+  grammar or release token is re-tasked as a path segment; the claim a release moves the lane with the
+  grammar is withdrawn, not inherited.
 * Every document in the lane carries the candidate revision in its ``revision`` and ``format``
   segments, including ``REVISION`` below. The lane's own contracts are written in the *interface*
   dialect, and ``manifest.json`` names that dialect as its ``contract_dialect``. Until 2026-12-23 the
@@ -34,7 +39,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parent.parent
 
-# `collection-4.0.0/run_checks.py` loads the folded suites by script path, which puts `tests/` rather
+# `collection/run_checks.py` loads the folded suites by script path, which puts `tests/` rather
 # than the repository root on ``sys.path[0]``, so a module-scope ``import oaif`` here would fail under
 # that harness while succeeding under ``unittest discover``. The root is inserted rather than assumed;
 # under discovery the statement is a no-op because the root is already on the path.
@@ -51,8 +56,9 @@ import oaif
 GRAMMAR = oaif.GRAMMAR_IDENTITY
 INTERFACE = oaif.INTERFACE_GRAMMAR_IDENTITY
 
-# Paths inside the checkout, named for the release the lane demonstrates.
-COLLECTION_DIR = ROOT / f"collection-{GRAMMAR}"
+# Paths inside the checkout. Owner decision G-2 made the first a literal: the directory is an active
+# path, so it carries no version segment and no identity token is interpolated into it.
+COLLECTION_DIR = ROOT / "collection"
 DIALECT_DIR = COLLECTION_DIR / "dialect4"
 FIXTURE_DIR = COLLECTION_DIR / "test_fixtures" / "dialect4"
 CONTRACT_DIR = COLLECTION_DIR / "contracts"

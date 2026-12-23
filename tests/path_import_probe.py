@@ -1,7 +1,7 @@
 """Import one module by path with the repository root deliberately absent from ``sys.path``.
 
 Owner decision F-6 (2026-12-23) folded the collection's unittest suites into ``tests/``, and
-``collection-4.0.0/run_checks.py`` spawns them as ``python <path>``. Script execution puts the script's
+``collection/run_checks.py`` spawns them as ``python <path>``. Script execution puts the script's
 own directory -- ``tests/`` -- on ``sys.path[0]`` and never the repository root, while ``unittest
 discover`` from the root puts the root there. A module-scope package import that satisfies only the
 second form passes the required consolidated job and fails the collection workflow, which is scoped to

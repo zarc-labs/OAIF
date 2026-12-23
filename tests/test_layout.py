@@ -64,7 +64,7 @@ class LayoutTests(unittest.TestCase):
         # its own harness into the discovery root, so those files are inventoried under `tests` instead;
         # `test_inventory` still sees every non-test file of the collection here. The source study
         # reference fixture `test_fixtures/source_study/test_study.py` stays in the tree because
-        # `collection-4.0.0/run_checks.py` and the collection-scoped workflow load it by path with a
+        # `collection/run_checks.py` and the collection-scoped workflow load it by path with a
         # `--oaif-root` argument naming the pinned 3.0.0 source validator checkout, which the required
         # consolidated job does not provision.
         paths = manifest["contract_paths"] + manifest["trace_paths"]
@@ -84,6 +84,16 @@ class LayoutTests(unittest.TestCase):
         self.assertEqual(declared - actual, set(), "missing collection files")
         self.assertEqual(actual - declared, set(), "unexpected collection files")
         self.assertEqual(len(actual), len({name.casefold() for name in actual}))
+        # Cardinality pins added by owner decision G-2's relocation on 2026-12-23. Every comparison above
+        # is declared-against-actual, so a tree that emptied and a set of expectations that emptied agree
+        # silently. These three numbers are read off the tree, not from the expectations, and they fail if
+        # the census loses the lane it exists to measure.
+        self.assertEqual(len(actual), 102, "the collection tree holds 102 files; a relocation that "
+                         "re-points HERE without re-pointing this census measures an empty lane")
+        self.assertEqual(len(manifest["contract_paths"]), 25,
+                         "the manifest no longer indexes the 25 compatibility contract records")
+        self.assertEqual(len(manifest["trace_paths"]), 13,
+                         "the manifest no longer indexes the 13 generated trace files")
 
     def test_version_boundaries(self):
         manifest = read("manifest.json")
@@ -132,7 +142,7 @@ class LayoutTests(unittest.TestCase):
     def test_harness_selected_suites_run_by_path(self):
         """Every suite the collection harness invokes by path must load that way.
 
-        `collection-4.0.0/run_checks.py` spawns each suite as `python <path>`, which puts `tests/` on
+        `collection/run_checks.py` spawns each suite as `python <path>`, which puts `tests/` on
         ``sys.path[0]`` instead of the repository root, while `unittest discover` puts the root there.
         A module-scope package import that only satisfies the second passes the consolidated job and
         fails the collection workflow -- which is scoped to the `4.0.0` branch, so it is not among the

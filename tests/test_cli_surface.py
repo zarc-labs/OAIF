@@ -147,8 +147,8 @@ def tracked_module_roots():
 
     The portable census asks whether a module reaches a distribution ``requirements.txt`` does not
     pin. A bare name that resolves to a committed ``.py`` in this tree is not such a distribution:
-    it is content the checkout already places, and ``collection-4.0.0/dialect4`` plus
-    ``collection-4.0.0/test_fixtures`` hold several (``model``, ``project``, ``sdk``, ``bindings``,
+    it is content the checkout already places, and ``collection/dialect4`` plus
+    ``collection/test_fixtures`` hold several (``model``, ``project``, ``sdk``, ``bindings``,
     ``conformance``, ``file_formats``, ``study_provider``, ``behavior``). Owner decision F-6 of
     2026-12-23 folded the suites that import them by those bare names into ``tests/``, so the
     question "does this module need an unpinned install?" now has to be answered by looking at the

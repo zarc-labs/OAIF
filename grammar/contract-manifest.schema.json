@@ -182,7 +182,7 @@
         },
         "schema": {
           "description": "Which structural schema governs. interface.schema.json is dialect 3, dialect4/schema.json is dialect 4. Both declare format const oaif/4.0.0 today, which is the conflict grammar/DECISION.md leaves to the owner.",
-          "enum": ["schemas/interface.schema.json", "collection-4.0.0/dialect4/schema.json"]
+          "enum": ["schemas/interface.schema.json", "collection/dialect4/schema.json"]
         },
         "resolution": {
           "description": "Whether the F-4 grammar-authority question is closed. OPEN means this manifest publishes under two mutually unsatisfiable schemas and says so; CLOSED requires the owner decision to have been recorded.",
@@ -247,7 +247,7 @@
           "enum": ["requires", "extends", "conflicts", "supersedes"]
         },
         "mandatory": {
-          "description": "An informational dependency may be absent without changing behaviour; a mandatory one must resolve. Unknown mandatory semantics fail closed -- specification/core.md and collection-4.0.0/README.md:59 state the rule this field records.",
+          "description": "An informational dependency may be absent without changing behaviour; a mandatory one must resolve. Unknown mandatory semantics fail closed -- specification/core.md and collection/README.md:59 state the rule this field records.",
           "type": "boolean"
         },
         "reason": {
