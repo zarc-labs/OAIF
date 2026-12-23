@@ -33,7 +33,7 @@ ledger of the pass.
 | this branch's tip as committed, including both records | 371 | 6,536,582 | **174,304 B** |
 | the same tree after the two verification-ledger rows this settlement required, measured before the rows added to these two records in the same commit | 371 | 6,540,332 | **170,554 B** |
 | the same tree after the two `governance/verification.md` ledger rows this settlement required, these two records held aside | 371 | 6,540,332 | **170,554 B** |
-| the reconstruction fold, dated 2026-12-23, measured at its content commit | 437 | 8,137,729 | **none — over by 1,426,843 B and 28 files**; caps still hold with 75 files and 250,879 B to spare |
+| the reconstruction fold, dated 2026-12-23, measured at its content commit | 437 | 8,138,229 | **none — over by 1,427,343 B and 28 files**; caps still hold with 75 files and 250,379 B to spare |
 
 The pass shed 5,508,414 B of citation closure in nine classes, of which the last three were the ones
 that stopped costing nothing: the research derivation class (21 files, 427,814 B), the crosswalk's

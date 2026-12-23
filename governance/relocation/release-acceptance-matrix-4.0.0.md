@@ -222,8 +222,9 @@ tracked=subprocess.run(["git","ls-files"],capture_output=True,text=True).stdout.
 print(len(set(tracked)-set(rows)), len(set(rows)-set(tracked)))
 PY
 ls governance/relocation/review-census-*.csv | wc -l               # 1: the gate refuses two committed censuses
-python -c "print(sum(1 for _ in open('governance/relocation/review-census-484b15b.csv',encoding='utf-8'))-1)"  # 645 rows at ff74a03; 650 after the re-publication, 653 tracked minus three derived records
-git rev-list --count 484b15b..HEAD; git diff --name-only 484b15b HEAD | wc -l   # how far the committed census lags: 427 paths changed since it measured the tree
+python -c "import glob;p=sorted(glob.glob('governance/relocation/review-census-*.csv'));print(p[0], sum(1 for _ in open(p[0],encoding='utf-8'))-1)"  # 645 rows at review-census-484b15b.csv until the citation fold replaced it; 650 at whichever census is committed, which is 653 tracked paths minus the three records the gate exempts. Read dynamically because the gate keeps exactly one committed census, named for the content commit it measures, and a pinned file name here would break on the next re-pin
+rev=$(basename $(ls governance/relocation/review-census-*.csv) .csv | sed 's/.*-//')   # the revision the committed census measures; 484b15b before 2026-12-23, then 23eff30, dca7be1, c8e512c
+git rev-list --count "$rev"..HEAD; git diff --name-only "$rev" HEAD | wc -l   # how far the committed census lags: it names blobs, so the lag is the census commit to HEAD
 python -c "import csv;r=list(csv.DictReader(open('governance/relocation/relocation-register.csv',encoding='utf-8')));print(len(r),{k:[x['disposition'] for x in r].count(k) for k in set(x['disposition'] for x in r)})"   # 99 rows at 31e88e3; 201 at ff74a03
 python -c "import json;t=json.load(open('tck/kit.json',encoding='utf-8'));print(len(t['activities']),len(t['cases']),len(t['ladder']))"                 # 20 20 7
 python -c "import json;print(len(json.load(open('bindings/catalog.json',encoding='utf-8'))['entries']))"        # 120

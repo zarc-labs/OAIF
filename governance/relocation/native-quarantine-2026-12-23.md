@@ -248,9 +248,9 @@ stays the orchestrator's to take with a run rather than estimate here.
 Corrected in place, same day, by the orchestrator's fold: the claim that the fold removes more from the
 published surface than prose adds it is FALSE as a net statement, and it was built from two citation
 deltas -- 690,587 B newly resolving against 825,694 B released -- that were never a measurement of the
-record. Measured on the built record at this revision the surface is 437 files and 8,137,729 B: inside
-the publisher's caps by 75 files and 250,879 B, so the site builds, and over the early-warning ceiling
-of 6,710,886 B by 1,426,843 B and 28 files, so both halves of the F-10 assertion fail. The wave's own
+record. Measured on the built record at this revision the surface is 437 files and 8,138,229 B: inside
+the publisher's caps by 75 files and 250,379 B, so the site builds, and over the early-warning ceiling
+of 6,710,886 B by 1,427,343 B and 28 files, so both halves of the F-10 assertion fail. The wave's own
 hand-written figures above stood at 371 files and 6,540,332 B with 170,554 B of headroom, which is the
 number every lane believed it was spending against. One part of that growth is this fold's: re-publishing
 the register takes its served artifact from 789,049 B to 809,658 B, and the fold also added a directory
