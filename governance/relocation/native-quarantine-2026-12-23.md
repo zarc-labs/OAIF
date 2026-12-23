@@ -163,6 +163,23 @@ run the verifier, and the generators are the orchestrator's last commit.
   a hardware-dependent import on the contract-only lane, and this lane's ONNX leaf in tests/test_spec_claims.py.
   The dated chain in that sentence carries all five, and the claim pattern is asserted unique in its section,
   so the figure appears once.
+  Dated 2026-12-23, at the revision this wave publishes: two more things happened to that sentence. The fold
+  corrected the gated figure and left its neighbour stale — the same 80-module grep count it names was published
+  as 1054 when the identical command returns 1061, and it returns 1062 now. Both figures are re-published, with
+  the six prose sites verified to sit in the four files that sentence already names. And the register graph that
+  this lane repaired in its readers was itself blind in the same way: oaif/register.py enumerated only the package
+  in module_paths() and matched only the oaif prefix in its three import patterns, so the derived
+  implementation_location lists lost 181 pointers net — 290 gone and 109 repointed — because 135 rows named
+  oaif/native.py and 87 named oaif/native_pins.py, and 17 rows each named oaif/__init__.py,
+  oaif/profile_registry.py, oaif/value.py and oaif/wire.py, which are reached through the lane and so
+  disappeared with it. That is the vacuous-field-of-view
+  class again, in the generator rather than the test, and invisible to any run because register-verify returns 0
+  over the shrunken artifact. The lane is in the graph now and the register gained a method to keep it there,
+  which is what takes the published census to 1056. The repair is deliberately length-neutral — twelve lines
+  added, twelve removed, with the import alternation written into the existing patterns rather than into a new
+  constant and the rationale carried here instead of in a comment block — because this corpus cites
+  oaif/register.py by line number at twenty-eight sites (fourteen of them :1637), and an edit that shifts a
+  file by 23 lines silently moves every one of them off its statement.
 - The digest-index gate at tests/test_digest_index.py is reported in the quarantine commit as already red
   before any move existed, which makes it pre-existing at the base of this wave rather than derived-record
   staleness. It is re-pinned by python -m oaif digest-index, the form the consolidated job runs at
