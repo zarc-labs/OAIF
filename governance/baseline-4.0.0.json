@@ -1,10 +1,10 @@
 {
   "format": "oaif.baseline/4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "700c67f427809525cc4bff8c03d1593734ee2445",
-  "last_settled_verdict_run": 51248400925,
+  "source_revision": "c326b7de0a5ad3c1f2d030949e10cd52e1bff034",
+  "last_settled_verdict_run": 51250672324,
   "last_settled_verdict_tests": 1011,
-  "last_settled_verdict_revision": "715fecd7b91b66d9e73139e5bd62141bd384f53c",
+  "last_settled_verdict_revision": "76afb036529540efb9333866452a061f21946865",
   "verdict_at_source_revision": false,
   "verdict_revision_relation": "STRICT_ANCESTOR_OF_FROZEN_REVISION",
   "counts": {
@@ -24,8 +24,8 @@
     },
     {
       "path": ".editorconfig",
-      "sha256": "3cf8e418f4022ae62ff39ffd4dc2eb2be5c0ea305f2d516c3d259a33a748da26",
-      "size": 15187
+      "sha256": "2d8018f49e5f7e27e92b7e62cb40fe69ce31dd041c3df699597caf01624f5f71",
+      "size": 15699
     },
     {
       "path": ".gitattributes",
@@ -909,12 +909,12 @@
     },
     {
       "path": "docs/known-limitations.md",
-      "sha256": "6f0cbde60076ca98d7c24b0772ffe5b725e318f22d5be5ad51c96f0f83ee2c80",
-      "size": 23442
+      "sha256": "255087a002f599a2096946a06aaef026b1da78b820e029d132415786b01fa083",
+      "size": 24310
     },
     {
       "path": "docs/mapping-guide.md",
-      "sha256": "2cf89de83c00d0d3d8e95c73fe706a0b8672da1a43f78165197e971b4602a76e",
+      "sha256": "ec029b5b489bc2aec84e5f891c5e306f4d183636ef4b832f82a090779d382b8d",
       "size": 12463
     },
     {
@@ -1379,8 +1379,8 @@
     },
     {
       "path": "governance/evidence-retention.md",
-      "sha256": "90316f287b5d9abae2431efe060c3cbb3067dbcbf3049ecbab04977cb24d192a",
-      "size": 24119
+      "sha256": "ff69fd079bf9d1403dfa4d3098e8623af7931f96d3c209fb4479ca1dbb97e0ae",
+      "size": 25069
     },
     {
       "path": "governance/external-qualification-plan.md",
@@ -1494,8 +1494,8 @@
     },
     {
       "path": "governance/relocation/release-artifacts.md",
-      "sha256": "67b205e133c60b8df9a7c2688c6696504297ad82c91864d949e8f32b3cd0c72b",
-      "size": 12171
+      "sha256": "decf0e2dd472007c80ac447382a6419337e489f13fbdf0540096f31a0b29c69a",
+      "size": 12179
     },
     {
       "path": "governance/relocation/release-readiness-scaffold.md",
@@ -1524,8 +1524,8 @@
     },
     {
       "path": "governance/verification.md",
-      "sha256": "adab344540f2107ffa2b73049c6e557c9783840556dd3b4569f1846d29f4af1e",
-      "size": 183495
+      "sha256": "bf756a16f12997a82fb2ad12b69045a1a97dd9a1c6ac7bc4296c155a9e6d51f9",
+      "size": 185019
     },
     {
       "path": "grammar/DECISION.md",
@@ -1544,8 +1544,8 @@
     },
     {
       "path": "grammar/ebnf.txt",
-      "sha256": "5dfd2d224f944d2f780d97c03928dc04a51783db67c598b8de01915672415d11",
-      "size": 35499
+      "sha256": "f02606147d486767324a5a0fb6eb9b858a0e1fb2dd828e53135310eb2a467b0e",
+      "size": 35723
     },
     {
       "path": "grammar/identity-token-model.md",
@@ -1554,8 +1554,8 @@
     },
     {
       "path": "grammar/lifecycle.md",
-      "sha256": "8a7e4ab4320a15604c7e3a1cb7d797ee97238d04cc69032d2190c2929723f85c",
-      "size": 15430
+      "sha256": "366844be02421fb48fe3c7fd4421021b728aab476127a714b0c3924dcefcb7fc",
+      "size": 15582
     },
     {
       "path": "grammar/representation-limits.md",
@@ -1829,8 +1829,8 @@
     },
     {
       "path": "pyproject.toml",
-      "sha256": "963f09a0e8528659b40d3e681ba470414156f7db3cd8b6a9854f3d26a349592b",
-      "size": 8065
+      "sha256": "b7cf21796eeaa16d233820e5be15adee80ba8897dcb3aaffadff6b86fb44a722",
+      "size": 8787
     },
     {
       "path": "requirements-verification.txt",
@@ -1919,8 +1919,8 @@
     },
     {
       "path": "research/global-sdv-coverage-2026-12-18/dispositions.md",
-      "sha256": "e168fe374b5bef4c4fb96878140172c95a600578f10ce7e51208ce3c34f02c85",
-      "size": 101577
+      "sha256": "ab1a7e3bc0131d6e76642a747b14af949b676ad881c4b70d83d712fa07bceb22",
+      "size": 101880
     },
     {
       "path": "research/global-sdv-coverage-2026-12-18/refine-existing-drafts-2026-12-21.md",
