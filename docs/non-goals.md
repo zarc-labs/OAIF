@@ -65,8 +65,14 @@ tools/native*.py (21 modules and 7,100 lines of them at the oaif/ path this sent
 decision G-3 moved the lane on 2026-12-23), 655 lines across seven peers, plus the native integration suites and
 `requirements-verification.txt` — "outside the contract-only lane, retained pending separate relocation and
 dependency review." They are verification scaffolding for mapping records, not an OAIF runtime, and no
-contract depends on them. Their presence is a boundary **awaiting an owner decision**, and
-`governance/contract-only-scope.md:41` refuses to let it read as completion: "The strict whole-repository
+contract depends on them. Their presence was a boundary awaiting an owner decision until 2026-12-23, when
+owner decision G-3 accepted the quarantine and moved the lane into tools/; what is open now is the
+dependency review that quoted row names and an out-of-tree runner for the archived lane, not the
+destination. Neither fact makes tools/ hardware-independent, and after the move the claim inverts: the
+destination is precisely the root that carries the vendor SDK header records, the ctypes, socket and
+subprocess import sites and the loopback transports. The neutrality this framework claims belongs to the
+contract and never to a directory, which is why this document states the destination as quarantined
+rather than neutral. `governance/contract-only-scope.md:41` refuses to let it read as completion: "The strict whole-repository
 boundary is **not yet satisfied** … Do not equate portable contract success with whole-repository
 purification." See `docs/known-limitations.md` §12.
 

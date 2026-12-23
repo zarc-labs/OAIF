@@ -331,7 +331,12 @@ Two asymmetries make the gap concrete:
 No hardware realization exists anywhere in the tree. Every CAN probe in the native slices connects with
 `interface="virtual"` (`tools/native_bus.py:33,38,143,174`, `tools/native_diagnostics.py:79`), the peer C
 asserts structure without opening a socket, and `oaif/wire.py` builds bytes with no socket either. What
-is present is a boundary awaiting an owner decision about relocation, not a hidden driver stack.
+is present was a boundary awaiting an owner decision about relocation until 2026-12-23, when owner decision
+G-3 landed that relocation into tools/, and it is still not a hidden driver stack. The relocation bought no
+neutrality for the destination: tools/ is now the root carrying the ctypes, socket and subprocess import
+sites measured above, the vendor SDK header records and the loopback transports, which is why the decision
+moved them out of the shipped package rather than renaming them. The neutrality this repository claims is
+the contract's, never a directory's.
 
 **Shows:** `governance/contract-only-scope.md:28,41`; `oaif/extensions.py:192-195,209`;
 `tests/peers/automotive_abi.c:16`; `tools/native_bus.py`.
