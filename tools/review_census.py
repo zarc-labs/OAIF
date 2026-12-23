@@ -4,7 +4,7 @@
 Why this tool exists
 --------------------
 The reconstruction directive's section 12 criterion A01 asks for artifact accounting, a *line-level*
-review and a disposition per tracked artifact. ``collection-4.0.0/review-census-2f2a57f.csv`` is the
+review and a disposition per tracked artifact. ``collection/review-census-2f2a57f.csv`` is the
 instrument that carries the line-level part, taken at the reconstruction baseline ``2f2a57f``: 483
 data rows over the 483 paths that revision tracked (``git ls-tree -r --name-only 2f2a57f | wc -l``).
 Nothing since has re-run that census, so at ``b3ee4be`` the record still says "483 files were inspected
@@ -94,7 +94,7 @@ the freeze manifest documents, arriving through a second record.
 The cost of the exemption is stated plainly: the census covers every tracked path except three derived
 records -- the live census family under ``governance/relocation/``,
 ``governance/baseline-4.0.0.json`` and ``governance/normative-status.json`` -- so at the tip it holds
-642 rows where the tree tracks 645 paths, and the historical ``collection-4.0.0/`` census of 2f2a57f
+642 rows where the tree tracks 645 paths, and the historical ``collection/`` census of 2f2a57f
 keeps its own row because nothing rewrites it. Each exempt record is pinned instead by a gate that reads
 it directly: ``tests/test_freeze_integrity.py`` for the manifest,
 ``tests/test_normative_status.py`` for the register, and the gates below for the census family. Nothing
@@ -298,7 +298,7 @@ NORMATIVE_STATUS = "governance/normative-status.json"
 #: Every live census path, not only the record being written. The name carries the revision it
 # measures, so a re-publication renames the file; a census that pinned its predecessor would be
 # describing a path the tree no longer tracks. Scoped to the directory the live record occupies, so
-# ``collection-4.0.0/review-census-2f2a57f.csv`` -- a historical instrument nobody rewrites -- keeps its
+# ``collection/review-census-2f2a57f.csv`` -- a historical instrument nobody rewrites -- keeps its
 # own row and stays described by the record that extends it.
 CENSUS_DIR = "governance/relocation/"
 CENSUS_NAME = re.compile(r"\Areview-census-[0-9a-f]{7,40}\.csv\Z")
