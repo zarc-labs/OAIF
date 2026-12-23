@@ -2,9 +2,9 @@ path,git_blob_sha1,bytes,lines,format,method,trailing_whitespace_lines,marker_ca
 .coveragerc,d6ced192e605b646e7b0cd9fc65e810677e63809,8262,112,text,UTF-8 line scan,0,0
 .editorconfig,a8a0be9834295160c6a600103b5c185a9339d4fa,15699,322,text,UTF-8 line scan,0,0
 .gitattributes,91aebb8ae3b8d827d553da22c2f2ce25efea249c,252,4,text,UTF-8 line scan,0,0
-.github/ISSUE_TEMPLATE/bug-report.yml,1e40d072b14e09e79402554e9bbf74b02e872a51,2803,73,text,UTF-8 line scan,0,0
-.github/ISSUE_TEMPLATE/conformance-claim.yml,733bab800a3a8d296672235b8b3625571e6bc512,2533,62,text,UTF-8 line scan,0,0
-.github/ISSUE_TEMPLATE/specification-question.yml,22895483fd95e7ea58d27fec70fc70d54e72065b,2190,55,text,UTF-8 line scan,0,0
+.github/ISSUE_TEMPLATE/bug-report.yml,ebe4bfa0ecc7c99e092bea0711b605f2e2ad59e9,2803,73,text,UTF-8 line scan,0,0
+.github/ISSUE_TEMPLATE/conformance-claim.yml,b422ac417e8e94b5361d6887ed7cc142ffb8a9ad,2533,62,text,UTF-8 line scan,0,0
+.github/ISSUE_TEMPLATE/specification-question.yml,5a2fc21b6cdd731696c3cd1ab2d143e6fdaaa2c5,2190,55,text,UTF-8 line scan,0,0
 .github/README.md,5f208ca4888cdb2b2e411581da0b9803386f8c93,2402,28,text,UTF-8 line scan,0,0
 .github/dependabot.yml,e93bc412d3bc43d91dbbed4dfde9d486a5ececef,5056,91,text,UTF-8 line scan,0,0
 .github/pull_request_template.md,c3e289b2d2ef56549ba00e4696760573a62e0677,1635,35,text,UTF-8 line scan,0,0
@@ -18,7 +18,7 @@ path,git_blob_sha1,bytes,lines,format,method,trailing_whitespace_lines,marker_ca
 .github/workflows/verify-typing.yml,b10087c43321f49c8db9db3a9800736a1eee5941,23096,335,text,UTF-8 line scan,0,0
 .github/workflows/verify.yml,2b89c4c3e731813cc0cfe84da130b9461af95ee6,51205,847,text,UTF-8 line scan,0,0
 .gitignore,d5c442dcbebd5b7c998b8d2ee5c70e9e5e879b07,1269,36,text,UTF-8 line scan,0,0
-CHANGELOG.md,ac862cb737e56f4ac8a731bf5fc1ba0832a47c4e,11403,179,text,UTF-8 line scan,0,0
+CHANGELOG.md,6dd7f3213033a22317b417f085751785ab312025,15501,227,text,UTF-8 line scan,0,0
 CODEOWNERS,129c6bb1d0281e927cccbf682144041773f205d3,107,2,text,UTF-8 line scan,0,0
 CODE_OF_CONDUCT.md,944a88fc0f489ca4552e15b9bde05e5a0e58566b,7246,115,text,UTF-8 line scan,0,0
 CONTRIBUTING.md,495575ab358ded42765c6201bcd05f104deddc98,8971,87,text,UTF-8 line scan,0,0
@@ -275,7 +275,7 @@ governance/design-freeze.md,8410ca1e107421905fb881e6822d960b1f8b2ced,11175,103,t
 governance/evidence-retention.md,2c240e817bc18fd0b64b67f72adb4447be66b73d,39920,423,text,UTF-8 line scan,0,0
 governance/external-qualification-plan.md,4d51a9f10291a0779f04dad7362a9fbd98e03b3e,33208,289,text,UTF-8 line scan,0,0
 governance/ipr-policy.md,471c9971a8fc08c15f9a5ac914fe971220d460d7,15203,201,text,UTF-8 line scan,0,0
-governance/maturity-model.md,5a0ed5f568af2baf7fea05266b912f89d7de16ee,17097,125,text,UTF-8 line scan,0,0
+governance/maturity-model.md,f5e11731718176a1f1bcf7d766a8ecbb7ff277c9,18283,125,text,UTF-8 line scan,0,0
 governance/missions/oaif-3.0.0-global-sdv-mission.md,74289bd6175bf75aae566c2349787743204ee100,25646,1012,text,UTF-8 line scan,0,0
 governance/owner-decisions-2026-12-22.md,a793c7b03d8e0fcfd1ce6b1c807d4cd2262174d1,19127,113,text,UTF-8 line scan,0,0
 governance/ownership/acquisition-register.md,6b034bdceb80db321cfc5d9858b2b1e9b298caf5,17707,66,text,UTF-8 line scan,0,0
@@ -300,7 +300,7 @@ governance/relocation/normative-status-ledger-seed.csv,2cb82e9fe3592ed4688a3051b
 governance/relocation/owner-decision-request-F-11-surface-budget.md,209b19c9733ac4a9b80e9aebaada7f9d491dc3c3,7345,108,text,UTF-8 line scan,0,0
 governance/relocation/owner-decision-request-F-4-implementation.md,1b1ae7146b2b9777137876fe9b57527ac3b1665e,8261,116,text,UTF-8 line scan,0,0
 governance/relocation/published-surface-budget-2026-12-23.md,9ac79a7a14d9c5139b4f6e65a3f717de30efec7a,11611,112,text,UTF-8 line scan,0,0
-governance/relocation/release-acceptance-matrix-4.0.0.md,6c8284383ba4469fd2180c8215224bd5fd747abe,28936,199,text,UTF-8 line scan,0,0
+governance/relocation/release-acceptance-matrix-4.0.0.md,ae27975dd21d35445458c26cbecde77ecacc5755,31822,233,text,UTF-8 line scan,0,0
 governance/relocation/release-artifacts.md,c76aae9a67ea61a3e3e77e8c6d391b0302a923b4,14880,173,text,UTF-8 line scan,0,0
 governance/relocation/release-readiness-scaffold.md,43f394c3af1a549e4968054cdc867634f6145549,9539,114,text,UTF-8 line scan,0,0
 governance/relocation/relocation-plan.md,19920c7f1392754eb5ce8ae14562f966cac8866e,21445,269,text,UTF-8 line scan,0,0
@@ -308,7 +308,7 @@ governance/relocation/relocation-register.csv,b21704532feb4fba96df99859d86a9cff7
 governance/relocation/wp-accounting-4.0.0.md,e4c06ca778adc22e1920da4a26f3978f8e335c63,36471,208,text,UTF-8 line scan,0,0
 governance/terminology.md,cbb2bedc407456ac1eef2eba1196d0fde7c84b42,16446,199,text,UTF-8 line scan,0,0
 governance/tool-qualification.md,af8130ce8e35aa8724a1df3c80fc793123854f2e,13007,168,text,UTF-8 line scan,0,0
-governance/verification.md,cf824b6b1882ea2ba9430f5f3cccaea3bbc73088,203126,1055,text,UTF-8 line scan,0,0
+governance/verification.md,9b40d55bc80d7f9cbe50b01e77ed25a68a670f4f,204612,1071,text,UTF-8 line scan,0,0
 grammar/DECISION.md,f5b0fb945ed1999c8bbb66ec198db6499fc86ef6,28514,278,text,UTF-8 line scan,0,0
 grammar/capability-matrix.md,5a3ed12837a4124d789729cce794d99cd87a32b4,26203,202,text,UTF-8 line scan,0,0
 grammar/contract-manifest.schema.json,434e1ee07af25cf012768cef1f26e443acf963dc,25340,601,text,UTF-8 line scan; JSON parse,0,0
