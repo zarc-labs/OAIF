@@ -686,6 +686,48 @@ class CompletionRegisterTests(unittest.TestCase):
                 register.build()
         self.assertIn("claims INTEGRATED while integration is NOT_SATISFIED", str(caught.exception))
 
+    def test_the_register_graph_sees_both_sides_of_the_boundary(self):
+        """The register credits an implementation where it lives, and owner decision G-3 moved the
+        native lane to tools/ on 2026-12-23. A graph rooted only at the package kept walking after the
+        move and reported an empty result, which is the failure shape this method exists to refuse: it
+        cost 188 implementation pointers the day it was written, and no other gate noticed."""
+        paths = register.module_paths()
+        lane = sorted(rel for rel in paths.values() if rel.startswith("tools/"))
+        self.assertTrue(lane, "the import graph names no module outside the shipped package, so a "
+                              "quarantined lane is invisible to the register and every obligation "
+                              "reached through it silently reports nothing")
+        leaves = [rel.rpartition("/")[2] for rel in paths.values()]
+        self.assertEqual(len(leaves), len(set(leaves)),
+                         "one module name exists under both boundary roots, so a graph keyed on the "
+                         "dotted name cannot say which file an import executes")
+        reached = register.package_reach()
+        readers = sorted(rel for rel, mods in reached.items() if "tools/native.py" in mods)
+        self.assertTrue(readers, "no committed test module reaches the quarantined lane, which means "
+                                 "either the native suite left the tree or the graph stopped at oaif/")
+        package_only = [rel for rel in paths.values() if rel.startswith("oaif/")]
+        self.assertTrue(package_only, "the graph no longer names the shipped package at all")
+        # The widening stays bounded, and the bound is measured against the tree rather than against
+        # this function's own filter: every tracked module under either root is creditable, and every
+        # tracked module outside them is not. A graph that credited everything would report a reach it
+        # cannot prove, and a graph that silently dropped one root would report an empty one.
+        graph = set(paths.values())
+        tracked = register.tracked_files()
+        outside = sorted(rel for rel in tracked if rel.endswith(".py") and rel not in graph)
+        self.assertTrue(outside, "positive control failed: every tracked Python file is creditable, so "
+                                 "the two roots name nothing and a third root would go unnoticed")
+        strays = sorted(rel for rel in outside if rel.startswith(("oaif/", "tools/")))
+        self.assertEqual(strays, [], "a module the boundary owns is absent from the graph: " + ", ".join(strays))
+        # The widening has to reach the published artifact, not only the helper that computes it.
+        rows = self.record["rows"]
+        credited = sorted(row["id"] for row in rows
+                          if any(loc.startswith("tools/") for loc in row["implementation_location"]))
+        self.assertTrue(credited, "the published register credits no row with a location in the "
+                                  "quarantined lane, which is exactly what a graph rooted at oaif/ alone "
+                                  "produced on the day owner decision G-3 landed")
+        stale = sorted(row["id"] for row in rows
+                       if any(loc.startswith("oaif/native") for loc in row["implementation_location"]))
+        self.assertEqual(stale, [], "the register points a row at a module the quarantine moved: " + ", ".join(stale))
+
     def test_gate_leaves_documentation_review_unassessed(self):
         """Section 24's review is a person reading code against prose; no checker casts that vote."""
         verdicts = {row["acceptance_gate"]["criteria"]["documentation_matches_implementation"]

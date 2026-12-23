@@ -102,8 +102,10 @@ disposition and SOVD attribution tranches landed, and again on 2026-12-22 when t
 gate landed: the candidate global catalog contains 120
 representative technology targets: 73 executable reference slices (15 wire, 8 restricted model,
 50 native API/ABI) and 47 planned/not-tested targets. 0 catalog entries are fully qualified and
-the completion gate stays BLOCKED. The consolidated suite in this tree is 1055 test methods
-(the figure stood at 1050 until 2026-12-23, when owner decision G-3's native quarantine and the ONNX series
+the completion gate stays BLOCKED. The consolidated suite in this tree is 1056 test methods
+(it stood at 1055 until the register's import graph was widened across the quarantine boundary, when
+`tests/test_completion_register.py` gained the one method that refuses a graph able to see only the
+package; the figure stood at 1050 until 2026-12-23, when owner decision G-3's native quarantine and the ONNX series
 pin added five methods -- three in tests/test_layer_contract.py over the repointed readers, the recursive
 reader and a planted-violation control, one in tests/test_release_gates.py refusing a hardware-dependent
 import that reaches the contract-only lane, and one in tests/test_spec_claims.py agreeing the ONNX series
@@ -122,11 +124,14 @@ fixture methods in collection/test_fixtures/; owner decisions F-2 and F-5 landed
 day and added the two more, one per declared-surface gate, then one more on 2026-12-23 when `tests/test_layout.py` gained the by-path import leg that the collection harness's invocation needed), counted by the same rule `tests/test_spec_claims.py` gates this sentence with -- the pattern `\\s*def\\s+(test_[A-Za-z0-9_]+)\\s*()`
 applied per line, so a method-level definition counts and a mention inside a comment or a sample string
 does not. Stated because the two figures differ: summing `grep -c "def test_" tests/test_*.py` over the
-same 80 modules returns 1054 -- six of those lines are the phrase inside a docstring, comment or
+same 80 modules returns 1062 -- six of those lines are the phrase inside a docstring, comment or
 failure message, in `tests/test_capability_matrix.py`, `tests/test_evidence_classes.py`,
-`tests/test_spec_claims.py` and `tests/test_traceability.py` -- and 1048 is what `python -m unittest discover -s tests` collects, which is the
-figure a hosted run prints -- so the
-figure moves with the suite instead of drifting from it. One more landed on 2026-12-23 for review
+`tests/test_spec_claims.py` and `tests/test_traceability.py` -- and 1048 is what `python -m unittest discover -s tests` printed at the settled verdict this
+record carries (run 51324842402 at revision 3ad02586), which is the figure a hosted run reports.
+It is quoted dated, not as this tree's count: the runner census and the definition census above
+count the same rule at two different revisions, and a figure that decays is published against the
+revision that measured it. Re-running the suite is what the remote consolidated verdict does, so
+the figure moves with the suite instead of drifting from it. One more landed on 2026-12-23 for review
 finding RC-098: `test_fi_cited_verdict_records_a_green_conclusion_in_its_ledger_row` in
 `tests/test_freeze_integrity.py` refuses a freeze record whose cited verdict settled `failure`,
 because the field is named for what last *settled* and every other assertion in that module holds

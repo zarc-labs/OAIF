@@ -391,10 +391,18 @@ def defined_tests(sources: dict | None = None) -> dict:
     return owner
 
 
-IMPORT_ABS = re.compile(r"^(?:from|import)\s+(oaif(?:\.[A-Za-z_]\w*)*)", re.M)
-IMPORT_FROM = re.compile(r"^from\s+(oaif(?:\.[A-Za-z_]\w*)*)\s+import\s+([^\n(#]+)", re.M)
-# ``from . import x`` and ``from .mod import x`` inside the package: one leading dot is the
-# package itself, so only one-dot forms are followed. Two dots leave ``oaif/``, where the register
+# Owner decision G-3 (2026-12-23) quarantined the native lane to ``tools/``, and a graph that could
+# not cross that boundary lost 188 implementation pointers on the day of the move: 28 rows lost the
+# umbrella module, 85 lost the pins record, and every package module reached THROUGH the lane went
+# with them. Both roots are one graph here. Nothing about the shipped surface changes -- the package
+# declaration in pyproject.toml names ``oaif`` alone, so tools/ ships in no distribution and is
+# credited here as a location in the tree, not as a module that installs.
+IMPORT_ROOT = r"(?:oaif|tools)"
+IMPORT_ABS = re.compile(rf"^(?:from|import)\s+({IMPORT_ROOT}(?:\.[A-Za-z_]\w*)*)", re.M)
+IMPORT_FROM = re.compile(rf"^from\s+({IMPORT_ROOT}(?:\.[A-Za-z_]\w*)*)\s+import\s+([^\n(#]+)", re.M)
+# ``from . import x`` and ``from .mod import x``: one leading dot is the importing module's own
+# package, which is ``oaif`` for the shipped side and the implicit ``tools`` namespace on the
+# quarantined lane, so only one-dot forms are followed. Two dots leave both roots, where the register
 # has no module to credit.
 IMPORT_REL = re.compile(r"^from\s+\.([A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*)?\s+import\s+([^\n(#]+)", re.M)
 
@@ -404,7 +412,8 @@ def imported_names(text: str, own_module: str | None) -> set:
 
     A ``from`` line is credited both to the module named and to each name imported from it, because
     ``from oaif import models`` executes ``oaif/models.py``. Relative forms are resolved against the
-    importing module's package, which for this repository is always ``oaif`` itself.
+    importing module's own package, which is ``oaif`` inside the shipped tree and ``tools`` on the
+    lane the quarantine moved out of it.
     """
     found = set(IMPORT_ABS.findall(text))
     for parent, names in IMPORT_FROM.findall(text):
@@ -426,10 +435,17 @@ def imported_names(text: str, own_module: str | None) -> set:
 
 
 def module_paths() -> dict:
-    """Dotted module name -> tracked path, for everything importable inside the package."""
+    """Dotted module name -> tracked path, for both roots of the boundary.
+
+    ``oaif/`` is the shipped package; ``tools/`` is where owner decision G-3 put the quarantined lane.
+    The graph lists both because a register that lists only the package credits an obligation with no
+    implementation the moment its code sits beside the contract instead of inside it, which is the
+    shape the quarantine was meant to produce. A name is unique across the two roots, and
+    ``tests/test_completion_register.py`` refuses it if that ever stops being true.
+    """
     paths = {}
     for rel in tracked_files():
-        if not rel.startswith("oaif/") or not rel.endswith(".py"):
+        if not rel.endswith(".py") or not (rel.startswith("oaif/") or rel.startswith("tools/")):
             continue
         dotted = rel[: -len(".py")].replace("/", ".")
         paths[dotted] = rel
@@ -439,7 +455,7 @@ def module_paths() -> dict:
 
 
 def package_reach(sources: dict | None = None) -> dict:
-    """Each committed test module -> the shipped ``oaif`` modules its imports execute transitively.
+    """Each committed test module -> the ``oaif`` and quarantined-lane modules its imports execute.
 
     Section 21 asks whether integration is established, and a figure copied from the register's own
     integration column cannot answer that: it would only repeat whatever was last claimed. Following
@@ -454,10 +470,17 @@ def package_reach(sources: dict | None = None) -> dict:
     one pass over the graph, and both caches live inside this call, so they are scoped to one build
     by construction and nothing about a previous build can answer for this one. The value returned is
     the same mapping, in the same order, computed from the same bytes.
+
+    Dated 2026-12-23, one edit later: that last sentence held for the caching refactor alone and stops
+    holding for the root widening above. A mapping produced now differs from one produced at the base of
+    the quarantine wherever a test reached the package through the native lane, and it must: the lane is
+    where that code lives, and the graph that cannot name it reports the obligation behind it as
+    reaching nothing. Measured on this tree, the widening is what puts ``tools/native.py`` into the
+    reach of the fourteen native test modules and restores the package modules the move took with it.
     """
     sources = test_sources() if sources is None else sources
     paths = module_paths()
-    shipped = set(paths.values())
+    creditable = set(paths.values())
     imports: dict[str, set] = {}
     reached: dict[str, set] = {}
 
@@ -466,7 +489,7 @@ def package_reach(sources: dict | None = None) -> dict:
         found = imports.get(rel)
         if found is None:
             text = sources.get(rel) or (data_path(rel).read_text(encoding="utf-8")
-                                        if rel in shipped else "")
+                                        if rel in creditable else "")
             found = imported_names(text, rel[: -len(".py")].replace("/", "."))
             imports[rel] = found
         return found
