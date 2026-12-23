@@ -26,14 +26,22 @@ and ``tests/test_cli_surface.py`` resolves bare imports across ``tests/*.py``, s
 reaches nothing beyond ``requirements.txt`` by importing it.
 """
 from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parent.parent
+
+# `collection-4.0.0/run_checks.py` loads the folded suites by script path, which puts `tests/` rather
+# than the repository root on ``sys.path[0]``, so a module-scope ``import oaif`` here would fail under
+# that harness while succeeding under ``unittest discover``. The root is inserted rather than assumed;
+# under discovery the statement is a no-op because the root is already on the path.
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 import oaif
 
 # The one version read in this file. Every token below interpolates it, and no string here spells a
 # release number, which is what the second-authority census in tests/ is written to keep true.
 GRAMMAR = oaif.GRAMMAR_IDENTITY
-
-ROOT = Path(__file__).resolve().parent.parent
 
 # Paths inside the checkout, named for the release the lane demonstrates.
 COLLECTION_DIR = ROOT / f"collection-{GRAMMAR}"

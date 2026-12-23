@@ -7,6 +7,7 @@ collection tree, so its path anchor names that tree rather than its own director
 """
 from __future__ import annotations
 
+import ast
 import json
 from pathlib import Path
 import sys
@@ -127,6 +128,42 @@ class LayoutTests(unittest.TestCase):
                          "the dialect CLI refused to report its version: "
                          + (result.stderr or "")[-400:])
         self.assertEqual(result.stdout.strip(), FORMAT)
+
+    def test_harness_selected_suites_run_by_path(self):
+        """Every suite the collection harness invokes by path must load that way.
+
+        `collection-4.0.0/run_checks.py` spawns each suite as `python <path>`, which puts `tests/` on
+        ``sys.path[0]`` instead of the repository root, while `unittest discover` puts the root there.
+        A module-scope package import that only satisfies the second passes the consolidated job and
+        fails the collection workflow -- which is scoped to the `4.0.0` branch, so it is not among the
+        required checks. That is how owner decision F-6's fold broke it on 2026-12-23. Reading the
+        harness's own check table rather than keeping a list here means a suite added to the harness is
+        covered by this leg automatically, and running it where the harness runs it moves the failure
+        into the required job.
+        """
+        source = (ROOT / "collection-4.0.0" / "run_checks.py").read_text(encoding="utf-8")
+        tree = ast.parse(source)
+        selected = None
+        for node in tree.body:
+            if isinstance(node, ast.Assign) and any(
+                    isinstance(t, ast.Name) and t.id == "CHECKS" for t in node.targets):
+                selected = [e for e in node.value.elts
+                            if isinstance(e, ast.Tuple) and len(e.elts) > 1
+                            and isinstance(e.elts[1], ast.Constant)
+                            and str(e.elts[1].value).startswith("tests/")]
+        self.assertTrue(selected, "the harness no longer names a suite under the discovery root, so "
+                        "this leg measures nothing; owner decision F-6 folded five of them there")
+        probe = ROOT / "tests" / "path_import_probe.py"
+        for entry in selected:
+            relative = entry.elts[1].value
+            with self.subTest(suite=relative):
+                self.assertTrue((ROOT / relative).is_file(),
+                                f"the harness invokes {relative}, which is not in the tree")
+                result = run_bounded([sys.executable, "-B", str(probe), str(ROOT / relative)],
+                                     capture_output=True, text=True, cwd=str(ROOT))
+                self.assertEqual(result.returncode, 0,
+                                 f"{relative} cannot be imported the way the harness reaches it "
+                                 f"(exit {result.returncode}): " + (result.stderr or "")[-600:])
 
 
 if __name__ == "__main__":
