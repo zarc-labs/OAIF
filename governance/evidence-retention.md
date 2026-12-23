@@ -64,9 +64,9 @@ verdict are the ones committed. The freeze record `governance/baseline-4.0.0.jso
 
 | Freeze field | Value |
 | --- | --- |
-| `last_settled_verdict_run` | 51235381820 |
-| `last_settled_verdict_tests` | 1006 |
-| `last_settled_verdict_revision` | 5d003f6258cebd6694c7467496e52210965c7e99 |
+| `last_settled_verdict_run` | 51241348220 |
+| `last_settled_verdict_tests` | 1008 |
+| `last_settled_verdict_revision` | 7f3c9ff6eaf08198f46935c2b05c7613f5269b58 |
 
 plus its `counts` block, and one row per tracked artifact of the frozen revision giving path, byte
 size and SHA-256 -- rows that include `.github/workflows/verify.yml` itself and this record, so the
@@ -195,6 +195,23 @@ is CRLF while `.gitattributes` declares `eol=lf`, the forty collection blobs thi
 `verdict_revision_relation` stays `STRICT_ANCESTOR_OF_FROZEN_REVISION`, because a manifest cannot cite a verdict
 at its own tip. Nothing about the older cited runs is re-measured here, and each older value above is kept as a
 dated paragraph rather than rewritten.
+
+Moved a third time on 2026-12-23 by the re-pin over the review's second fix wave: until that re-pin the three
+cells above read `last_settled_verdict_run` 51235381820, `last_settled_verdict_tests` 1006 and the revision
+`5d003f6258cebd6694c7467496e52210965c7e99`, the first verdict to settle on the release branch and a strict
+ancestor of these bytes. The citation now names run 51241348220 at `7f3c9ff6eaf08198f46935c2b05c7613f5269b58`,
+dispatched by the push that returned the forty collection blobs to LF and carried the RC-037 edition
+reconciliation and the RC-018/RC-082 censuses: its one job `158278301045` reports `Ran 1008 tests in 271.404s`
+then `OK`, with no `FAIL: ` line, no `ERROR: ` line and no `##[error]` line in its retained log, and steps
+13-20 all recorded `success`, so the frozen-inventory check, the build, the reproducibility measurement and
+the evidence assembly ran inside the attested lineage. The table's count is again that run's own measurement,
+not this tree's census: the tree this record freezes now derives **1,009** methods, the extra one being RC-035's
+`test_layer_table_defines_every_layer_the_inventory_uses`. That gate has not been executed by any hosted verdict
+-- it is attested by its local run and by the refusal its tampered witness produces -- so this citation names a
+settled verdict that does not yet contain one of the tests the manifest pins. The next settlement at this tip is
+what closes that gap, and until then `verdict_at_source_revision` stays `false` with
+`verdict_revision_relation` `STRICT_ANCESTOR_OF_FROZEN_REVISION`, which is the honest state of a manifest that
+cannot cite a verdict at its own tip.
 
 ## What is NOT retained
 
