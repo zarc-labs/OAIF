@@ -31,6 +31,8 @@ ledger of the pass.
 | this branch's tip before the pass | no record builds | 11,618,475 B of citation closure over 614 files and 7,478 rows; the record walk hits 70,655 nodes | refused twice |
 | this branch's tip after the pass, this request and the budget record held aside | 369 | 6,516,779 | 194,107 B |
 | this branch's tip as committed, including both records | 371 | 6,536,582 | **174,304 B** |
+| the same tree after the two verification-ledger rows this settlement required, measured before the rows added to these two records in the same commit | 371 | 6,540,332 | **170,554 B** |
+| the same tree after the two `governance/verification.md` ledger rows this settlement required, these two records held aside | 371 | 6,540,332 | **170,554 B** |
 
 The pass shed 5,508,414 B of citation closure in nine classes, of which the last three were the ones
 that stopped costing nothing: the research derivation class (21 files, 427,814 B), the crosswalk's
