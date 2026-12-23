@@ -25,7 +25,7 @@ This package is not speculative; the twin surface exists in the corpus and is th
 | Profile binding | `simulation` profile requires facets `simulation` + `timing`; `profiles` enum has 19 values | `schemas/profiles.json` |
 | Worked instantiation | `examples/simulator.yaml`: `profiles: [simulation, asynchronous, stateful]`, `facets.simulation = {time_mode: virtual, seed: "123", replay: deterministic_required, scenario_ref: "synthetic:bench"}`, `facets.timing.clock.kind = simulation` | example, `id: org.example.simulation_job` |
 | Refusal-side instantiation | `tck/fixtures/TCK-TIME_DOMAINS/pass/contract.json` carries `resource`+`simulation`+`timing` with `profiles: [realtime]`; the paired refusal fixture flips the clock kind only | `tck/fixtures/TCK-TIME_DOMAINS/` |
-| Native OpenX slices | 2 of the 50 `NATIVE_SLICES` entries at `oaif/native.py:998`: `osi_sensor_view_u32`, `openscenario_u32` | described at `oaif/profile_registry.py:137-138` |
+| Native OpenX slices | 2 of the 50 `NATIVE_SLICES` entries at tools/native.py:998: `osi_sensor_view_u32`, `openscenario_u32` | described at `oaif/profile_registry.py:137-138` |
 | OpenX trace families | `OSI` on 16 contracts, `OPENDRIVE` on 15, `OPENSCENARIO` on 13, `FMI` on 6; `OpenODD` named in 2 contract descriptions | trace `standards_families` |
 | Coverage of the quantitative fields a twin argument needs | `unit` 62/869 (7.1 %), `range` 66/869 (7.6 %), `max_items` 13/869 (1.5 %), no member-level cardinality field | recomputed from the 25 contracts |
 
@@ -33,7 +33,7 @@ The two native slices are worth quoting exactly, because they define how far the
 own words — `oaif/profile_registry.py:138` describes `openscenario_u32` as *"ASAM OpenSCENARIO 1.x
 scenario and its paired OpenDRIVE road authored through the pinned model, schema-validated and re-parsed
 with the observation carried as a document parameter"*, and the module docstrings at
-`oaif/native_scenario.py:1-6` and `oaif/native_osi.py:1-6` add: *"A pass here is a
+tools/native_scenario.py:1-6 and tools/native_osi.py:1-6 add: *"A pass here is a
 reference-implementation observation made on the host. It is not an independent, interoperability,
 hardware or approval claim."* Verifiability of a twin run therefore begins with what an author declares
 about the run, and ends there.

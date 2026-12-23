@@ -142,6 +142,13 @@ run the verifier, and the generators are the orchestrator's last commit.
   this lane's added method makes is 1051, and the same sentence's 80-module grep figure moves from 1054
   to 1055. tests/test_spec_claims.py:710 refuses the disagreement. No committed generator writes that
   section, so it is re-published in the same fold that re-runs the registers.
+  Measured at the merged tip instead, by the rule that gate uses (one def test_ per match over the
+  80 top-level tests/test_*.py files): the fold publishes **1055**, not 1051. The lane counted only its own
+  addition; between the snapshot's d3a2be1 and the merged branch five methods arrived — three in
+  tests/test_layer_contract.py from the repointed reader guards, one in tests/test_release_gates.py refusing
+  a hardware-dependent import on the contract-only lane, and this lane's ONNX leaf in tests/test_spec_claims.py.
+  The dated chain in that sentence carries all five, and the claim pattern is asserted unique in its section,
+  so the figure appears once.
 - The digest-index gate at tests/test_digest_index.py is reported in the quarantine commit as already red
   before any move existed, which makes it pre-existing at the base of this wave rather than derived-record
   staleness. It is re-pinned by python -m oaif digest-index, the form the consolidated job runs at

@@ -162,7 +162,7 @@ Rationale, each limb anchored in a committed fact:
    `specification/architecture.md:208-212` ("Resource and liveness non-claims"), which states
    *"Bounded execution: no claim is made"* and *"Liveness: delegated, not provided"*.
 2. **The runtime that would give the words meaning is outside this package.** `governance/contract-only-scope.md:28`
-   places `oaif/native*.py` and tests/peers/ *"outside the contract-only lane"*, and `:41` states the
+   places tools/native* and tests/peers/ *"outside the contract-only lane"*, and `:41` states the
    strict whole-repository boundary is *"not yet satisfied"`. Actuation, policy enforcement and
    credential handling are ZARC runtime concerns under §5 of the target architecture.
 3. **Existing declarations are self-attested and unassessed.** All 120 `bindings/catalog.json` entries

@@ -190,7 +190,7 @@ scope silently applied to a sentence that said "the tree", and the 0-hit claim d
 added the grammar.
 
 The accurate statement now is: **a grammar notation exists, and one record grammar is authoritative while
-the notation is not**. Owner decision G-1 of 2026-12-23 made `collection-4.0.0/dialect4/schema.json` the
+the notation is not**. Owner decision G-1 of 2026-12-23 made `collection/dialect4/schema.json` the
 normative record grammar, so the sentence this section carried — that no grammar is authoritative — is
 false of this revision. The notation in `grammar/ebnf.txt` still states its own status as non-authoritative
 and tags every production with the dialect it describes, so the gap this section keeps is the one a reader
@@ -204,7 +204,7 @@ schemas disagreeing without a winner is likewise superseded — §9 carries the 
 ## 9. Two schemas both claim the format token, and no record satisfies both
 
 **Closed on the first limb, 2026-12-23, by owner decision G-1; the second limb stands and is now intended.**
-`governance/owner-decisions-2026-12-23.md` splits the bare tokens: `collection-4.0.0/dialect4/schema.json` is
+`governance/owner-decisions-2026-12-23.md` splits the bare tokens: `collection/dialect4/schema.json` is
 the sole claimant to `oaif/4.0.0` and the normative record grammar, and `schemas/interface.schema.json` now
 declares `oaif/3.0.0` -- the identity its own 25-record corpus already carried -- as a compatibility
 grammar. Two schemas no longer claim one token. What remains true, and is now the point rather than the
@@ -224,9 +224,11 @@ No record conforms to both grammars, and the reason is narrower than the two lis
 closes itself with `additionalProperties: false` while requiring a member the other document never
 declares — `identity` on one side, `id` on the other — so a conformant record of either dialect is
 refused by the other on the unknown-member rule alone. The reference checker never reaches that
-contradiction today: `oaif/contract.py:560` takes the schema *file name* from its caller, and no file
-under oaif/ names `collection-4.0.0/dialect4/schema.json` at all (`grep -rn dialect4 oaif/*.py`
-returns nothing), so the collision is latent in the published grammar rather than observable in a
+contradiction today: `oaif/contract.py:560` takes the schema *file name* from its caller, and no module
+under oaif/ passes either schema file to it. Corrected 2026-12-23: the grep this section offered as proof
+(`grep -rn dialect4 oaif/*.py` returned nothing at the revision it measured) now returns one row -- a
+comment at `oaif/__init__.py:32` quoting the token the schema declares, not a call site -- so the proof is
+the call-site census rather than that grep. The collision is latent in the published grammar rather than observable in a
 validation run. It becomes observable as soon as a document routed by the token exists.
 `tests/test_artifact_classes.py` pins the pair and its one shared member
 (`test_identity_token_has_exactly_the_declared_claimants`), the exclusion
@@ -250,7 +252,7 @@ independent dialect and repository-root format are not yet a unified normative g
 Until a winner is named, a conformance claim about "the" schema is ambiguous, and a claim that a
 third-party implementation conforms to OAIF 4.0.0 cannot be scored without first asking which
 authority the scorer used. That sentence was true of the baseline and is not true of this revision:
-`specification/core.md:5` now names `collection-4.0.0/dialect4/schema.json` as the one normative record
+`specification/core.md:5` now names `collection/dialect4/schema.json` as the one normative record
 grammar, `governance/authority-model.md` §2.5 gives the interface grammar its `compatibility` standing, and
 both carry the G-1 citation, so a conformance claim about "the" schema has one referent and a scorer of a
 4.0.0 record is scored against that grammar by definition. What the decision does *not* remove is the
@@ -395,10 +397,10 @@ assumes one canonical implementation will be wrong about one of them.
 
 ## 17. A vendor token inside the contract that declares itself vendor-neutral
 
-`collection-4.0.0/dialect4/engineering-contract.json` carries `ZarcIssueReference` with pattern
+`collection/dialect4/engineering-contract.json` carries `ZarcIssueReference` with pattern
 `^ZARC-[A-Z0-9-]+$` at `:146`, and a `$id` pattern `^zarc\.[a-z-]+/…` around `:191-195` and `:376-379`,
 inside the declaration that presents itself as vendor-neutral. The file is generated
-(`collection-4.0.0/dialect4/**` is produced by `generate_collection.py --check`), so the fix belongs in
+(`collection/dialect4/**` is produced by `generate_collection.py --check`), so the fix belongs in
 its generator, not in the bytes.
 
 ## 18. What is not a limitation, stated to prevent the opposite mistake

@@ -24,7 +24,7 @@ Each row below is a category OAIF declines to be, with the artifact that records
 | a vehicle application | `governance/contract-only-scope.md:10` assigns execution and measurement to external implementation |
 | a device driver or a hardware-control implementation | `governance/contract-only-scope.md:16` — "Hardware, drivers and execution engines: No implementation dependency" |
 | a HAL realization | `governance/contract-only-scope.md:11` splits "declarative mapping and portable example vectors" from "native integration and platform-specific transport" |
-| a simulation engine or a digital-twin platform | `governance/contract-only-scope.md:13` assigns simulation and physical behaviour to "ZARC-Studio or another external laboratory"; `collection-4.0.0/dialect4/README.md:47` — "OAIF defines interfaces and contracts; it does not implement a simulator, vehicle runtime, or device control." |
+| a simulation engine or a digital-twin platform | `governance/contract-only-scope.md:13` assigns simulation and physical behaviour to "ZARC-Studio or another external laboratory"; `collection/dialect4/README.md:47` — "OAIF defines interfaces and contracts; it does not implement a simulator, vehicle runtime, or device control." |
 | a cloud service | `governance/contract-only-scope.md:14`; a contract may describe a cloud event without hosting one |
 | a discovery protocol or an auto-deploying tool | `README.md:16`: the tool "deliberately does not advertise discovery" because the candidate "defines binding review records, not a discovery wire protocol or automatic runtime deployment tool" |
 | a permission, an authorization or an access grant | `specification/core.md:77` — "Allowed access does not imply authorization"; `specification/core.md:85` — "A valid contract has no automatic right to access a system" |
@@ -49,7 +49,7 @@ cross-repository ownership register is a separate artifact.
   scenario execution, model-in-the-loop and hardware-in-the-loop behaviour are its responsibility. The
   ordinary engineering document schemas OAIF maps identifier syntax against live in the ZARC and
   ZARC-Studio repositories, outside this one — `governance/contract-only-scope.md:39` says so explicitly
-  about `collection-4.0.0/generate_engineering.py`, which "is **not** part of the portable lane".
+  about `collection/generate_engineering.py`, which "is **not** part of the portable lane".
 - **OAIF owns the declaration.** Interface identity, types, units, semantics and constraints are specified
   and validated here (`governance/contract-only-scope.md:9`); nothing below that line is implemented here.
 

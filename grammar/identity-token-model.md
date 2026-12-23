@@ -258,6 +258,17 @@ declare `oaif/4.0.0` with disjoint required sets and CI stays green. Assertion t
 `OAIF2-*` row:
 `assertNoDuplicateFormatConst(SCHEMA_DIRS + [COLLECTION_DIALECT4])`.
 
+Dated 2026-12-23, closed: the standing above no longer describes the tree. Owner decision G-1 widened the
+gate — the method now named tests/test_artifact_classes.py:480
+(test_spec_named_dialects_have_a_schema_and_a_validator) walks a declared GRAMMAR_AUTHORITY table whose
+normative row names collection/dialect4/schema.json and its validator collection/dialect4/check_contracts.py,
+both composed in tests/collection_lane.py:62 from the literal directory owner decision G-2 settled on. The
+negative proof quoted above is stale in its own form: dialect4 now appears in many tests/ modules, so the
+grep it offered would return rows. What survives of the observation is narrower and still true —
+schema_dialects() at tests/test_artifact_classes.py:70 globs only the published schema tree, so the
+collection grammar enters the gate by declaration rather than by census, and a new grammar with no row in
+that table is refused by the direction of the check that names a dialect no row owns.
+
 Correction, 2026-12-23. This section's premise and its proposed scope are both superseded, and the verified
 negative above is the part that changed. `tests/test_artifact_classes.py` does know the collection tree: the
 identity census walks `Path(".").rglob("*.json")` over the working tree, skipping dot-directories, so

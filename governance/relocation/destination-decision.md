@@ -57,7 +57,9 @@ tools/ is chosen because it is the only destination that satisfies all four bind
 3. **It already holds the lane.** `tools/native_headers.py` (139 lines) is the lane's fetch helper, and
    `governance/contract-only-scope.md:33` already places tools/ outside the contract-only lane:
    "Single repository-local helper (`tools/native_headers.py`), outside the contract-only lane and outside
-   the portable check." The boundary line exists; this move stops putting 7,100 lines on the wrong side
+   the portable check." (Quoted as that row read when this was decided; owner decision G-3 rewrote the row's
+   wording the day the move landed, and its placement of tools/ outside the lane is unchanged.) The boundary
+   line exists; this move stops putting 7,100 lines on the wrong side
    of it.
 4. **No new top-level directory.** `SHARED-WAVE2.md` forbids lanes from creating one. tools/ exists.
 
@@ -66,6 +68,15 @@ One naming cost is stated rather than hidden: `architecture-02-target.md:45` des
 that line, so the wave-3 commit must amend that sentence in the same change, or the owner must pick a
 5- or 6-character root with more honest semantics (there is no such candidate in the current tree that is
 neither a `DATA_DIRS` member nor already owned by another lane).
+
+Dated 2026-12-23, at the tip the move landed on: the sentence this paragraph requires amended has no site
+in this repository. architecture-02-target.md is not tracked (git ls-files "*architecture-02*" returns 0
+rows) and has no history at all (git log --oneline --all -- "*architecture-02*" returns 0 rows), so the
+naming cost booked here could not be paid where it was booked. The live directory-role assertions about
+tools/ are the rows in governance/contract-only-scope.md corrected by owner decision G-3 the same day, and
+specification/architecture.md carries no sentence calling tools/ hardware-independent — it calls the
+foundations hardware-neutral at line 11, which is a claim about the contract and survives the move
+unchanged. No file in this tree now states that tools/ is hardware-independent.
 
 ### The cost this destination pays: verification reach drops to zero out of tree
 
@@ -104,6 +115,14 @@ quietly outside the reference-tool census". That trade is the owner's to make, n
   tracked file (`assertEqual(holders, ["oaif/native_pins.py"])`, message: "one record is the point of this
   gate"). Single-holder, in-package, forever — unless the owner decides to move the record into
   `oaif/profile_registry.py` and retire the archived readers.
+  Dated 2026-12-23, after the move landed: this bullet's premise did not survive owner decision G-3.
+  tools/native_pins.py is tracked and oaif/native_pins.py is not, so the module moved with its family. It
+  could move because the module-scope edge named above was cut first, not after: oaif/profile_registry.py
+  keeps its own ONNXRUNTIME_SDK_SERIES leaf and no longer imports the pins module, and the single-holder
+  gate above was retargeted in the same wave — tests/test_native_bindings.py:660 now reads
+  assertEqual(holders, ["tools/native_pins.py"]) — with the leaf pinned against both holders by
+  test_onnx_runtime_series_leaf_agrees_with_both_holders in tests/test_spec_claims.py. "In-package,
+  forever" was the plan's wording and is not the tree's.
 - **`tests/peers/observation.mjs` stays.** `tests/test_status.py:527-533` requires it to be *served* and
   requires the served set to equal the tracked set. Its move is a Pages publication change.
 - **The 14 `tests/test_native*.py` modules stay.** They are cited 123 times in the register (only 4 more

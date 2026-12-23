@@ -78,7 +78,7 @@ every derived identity site to survive it character for character.
    artifact still speaking the old dialect. Measured at the baseline revision `b2e702d79866ad94709fb7c55e52c2c57d22b25c`
    that surface is 373 occurrences across 199 files, of which the generator-reachable part is the SDK
    trees (`python -m oaif.sdk build`), the dialect-four projection
-   (`python collection-4.0.0/dialect4/generate_collection.py`) and the
+   (`python collection/dialect4/generate_collection.py`) and the
    governance records (`python -m oaif register-build`, `python -m oaif baseline-build`); the remainder
    is hand-authored in tck/, examples/, schemas/, conformance/, extensions/ and specification/.
 

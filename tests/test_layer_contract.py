@@ -42,7 +42,10 @@ LAYERS = (
     # L5: models, payload envelope and status site.
     ("models", "payload", "status"),
     # L6: artefacts, the surviving vendor adapter, qualification and register. The nineteen native
-    # protocol sub-modules this layer used to carry are quarantined in tools/ as of 2026-12-23.
+    # protocol sub-modules this layer used to carry are quarantined in tools/ as of 2026-12-23. Nineteen
+    # is 21 moved modules less native.py and native_pins.py, and this layer censused seventeen of them:
+    # native_ceremony.py sat at L5 and native_evidence.py at L1, while native.py itself sat at L7 and
+    # native_pins.py at L0.
     ("artifacts", "dds_types", "qualification", "register"),
     # L7: interoperability and the TCK case validator. The native umbrella module moved out.
     ("interop", "tck"),

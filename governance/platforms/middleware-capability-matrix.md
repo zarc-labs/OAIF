@@ -19,9 +19,9 @@ In-repo sources, with the command that re-derives each count:
 | Source | What it supplies |
 | --- | --- |
 | `bindings/catalog.json` — 120 entries under `root.entries` | the middleware rows that exist, their `state`, `evidence_basis`, `scope` and `qualification` |
-| `oaif/native.py:998` `NATIVE_SLICES` — 50 entries | which middleware has executable code in this repository |
-| `oaif/native_middleware.py` (235 lines) | what the Zenoh, OPC UA, AMQP 1.0 and SOME/IP slices actually assert |
-| `oaif/native.py:260` `dds_rtps_u32`, `oaif/dds_types.py` | what the DDS slice actually asserts |
+| tools/native.py:998 `NATIVE_SLICES` — 50 entries | which middleware has executable code in this repository |
+| tools/native_middleware.py (235 lines, unchanged by the move) | what the Zenoh, OPC UA, AMQP 1.0 and SOME/IP slices actually assert |
+| tools/native.py:260 `dds_rtps_u32`, `oaif/dds_types.py` (the package survivor of owner decision G-3) | what the DDS slice actually asserts |
 | `schemas/interface.schema.json:698` `$defs/facets` (14 limbs, `:701`–`:1399`) | the only place OAIF declares QoS-like obligations |
 | `governance/capability-matrix.json` `CAP-*` rows, all with `status: null` for coverage claims | what the reference tool rules versus what it measures |
 | `governance/architecture-coverage.json` — 29 classes, `status: CANDIDATE_DESIGN_ONLY` | the zonal and edge topology vocabulary (§5 and `zonal-mapping-guide.md`) |
@@ -29,7 +29,7 @@ In-repo sources, with the command that re-derives each count:
 
 ```sh
 python -c "import json,collections;d=json.load(open('bindings/catalog.json',encoding='utf-8'));e=d['entries'];print(len(e),collections.Counter(x['evidence_basis'] for x in e),collections.Counter(x['qualification_state'] for x in e))"
-python -c "import ast,pathlib;t=ast.parse(pathlib.Path('oaif/native.py').read_text(encoding='utf-8'));print(len([n for n in ast.walk(t) if isinstance(n,ast.Assign) and getattr(n.targets[0],'id','')=='NATIVE_SLICES'][0].value.keys))"
+python -c "import ast,pathlib;t=ast.parse(pathlib.Path('tools/native.py').read_text(encoding='utf-8'));print(len([n for n in ast.walk(t) if isinstance(n,ast.Assign) and getattr(n.targets[0],'id','')=='NATIVE_SLICES'][0].value.keys))"
 ```
 
 Measured at this baseline: 120 entries; `evidence_basis` = `HOST_BINDING_ONLY` **70** /
@@ -66,7 +66,7 @@ show for that interaction on that middleware*, never as capability.
 | Middleware | Catalog anchor | Slice | property | event | stream | operation | Request/Reply | Notes on the ceiling |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Eclipse Zenoh | `bindings/catalog.json:823` | `zenoh_keyexpr_u32` | E2 | E2 | E0 | E0 | E0 | key-expression put taken by a declared subscriber; `scope` states "no clustering, query, attachment, QoS or interest semantics" |
-| OMG DDS (Cyclone DDS) | `bindings/catalog.json:789` | `dds_rtps_u32` | E2 | E2 | E0 | E0 | E0 | one typed `uint32` sample, `oaif/native.py:260`; `scope` states "no QoS policy, partition, discovery or RTPS wire-format inspection" |
+| OMG DDS (Cyclone DDS) | `bindings/catalog.json:789` | `dds_rtps_u32` | E2 | E2 | E0 | E0 | E0 | one typed `uint32` sample, tools/native.py:260; `scope` states "no QoS policy, partition, discovery or RTPS wire-format inspection" |
 | OMG DDS (Fast DDS) | **no row exists** | none | E0 | E0 | E0 | E0 | E0 | `NOT_OBTAINED` — a probe of `bindings/catalog.json` for `fast`/`fastrtps` returns 0 hits; the DDS row's `qualification` asks for "a second vendor stack", which Fast DDS would be |
 | AUTOSAR SOME/IP | `bindings/catalog.json:195` (`AUTOSAR-FO`) | `someip_message_u32` | E2 | E2 | E0 | E0 | E1 | a REQUEST-shaped message (`msg_type=0`) encoded and dissected; `scope` states "no socket, service-offer, find, subscribe or event lifecycle, interface serialization, routing manager, transport binding or target ECU" |
 | Franca IDL / CommonAPI (CAPI) | `bindings/catalog.json:334` | `franca_idl_u32` | E2 | E0 | E0 | E2 | E2 | parse-and-read-back of a FIDL source only; `scope` states "No CommonAPI runtime, no generated binding, no SOME/IP or D-Bus transport" |
@@ -100,7 +100,7 @@ or overload outcome" and disposition `RECORDED_REFINE_EXISTING[PHYSICAL_HARDWARE
 
 **Priority handling.** There is **no priority carrier in OAIF at all**. A grep of the whole facet
 grammar for `priority` returns no field; the only `priority` in the package is the J1939 frame parameter at
-`oaif/native_bus.py:187`. The nearest thing to a priority code point is the `tsn_8021q_frame_u32` slice,
+tools/native_bus.py:187. The nearest thing to a priority code point is the `tsn_8021q_frame_u32` slice,
 whose own `scope` (`bindings/catalog.json:613`) states the pinned model "offers no layer and no field for
 802.1Qav, 802.1Qcb, 802.1Qcg, 802.1Qci, 802.1Qbu or 802.1Qat, so there is no queue, selection window,
 gating, reservation, preemption or replication structure here, only the priority code point those standards
@@ -141,7 +141,7 @@ python -c "import json;d=json.load(open('collection/contracts/vehicle_semantics_
 
 | Construct | Declared by | SOME/IP target | DDS target | Zenoh target | Disposition | Disclosed loss |
 | --- | --- | --- | --- | --- | --- | --- |
-| `uint32` (observation value) | scalar | payload octets, big-endian | `uint32` IDL field | payload `struct.pack("<I")` | EXACT (E2) | octet order differs: the SOME/IP leg is big-endian (`oaif/native_middleware.py:_someip_exchange`), Zenoh little-endian (`:51`), DDS host-order — no OAIF field declares byte order, so the binding states it |
+| `uint32` (observation value) | scalar | payload octets, big-endian | `uint32` IDL field | payload `struct.pack("<I")` | EXACT (E2) | octet order differs: the SOME/IP leg is big-endian (tools/native_middleware.py:_someip_exchange), Zenoh little-endian (`:51`), DDS host-order — no OAIF field declares byte order, so the binding states it |
 | `uint64` (`observed_at_ns`) | record field | no fixed-width field in the exercised header | not exercised | not exercised | **LOSSY / E0** | every slice carries exactly one `uint32` (`CAP-PRIMITIVE_AND_COMPOSITE_TYPES`); the timestamp has no exercised representation on any of the three |
 | `rational` + `range` + `unit` (`Measure_Cel_Signed`, ±1e18, `Cel`) | scalar | none | none | none | **LOSSY / E0** | `CAP-UNITS_AND_RANGES`: "unit codes are lexical only … every model slice refuses a member unit"; an exact rational has no DDS/SOME/IP/Zenoh carrier in this repository |
 | `text` + `max_bytes` (`Id` 240, `Label` 160) | scalar | none exercised | none exercised | key expression uses the contract `sha256` + member name only | **LOSSY / E0** | the byte bound survives as a checker rule, not as a wire bound; nothing in the three slices proves a receiver refuses an over-length string |

@@ -81,7 +81,7 @@ installed system was opened for this document.
 | **Eclipse S-CORE** | `bindings/catalog.json:298` | `PLANNED_NOT_TESTED` / `NO_SLICE_RECORDED` | none | see `executable-standards-policy.md` §3; `research/eclipse-platform-mapping-2026-12-21.md` keeps the whole Eclipse family at draft |
 | **Bare metal / RTOS class** | `oaif/architecture.py:138`, `governance/architecture-coverage.json` | declared class, `MODELLED` | `ceiling: hard`, `HOSTABLE` refuses nesting a container inside it | no product is named by the class, deliberately |
 
-`governance/contract-only-scope.md` puts `oaif/native*.py`, tests/peers/ and
+`governance/contract-only-scope.md` puts tools/native*, tests/peers/ and
 `requirements-verification.txt` **outside the contract-only lane, "retained pending separate relocation"**,
 and states the strict whole-repository boundary is "**not yet satisfied**". Everything in the Linux column
 therefore sits in quarantined code, not in the contract surface.
