@@ -272,7 +272,7 @@ governance/completion-register.json,a0c37eb6b42a72994d0b163c16a928edc456b672,793
 governance/contract-only-scope.md,d5570b20f12e91e54f00ed7db59d4f2f470d9164,6542,51,text,UTF-8 line scan,0,0
 governance/decision-model.md,bae6c4311efc869b2808065850d1d0d1ee10ccc5,14602,192,text,UTF-8 line scan,0,0
 governance/design-freeze.md,8410ca1e107421905fb881e6822d960b1f8b2ced,11175,103,text,UTF-8 line scan,0,0
-governance/evidence-retention.md,9f34ea2030f1074529ba224187648071778343de,37705,404,text,UTF-8 line scan,0,0
+governance/evidence-retention.md,2c240e817bc18fd0b64b67f72adb4447be66b73d,39920,423,text,UTF-8 line scan,0,0
 governance/external-qualification-plan.md,4d51a9f10291a0779f04dad7362a9fbd98e03b3e,33208,289,text,UTF-8 line scan,0,0
 governance/ipr-policy.md,471c9971a8fc08c15f9a5ac914fe971220d460d7,15203,201,text,UTF-8 line scan,0,0
 governance/maturity-model.md,5a0ed5f568af2baf7fea05266b912f89d7de16ee,17097,125,text,UTF-8 line scan,0,0
@@ -308,7 +308,7 @@ governance/relocation/relocation-register.csv,b21704532feb4fba96df99859d86a9cff7
 governance/relocation/wp-accounting-4.0.0.md,e4c06ca778adc22e1920da4a26f3978f8e335c63,36471,208,text,UTF-8 line scan,0,0
 governance/terminology.md,cbb2bedc407456ac1eef2eba1196d0fde7c84b42,16446,199,text,UTF-8 line scan,0,0
 governance/tool-qualification.md,af8130ce8e35aa8724a1df3c80fc793123854f2e,13007,168,text,UTF-8 line scan,0,0
-governance/verification.md,14fbd93b243b19ce6a03c872b23855645fdd885d,199637,1053,text,UTF-8 line scan,0,0
+governance/verification.md,cf824b6b1882ea2ba9430f5f3cccaea3bbc73088,203126,1055,text,UTF-8 line scan,0,0
 grammar/DECISION.md,f5b0fb945ed1999c8bbb66ec198db6499fc86ef6,28514,278,text,UTF-8 line scan,0,0
 grammar/capability-matrix.md,5a3ed12837a4124d789729cce794d99cd87a32b4,26203,202,text,UTF-8 line scan,0,0
 grammar/contract-manifest.schema.json,434e1ee07af25cf012768cef1f26e443acf963dc,25340,601,text,UTF-8 line scan; JSON parse,0,0
