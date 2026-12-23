@@ -1,10 +1,10 @@
 {
   "format": "oaif.baseline/4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "0010d0406c472e1c3c3d9733968947db36eecd92",
-  "last_settled_verdict_run": 51252273527,
-  "last_settled_verdict_tests": 1011,
-  "last_settled_verdict_revision": "5a19804c0a21ad330c5efc946483e2e3e772bb08",
+  "source_revision": "84bae5faabb5ea19c4ccd4b38b9ef2582af9c98a",
+  "last_settled_verdict_run": 51259521928,
+  "last_settled_verdict_tests": 1017,
+  "last_settled_verdict_revision": "03ff38262cffa96ef96c16754d59ea0b8f62a4d3",
   "verdict_at_source_revision": false,
   "verdict_revision_relation": "STRICT_ANCESTOR_OF_FROZEN_REVISION",
   "counts": {
@@ -924,8 +924,8 @@
     },
     {
       "path": "docs/release-notes.md",
-      "sha256": "8c083f4e3170c1973f629578aa695d76d45951baaa3935c42673c5fb2d4ade0d",
-      "size": 11264
+      "sha256": "5c74f17e2d48cf81a8a1f9ddc9a8166336d5ccb46552ad71ea63fae3d55d7ce1",
+      "size": 11265
     },
     {
       "path": "docs/versioning.md",
@@ -1379,8 +1379,8 @@
     },
     {
       "path": "governance/evidence-retention.md",
-      "sha256": "2b17631f57da75a6672f11ac485d453a613b195e8118aeb18c89212b15d3b2a7",
-      "size": 25809
+      "sha256": "a4826d6b7d1c039a2a688c5003a481cfcebdf86c13858655ebc45995bc71809e",
+      "size": 27964
     },
     {
       "path": "governance/external-qualification-plan.md",
@@ -1493,14 +1493,19 @@
       "size": 13243
     },
     {
+      "path": "governance/relocation/release-acceptance-matrix-4.0.0.md",
+      "sha256": "7b91e594d61977844a8442fd9c14e7332ffb47f2c02397e64839726e25404042",
+      "size": 14912
+    },
+    {
       "path": "governance/relocation/release-artifacts.md",
       "sha256": "decf0e2dd472007c80ac447382a6419337e489f13fbdf0540096f31a0b29c69a",
       "size": 12179
     },
     {
       "path": "governance/relocation/release-readiness-scaffold.md",
-      "sha256": "fc081c8977b12881dc9371a16bf909bbde3e729abf8e796fce15ed961eb0762c",
-      "size": 8748
+      "sha256": "9eefa822be83f5107cc65a2614c5a5c78e149f7d009db3fdc68a6bb441f05b33",
+      "size": 9545
     },
     {
       "path": "governance/relocation/relocation-plan.md",
@@ -1524,8 +1529,8 @@
     },
     {
       "path": "governance/verification.md",
-      "sha256": "4682c038bb617dcec3638cee6315245d5a4ddc879b31868640f12edf4b1857cd",
-      "size": 187831
+      "sha256": "6a360edeb1d29b981220b046ec4b63ad20b6f46ffe7363d922e0f9404f6ec2cc",
+      "size": 189761
     },
     {
       "path": "grammar/DECISION.md",
