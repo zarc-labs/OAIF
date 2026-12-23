@@ -122,7 +122,7 @@ tracker, not an implementation.
 | `#404` | `tests/test_interop_records.py:143`, `oaif/tck.py:80` | no version-pair exchange or rollback demonstration; `oaif/tck.py:80` deliberately caps the kit at rung 3 |
 | `#400` | `tests/test_model_bindings.py` (synthetic round-trip, no vendor claim) | third-party fixture rights and native tool pins are owner decisions |
 | `#401` | `oaif/interop.py:63` trust postures, `tests/test_interop_records.py:396` | discovery exchange unbound; participants authored in-repo, so no independent peer |
-| `#405` | 13 `sdk/*/manifest.json` `GENERATED_NOT_COMPILED`; 3 trees compiled in CI | 10 trees uncompiled; provider-side service bindings out of scope; `tests/test_sdk.py:142` deliberately forbids any tree stating a build fact |
+| `#405` | 13 `sdk/*/manifest.json` `GENERATED_NOT_COMPILED`; 3 trees compiled in CI | 10 trees uncompiled; provider-side service bindings out of scope; `tests/test_sdk.py:169` deliberately forbids any tree stating a build fact |
 | `#406` | 120 catalog rows = 73 `EXECUTABLE_SLICE` + 47 `PLANNED_NOT_TESTED` | all rows `NOT_ASSESSED_BY_REFERENCE_TOOL`; device exercise and rights are external |
 | `#407` | plan and kit only | **OWNER-GATED**: every remaining limb needs an external assessor, toolchain pins and hardware |
 | `#408` | `oaif/architecture.py:329 humanoid_system`, `MODELLED`, `interfaces_exercised 0` | no tactile/VLA/embodied artifacts; no domain conformance vectors |

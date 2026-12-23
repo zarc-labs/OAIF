@@ -19,9 +19,10 @@ from collection_lane import CONTRACT_DIR
 from probe_bounds import run_bounded
 
 from oaif import register
+from oaif.baseline import tracked_paths
 from oaif.contract import InvalidContract, canonical, data_path, digest
-from oaif.sdk import (BY_SLUG, COLLECTION_NAMESPACE, LANGUAGES, RECORD_NAME, ROUND_TRIP_CARRIER,
-                      SCOPE_CLASS, SDK_FORMAT,
+from oaif.sdk import (BY_SLUG, CITATION_FIELDS, COLLECTION_NAMESPACE, LANGUAGES, RECORD_NAME,
+                      ROUND_TRIP_CARRIER, SCOPE_CLASS, SDK_FORMAT,
                       SOURCE_CONTRACT, SOURCE_VALUE, _check_literal, build_tree, carrier_of,
                       contract_surface, manifest_bytes, normalise_value, resolve,
                       roundtrip_shape, scope_of, sha256_hex, spell, verify_tree)
@@ -31,6 +32,8 @@ SDK_DIR = ROOT / "sdk"
 COLLECTION_DIR = CONTRACT_DIR
 CANONICAL_OCTETS = len(canonical(json.loads(
     (ROOT / SOURCE_VALUE).read_bytes().decode("utf-8"))))
+PATH_SUFFIXES = (".json", ".md", ".py", ".yaml", ".yml", ".txt", ".c", ".h", ".cs", ".go", ".ts",
+                 ".rs", ".java", ".hpp", ".cpp", ".proto")
 
 
 def inputs():
@@ -69,6 +72,16 @@ def roundtrip_line(stdout: str, slug: str):
         raise AssertionError(f"the {slug} round-trip printed {octets} octets but {len(raw)} bytes "
                              "decode from its hex")
     return raw, int(octets)
+
+
+def path_tokens(text: str) -> set[str]:
+    """Every repository-path-shaped token in a manifest's own bytes.
+
+    A token must carry a separator and end in a source suffix, which is what keeps the prose the
+    manifests legitimately state ("oaif/4.0.0", "WIT/WASI") out of the citation census.
+    """
+    return {chunk for chunk in re.split(r"[^A-Za-z0-9_./+-]+", text)
+            if "/" in chunk and chunk.endswith(PATH_SUFFIXES)}
 
 
 class SdkTrees(unittest.TestCase):
@@ -119,7 +132,13 @@ class SdkTrees(unittest.TestCase):
                                  "bytes")
 
     def test_manifest_pins_every_artifact_byte_for_byte(self):
-        """Each manifest names exactly the files beside it and the octets and sha256 of each."""
+        """Each manifest names the files beside it, pins their bytes, and cites only tracked paths."""
+        # Non-vacuity first: the token census must be able to see the dangling reference this guard
+        # exists to refuse, so the historical #412 shape is probed before any tree is trusted.
+        self.assertEqual(path_tokens('{"evidence": "sdk/BUILD-EVIDENCE.json"}'),
+                         {"sdk/BUILD-EVIDENCE.json"})
+        tracked = set(tracked_paths())
+        self.assertTrue(tracked, "no tracked inventory, so citation resolution would be vacuous")
         for slug, (files, record) in self.trees.items():
             with self.subTest(slug=slug):
                 artifacts = record["artifacts"]
@@ -138,6 +157,14 @@ class SdkTrees(unittest.TestCase):
                 self.assertEqual(record["round_trip"]["sha256"],
                                  sha256_hex(canonical(self.value)))
                 self.assertEqual(record["round_trip"]["octets"], CANONICAL_OCTETS)
+                # Reference resolution over the whole manifest, not only the fields verify_tree
+                # knows about: a citation a reader cannot follow is the #412 defect whatever group
+                # it hides in. verify_tree above is the per-field refusal for CITATION_FIELDS.
+                cited = path_tokens(json.dumps(record, sort_keys=True))
+                self.assertTrue(cited, f"{slug}: the manifest carries no path-shaped citation, so "
+                                       "the resolution census below would prove nothing")
+                self.assertEqual(sorted(cited - tracked), [],
+                                 f"{slug}: the manifest cites paths no revision tracks")
 
     def test_no_tree_states_a_build_fact(self):
         """GENERATED_NOT_COMPILED on every tree: no toolchain ran, and the manifest says so."""
@@ -442,7 +469,8 @@ class SdkRefusals(unittest.TestCase):
             carrier_of(tensor_doc, "Tens", "test")
 
     def test_verify_tree_refuses_a_manifest_that_disagrees_with_its_bytes(self):
-        """Each drift the manifest can carry -- bytes, file set, pin, format, host claim -- refuses."""
+        """Each drift the manifest can carry -- bytes, file set, pin, format, host claim, dangling
+        citation -- refuses."""
         slug = "PYTHON"
         files, record = build_tree(slug, self.doc, self.value)
         self.assertEqual(verify_tree(slug, self.doc, self.value, files, record)["status"],
@@ -459,6 +487,14 @@ class SdkRefusals(unittest.TestCase):
             "another language's manifest": (files, dict(record, slug="C", language="C")),
             "a host-measured toolchain claim": (files, dict(record, toolchain=dict(
                 record["toolchain"], measured_on_this_host=True))),
+            "a citation to a path nothing tracks": (files, dict(record, contract=dict(
+                record["contract"], source="sdk/BUILD-EVIDENCE.json"))),
+            "a citation to an uncommitted module": (files, dict(record, generator=dict(
+                record["generator"], module="oaif/no_such_module.py"))),
+            "a citation escaping the repository root": (files, dict(record, generator=dict(
+                record["generator"], module="../outside/sdk.py"))),
+            "a dropped source citation": (files, dict(record, contract={
+                key: body for key, body in record["contract"].items() if key != "source"})),
             "a round-trip digest that is not the value's": (files, dict(record, round_trip=dict(
                 record["round_trip"], sha256="0" * 64))),
             "a dropped scope declaration": (files, {k: v for k, v in record.items()

@@ -941,6 +941,16 @@ def manifest_bytes(record: dict) -> bytes:
     return canonical(record) + b"\n"
 
 
+# The repository-relative citations a manifest makes about where its declarations came from. Each
+# must resolve to a committed file. #412 was this defect: every tree cited sdk/BUILD-EVIDENCE.json,
+# a path no revision ever carried, so a reader following the citation reached nothing. Absence is
+# recorded as a status token (toolchain.status, toolchain.why) instead of as a dangling reference.
+# The third group is optional: a tree whose contract declares no round-trippable member emits a
+# carrier of "none" and no source at all.
+CITATION_FIELDS = (("contract", "source", True), ("generator", "module", True),
+                   ("round_trip", "source", False))
+
+
 def verify_tree(slug: str, doc: dict, value_document: dict,
                 files: dict[str, str], record: dict) -> dict:
     """Refuse a committed tree whose manifest disagrees with the bytes beside it.
@@ -948,6 +958,8 @@ def verify_tree(slug: str, doc: dict, value_document: dict,
     This reads the manifest against the files as committed; it does not re-run the emitters, so
     drift between a hand edit and the pin is refused even when the generator itself moved. The
     determinism limb -- regenerating and comparing bytes -- is tests/test_sdk.py's, not this.
+    Citations are read the same way: each must resolve, so a manifest cannot point a reader at an
+    artifact the repository never carried.
     """
     entry = BY_SLUG.get(slug)
     if entry is None:
@@ -962,6 +974,21 @@ def verify_tree(slug: str, doc: dict, value_document: dict,
     if (contract_pin.get("sha256") != digest(doc) or contract_pin.get("id") != doc["id"]
             or contract_pin.get("version") != doc["version"]):
         fail("sdk", f"{slug}: the manifest pins a contract that is not the one supplied")
+    for group, field, required in CITATION_FIELDS:
+        block = record.get(group, {})
+        target = block.get(field)
+        if target is None:
+            if required:
+                fail("sdk", f"{slug}: the manifest carries no {group}.{field} citation, so the "
+                            "source of what it declares is unstated")
+            continue
+        if not isinstance(target, str) or not target:
+            fail("sdk", f"{slug}: the manifest's {group}.{field} citation is {target!r}, which is "
+                        "not a repository-relative path")
+        if not data_path(*target.split("/")).is_file():
+            fail("sdk", f"{slug}: the manifest cites {group}.{field} = {target!r}, which resolves to "
+                        "no committed file; evidence this tree does not have is stated as a status "
+                        "token, not cited as a dangling reference")
     artifacts = record.get("artifacts", {})
     if set(artifacts) != set(files):
         missing = sorted(set(artifacts) - set(files))
