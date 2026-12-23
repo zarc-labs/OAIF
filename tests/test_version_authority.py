@@ -131,6 +131,99 @@ def restatements():
     return {path.name: tuple(version_literals(path)) for path in sorted(TESTS_DIR.glob("*.py"))}
 
 
+# ``IDENTITY_SLOT`` carries one optional kind segment, so ``oaif.collection.summary/4.0.0`` is outside
+# what it reads. Measured, not assumed: widening the shared pattern would move the census that gates
+# the identities ``oaif/`` emits, and this file's ratchet is over ``tests/``, so the lane-wide form is
+# kept local and the shipped-package gates keep the pattern they were written and pinned against.
+NESTED_IDENTITY_SLOT = re.compile(r"(oaif(?:\.[a-z][a-z0-9-]*)*/)([0-9][0-9.]*|\{[^{}]+\})")
+
+# A binding counts as a version authority read only if the expression names one of the package's own
+# declared values, whether written bare, imported, or reached as an attribute of another module.
+AUTHORITY_READ = re.compile(
+    r"^(?:[A-Za-z_][A-Za-z0-9_]*\.)?(GRAMMAR_IDENTITY|GRAMMAR_MAJOR|PROFILE_VERSION"
+    r"|__version__|AUTHORITY_VERSION)$")
+
+
+def authority_bound_names(source):
+    """Top-level names a module shows it reads from a declared version authority.
+
+    ``from oaif import __version__ as CANDIDATE_VERSION`` and ``GRAMMAR = oaif.GRAMMAR_IDENTITY`` both
+    qualify; a name bound to anything else -- a file read, a computed string, a lane's own constant --
+    does not, which is the point: the census below accepts an identity composed from a name only when
+    this function can say where that name's value comes from.
+    """
+    bound = set()
+    for node in ast.parse(source).body:
+        if isinstance(node, ast.Assign):
+            if AUTHORITY_READ.match(ast.unparse(node.value)):
+                for target in node.targets:
+                    if isinstance(target, ast.Name):
+                        bound.add(target.id)
+        elif isinstance(node, (ast.Import, ast.ImportFrom)):
+            for alias in node.names:
+                read = alias.name if isinstance(node, ast.ImportFrom) else alias.asname or alias.name
+                if isinstance(node, ast.ImportFrom) and node.module:
+                    read = f"{node.module}.{alias.name}"
+                if AUTHORITY_READ.match(read) or AUTHORITY_READ.match(alias.asname or ""):
+                    bound.add(alias.asname or alias.name)
+    return bound
+
+
+def composed_identities(source):
+    """Module-level constants that write an ``oaif`` identity through an interpolated name.
+
+    ``identity_expressions`` renders an f-string slot and a concatenation of constants, so a bare name
+    on the right of a ``+`` disappears from it -- which is how ``"oaif.digest-index/" + X`` reaches a
+    committed file ungated. This renders that shape, and it reads only top-level bindings: inside a
+    test body an f-string over a loop variable is ordinary test data, while a module-level constant is
+    where a second authority would live. The caller resolves each name against
+    ``authority_bound_names``, so a constant naming a read the module cannot show is a finding.
+    """
+    found = []
+
+    def render(node):
+        if isinstance(node, ast.Constant) and isinstance(node.value, str):
+            return node.value
+        if isinstance(node, ast.JoinedStr):
+            return "".join(value.value if isinstance(value, ast.Constant)
+                           else "{" + ast.unparse(value.value) + "}" for value in node.values)
+        if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Add):
+            left, right = render(node.left), render(node.right)
+            if left is None and isinstance(node.left, ast.Name):
+                left = "{" + node.left.id + "}"
+            if right is None and isinstance(node.right, ast.Name):
+                right = "{" + node.right.id + "}"
+            return left + right if left is not None and right is not None else None
+        if isinstance(node, ast.Name):
+            return "{" + node.id + "}"
+        return None
+
+    for node in ast.parse(source).body:
+        if isinstance(node, ast.Assign):
+            targets = node.targets
+        elif isinstance(node, ast.AnnAssign):
+            targets = [node.target]
+        else:
+            continue
+        if node.value is None or not targets or not isinstance(targets[0], ast.Name):
+            continue
+        text = render(node.value)
+        if text is None:
+            continue
+        for prefix, slot in NESTED_IDENTITY_SLOT.findall(text):
+            if not slot.startswith("{"):
+                continue
+            expression = slot[1:-1]
+            try:
+                body = ast.parse(expression, mode="eval")
+            except SyntaxError:
+                found.append((targets[0].id, prefix + slot, []))
+                continue
+            names = sorted(n.id for n in ast.walk(body) if isinstance(n, ast.Name))
+            found.append((targets[0].id, prefix + slot, names))
+    return found
+
+
 
 def identity_expressions(source):
     """Every oaif-namespace identity a module source writes, as (identity, slot, form, names).
@@ -510,6 +603,13 @@ class VersionAuthority(unittest.TestCase):
         allowlist rather than a value measured from the same files it bounds: a limit derived from
         the census it is meant to constrain can never be exceeded, so it would report a clean
         suite however many restatements arrived.
+
+        Extended 2026-12-23, the day owner decision F-6 folded the collection's five unittest suites
+        into ``tests/`` and this gate named them. The allowlist is not what answered: ``VERSION_PROBES``
+        still holds exactly the two modules it held before the fold, and the restatements were removed
+        instead of accepted, by composing every lane identity from ``oaif.GRAMMAR_IDENTITY`` in
+        ``tests/collection_lane.py``. The composed-identity limb below is what keeps that answer from
+        being an escape hatch.
         """
         # Positive control: the reader is proven to see a spelling before its absence is reported,
         # so an inert AST walk cannot be mistaken for a clean census.
@@ -528,6 +628,44 @@ class VersionAuthority(unittest.TestCase):
                 self.assertEqual(len(found.get(name, ())), probes,
                                  f"{name} no longer holds exactly {probes} allowlisted negative "
                                  "probes; drop the allowlist entry in the change that drops a probe")
+
+        # The other half of the ratchet, added the same day owner decision F-6 folded five
+        # collection-scope suites in. ``version_literals`` reads quoted strings and nothing else, so an
+        # identity assembled from a name passes it -- and the fold's fix for the failures above was
+        # exactly such an identity, in ``tests/collection_lane.py``. A gate that cannot see the shape a
+        # change now emits is not a gate, which is the reason ``test_emitted_format_literals_in_code_match_authority``
+        # was rewritten rather than relaxed. So each module-level identity in ``tests/`` must interpolate
+        # a name this file can show reads a declared authority; a name bound to a lane's own constant is
+        # a second authority with better camouflage.
+        composed = {}
+        for path in sorted(TESTS_DIR.glob("*.py")):
+            source = path.read_text(encoding="utf-8")
+            bound = authority_bound_names(source)
+            unbound = [(const, identity, names) for const, identity, names
+                       in composed_identities(source) if [n for n in names if n not in bound]]
+            if unbound:
+                composed[path.name] = unbound
+        self.assertEqual(composed, {}, "test modules compose an identity from a name the module does "
+                                       "not bind to a version authority: "
+                                       + "; ".join(f"{n}: {rows}" for n, rows in sorted(composed.items())))
+        # Controls: the census above is proven to see both shapes it claims to refuse, so an inert walk
+        # cannot be reported as a clean suite.
+        camouflaged = 'OTHER = "lane-default"\nTOKEN = f"oaif.collection.summary/{OTHER}"\n'
+        self.assertEqual(authority_bound_names(camouflaged), set(),
+                         "the authority reader accepts a binding that names no package authority")
+        self.assertEqual([(c, i, n) for c, i, n in composed_identities(camouflaged)
+                          if [x for x in n if x not in authority_bound_names(camouflaged)]],
+                         [("TOKEN", "oaif.collection.summary/{OTHER}", ["OTHER"])],
+                         "a composed identity from an unauthenticated name escapes the census")
+        concatenated = ('from oaif import __version__ as CANDIDATE_VERSION\n'
+                        'DIGEST = "oaif.digest-index/" + CANDIDATE_VERSION\n')
+        self.assertEqual([(c, i, n) for c, i, n in composed_identities(concatenated)
+                          if [x for x in n if x not in authority_bound_names(concatenated)]], [],
+                         "the concatenation form is invisible, so a constant written that way is "
+                         "ungated rather than clean")
+        self.assertEqual(composed_identities('X = f"oaif.collection/{AUTHORITY}"\n'),
+                         [("X", "oaif.collection/{AUTHORITY}", ["AUTHORITY"])],
+                         "a name no module binds is reported, not skipped")
 
     def test_legacy_refusal_probe_is_still_present(self):
         """The contract suite must keep refusing a legacy format; do not let it be dropped."""

@@ -14,12 +14,13 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from collection_lane import DIALECT_DIR, FIXTURE_DIR
 from probe_bounds import run_bounded
 
 ROOT = Path(__file__).resolve().parent.parent
-DIALECT = ROOT / "collection-4.0.0" / "dialect4"
+DIALECT = DIALECT_DIR
 _PATH_BEFORE = list(sys.path)
-sys.path[:0] = [str(ROOT / "collection-4.0.0" / "test_fixtures" / "dialect4"), str(DIALECT)]
+sys.path[:0] = [str(FIXTURE_DIR), str(DIALECT)]
 from jsonschema import Draft202012Validator
 from model import Contract, ModelError, read_json
 from project import project

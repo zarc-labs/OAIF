@@ -13,9 +13,11 @@ from pathlib import Path
 import json
 import sys
 
+from collection_lane import COLLECTION_DIR, COLLECTION_FORMAT, COLLECTION_SUMMARY_FORMAT
+
 ROOT = Path(__file__).resolve().parent.parent
 _PATH_BEFORE = list(sys.path)
-sys.path.insert(0, str(ROOT / "collection-4.0.0"))
+sys.path.insert(0, str(COLLECTION_DIR))
 from authoring import Collection, CollectionError, HERE
 sys.path[:] = _PATH_BEFORE
 
@@ -27,7 +29,7 @@ class AuthoringTests(unittest.TestCase):
 
     def test_summary(self):
         self.assertEqual(self.catalogue.summary(), {
-            "format":"oaif.collection.summary/4.0.0", "features":205, "documents":25,
+            "format":COLLECTION_SUMMARY_FORMAT, "features":205, "documents":25,
             "members":410, "payload_fields":825, "standards_families":31,
             "status":"DEVELOPMENT_CANDIDATE",
         })
@@ -73,7 +75,8 @@ class AuthoringTests(unittest.TestCase):
             (root/"manifest.json").write_text('{"format":"other"}', encoding="utf-8")
             with self.assertRaises(CollectionError):
                 Collection(root)
-            (root/"manifest.json").write_text('{"format":"oaif.collection/4.0.0","format":"other"}', encoding="utf-8")
+            (root/"manifest.json").write_text('{"format":"%s","format":"other"}' % COLLECTION_FORMAT,
+                                                encoding="utf-8")
             with self.assertRaises(CollectionError):
                 Collection(root)
 

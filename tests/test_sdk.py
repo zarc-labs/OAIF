@@ -15,6 +15,7 @@ import sys
 import unittest
 from pathlib import Path
 
+from collection_lane import CONTRACT_DIR
 from probe_bounds import run_bounded
 
 from oaif import register
@@ -27,7 +28,7 @@ from oaif.sdk import (BY_SLUG, COLLECTION_NAMESPACE, LANGUAGES, RECORD_NAME, ROU
 
 ROOT = Path(__file__).resolve().parents[1]
 SDK_DIR = ROOT / "sdk"
-COLLECTION_DIR = ROOT / "collection-4.0.0" / "contracts"
+COLLECTION_DIR = CONTRACT_DIR
 CANONICAL_OCTETS = len(canonical(json.loads(
     (ROOT / SOURCE_VALUE).read_bytes().decode("utf-8"))))
 

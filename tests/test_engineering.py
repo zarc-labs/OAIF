@@ -25,8 +25,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from collection_lane import DIALECT_DIR, REVISION, SYNTAX_CLASSES_FORMAT
+
 ROOT = Path(__file__).resolve().parent.parent
-DIALECT = ROOT / "collection-4.0.0" / "dialect4"
+DIALECT = DIALECT_DIR
 _PATH_BEFORE = list(sys.path)
 sys.path.insert(0, str(DIALECT))
 import model
@@ -104,8 +106,8 @@ class SyntaxVocabularyTests(unittest.TestCase):
         self.classes = self.vocabulary["classes"]
 
     def test_vocabulary_shape(self):
-        self.assertEqual(self.vocabulary["format"], "oaif.syntax-classes/4.0.0")
-        self.assertEqual(self.vocabulary["revision"], "4.0.0")
+        self.assertEqual(self.vocabulary["format"], SYNTAX_CLASSES_FORMAT)
+        self.assertEqual(self.vocabulary["revision"], REVISION)
         self.assertEqual(len(self.classes), 26)
         self.assertEqual(len(self.vocabulary["alphabet_vocabulary"]), 9)
         for name, definition in self.classes.items():

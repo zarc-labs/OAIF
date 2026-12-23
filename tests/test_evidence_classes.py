@@ -86,8 +86,9 @@ RECORDED_STATIC_MODULES = {
         "published citations, all read as document text and syntax trees; there is no runtime "
         "behaviour to exercise.",
     "test_authoring.py":
-        "folded in by owner decision F-6 on 2026-12-23. Its subject is the collection's own authoring "
-        "helper at collection-4.0.0/authoring.py, which reads and re-summarises JSON documents using "
+        "folded in by owner decision F-6 on 2026-12-23. Its subject is the collection lane's own "
+        "authoring helper -- ``authoring.py`` at the lane root, a directory named for the release the "
+        "lane demonstrates -- which reads and re-summarises JSON documents using "
         "nothing outside the standard library; the module imports no name from the shipped package "
         "and starts no child process, so under this gate's vocabulary -- behavioural means reaches "
         "``oaif`` or runs a program -- every method is static. Recording it is a classification, not "

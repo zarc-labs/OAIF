@@ -18,12 +18,13 @@ import unittest
 from pathlib import Path
 import types
 
+from collection_lane import DIALECT_DIR, DIALECT_FORMAT, FIXTURE_DIR, REVISION
 from probe_bounds import run_bounded
 
 ROOT = Path(__file__).resolve().parent.parent
-DIALECT = ROOT / "collection-4.0.0" / "dialect4"
+DIALECT = DIALECT_DIR
 _PATH_BEFORE = list(sys.path)
-sys.path[:0] = [str(ROOT / "collection-4.0.0" / "test_fixtures" / "dialect4"), str(DIALECT)]
+sys.path[:0] = [str(FIXTURE_DIR), str(DIALECT)]
 
 from jsonschema import Draft202012Validator
 from model import Contract, ModelError, read_json
@@ -136,8 +137,8 @@ class DialectTests(unittest.TestCase):
 
     def test_minimum_cardinality(self):
         doc = {
-            "format": "oaif/4.0.0", "identity": "org.example.engineering.cardinality",
-            "revision": "4.0.0", "purpose": "Bounded engineering document fields",
+            "format": DIALECT_FORMAT, "identity": "org.example.engineering.cardinality",
+            "revision": REVISION, "purpose": "Bounded engineering document fields",
             "types": {
                 "Statement": {"form": "text", "min_length": 2, "limit": 8},
                 "Needs": {"form": "list", "element": "Statement", "min_length": 2, "limit": 3},
@@ -179,8 +180,8 @@ class DialectTests(unittest.TestCase):
 
     def test_unicode_character_cardinality(self):
         doc = {
-            "format": "oaif/4.0.0", "identity": "org.example.engineering.unicode_length",
-            "revision": "4.0.0", "purpose": "Unicode engineering document labels",
+            "format": DIALECT_FORMAT, "identity": "org.example.engineering.unicode_length",
+            "revision": REVISION, "purpose": "Unicode engineering document labels",
             "types": {"Label": {"form": "text", "min_length": 6, "limit": 8,
                                 "min_chars": 2, "max_chars": 2}},
             "interactions": {"label": {"interaction": "observation", "value": "Label",

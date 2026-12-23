@@ -12,16 +12,20 @@ from pathlib import Path
 import sys
 import unittest
 
+from collection_lane import (COLLECTION_CROSSWALK_FORMAT, COLLECTION_DIR,
+                             COLLECTION_ENGINEERING_MAPPING_FORMAT, COLLECTION_FORMAT,
+                             COLLECTION_INDEX_FORMAT, COLLECTION_TRACE_FORMAT, DIALECT_DIR,
+                             DIALECT_FORMAT, REVISION,
+                             SYNTAX_CLASSES_FORMAT)
 from probe_bounds import run_bounded
 
 ROOT = Path(__file__).resolve().parent.parent
 _PATH_BEFORE = list(sys.path)
-sys.path.insert(0, str(ROOT / "collection-4.0.0" / "dialect4"))
+sys.path.insert(0, str(DIALECT_DIR))
 from model import FORMAT
 sys.path[:] = _PATH_BEFORE
 
-HERE = ROOT / "collection-4.0.0"
-REVISION = "4.0.0"
+HERE = COLLECTION_DIR
 
 
 def read(relative: str):
@@ -83,12 +87,12 @@ class LayoutTests(unittest.TestCase):
     def test_version_boundaries(self):
         manifest = read("manifest.json")
         index = read("dialect4/collection-index.json")
-        self.assertEqual(FORMAT, "oaif/4.0.0")
-        self.assertEqual(manifest["format"], "oaif.collection/4.0.0")
+        self.assertEqual(FORMAT, DIALECT_FORMAT)
+        self.assertEqual(manifest["format"], COLLECTION_FORMAT)
         self.assertEqual(manifest["contract_dialect"], "oaif/3.0.0")
-        self.assertEqual(index["format"], "oaif.collection-index/4.0.0")
+        self.assertEqual(index["format"], COLLECTION_INDEX_FORMAT)
         self.assertEqual(read("standards-crosswalk.json")["format"],
-                         "oaif.collection.standards-crosswalk/4.0.0")
+                         COLLECTION_CROSSWALK_FORMAT)
         self.assertEqual(read("dialect4/schema.json")["properties"]["format"]["const"], FORMAT)
         for path in [*manifest["contract_paths"], "study/contract.json"]:
             with self.subTest(path=path):
@@ -96,7 +100,7 @@ class LayoutTests(unittest.TestCase):
                 self.assertEqual(source["format"], manifest["contract_dialect"])
                 self.assertEqual(source["version"], REVISION)
         for path in manifest["trace_paths"]:
-            self.assertEqual(read(path)["format"], "oaif.collection.trace/4.0.0")
+            self.assertEqual(read(path)["format"], COLLECTION_TRACE_FORMAT)
         for entry in index["documents"]:
             projected = read("dialect4/" + entry["projection"])
             self.assertEqual(projected["format"], FORMAT)
@@ -106,10 +110,10 @@ class LayoutTests(unittest.TestCase):
         study = read("dialect4/study-contract.json")
         self.assertEqual((study["format"], study["revision"]), (FORMAT, REVISION))
         vocabulary = read("dialect4/syntax-classes.json")
-        self.assertEqual(vocabulary["format"], "oaif.syntax-classes/4.0.0")
+        self.assertEqual(vocabulary["format"], SYNTAX_CLASSES_FORMAT)
         self.assertEqual(vocabulary["revision"], REVISION)
         mapping = read("dialect4/engineering-document-mapping.json")
-        self.assertEqual(mapping["format"], "oaif.collection.engineering-document-mapping/4.0.0")
+        self.assertEqual(mapping["format"], COLLECTION_ENGINEERING_MAPPING_FORMAT)
         self.assertEqual(mapping["revision"], REVISION)
         engineering = read("dialect4/engineering-contract.json")
         self.assertEqual((engineering["format"], engineering["revision"]), (FORMAT, REVISION))
