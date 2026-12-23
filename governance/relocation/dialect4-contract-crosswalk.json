@@ -2,11 +2,12 @@
   "commands": {
     "contract_listing": "git ls-files 'collection/dialect4/contracts/*' | wc -l  # -> 25",
     "current_format": "git grep -l '\"oaif/4.0.0\"' 91888e7 -- collection/dialect4/contracts | wc -l  # -> 25",
-    "dialect4_add": "git log --all --diff-filter=A --format=%H -- collection/dialect4/contracts/<name>.json",
-    "predecessor_add": "git log --all --diff-filter=A --format=%H -- collection/contracts/<name>.json",
+    "dialect4_add": "git log --all --diff-filter=A --format=%H -- collection-4.0.0/dialect4/contracts/<name>.json  # add history of the pre-relocation container (moved by 5982410)",
+    "predecessor_add": "git log --all --diff-filter=A --format=%H -- collection-4.0.0/contracts/<name>.json  # add history of the pre-relocation container (moved by 5982410)",
     "predecessor_format": "git grep -l '\"oaif/3.0.0\"' 91888e7 -- collection/contracts | wc -l  # -> 25",
     "predecessor_listing": "git ls-files 'collection/contracts/*' | wc -l  # -> 25",
-    "register_paths": "import csv; r=list(csv.DictReader(open('governance/relocation/relocation-register.csv', encoding='utf-8'))); print(sum('collection' in x['path'] for x in r), sum('access' in x['path'] for x in r))  # -> 102 0 (re-measured 2026-12-23 after the G-2 re-key; 0 collection paths when first written)"
+    "register_paths": "import csv; print(sum('collection' in r['path'] for r in csv.DictReader(open('governance/relocation/relocation-register.csv', encoding='utf-8'))))  # -> 102 at ec13ef6 (201 rows); 0 at b3ee4be (99 rows), where this record was first measured",
+    "register_field_rows": "import csv; print(sum(1 for r in csv.DictReader(open('governance/relocation/relocation-register.csv', encoding='utf-8')) if any('access' in (v or '') for v in r.values())))  # -> 0 at both revisions: the register's columns address repository files, never a document field"
   },
   "contracts": [
     {
