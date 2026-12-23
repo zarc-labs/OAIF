@@ -225,11 +225,11 @@ examples/temperature.json,5e0279b81d38ee53f553951f6fee252eb32adafa,347,18,text,U
 examples/temperature.yaml,ff0d31804e9e6c05c13debb05b3333c0ea087490,246,13,text,UTF-8 line scan,0,0
 examples/values/structured.json,7d43d56f6eb78cba1d00700aefd26a8996885568,269,12,text,UTF-8 line scan; JSON parse,0,0
 examples/values/temperature.json,ba6563bf1276891482a94a879dbd9ad826db6d98,85,5,text,UTF-8 line scan; JSON parse,0,0
-extensions/records/org.example.oaif.ext.validator_delegate.json,8aef8e5c39a88c319364d62a328fa83da48fa254,6882,162,text,UTF-8 line scan; JSON parse,0,0
-extensions/records/org.zarc_labs.oaif.ext.derived_unit_composition.json,58e27de79f11b9df2045cb059124620187fc0094,8776,177,text,UTF-8 line scan; JSON parse,0,0
-extensions/records/org.zarc_labs.oaif.ext.diagnostics_coding.json,261e39e111342f5b80fbf4d1db2555873b559938,10005,181,text,UTF-8 line scan; JSON parse,0,0
-extensions/records/org.zarc_labs.oaif.ext.unit_registry.json,eaf7da15e90f29a12bd1261119598bc863d838f1,11203,256,text,UTF-8 line scan; JSON parse,0,0
-extensions/register.json,0a740cbda62fc317fb180f9181067739eacc622f,9119,203,text,UTF-8 line scan; JSON parse,0,0
+extensions/records/org.example.oaif.ext.validator_delegate.json,ecf7a8bfd01a3ad7b0cf9bce52884cea33c20a73,6883,162,text,UTF-8 line scan; JSON parse,0,0
+extensions/records/org.zarc_labs.oaif.ext.derived_unit_composition.json,6bbe3eb2ac4bf6faeec7bb5e2ffe6dd372a88832,8777,177,text,UTF-8 line scan; JSON parse,0,0
+extensions/records/org.zarc_labs.oaif.ext.diagnostics_coding.json,9761089a3635b85328b8a8ebfd63e88c0a439b8c,10006,181,text,UTF-8 line scan; JSON parse,0,0
+extensions/records/org.zarc_labs.oaif.ext.unit_registry.json,bed1367b30b38e62386ca51b430df8347a9cd9fa,11204,256,text,UTF-8 line scan; JSON parse,0,0
+extensions/register.json,8ac65e01f4ecee7757fdd1e9cef2e28cbb4ab589,9119,203,text,UTF-8 line scan; JSON parse,0,0
 extensions/schemas/derived-unit.schema.json,1dea58effeafea643f67435a987c463c345682b0,2745,37,text,UTF-8 line scan; JSON parse,0,0
 extensions/schemas/diagnostics-code.schema.json,991a2b8bef8bea76db579df283b391ae0cf699f9,2396,39,text,UTF-8 line scan; JSON parse,0,0
 extensions/schemas/record.schema.json,0df7ffa2c28b313154c2209347bd956aa283c3b7,7681,150,text,UTF-8 line scan; JSON parse,0,0
@@ -297,9 +297,9 @@ governance/relocation/destination-decision.md,9c3af2c20986a0d2ff18026e52339973fb
 governance/relocation/dialect4-contract-crosswalk.json,55d14166e9bb87e9d87d7a5469b15f5767e8b179,202347,6527,text,UTF-8 line scan; JSON parse,0,0
 governance/relocation/dialect4-contract-crosswalk.md,6e2d4ae72e5e69d3b221f8f454ef38618633f9a8,119314,1614,text,UTF-8 line scan,0,0
 governance/relocation/normative-status-ledger-seed.csv,2cb82e9fe3592ed4688a3051bc39d462ee09cdcb,37494,550,text,UTF-8 line scan,0,0
-governance/relocation/owner-decision-request-F-11-surface-budget.md,5b85f657b3cb7e32aa0e48eb128c93950fd176eb,6995,106,text,UTF-8 line scan,0,0
+governance/relocation/owner-decision-request-F-11-surface-budget.md,7a3419fc42bc5a3d656ea9c8c88d8f79f209c985,6995,106,text,UTF-8 line scan,0,0
 governance/relocation/owner-decision-request-F-4-implementation.md,1b1ae7146b2b9777137876fe9b57527ac3b1665e,8261,116,text,UTF-8 line scan,0,0
-governance/relocation/published-surface-budget-2026-12-23.md,1c9cf8bcee454246b3785f05ec0177204a26318d,9532,106,text,UTF-8 line scan,0,0
+governance/relocation/published-surface-budget-2026-12-23.md,d47862cc18f7a1e49adb4f8fea0a89c36a8e5c09,10913,111,text,UTF-8 line scan,0,0
 governance/relocation/release-acceptance-matrix-4.0.0.md,6c8284383ba4469fd2180c8215224bd5fd747abe,28936,199,text,UTF-8 line scan,0,0
 governance/relocation/release-artifacts.md,c76aae9a67ea61a3e3e77e8c6d391b0302a923b4,14880,173,text,UTF-8 line scan,0,0
 governance/relocation/release-readiness-scaffold.md,43f394c3af1a549e4968054cdc867634f6145549,9539,114,text,UTF-8 line scan,0,0
