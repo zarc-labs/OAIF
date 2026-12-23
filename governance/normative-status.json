@@ -2,19 +2,19 @@
   "actor": "DELEGATED_AGENT",
   "baseline_revision": "b3ee4be66669e742033a3a48876c42e82519b568",
   "counts": {
-    "informative": 548,
+    "informative": 550,
     "normative": 29,
     "historical": 24,
-    "rationale": 47,
+    "rationale": 49,
     "compatibility": 1,
-    "rows": 649
+    "rows": 653
   },
   "format": "oaif.normative-status/4.0.0",
   "generated_by": "governance/adr/derive-normative-status.py",
   "limitations": [
     "Every review_status is NOT_RECORDED: no human review, approval or sign-off exists for any row, and an agent-authored classification is not an independent review.",
     "The key set is the tracked index at the moment of derivation, not the 560 paths tracked at the 2026-12-22 baseline revision. Dated 2026-12-23: the earlier text said the key set stays the baseline's by construction and that the files later waves add were classified in governance/authority-model.md section 6.1 instead. That description stopped matching the tree once sixty-two tracked paths carried no row anywhere. All 560 rows inherited from the 2026-12-22 derivation keep the status and basis they were given, unchanged -- verified by rebuilding them from this script and the tracked seed and comparing row by row. A record regenerated after a wave covers that wave's files; tests/test_normative_status.py is the check that it is regenerated.",
-    "Dated 2026-12-23, superseding the sentence this bullet replaced: the earlier text recorded that two rows carried SUSPENDED in their basis because fork F-4 named no winner. Owner decision G-1 of 2026-12-23 resolved the collision by splitting the tokens, so no row is suspended and no row is a rival: collection-4.0.0/dialect4/schema.json is the sole claimant to the bare normative token and stays normative, and schemas/interface.schema.json is classified under the compatibility status added to the vocabulary with governance/authority-model.md section 2 in the same change. Nothing here withdraws a record: no file was deleted and no 3.0.0 declaration was rewritten to the normative token.",
+    "Dated 2026-12-23, superseding the sentence this bullet replaced: the earlier text recorded that two rows carried SUSPENDED in their basis because fork F-4 named no winner. Owner decision G-1 of 2026-12-23 resolved the collision by splitting the tokens, so no row is suspended and no row is a rival: collection/dialect4/schema.json is the sole claimant to the bare normative token and stays normative, and schemas/interface.schema.json is classified under the compatibility status added to the vocabulary with governance/authority-model.md section 2 in the same change. Nothing here withdraws a record: no file was deleted and no 3.0.0 declaration was rewritten to the normative token.",
     "The originally authored wave-2 ledger migration-ledger-03.csv is not in this repository and never was; the default input is governance/relocation/normative-status-ledger-seed.csv, reconstructed 2026-12-23 from the ledger tags inside the committed register's own basis column. A seed rebuilt this way records what the register already asserted; it is not independent evidence that a disposition was ever reviewed.",
     "Dated 2026-12-23: the earlier text recorded that no automated check reads this register, with the intended assertion written up as CHECK_NOT_IMPLEMENTED. tests/test_normative_status.py is that assertion, landed; it checks coverage, reproducibility and that no row claims a review, not that any status is correct."
   ],
@@ -185,513 +185,513 @@
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/README.md": {
-      "basis": "R14; ledger MIGRATE/markdown-document -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/README.md": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/markdown-document -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/REVIEW-2026-12-22.md": {
+    "collection/REVIEW-2026-12-22.md": {
       "basis": "R14; ledger PRESERVE/markdown-document -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/authoring.py": {
-      "basis": "R14; ledger MIGRATE/authoring-tool-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/authoring.py": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/authoring-tool-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/contracts/ecosystem_01.json": {
-      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/contracts/ecosystem_01.json": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/contracts/ecosystem_02.json": {
-      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/contracts/ecosystem_02.json": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/contracts/emerging_01.json": {
-      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/contracts/emerging_01.json": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/contracts/emerging_02.json": {
-      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/contracts/emerging_02.json": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/contracts/engineering_twin_01.json": {
-      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/contracts/engineering_twin_01.json": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/contracts/engineering_twin_02.json": {
-      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/contracts/engineering_twin_02.json": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/contracts/engineering_twin_03.json": {
-      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/contracts/engineering_twin_03.json": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/contracts/engineering_twin_04.json": {
-      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/contracts/engineering_twin_04.json": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/contracts/foundation_oa_01.json": {
-      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/contracts/foundation_oa_01.json": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/contracts/foundation_oa_02.json": {
-      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/contracts/foundation_oa_02.json": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/contracts/foundation_st_01.json": {
-      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/contracts/foundation_st_01.json": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/contracts/foundation_st_02.json": {
-      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/contracts/foundation_st_02.json": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/contracts/foundation_x_01.json": {
-      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/contracts/foundation_x_01.json": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/contracts/foundation_za_01.json": {
-      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/contracts/foundation_za_01.json": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/contracts/foundation_za_02.json": {
-      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/contracts/foundation_za_02.json": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/contracts/vehicle_domain_01.json": {
-      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/contracts/vehicle_domain_01.json": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/contracts/vehicle_domain_02.json": {
-      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/contracts/vehicle_domain_02.json": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/contracts/vehicle_domain_03.json": {
-      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/contracts/vehicle_domain_03.json": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/contracts/vehicle_domain_04.json": {
-      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/contracts/vehicle_domain_04.json": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/contracts/vehicle_lifecycle_01.json": {
-      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/contracts/vehicle_lifecycle_01.json": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/contracts/vehicle_lifecycle_02.json": {
-      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/contracts/vehicle_lifecycle_02.json": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/contracts/vehicle_lifecycle_03.json": {
-      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/contracts/vehicle_lifecycle_03.json": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/contracts/vehicle_semantics_01.json": {
-      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/contracts/vehicle_semantics_01.json": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/contracts/vehicle_semantics_02.json": {
-      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/contracts/vehicle_semantics_02.json": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/contracts/vehicle_semantics_03.json": {
-      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/contracts/vehicle_semantics_03.json": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/dialect4/README.md": {
-      "basis": "R14; ledger MIGRATE/markdown-document -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/dialect4/README.md": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/markdown-document -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/dialect4/bindings.py": {
-      "basis": "R14; ledger MIGRATE/authoring-tool-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/dialect4/bindings.py": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/authoring-tool-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/dialect4/check_contracts.py": {
-      "basis": "R14; ledger MIGRATE/authoring-tool-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/dialect4/check_contracts.py": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/authoring-tool-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/dialect4/cli.py": {
-      "basis": "R14; ledger MIGRATE/authoring-tool-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/dialect4/cli.py": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/authoring-tool-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/dialect4/collection-index.json": {
+    "collection/dialect4/collection-index.json": {
       "basis": "R14; ledger REGENERATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/dialect4/conformance-corpus.jsonl": {
+    "collection/dialect4/conformance-corpus.jsonl": {
       "basis": "R14; ledger REGENERATE/conformance-corpus -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/dialect4/conformance.py": {
-      "basis": "R14; ledger MIGRATE/authoring-tool-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/dialect4/conformance.py": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/authoring-tool-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/dialect4/contracts/ecosystem_01.json": {
+    "collection/dialect4/contracts/ecosystem_01.json": {
       "basis": "R14; ledger REGENERATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/dialect4/contracts/ecosystem_02.json": {
+    "collection/dialect4/contracts/ecosystem_02.json": {
       "basis": "R14; ledger REGENERATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/dialect4/contracts/emerging_01.json": {
+    "collection/dialect4/contracts/emerging_01.json": {
       "basis": "R14; ledger REGENERATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/dialect4/contracts/emerging_02.json": {
+    "collection/dialect4/contracts/emerging_02.json": {
       "basis": "R14; ledger REGENERATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/dialect4/contracts/engineering_twin_01.json": {
+    "collection/dialect4/contracts/engineering_twin_01.json": {
       "basis": "R14; ledger REGENERATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/dialect4/contracts/engineering_twin_02.json": {
+    "collection/dialect4/contracts/engineering_twin_02.json": {
       "basis": "R14; ledger REGENERATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/dialect4/contracts/engineering_twin_03.json": {
+    "collection/dialect4/contracts/engineering_twin_03.json": {
       "basis": "R14; ledger REGENERATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/dialect4/contracts/engineering_twin_04.json": {
+    "collection/dialect4/contracts/engineering_twin_04.json": {
       "basis": "R14; ledger REGENERATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/dialect4/contracts/foundation_oa_01.json": {
+    "collection/dialect4/contracts/foundation_oa_01.json": {
       "basis": "R14; ledger REGENERATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/dialect4/contracts/foundation_oa_02.json": {
+    "collection/dialect4/contracts/foundation_oa_02.json": {
       "basis": "R14; ledger REGENERATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/dialect4/contracts/foundation_st_01.json": {
+    "collection/dialect4/contracts/foundation_st_01.json": {
       "basis": "R14; ledger REGENERATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/dialect4/contracts/foundation_st_02.json": {
+    "collection/dialect4/contracts/foundation_st_02.json": {
       "basis": "R14; ledger REGENERATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/dialect4/contracts/foundation_x_01.json": {
+    "collection/dialect4/contracts/foundation_x_01.json": {
       "basis": "R14; ledger REGENERATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/dialect4/contracts/foundation_za_01.json": {
+    "collection/dialect4/contracts/foundation_za_01.json": {
       "basis": "R14; ledger REGENERATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/dialect4/contracts/foundation_za_02.json": {
+    "collection/dialect4/contracts/foundation_za_02.json": {
       "basis": "R14; ledger REGENERATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/dialect4/contracts/vehicle_domain_01.json": {
+    "collection/dialect4/contracts/vehicle_domain_01.json": {
       "basis": "R14; ledger REGENERATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/dialect4/contracts/vehicle_domain_02.json": {
+    "collection/dialect4/contracts/vehicle_domain_02.json": {
       "basis": "R14; ledger REGENERATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/dialect4/contracts/vehicle_domain_03.json": {
+    "collection/dialect4/contracts/vehicle_domain_03.json": {
       "basis": "R14; ledger REGENERATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/dialect4/contracts/vehicle_domain_04.json": {
+    "collection/dialect4/contracts/vehicle_domain_04.json": {
       "basis": "R14; ledger REGENERATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/dialect4/contracts/vehicle_lifecycle_01.json": {
+    "collection/dialect4/contracts/vehicle_lifecycle_01.json": {
       "basis": "R14; ledger REGENERATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/dialect4/contracts/vehicle_lifecycle_02.json": {
+    "collection/dialect4/contracts/vehicle_lifecycle_02.json": {
       "basis": "R14; ledger REGENERATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/dialect4/contracts/vehicle_lifecycle_03.json": {
+    "collection/dialect4/contracts/vehicle_lifecycle_03.json": {
       "basis": "R14; ledger REGENERATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/dialect4/contracts/vehicle_semantics_01.json": {
+    "collection/dialect4/contracts/vehicle_semantics_01.json": {
       "basis": "R14; ledger REGENERATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/dialect4/contracts/vehicle_semantics_02.json": {
+    "collection/dialect4/contracts/vehicle_semantics_02.json": {
       "basis": "R14; ledger REGENERATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/dialect4/contracts/vehicle_semantics_03.json": {
+    "collection/dialect4/contracts/vehicle_semantics_03.json": {
       "basis": "R14; ledger REGENERATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/dialect4/engineering-conformance-corpus.jsonl": {
-      "basis": "R14; ledger MIGRATE/conformance-corpus -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/dialect4/engineering-conformance-corpus.jsonl": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/conformance-corpus -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/dialect4/engineering-contract.json": {
-      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/dialect4/engineering-contract.json": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/dialect4/engineering-document-mapping.json": {
-      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/dialect4/engineering-document-mapping.json": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/dialect4/file_formats.py": {
-      "basis": "R14; ledger MIGRATE/authoring-tool-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/dialect4/file_formats.py": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/authoring-tool-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/dialect4/generate_collection.py": {
-      "basis": "R14; ledger MIGRATE/authoring-tool-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/dialect4/generate_collection.py": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/authoring-tool-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/dialect4/generate_conformance.py": {
-      "basis": "R14; ledger MIGRATE/authoring-tool-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/dialect4/generate_conformance.py": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/authoring-tool-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/dialect4/model.py": {
-      "basis": "R14; ledger MIGRATE/authoring-tool-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/dialect4/model.py": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/authoring-tool-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/dialect4/project.py": {
-      "basis": "R14; ledger MIGRATE/authoring-tool-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/dialect4/project.py": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/authoring-tool-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/dialect4/schema.json": {
+    "collection/dialect4/schema.json": {
       "basis": "R4-EXCEPTION; ledger MIGRATE/authoring-tool-module -- the normative record grammar and the sole claimant to the bare \"oaif/4.0.0\" token since owner decision G-1 of 2026-12-23: declares const \"oaif/4.0.0\" at :7 with required ['format', 'identity', 'revision', 'purpose', 'types', 'interactions'], which shares only the token field with schemas/interface.schema.json:1459 at \"oaif/3.0.0\" while requiring ['identity', 'interactions', 'purpose', 'revision'], which that document does not declare, so no record conforms to both and the two tokens are what keep the two languages apart -- governance/authority-model.md section 5",
       "review_status": "NOT_RECORDED",
       "status": "normative"
     },
-    "collection-4.0.0/dialect4/sdk-js-runtime.mjs": {
-      "basis": "R14; ledger MIGRATE/language-representation -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/dialect4/sdk-js-runtime.mjs": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/language-representation -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/dialect4/sdk.py": {
-      "basis": "R14; ledger MIGRATE/authoring-tool-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/dialect4/sdk.py": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/authoring-tool-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/dialect4/study-contract.json": {
-      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/dialect4/study-contract.json": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/dialect4/syntax-classes.json": {
-      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/dialect4/syntax-classes.json": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/generate_engineering.py": {
-      "basis": "R14; ledger MIGRATE/authoring-tool-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/generate_engineering.py": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/authoring-tool-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/manifest.json": {
-      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/manifest.json": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/review-census-2f2a57f.csv": {
+    "collection/review-census-2f2a57f.csv": {
       "basis": "R14; ledger PRESERVE/record-tabulation -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/run_checks.py": {
-      "basis": "R14; ledger MIGRATE/authoring-tool-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/run_checks.py": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/authoring-tool-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/standards-crosswalk.json": {
-      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/standards-crosswalk.json": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/study/README.md": {
-      "basis": "R14; ledger MIGRATE/markdown-document -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/study/README.md": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/markdown-document -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/study/contract.json": {
-      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/study/contract.json": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/study/example-summary.json": {
-      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/study/example-summary.json": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/test_fixtures/README.md": {
-      "basis": "R14; ledger MIGRATE/markdown-document -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/test_fixtures/README.md": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/markdown-document -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/test_fixtures/dialect4/behavior.py": {
-      "basis": "R14; ledger MIGRATE/authoring-tool-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/test_fixtures/dialect4/behavior.py": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/authoring-tool-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/test_fixtures/dialect4/study_provider.py": {
-      "basis": "R14; ledger MIGRATE/authoring-tool-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/test_fixtures/dialect4/study_provider.py": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/authoring-tool-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/test_fixtures/source_study/cli.py": {
-      "basis": "R14; ledger MIGRATE/authoring-tool-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/test_fixtures/source_study/cli.py": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/authoring-tool-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/test_fixtures/source_study/engine.py": {
-      "basis": "R14; ledger MIGRATE/authoring-tool-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/test_fixtures/source_study/engine.py": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/authoring-tool-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/test_fixtures/source_study/test_study.py": {
-      "basis": "R14; ledger MIGRATE/python-test-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/test_fixtures/source_study/test_study.py": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/python-test-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/test_fixtures/study_math.py": {
-      "basis": "R14; ledger MIGRATE/authoring-tool-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/test_fixtures/study_math.py": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/authoring-tool-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/trace/ecosystem.json": {
-      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/trace/ecosystem.json": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/trace/emerging.json": {
-      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/trace/emerging.json": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/trace/engineering_twin.json": {
-      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/trace/engineering_twin.json": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/trace/foundation_oa.json": {
-      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/trace/foundation_oa.json": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/trace/foundation_st.json": {
-      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/trace/foundation_st.json": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/trace/foundation_x.json": {
-      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/trace/foundation_x.json": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/trace/foundation_za.json": {
-      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/trace/foundation_za.json": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/trace/vehicle_domain_01.json": {
-      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/trace/vehicle_domain_01.json": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/trace/vehicle_domain_02.json": {
-      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/trace/vehicle_domain_02.json": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/trace/vehicle_domain_03.json": {
-      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/trace/vehicle_domain_03.json": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/trace/vehicle_domain_04.json": {
-      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/trace/vehicle_domain_04.json": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/trace/vehicle_lifecycle.json": {
-      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/trace/vehicle_lifecycle.json": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/trace/vehicle_semantics.json": {
-      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/trace/vehicle_semantics.json": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/validate.py": {
-      "basis": "R14; ledger MIGRATE/authoring-tool-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+    "collection/validate.py": {
+      "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/authoring-tool-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
@@ -941,212 +941,212 @@
       "status": "informative"
     },
     "examples/README.md": {
-      "basis": "R14; ledger PRESERVE/markdown-document -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "basis": "R14; ledger PRESERVE/markdown-document -- illustrative fixture; collection/README.md:14 labels the fixtures non-normative",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
     "examples/adaptive_provider.yaml": {
-      "basis": "R14; ledger PRESERVE/example-fixture -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "basis": "R14; ledger PRESERVE/example-fixture -- illustrative fixture; collection/README.md:14 labels the fixtures non-normative",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
     "examples/agent_catalog.yaml": {
-      "basis": "R14; ledger PRESERVE/example-fixture -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "basis": "R14; ledger PRESERVE/example-fixture -- illustrative fixture; collection/README.md:14 labels the fixtures non-normative",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
     "examples/ai_perception.yaml": {
-      "basis": "R14; ledger PRESERVE/example-fixture -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "basis": "R14; ledger PRESERVE/example-fixture -- illustrative fixture; collection/README.md:14 labels the fixtures non-normative",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
     "examples/architectures/zonal_vehicle.yaml": {
-      "basis": "R14; ledger PRESERVE/example-fixture -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "basis": "R14; ledger PRESERVE/example-fixture -- illustrative fixture; collection/README.md:14 labels the fixtures non-normative",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
     "examples/bindings/fmi-modelDescription.xml": {
-      "basis": "R14; ledger PRESERVE/language-representation -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "basis": "R14; ledger PRESERVE/language-representation -- illustrative fixture; collection/README.md:14 labels the fixtures non-normative",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
     "examples/bindings/models/asyncapi_event_u32.json": {
-      "basis": "R14; ledger PRESERVE/json-record -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "basis": "R14; ledger PRESERVE/json-record -- illustrative fixture; collection/README.md:14 labels the fixtures non-normative",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
     "examples/bindings/models/asyncapi_event_u32.plan.json": {
-      "basis": "R14; ledger REGENERATE/json-record -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "basis": "R14; ledger REGENERATE/json-record -- illustrative fixture; collection/README.md:14 labels the fixtures non-normative",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
     "examples/bindings/models/dbc_signal_u32.dbc": {
-      "basis": "R14; ledger PRESERVE/language-representation -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "basis": "R14; ledger PRESERVE/language-representation -- illustrative fixture; collection/README.md:14 labels the fixtures non-normative",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
     "examples/bindings/models/dbc_signal_u32.plan.json": {
-      "basis": "R14; ledger REGENERATE/json-record -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "basis": "R14; ledger REGENERATE/json-record -- illustrative fixture; collection/README.md:14 labels the fixtures non-normative",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
     "examples/bindings/models/ifex_event_u32.plan.json": {
-      "basis": "R14; ledger REGENERATE/json-record -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "basis": "R14; ledger REGENERATE/json-record -- illustrative fixture; collection/README.md:14 labels the fixtures non-normative",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
     "examples/bindings/models/ifex_event_u32.yaml": {
-      "basis": "R14; ledger PRESERVE/example-fixture -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "basis": "R14; ledger PRESERVE/example-fixture -- illustrative fixture; collection/README.md:14 labels the fixtures non-normative",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
     "examples/bindings/models/omg_idl_property_u32.idl": {
-      "basis": "R14; ledger PRESERVE/language-representation -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "basis": "R14; ledger PRESERVE/language-representation -- illustrative fixture; collection/README.md:14 labels the fixtures non-normative",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
     "examples/bindings/models/omg_idl_property_u32.plan.json": {
-      "basis": "R14; ledger REGENERATE/json-record -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "basis": "R14; ledger REGENERATE/json-record -- illustrative fixture; collection/README.md:14 labels the fixtures non-normative",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
     "examples/bindings/models/vss_sensor_u32.plan.json": {
-      "basis": "R14; ledger REGENERATE/json-record -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "basis": "R14; ledger REGENERATE/json-record -- illustrative fixture; collection/README.md:14 labels the fixtures non-normative",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
     "examples/bindings/models/vss_sensor_u32.vspec": {
-      "basis": "R14; ledger PRESERVE/language-representation -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "basis": "R14; ledger PRESERVE/language-representation -- illustrative fixture; collection/README.md:14 labels the fixtures non-normative",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
     "examples/bindings/models/wit_property_u32.plan.json": {
-      "basis": "R14; ledger REGENERATE/json-record -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "basis": "R14; ledger REGENERATE/json-record -- illustrative fixture; collection/README.md:14 labels the fixtures non-normative",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
     "examples/bindings/models/wit_property_u32.wit": {
-      "basis": "R14; ledger PRESERVE/language-representation -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "basis": "R14; ledger PRESERVE/language-representation -- illustrative fixture; collection/README.md:14 labels the fixtures non-normative",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
     "examples/bindings/models/wot_property_u32.json": {
-      "basis": "R14; ledger PRESERVE/json-record -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "basis": "R14; ledger PRESERVE/json-record -- illustrative fixture; collection/README.md:14 labels the fixtures non-normative",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
     "examples/bindings/models/wot_property_u32.plan.json": {
-      "basis": "R14; ledger REGENERATE/json-record -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "basis": "R14; ledger REGENERATE/json-record -- illustrative fixture; collection/README.md:14 labels the fixtures non-normative",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
     "examples/bindings/models/yang_leaf_u32.plan.json": {
-      "basis": "R14; ledger REGENERATE/json-record -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "basis": "R14; ledger REGENERATE/json-record -- illustrative fixture; collection/README.md:14 labels the fixtures non-normative",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
     "examples/bindings/models/yang_leaf_u32.yang": {
-      "basis": "R14; ledger PRESERVE/language-representation -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "basis": "R14; ledger PRESERVE/language-representation -- illustrative fixture; collection/README.md:14 labels the fixtures non-normative",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
     "examples/bindings/observation.avsc": {
-      "basis": "R14; ledger PRESERVE/language-representation -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "basis": "R14; ledger PRESERVE/language-representation -- illustrative fixture; collection/README.md:14 labels the fixtures non-normative",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
     "examples/bindings/observation.fbs": {
-      "basis": "R14; ledger PRESERVE/language-representation -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "basis": "R14; ledger PRESERVE/language-representation -- illustrative fixture; collection/README.md:14 labels the fixtures non-normative",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
     "examples/bindings/observation.proto": {
-      "basis": "R14; ledger PRESERVE/language-representation -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "basis": "R14; ledger PRESERVE/language-representation -- illustrative fixture; collection/README.md:14 labels the fixtures non-normative",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
     "examples/bindings/observation.protobuf.plan.json": {
-      "basis": "R14; ledger REGENERATE/json-record -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "basis": "R14; ledger REGENERATE/json-record -- illustrative fixture; collection/README.md:14 labels the fixtures non-normative",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
     "examples/bindings/observation.yaml": {
-      "basis": "R14; ledger PRESERVE/example-fixture -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "basis": "R14; ledger PRESERVE/example-fixture -- illustrative fixture; collection/README.md:14 labels the fixtures non-normative",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
     "examples/compositions/mixed_system.json": {
-      "basis": "R14; ledger PRESERVE/json-record -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "basis": "R14; ledger PRESERVE/json-record -- illustrative fixture; collection/README.md:14 labels the fixtures non-normative",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
     "examples/embedded_speed.yaml": {
-      "basis": "R14; ledger PRESERVE/example-fixture -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "basis": "R14; ledger PRESERVE/example-fixture -- illustrative fixture; collection/README.md:14 labels the fixtures non-normative",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
     "examples/external_observation.yaml": {
-      "basis": "R14; ledger PRESERVE/example-fixture -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "basis": "R14; ledger PRESERVE/example-fixture -- illustrative fixture; collection/README.md:14 labels the fixtures non-normative",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
     "examples/fleet_events.yaml": {
-      "basis": "R14; ledger PRESERVE/example-fixture -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "basis": "R14; ledger PRESERVE/example-fixture -- illustrative fixture; collection/README.md:14 labels the fixtures non-normative",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
     "examples/iot_offline.yaml": {
-      "basis": "R14; ledger PRESERVE/example-fixture -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "basis": "R14; ledger PRESERVE/example-fixture -- illustrative fixture; collection/README.md:14 labels the fixtures non-normative",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
     "examples/robot_observation.yaml": {
-      "basis": "R14; ledger PRESERVE/example-fixture -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "basis": "R14; ledger PRESERVE/example-fixture -- illustrative fixture; collection/README.md:14 labels the fixtures non-normative",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
     "examples/safety_observation.yaml": {
-      "basis": "R14; ledger PRESERVE/example-fixture -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "basis": "R14; ledger PRESERVE/example-fixture -- illustrative fixture; collection/README.md:14 labels the fixtures non-normative",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
     "examples/simulator.yaml": {
-      "basis": "R14; ledger PRESERVE/example-fixture -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "basis": "R14; ledger PRESERVE/example-fixture -- illustrative fixture; collection/README.md:14 labels the fixtures non-normative",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
     "examples/stateful_config.yaml": {
-      "basis": "R14; ledger PRESERVE/example-fixture -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "basis": "R14; ledger PRESERVE/example-fixture -- illustrative fixture; collection/README.md:14 labels the fixtures non-normative",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
     "examples/structured_data.yaml": {
-      "basis": "R14; ledger PRESERVE/example-fixture -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "basis": "R14; ledger PRESERVE/example-fixture -- illustrative fixture; collection/README.md:14 labels the fixtures non-normative",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
     "examples/temperature.binding.json": {
-      "basis": "R14; ledger PRESERVE/json-record -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "basis": "R14; ledger PRESERVE/json-record -- illustrative fixture; collection/README.md:14 labels the fixtures non-normative",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
     "examples/temperature.json": {
-      "basis": "R14; ledger PRESERVE/json-record -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "basis": "R14; ledger PRESERVE/json-record -- illustrative fixture; collection/README.md:14 labels the fixtures non-normative",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
     "examples/temperature.yaml": {
-      "basis": "R14; ledger PRESERVE/example-fixture -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "basis": "R14; ledger PRESERVE/example-fixture -- illustrative fixture; collection/README.md:14 labels the fixtures non-normative",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
     "examples/values/structured.json": {
-      "basis": "R14; ledger PRESERVE/json-record -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "basis": "R14; ledger PRESERVE/json-record -- illustrative fixture; collection/README.md:14 labels the fixtures non-normative",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
     "examples/values/temperature.json": {
-      "basis": "R14; ledger PRESERVE/json-record -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "basis": "R14; ledger PRESERVE/json-record -- illustrative fixture; collection/README.md:14 labels the fixtures non-normative",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
@@ -1505,6 +1505,11 @@
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
+    "governance/relocation/collection-relocation-2026-12-23.md": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
     "governance/relocation/destination-decision.md": {
       "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
       "review_status": "NOT_RECORDED",
@@ -1516,6 +1521,11 @@
       "status": "informative"
     },
     "governance/relocation/dialect4-contract-crosswalk.md": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/relocation/native-quarantine-2026-12-23.md": {
       "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
       "review_status": "NOT_RECORDED",
       "status": "informative"
@@ -1565,7 +1575,7 @@
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "governance/relocation/review-census-484b15b.csv": {
+    "governance/relocation/review-census-23eff30.csv": {
       "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
       "review_status": "NOT_RECORDED",
       "status": "informative"
@@ -1681,7 +1691,7 @@
       "status": "informative"
     },
     "oaif/dds_types.py": {
-      "basis": "R12; ledger EXTERNALIZE (PENDING OWNER DECISION F-1)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "basis": "R12; ledger PRESERVE (OWNER DECISION G-3 SURVIVOR)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
@@ -1702,111 +1712,6 @@
     },
     "oaif/models.py": {
       "basis": "R12; ledger PRESERVE/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
-    "oaif/native.py": {
-      "basis": "R12; ledger EXTERNALIZE (PENDING OWNER DECISION F-1)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
-    "oaif/native_abi.py": {
-      "basis": "R12; ledger EXTERNALIZE (PENDING OWNER DECISION F-1)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
-    "oaif/native_accelerator.py": {
-      "basis": "R12; ledger EXTERNALIZE (PENDING OWNER DECISION F-1)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
-    "oaif/native_bus.py": {
-      "basis": "R12; ledger EXTERNALIZE (PENDING OWNER DECISION F-1)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
-    "oaif/native_ceremony.py": {
-      "basis": "R12; ledger EXTERNALIZE (PENDING OWNER DECISION F-1)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
-    "oaif/native_column.py": {
-      "basis": "R12; ledger EXTERNALIZE (PENDING OWNER DECISION F-1)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
-    "oaif/native_description.py": {
-      "basis": "R12; ledger EXTERNALIZE (PENDING OWNER DECISION F-1)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
-    "oaif/native_device.py": {
-      "basis": "R12; ledger EXTERNALIZE (PENDING OWNER DECISION F-1)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
-    "oaif/native_diagnostics.py": {
-      "basis": "R12; ledger EXTERNALIZE (PENDING OWNER DECISION F-1)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
-    "oaif/native_evidence.py": {
-      "basis": "R12; ledger EXTERNALIZE (PENDING OWNER DECISION F-1)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
-    "oaif/native_industrial.py": {
-      "basis": "R12; ledger EXTERNALIZE (PENDING OWNER DECISION F-1)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
-    "oaif/native_measurement.py": {
-      "basis": "R12; ledger EXTERNALIZE (PENDING OWNER DECISION F-1)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
-    "oaif/native_middleware.py": {
-      "basis": "R12; ledger EXTERNALIZE (PENDING OWNER DECISION F-1)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
-    "oaif/native_osi.py": {
-      "basis": "R12; ledger EXTERNALIZE (PENDING OWNER DECISION F-1)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
-    "oaif/native_pins.py": {
-      "basis": "R12; ledger EXTERNALIZE (PENDING OWNER DECISION F-1)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
-    "oaif/native_ros2.py": {
-      "basis": "R12; ledger EXTERNALIZE (PENDING OWNER DECISION F-1)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
-    "oaif/native_rpc.py": {
-      "basis": "R12; ledger EXTERNALIZE (PENDING OWNER DECISION F-1)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
-    "oaif/native_scenario.py": {
-      "basis": "R12; ledger EXTERNALIZE (PENDING OWNER DECISION F-1)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
-    "oaif/native_serialization.py": {
-      "basis": "R12; ledger EXTERNALIZE (PENDING OWNER DECISION F-1)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
-    "oaif/native_transport.py": {
-      "basis": "R12; ledger EXTERNALIZE (PENDING OWNER DECISION F-1)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
-    "oaif/native_v2x.py": {
-      "basis": "R12; ledger EXTERNALIZE (PENDING OWNER DECISION F-1)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
@@ -2040,6 +1945,11 @@
       "review_status": "NOT_RECORDED",
       "status": "rationale"
     },
+    "research/publisher-rereads-2026-12-23.md": {
+      "basis": "R11; ledger UNLISTED/unclassified -- dated design rationale and derivation input; it states no obligation",
+      "review_status": "NOT_RECORDED",
+      "status": "rationale"
+    },
     "research/qualification-campaign-plan-2026-12-21.md": {
       "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
       "review_status": "NOT_RECORDED",
@@ -2125,6 +2035,11 @@
       "review_status": "NOT_RECORDED",
       "status": "rationale"
     },
+    "research/w3c-process-2026-12-23.md": {
+      "basis": "R11; ledger UNLISTED/unclassified -- dated design rationale and derivation input; it states no obligation",
+      "review_status": "NOT_RECORDED",
+      "status": "rationale"
+    },
     "research/wot-td2-binding-registry-tracking-2026-12-21.md": {
       "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
       "review_status": "NOT_RECORDED",
@@ -2171,7 +2086,7 @@
       "status": "normative"
     },
     "schemas/interface.schema.json": {
-      "basis": "R4-EXCEPTION; the interface document grammar, re-labelled a compatibility representation by owner decision G-1 of 2026-12-23 rather than a normative one: :1459 declares const \"oaif/3.0.0\" with required ['format', 'id', 'version', 'description', 'members'], the identity the 25 declarations under collection-4.0.0/contracts/ already carried, and the normative record grammar is collection-4.0.0/dialect4/schema.json:7 at \"oaif/4.0.0\". The two languages remain disjoint -- this document requires ['description', 'id', 'members', 'version'], none of which the normative schema declares -- so the supported mapping between them is the limited field projection in governance/relocation/dialect4-contract-crosswalk.md, never a semantic equivalence; seven capabilities carried here and not by the normative grammar are enumerated with a declared carrier or a documented successor in grammar/capability-matrix.md",
+      "basis": "R4-EXCEPTION; the interface document grammar, re-labelled a compatibility representation by owner decision G-1 of 2026-12-23 rather than a normative one: :1459 declares const \"oaif/3.0.0\" with required ['format', 'id', 'version', 'description', 'members'], the identity the 25 declarations under collection/contracts/ already carried, and the normative record grammar is collection/dialect4/schema.json:7 at \"oaif/4.0.0\". The two languages remain disjoint -- this document requires ['description', 'id', 'members', 'version'], none of which the normative schema declares -- so the supported mapping between them is the limited field projection in governance/relocation/dialect4-contract-crosswalk.md, never a semantic equivalence; seven capabilities carried here and not by the normative grammar are enumerated with a declared carrier or a documented successor in grammar/capability-matrix.md",
       "review_status": "NOT_RECORDED",
       "status": "compatibility"
     },
@@ -2876,7 +2791,7 @@
       "status": "informative"
     },
     "tests/test_authoring.py": {
-      "basis": "R13; ledger UNLISTED/unclassified -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "basis": "R13; ledger MIGRATE/python-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
@@ -2886,7 +2801,7 @@
       "status": "informative"
     },
     "tests/test_behavior.py": {
-      "basis": "R13; ledger UNLISTED/unclassified -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "basis": "R13; ledger MIGRATE/python-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
@@ -2971,7 +2886,7 @@
       "status": "informative"
     },
     "tests/test_dialect4.py": {
-      "basis": "R13; ledger UNLISTED/unclassified -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "basis": "R13; ledger MIGRATE/python-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
@@ -2981,7 +2896,7 @@
       "status": "informative"
     },
     "tests/test_engineering.py": {
-      "basis": "R13; ledger UNLISTED/unclassified -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "basis": "R13; ledger MIGRATE/python-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
@@ -3046,7 +2961,7 @@
       "status": "informative"
     },
     "tests/test_layout.py": {
-      "basis": "R13; ledger UNLISTED/unclassified -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "basis": "R13; ledger MIGRATE/python-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
@@ -3250,8 +3165,113 @@
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
+    "tools/native.py": {
+      "basis": "R12; ledger EXTERNALIZE (OWNER DECISION G-3 QUARANTINE ACCEPTED 2026-12-23)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tools/native_abi.py": {
+      "basis": "R12; ledger EXTERNALIZE (OWNER DECISION G-3 QUARANTINE ACCEPTED 2026-12-23)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tools/native_accelerator.py": {
+      "basis": "R12; ledger EXTERNALIZE (OWNER DECISION G-3 QUARANTINE ACCEPTED 2026-12-23)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tools/native_bus.py": {
+      "basis": "R12; ledger EXTERNALIZE (OWNER DECISION G-3 QUARANTINE ACCEPTED 2026-12-23)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tools/native_ceremony.py": {
+      "basis": "R12; ledger EXTERNALIZE (OWNER DECISION G-3 QUARANTINE ACCEPTED 2026-12-23)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tools/native_column.py": {
+      "basis": "R12; ledger EXTERNALIZE (OWNER DECISION G-3 QUARANTINE ACCEPTED 2026-12-23)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tools/native_description.py": {
+      "basis": "R12; ledger EXTERNALIZE (OWNER DECISION G-3 QUARANTINE ACCEPTED 2026-12-23)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tools/native_device.py": {
+      "basis": "R12; ledger EXTERNALIZE (OWNER DECISION G-3 QUARANTINE ACCEPTED 2026-12-23)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tools/native_diagnostics.py": {
+      "basis": "R12; ledger EXTERNALIZE (OWNER DECISION G-3 QUARANTINE ACCEPTED 2026-12-23)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tools/native_evidence.py": {
+      "basis": "R12; ledger EXTERNALIZE (OWNER DECISION G-3 QUARANTINE ACCEPTED 2026-12-23)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
     "tools/native_headers.py": {
       "basis": "R12; ledger MIGRATE/authoring-tool-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tools/native_industrial.py": {
+      "basis": "R12; ledger EXTERNALIZE (OWNER DECISION G-3 QUARANTINE ACCEPTED 2026-12-23)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tools/native_measurement.py": {
+      "basis": "R12; ledger EXTERNALIZE (OWNER DECISION G-3 QUARANTINE ACCEPTED 2026-12-23)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tools/native_middleware.py": {
+      "basis": "R12; ledger EXTERNALIZE (OWNER DECISION G-3 QUARANTINE ACCEPTED 2026-12-23)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tools/native_osi.py": {
+      "basis": "R12; ledger EXTERNALIZE (OWNER DECISION G-3 QUARANTINE ACCEPTED 2026-12-23)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tools/native_pins.py": {
+      "basis": "R12; ledger EXTERNALIZE (OWNER DECISION G-3 QUARANTINE ACCEPTED 2026-12-23)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tools/native_ros2.py": {
+      "basis": "R12; ledger EXTERNALIZE (OWNER DECISION G-3 QUARANTINE ACCEPTED 2026-12-23)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tools/native_rpc.py": {
+      "basis": "R12; ledger EXTERNALIZE (OWNER DECISION G-3 QUARANTINE ACCEPTED 2026-12-23)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tools/native_scenario.py": {
+      "basis": "R12; ledger EXTERNALIZE (OWNER DECISION G-3 QUARANTINE ACCEPTED 2026-12-23)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tools/native_serialization.py": {
+      "basis": "R12; ledger EXTERNALIZE (OWNER DECISION G-3 QUARANTINE ACCEPTED 2026-12-23)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tools/native_transport.py": {
+      "basis": "R12; ledger EXTERNALIZE (OWNER DECISION G-3 QUARANTINE ACCEPTED 2026-12-23)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tools/native_v2x.py": {
+      "basis": "R12; ledger EXTERNALIZE (OWNER DECISION G-3 QUARANTINE ACCEPTED 2026-12-23)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
