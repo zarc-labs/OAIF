@@ -64,9 +64,9 @@ verdict are the ones committed. The freeze record `governance/baseline-4.0.0.jso
 
 | Freeze field | Value |
 | --- | --- |
-| `last_settled_verdict_run` | 51241348220 |
-| `last_settled_verdict_tests` | 1008 |
-| `last_settled_verdict_revision` | 7f3c9ff6eaf08198f46935c2b05c7613f5269b58 |
+| `last_settled_verdict_run` | 51248400925 |
+| `last_settled_verdict_tests` | 1011 |
+| `last_settled_verdict_revision` | 715fecd7b91b66d9e73139e5bd62141bd384f53c |
 
 plus its `counts` block, and one row per tracked artifact of the frozen revision giving path, byte
 size and SHA-256 -- rows that include `.github/workflows/verify.yml` itself and this record, so the
@@ -206,12 +206,26 @@ then `OK`, with no `FAIL: ` line, no `ERROR: ` line and no `##[error]` line in i
 13-20 all recorded `success`, so the frozen-inventory check, the build, the reproducibility measurement and
 the evidence assembly ran inside the attested lineage. The table's count is again that run's own measurement,
 not this tree's census: the tree this record freezes now derives **1,009** methods, the extra one being RC-035's
-`test_layer_table_defines_every_layer_the_inventory_uses`. That gate has not been executed by any hosted verdict
--- it is attested by its local run and by the refusal its tampered witness produces -- so this citation names a
-settled verdict that does not yet contain one of the tests the manifest pins. The next settlement at this tip is
-what closes that gap, and until then `verdict_at_source_revision` stays `false` with
+`test_layer_table_defines_every_layer_the_inventory_uses`. That gate had not been executed by any hosted verdict
+when the paragraph was written -- it was attested by its local run and by the refusal its tampered witness
+produces -- so that citation named a settled verdict missing one of the tests the manifest pinned. The gap
+closed at the next settlement: see the paragraph below. Until then `verdict_at_source_revision` stayed `false` with
 `verdict_revision_relation` `STRICT_ANCESTOR_OF_FROZEN_REVISION`, which is the honest state of a manifest that
 cannot cite a verdict at its own tip.
+
+Moved a fourth time on 2026-12-23 by the re-pin over the bound-correction wave: until that re-pin the three cells
+above read `last_settled_verdict_run` 51241348220, `last_settled_verdict_tests` 1008 and the revision
+`7f3c9ff6eaf08198f46935c2b05c7613f5269b58`. The citation now names run 51248400925 at
+`715fecd7b91b66d9e73139e5bd62141bd384f53c`, dispatched by the push that carried the RC-033 vocabulary gates, the
+publication-bound corrections following owner decision F-8 and the retirement of the "949 of 1,011" present tense.
+Its one job `158301501568` reports `Ran 1011 tests in 175.579s` then `OK`, with no `FAIL: ` line, no `ERROR: ` line
+and no `##[error]` line in its retained log, read from the log on 2026-12-23, and all 24 of that job's steps are
+recorded `success`. This is the first citation in this lineage that covers **every** method the frozen tree defines:
+the census at that revision is 1,011 `def test_` methods over 75 modules of the tests package -- measured, not carried -- and
+the RC-035 layer-table gate and both RC-033 vocabulary gates are inside the executed set, so the gap the previous
+paragraph recorded is closed rather than deferred. `verdict_at_source_revision` remains `false` and
+`verdict_revision_relation` remains `STRICT_ANCESTOR_OF_FROZEN_REVISION`, which is the permanent state of a manifest
+that cannot attest a verdict at its own tip; the relation, not the coverage, is what that field records.
 
 ## What is NOT retained
 
