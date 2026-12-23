@@ -64,9 +64,9 @@ verdict are the ones committed. The freeze record `governance/baseline-4.0.0.jso
 
 | Freeze field | Value |
 | --- | --- |
-| `last_settled_verdict_run` | 51217313661 |
-| `last_settled_verdict_tests` | 1005 |
-| `last_settled_verdict_revision` | 21cb36cc5651308f007e91871e87e22e7076d6ec |
+| `last_settled_verdict_run` | 51222840846 |
+| `last_settled_verdict_tests` | 1006 |
+| `last_settled_verdict_revision` | 4b58b4f3b3e3d15344bf7ed6414892875f75f5fc |
 
 plus its `counts` block, and one row per tracked artifact of the frozen revision giving path, byte
 size and SHA-256 -- rows that include `.github/workflows/verify.yml` itself and this record, so the
@@ -132,12 +132,25 @@ before this.
 Moved again on 2026-12-23 by the re-pin over the collection-harness import repair: until that re-pin the three
 cells above read `last_settled_verdict_run` 51198992159, `last_settled_verdict_tests` 955 and the revision
 `ddfb7463f51912d7c7a0d927a78bc13331218594`, which was the red `pre-main` verdict the F-2/F-5/F-6 landing cited
-because nothing had settled after it. The citation now names run 51217313661, the first verdict to settle
+because nothing had settled after it. That re-pin named run 51217313661, the first verdict to settle
 afterwards, which is green: its one job reports `Ran 1005 tests in 236.874s` then `OK` at the revision
 `main`, `pre-main` and `4.0.0` all pointed at. The 1005 figure is that run's own measurement, not this tree's
 census -- the by-path leg added to repair the harness raises the derived census to 1006, which
 `governance/verification.md` states and `tests/test_spec_claims.py` gates. Nothing about the older cited runs
 is re-measured here.
+Moved again on 2026-12-23 by the re-pin over that leg's own attestation: until this re-pin the three cells above
+read `last_settled_verdict_run` 51217313661, `last_settled_verdict_tests` 1005 and the revision
+`21cb36cc5651308f007e91871e87e22e7076d6ec`. That citation was truthful but weak, because the run it named settled
+at a strict ancestor of the tree it froze and therefore proved a suite that did not yet contain the by-path leg --
+it attested bytes it could not have executed. The citation now names run 51222840846, dispatched by the `pre-main`
+push of `4b58b4f3b3e3d15344bf7ed6414892875f75f5fc` and the first verdict to settle at bytes that do contain that
+leg: its one job `158216851933` reports `Ran 1006 tests in 206.598s` then `OK` with no `##[error]` line, and the
+retained log carries `test_harness_selected_suites_run_by_path (test_layout.LayoutTests.test_harness_selected_suites_run_by_path)`
+followed by `ok` -- so the test count in the table above is that run's own measurement and the leg the previous
+citation could not have seen is now inside the attested lineage. `verdict_at_source_revision` stays `false` and
+`verdict_revision_relation` stays `STRICT_ANCESTOR_OF_FROZEN_REVISION`, because this manifest pins itself and can
+never cite a verdict at its own tip; what moved is that the cited ancestor now executes every leg the frozen tree
+defines. Nothing about the older cited runs is re-measured here.
 
 ## What is NOT retained
 
