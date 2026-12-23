@@ -200,7 +200,7 @@ agent raising a CR is not a decision on it.
 | `opened` | 2026-12-22 |
 | `actor` | DELEGATED_AGENT |
 | `class` | conflict (interface-breaking by consequence) |
-| `affected_paths` | `schemas/interface.schema.json`, `collection-4.0.0/dialect4/schema.json`, `collection-4.0.0/dialect4/model.py`, `specification/core.md`, `specification/requirements.md` |
+| `affected_paths` | `schemas/interface.schema.json`, `collection/dialect4/schema.json`, `collection/dialect4/model.py`, `specification/core.md`, `specification/requirements.md` |
 | `trigger` | Measured at baseline: `schemas/interface.schema.json:1456` and `collection-4.0.0/dialect4/schema.json:7` both declare `const "oaif/4.0.0"`; the first requires `['format','id','version','description','members']`, the second `['format','identity','revision','purpose','types','interactions']`. Neither grammar is a superset of the other. |
 | `proposal` | Do not pick a winner in wave 2. Both claims are SUSPENDED for conformance effect under `governance/authority-model.md` §5.3; the owner decides which identity the token carries, or issues a union grammar and declares the loss or carrier for each side's unique capability (`$defs/outcome`, `facets`, `profiles` on one side; `ACTION_STATES`/`ACTION_TRANSITIONS`, `PRIMITIVES`, the syntax-class vocabulary on the other). |
 | `impact` | normative: stated · structural: breaking · compatibility: breaking · tooling: stated · rights: none |
@@ -218,7 +218,7 @@ rewritten: `blocks_release` and `disposition` stay as published, because §6's f
 agent-authored closure impossible and this file records no human approver.
 
 * The conflict is **decided**. Owner decision G-1 in `governance/owner-decisions-2026-12-23.md` splits the
-  bare token: `collection-4.0.0/dialect4/schema.json` is the sole claimant to `oaif/4.0.0`, and
+  bare token: `collection/dialect4/schema.json` is the sole claimant to `oaif/4.0.0`, and
   `schemas/interface.schema.json` speaks `oaif/3.0.0` as a compatibility grammar. That answers the
   `proposal` cell's first fork ("the owner decides which identity the token carries") and satisfies the
   second limb of `governance/maturity-model.md` D1's criterion — "or the conflict is resolved by a recorded
@@ -290,7 +290,7 @@ not reach — the choice needs the module owner, so it is a CR and not an edit b
 `tests/test_architecture_inventory.py`, `governance/authority-model.md`; `trigger` the `CITATION`
 pattern at `tests/test_architecture_inventory.py:42` recognises only `oaif, schemas, tests,
 specification, governance, research, bindings, conformance, .github`; a citation to
-`collection-4.0.0/…`, `docs/…`, `sdk/…`, `examples/…`, `tck/…` or `extensions/…` fails silently — it
+`collection/…`, `docs/…`, `sdk/…`, `examples/…`, `tck/…` or `extensions/…` fails silently — it
 is never checked rather than failing; `proposal` widen the alternation, or make a non-allowlisted
 `path:line` citation an error; `disposition` OPEN; `blocks_release` false;
 `approver`/`approval_date` `NOT_RECORDED`.
@@ -313,7 +313,7 @@ about which grammar it reads. `proposal` two remedies, priced: (a) route a bare 
 normative schema and retarget the composition lane's `$defs` reads, which is a build with its own
 acceptance evidence and lands the normative checker inside the package; or (b) state the limit — the
 packaged `validate` is the compatibility checker and the normative grammar's checker is
-collection-4.0.0/dialect4/check_contracts.py — in `specification/core.md`, the CLI help and
+collection/dialect4/check_contracts.py — in `specification/core.md`, the CLI help and
 docs/versioning.md, which is a sentence and moves nothing. This wave took neither silently: the
 `governance/compatibility.json` amendment of 2026-12-23 records the measured split and names this row.
 `disposition` OPEN — owner decision, because (a) changes what the candidate ships and (b) changes what the

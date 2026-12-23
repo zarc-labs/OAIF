@@ -15,28 +15,28 @@ OAIF is an interface and contract specification, not an implementation platform.
 
 ## Repository disposition at the current development stage
 
-The contract-only lane is the materialized independent 4.0.0 declarations, schema, value checker and fixtures in collection-4.0.0/dialect4/. Its standalone check requires Python and the existing JSON Schema library only. It deliberately does not import the source-dialect service, invoke a provider, compile a native SDK or require a legacy checkout. It is not a hardware or application qualification.
+The contract-only lane is the materialized independent 4.0.0 declarations, schema, value checker and fixtures in collection/dialect4/. Its standalone check requires Python and the existing JSON Schema library only. It deliberately does not import the source-dialect service, invoke a provider, compile a native SDK or require a legacy checkout. It is not a hardware or application qualification.
 
 | Area | Disposition |
 | --- | --- |
 | schemas/, specification/, examples/, conformance/, tck/ | Candidate contract/reference material; reconcile dialect authorities before normative admission |
 | bindings/ | Declarative mapping inventory; retain without implying implementation qualification |
-| collection-4.0.0/contracts/ and `trace/` | Preserved source declarations and trace evidence; not the independent 4.0.0 dialect |
-| collection-4.0.0/study/ | Preserved source-dialect declaration and synthetic example only |
-| collection-4.0.0/test_fixtures/ | All local study reference providers and behavior examples; non-normative test-only code, not part of portable contract verification |
+| collection/contracts/ and `trace/` | Preserved source declarations and trace evidence; not the independent 4.0.0 dialect |
+| collection/study/ | Preserved source-dialect declaration and synthetic example only |
+| collection/test_fixtures/ | All local study reference providers and behavior examples; non-normative test-only code, not part of portable contract verification |
 | `sdk/` | Representation examples and language-specific evidence, not required for contract authoring |
 | `oaif/native*.py`, tests/peers/, native integration suites and `requirements-verification.txt` | Inherited technology-specific verification implementation; outside the contract-only lane, retained pending separate relocation and dependency review |
 | governance/, research/, historical review records | Preserve evidence and scope limitations |
-| oaif/ outside `oaif/native*.py` (32 modules) and tests/ outside the native and peer suites | The contract-only core: value and semantics rules, schema materialization, CLI, registers and their gates. In the lane; the portable check re-implements its own subset independently in collection-4.0.0/dialect4/ rather than importing this package |
+| oaif/ outside `oaif/native*.py` (32 modules) and tests/ outside the native and peer suites | The contract-only core: value and semantics rules, schema materialization, CLI, registers and their gates. In the lane; the portable check re-implements its own subset independently in collection/dialect4/ rather than importing this package |
 | .github/ (workflows, issue and pull-request templates, `dependabot.yml`) | Repository-hosting material, not contract content. Gated: workflow citations are pinned in `tests/test_architecture_inventory.py`, pin coverage in `tests/test_cli_surface.py` |
 | extensions/ (record schema, records, register) | Extension framework reference material; declarative records only, no executable extension |
 | tools/ | Single repository-local helper (`tools/native_headers.py`), outside the contract-only lane and outside the portable check |
 | `build_records.py` | Generator for `extensions/records/*.json` and `extensions/register.json`. Placement is a root-level convenience, not a contract artifact; no drift gate currently re-runs it, unlike `sdk/` |
 | Root documentation and licensing files (`README.md`, `CONTRIBUTING.md`, `NOTICE`, `LICENSE`, `SECURITY.md`, `SUPPORT.md`, `CODE_OF_CONDUCT.md`, `CODEOWNERS`) | Project governance surface; not normative contract content |
 
-The independent 4.0 study behavior suite now shares only pure synthetic arithmetic through `test_fixtures/study_math.py`; it does not load the legacy source validator. `python collection-4.0.0/run_checks.py --portable` runs eight independent collection checks, including generated representation evidence and the engineering identifier-syntax equivalence suite. The two preserved historical source checks still require the pinned reference validator. The portable lane already required Node and Rust for generated-SDK evidence, so the identifier-syntax ECMAScript mirror introduces no new dependency. The standalone contract check remains the smaller Python-only, provider-free lane.
+The independent 4.0 study behavior suite now shares only pure synthetic arithmetic through `test_fixtures/study_math.py`; it does not load the legacy source validator. `python collection/run_checks.py --portable` runs eight independent collection checks, including generated representation evidence and the engineering identifier-syntax equivalence suite. The two preserved historical source checks still require the pinned reference validator. The portable lane already required Node and Rust for generated-SDK evidence, so the identifier-syntax ECMAScript mirror introduces no new dependency. The standalone contract check remains the smaller Python-only, provider-free lane.
 
-`collection-4.0.0/generate_engineering.py` is **not** part of the portable lane: it measures the twelve ordinary engineering document schemas, which live in the ZARC and ZARC-Studio repositories outside this one. Its outputs (`dialect4/syntax-classes.json`, `dialect4/engineering-document-mapping.json`) are committed contract material pinned by source Git blob SHA, and the portable checks re-derive their census from those artifacts rather than re-measuring the sources. The measured identifier vocabulary is declarative contract content; the agreed upper bounds for the unbounded source formats remain `OPEN` owner decisions and are not invented here.
+`collection/generate_engineering.py` is **not** part of the portable lane: it measures the twelve ordinary engineering document schemas, which live in the ZARC and ZARC-Studio repositories outside this one. Its outputs (`dialect4/syntax-classes.json`, `dialect4/engineering-document-mapping.json`) are committed contract material pinned by source Git blob SHA, and the portable checks re-derive their census from those artifacts rather than re-measuring the sources. The measured identifier vocabulary is declarative contract content; the agreed upper bounds for the unbounded source formats remain `OPEN` owner decisions and are not invented here.
 
 The strict whole-repository boundary is **not yet satisfied**: retained integration code and platform-specific expanded verification still share the branch, and the independent dialect and repository-root format are not yet a unified normative grammar. Do not equate portable contract success with whole-repository purification. Do not remove historical or trace evidence merely to make a qualification claim. A release must have one authoritative contract grammar, a portable mandatory authoring/conformance lane, and a separate external implementation/qualification programme.
 
@@ -45,7 +45,7 @@ The strict whole-repository boundary is **not yet satisfied**: retained integrat
 From a repository checkout with Python and the declared authoring dependencies:
 
 ```sh
-python collection-4.0.0/dialect4/check_contracts.py
+python collection/dialect4/check_contracts.py
 ```
 
 This verifies the materialized collection index, independent 4.0.0 schema, declarations and accept/reject value cases. Physical qualification and external virtual-lab execution remain separate from this check. No real-time, physical behavior or runtime integration claim follows from a pass.
