@@ -3,7 +3,7 @@
     "decides": "which combination of contract revision, grammar version, technology mapping version and conformance corpus version this repository may state at all, and what evidence each lane may publish",
     "does_not_decide": "admission, qualification, approval, release authorization or rights; no field of this record is any of those, and no human approver is recorded here because none exists",
     "read_by": "humans now; a mechanical gate in wave 3. Nothing in oaif/ opens this file, so a wrong row here is currently invisible to CI",
-    "relation_to_other_authorities": "oaif/__init__.py remains the single release-version authority, schemas/interface.schema.json remains the authority on the reference document shape, and collection-4.0.0/dialect4/schema.json remains the authority on the collection dialect-4 shape. This record maps them; it does not override any of them."
+    "relation_to_other_authorities": "oaif/__init__.py remains the single release-version authority, schemas/interface.schema.json remains the authority on the reference document shape, and collection/dialect4/schema.json remains the authority on the collection dialect-4 shape. This record maps them; it does not override any of them."
   },
   "fail_closed_rule": {
     "statement": "A combination is SUPPORTED only if one row of matrix names it exactly. No field is defaulted, no version is matched by prefix, no major is inferred from a minor, and a lookup that does not resolve to exactly one row MUST be treated as REFUSED_UNKNOWN_COMBINATION. Silence is not acceptance.",
@@ -50,7 +50,7 @@
       {
         "id": "GAP-EXTERNAL-DOCUMENTS-UNREAD",
         "measured": "No ITU-T, AUTOSAR CAPI, Eclipse S-CORE, AAOS, UNECE, GB, EU, ISO or ASAM licensed text is in this repository; the crosswalk records 31 families with conformance NOT_ASSESSED and rights NOT_RECORDED.",
-        "reproduce": "python -c \"import json;d=json.load(open('collection-4.0.0/standards-crosswalk.json',encoding='utf-8'));print(len(d['families']))\"",
+        "reproduce": "python -c \"import json;d=json.load(open('collection/standards-crosswalk.json',encoding='utf-8'));print(len(d['families']))\"",
         "rule": "Every external lane below is NOT_OBTAINED with an empty evidence list. Filling one in requires a fetched artifact, a quoted URL and a named acquisition role."
       }
     ]
@@ -71,7 +71,7 @@
     "grammar_versions": [
       {
         "document_shape": "reference-dialect-3",
-        "note": "The shape the packaged checker and schemas/interface.schema.json admit. Since owner decision G-1 of 2026-12-23 that schema's const is oaif/3.0.0, so the shape and the token agree for the first time; the 13 example contracts under examples/ and the 25 under collection-4.0.0/contracts/ both declare it. Not the normative grammar: specification/core.md:5 says so in one sentence and this row is that sentence's registry entry.",
+        "note": "The shape the packaged checker and schemas/interface.schema.json admit. Since owner decision G-1 of 2026-12-23 that schema's const is oaif/3.0.0, so the shape and the token agree for the first time; the 13 example contracts under examples/ and the 25 under collection/contracts/ both declare it. Not the normative grammar: specification/core.md:5 says so in one sentence and this row is that sentence's registry entry.",
         "required_keys": [
           "description",
           "format",
@@ -100,14 +100,14 @@
         ],
         "role": "NORMATIVE_GRAMMAR_FOR_RELEASE_4",
         "token": "oaif/4.0.0",
-        "where_declared": "collection-4.0.0/dialect4/model.py line 14 FORMAT and collection-4.0.0/dialect4/schema.json required; its syntax vocabulary format is oaif.syntax-classes/4.0.0",
+        "where_declared": "collection/dialect4/model.py line 14 FORMAT and collection/dialect4/schema.json required; its syntax vocabulary format is oaif.syntax-classes/4.0.0",
         "pre_g1": {
           "role": "COEXISTING_UNRECONCILED"
         }
       },
       {
         "document_shape": "legacy-dialect-3",
-        "note": "The 25 contracts under collection-4.0.0/contracts plus study/contract.json declare this token with version rather than revision. Before G-1 the packaged checker refused them on the format line; re-measured 2026-12-23 it accepts 25 of 25, because the refusal was the const and the const moved. This row is kept, per revision_policy.remove_a_row, and after the retokening its shape and token are row 0's: the two differ only in population, not in grammar.",
+        "note": "The 25 contracts under collection/contracts plus study/contract.json declare this token with version rather than revision. Before G-1 the packaged checker refused them on the format line; re-measured 2026-12-23 it accepts 25 of 25, because the refusal was the const and the const moved. This row is kept, per revision_policy.remove_a_row, and after the retokening its shape and token are row 0's: the two differ only in population, not in grammar.",
         "required_keys": [
           "description",
           "format",
@@ -118,7 +118,7 @@
         ],
         "role": "ACCEPTED_BY_THE_REFERENCE_CHECKER_25_OF_25",
         "token": "oaif/3.0.0",
-        "where_declared": "the format value of each file under collection-4.0.0/contracts; the reference checker's const is schemas/interface.schema.json properties.format and reads oaif/3.0.0",
+        "where_declared": "the format value of each file under collection/contracts; the reference checker's const is schemas/interface.schema.json properties.format and reads oaif/3.0.0",
         "pre_g1": {
           "role": "REFUSED_BY_THE_REFERENCE_CHECKER"
         }
@@ -250,10 +250,10 @@
       "document_shape": "collection-dialect-4",
       "evidence": [
         {
-          "command": "python collection-4.0.0/dialect4/check_contracts.py",
+          "command": "python collection/dialect4/check_contracts.py",
           "measured_result": "OAIF 4.0.0 portable contract check: 25 indexed declarations, 410 members, 918 value cases; no provider execution.",
-          "path": "collection-4.0.0/dialect4",
-          "proves": "the census asserted at collection-4.0.0/dialect4/check_contracts.py line 37 as (410, 820, 34) plus 64 engineering cases; 918 is that sum and is the printed total"
+          "path": "collection/dialect4",
+          "proves": "the census asserted at collection/dialect4/check_contracts.py line 37 as (410, 820, 34) plus 64 engineering cases; 918 is that sum and is the printed total"
         }
       ],
       "grammar_version": "oaif/4.0.0",
@@ -479,7 +479,7 @@
       "mapping_versions": [
         "4.0.0"
       ],
-      "notes": "The 25 contracts under collection-4.0.0/contracts carry this token. G-1 moved the reference checker's const to oaif/3.0.0, so the row that priced this combination as refused is now the row that passes: measured 25 of 25 by python -m oaif validate. The dialect-4 schema refuses them in turn, 25 of 25, on the same 13-message core. Both directions are measured, not inferred.",
+      "notes": "The 25 contracts under collection/contracts carry this token. G-1 moved the reference checker's const to oaif/3.0.0, so the row that priced this combination as refused is now the row that passes: measured 25 of 25 by python -m oaif validate. The dialect-4 schema refuses them in turn, 25 of 25, on the same 13-message core. Both directions are measured, not inferred.",
       "verdict": "ACCEPTED_BY_REFERENCE_CHECKER_REFUSED_BY_THE_DIALECT4_SCHEMA",
       "pre_g1": {
         "verdict": "REFUSED_BY_REFERENCE_CHECKER_ACCEPTED_BY_COLLECTION_TOOLS"

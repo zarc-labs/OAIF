@@ -62,7 +62,7 @@
         "OWN-STUDIO-PIN (vendored examples only)"
       ],
       "current_authoritative_revision": {
-        "reason": "No VSS edition or commit is pinned anywhere in this repository. The three in-repo anchors all refuse the claim: bindings/catalog.json:230 is qualification_state NOT_ASSESSED_BY_REFERENCE_TOOL, specification/references.md:15 is Edition NOT_VERIFIED, collection-4.0.0/standards-crosswalk.json family VSS is public_edition_evidence 'unversioned public overview'.",
+        "reason": "No VSS edition or commit is pinned anywhere in this repository. The three in-repo anchors all refuse the claim: bindings/catalog.json:230 is qualification_state NOT_ASSESSED_BY_REFERENCE_TOOL, specification/references.md:15 is Edition NOT_VERIFIED, collection/standards-crosswalk.json family VSS is public_edition_evidence 'unversioned public overview'.",
         "source_status": "NOT_OBTAINED",
         "value": "NOT_OBTAINED"
       },
@@ -358,7 +358,7 @@
         "The directive names 'ISO 17978-3'. Nothing in this repository names a part: the four in-repo occurrences all say ISO 17978 with no part number (measured: grep -rn '17978' -> research/eclipse-platform-mapping-2026-12-21.md:28, research/otx-sovd-slice-plan-2026-12-21.md:24,73,75, research/sovd-attribution-amendment-2026-12-21.md:22,38). Whether -3 exists, and what it covers, is unresolved and no part-level claim is made here.",
         "The attribution gap is drafted but not landed per research/otx-sovd-slice-plan-2026-12-21.md:87, so even the naming is unconfirmed.",
         "SOVD has no crosswalk family, so a diagnostic-facing feature cannot be tagged today.",
-        "The closest in-repo diagnostic contract is measured rather than assumed: collection-4.0.0/contracts/vehicle_lifecycle_01.json member oem_independent_diagnostic_service_abstraction_za_n09, described as 'Read-only diagnostic observation abstraction, code/status/history metadata, OEM-neutral adapters and provenance; rights-cleared descriptions; avoid arbitrary vehicle operations.' That is the natural seam an ISO 17978 or ASAM SOVD comparison would attach to, and nothing in it currently claims any diagnostic-standard equivalence."
+        "The closest in-repo diagnostic contract is measured rather than assumed: collection/contracts/vehicle_lifecycle_01.json member oem_independent_diagnostic_service_abstraction_za_n09, described as 'Read-only diagnostic observation abstraction, code/status/history metadata, OEM-neutral adapters and provenance; rights-cleared descriptions; avoid arbitrary vehicle operations.' That is the natural seam an ISO 17978 or ASAM SOVD comparison would attach to, and nothing in it currently claims any diagnostic-standard equivalence."
       ],
       "producers": [
         "COLLECTION_OWNER",
@@ -393,13 +393,13 @@
       "outstanding_semantic_gaps": [
         "IDTA/AAS has zero catalog rows and zero references.md entries (recorded at research/standards-body-alignment-2026-12-21.md, IDTA section), so the semantic substrate CX-0158 sits on is itself unmapped in-tree.",
         "AIAG is named only in an institution list; whether it owns a North America SBOM hub, and under what terms OAIF could reference it, is unverified.",
-        "The single nearest in-repo carrier is one member of one contract: collection-4.0.0/contracts/emerging_02.json member reusable_portable_automotive_component_ecosystem_em_n18, whose type TEMN18Data (emerging_02.json:577-597) fields are component_package (Id), capability_requirements (Labels), license_ref (Id) and compatibility. Measured with python -c \"import json;d=json.load(open('collection-4.0.0/contracts/emerging_02.json',encoding='utf-8'));print(sorted(d['types']['TEMN18Data']['fields']))\". It has no package-identity, version-range or transitive-edge field, so it is a seam for a future revisit rather than a family. See sbom-decision.md."
+        "The single nearest in-repo carrier is one member of one contract: collection/contracts/emerging_02.json member reusable_portable_automotive_component_ecosystem_em_n18, whose type TEMN18Data (emerging_02.json:577-597) fields are component_package (Id), capability_requirements (Labels), license_ref (Id) and compatibility. Measured with python -c \"import json;d=json.load(open('collection/contracts/emerging_02.json',encoding='utf-8'));print(sorted(d['types']['TEMN18Data']['fields']))\". It has no package-identity, version-range or transitive-edge field, so it is a seam for a future revisit rather than a family. See sbom-decision.md."
       ],
       "producers": [
         "COMPONENT_METADATA_OWNER"
       ],
       "proposed_oaif_contract": "None. WP-16 is decided as a documented exclusion: SBOM interfaces are referenced, not redefined. See sbom-decision.md.",
-      "representation_differences": "NOT_OBTAINED. In-repo adjacency that was measured rather than assumed: three of the 25 contracts carry component and passport semantics — collection-4.0.0/contracts/ecosystem_02.json:448, engineering_twin_04.json:905 and vehicle_semantics_03.json:483 — and all three hedge it ('aligned with authorized Catena-X/AAS models', 'map Catena-X-compatible test data', 'align Catena-X/AAS mappings where rights permit'). vehicle_semantics_03 also carries component_id, component_revision, component_package and component_ref fields, and vehicle_lifecycle_01 carries a dependencies member. None of that is SBOM-adjacent enough to build a family on: grep for sbom and bill-of-materials over contracts and trace returns 0 files, and the only 'BOM' hit is a hardware cost comparison at engineering_twin_02.json:870.",
+      "representation_differences": "NOT_OBTAINED. In-repo adjacency that was measured rather than assumed: three of the 25 contracts carry component and passport semantics — collection/contracts/ecosystem_02.json:448, engineering_twin_04.json:905 and vehicle_semantics_03.json:483 — and all three hedge it ('aligned with authorized Catena-X/AAS models', 'map Catena-X-compatible test data', 'align Catena-X/AAS mappings where rights permit'). vehicle_semantics_03 also carries component_id, component_revision, component_package and component_ref fields, and vehicle_lifecycle_01 carries a dependencies member. None of that is SBOM-adjacent enough to build a family on: grep for sbom and bill-of-materials over contracts and trace returns 0 files, and the only 'BOM' hit is a hardware cost comparison at engineering_twin_02.json:870.",
       "source_repository": "NOT_OBTAINED — no CX-0158 reference exists in-tree. Catena-X appears in exactly three contract descriptions and one survey institution list; AIAG appears only in the survey's institution list at research/global-sdv-coverage-2026-12-18/README.md:31.",
       "surface": "CX-0158 (automated creation and exchange of software component information / SBOM) and the OpenChain Automotive SBOM framework"
     },
@@ -583,7 +583,7 @@
     "required_by_tiers": "required_by values are planning deadlines authored by this record on 2026-12-22, tiered by what they unblock: T1 2026-12-31 unblocks a wave-3 check; T2 2027-01-15 unblocks a register row's external columns; T3 2027-01-31 unblocks a crosswalk admission proposal; T4 2027-02-28 is a positioning input with no downstream blocker. They are not commitments by any human and no human has agreed to them.",
     "role_holders": "Every role above is VACANT as to a person. Person slots are NOT_RECORDED; no name or handle is inferable from this register. Appointment is AWAITING_OWNER_APPOINTMENT.",
     "roles": {
-      "COLLECTION_OWNER": "Admits, revises and retires contract identities in the collection; owns specification/references.md rows and collection-4.0.0/standards-crosswalk.json. The only role this repository already names: 'owner' appears 22 times across governance and specification prose, measured with grep -rhon 'owner' governance/*.md specification/*.md | wc -l.",
+      "COLLECTION_OWNER": "Admits, revises and retires contract identities in the collection; owns specification/references.md rows and collection/standards-crosswalk.json. The only role this repository already names: 'owner' appears 22 times across governance and specification prose, measured with grep -rhon 'owner' governance/*.md specification/*.md | wc -l.",
       "COMPONENT_METADATA_OWNER": "Decides WP-16; holds the SBOM and dependency-metadata boundary. See sbom-decision.md.",
       "CONSUMER_ESTATE_OWNER_STUDIO": "Holds ZARC-Studio's derived pin and its vendored mirror policy.",
       "CONSUMER_ESTATE_OWNER_ZARC": "Holds ZARC's pin of OAIF. ZARC's own record names the role, not a person: docs/governance/oaif-2-0-0-candidate-pin.json consumers.zarc.role = 'cross-repo authority holder'.",
@@ -606,18 +606,18 @@
       "qualification_state": "NOT_ASSESSED_BY_REFERENCE_TOOL on 120 of 120 (measured in this session; the wave-2 brief states the same figure)."
     },
     "normative_contracts": {
-      "command": "ls collection-4.0.0/contracts/*.json | wc -l",
+      "command": "ls collection/contracts/*.json | wc -l",
       "format_tokens": {
-        "note": "Measured: the same 25 identity strings are published twice — collection-4.0.0/contracts/ declares format oaif/3.0.0 on all 25 and collection-4.0.0/dialect4/contracts/ declares format oaif/4.0.0 on all 25. Set intersection of the identity strings is 25, symmetric difference is 0. There is no single current format token for a collection contract identity.",
+        "note": "Measured: the same 25 identity strings are published twice — collection/contracts/ declares format oaif/3.0.0 on all 25 and collection/dialect4/contracts/ declares format oaif/4.0.0 on all 25. Set intersection of the identity strings is 25, symmetric difference is 0. There is no single current format token for a collection contract identity.",
         "oaif/3.0.0": 25,
         "oaif/4.0.0": 25
       },
       "interactions_dialect4": {
-        "command": "python -c \"import json,glob;print(sum(len(json.load(open(p,encoding='utf-8'))['interactions']) for p in glob.glob('collection-4.0.0/dialect4/contracts/*.json')))\"",
+        "command": "python -c \"import json,glob;print(sum(len(json.load(open(p,encoding='utf-8'))['interactions']) for p in glob.glob('collection/dialect4/contracts/*.json')))\"",
         "value": 410
       },
       "members_dialect3": {
-        "command": "python -c \"import json,glob;print(sum(len(json.load(open(p,encoding='utf-8'))['members']) for p in glob.glob('collection-4.0.0/contracts/*.json')))\"",
+        "command": "python -c \"import json,glob;print(sum(len(json.load(open(p,encoding='utf-8'))['members']) for p in glob.glob('collection/contracts/*.json')))\"",
         "value": 410
       },
       "value": 25
@@ -648,7 +648,7 @@
       "read_only_statement": "Every sibling read in this session used git rev-parse, git ls-tree, git ls-files, git grep or git show. No write command was issued in any sibling repository."
     },
     "standards_crosswalk": {
-      "command": "python -c \"import json;print(len(json.load(open('collection-4.0.0/standards-crosswalk.json',encoding='utf-8'))['families']))\"",
+      "command": "python -c \"import json;print(len(json.load(open('collection/standards-crosswalk.json',encoding='utf-8'))['families']))\"",
       "conformance": "NOT_ASSESSED on 31 of 31",
       "edition_policy_verbatim": "Public catalogue/document descriptions only, rolling portals not pinned normative editions. Verify licensed requirements, rights, jurisdiction, exact semantic differences, loss/refusal and independent evidence before admitting any binding.",
       "families": 31,
@@ -664,15 +664,15 @@
         "IDTA AAS",
         "AUTOSAR CAPI"
       ],
-      "families_absent_command": "python -c \"import json;f=set(json.load(open('collection-4.0.0/standards-crosswalk.json',encoding='utf-8'))['families']);print([k for k in ['CAAM','JASPAR','YORIITO','ITU','SCORE','SOVD','CATENA','CAPI'] if not any(k in x.upper() for x in f)])\"",
+      "families_absent_command": "python -c \"import json;f=set(json.load(open('collection/standards-crosswalk.json',encoding='utf-8'))['families']);print([k for k in ['CAAM','JASPAR','YORIITO','ITU','SCORE','SOVD','CATENA','CAPI'] if not any(k in x.upper() for x in f)])\"",
       "rights": "NOT_RECORDED on 31 of 31",
       "significance": "The four external bodies this lane was asked to register — CAAM, JASPAR, ITU-T SG21, Eclipse S-CORE, plus SOVD/ISO 17978, AUTOSAR CAPI and Catena-X — have no crosswalk family at all. Only their catalog rows or research mentions exist. That is the real starting state of the ownership work."
     },
     "trace_records": {
-      "command": "python -c \"import json,glob;print(sum(len(json.load(open(p,encoding='utf-8'))['items']) for p in glob.glob('collection-4.0.0/trace/*.json')))\"",
+      "command": "python -c \"import json,glob;print(sum(len(json.load(open(p,encoding='utf-8'))['items']) for p in glob.glob('collection/trace/*.json')))\"",
       "files": 13,
       "format": "oaif.collection.trace/4.0.0 on all 13 files",
-      "standard_mapping_status": "CANDIDATE_ONLY_NO_NORMATIVE_EQUIVALENCE on 205 of 205 items. Measured with python -c \"import json,glob,collections;c=collections.Counter();[c.update(i['standard_mapping_status'] for i in json.load(open(p,encoding='utf-8'))['items']) for p in glob.glob('collection-4.0.0/trace/*.json')];print(c)\". The collection therefore already disclaims normative equivalence with every external standard it tags. No row in this register may assert equivalence the collection disclaims.",
+      "standard_mapping_status": "CANDIDATE_ONLY_NO_NORMATIVE_EQUIVALENCE on 205 of 205 items. Measured with python -c \"import json,glob,collections;c=collections.Counter();[c.update(i['standard_mapping_status'] for i in json.load(open(p,encoding='utf-8'))['items']) for p in glob.glob('collection/trace/*.json')];print(c)\". The collection therefore already disclaims normative equivalence with every external standard it tags. No row in this register may assert equivalence the collection disclaims.",
       "status": "DRAFT on all 13 files",
       "value": 205
     },
