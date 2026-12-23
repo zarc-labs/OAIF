@@ -148,6 +148,37 @@ appeared to cover the whole non-archive set. Measured again, `git tag -l | grep 
 `refs/rescue/` (`git for-each-ref refs/rescue | wc -l`), none of them a tag, which is why they were
 absent from a census taken with `git tag -l`.
 
+Second correction, also dated 2026-12-23, and this one about the qualifier rather than the count. The
+sentence above says `git tag -l` returns 41 references "at this revision", and that is not a true thing
+to say about a tag list: `git tag -l` does not read the checked-out commit, so no tag census can be
+pinned to a revision. The figures on this page are pinned to `b2e702d7` because that is where the
+*commit counts* were read, and commit counts genuinely move with the revision; the tag counts moved for
+a different reason, which is that the clone changed under them. Both the "41 references" and the "36
+under `archive/`" above were **local** measurements of one clone, and this repository's own standard
+for a claim about publication state is remote — `governance/verification.md` re-measures a HEAD with
+`git ls-remote origin refs/heads/main` rather than inferring publication from a local ref, and the same
+standard applies here. A reader who wants the published census has to ask the remote.
+
+Measured 2026-12-23, peeled refs excluded (`git ls-remote --tags origin | grep -v '\^{}'`), against
+`zarc-labs/OAIF`: **43 published tags — 41 under `archive/`, and two that are not, `v1.0.0` and
+`v3.0.0`**. Of those 41, 7 are `archive/2026-12-23/*`, minted after the paragraph above was written,
+which is most of the distance from 36 to 41. In the same clone, `git tag -l` now returns **48**
+references — 43 under `archive/`, 5 not — and 43 + 5 = 48 while 41 + 2 = 43 because **five refs are
+local-only and have never been pushed**: `archive/2026-12-19/oaif-role-views-my-resolved-merge`,
+`archive/superseded-2026-12-19/oaif-pr208-onnx-soname`, `oaif-3000-merged-46d523c`,
+`rescue/native-pre-provenance-fix`, `rescue/premerge-422ed0f`. Note what that list contains: the three
+recovery markers this section enumerates by name are themselves among the local-only five, so this
+page has been describing unpublished refs in the voice of a published census. Nothing exists on the
+remote that the local clone lacks (`comm -13` of the two sorted name sets returns no rows). There is no
+`v4.0.0` tag in either census — `git ls-remote --tags origin | grep -c 'refs/tags/v4\.0\.0'` returns
+`0` where the same form for `v3.0.0` returns `1` — and `gh release list -R zarc-labs/OAIF` still prints
+exactly one row, `v1.0.0`. Publishing those five refs, or any `4.0.0` tag, is an owner act and is not
+proposed here; the release is a declaration only.
+
+So the sentence a reader should carry from this section is not a single count. It is: **43 published,
+48 local, 5 of them local-only, one GitHub Release, no `v4.0.0`** — with the two figures kept apart
+because they answer different questions, one about the estate and one about somebody's clone.
+
 The commit counts on this page are equally revision-bound and have moved: read at
 `b2e702d79866ad94709fb7c55e52c2c57d22b25c` they were 1,632 on the line and 49 since `ecc57329`; at the
 candidate tip `b3ee4be` they are **1,747** and **164** (`git rev-list --count b3ee4be`,
@@ -158,10 +189,29 @@ rather than rewritten, because a count that silently follows the tip is a count 
 ## Re-deriving every figure above
 
 ```sh
-git tag -l | wc -l                              # 41
-git tag -l 'archive/*' | wc -l                  # 36
-git tag -l 'archive/2026-12-1*' | wc -l         # 35
+# PUBLISHED state — ask the remote, and exclude peeled refs. Measured 2026-12-23.
+git ls-remote --tags origin | grep -v '\^{}' | wc -l                  # 43 published tags
+git ls-remote --tags origin | grep -v '\^{}' | grep -c 'refs/tags/archive/'    # 41 under archive/
+git ls-remote --tags origin | grep -v '\^{}' | grep 'refs/tags/archive/2026-12-23/' | wc -l  # 7
+git ls-remote --tags origin | grep -v '\^{}' | grep -c 'refs/tags/v4\.0\.0'    # 0: no v4.0.0 tag
+git ls-remote --tags origin | grep -v '\^{}' | grep -c 'refs/tags/v3\.0\.0'    # 1 (positive control)
+gh release list -R zarc-labs/OAIF               # exactly one row, v1.0.0
+
+# CLONE state — these do not depend on the checked-out revision. 48 / 43 / 35 as measured 2026-12-23;
+# the same three commands returned 41 / 36 / 35 at b2e702d7, and that earlier pair is the record the
+# section above carries rather than being overwritten here.
+git tag -l | wc -l                              # 48 local (41 at b2e702d7)
+git tag -l 'archive/*' | wc -l                  # 43 local archive (36 at b2e702d7)
+git tag -l 'archive/2026-12-1*' | wc -l         # 35, unchanged; 34 of the 35 are published
+git tag -l | grep -vc '^archive/'               # 5 non-archive tags: 3 markers, v1.0.0, v3.0.0
 git tag -l '*4*' | grep -x 'v4.0.0'             # no match: no 4.0.0 tag exists
+
+# The two censuses, diffed. First list is local-only (5, never pushed); second is empty.
+git tag -l | sort > /tmp/local.txt
+git ls-remote --tags origin | grep -v '\^{}' | sed 's|.*refs/tags/||' | sort > /tmp/pub.txt
+comm -23 /tmp/local.txt /tmp/pub.txt            # the 5 local-only refs named in this section
+comm -13 /tmp/local.txt /tmp/pub.txt            # nothing: the clone is a superset of the estate
+
 git rev-parse v1.0.0 v1.0.0^{commit}            # tag object, then the commit it peels to
 git rev-parse v3.0.0 v3.0.0^{commit}
 git for-each-ref --format='%(refname:short) %(taggerdate:iso-strict) %(*objectname)' \
@@ -169,9 +219,7 @@ git for-each-ref --format='%(refname:short) %(taggerdate:iso-strict) %(*objectna
 git rev-list --count HEAD                       # 1752 while this entry was written; 1632 at b2e702d7
 git rev-list --count b3ee4be                    # 1747 at the candidate tip
 git log --oneline ecc57329..HEAD | wc -l        # 169; 49 at b2e702d7, 164 at b3ee4be
-git tag -l | grep -vc '^archive/'               # 5 non-archive tags: 3 markers, v1.0.0, v3.0.0
 git for-each-ref refs/rescue | wc -l            # 30 rescue refs, none of them a tag
-gh release list -R zarc-labs/OAIF               # exactly one row
 ```
 
 The counts on this page were read at commit `b2e702d79866ad94709fb7c55e52c2c57d22b25c`. A later

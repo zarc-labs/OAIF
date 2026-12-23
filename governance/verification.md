@@ -826,6 +826,22 @@ it names cannot be reconstructed from this tree, and the dependency lane still h
 work rather than recover it. What the recovery actually produced is refs, not files: `git tag -l`
 counts 41 tags -- 36 under `archive/`, plus `oaif-3000-merged-46d523c`, `rescue/native-pre-provenance-fix`,
 `rescue/premerge-422ed0f`, `v1.0.0` and `v3.0.0` -- and `git for-each-ref refs/rescue` counts 30.
+Re-measured 2026-12-23 as another dated sibling, and what moved is the qualifier, not the recovery. The
+41 above was a census of one clone: `git tag -l` does not read the checked-out revision, so it cannot
+report publication state, and publication state here is the remote's. Measured 2026-12-23, the clone
+holds **48** tags (`git tag -l | wc -l`; 43 of them under `archive/`) while
+`git ls-remote --tags origin | grep -v '\^{}' | wc -l` reports **43 published** -- 41 under `archive/`,
+of which 7 are `archive/2026-12-23/*` minted after the sentence above, plus `v1.0.0` and `v3.0.0`. Five
+local refs have never been pushed, and three of them are precisely the recovery markers this paragraph
+names: `oaif-3000-merged-46d523c`, `rescue/native-pre-provenance-fix` and `rescue/premerge-422ed0f`,
+alongside `archive/2026-12-19/oaif-role-views-my-resolved-merge` and
+`archive/superseded-2026-12-19/oaif-pr208-onnx-soname`. So the recovery did produce refs -- in this
+clone, and `git for-each-ref refs/rescue` still counts 30 -- but it did not publish them, and this
+record's earlier standard says so: the same file re-measures a HEAD with
+`git ls-remote origin refs/heads/main` rather than trusting a local ref. Nothing on the remote is absent
+locally. No `v4.0.0` tag exists on either side: the ls-remote grep above returns 0 for
+`refs/tags/v4\.0\.0` and 1 for the `refs/tags/v3\.0\.0` control. Pushing any of the five, or minting a
+`4.0.0` tag, is an owner act and is not proposed here.
 Recorded 2026-12-20, as another dated sibling: the verdict this branch dispatched at
 `4697215d3563bb6f7829532f3f82d4bba1701cc7` was run `50557695989`, and it concluded `failure`. Its one
 job, `156000778151`, reports `Ran 567 tests in 106.806s` then `FAILED (failures=3, errors=1)`, read
