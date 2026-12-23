@@ -2,11 +2,11 @@
   "actor": "DELEGATED_AGENT",
   "baseline_revision": "b3ee4be66669e742033a3a48876c42e82519b568",
   "counts": {
-    "informative": 545,
+    "informative": 547,
     "normative": 30,
     "historical": 24,
     "rationale": 46,
-    "rows": 645
+    "rows": 647
   },
   "format": "oaif.normative-status/4.0.0",
   "generated_by": "governance/adr/derive-normative-status.py",
@@ -1519,7 +1519,17 @@
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
+    "governance/relocation/owner-decision-request-F-11-surface-budget.md": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
     "governance/relocation/owner-decision-request-F-4-implementation.md": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/relocation/published-surface-budget-2026-12-23.md": {
       "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
       "review_status": "NOT_RECORDED",
       "status": "informative"
