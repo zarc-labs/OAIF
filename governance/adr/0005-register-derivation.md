@@ -100,7 +100,7 @@ named rather than quietly corrected.
 * **A check now reads the register.** `tests/test_normative_status.py`, obligated as OAIF2-106,
   asserts coverage in both directions, rebuilds the rows from tracked inputs with a tampered-seed
   control, refuses any row that records a review, and refuses a regeneration that loses the
-  `PENDING OWNER DECISION F-1` annotation from the native family's basis. It asserts none of the
+  `OWNER DECISION G-3` annotation from the native family's basis (retargeted 2026-12-23 from the pending F-1 wording; the guard now refuses a regeneration that loses a resolution, not an open question). It asserts none of the
   statuses is correct. `governance/authority-model.md` §6.4 carries the dated census.
 
 ## Amendment, 2026-12-23 (wave 6, later the same day)

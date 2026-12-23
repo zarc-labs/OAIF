@@ -146,26 +146,41 @@ class NormativeStatusRegister(unittest.TestCase):
             self.assertIn(row["status"], self.document["status_vocabulary"],
                           f"{path} carries a status outside the declared vocabulary")
 
-    def test_ns_the_pending_owner_annotation_survives(self):
-        """Rows that wait on owner fork F-1 still say so.
+    def test_ns_the_owner_annotation_survives(self):
+        """Rows that carry a settled owner decision still name the decision they carry.
 
-        Twenty-two rows record their disposition as ``EXTERNALIZE (PENDING OWNER DECISION F-1)``.
-        A regeneration that silently rewrites them to a bare ``EXTERNALIZE``, or drops the
-        annotation because the seed lost it, would hide an open owner decision inside a derived
-        artifact -- the one class of drift this record can suffer without any other gate noticing.
+        Twenty-two rows record a G-3 disposition: twenty-one
+        ``EXTERNALIZE (OWNER DECISION G-3 QUARANTINE ACCEPTED 2026-12-23)`` for the native family
+        quarantined into tools/, and one ``PRESERVE (OWNER DECISION G-3 SURVIVOR)`` for
+        ``oaif/dds_types.py``, which stayed in the package. Until owner decision G-3 of 2026-12-23 these
+        same twenty-two rows read ``EXTERNALIZE (PENDING OWNER DECISION F-1)``. A regeneration that
+        silently rewrites them to a bare ``EXTERNALIZE``, or drops the annotation because the seed lost
+        it, would hide an owner decision inside a derived artifact -- the one class of drift this record
+        can suffer without any other gate noticing. The guard's purpose is unchanged and its subject is
+        narrowed: it refused a regeneration that lost an open decision, and now refuses one that lost a
+        decision's resolution, which is the statement the tree actually supports.
         """
-        pending = sorted(p for p, r in self.rows.items() if "PENDING OWNER DECISION F-1" in r["basis"])
-        self.assertTrue(pending, "no row records the open F-1 decision, which is itself the finding")
+        tagged = sorted(p for p, r in self.rows.items() if "OWNER DECISION G-3" in r["basis"])
+        self.assertEqual(len(tagged), 22,
+                         "the native family's twenty-one quarantined modules plus the one package "
+                         "survivor are fork F-1's whole scope as answered by owner decision G-3; a "
+                         "count that moves means the seed lost or invented a disposition")
+        self.assertEqual(sum(1 for p in tagged if p.startswith("tools/native")), 21,
+                         "the quarantine's destination is tools/, so a tagged row outside that prefix "
+                         "means the register re-keyed a path the move did not touch")
+        self.assertEqual([p for p in tagged if not p.startswith("tools/native")], ["oaif/dds_types.py"],
+                         "oaif/dds_types.py is the derivation's only PACKAGE_SURVIVORS member and must "
+                         "read PRESERVE, not an externalisation waiting on a decision")
         rebuilt = self.derivation.derive_rows(self.derivation.load_ledger(SEED), self.tracked)
         self.assertEqual(sorted(p for p, r in rebuilt.items()
-                                 if "PENDING OWNER DECISION F-1" in r["basis"]), pending,
-                         "the rebuild loses or gains the F-1 annotation on some path")
+                                 if "OWNER DECISION G-3" in r["basis"]), tagged,
+                         "the rebuild loses or gains the G-3 annotation on some path")
         # G-3b (2026-12-23): the fork's subject is the native family's facade, and owner decision G-3
         # moved that file from oaif/ to tools/. The record's path keys follow the ledger seed, which
         # the orchestrator regenerates, so the tag is matched on the file name rather than on the
         # root that carried it on 2026-12-22: the guard still refuses a regeneration that loses the
-        # F-1 annotation on the facade, in whichever root the register names it.
-        self.assertTrue([p for p in pending if p.rsplit("/", 1)[-1] == "native.py"],
+        # annotation on the facade, in whichever root the register names it.
+        self.assertTrue([p for p in tagged if p.rsplit("/", 1)[-1] == "native.py"],
                         "the native family is the subject of fork F-1; a record that no longer tags "
                         "its facade module has reclassified the fork's scope by accident")
 

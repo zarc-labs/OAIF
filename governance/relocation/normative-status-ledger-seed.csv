@@ -25,113 +25,113 @@ SECURITY.md,PRESERVE,markdown-document
 SUPPORT.md,PRESERVE,markdown-document
 bindings/README.md,MIGRATE,markdown-document
 build_records.py,PRESERVE,python-source
-collection-4.0.0/README.md,MIGRATE,markdown-document
-collection-4.0.0/REVIEW-2026-12-22.md,PRESERVE,markdown-document
-collection-4.0.0/authoring.py,MIGRATE,authoring-tool-module
-collection-4.0.0/contracts/ecosystem_01.json,MIGRATE,json-record
-collection-4.0.0/contracts/ecosystem_02.json,MIGRATE,json-record
-collection-4.0.0/contracts/emerging_01.json,MIGRATE,json-record
-collection-4.0.0/contracts/emerging_02.json,MIGRATE,json-record
-collection-4.0.0/contracts/engineering_twin_01.json,MIGRATE,json-record
-collection-4.0.0/contracts/engineering_twin_02.json,MIGRATE,json-record
-collection-4.0.0/contracts/engineering_twin_03.json,MIGRATE,json-record
-collection-4.0.0/contracts/engineering_twin_04.json,MIGRATE,json-record
-collection-4.0.0/contracts/foundation_oa_01.json,MIGRATE,json-record
-collection-4.0.0/contracts/foundation_oa_02.json,MIGRATE,json-record
-collection-4.0.0/contracts/foundation_st_01.json,MIGRATE,json-record
-collection-4.0.0/contracts/foundation_st_02.json,MIGRATE,json-record
-collection-4.0.0/contracts/foundation_x_01.json,MIGRATE,json-record
-collection-4.0.0/contracts/foundation_za_01.json,MIGRATE,json-record
-collection-4.0.0/contracts/foundation_za_02.json,MIGRATE,json-record
-collection-4.0.0/contracts/vehicle_domain_01.json,MIGRATE,json-record
-collection-4.0.0/contracts/vehicle_domain_02.json,MIGRATE,json-record
-collection-4.0.0/contracts/vehicle_domain_03.json,MIGRATE,json-record
-collection-4.0.0/contracts/vehicle_domain_04.json,MIGRATE,json-record
-collection-4.0.0/contracts/vehicle_lifecycle_01.json,MIGRATE,json-record
-collection-4.0.0/contracts/vehicle_lifecycle_02.json,MIGRATE,json-record
-collection-4.0.0/contracts/vehicle_lifecycle_03.json,MIGRATE,json-record
-collection-4.0.0/contracts/vehicle_semantics_01.json,MIGRATE,json-record
-collection-4.0.0/contracts/vehicle_semantics_02.json,MIGRATE,json-record
-collection-4.0.0/contracts/vehicle_semantics_03.json,MIGRATE,json-record
-collection-4.0.0/dialect4/README.md,MIGRATE,markdown-document
-collection-4.0.0/dialect4/bindings.py,MIGRATE,authoring-tool-module
-collection-4.0.0/dialect4/check_contracts.py,MIGRATE,authoring-tool-module
-collection-4.0.0/dialect4/cli.py,MIGRATE,authoring-tool-module
-collection-4.0.0/dialect4/collection-index.json,REGENERATE,json-record
-collection-4.0.0/dialect4/conformance-corpus.jsonl,REGENERATE,conformance-corpus
-collection-4.0.0/dialect4/conformance.py,MIGRATE,authoring-tool-module
-collection-4.0.0/dialect4/contracts/ecosystem_01.json,REGENERATE,json-record
-collection-4.0.0/dialect4/contracts/ecosystem_02.json,REGENERATE,json-record
-collection-4.0.0/dialect4/contracts/emerging_01.json,REGENERATE,json-record
-collection-4.0.0/dialect4/contracts/emerging_02.json,REGENERATE,json-record
-collection-4.0.0/dialect4/contracts/engineering_twin_01.json,REGENERATE,json-record
-collection-4.0.0/dialect4/contracts/engineering_twin_02.json,REGENERATE,json-record
-collection-4.0.0/dialect4/contracts/engineering_twin_03.json,REGENERATE,json-record
-collection-4.0.0/dialect4/contracts/engineering_twin_04.json,REGENERATE,json-record
-collection-4.0.0/dialect4/contracts/foundation_oa_01.json,REGENERATE,json-record
-collection-4.0.0/dialect4/contracts/foundation_oa_02.json,REGENERATE,json-record
-collection-4.0.0/dialect4/contracts/foundation_st_01.json,REGENERATE,json-record
-collection-4.0.0/dialect4/contracts/foundation_st_02.json,REGENERATE,json-record
-collection-4.0.0/dialect4/contracts/foundation_x_01.json,REGENERATE,json-record
-collection-4.0.0/dialect4/contracts/foundation_za_01.json,REGENERATE,json-record
-collection-4.0.0/dialect4/contracts/foundation_za_02.json,REGENERATE,json-record
-collection-4.0.0/dialect4/contracts/vehicle_domain_01.json,REGENERATE,json-record
-collection-4.0.0/dialect4/contracts/vehicle_domain_02.json,REGENERATE,json-record
-collection-4.0.0/dialect4/contracts/vehicle_domain_03.json,REGENERATE,json-record
-collection-4.0.0/dialect4/contracts/vehicle_domain_04.json,REGENERATE,json-record
-collection-4.0.0/dialect4/contracts/vehicle_lifecycle_01.json,REGENERATE,json-record
-collection-4.0.0/dialect4/contracts/vehicle_lifecycle_02.json,REGENERATE,json-record
-collection-4.0.0/dialect4/contracts/vehicle_lifecycle_03.json,REGENERATE,json-record
-collection-4.0.0/dialect4/contracts/vehicle_semantics_01.json,REGENERATE,json-record
-collection-4.0.0/dialect4/contracts/vehicle_semantics_02.json,REGENERATE,json-record
-collection-4.0.0/dialect4/contracts/vehicle_semantics_03.json,REGENERATE,json-record
-collection-4.0.0/dialect4/engineering-conformance-corpus.jsonl,MIGRATE,conformance-corpus
-collection-4.0.0/dialect4/engineering-contract.json,MIGRATE,json-record
-collection-4.0.0/dialect4/engineering-document-mapping.json,MIGRATE,json-record
-collection-4.0.0/dialect4/file_formats.py,MIGRATE,authoring-tool-module
-collection-4.0.0/dialect4/generate_collection.py,MIGRATE,authoring-tool-module
-collection-4.0.0/dialect4/generate_conformance.py,MIGRATE,authoring-tool-module
-collection-4.0.0/dialect4/model.py,MIGRATE,authoring-tool-module
-collection-4.0.0/dialect4/project.py,MIGRATE,authoring-tool-module
-collection-4.0.0/dialect4/schema.json,MIGRATE,authoring-tool-module
-collection-4.0.0/dialect4/sdk-js-runtime.mjs,MIGRATE,language-representation
-collection-4.0.0/dialect4/sdk.py,MIGRATE,authoring-tool-module
-collection-4.0.0/dialect4/study-contract.json,MIGRATE,json-record
-collection-4.0.0/dialect4/syntax-classes.json,MIGRATE,json-record
-collection-4.0.0/dialect4/test_behavior.py,MIGRATE,python-test-module
-collection-4.0.0/dialect4/test_dialect4.py,MIGRATE,python-test-module
-collection-4.0.0/dialect4/test_engineering.py,MIGRATE,python-test-module
-collection-4.0.0/generate_engineering.py,MIGRATE,authoring-tool-module
-collection-4.0.0/manifest.json,MIGRATE,json-record
-collection-4.0.0/review-census-2f2a57f.csv,PRESERVE,record-tabulation
-collection-4.0.0/run_checks.py,MIGRATE,authoring-tool-module
-collection-4.0.0/standards-crosswalk.json,MIGRATE,json-record
-collection-4.0.0/study/README.md,MIGRATE,markdown-document
-collection-4.0.0/study/contract.json,MIGRATE,json-record
-collection-4.0.0/study/example-summary.json,MIGRATE,json-record
-collection-4.0.0/test_authoring.py,MIGRATE,python-test-module
-collection-4.0.0/test_fixtures/README.md,MIGRATE,markdown-document
-collection-4.0.0/test_fixtures/dialect4/behavior.py,MIGRATE,authoring-tool-module
-collection-4.0.0/test_fixtures/dialect4/study_provider.py,MIGRATE,authoring-tool-module
-collection-4.0.0/test_fixtures/source_study/cli.py,MIGRATE,authoring-tool-module
-collection-4.0.0/test_fixtures/source_study/engine.py,MIGRATE,authoring-tool-module
-collection-4.0.0/test_fixtures/source_study/test_study.py,MIGRATE,python-test-module
-collection-4.0.0/test_fixtures/study_math.py,MIGRATE,authoring-tool-module
-collection-4.0.0/test_layout.py,MIGRATE,python-test-module
-collection-4.0.0/trace/ecosystem.json,MIGRATE,json-record
-collection-4.0.0/trace/emerging.json,MIGRATE,json-record
-collection-4.0.0/trace/engineering_twin.json,MIGRATE,json-record
-collection-4.0.0/trace/foundation_oa.json,MIGRATE,json-record
-collection-4.0.0/trace/foundation_st.json,MIGRATE,json-record
-collection-4.0.0/trace/foundation_x.json,MIGRATE,json-record
-collection-4.0.0/trace/foundation_za.json,MIGRATE,json-record
-collection-4.0.0/trace/vehicle_domain_01.json,MIGRATE,json-record
-collection-4.0.0/trace/vehicle_domain_02.json,MIGRATE,json-record
-collection-4.0.0/trace/vehicle_domain_03.json,MIGRATE,json-record
-collection-4.0.0/trace/vehicle_domain_04.json,MIGRATE,json-record
-collection-4.0.0/trace/vehicle_lifecycle.json,MIGRATE,json-record
-collection-4.0.0/trace/vehicle_semantics.json,MIGRATE,json-record
-collection-4.0.0/validate.py,MIGRATE,authoring-tool-module
+collection/README.md,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),markdown-document
+collection/REVIEW-2026-12-22.md,PRESERVE,markdown-document
+collection/authoring.py,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),authoring-tool-module
+collection/contracts/ecosystem_01.json,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),json-record
+collection/contracts/ecosystem_02.json,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),json-record
+collection/contracts/emerging_01.json,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),json-record
+collection/contracts/emerging_02.json,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),json-record
+collection/contracts/engineering_twin_01.json,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),json-record
+collection/contracts/engineering_twin_02.json,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),json-record
+collection/contracts/engineering_twin_03.json,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),json-record
+collection/contracts/engineering_twin_04.json,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),json-record
+collection/contracts/foundation_oa_01.json,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),json-record
+collection/contracts/foundation_oa_02.json,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),json-record
+collection/contracts/foundation_st_01.json,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),json-record
+collection/contracts/foundation_st_02.json,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),json-record
+collection/contracts/foundation_x_01.json,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),json-record
+collection/contracts/foundation_za_01.json,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),json-record
+collection/contracts/foundation_za_02.json,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),json-record
+collection/contracts/vehicle_domain_01.json,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),json-record
+collection/contracts/vehicle_domain_02.json,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),json-record
+collection/contracts/vehicle_domain_03.json,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),json-record
+collection/contracts/vehicle_domain_04.json,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),json-record
+collection/contracts/vehicle_lifecycle_01.json,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),json-record
+collection/contracts/vehicle_lifecycle_02.json,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),json-record
+collection/contracts/vehicle_lifecycle_03.json,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),json-record
+collection/contracts/vehicle_semantics_01.json,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),json-record
+collection/contracts/vehicle_semantics_02.json,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),json-record
+collection/contracts/vehicle_semantics_03.json,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),json-record
+collection/dialect4/README.md,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),markdown-document
+collection/dialect4/bindings.py,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),authoring-tool-module
+collection/dialect4/check_contracts.py,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),authoring-tool-module
+collection/dialect4/cli.py,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),authoring-tool-module
+collection/dialect4/collection-index.json,REGENERATE,json-record
+collection/dialect4/conformance-corpus.jsonl,REGENERATE,conformance-corpus
+collection/dialect4/conformance.py,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),authoring-tool-module
+collection/dialect4/contracts/ecosystem_01.json,REGENERATE,json-record
+collection/dialect4/contracts/ecosystem_02.json,REGENERATE,json-record
+collection/dialect4/contracts/emerging_01.json,REGENERATE,json-record
+collection/dialect4/contracts/emerging_02.json,REGENERATE,json-record
+collection/dialect4/contracts/engineering_twin_01.json,REGENERATE,json-record
+collection/dialect4/contracts/engineering_twin_02.json,REGENERATE,json-record
+collection/dialect4/contracts/engineering_twin_03.json,REGENERATE,json-record
+collection/dialect4/contracts/engineering_twin_04.json,REGENERATE,json-record
+collection/dialect4/contracts/foundation_oa_01.json,REGENERATE,json-record
+collection/dialect4/contracts/foundation_oa_02.json,REGENERATE,json-record
+collection/dialect4/contracts/foundation_st_01.json,REGENERATE,json-record
+collection/dialect4/contracts/foundation_st_02.json,REGENERATE,json-record
+collection/dialect4/contracts/foundation_x_01.json,REGENERATE,json-record
+collection/dialect4/contracts/foundation_za_01.json,REGENERATE,json-record
+collection/dialect4/contracts/foundation_za_02.json,REGENERATE,json-record
+collection/dialect4/contracts/vehicle_domain_01.json,REGENERATE,json-record
+collection/dialect4/contracts/vehicle_domain_02.json,REGENERATE,json-record
+collection/dialect4/contracts/vehicle_domain_03.json,REGENERATE,json-record
+collection/dialect4/contracts/vehicle_domain_04.json,REGENERATE,json-record
+collection/dialect4/contracts/vehicle_lifecycle_01.json,REGENERATE,json-record
+collection/dialect4/contracts/vehicle_lifecycle_02.json,REGENERATE,json-record
+collection/dialect4/contracts/vehicle_lifecycle_03.json,REGENERATE,json-record
+collection/dialect4/contracts/vehicle_semantics_01.json,REGENERATE,json-record
+collection/dialect4/contracts/vehicle_semantics_02.json,REGENERATE,json-record
+collection/dialect4/contracts/vehicle_semantics_03.json,REGENERATE,json-record
+collection/dialect4/engineering-conformance-corpus.jsonl,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),conformance-corpus
+collection/dialect4/engineering-contract.json,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),json-record
+collection/dialect4/engineering-document-mapping.json,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),json-record
+collection/dialect4/file_formats.py,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),authoring-tool-module
+collection/dialect4/generate_collection.py,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),authoring-tool-module
+collection/dialect4/generate_conformance.py,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),authoring-tool-module
+collection/dialect4/model.py,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),authoring-tool-module
+collection/dialect4/project.py,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),authoring-tool-module
+collection/dialect4/schema.json,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),authoring-tool-module
+collection/dialect4/sdk-js-runtime.mjs,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),language-representation
+collection/dialect4/sdk.py,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),authoring-tool-module
+collection/dialect4/study-contract.json,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),json-record
+collection/dialect4/syntax-classes.json,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),json-record
+tests/test_behavior.py,MIGRATE,python-test-module
+tests/test_dialect4.py,MIGRATE,python-test-module
+tests/test_engineering.py,MIGRATE,python-test-module
+collection/generate_engineering.py,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),authoring-tool-module
+collection/manifest.json,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),json-record
+collection/review-census-2f2a57f.csv,PRESERVE,record-tabulation
+collection/run_checks.py,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),authoring-tool-module
+collection/standards-crosswalk.json,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),json-record
+collection/study/README.md,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),markdown-document
+collection/study/contract.json,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),json-record
+collection/study/example-summary.json,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),json-record
+tests/test_authoring.py,MIGRATE,python-test-module
+collection/test_fixtures/README.md,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),markdown-document
+collection/test_fixtures/dialect4/behavior.py,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),authoring-tool-module
+collection/test_fixtures/dialect4/study_provider.py,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),authoring-tool-module
+collection/test_fixtures/source_study/cli.py,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),authoring-tool-module
+collection/test_fixtures/source_study/engine.py,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),authoring-tool-module
+collection/test_fixtures/source_study/test_study.py,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),python-test-module
+collection/test_fixtures/study_math.py,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),authoring-tool-module
+tests/test_layout.py,MIGRATE,python-test-module
+collection/trace/ecosystem.json,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),json-record
+collection/trace/emerging.json,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),json-record
+collection/trace/engineering_twin.json,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),json-record
+collection/trace/foundation_oa.json,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),json-record
+collection/trace/foundation_st.json,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),json-record
+collection/trace/foundation_x.json,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),json-record
+collection/trace/foundation_za.json,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),json-record
+collection/trace/vehicle_domain_01.json,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),json-record
+collection/trace/vehicle_domain_02.json,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),json-record
+collection/trace/vehicle_domain_03.json,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),json-record
+collection/trace/vehicle_domain_04.json,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),json-record
+collection/trace/vehicle_lifecycle.json,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),json-record
+collection/trace/vehicle_semantics.json,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),json-record
+collection/validate.py,MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23),authoring-tool-module
 conformance/README.md,MIGRATE,markdown-document
 conformance/manifest.json,MIGRATE,conformance-vector
 conformance/vectors/OAIF-CAN-001.json,MIGRATE,conformance-vector
@@ -252,32 +252,32 @@ oaif/composition_dimensions.py,PRESERVE,python-module
 oaif/composition_flows.py,PRESERVE,python-module
 oaif/composition_scopes.py,PRESERVE,python-module
 oaif/contract.py,MIGRATE,python-module
-oaif/dds_types.py,EXTERNALIZE (PENDING OWNER DECISION F-1),python-module
+oaif/dds_types.py,PRESERVE (OWNER DECISION G-3 SURVIVOR),python-module
 oaif/digest_index.py,EXTERNALIZE,python-module
 oaif/extensions.py,MIGRATE,python-module
 oaif/interop.py,PRESERVE,python-module
 oaif/models.py,PRESERVE,python-module
-oaif/native.py,EXTERNALIZE (PENDING OWNER DECISION F-1),python-module
-oaif/native_abi.py,EXTERNALIZE (PENDING OWNER DECISION F-1),python-module
-oaif/native_accelerator.py,EXTERNALIZE (PENDING OWNER DECISION F-1),python-module
-oaif/native_bus.py,EXTERNALIZE (PENDING OWNER DECISION F-1),python-module
-oaif/native_ceremony.py,EXTERNALIZE (PENDING OWNER DECISION F-1),python-module
-oaif/native_column.py,EXTERNALIZE (PENDING OWNER DECISION F-1),python-module
-oaif/native_description.py,EXTERNALIZE (PENDING OWNER DECISION F-1),python-module
-oaif/native_device.py,EXTERNALIZE (PENDING OWNER DECISION F-1),python-module
-oaif/native_diagnostics.py,EXTERNALIZE (PENDING OWNER DECISION F-1),python-module
-oaif/native_evidence.py,EXTERNALIZE (PENDING OWNER DECISION F-1),python-module
-oaif/native_industrial.py,EXTERNALIZE (PENDING OWNER DECISION F-1),python-module
-oaif/native_measurement.py,EXTERNALIZE (PENDING OWNER DECISION F-1),python-module
-oaif/native_middleware.py,EXTERNALIZE (PENDING OWNER DECISION F-1),python-module
-oaif/native_osi.py,EXTERNALIZE (PENDING OWNER DECISION F-1),python-module
-oaif/native_pins.py,EXTERNALIZE (PENDING OWNER DECISION F-1),python-module
-oaif/native_ros2.py,EXTERNALIZE (PENDING OWNER DECISION F-1),python-module
-oaif/native_rpc.py,EXTERNALIZE (PENDING OWNER DECISION F-1),python-module
-oaif/native_scenario.py,EXTERNALIZE (PENDING OWNER DECISION F-1),python-module
-oaif/native_serialization.py,EXTERNALIZE (PENDING OWNER DECISION F-1),python-module
-oaif/native_transport.py,EXTERNALIZE (PENDING OWNER DECISION F-1),python-module
-oaif/native_v2x.py,EXTERNALIZE (PENDING OWNER DECISION F-1),python-module
+tools/native.py,EXTERNALIZE (OWNER DECISION G-3 QUARANTINE ACCEPTED 2026-12-23),python-module
+tools/native_abi.py,EXTERNALIZE (OWNER DECISION G-3 QUARANTINE ACCEPTED 2026-12-23),python-module
+tools/native_accelerator.py,EXTERNALIZE (OWNER DECISION G-3 QUARANTINE ACCEPTED 2026-12-23),python-module
+tools/native_bus.py,EXTERNALIZE (OWNER DECISION G-3 QUARANTINE ACCEPTED 2026-12-23),python-module
+tools/native_ceremony.py,EXTERNALIZE (OWNER DECISION G-3 QUARANTINE ACCEPTED 2026-12-23),python-module
+tools/native_column.py,EXTERNALIZE (OWNER DECISION G-3 QUARANTINE ACCEPTED 2026-12-23),python-module
+tools/native_description.py,EXTERNALIZE (OWNER DECISION G-3 QUARANTINE ACCEPTED 2026-12-23),python-module
+tools/native_device.py,EXTERNALIZE (OWNER DECISION G-3 QUARANTINE ACCEPTED 2026-12-23),python-module
+tools/native_diagnostics.py,EXTERNALIZE (OWNER DECISION G-3 QUARANTINE ACCEPTED 2026-12-23),python-module
+tools/native_evidence.py,EXTERNALIZE (OWNER DECISION G-3 QUARANTINE ACCEPTED 2026-12-23),python-module
+tools/native_industrial.py,EXTERNALIZE (OWNER DECISION G-3 QUARANTINE ACCEPTED 2026-12-23),python-module
+tools/native_measurement.py,EXTERNALIZE (OWNER DECISION G-3 QUARANTINE ACCEPTED 2026-12-23),python-module
+tools/native_middleware.py,EXTERNALIZE (OWNER DECISION G-3 QUARANTINE ACCEPTED 2026-12-23),python-module
+tools/native_osi.py,EXTERNALIZE (OWNER DECISION G-3 QUARANTINE ACCEPTED 2026-12-23),python-module
+tools/native_pins.py,EXTERNALIZE (OWNER DECISION G-3 QUARANTINE ACCEPTED 2026-12-23),python-module
+tools/native_ros2.py,EXTERNALIZE (OWNER DECISION G-3 QUARANTINE ACCEPTED 2026-12-23),python-module
+tools/native_rpc.py,EXTERNALIZE (OWNER DECISION G-3 QUARANTINE ACCEPTED 2026-12-23),python-module
+tools/native_scenario.py,EXTERNALIZE (OWNER DECISION G-3 QUARANTINE ACCEPTED 2026-12-23),python-module
+tools/native_serialization.py,EXTERNALIZE (OWNER DECISION G-3 QUARANTINE ACCEPTED 2026-12-23),python-module
+tools/native_transport.py,EXTERNALIZE (OWNER DECISION G-3 QUARANTINE ACCEPTED 2026-12-23),python-module
+tools/native_v2x.py,EXTERNALIZE (OWNER DECISION G-3 QUARANTINE ACCEPTED 2026-12-23),python-module
 oaif/outcome.py,PRESERVE,python-module
 oaif/payload.py,PRESERVE,python-module
 oaif/profile_registry.py,PRESERVE,python-module

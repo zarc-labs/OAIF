@@ -148,7 +148,7 @@ republished every artifact while only meaning to look.
 longer tracks, a record that no longer rebuilds from the derivation together with
 `governance/relocation/normative-status-ledger-seed.csv` (the ledger the derivation consumes was an untracked working
 file before that date, so no reader could reproduce the `basis` text), a row that records a review, and a regeneration
-that loses the `PENDING OWNER DECISION F-1` annotation from the native family's basis.
+that loses the `OWNER DECISION G-3` annotation from the native family's basis (retargeted 2026-12-23 from the pending F-1 wording once owner decision G-3 answered that fork).
 The last settled hosted verdicts on the lineage this tree descends from are the pair measured on
 2026-12-20 at the landing revision `c6965405a964c31c2531bd214cc4fa578bf07a1a` (the merge of #283, which is where both `main` and
 `pre-main` stood when that pair was read): the
