@@ -64,9 +64,9 @@ verdict are the ones committed. The freeze record `governance/baseline-4.0.0.jso
 
 | Freeze field | Value |
 | --- | --- |
-| `last_settled_verdict_run` | 51317565190 |
+| `last_settled_verdict_run` | 51324842402 |
 | `last_settled_verdict_tests` | 1048 |
-| `last_settled_verdict_revision` | 0f60223ce71c5a3dca3039200e04a4caef23f413 |
+| `last_settled_verdict_revision` | 3ad02586d0d127b2b7e91409037bda42ce0dcc2e |
 
 plus its `counts` block, and one row per tracked artifact of the frozen revision giving path, byte
 size and SHA-256 -- rows that include `.github/workflows/verify.yml` itself and this record, so the
@@ -310,11 +310,30 @@ the commits after `0f60223` re-pin the census, this table and the manifest itsel
 the revision this record pins when the citation was taken. Nothing about the older cited runs is re-measured here, and
 each older value above is kept as a dated paragraph rather than rewritten.
 
+Moved a tenth time on 2026-12-23 by the re-pin over the promotion of the settled tip to all three refs: until that
+re-pin the three cells above read `last_settled_verdict_run` 51317565190, `last_settled_verdict_tests` 1048 and the
+revision `0f60223ce71c5a3dca3039200e04a4caef23f413`. The citation now names run 51324842402, dispatched by the push
+that fast-forwarded `main` to `3ad02586d0d127b2b7e91409037bda42ce0dcc2e`, and `main`, `pre-main` and `4.0.0` each
+answered that revision on the remote when the citation was taken -- `git ls-remote --heads origin` returns one SHA
+for all three. Its one job `158556975871` reports `Ran 1048 tests in 192.451s` then `OK` on CPython 3.12.16 on
+`ubuntu-24.04`, attempt 1, created 2026-12-23T11:49:06Z and updated 11:54:11Z, over the 2,731,511-byte log with each
+of the four failure patterns counted separately against a same-block positive control and all 24 steps recorded
+`success`. The test count did not move with the citation: the same 1,048 methods, because the documentation commits
+this wave adds change no module. The promotion's sibling on the release lane is recorded in
+`governance/verification.md` rather than cited here, because that run's first attempt ended `cancelled` by an actor
+outside the acting session while its suite had already printed `OK`, and a freeze record cites a settlement rather
+than an interruption; its rerun settled `success` and stands as the same tree's second confirmation.
+`verdict_at_source_revision` stays `false` and `verdict_revision_relation` stays `STRICT_ANCESTOR_OF_FROZEN_REVISION`:
+the commits after `3ad0258` re-pin the census, this table and the manifest itself, and no hosted verdict had executed
+at the revision this record pins when the citation was taken.
+
 ```sh
 python -c "import re,pathlib;print(sum(len(re.findall(r'^\s*def\s+(test_[A-Za-z0-9_]+)\s*\(',p.read_text(encoding='utf-8'),re.M)) for p in sorted(pathlib.Path('tests').glob('test_*.py'))))"        # 1048 at this tip
 git ls-tree -r --name-only b3ee4be tests/ | grep -E '^tests/test_[^/]*\.py$' | wc -l                                                                                                                  # 77 modules there
 gh api --allow-escape-sequences -H "Accept: application/vnd.github.raw" repos/zarc-labs/OAIF/actions/jobs/158392509740/logs | grep -c 'Ran 1017 tests in 196.821s'                                      # 1, the prior citation
-gh api --allow-escape-sequences -H "Accept: application/vnd.github.raw" repos/zarc-labs/OAIF/actions/jobs/158532203556/logs | grep -c 'Ran 1048 tests in 179.999s'                                      # 1, the citation above
+gh api --allow-escape-sequences -H "Accept: application/vnd.github.raw" repos/zarc-labs/OAIF/actions/jobs/158532203556/logs | grep -c 'Ran 1048 tests in 179.999s'                                      # 1, the ninth citation
+gh api --allow-escape-sequences -H "Accept: application/vnd.github.raw" repos/zarc-labs/OAIF/actions/jobs/158556975871/logs | grep -c 'Ran 1048 tests in 192.451s'                                      # 1, the citation above
+gh api --allow-escape-sequences -H "Accept: application/vnd.github.raw" repos/zarc-labs/OAIF/actions/jobs/158564515884/logs | grep -c 'Ran 1048 tests in 191.928s'                                      # 1, same tree on the release lane
 ```
 
 ## Prior release freeze manifests, and where their bytes are
