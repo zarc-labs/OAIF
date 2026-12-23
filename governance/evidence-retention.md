@@ -64,9 +64,9 @@ verdict are the ones committed. The freeze record `governance/baseline-4.0.0.jso
 
 | Freeze field | Value |
 | --- | --- |
-| `last_settled_verdict_run` | 51154574127 |
-| `last_settled_verdict_tests` | 949 |
-| `last_settled_verdict_revision` | b2e702d79866ad94709fb7c55e52c2c57d22b25c |
+| `last_settled_verdict_run` | 51198992159 |
+| `last_settled_verdict_tests` | 955 |
+| `last_settled_verdict_revision` | ddfb7463f51912d7c7a0d927a78bc13331218594 |
 
 plus its `counts` block, and one row per tracked artifact of the frozen revision giving path, byte
 size and SHA-256 -- rows that include `.github/workflows/verify.yml` itself and this record, so the
@@ -117,6 +117,18 @@ the newest settled run at that revision is 51154574127, so the citation moved to
 *below* the revision the wave record freezes, so `verdict_at_source_revision` stays `false` and
 `verdict_revision_relation` records `STRICT_ANCESTOR_OF_FROZEN_REVISION` — the record attests the lineage
 the wave builds on, not the files the wave added. Nothing about the older cited run is re-measured here.
+Moved again on 2026-12-23 by the re-pin over the F-2, F-5 and F-6 landing: until that re-pin the three cells
+above read `last_settled_verdict_run` 51154574127, `last_settled_verdict_tests` 949 and the revision
+`b2e702d79866ad94709fb7c55e52c2c57d22b25c`, which is the settled `main` verdict the reconstruction wave
+branched from. The citation now names run 51198992159, which is the newest settled verdict on the branch,
+and it is a *failure*: that run's one job reports `Ran 955 tests` then `FAILED (failures=1)`, the single
+refusal being `validate()` measured at 135 body lines against the pin of 133, grown by the F-7 comment and
+repaired by `0ea77fd` inside the range this record freezes. The field is named for what last settled rather
+than for what succeeded, so citing the older green run would have made the record say something the branch
+no longer supports; `governance/verification.md` carries both rows, and `test_fi_cited_verdict_is_one_ledger_row_in_the_pinned_lineage`
+is what keeps this table and that ledger from disagreeing with the manifest. Nothing about the older cited
+run is re-measured here, and the 2026-12-23 re-pin that corrected `grammar/ebnf.txt`'s digest is the one
+before this.
 
 ## What is NOT retained
 
