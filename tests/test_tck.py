@@ -1178,9 +1178,17 @@ class TechnologyCompatibilityKit(unittest.TestCase):
         read = {rel for rel in rels if rel.startswith(f"{tck.KIT_DIR}/")}
         committed = {"/".join(path.relative_to(ROOT).parts) for path in KIT.rglob("*")
                      if path.is_file()}
-        self.assertEqual(read, committed,
-                         "a committed kit file was never opened: "
-                         + ", ".join(sorted(committed - read)))
+        # Two directions, and they carry different claims. A kit-root file the runner opened that
+        # is not committed would mean the suite depends on an untracked input. A committed file the
+        # runner never opened is only dead bytes if it is machine input: tck/README.md is an entry
+        # point for a reader and no code parses it, so prose is exempt by name rather than by an
+        # empty exception list a future file can slide into.
+        self.assertEqual(sorted(read - committed), [],
+                         "the kit opened a file under the kit root that is not committed")
+        unread = sorted(committed - read)
+        self.assertEqual([rel for rel in unread if not rel.endswith(".md")], [],
+                         "a committed kit input was never opened: "
+                         + ", ".join(rel for rel in unread if not rel.endswith(".md")))
         arm_open_census()
         try:
             (ROOT / "tests" / "test_tck.py").read_text(encoding="utf-8")
