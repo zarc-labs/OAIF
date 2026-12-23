@@ -18,7 +18,7 @@ body:
     attributes:
       label: Contract version
       description: The candidate contract version the claim is against.
-      placeholder: 3.0.0
+      placeholder: 4.0.0
     validations:
       required: true
   - type: input

@@ -93,6 +93,35 @@ correction rather than a silent rewrite.
   The single occurrence in `docs/examples-guide.md:4` is the caution that explains the split, which is the
   thing the action claimed was missing. A06's real residue is the F-1 quarantine, and it stays open.
 
+## The tag figures on this page were a local census, corrected 2026-12-23
+
+Rows A10 and A11 and the A02 bullet above state 41 tags, 36 under `archive/`, 2 under `rescue/`. Those
+figures are **kept** as what the clone held when this register was written against `03ff3826`; they are
+not rewritten here, because a dated row's assertion belongs to its date. What is corrected is the claim
+they were answering. They came from `git tag -l`, which reads a clone rather than a revision, so they
+describe publication state no better than `git tag` describes the remote -- and the header of this
+register says "Every count below was measured at that revision", a sentence that cannot be true of a tag
+list. Two things followed from reading a clone as an estate.
+
+Measured 2026-12-23, published state from the remote with peeled refs excluded
+(`git ls-remote --tags origin | grep -v '\^{}'`): **43 tags -- 41 under `archive/`, plus `v1.0.0` and
+`v3.0.0`**, and 7 of those 41 are `archive/2026-12-23/*`, minted after this register was authored, which
+is most of the 36-to-41 movement in `archive/`. Local state in the same clone (`git tag -l`): **48 tags,
+43 under `archive/`, 5 not**. Five refs are local-only and have never been pushed --
+`archive/2026-12-19/oaif-role-views-my-resolved-merge`,
+`archive/superseded-2026-12-19/oaif-pr208-onnx-soname`, `oaif-3000-merged-46d523c`,
+`rescue/native-pre-provenance-fix`, `rescue/premerge-422ed0f` -- so both of the `rescue/` refs the A02
+bullet counts as recovery material are local-only, and the recovery that bullet describes is preserved in
+a clone rather than published to an estate. Nothing on the remote is absent locally.
+
+A11's conclusions survive the correction, and this does not soften any of them: there is still exactly
+one GitHub Release (`gh release list -R zarc-labs/OAIF` prints the single `v1.0.0` row), there is still no
+`v4.0.0` tag on either side (`git ls-remote --tags origin | grep -c 'refs/tags/v4\.0\.0'` returns 0 where
+the `refs/tags/v3\.0\.0` control returns 1), and R2 in `governance/maturity-model.md` stays **not met**.
+What changes is that the row cannot say "41 tags" and mean the estate. Pushing any of the five local-only
+refs, or minting a `4.0.0` tag, is an owner act; this register proposes neither, and 4.0.0 remains a
+declaration only.
+
 ## Why A14 cannot be closed by sequencing
 
 An earlier draft of this register claimed the `--revision` flag on `oaif baseline-build` would let a wave push
@@ -166,8 +195,13 @@ git ls-files 'collection-4.0.0/dialect4/contracts/*' | wc -l       # 25 of them 
 git grep -l '"oaif/4.0.0"' 03ff3826 -- collection-4.0.0/dialect4 | wc -l   # 30 files carry the quoted identity
 ls oaif/native*.py | wc -l                                         # 21 campaign modules
 grep -rn CDLL oaif --include='*.py' | wc -l                        # 2 real call sites
-git tag | grep -cE '^v'                                            # 2 release-shaped tags of 41
+git tag | grep -cE '^v'                                            # 2 release-shaped tags; 41 was the clone's total then, 48 now
+git tag -l | wc -l                                                 # 48 local (41 at 03ff3826) -- clone state, not publication
 git tag -l | grep -vc '^archive/'                                  # 5 non-archive tags: 3 markers, v1.0.0, v3.0.0
+git ls-remote --tags origin | grep -v '\^{}' | wc -l                # 43 PUBLISHED (measured 2026-12-23)
+git ls-remote --tags origin | grep -v '\^{}' | grep -c 'refs/tags/archive/'   # 41 under archive/ published
+git ls-remote --tags origin | grep -v '\^{}' | grep -c 'refs/tags/v4\.0\.0'   # 0; v3.0.0 control returns 1
+gh release list -R zarc-labs/OAIF                                  # exactly one row: v1.0.0
 git for-each-ref refs/rescue | wc -l                               # 30 recovery refs, none of them a tag
 git log --all --diff-filter=A --name-only -- '*.patch' | wc -l      # 0: no patch archive has ever been added
 git cat-file -s $(git rev-parse f6dee63^:governance/baseline-3.0.0.json) # 77029
