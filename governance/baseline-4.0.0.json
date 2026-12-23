@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "ce29bc053d3e697f1334be161893c10b61942e6b",
+  "source_revision": "1f1be028c34d8a49a0026cfca6cf556d15738b9b",
   "last_settled_verdict_run": 51154574127,
   "last_settled_verdict_tests": 949,
   "last_settled_verdict_revision": "b2e702d79866ad94709fb7c55e52c2c57d22b25c",
@@ -1544,8 +1544,8 @@
     },
     {
       "path": "grammar/ebnf.txt",
-      "sha256": "e8d818797f22ffbb9e2d6a1555add8c4ff9a134009fbd551637ea4ffa1461827",
-      "size": 36021
+      "sha256": "5dfd2d224f944d2f780d97c03928dc04a51783db67c598b8de01915672415d11",
+      "size": 35499
     },
     {
       "path": "grammar/identity-token-model.md",
