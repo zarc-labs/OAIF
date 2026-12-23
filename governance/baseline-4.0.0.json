@@ -1,10 +1,10 @@
 {
   "format": "oaif.baseline/4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "5c5a0822de05a15b5a82b579c32aa9e3c28d9e08",
-  "last_settled_verdict_run": 51324842402,
+  "source_revision": "e19929631240b96563548eb3b93237b030542866",
+  "last_settled_verdict_run": 51399055929,
   "last_settled_verdict_tests": 1048,
-  "last_settled_verdict_revision": "3ad02586d0d127b2b7e91409037bda42ce0dcc2e",
+  "last_settled_verdict_revision": "c2bd654a87ec7819e726f3ec07298935c7eec62a",
   "verdict_at_source_revision": false,
   "verdict_revision_relation": "STRICT_ANCESTOR_OF_FROZEN_REVISION",
   "counts": {
@@ -909,7 +909,7 @@
     },
     {
       "path": "docs/glossary.md",
-      "sha256": "577fec91bd7cef0502cdbfab55df98f3744afdb0bc04eb6b15fe463c7c670e28",
+      "sha256": "be72144355fd8f8e80ce6b9ebf5f9e30be10816bb29bd94c89c1a4a5e4332121",
       "size": 22502
     },
     {
@@ -919,8 +919,8 @@
     },
     {
       "path": "docs/mapping-guide.md",
-      "sha256": "359689a806c5a2e124e13220417b4570ef73675affad037cdcb69abab9175415",
-      "size": 12453
+      "sha256": "34e69f086cac7923dddd754e4977b384a0ea914f9873a1841df6900db0f3645c",
+      "size": 12590
     },
     {
       "path": "docs/non-goals.md",
@@ -1364,8 +1364,8 @@
     },
     {
       "path": "governance/completion-register.json",
-      "sha256": "ffa2f104888799a2bb156ab2529dd03c7c87321f7aaefff5624fd9e95d0513d2",
-      "size": 809658
+      "sha256": "a13c2cee948032b724ca85621f85e06221e74c0755f78ed4b6551ebbeafdeaf5",
+      "size": 809989
     },
     {
       "path": "governance/contract-only-scope.md",
@@ -1384,8 +1384,8 @@
     },
     {
       "path": "governance/evidence-retention.md",
-      "sha256": "4053f7e00ef7bd0a221ddaa3f5eb0d7027bc7db2daeb6c8a583fdfea908b051e",
-      "size": 39920
+      "sha256": "31ee4bae625335ed542f0fc6cfcf7037a2fd81f07b89dcf79651918dce8968b4",
+      "size": 41767
     },
     {
       "path": "governance/external-qualification-plan.md",
@@ -1409,12 +1409,12 @@
     },
     {
       "path": "governance/normative-status.json",
-      "sha256": "d2b3446d9331ae21e6363df55e9c7c76f317c218206f2d3b8e7d123022c1b9bd",
+      "sha256": "5e88cb8ffafb5777841160df58ba253e79da8d42f6e3eb4e572e54c804827f77",
       "size": 182283
     },
     {
       "path": "governance/owner-decisions-2026-12-22.md",
-      "sha256": "fddec66590838d2c82c04a23f7028a96bccb6a1de6f01078260155e6dd98962a",
+      "sha256": "10471e8bf4b3caee1822263a47497644763d990c29900e945b679255d44fef9c",
       "size": 19127
     },
     {
@@ -1504,23 +1504,23 @@
     },
     {
       "path": "governance/relocation/destination-decision.md",
-      "sha256": "ba30260e9202664bdbe188e45a9e70d0b117a7329615c0d278ce30a7b2f3cbf0",
-      "size": 15800
+      "sha256": "3bf188804e77885414b1ae533e6f262de535afcdf701f299a955d84f939365ea",
+      "size": 15856
     },
     {
       "path": "governance/relocation/dialect4-contract-crosswalk.json",
-      "sha256": "11a414a4e37765ace9fbee51c232a0be0a55da8317c2c56f2ba7a8e7c925c5c1",
-      "size": 202347
+      "sha256": "41bcbd36b96aced4717208697f26a34448aa4a7bdeb4680d8b8fe72c6bd2d3e9",
+      "size": 202243
     },
     {
       "path": "governance/relocation/dialect4-contract-crosswalk.md",
-      "sha256": "e3754322ac214c8194b6d24e94b4fe3542bc2603c34fd84f00008e02d35a1714",
-      "size": 119314
+      "sha256": "b46fe8d7d4dcac6ddd6bf8dfcbd663c97afaef99cbd48afb76cec08ff4ddf030",
+      "size": 118886
     },
     {
       "path": "governance/relocation/native-quarantine-2026-12-23.md",
-      "sha256": "15659f38299c783df798f29879261a2eb09c633366ae270a55c4ab7c5173cb58",
-      "size": 21435
+      "sha256": "f4ded06e863bf05d960cb5ad1aec23499be8f70fc6fb51b6e4782b45db1a1185",
+      "size": 21936
     },
     {
       "path": "governance/relocation/normative-status-ledger-seed.csv",
@@ -1529,8 +1529,8 @@
     },
     {
       "path": "governance/relocation/owner-decision-request-F-11-surface-budget.md",
-      "sha256": "810dae74f426afde6e452dd8dc35f16a40def6c258a20fbe519cb362c7ea3eda",
-      "size": 9785
+      "sha256": "7eb5d0b545120e8f6c3bd44177e410ec853293d724465ad9c27b762d0276f45e",
+      "size": 10584
     },
     {
       "path": "governance/relocation/owner-decision-request-F-4-implementation.md",
@@ -1539,13 +1539,13 @@
     },
     {
       "path": "governance/relocation/published-surface-budget-2026-12-23.md",
-      "sha256": "98f35bb04a5a27529949e4fe26cdd217a081677ad9f35ca16b2b9b444e0574e7",
-      "size": 20186
+      "sha256": "81959103414e681fa46c357677a3696aa65015a2994b7b76627c51ae2de97475",
+      "size": 22581
     },
     {
       "path": "governance/relocation/release-acceptance-matrix-4.0.0.md",
-      "sha256": "bf005b502af783ed37f01801824424b12a6339781788220bc3f38596e7ed7569",
-      "size": 44280
+      "sha256": "7891b4c88f3d7ae993b9d7abe47de8bf3ad7859ceeca00aaaca55732fe986f8b",
+      "size": 44780
     },
     {
       "path": "governance/relocation/release-artifacts.md",
@@ -1554,12 +1554,12 @@
     },
     {
       "path": "governance/relocation/release-readiness-scaffold.md",
-      "sha256": "7ba56123367c6d18c38431bbd22100fdc47b0fdf17a3d3ef93e82b9e9b44eb34",
+      "sha256": "6b640add27099e715e5d1d577141cec5b223b66e990fae7a46ca95be8b6e6737",
       "size": 10372
     },
     {
       "path": "governance/relocation/relocation-plan.md",
-      "sha256": "ac7f1e44da4ea248074fd54d52a0e899db3725e78e0f1207f895bf0540174976",
+      "sha256": "77a992fd51ed9c27d5e936d38de01a5c5c55898f8ed7e988c563e1a305130eee",
       "size": 26288
     },
     {
@@ -1568,9 +1568,9 @@
       "size": 134265
     },
     {
-      "path": "governance/relocation/review-census-c8e512c.csv",
-      "sha256": "865ea179a858671b5104f0f775c75b51e52104d2a83bb6aebde625c05622471d",
-      "size": 78448
+      "path": "governance/relocation/review-census-6da3690.csv",
+      "sha256": "c7cb01ca4b9d932658b3c19e4d33d932fbf62e99aabfa18e16f3eecc0b8dfdce",
+      "size": 78449
     },
     {
       "path": "governance/relocation/wp-accounting-4.0.0.md",
@@ -1589,8 +1589,8 @@
     },
     {
       "path": "governance/verification.md",
-      "sha256": "0569f974628c753d61485dc37968d77006d456a2d27a03a51c622f6dec5450ed",
-      "size": 206159
+      "sha256": "22c4b0a72c937d1f009176449071b13427a5fc89556e21865715a988563486fc",
+      "size": 221830
     },
     {
       "path": "grammar/DECISION.md",
@@ -1729,8 +1729,8 @@
     },
     {
       "path": "oaif/register.py",
-      "sha256": "557e7bc40be67286b08db08716885861e54383c3e456d802871438087781f74e",
-      "size": 106040
+      "sha256": "dbe720b0b6113d8b752e5a965b678f6dc75d4fb0e0a06bc2c1620ef1daf2b1d3",
+      "size": 106061
     },
     {
       "path": "oaif/sdk.py",
@@ -2334,8 +2334,8 @@
     },
     {
       "path": "specification/requirements.md",
-      "sha256": "b499c8814a3df242ea156425c2388d89a452ed4a79b7901af196580c37bd701a",
-      "size": 107781
+      "sha256": "443e501a2eefe90427a62b8e591082aa5bb4c63c7ac4ae134dca2704515e68a1",
+      "size": 108534
     },
     {
       "path": "specification/review-values.md",
@@ -2764,13 +2764,13 @@
     },
     {
       "path": "tests/test_architecture_inventory.py",
-      "sha256": "1847227507ad921a60cb489aeb51cc8758e1750ae8f65ea5d5e8f8b22344ca4d",
-      "size": 33104
+      "sha256": "12a8bd6c5ba28d5062d58df9153fb7bf5aa4c2ec4d0c0041b71e37b9924e3286",
+      "size": 33199
     },
     {
       "path": "tests/test_artifact_classes.py",
-      "sha256": "2f0c9950e8a7ab2b0aa0b4fd3c38c5dd8a35b151b8a28f18a4a7066b0cb42c44",
-      "size": 56923
+      "sha256": "9991ae0fdb5ffdecc6aa7e7e3cd7a36358e2adc26ee7efc48ec8c94e108b43d4",
+      "size": 57017
     },
     {
       "path": "tests/test_assurance_evidence.py",
@@ -2819,8 +2819,8 @@
     },
     {
       "path": "tests/test_cli_surface.py",
-      "sha256": "2473bdaef1ae384742ef19bbeb0a6a980d45160e21582ca68224f14a2c6866bc",
-      "size": 120115
+      "sha256": "a35e16e722bb64c3f988af97824d66450282cf025778916bd467bc193a9d8386",
+      "size": 120163
     },
     {
       "path": "tests/test_completion_register.py",
@@ -2984,8 +2984,8 @@
     },
     {
       "path": "tests/test_native_bindings.py",
-      "sha256": "d50bc5972dd18c5d235cfdbefa8417aedd4b2dcafaef45e11c72be38e74e3d8e",
-      "size": 90280
+      "sha256": "f791a4ad11ecc5cf6ab5b867f31887858540c98013d0f41ac36ba42b7389d236",
+      "size": 90444
     },
     {
       "path": "tests/test_native_cuda_host_bindings.py",
