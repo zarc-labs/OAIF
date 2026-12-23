@@ -207,7 +207,7 @@ agent raising a CR is not a decision on it.
 | `duplicate_of` | (empty) |
 | `disposition` | SUSPENDED |
 | `blocks_release` | true — the token is the candidate's own identity, so §6's third clause applies |
-| `decision_record` | `governance/adr/0002-authority-resolution-order.md`; owner decision still outstanding (fork F-4) |
+| `decision_record` | `governance/adr/0002-authority-resolution-order.md`; **corrected 2026-12-23** -- fork F-4 was decided on 2026-12-22 (define a union grammar and prove each side's unique capability has a carrier in it), recorded in `governance/owner-decisions-2026-12-22.md` row F-4, and it is still unimplemented: no union grammar has been written, so this row's `SUSPENDED` disposition and `blocks_release` stand |
 | `approver` | NOT_RECORDED |
 | `approval_date` | NOT_RECORDED |
 

@@ -235,6 +235,11 @@ rewrites the key set rather than reproducing the committed bytes. No test in `te
 so nothing here is gate-enforced in either direction, and re-deriving it is a separate act from the
 fold, not a coupling of it.
 
+**Same note, later on 2026-12-23.** The second-authority removal that followed the fold added one tracked
+file, `tests/collection_lane.py`, so `git ls-files | wc -l` now reads **629** and 69 paths lack a row
+against the same 560-row baseline key set. The register is still a snapshot of `b2e702d`; it was not
+re-derived, and nothing above changes because of the new file except this figure.
+
 Counts, reproducible with
 `python -c "import json;print(json.load(open('governance/normative-status.json'))['counts'])"`:
 
