@@ -18,7 +18,7 @@ path,git_blob_sha1,bytes,lines,format,method,trailing_whitespace_lines,marker_ca
 .github/workflows/verify-typing.yml,b10087c43321f49c8db9db3a9800736a1eee5941,23096,335,text,UTF-8 line scan,0,0
 .github/workflows/verify.yml,2b89c4c3e731813cc0cfe84da130b9461af95ee6,51205,847,text,UTF-8 line scan,0,0
 .gitignore,d5c442dcbebd5b7c998b8d2ee5c70e9e5e879b07,1269,36,text,UTF-8 line scan,0,0
-CHANGELOG.md,1ce4460c97e80e78af4e1f92fc2a76cac4f8104f,11155,176,text,UTF-8 line scan,0,0
+CHANGELOG.md,ac862cb737e56f4ac8a731bf5fc1ba0832a47c4e,11403,179,text,UTF-8 line scan,0,0
 CODEOWNERS,129c6bb1d0281e927cccbf682144041773f205d3,107,2,text,UTF-8 line scan,0,0
 CODE_OF_CONDUCT.md,944a88fc0f489ca4552e15b9bde05e5a0e58566b,7246,115,text,UTF-8 line scan,0,0
 CONTRIBUTING.md,495575ab358ded42765c6201bcd05f104deddc98,8971,87,text,UTF-8 line scan,0,0
@@ -177,11 +177,11 @@ conformance/vectors/OAIF-REF-011.json,878c78f9a90dd18dcc6591d41a97f9feaae90d18,6
 conformance/vectors/OAIF-REF-012.json,a095759a78ffec512782332d657f9f16be0fbcec,625,1,text,UTF-8 line scan; JSON parse,0,0
 conformance/vectors/OAIF-REF-013.json,cd98b1ff0276a846240ea97abe61dde12b828819,1334,1,text,UTF-8 line scan; JSON parse,0,0
 docs/examples-guide.md,278c6c205b111ee230331ff27c9b754049c5f91c,10203,145,text,UTF-8 line scan,0,0
-docs/glossary.md,91f65375928d507bd430dbe6cbfdd1d758c374b3,22480,326,text,UTF-8 line scan,0,0
-docs/known-limitations.md,e9e2a59825c65210ee82132bf20ab2c16c231ebf,26020,415,text,UTF-8 line scan,0,0
+docs/glossary.md,defa280729ca5a467aa1bff30f2948a1f52d67f2,22520,327,text,UTF-8 line scan,0,0
+docs/known-limitations.md,447773f246cd5e2f224dd343e0fe661ca0647d56,26280,419,text,UTF-8 line scan,0,0
 docs/mapping-guide.md,945ce23b3a916965d5913718b6e1ac50769a1671,12465,214,text,UTF-8 line scan,0,0
 docs/non-goals.md,3527129ff4cb587c4d166e4d769af1f2270a67ad,9422,116,text,UTF-8 line scan,0,0
-docs/release-notes.md,167150a48bed696cdbb49ab413bbecfdc8aaa3d1,11265,174,text,UTF-8 line scan,0,0
+docs/release-notes.md,b8fe59c2e5584e8ca59d016f6d649e7a59e7aa6f,11298,175,text,UTF-8 line scan,0,0
 docs/versioning.md,2bbce7868228909263de20868e9d4fe35e23863b,8242,106,text,UTF-8 line scan,0,0
 examples/README.md,ef29b444535d0a7e8c20111abe24a38f6f3a70ba,2197,25,text,UTF-8 line scan,0,0
 examples/adaptive_provider.yaml,a958fdf104a0f5f8fc3d49a9ca113acd3558ed9b,907,40,text,UTF-8 line scan,0,0
@@ -248,7 +248,7 @@ governance/README.md,864009a70a08ef81b18bf3e3a19e10ffaa8782e3,3854,11,text,UTF-8
 governance/adr/0001-normative-status-taxonomy.md,b41b3265743c5233b60f3116f078b9d520065ed6,6195,85,text,UTF-8 line scan,0,0
 governance/adr/0002-authority-resolution-order.md,4c5250f54281c66f783c945fc31c10240e0f6030,8535,116,text,UTF-8 line scan,0,0
 governance/adr/0003-approver-names.md,39c9bc82d3f4ae6fd2c71bcf23f65a7c2d9800a7,4838,69,text,UTF-8 line scan,0,0
-governance/adr/0004-maturity-ladder-thresholds.md,ed68cfde0efb1128deb2acd3e716e36ec06ed71a,6139,76,text,UTF-8 line scan,0,0
+governance/adr/0004-maturity-ladder-thresholds.md,e08a317be227f61b446e43088e9218d3712dafca,6310,77,text,UTF-8 line scan,0,0
 governance/adr/0005-register-derivation.md,a5e53e8c9037bb322fed49821f6abd4e3613450c,12708,156,text,UTF-8 line scan,0,0
 governance/adr/derive-normative-status.py,797b16d69bed593407aabdb5ac955582a9c184b1,19354,346,text,UTF-8 line scan; Python AST,0,0
 governance/architecture-coverage.json,f9fe5289652d54b365ddba0b97ddde9d6aef69c7,19228,488,text,UTF-8 line scan; JSON parse,0,0
@@ -259,7 +259,7 @@ governance/attributes/cyber-attributes.md,79fdc6116845f24f4db6a0167f001b2ae8b078
 governance/attributes/cyber-attributes.schema.json,c1617b67eea1f0612e265c89494aed146425af60,10921,258,text,UTF-8 line scan; JSON parse,0,0
 governance/attributes/digital-twin-attributes.md,fab3b0e92a25a1c27dfac1df10061312c6e5713c,14081,169,text,UTF-8 line scan,0,0
 governance/attributes/digital-twin-attributes.schema.json,99808d3969cd408b8f63efe73be8f911189c3436,12285,274,text,UTF-8 line scan; JSON parse,0,0
-governance/attributes/out-of-scope.md,6de51dc8414b41f17baf367a89c234bb35303e50,11708,121,text,UTF-8 line scan,0,0
+governance/attributes/out-of-scope.md,4be08177ee34f7a49925fb1d82429ec2ee56a574,11762,121,text,UTF-8 line scan,0,0
 governance/attributes/regulatory-register.md,810ceb5d82469d9c6d2655071231e0140b35070f,22418,170,text,UTF-8 line scan,0,0
 governance/attributes/safety-attributes.md,25b7736c62f63ca296add9f8589c5f4ab1a3fcc0,13146,146,text,UTF-8 line scan,0,0
 governance/attributes/sotif-mapping.md,24ba6f9cae41b282d7daf1128c5e6ae07c9b3e28,11654,118,text,UTF-8 line scan,0,0
@@ -267,15 +267,15 @@ governance/authority-model.md,8056a2dc5066a548efb4c9786cb8cd08b975ce34,31084,446
 governance/capability-matrix.json,dc58130e6c05f07650b311f2fe0fb6e240030f98,29298,1,text,UTF-8 line scan; JSON parse,0,0
 governance/change-control.md,b27f4dd17fa3a69e16d789d435e336d2d2c6ac43,20335,281,text,UTF-8 line scan,0,0
 governance/compatibility.json,f7b95e3889c3ee8989a48e1c91cd265ba04b0396,28166,484,text,UTF-8 line scan; JSON parse,0,0
-governance/completion-dashboard.md,b7b10552a9e6bc7c23cce714ae5fbb2a8a79dc81,4749,115,text,UTF-8 line scan,0,0
-governance/completion-register.json,6e700a588370a41b1af6a2f36f7fc974dcc0f573,789792,1,text,UTF-8 line scan; JSON parse,0,0
+governance/completion-dashboard.md,f4a7fb544f7497eec432479b09fa2dc086af82fb,4749,115,text,UTF-8 line scan,0,0
+governance/completion-register.json,a0c37eb6b42a72994d0b163c16a928edc456b672,793859,1,text,UTF-8 line scan; JSON parse,0,0
 governance/contract-only-scope.md,a24e7133f451ae313b0f704ac509f3b128340626,6562,51,text,UTF-8 line scan,0,0
 governance/decision-model.md,4c775238faa097f57d5ad187de959e9fdbdcadf5,14604,192,text,UTF-8 line scan,0,0
 governance/design-freeze.md,8410ca1e107421905fb881e6822d960b1f8b2ced,11175,103,text,UTF-8 line scan,0,0
 governance/evidence-retention.md,6488a9d0554559fbb1d3271976d404ed1910fc91,31700,349,text,UTF-8 line scan,0,0
-governance/external-qualification-plan.md,bfd2a56ef388355ff9108cb230368d0ecdd4f8ac,33208,289,text,UTF-8 line scan,0,0
+governance/external-qualification-plan.md,4d51a9f10291a0779f04dad7362a9fbd98e03b3e,33208,289,text,UTF-8 line scan,0,0
 governance/ipr-policy.md,0ee28cf02dc1ae56233b3600cfeab106c107003d,15205,201,text,UTF-8 line scan,0,0
-governance/maturity-model.md,e9738f1caf65bdcf1daa73a1dcda5d39f57819a6,16916,124,text,UTF-8 line scan,0,0
+governance/maturity-model.md,8aece0ecb9e4ff21b7b5e0453333c2053ef375a1,17101,125,text,UTF-8 line scan,0,0
 governance/missions/oaif-3.0.0-global-sdv-mission.md,74289bd6175bf75aae566c2349787743204ee100,25646,1012,text,UTF-8 line scan,0,0
 governance/owner-decisions-2026-12-22.md,211a3a572d0a364b76ea0148c34d8bde38d01593,18763,113,text,UTF-8 line scan,0,0
 governance/ownership/acquisition-register.md,cc8d921b551328e0145fa1e4be1ca6a01b35c301,17711,66,text,UTF-8 line scan,0,0
@@ -291,28 +291,28 @@ governance/platforms/middleware-capability-matrix.md,5cb917632d93072e4a100fbe1c7
 governance/platforms/platform-capability-matrix.md,49b5807c0641352c625e73e90e4979e2a28436eb,14948,136,text,UTF-8 line scan,0,0
 governance/platforms/source-acquisition-list.md,8cd7bddd0322069c3098bfedf1220694f93c24fb,16663,105,text,UTF-8 line scan,0,0
 governance/platforms/zonal-mapping-guide.md,5af3912f8456f480c1dcace8e5dce0c86c56f8b5,13898,190,text,UTF-8 line scan,0,0
-governance/register-overlay.json,e195cabf2d916b66771dff315fd32cae93ba5c5a,26867,336,text,UTF-8 line scan; JSON parse,0,0
+governance/register-overlay.json,ec61c756750719ac8656b35bc8f66122fb4dc64a,27862,345,text,UTF-8 line scan; JSON parse,0,0
 governance/release-gates.json,d94ec61aa259ca18707fb3cc784f2e6cd977cf59,6302,105,text,UTF-8 line scan; JSON parse,0,0
 governance/relocation/destination-decision.md,10766a09401b809e7efbeb42e99992500d8f05b0,13243,166,text,UTF-8 line scan,0,0
 governance/relocation/dialect4-contract-crosswalk.json,55d14166e9bb87e9d87d7a5469b15f5767e8b179,202347,6527,text,UTF-8 line scan; JSON parse,0,0
 governance/relocation/dialect4-contract-crosswalk.md,52d3a1c4b8a2e3443619cd7fc124c200c7274f1e,119526,1614,text,UTF-8 line scan,0,0
 governance/relocation/normative-status-ledger-seed.csv,2cb82e9fe3592ed4688a3051bc39d462ee09cdcb,37494,550,text,UTF-8 line scan,0,0
 governance/relocation/owner-decision-request-F-4-implementation.md,f79f238ce33fd364a0250e64cf44c96f9cac9fdb,8271,116,text,UTF-8 line scan,0,0
-governance/relocation/release-acceptance-matrix-4.0.0.md,7cff4904f7cd112435e1162da2bfd3654f801577,27797,196,text,UTF-8 line scan,0,0
-governance/relocation/release-artifacts.md,9b54f00ec27abc5a8ada76133cdc1e8dc24d2e41,14750,173,text,UTF-8 line scan,0,0
+governance/relocation/release-acceptance-matrix-4.0.0.md,5891a3d294646b7af3a419bd82fe6287dd2db939,28940,199,text,UTF-8 line scan,0,0
+governance/relocation/release-artifacts.md,7f150e6143d1fae5fdfb772dd633cdff9f855a43,14894,173,text,UTF-8 line scan,0,0
 governance/relocation/release-readiness-scaffold.md,26c8b199dfae109c454eaa279c50c12141cbb381,9545,114,text,UTF-8 line scan,0,0
 governance/relocation/relocation-plan.md,bc7767f1034256aad15de4e103b0fafa0b7cfb08,21481,269,text,UTF-8 line scan,0,0
 governance/relocation/relocation-register.csv,b21704532feb4fba96df99859d86a9cff7167dbd,51923,100,text,UTF-8 line scan,0,0
-governance/relocation/wp-accounting-4.0.0.md,cf5d675067db7785165242c45dc23c6d8b0f193e,36455,208,text,UTF-8 line scan,0,0
+governance/relocation/wp-accounting-4.0.0.md,f7c310cbf8b7d60c8e511ee01b51c104daa6ec4e,36483,208,text,UTF-8 line scan,0,0
 governance/terminology.md,cbb2bedc407456ac1eef2eba1196d0fde7c84b42,16446,199,text,UTF-8 line scan,0,0
-governance/tool-qualification.md,4368cdadf5aa3317dedeac0a3eba7466b5f4ce4f,12977,167,text,UTF-8 line scan,0,0
+governance/tool-qualification.md,fb061697e9ba02870aae2afbbd11a9f7de995362,13009,168,text,UTF-8 line scan,0,0
 governance/verification.md,8b7b37187d5d9e3ef3c9995903cdc9ffa976e87a,192576,1049,text,UTF-8 line scan,0,0
 grammar/DECISION.md,449ae4b68bb83a24741e4b344e863a210619e505,28530,278,text,UTF-8 line scan,0,0
 grammar/capability-matrix.md,23e402a2d5e1fa532393ad2da257beccf6b7d143,26207,202,text,UTF-8 line scan,0,0
 grammar/contract-manifest.schema.json,434e1ee07af25cf012768cef1f26e443acf963dc,25340,601,text,UTF-8 line scan; JSON parse,0,0
 grammar/ebnf.txt,c40e2483aa1ac1f9267503781394d95b201e2129,35723,524,text,UTF-8 line scan,0,1
 grammar/identity-token-model.md,c010ae5767f5154b29905e6e14a2017b8fa7a161,18481,262,text,UTF-8 line scan,0,0
-grammar/lifecycle.md,1e85704c8ea345660f5cf6e6a724efcd4b671fee,15582,185,text,UTF-8 line scan,0,0
+grammar/lifecycle.md,8e487d9eaa332e91385ec7c839ea263e07c731f3,15833,185,text,UTF-8 line scan,0,0
 grammar/representation-limits.md,7d043a65863a098a82470cbe34027d4bfbd7f2d8,15903,101,text,UTF-8 line scan,0,0
 oaif/__init__.py,8e145df053065f5cff6ce9bd68d2f70395b529c0,2194,31,text,UTF-8 line scan; Python AST,0,0
 oaif/__main__.py,d93db6fd5cd431d5e4f7717d872aa1bf94a35a5b,23538,391,text,UTF-8 line scan; Python AST,0,0
