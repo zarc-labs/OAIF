@@ -11,6 +11,18 @@
 # site-packages directory is not beside the data directories. The supported usage is a full
 # repository checkout.
 #
+# `license-files` is deliberately absent, and the reason is a contradiction in this tree rather than an
+# oversight. `NOTICE:3` states that "No third-party source is vendored, bundled or redistributed inside
+# OAIF artifacts", while `oaif/native_v2x.py:22` embeds an ETSI ITS ASN.1 type block that the wheel
+# carries (`packages = ["oaif"]`). Adding `license-files = ["LICENSE", "NOTICE"]` would distribute that
+# sentence inside every built artifact, so the packaging fix is coupled to the attribution question and
+# not to the build: which upstream text the snippet reproduces, under what licence it may be
+# redistributed, is the `rights_clearance` decision that `governance/release-gates.json` records as
+# `NOT_RECORDED`. Nothing in the verification surface currently inspects the built metadata either --
+# `grep -rn "License-File" .github/workflows/ tests/test_packaging.py` returns no matches -- so a
+# `license-files` key would also be an unguarded claim. Both halves belong to the owner's rights
+# decision, and this comment is the record that the omission is reasoned rather than unknown.
+#
 # One shipped module is not importable at all, and it is named rather than discovered by a consumer:
 # oaif/dds_types.py imports cyclonedds at module scope (oaif/dds_types.py:17), and cyclonedds is a
 # verification-only pin (requirements-verification.txt:109), not a runtime dependency of this package.
