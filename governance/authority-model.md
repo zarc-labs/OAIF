@@ -26,7 +26,7 @@ repository does not own. That gap is measurable, not theoretical:
 
 | Measured at baseline | Where |
 | --- | --- |
-| Two schema documents declare the same identity token `const "oaif/4.0.0"` | `schemas/interface.schema.json:1456`, `collection-4.0.0/dialect4/schema.json:7` |
+| Two schema documents declare the same identity token `const "oaif/4.0.0"` | `schemas/interface.schema.json:1456`, `collection/dialect4/schema.json:7` |
 | Their `required` sets share only `format`, the token field itself: `['format','id','version','description','members']` versus `['format','identity','revision','purpose','types','interactions']`. This row said "disjoint" until 2026-12-23, which the second list contradicts in the same sentence | same two lines; measured by `test_identity_token_has_exactly_the_declared_claimants` |
 | No record conforms to both grammars: each root closes itself with `additionalProperties: false` while requiring a member the other document never declares — `identity` on one side, `id` on the other | same two lines; gated by `test_the_two_identity_claimants_admit_no_common_record` |
 | No document names a winner | fork F-4, reopened 2026-12-22 |
@@ -35,7 +35,7 @@ repository does not own. That gap is measurable, not theoretical:
 
 **Dated correction, 2026-12-23 (owner decision G-1).** The first and last rows above describe the
 baseline and no longer describe this tree. `schemas/interface.schema.json:1459` now declares
-`const "oaif/3.0.0"` and `collection-4.0.0/dialect4/schema.json:7` is the sole in-tree claimant to
+`const "oaif/3.0.0"` and `collection/dialect4/schema.json:7` is the sole in-tree claimant to
 `"oaif/4.0.0"`, so there is one claimant per token and F-4's "no document names a winner" is closed —
 the winner is dialect 4, and the interface schema is classified `compatibility` (section 2.5) rather
 than demoted to `historical`. The two `required` sets in row two, the `additionalProperties: false`
@@ -45,13 +45,13 @@ number moved from `:1456` to `:1459` with the const and the added `x-oaif-*` fie
 them. Reproduce the census:
 
 ```
-python -c "import json;a=json.load(open('schemas/interface.schema.json'))['properties']['format'];b=json.load(open('collection-4.0.0/dialect4/schema.json'))['properties']['format'];print(a['const'],b['const'])"
+python -c "import json;a=json.load(open('schemas/interface.schema.json'))['properties']['format'];b=json.load(open('collection/dialect4/schema.json'))['properties']['format'];print(a['const'],b['const'])"
 ```
 
 Reproduce the two sets and their one shared member yourself:
 
 ```
-python -c "import json;a=json.load(open('schemas/interface.schema.json'))['required'];b=json.load(open('collection-4.0.0/dialect4/schema.json'))['required'];print(a);print(b);print(sorted(set(a)&set(b)))"
+python -c "import json;a=json.load(open('schemas/interface.schema.json'))['required'];b=json.load(open('collection/dialect4/schema.json'))['required'];print(a);print(b);print(sorted(set(a)&set(b)))"
 ```
 
 The exclusion in the row above is not left to this paragraph to argue:
@@ -125,7 +125,7 @@ not a current version claim, and this repository must not rewrite history to mak
 
 Added 2026-12-23 by owner decision G-1 (`governance/owner-decisions-2026-12-23.md`), which named a
 single normative grammar and left `schemas/interface.schema.json` in force as the representation that
-the 25 declarations under collection-4.0.0/contracts/ were authored in. It sits between 2.1 and 2.4:
+the 25 declarations under collection/contracts/ were authored in. It sits between 2.1 and 2.4:
 like a `normative` row it is a shape a live record can conform to, and like a `historical` row it is
 not the definition of the current format.
 
@@ -135,7 +135,7 @@ claims; being validated against; being cited as the source of a field's meaning 
 language*; publishing a declared projection into the successor grammar.
 
 Forbids: originating an obligation for a new author — the normative record grammar is
-`collection-4.0.0/dialect4/schema.json` and a document written today in the compatibility grammar is
+`collection/dialect4/schema.json` and a document written today in the compatibility grammar is
 not a 4.0.0 record; sharing an identity token with the normative grammar; being rewritten so its
 records "become" successor records (the projection is a mapping, not an edit — the same rule as
 section 2.4); being called a dialect of one grammar with the normative language, which section 5.3
@@ -199,7 +199,7 @@ is circular.
 | Authored governance record | 3 | reports state; `status: null` in the capability matrix is the model behaviour |
 | Generated artifact (`sdk/`, `governance/completion-register.json`, `governance/completion-dashboard.md`, projections) | 4 | restates a declaration; it can be wrong and cannot be right about meaning |
 | Executable/reference checker (oaif/) and tests (tests/) | 5 | `specification/core.md:5`, `governance/README.md` |
-| Example fixtures (examples/, collection-4.0.0/test_fixtures/) | 6 | labelled non-normative at `collection-4.0.0/README.md:14` |
+| Example fixtures (examples/, collection/test_fixtures/) | 6 | labelled non-normative at `collection/README.md:14` |
 | Rationale, research, historical | no rank | never resolve anything |
 
 ## 5. The resolution rule for disagreement
@@ -239,7 +239,7 @@ measured F-4 case — the rule is **suspension, not precedence**:
 
 1. Both claims are suspended from conformance effect. Neither is operative. The register records the
    suspension in each row's `basis` (`schemas/interface.schema.json`,
-   `collection-4.0.0/dialect4/schema.json`).
+   `collection/dialect4/schema.json`).
 2. The disagreement is opened as a CR of class `conflict` under `governance/change-control.md` and
    blocks admission, which is what `specification/core.md:5` and `governance/README.md` already
    say a discrepancy does.
@@ -251,7 +251,7 @@ measured F-4 case — the rule is **suspension, not precedence**:
 
 Suspension was chosen over picking a winner because picking either existing artifact now carries a
 declared semantic loss: dialect 4 is a second complete grammar with `ACTION_STATES` and
-`ACTION_TRANSITIONS` at `collection-4.0.0/dialect4/model.py`, a vocabulary disjoint from dialect 3's
+`ACTION_TRANSITIONS` at `collection/dialect4/model.py`, a vocabulary disjoint from dialect 3's
 `$defs/outcome`, `facets` and `profiles`. Demoting it destroys capability; promoting it destroys the
 interface schema named at `specification/core.md:5`. Note that this citation is to a
 non-allowlisted path prefix — see section 8.
@@ -268,7 +268,7 @@ the split was of *standing* and not of a shared language, and dialect 4's `ACTIO
 still what made the demotion of either side a real loss — which is why `grammar/capability-matrix.md` section 7 now carries a dated disposition for each of the
 seven capabilities the compatibility grammar holds and the normative one does not — one refused successor,
 two stated losses, one partial successor whose rest is carried by named artifacts outside the grammar, and
-three declared carriers outside the grammar — and why the 25 records under collection-4.0.0/contracts/ keep
+three declared carriers outside the grammar — and why the 25 records under collection/contracts/ keep
 their bytes. Rewritten 2026-12-23: the sentence this replaces claimed "a declared carrier or documented
 successor for each of the seven", which two of the seven do not have, and a disposition that reads as a
 successor where the projector only refuses is how an obligation gets recorded as closed without closing.
@@ -348,7 +348,7 @@ landed on. Reproduce with
 | **total** | **649** | +89 |
 
 The `−1 / +1` pair is G-1 and nothing else: `schemas/interface.schema.json` moved from `normative` to
-`compatibility`, and `collection-4.0.0/dialect4/schema.json` remains the register's only `normative`
+`compatibility`, and `collection/dialect4/schema.json` remains the register's only `normative`
 schema outside `schemas/`. So the 29 normative rows are 11 in `specification/`, 15 in `schemas/`
 (`schemas/profiles.json` plus 14 `*.schema.json` — `interface.schema.json` is the row that left this
 population, and `schemas/README.md` remains `informative`), `LICENSE`, `NOTICE`, and the dialect 4
@@ -539,6 +539,6 @@ Nothing here admits, approves or qualifies anything; the check existing is not a
 One structural limit is worth naming here because it will hide a future defect:
 `tests/test_architecture_inventory.py:42` recognises a `path:line` citation only when its first
 segment is one of `oaif, schemas, tests, specification, governance, research, bindings, conformance,
-.github`. Citations to `collection-4.0.0/…`, `docs/…`, `sdk/…`, `examples/…`, `tck/…` or
-`extensions/…` — including section 5.3's citation of `collection-4.0.0/dialect4/model.py`, which is
+.github`. Citations to `collection/…`, `docs/…`, `sdk/…`, `examples/…`, `tck/…` or
+`extensions/…` — including section 5.3's citation of `collection/dialect4/model.py`, which is
 load-bearing — are not rejected, they are simply never checked. Record it as a defect for wave 3.

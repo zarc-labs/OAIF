@@ -61,7 +61,7 @@ like per-interface SOTIF-adjacent semantics. Measured, it is a template:
 ```
 python -c "import json,glob,collections
 for k in ('available','unavailable','event','behavior_boundary'):
-  c={str(json.load(open(f,encoding='utf-8'))['items'][i]['explanation'].get(k)) for f in sorted(glob.glob('collection-4.0.0/trace/*.json')) for i in range(len(json.load(open(f,encoding='utf-8'))['items']))}
+  c={str(json.load(open(f,encoding='utf-8'))['items'][i]['explanation'].get(k)) for f in sorted(glob.glob('collection/trace/*.json')) for i in range(len(json.load(open(f,encoding='utf-8'))['items']))}
   print(k, len(c))"
 ```
 

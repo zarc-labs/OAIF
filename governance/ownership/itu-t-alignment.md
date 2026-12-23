@@ -23,8 +23,8 @@ content. Corroborating absences, each measured this session:
 | --- | --- | --- |
 | `specification/references.md` | **no** row | `grep -c ITU specification/references.md` → 0 |
 | `bindings/catalog.json` (120 entries) | **no** row | entry id/name census, see `register.json` measurement_context |
-| `collection-4.0.0/standards-crosswalk.json` (31 families) | **no** family | family key census |
-| `collection-4.0.0/trace/*.json` (205 items) | **no** `standards_families` tag | `python -c "import json,glob,collections;c=collections.Counter();[c.update(i['standards_families']) for p in glob.glob('collection-4.0.0/trace/*.json') for i in json.load(open(p,encoding='utf-8'))['items']];print('ITU' in c)"` → False |
+| `collection/standards-crosswalk.json` (31 families) | **no** family | family key census |
+| `collection/trace/*.json` (205 items) | **no** `standards_families` tag | `python -c "import json,glob,collections;c=collections.Counter();[c.update(i['standards_families']) for p in glob.glob('collection/trace/*.json') for i in json.load(open(p,encoding='utf-8'))['items']];print('ITU' in c)"` → False |
 | governance/, research/, conformance/, schemas/ | **no** occurrence | the single hit above is in tests/ |
 
 So the alignment question is not "how does OAIF differ from ITU-T SG21" — it is "OAIF has never
@@ -65,7 +65,7 @@ keeps this honest.
 | Bucket | Source status | Question the primary text must answer | OAIF carrier it would be assessed against (measured in-repo) | `oaif_position` |
 | --- | --- | --- | --- | --- |
 | **R-1 SDV service core functions** | `SECONDARY_ONLY` | Which service core functions are enumerated, and are they normative requirements or a reference taxonomy? Does the text define a service, an operation and their identity, and does it require a machine-readable service description? | The 25 contract identities and their 410 members; the five interaction kinds at `specification/architecture.md:16` (`specification/core.md` §"five interactions"); member keyspace `access, availability, description, kind, type` | `NOT_ASSESSED` |
-| **R-2 Service management** | `SECONDARY_ONLY` | What lifecycle states, registration/discovery/dependency or composition obligations does it impose, and does it require management at runtime or permit a declarative description? | Dialect 4's `ACTION_STATES` (5) and `ACTION_TRANSITIONS` (6) at `collection-4.0.0/dialect4/model.py:15-24`; dialect 3's `profiles` (19 values), declared but used **zero** times as a structural key across the 25 contracts. There is no management contract; the composition layer is `oaif/composition.py` and an offline graph, per `specification/architecture.md:22`. | `NOT_ASSESSED` |
+| **R-2 Service management** | `SECONDARY_ONLY` | What lifecycle states, registration/discovery/dependency or composition obligations does it impose, and does it require management at runtime or permit a declarative description? | Dialect 4's `ACTION_STATES` (5) and `ACTION_TRANSITIONS` (6) at `collection/dialect4/model.py:15-24`; dialect 3's `profiles` (19 values), declared but used **zero** times as a structural key across the 25 contracts. There is no management contract; the composition layer is `oaif/composition.py` and an offline graph, per `specification/architecture.md:22`. | `NOT_ASSESSED` |
 | **R-3 In-vehicle connectivity** | `SECONDARY_ONLY` | Which in-vehicle transports, discovery mechanisms and QoS classes are addressed, and does the text require conformance to a transport or merely describe the interface above it? | `bindings/catalog.json` — 120 rows, of which the in-vehicle families (SOME/IP `:195`, DDS `:789`, TSN, PTP, CAN, LIN, FlexRay, Ethernet) are all `qualification_state: NOT_ASSESSED_BY_REFERENCE_TOOL` on 120 of 120 | `NOT_ASSESSED` |
 | **R-4 Out-of-vehicle connectivity** | `SECONDARY_ONLY` | Which cloud, V2X, off-board diagnostic or fleet interfaces are addressed; does the text impose security or trust requirements, and under which other body's normative references? | Catalog rows `ETSI-ITS`, `SAE-J2735`, `3GPP-V2X`, `CHINA-LTE-V2X`, `OEMIF-*`; crosswalk families `V2X`, `REGIONAL`; `specification/interoperability.md` | `NOT_ASSESSED` |
 | **R-5 Technical requirements (conformance-relevant)** | `SECONDARY_ONLY` | Are the stated technical requirements testable assertions, and does the recommendation define a conformance method, a profile mechanism, or an assessment body? | conformance/ — `manifest.json` plus 35 vectors; tck/ 20 case categories with `pass`/`refusal` fixtures; the conformance clause work of W2-C. `specification/references.md` states that no body has been designated to receive a conformance claim and no tool in this repository evaluates one. | `NOT_ASSESSED` |
@@ -85,8 +85,8 @@ second, independent reason it is not defensible today that has nothing to do wit
    of the directive's summary of a summary.
 2. **Internally:** OAIF does not currently have one authoritative grammar. Measured at this baseline,
    the same 25 contract identities are published under two format tokens with disjoint vocabularies —
-   `format: oaif/3.0.0` for all 25 in collection-4.0.0/contracts/ and `format: oaif/4.0.0` for all 25
-   in collection-4.0.0/dialect4/contracts/, identity-set intersection 25 and symmetric difference 0.
+   `format: oaif/3.0.0` for all 25 in collection/contracts/ and `format: oaif/4.0.0` for all 25
+   in collection/dialect4/contracts/, identity-set intersection 25 and symmetric difference 0.
    Dialect 4 has no field for outcome, facets or profiles; dialect 3 has no field for a state machine.
    The wave-2 design's fork F-4 records that neither existing artifact can be made the winner without
    a declared semantic loss. **A "one grammar" claim against ITU-T would be signed on behalf of a

@@ -123,9 +123,9 @@ variation, subscriptions, schema registries, evolution, real vehicle buses or su
 
 The evidence bar for WP-26 is one contract mapped to at least two middlewares with explicit preservation
 **and** loss. Chosen contract: **`org.zarc_labs.oaif.collection.vehicle_semantics_02`**
-(`collection-4.0.0/contracts/vehicle_semantics_02.json`), member
+(`collection/contracts/vehicle_semantics_02.json`), member
 **`cabin_comfort_climate_and_thermal_zone_interfaces_oa_n13`** (feature `OA-N13`,
-`collection-4.0.0/trace/vehicle_semantics.json`, OAIF#430, title "Cabin comfort, climate and thermal-zone
+`collection/trace/vehicle_semantics.json`, OAIF#430, title "Cabin comfort, climate and thermal-zone
 interfaces"), plus its companion `_event` member. It is the collection's only member whose
 payload names a **zone** (`TOAN13Data.zone_id: Id`), so it is simultaneously the zonal and the
 interaction-semantics anchor. Chain: member → `TOAN13Observation` (record, 10 fields) → `TOAN13Content`
@@ -136,7 +136,7 @@ Shape and disposition tokens are the ones `oaif/sdk.py:57` defines (`EXACT`, `LO
 row is E2 or E0 as marked; none is E3.
 
 ```sh
-python -c "import json;d=json.load(open('collection-4.0.0/contracts/vehicle_semantics_02.json',encoding='utf-8'));print(json.dumps([d['types']['TOAN13Observation'],d['types']['TOAN13Content'],d['types']['TOAN13Data']],indent=1))"
+python -c "import json;d=json.load(open('collection/contracts/vehicle_semantics_02.json',encoding='utf-8'));print(json.dumps([d['types']['TOAN13Observation'],d['types']['TOAN13Content'],d['types']['TOAN13Data']],indent=1))"
 ```
 
 | Construct | Declared by | SOME/IP target | DDS target | Zenoh target | Disposition | Disclosed loss |
@@ -169,7 +169,7 @@ against a target, so the classification remains an authored claim, not a measure
 ## 6. Bridge and gateway patterns
 
 No bridge, gateway, translator or routing construct exists as data. Measured: `grep -ric "gateway"` over
-collection-4.0.0/contracts/ matches only prose in `description` fields, and no key named gateway, bridge
+collection/contracts/ matches only prose in `description` fields, and no key named gateway, bridge
 or route appears in the used keyspace (root `description, format, id, members, types, version`; member
 `access, availability, description, kind, type`; type `base, fields, items, kind, max_bytes, max_items,
 range, unit, values, variants`). What exists instead:

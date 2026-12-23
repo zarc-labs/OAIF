@@ -25,10 +25,10 @@ package's answer, and §4 records exactly which residue *is* drafted.
 | `oversight` | 0 | 0 | no human-oversight hook anywhere in the corpus |
 | `override` | 0 | 0 | — |
 | `model_version`, `onnx` | 0 | 0 | no model identity in the normative corpus |
-| `training` | 1 | 5 | one field, `training_case`, of the contract `collection-4.0.0/contracts/engineering_twin_04.json` (`TSTN40Data`), paired with `competency_ref` — a competency-evidence record, not training data |
+| `training` | 1 | 5 | one field, `training_case`, of the contract `collection/contracts/engineering_twin_04.json` (`TSTN40Data`), paired with `competency_ref` — a competency-evidence record, not training data |
 | `human` | 5 | 10 | prose only; e.g. `emerging_02`'s `robotic_inspection_and_quality_workbench_em_n15` *"…calibration provenance and human review of findings"* |
 | `fidelity` | 4 | 5 | prose only; e.g. `engineering_twin_01`'s `battery_cell_module_and_pack_simulation_st_n06` *"Hierarchical pack models, SOC/SOH state, thermal and electrical properties, parameter bounds and **fidelity levels**"* |
-| `AI` as a trace `standards_families` token | 17 contracts | 48 items | `collection-4.0.0/trace/*.json` |
+| `AI` as a trace `standards_families` token | 17 contracts | 48 items | `collection/trace/*.json` |
 | `ai` profile requirements | — | — | `schemas/profiles.json` requires facets `ai` + `resource`; `oaif/contract.py` refuses an `ai` facet on a hard-realtime path without a safety facet (**OAIF2-016**) |
 
 So: the **carrier for AI model metadata already exists and is already validated**, and the corpus carries

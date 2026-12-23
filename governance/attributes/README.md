@@ -40,7 +40,7 @@ are printed in each register.
 
 | Measured | Value | Command shape |
 | --- | --- | --- |
-| Normative contracts / members / types | 25 / 410 / 869 | walk `collection-4.0.0/contracts/*.json` |
+| Normative contracts / members / types | 25 / 410 / 869 | walk `collection/contracts/*.json` |
 | Used keyspace: root / member / type keys | 6 / 5 / 10 | key union over the same 25 files |
 | Facet families declared at `schemas/interface.schema.json:698` | **14** | `len($defs.facets.properties)` |
 | Profiles declared at `schemas/profiles.json` | 19 | `len(profiles)` |
@@ -59,7 +59,7 @@ concerns fall into that category and which genuinely have no carrier.
 
 ## Dialect 4 blocks every one of these attributes
 
-collection-4.0.0/dialect4/ is a second complete grammar, not a notation variant. It has no field —
+collection/dialect4/ is a second complete grammar, not a notation variant. It has no field —
 under any name — for `facets`, `$defs/outcome` or `profiles`, and no field for anything proposed in
 this directory. Every attribute in these registers is therefore flagged
 `DIALECT4_PROJECTION: NONE_UNPROJECTABLE_TODAY`. A contract that instantiated one would lose it in the

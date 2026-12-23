@@ -18,7 +18,7 @@
       "schemas/interface.schema.json:1362 $defs/facets.properties.simulation",
       "schemas/interface.schema.json timing (clock.kind = simulation)",
       "schemas/profiles.json profiles.simulation.required_facets",
-      "collection-4.0.0/trace/*.json explanation keys (producer_role, consumer_role, available, unavailable, event, behavior_boundary)"
+      "collection/trace/*.json explanation keys (producer_role, consumer_role, available, unavailable, event, behavior_boundary)"
     ],
     "external_basis": "NOT_OBTAINED for ITU-T Y.4225, UNECE R155/R156, ASAM OpenDRIVE, ASAM OpenSCENARIO, ASAM OSI, ASAM OpenODD, ASAM OpenLABEL and ISO 21448; none of those texts was readable from this environment on 2026-12-22. No field name, enum value or clause of any of them is reproduced in this schema.",
     "deliberately_absent": [
