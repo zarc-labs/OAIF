@@ -64,9 +64,9 @@ verdict are the ones committed. The freeze record `governance/baseline-4.0.0.jso
 
 | Freeze field | Value |
 | --- | --- |
-| `last_settled_verdict_run` | 51198992159 |
-| `last_settled_verdict_tests` | 955 |
-| `last_settled_verdict_revision` | ddfb7463f51912d7c7a0d927a78bc13331218594 |
+| `last_settled_verdict_run` | 51217313661 |
+| `last_settled_verdict_tests` | 1005 |
+| `last_settled_verdict_revision` | 21cb36cc5651308f007e91871e87e22e7076d6ec |
 
 plus its `counts` block, and one row per tracked artifact of the frozen revision giving path, byte
 size and SHA-256 -- rows that include `.github/workflows/verify.yml` itself and this record, so the
@@ -129,6 +129,15 @@ no longer supports; `governance/verification.md` carries both rows, and `test_fi
 is what keeps this table and that ledger from disagreeing with the manifest. Nothing about the older cited
 run is re-measured here, and the 2026-12-23 re-pin that corrected `grammar/ebnf.txt`'s digest is the one
 before this.
+Moved again on 2026-12-23 by the re-pin over the collection-harness import repair: until that re-pin the three
+cells above read `last_settled_verdict_run` 51198992159, `last_settled_verdict_tests` 955 and the revision
+`ddfb7463f51912d7c7a0d927a78bc13331218594`, which was the red `pre-main` verdict the F-2/F-5/F-6 landing cited
+because nothing had settled after it. The citation now names run 51217313661, the first verdict to settle
+afterwards, which is green: its one job reports `Ran 1005 tests in 236.874s` then `OK` at the revision
+`main`, `pre-main` and `4.0.0` all pointed at. The 1005 figure is that run's own measurement, not this tree's
+census -- the by-path leg added to repair the harness raises the derived census to 1006, which
+`governance/verification.md` states and `tests/test_spec_claims.py` gates. Nothing about the older cited runs
+is re-measured here.
 
 ## What is NOT retained
 
