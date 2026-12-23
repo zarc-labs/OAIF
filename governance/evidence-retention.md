@@ -64,9 +64,9 @@ verdict are the ones committed. The freeze record `governance/baseline-4.0.0.jso
 
 | Freeze field | Value |
 | --- | --- |
-| `last_settled_verdict_run` | 51248400925 |
+| `last_settled_verdict_run` | 51250672324 |
 | `last_settled_verdict_tests` | 1011 |
-| `last_settled_verdict_revision` | 715fecd7b91b66d9e73139e5bd62141bd384f53c |
+| `last_settled_verdict_revision` | 76afb036529540efb9333866452a061f21946865 |
 
 plus its `counts` block, and one row per tracked artifact of the frozen revision giving path, byte
 size and SHA-256 -- rows that include `.github/workflows/verify.yml` itself and this record, so the
@@ -226,6 +226,16 @@ the RC-035 layer-table gate and both RC-033 vocabulary gates are inside the exec
 paragraph recorded is closed rather than deferred. `verdict_at_source_revision` remains `false` and
 `verdict_revision_relation` remains `STRICT_ANCESTOR_OF_FROZEN_REVISION`, which is the permanent state of a manifest
 that cannot attest a verdict at its own tip; the relation, not the coverage, is what that field records.
+
+Moved a fifth time on 2026-12-23 by the re-pin over the record-truth wave, and this move is the one that
+matters for retention rather than for currency: the previous paragraph's run 51248400925 at
+`715fecd7b91b66d9e73139e5bd62141bd384f53c` was a settled green verdict, but the manifest then in force did not
+digest the commit that followed it (`688bdc6`), so `python -m oaif baseline-verify` refused on one changed
+artifact. The citation now names run 51250672324 at `76afb036529540efb9333866452a061f21946865`, whose one job
+`158309020124` reports `Ran 1011 tests in 186.381s` then `OK` with no `##[error]` line, read on 2026-12-23 --
+the same 1,011 methods, because the wave between them changes records and not tests. `76afb03` is also the
+revision `main` was fast-forwarded to on 2026-12-23 (`git ls-remote origin refs/heads/main` -> the same SHA), so
+this citation names a verdict that the default branch carries rather than a branch-local one.
 
 ## What is NOT retained
 
