@@ -16,8 +16,15 @@
    of the W3C Recommendation Track, which the directive names as the reference pattern: implementation
    experience and wide review gate advancement, and the Team is not obliged to advance a document that
    has the votes but not the evidence. `SECONDARY_ONLY — known from the owner's directive text, not from
-   the primary source`: the W3C Process Document was not fetched here, so no stage name, window or
-   quorum of theirs is quoted as a rule. What is borrowed is the *dependency*, not the vocabulary.
+   the primary source` **stood on this rule until 2026-12-23**, when the Process Document (18 August 2025
+   edition) was fetched and the dependency read at the publisher: sections 6.3.1 name the stages, 6.2.2.1
+   defines wide review as deliberately unquantified, 6.3.2 requires "independent interoperable
+   implementations of each feature", and the summary before 6.3 states that "the Team will decline a request
+   to advance in maturity stage and return the specification to a Working Group for further work if it
+   determines that the requirements for advancement have not been met". Capture and quotations:
+   research/w3c-process-2026-12-23.md. What is borrowed is still the *dependency*, not the vocabulary, and
+   borrowing a dependency shape is not membership, liaison or endorsement; no stage of theirs is adopted as
+   a stage of OAIF's.
 
 OAIF's level is never self-declared. The `candidate` label this tree already carries
 (`status: FROZEN_REVIEW_CANDIDATE`) names a **freeze state**, not a maturity level: it says the bytes are
@@ -42,8 +49,8 @@ orthogonal, and reconciling them is ADR-0004's job.
 
 | # | Criterion | Clears when |
 | --- | --- | --- |
-| C1 | **Two independent implementations of the portable conformance suite** | two implementations, from different organisations and not sharing the reference checker's code, each run the suite and each produce a machine-readable result set; disagreements are dispositioned, not averaged |
-| C2 | Wide review happened | at least three reviewing parties outside the authoring team filed findings against the release surface, each finding linked to a CR and a disposition |
+| C1 | **Two independent implementations of the portable conformance suite** | two implementations, from different organisations and not sharing the reference checker's code, each run the suite and each produce a machine-readable result set; disagreements are dispositioned, not averaged. The independence half is the publisher's own test — "are there implementations created by people other than the authors of the specification?" (W3C Process 6.3.2) — and the number two is OAIF's, because that section states "no exhaustive list of requirements is provided" |
+| C2 | Wide review happened | at least three reviewing parties outside the authoring team filed findings against the release surface, each finding linked to a CR and a disposition. **Three is OAIF's arithmetic, not a borrowed quorum**: the Process says the requirements for wide review are "not precisely defined" and that "receiving many detailed reviews is not necessarily the same as wide review" (6.2.2.1), so this ladder may set a number but may not imply one exists elsewhere |
 | C3 | Normative admission recorded | `normative_admission` moves from `NOT_APPROVED` to a granted state naming a human actor and a decision record |
 | C4 | Terms approved | every term used inside an obligation statement carries `Approved` in `governance/terminology.md` |
 | C5 | Evidence reaches a target, or the limit is declared | at least one catalog row per profile family carries `evidence_basis: DEVICE_EXERCISED`, **or** the release states that no target-reaching evidence exists and no binding is qualified |

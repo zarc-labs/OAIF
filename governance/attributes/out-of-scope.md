@@ -88,7 +88,7 @@ no ASIL, CAL or equivalent classification is assigned by any OAIF artifact — m
 | GB 44495-2024 / GB 44496-2024 market-entry testing and certification | no clause text available in this environment; no Chinese-language source was read |
 | ISO 26262 / ISO 21448 / ISO 24089 / ISO/PAS 8800 functional safety assessment or audit | the licensed texts are not held; `specification/references.md` holds each at edition `NOT_VERIFIED` |
 | Legal determination of personal-data, important-data or "product with digital elements" status | controller/manufacturer determination; OAIF's proposed `sensitivity.class` is a declaration, never a determination |
-| ITU-T Y.4225 conformance or alignment | the recommendation text is not held; the framework is named in-tree at `regulatory-register.md:74`, at `regulatory-register.md:141` as an unacquired input, and at `digital-twin-attributes.md:119`, so what is absent here is the text, not every mention of it |
+| ITU-T Y.4225 conformance or alignment | the recommendation text is not held; the framework is named in-tree at `regulatory-register.md:74`, at `regulatory-register.md:161` as an unacquired input, and at `digital-twin-attributes.md:119`, so what is absent here is the text, not every mention of it |
 
 ## 3. Explicit non-substitution rule
 
