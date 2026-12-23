@@ -20,7 +20,7 @@ This package is not speculative; the twin surface exists in the corpus and is th
 | Twin trace items | 40 of 205 | collection-4.0.0/trace/engineering_twin.json |
 | Digital-twin work package | 1 member, `digital_twin_assurance_and_evolution_contracts_fut_wp_oa_12`, priority **P3 (proposed)** | `collection-4.0.0/contracts/foundation_oa_02.json:227` |
 | Simulation-flavoured prose in the corpus | `simulation` 50 occurrences in 8 files — **all inside `description` prose, 0 structural uses of `facets.simulation`** | key-membership test |
-| `facets.simulation` declared | `time_mode` (`virtual`\|`real`), `seed`, `replay` (`deterministic_required`\|`best_effort`), `scenario_ref` | `schemas/interface.schema.json:1362` |
+| `facets.simulation` declared | `time_mode` (`virtual`\|`real`), `seed`, `replay` (`deterministic_required`\|`best_effort`), `scenario_ref` | `schemas/interface.schema.json:1365` |
 | Facet meaning as the repo states it | `"simulation": "time mode, seed, replay behavior and scenario reference"` | `oaif/models.py:82` |
 | Profile binding | `simulation` profile requires facets `simulation` + `timing`; `profiles` enum has 19 values | `schemas/profiles.json` |
 | Worked instantiation | `examples/simulator.yaml`: `profiles: [simulation, asynchronous, stateful]`, `facets.simulation = {time_mode: virtual, seed: "123", replay: deterministic_required, scenario_ref: "synthetic:bench"}`, `facets.timing.clock.kind = simulation` | example, `id: org.example.simulation_job` |

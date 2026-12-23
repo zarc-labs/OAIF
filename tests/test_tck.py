@@ -44,6 +44,7 @@ from unittest import mock
 
 from oaif import __version__ as AUTHORITY
 from oaif import tck
+from oaif import INTERFACE_GRAMMAR_IDENTITY as COMPATIBILITY_IDENTITY
 from oaif.contract import DATA_DIRS, InvalidContract, ROOT, canonical, load
 from oaif.register import EVIDENCE_LEVELS, EXTERNAL_RUNGS, section_bullets, slug
 
@@ -1239,10 +1240,18 @@ class TechnologyCompatibilityKit(unittest.TestCase):
                                  "the in-memory verdict is not the message the report carries")
 
     def test_tck_the_runner_scores_a_document_the_repository_never_shipped(self):
-        """An authored contract changes the verdict: the kit is an oracle over documents, not files."""
+        """An authored contract changes the verdict: the kit is an oracle over documents, not files.
+
+        The bare `format` below is the compatibility identity, not the release or the normative grammar:
+        this document is authored in the interface record language -- root keys `id, version, description,
+        members` -- which is the language `oaif.contract.validate` accepts and the TCK's contract fixtures
+        are written in. Owner decision G-1 of 2026-12-23 gave that language its own bare token, and the
+        qualified `oaif.value/` records beside it stay on the release identity, because a qualified token is
+        a different namespace that G-1 did not move.
+        """
         authored = {"id": "org.oaif.tck.authored", "version": "1.0.0",
                     "description": "A contract written by this test and committed nowhere.",
-                    "format": f"oaif/{AUTHORITY}",
+                    "format": f"oaif/{COMPATIBILITY_IDENTITY}",
                     "members": {"angle": {"kind": "property", "type": "uint8", "access": "read",
                                           "range": ["0", "90"], "unit": "deg"}}}
         on_edge = {"format": f"oaif.value/{AUTHORITY}", "member": "angle", "value": "90"}

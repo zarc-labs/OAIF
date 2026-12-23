@@ -28,6 +28,7 @@ Three layers sit under this one, and this module is the only caller they need:
 from __future__ import annotations
 
 from . import GRAMMAR_IDENTITY as AUTHORITY_VERSION
+from . import INTERFACE_GRAMMAR_IDENTITY
 from .composition_dimensions import assess_compatibility
 from .composition_flows import (boundary_rows, check_flow_claims, check_model,
                                 check_state_crossings, flow_rows, path_rows, path_scopes,
@@ -56,6 +57,16 @@ CARRIED_FACETS = (_DELIVERY,)
 # contradiction the seam rule looks for, so the presence asymmetry is reported by the accumulation
 # instead of refused. See check_seam_declarations for the per-facet reasoning.
 NEUTRAL_OMISSION_FACETS = (_TIMING, _RESOURCE, _STATE, _DISTRIBUTION)
+# The one bare grammar identity a composition may pin. Owner decision G-1 of 2026-12-23 made the bare
+# ``oaif/<version>`` token a *grammar* identity and gave it to the compatibility grammar, while
+# ``oaif.<kind>/<version>`` stayed a release-qualified satellite token. This lane reads its facet
+# vocabulary out of ``schemas/interface.schema.json`` -- see the single-source list above -- and
+# ``_supplied_documents`` runs ``validate()`` on every supplied contract, which is that same schema's
+# ``format`` const. So a pinned contract can only ever be an interface-grammar record, and its
+# identifier is derived from the compatibility figure and never from the registry identifier: reading
+# ``oaif.profiles/4.0.0`` here would couple a grammar token to a release, the coupling G-1 exists to
+# remove, and it made the rule unsatisfiable -- see check_dialect.
+CONTRACT_GRAMMAR_IDENTITY = "oaif/" + INTERFACE_GRAMMAR_IDENTITY
 
 
 def checked_facets() -> tuple[str, ...]:
@@ -187,11 +198,22 @@ def check_dialect(registry_format: str, composition_format: str,
                   contract_formats: dict[str, str], authority: str) -> str:
     """Refuse a composition whose pins do not resolve in one profile-registry dialect.
 
-    specification/profiles.md:62 ties a profile to a registry ID and version, and a
-    profile-name meaning is only stable inside one dialect. The registry identifier, the
-    composition identifier, every pinned contract identifier and the reference tool's own
-    declared version must therefore agree on the major segment; a composition may not mix a
-    contract authored under one dialect with a profile set resolved under another.
+    specification/profiles.md:54 ties a profile to a registry ID and version, and a profile-name
+    meaning is only stable inside one dialect. The registry identifier, the composition identifier
+    and the reference tool's own declared version are all ``oaif[.<kind>]/<release>`` satellite tokens
+    of one release, so they must agree on the major segment.
+
+    Pinned contracts are not in that namespace. Since owner decision G-1 a contract's bare
+    ``format`` is a *grammar* identity, and this reviewer validates every supplied contract through
+    the interface grammar, so the contract half of the rule is: every pin declares one and the same
+    admitted grammar identity, and any other token -- a mixing of grammars, a foreign family, an
+    absent version -- is refused. Comparing a grammar token's major to a release token's major asked
+    two independently governed figures to be equal, which is the coupling profiles.md:54 was written
+    before; see the dated amendment in governance/change-control.md (CR-2026-12-007).
+
+    The composition may not mix a contract authored under one grammar with a profile set resolved
+    under another either way: the admitted identity is a single exact token, so two distinct contract
+    tokens cannot both pass.
     """
     registry_major = _identity_major(registry_format, "profiles")
     if _identity_major(composition_format, "format") != registry_major:
@@ -201,10 +223,33 @@ def check_dialect(registry_format: str, composition_format: str,
         fail("format", f"reference checker version {authority!r} does not match profile registry "
                        f"dialect {registry_format!r}")
     for alias, contract_format in sorted(contract_formats.items()):
-        if _identity_major(contract_format, f"contracts.{alias}.format") != registry_major:
-            fail(f"contracts.{alias}.format", f"contract dialect {contract_format!r} is not the "
-                                              f"profile registry dialect {registry_format!r}")
+        if contract_format != CONTRACT_GRAMMAR_IDENTITY:
+            _reject_contract_identity(alias, contract_format, registry_format, registry_major)
     return registry_major
+
+
+def _reject_contract_identity(alias: str, contract_format, registry_format: str,
+                              registry_major: str) -> None:
+    """Refuse one contract pin whose identifier is not the admitted grammar identity.
+
+    The message names the mechanism, not just the mismatch: a pin at the normative grammar's token is
+    a real G-1 split crossing, and a pin whose major happens to equal the registry's is the shape the
+    rule used to accept and can no longer mean. Both are reported as the same refusal, with the reason
+    this lane cannot read such a record, so a caller is never told to change a version that its own
+    contract document does not declare.
+    """
+    where = f"contracts.{alias}.format"
+    if not isinstance(contract_format, str) or "/" not in str(contract_format):
+        fail(where, f"contract identifier {str(contract_format)[:80]!r} is not an OAIF identity; "
+                    f"this reviewer admits {CONTRACT_GRAMMAR_IDENTITY!r} only")
+    _identity_major(contract_format, where)  # still refuses an unreadable or foreign-family token
+    if str(contract_format).rsplit("/", 1)[0] != "oaif":
+        fail(where, f"contract identifier {contract_format[:80]!r} is a qualified satellite token, not "
+                    f"a bare grammar identity; this reviewer admits {CONTRACT_GRAMMAR_IDENTITY!r} only")
+    fail(where, f"contract grammar {contract_format!r} is not the grammar this reviewer validates "
+                f"pins against ({CONTRACT_GRAMMAR_IDENTITY!r}); the profile registry dialect "
+                f"{registry_format!r} is a release token of major {registry_major!r} and does not "
+                "name a contract grammar")
 
 
 def check_registry_membership(pinned: dict[str, dict], registry: dict) -> None:

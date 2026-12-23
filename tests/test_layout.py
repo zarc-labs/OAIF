@@ -15,8 +15,8 @@ import unittest
 
 from collection_lane import (COLLECTION_CROSSWALK_FORMAT, COLLECTION_DIR,
                              COLLECTION_ENGINEERING_MAPPING_FORMAT, COLLECTION_FORMAT,
-                             COLLECTION_INDEX_FORMAT, COLLECTION_TRACE_FORMAT, DIALECT_DIR,
-                             DIALECT_FORMAT, REVISION,
+                             COLLECTION_INDEX_FORMAT, COLLECTION_TRACE_FORMAT, COMPAT_FORMAT,
+                             DIALECT_DIR, DIALECT_FORMAT, REVISION,
                              SYNTAX_CLASSES_FORMAT)
 from probe_bounds import run_bounded
 
@@ -90,7 +90,7 @@ class LayoutTests(unittest.TestCase):
         index = read("dialect4/collection-index.json")
         self.assertEqual(FORMAT, DIALECT_FORMAT)
         self.assertEqual(manifest["format"], COLLECTION_FORMAT)
-        self.assertEqual(manifest["contract_dialect"], "oaif/3.0.0")
+        self.assertEqual(manifest["contract_dialect"], COMPAT_FORMAT)
         self.assertEqual(index["format"], COLLECTION_INDEX_FORMAT)
         self.assertEqual(read("standards-crosswalk.json")["format"],
                          COLLECTION_CROSSWALK_FORMAT)

@@ -15,7 +15,7 @@ Re-measured at the baseline; a reader can reproduce every figure.
 | --- | --- | --- |
 | Cybersecurity vocabulary in the 25 normative contracts | **absent**: `cyber` 0, `security` 0, `secure` 4 occurrences in 1 file, `encrypt` 0 | case-insensitive substring over `json.dumps` per file |
 | Structural use of `facets` by the 25 contracts | **0 / 25** | key-membership test against the used keyspace (root `description, format, id, members, types, version`) |
-| Facet families the dialect-3 grammar declares | **14**: `adaptation, agent, ai, compute, delivery, diagnostics, distribution, resource, robotics, safety, simulation, state, timing, trust` at `schemas/interface.schema.json:695` | `len($defs.facets.properties)` |
+| Facet families the dialect-3 grammar declares | **14**: `adaptation, agent, ai, compute, delivery, diagnostics, distribution, resource, robotics, safety, simulation, state, timing, trust` at `schemas/interface.schema.json:698` | `len($defs.facets.properties)` |
 | Contract-shaped files outside the collection that instantiate `facets.trust` | **16** | walk `tck/fixtures/**/*.json` + `examples/**` |
 | Profiles whose registry row requires `trust` | 5: `safety`, `secure`, `distributed`, `adaptive`, `agent`, `cloud` (`secure` requires only `trust`) | read `required_facets` at `schemas/profiles.json` |
 
@@ -27,7 +27,7 @@ That asymmetry decides most of this register.
 
 `oaif/models.py:71-86` gives the repository's own one-line description of what the facet means:
 `"trust": "authenticated identity, integrity, confidentiality, audit and revocation"`. The node at
-`schemas/interface.schema.json:974` declares six required fields:
+`schemas/interface.schema.json:977` declares six required fields:
 
 | Field | Grammar | Enforced by the reference checker? | Evidence |
 | --- | ---| ---| ---|
@@ -78,7 +78,7 @@ request, and the second corrects a premise in the wave-2 brief.
 1. **`access` is constant-valued.** Across 410 members: 205 carry `access: "read"` and 205 (every
    `kind: event` member) carry no `access` key at all. There is no `write`, no `readwrite` and no
    operation, action or stream member anywhere in the 25 contracts. Until 2026-12-23
-   `schemas/interface.schema.json:418` declared five member kinds and admitted `write`/`readwrite`; owner
+   `schemas/interface.schema.json:421` declared five member kinds and admitted `write`/`readwrite`; owner
    fork F-7 narrowed property `access` to `const "read"`, leaving that `effect` enum as declared.
 2. **The actuation disclaimer is far narrower than reported.** Measured at the baseline: the literal
    `without actuation` appears in **1 of 25 files** (once, `vehicle_domain_01.json`, in an exterior
@@ -198,7 +198,7 @@ What survives the exclusion is the minimal, population-able residue: §5.1–§5
 Wave 2 implements no automated check. The assertions this register wants, and the existing obligation
 row each would join (`specification/requirements.md`), are:
 
-- `CHECK_NOT_IMPLEMENTED:` *Every facet family enumerated at* `schemas/interface.schema.json:695`
+- `CHECK_NOT_IMPLEMENTED:` *Every facet family enumerated at* `schemas/interface.schema.json:698`
   *is read by at least one refusal rule in* `oaif/contract.py`*.* Today `confidentiality` fails it.
   Joins **OAIF2-029** (External standards evaluation, licensing and provenance).
 - `CHECK_NOT_IMPLEMENTED:` *No governance-attribute proposal file in* governance/attributes/ *is

@@ -95,7 +95,8 @@ The last bullet above is superseded in its mechanism, and its first half now has
 * **The detector landed.** `tests/test_artifact_classes.py` carries four methods over the identity token --
   `test_identity_token_has_exactly_the_declared_claimants`,
   `test_identity_census_sees_a_claim_it_has_never_been_given`,
-  `test_identity_claimants_are_the_rows_the_register_suspends` and
+  `test_identity_claimants_are_the_rows_the_register_labels`, renamed from
+  `..._register_suspends` when owner decision G-1 of 2026-12-23 closed the fork, and
   `test_the_two_identity_claimants_admit_no_common_record` -- cited from the existing `OAIF2-076` row. The
   census walks every tracked `.json` for a `const` whose value matches `oaif/<semver>` at any depth, so a
   claimant under collection-4.0.0/ is inside its scope rather than outside it, and the third method ties

@@ -5,7 +5,7 @@
 // drift the checker refuses rather than a change it accepts.
 //
 // Contract  : org.example.structured_data 1.0.0
-// Digest    : 560ecb0d7e856dd17138bc7c8fd6dde5485c3dc09c955454d75b64e1055a5b05
+// Digest    : 3a306163179db209f9005b3f997e92465ed9070b5b0a750743936f02a50915dc
 // Source    : examples/structured_data.yaml -- scope DECLARED_DEMO_OF_ONE_EXAMPLE_CONTRACT: one example contract is projected, no collection identity is emitted, and no kit claims equivalence or qualification
 // Format    : oaif.sdk/4.0.0
 // Note      : One package, no module dependency. Go has no enum type, listed as a loss. No round-trip program: this host has no go toolchain.
@@ -20,9 +20,9 @@
 //   LOSSY   rational [a declared member or type]: exact pair of big.Int values; the declared word is carried by check
 package oaif
 
-const ContractFormat = "oaif/4.0.0"
+const ContractFormat = "oaif/3.0.0"
 const ContractId = "org.example.structured_data"
-const ContractSha256 = "560ecb0d7e856dd17138bc7c8fd6dde5485c3dc09c955454d75b64e1055a5b05"
+const ContractSha256 = "3a306163179db209f9005b3f997e92465ed9070b5b0a750743936f02a50915dc"
 const ContractVersion = "1.0.0"
 const RecordName = "Record"
 const ValueFormat = "oaif.value/4.0.0"

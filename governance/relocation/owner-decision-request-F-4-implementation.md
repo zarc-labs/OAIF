@@ -1,7 +1,9 @@
 # Owner decision request — what fork F-4 leaves undetermined
 
 **Filed:** 2026-12-23, actor `DELEGATED_AGENT`, against the candidate carried on `4.0.0` / `pre-main` /
-`main` at `b3ee4be` plus this wave. **Status:** `AWAITING_OWNER_DECISION`. **Review status:**
+`main` at `b3ee4be` plus this wave. **Status:** `ANSWERED 2026-12-23` by rows G-1 and G-2 of
+`governance/owner-decisions-2026-12-23.md`, which split the bare tokens instead of authoring a union
+grammar; the questions below are kept as they were filed, with the answer recorded against each. **Review status:**
 `NOT_RECORDED` — this file names no reviewer, no approver and no date on which anyone reviewed anything,
 and an agent-authored request is not a decision (`governance/decision-model.md` §4).
 
@@ -16,7 +18,8 @@ an edit; it has no acceptance evidence at this revision and none is claimed."
 The engineering that does not depend on further instruction has been done, on the same day: the
 duplicate-claimant detector `grammar/DECISION.md` §7 listed as `CHECK_NOT_IMPLEMENTED` is now four gates
 in `tests/test_artifact_classes.py` (`test_identity_token_has_exactly_the_declared_claimants`,
-`test_identity_claimants_are_the_rows_the_register_suspends`,
+`test_identity_claimants_are_the_rows_the_register_labels`,
+renamed from `..._register_suspends` when G-1 closed the fork,
 `test_the_two_identity_claimants_admit_no_common_record`). A second claimant to `oaif/4.0.0` cannot arrive
 silently. The rest of F-4 cannot be written without the four answers below, and inventing them would be
 authoring the standard rather than implementing a decision — which the directive forbids and which a
@@ -47,6 +50,13 @@ specification") argues against; the first two move facts that today live in code
 which makes them subject to the admission gate in `governance/release-gates.json` that reads
 `NOT_APPROVED`.
 
+**Recorded against, 2026-12-23 (G-1).** There is no union grammar for a carrier to live in, so the
+question is dissolved rather than answered — but the obligation behind it survives in a different shape:
+with dialect 4 normative, the four classes above are carried by dialect 4's own artifacts (its schema, its
+checker, `grammar/ebnf.txt`'s D4-tagged productions), and what is still owed is the *residual* — the 7
+capabilities the interface grammar expresses and dialect 4 does not, each of which must get a declared
+carrier or a documented successor in `grammar/capability-matrix.md`. That is where the work now stands.
+
 ### Q2 — What shape is the union?
 
 Three shapes are consistent with "union grammar" and they are not interchangeable:
@@ -64,6 +74,11 @@ Three shapes are consistent with "union grammar" and they are not interchangeabl
 Q2 decides whether "no record conforms to both" (proved by
 `test_the_two_identity_claimants_admit_no_common_record`) stops being true, which is the whole content of
 criterion D1.
+
+**Recorded against, 2026-12-23 (G-1).** Not built. G-1 split the bare tokens instead of authoring a union
+schema, so none of the three shapes is adopted, and the property this question turned on — that no record
+conforms to both grammars — is now the intended consequence of a compatibility split rather than the
+failure that criterion D1 measured.
 
 ### Q3 — Does the union own `oaif/4.0.0`, and does that demote anything?
 
@@ -83,6 +98,14 @@ collection-4.0.0/dialect4 carry the quoted identity string and 25 of them are co
 (`git ls-files 'collection-4.0.0/dialect4/contracts/*' | wc -l`), so a re-tokening is a content migration
 of those rows, not an edit to a grammar file.
 
+**Recorded against, 2026-12-23 (G-1).** Both of the first two options were refused and the third was
+taken in reverse: the interface grammar does not retire toward the union, it returns to the token its own
+25-record corpus already declared. `oaif/4.0.0` names one grammar now, `oaif/3.0.0` names the other, and
+"demote neither" is withdrawn by the owner's own words — a demotion of standing, never of bytes: no 3.0
+record was rewritten to 4.0.0 and no file was deleted. The migration cost this paragraph prices is real and
+was paid: retokening touched the schema const, the prose that cites the token, and the emitted SDK, and is
+length-preserving, so octets hold and only digests move.
+
 ### Q4 — Where does the union live?
 
 No text in this repository places the union grammar. Placement is not cosmetic here: the freeze manifest
@@ -92,6 +115,12 @@ grammar/ lands in the lane that authored `ebnf.txt`; under schemas/ it lands amo
 structural schemas with a `$id` and a site path; under collection-4.0.0/ it inherits the collection's
 separate discovery route. Each answer implies a different set of re-pins, and one of them implies the
 interface schema's published `$id` stops being the identity a normative grammar is read from.
+
+**Recorded against, 2026-12-23 (G-1, with G-2).** No new artifact is placed. The existing normative schema
+moves from `collection-4.0.0/dialect4/schema.json` to a version-independent active path under G-2, which is
+the re-pin this paragraph prices, and the interface schema's published `schemas/…` URI is retained and
+re-labelled rather than moved, because a moved published path is a silent break for a consumer this
+repository does not own.
 
 ## 3. What is owed besides the answers
 
@@ -108,6 +137,11 @@ Answering Q1–Q4 does not by itself discharge F-4. Still outstanding after the 
   owner act under `governance/release-gates.json` (`normative_admission: NOT_APPROVED`).
 
 ## 4. What this file does not do
+
+**Dated, 2026-12-23:** this file decided nothing when it was filed, and it still decides nothing — the
+decisions are row G-1 and row G-2 of `governance/owner-decisions-2026-12-23.md`, and the implementing
+gates are in `tests/test_artifact_classes.py` and `tests/test_version_authority.py`. What follows is kept as
+the request half of that record.
 
 It decides nothing. It records no reviewer, approver, review date, admission or authorization. It does not
 weaken `governance/maturity-model.md` criterion D1 or move any gate: D1 remains **not met** at the

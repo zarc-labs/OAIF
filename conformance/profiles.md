@@ -60,7 +60,7 @@ Actual evidence situation, all of it re-runnable:
 
 Refusal discipline is the level's real content, not a footnote. A near-miss refused for a reason other
 than the rule the case names is scored `FORGED_PASS` (`oaif/tck.py:115`), exercised at
-`tests/test_tck.py:790`.
+`tests/test_tck.py:792`.
 
 ## 3. Level `executable-standard` — defined, and unoccupied
 

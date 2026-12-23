@@ -22,7 +22,7 @@ In-repo sources, with the command that re-derives each count:
 | `oaif/native.py:998` `NATIVE_SLICES` — 50 entries | which middleware has executable code in this repository |
 | `oaif/native_middleware.py` (235 lines) | what the Zenoh, OPC UA, AMQP 1.0 and SOME/IP slices actually assert |
 | `oaif/native.py:260` `dds_rtps_u32`, `oaif/dds_types.py` | what the DDS slice actually asserts |
-| `schemas/interface.schema.json:695` `$defs/facets` (14 limbs, `:701`–`:1399`) | the only place OAIF declares QoS-like obligations |
+| `schemas/interface.schema.json:698` `$defs/facets` (14 limbs, `:701`–`:1399`) | the only place OAIF declares QoS-like obligations |
 | `governance/capability-matrix.json` `CAP-*` rows, all with `status: null` for coverage claims | what the reference tool rules versus what it measures |
 | `governance/architecture-coverage.json` — 29 classes, `status: CANDIDATE_DESIGN_ONLY` | the zonal and edge topology vocabulary (§5 and `zonal-mapping-guide.md`) |
 | `sdk/*/manifest.json` — 13 manifests | the mapping shape this document deliberately reuses |
@@ -89,7 +89,7 @@ carrier OAIF lacks.
 
 **Deterministic scheduling.** Carrier: `$defs/facets.timing` — `class ∈ {hard, firm, soft, best_effort}`,
 `deadline_ns`, `freshness_ns`, `jitter_ns`, `period_ns`, `on_miss ∈ {reject, discard, degrade, fail_safe}`
-(`schemas/interface.schema.json:733`). Ruled at the declaration layer only:
+(`schemas/interface.schema.json:736`). Ruled at the declaration layer only:
 `oaif/contract.py:818` refuses a `critical` member with `timing.class = best_effort`. But `facets` appears
 **0 times as a structural key across the 25 normative contracts** — the grammar allows it and the
 collection never uses it, so no normative member carries a scheduling obligation for any middleware to
@@ -131,7 +131,7 @@ payload names a **zone** (`TOAN13Data.zone_id: Id`), so it is simultaneously the
 interaction-semantics anchor. Chain: member → `TOAN13Observation` (record, 10 fields) → `TOAN13Content`
 (union, 2 variants) → `TOAN13Data` (record, 4 fields).
 
-Shape and disposition tokens are the ones `oaif/sdk.py:52` defines (`EXACT`, `LOSSY`) plus
+Shape and disposition tokens are the ones `oaif/sdk.py:57` defines (`EXACT`, `LOSSY`) plus
 `sdk/*/manifest.json`'s `not_expressed` limb/reason pair. `target` names the middleware construct. Every
 row is E2 or E0 as marked; none is E3.
 
@@ -177,7 +177,7 @@ range, unit, values, variants`). What exists instead:
 - the architecture class `legacy_and_modern_networks` (`oaif/architecture.py:248`), whose own
   assumption is "The same interface crosses a gateway between network generations, so a seam here names
   both sides rather than assuming one transport reaches through";
-- the `adaptation` facet limb (`schemas/interface.schema.json:1100`) with `mode ∈ {static, approved_only}`,
+- the `adaptation` facet limb (`schemas/interface.schema.json:1103`) with `mode ∈ {static, approved_only}`,
   `state_transfer ∈ {none, carry_forward, reinitialize, reconcile}`, `interruption`, `isolation ∈ {none,
   shared, process, partition}` and `revalidation` — a declaration-level vocabulary for what a gateway does
   to state;

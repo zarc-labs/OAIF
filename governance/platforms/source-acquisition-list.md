@@ -68,7 +68,7 @@ Recorded separately so the wave lead can tell "waiting on a document" from "wait
 | ID | Item | Unblocks | Owner |
 | --- | --- | --- | --- |
 | `INT-FASTDDS-ROW` | a `FASTDDS` catalog entry (currently absent) | `middleware-capability-matrix.md` §3 column | W2-G/owner admission; `AWAITING_OWNER_APPOINTMENT` |
-| `INT-SDK-SOURCE` | `oaif/sdk.py:49` `SOURCE_CONTRACT` still points at `examples/structured_data.yaml`; 0 of 13 manifests reference the collection | the G2 gate in `executable-standards-policy.md` §5; fork F-2 | F-2 owner decision |
+| `INT-SDK-SOURCE` | `oaif/sdk.py:54` `SOURCE_CONTRACT` still points at `examples/structured_data.yaml`; 0 of 13 manifests reference the collection | the G2 gate in `executable-standards-policy.md` §5; fork F-2 | F-2 owner decision |
 | `INT-FACET-CARRIER` | 0 of 25 normative contracts declare `facets`; `max_items` on 13 of 869 types; `availability` `optional` on 410 of 410 | every QoS, optionality and cardinality row in §4, §5 and `platform-capability-matrix.md` §4 | W2-B grammar decision; not this lane's authority |
 | `INT-ZONE-JOIN` | no rule ties a contract `zone_id`/`zone_count`/`zonal_profile` field to a `zonal_controller` component in a deployment | `zonal-mapping-guide.md` §2, §5.1 | W2-B/W2-E; `GSDV-20` is `RECORDED_NEW_REQUIREMENT` |
 | `INT-PRIORITY-CARRIER` | no priority field exists in `$defs/facets` or anywhere in oaif/ | §4 "Priority handling"; the `rtos` class assumption | grammar change; owner decision |

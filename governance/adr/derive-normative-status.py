@@ -69,18 +69,33 @@ def _listed(names: list[str]) -> str:
     return "[" + ", ".join(f"'{name}'" for name in names) + "]"
 
 
-IDENTITY_TOKEN = "oaif/4.0.0"
+# Both identity tokens are read from the documents that declare them rather than spelled here. The
+# previous form hard-wrote "oaif/4.0.0" and used it against both paths, which is exactly what owner
+# decision G-1 of 2026-12-23 (governance/owner-decisions-2026-12-23.md) ended: the bare token is now
+# claimed by the dialect record language alone, and the interface document grammar speaks its own. A
+# derivation that restated the contested token would keep asserting the collision after the tree had
+# resolved it, so the register reads each schema's own `/properties/format` const instead.
 INTERFACE_SCHEMA = "schemas/interface.schema.json"
 DIALECT4_SCHEMA = "collection-4.0.0/dialect4/schema.json"
-INTERFACE_CONST = _identity_const_line(INTERFACE_SCHEMA, IDENTITY_TOKEN)
-DIALECT4_CONST = _identity_const_line(DIALECT4_SCHEMA, IDENTITY_TOKEN)
+
+
+def _format_const(path: str) -> str:
+    """The bare identity token a committed schema declares at ``/properties/format``."""
+    return json.loads((ROOT / path).read_text(encoding="utf-8"))["properties"]["format"]["const"]
+
+
+NORMATIVE_TOKEN = _format_const(DIALECT4_SCHEMA)
+COMPATIBILITY_TOKEN = _format_const(INTERFACE_SCHEMA)
+IDENTITY_TOKEN = NORMATIVE_TOKEN
+INTERFACE_CONST = _identity_const_line(INTERFACE_SCHEMA, COMPATIBILITY_TOKEN)
+DIALECT4_CONST = _identity_const_line(DIALECT4_SCHEMA, NORMATIVE_TOKEN)
 INTERFACE_REQUIRED = _required_members(INTERFACE_SCHEMA)
 INTERFACE_PROPERTIES = json.loads((ROOT / INTERFACE_SCHEMA).read_text(encoding="utf-8"))["properties"]
 DIALECT4_REQUIRED = _required_members(DIALECT4_SCHEMA)
-# The two record languages are what makes the shared token ambiguous, and the wording below states
-# them as measured: the required sets share the token field alone, and each document requires a
-# member the other does not declare. An earlier draft of both rows said the sets were "disjoint",
-# which the token in both lists contradicts.
+# The two record languages stay disjoint after the split, and the wording below states that as
+# measured: the required sets share the token field alone, and each document requires a member the
+# other does not declare. An earlier draft of both rows said the sets were "disjoint", which the token
+# in both lists contradicts.
 ONLY_SHARED_MEMBER = sorted(set(INTERFACE_REQUIRED) & set(DIALECT4_REQUIRED))
 
 # Per-path overrides. Each carries its own reason because these are the rows whose status is
@@ -108,14 +123,18 @@ OVERRIDES: dict[str, tuple[str, str]] = {
         "provenance rule; NOT_VERIFIED is a finding, not a placeholder",
     ),
     "schemas/interface.schema.json": (
-        "normative",
-        "R4; named the authoritative candidate structure by specification/core.md:5, but "
-        f"SUSPENDED for the '{IDENTITY_TOKEN}' identity token: :{INTERFACE_CONST} declares const "
-        f"\"{IDENTITY_TOKEN}\" with required {_listed(INTERFACE_REQUIRED)}, which shares only the "
-        f"token field with collection-4.0.0/dialect4/schema.json:{DIALECT4_CONST} while requiring "
-        f"{_listed(sorted(set(INTERFACE_REQUIRED) - set(DIALECT4_REQUIRED)))}, none of which that "
-        "document declares; fork F-4 is unresolved and no document names a "
-        "winner -- see governance/authority-model.md section 5",
+        "compatibility",
+        "R4-EXCEPTION; the interface document grammar, re-labelled a compatibility representation by "
+        f"owner decision G-1 of 2026-12-23 rather than a normative one: :{INTERFACE_CONST} declares "
+        f"const \"{COMPATIBILITY_TOKEN}\" with required {_listed(INTERFACE_REQUIRED)}, the identity the "
+        "25 declarations under collection-4.0.0/contracts/ already carried, and the normative record "
+        f"grammar is {DIALECT4_SCHEMA}:{DIALECT4_CONST} at \"{NORMATIVE_TOKEN}\". The two languages "
+        f"remain disjoint -- this document requires "
+        f"{_listed(sorted(set(INTERFACE_REQUIRED) - set(DIALECT4_REQUIRED)))}, none of which the "
+        "normative schema declares -- so the supported mapping between them is the limited field "
+        "projection in governance/relocation/dialect4-contract-crosswalk.md, never a semantic "
+        "equivalence; seven capabilities carried here and not by the normative grammar are enumerated "
+        "with a declared carrier or a documented successor in grammar/capability-matrix.md",
     ),
     "collection-4.0.0/dialect4/schema.json": (
         "normative", "R4-EXCEPTION; see the classification branch below",
@@ -240,14 +259,16 @@ def derive_rows(ledger: dict[str, dict[str, str]], paths: list[str]) -> dict[str
         if path in OVERRIDES:
             status, basis = OVERRIDES[path]
             if path == "collection-4.0.0/dialect4/schema.json":
-                basis = ("R4-EXCEPTION; ledger MIGRATE/authoring-tool-module -- declares const "
-                         f"\"{IDENTITY_TOKEN}\" at :{DIALECT4_CONST} with required "
-                         f"{_listed(DIALECT4_REQUIRED)}, which shares only the token field with "
-                         f"{INTERFACE_SCHEMA}:{INTERFACE_CONST} while requiring "
-                         f"{_listed(sorted(set(DIALECT4_REQUIRED) - set(INTERFACE_PROPERTIES)))}, "
-                         "which that document does not declare, so no record conforms to both; an "
-                         "unresolved rival claimant to the same identity token, suspended with it -- "
-                         "governance/authority-model.md section 5")
+                basis = ("R4-EXCEPTION; ledger MIGRATE/authoring-tool-module -- the normative record "
+                         f"grammar and the sole claimant to the bare \"{NORMATIVE_TOKEN}\" token since "
+                         f"owner decision G-1 of 2026-12-23: declares const \"{NORMATIVE_TOKEN}\" at "
+                         f":{DIALECT4_CONST} with required {_listed(DIALECT4_REQUIRED)}, which shares "
+                         f"only the token field with {INTERFACE_SCHEMA}:{INTERFACE_CONST} at "
+                         f"\"{COMPATIBILITY_TOKEN}\" while requiring "
+                         f"{_listed(sorted(set(DIALECT4_REQUIRED) - set(INTERFACE_PROPERTIES)))}, which "
+                         "that document does not declare, so no record conforms to both and the two "
+                         "tokens are what keep the two languages apart -- governance/authority-model.md "
+                         "section 5")
         else:
             status, basis = classify(path, ledger.get(path, {}))
         rows[path] = {"basis": basis, "review_status": "NOT_RECORDED", "status": status}
@@ -316,9 +337,14 @@ def main() -> int:
             "given, unchanged -- verified by rebuilding them from this script and the tracked seed "
             "and comparing row by row. A record regenerated after a wave covers that wave's files; "
             "tests/test_normative_status.py is the check that it is regenerated.",
-            "Two rows carry SUSPENDED status in their basis (schemas/interface.schema.json and "
-            "collection-4.0.0/dialect4/schema.json). The suspension is a rule, not a winner; fork "
-            "F-4 stays open.",
+            "Dated 2026-12-23, superseding the sentence this bullet replaced: the earlier text recorded "
+            "that two rows carried SUSPENDED in their basis because fork F-4 named no winner. Owner "
+            "decision G-1 of 2026-12-23 resolved the collision by splitting the tokens, so no row is "
+            "suspended and no row is a rival: collection-4.0.0/dialect4/schema.json is the sole "
+            "claimant to the bare normative token and stays normative, and schemas/interface.schema.json "
+            "is classified under the compatibility status added to the vocabulary with "
+            "governance/authority-model.md section 2 in the same change. Nothing here withdraws a "
+            "record: no file was deleted and no 3.0.0 declaration was rewritten to the normative token.",
             "The originally authored wave-2 ledger migration-ledger-03.csv is not in this "
             "repository and never was; the default input is "
             "governance/relocation/normative-status-ledger-seed.csv, reconstructed 2026-12-23 from "
@@ -332,7 +358,7 @@ def main() -> int:
         ],
         "recorded_on": RECORDED_ON,
         "rows": rows,
-        "status_vocabulary": ["historical", "informative", "normative", "rationale"],
+        "status_vocabulary": ["compatibility", "historical", "informative", "normative", "rationale"],
     }
     blob = (json.dumps(document, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
     if args.check:

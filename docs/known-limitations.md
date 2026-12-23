@@ -95,7 +95,7 @@ states "No row implies production certification."
 
 ## 5. All thirteen language representations come from one illustrative example
 
-`oaif/sdk.py:49` sets `SOURCE_CONTRACT = "examples/structured_data.yaml"`. Every one of the 13 trees
+`oaif/sdk.py:54` sets `SOURCE_CONTRACT = "examples/structured_data.yaml"`. Every one of the 13 trees
 under `sdk/` — C, C++, C#, Go, Java, JavaScript, Kotlin, Python, Rust, Swift, TypeScript, WebAssembly,
 WIT/WASI — names `org.example.structured_data` as its contract in its manifest. **0 of 13 manifests
 reference the contract collection.** The reverse holds too: the string collection-4.0.0 appears 0
@@ -115,7 +115,7 @@ The consequence is that `sdk/` demonstrates that the contract's declaration surf
 into thirteen syntaxes. It does not demonstrate that the interface collection is projectable, and the
 breadth figure should never be read as coverage of the 25 contracts in the collection.
 
-**Shows:** `oaif/sdk.py:49`; `sdk/*/manifest.json`.
+**Shows:** `oaif/sdk.py:54`; `sdk/*/manifest.json`.
 
 ## 6. CI evidence expires and nothing mirrors it
 
@@ -189,16 +189,31 @@ uses it. Two of those three figures were always in agreement with the tree; the 
 scope silently applied to a sentence that said "the tree", and the 0-hit claim died with the commit that
 added the grammar.
 
-The accurate statement now is: **a grammar notation exists and no grammar is authoritative**. This is also
-why two schemas currently disagree without any document naming a winner — see §9.
+The accurate statement now is: **a grammar notation exists, and one record grammar is authoritative while
+the notation is not**. Owner decision G-1 of 2026-12-23 made `collection-4.0.0/dialect4/schema.json` the
+normative record grammar, so the sentence this section carried — that no grammar is authoritative — is
+false of this revision. The notation in `grammar/ebnf.txt` still states its own status as non-authoritative
+and tags every production with the dialect it describes, so the gap this section keeps is the one a reader
+notices next: anyone who wants productions to implement against still has to read the schema and the
+checker, because the EBNF is neither complete nor declared normative. The clause naming §9 as two
+schemas disagreeing without a winner is likewise superseded — §9 carries the dated resolution.
 
 **Shows:** `oaif/contract.py` (parser behaviour); `specification/core.md`; `grammar/ebnf.txt` and its
 §0.2 status block; the searches themselves.
 
 ## 9. Two schemas both claim the format token, and no record satisfies both
 
-`schemas/interface.schema.json` and `collection-4.0.0/dialect4/schema.json` each declare
-`format` as `const "oaif/4.0.0"`. Their `required` sets do not overlap beyond that token:
+**Closed on the first limb, 2026-12-23, by owner decision G-1; the second limb stands and is now intended.**
+`governance/owner-decisions-2026-12-23.md` splits the bare tokens: `collection-4.0.0/dialect4/schema.json` is
+the sole claimant to `oaif/4.0.0` and the normative record grammar, and `schemas/interface.schema.json` now
+declares `oaif/3.0.0` -- the identity its own 25-record corpus already carried -- as a compatibility
+grammar. Two schemas no longer claim one token. What remains true, and is now the point rather than the
+defect, is that no record satisfies both grammars; `grammar/DECISION.md` §9 carries the reproduction and the
+standing, and this section's remaining paragraphs are kept as the measurement the decision was taken on.
+
+Measured at `b3ee4be6` -- the revision this section was written against -- `schemas/interface.schema.json`
+and `collection-4.0.0/dialect4/schema.json` each declared
+`format` as `const "oaif/4.0.0"`. Their `required` sets did not overlap beyond that token:
 
 | Schema | `required` |
 | --- | --- |
@@ -215,23 +230,33 @@ returns nothing), so the collision is latent in the published grammar rather tha
 validation run. It becomes observable as soon as a document routed by the token exists.
 `tests/test_artifact_classes.py` pins the pair and its one shared member
 (`test_identity_token_has_exactly_the_declared_claimants`), the exclusion
-(`test_the_two_identity_claimants_admit_no_common_record`), the register rows that must carry the suspension
-(`test_identity_claimants_are_the_rows_the_register_suspends`), and the census's own ability to see a claim it
+(`test_the_two_identity_claimants_admit_no_common_record`), the register rows that must carry the decision
+citation and the standing it assigns
+(`test_identity_claimants_are_the_rows_the_register_labels`, named `..._register_suspends` while the rows
+were suspended), and the census's own ability to see a claim it
 has never been given (`test_identity_census_sees_a_claim_it_has_never_been_given`). The census walks every
 JSON document under the tree rather than `schemas/*.schema.json`, so a third claimant cannot arrive outside
 the gate's view: planting an untracked document declaring the same `const` at the repository root turned two
-of these four red naming its path, and both went green when it was removed. What none of them does is choose
-a winner -- `governance/relocation/owner-decision-request-F-4-implementation.md` files the four questions that
-stand between this state and one authoritative grammar.
+of these four red naming its path, and both went green when it was removed. What none of them did, at the
+revision above, was choose a winner -- `governance/relocation/owner-decision-request-F-4-implementation.md`
+filed the four questions that stood between that state and one authoritative grammar, and owner decision
+G-1 answered them on 2026-12-23.
 
-No document declares which authority wins. The two
-authorities are therefore in conflict while both are committed and both are cited.
-`governance/contract-only-scope.md:41` records the same condition from the other side: "the
+At `b3ee4be6` no document declared which authority wins. The two
+authorities were therefore in conflict while both were committed and both were cited.
+`governance/contract-only-scope.md:41` recorded the same condition from the other side: "the
 independent dialect and repository-root format are not yet a unified normative grammar."
 
 Until a winner is named, a conformance claim about "the" schema is ambiguous, and a claim that a
 third-party implementation conforms to OAIF 4.0.0 cannot be scored without first asking which
-authority the scorer used.
+authority the scorer used. That sentence was true of the baseline and is not true of this revision:
+`specification/core.md:5` now names `collection-4.0.0/dialect4/schema.json` as the one normative record
+grammar, `governance/authority-model.md` §2.5 gives the interface grammar its `compatibility` standing, and
+both carry the G-1 citation, so a conformance claim about "the" schema has one referent and a scorer of a
+4.0.0 record is scored against that grammar by definition. What the decision does *not* remove is the
+condition in §8 -- a notation is committed and no prose productions are authoritative -- and the interface
+grammar's 7 unique capabilities still owe a declared carrier or a documented successor, which
+`grammar/capability-matrix.md` carries as an open item rather than as a closed one.
 
 **Shows:** the `required` and `format` members of each file.
 

@@ -115,11 +115,33 @@ class NormativeStatusRegister(unittest.TestCase):
         self.assertEqual(reviewed, [],
                          "rows that claim a review this tree cannot show: "
                          + ", ".join(reviewed[:6]))
+        vocabulary = sorted(self.document["status_vocabulary"])
         self.assertEqual(
-            sorted(self.document["status_vocabulary"]),
-            ["historical", "informative", "normative", "rationale"],
+            vocabulary,
+            ["compatibility", "historical", "informative", "normative", "rationale"],
             "the status vocabulary moved; governance/authority-model.md section 2 defines it and "
             "must be read before a row is added to or removed from it")
+        # `compatibility` joined on 2026-12-23 under owner decision G-1, which re-labelled the interface
+        # document grammar rather than deleting it. A status a document defines but no row uses is a
+        # claim without a referent, and a row that uses a status no section defines is the same defect
+        # mirrored, so both halves are checked here instead of trusting the list above to stay honest.
+        model = (ROOT / "governance" / "authority-model.md").read_text(encoding="utf-8")
+        section = model.split("## 2. The five statuses")[-1].split("## 3.")[0]
+        self.assertTrue(section and "compatibility" in section,
+                        "governance/authority-model.md section 2 no longer carries a compatibility "
+                        "definition, so the fifth vocabulary term is undefined prose")
+        for term in vocabulary:
+            with self.subTest(status=term):
+                self.assertIn(f"`{term}`", section,
+                              f"section 2 of governance/authority-model.md never names {term}, so the "
+                              f"register uses a status its own defining document does not define")
+                self.assertTrue(any(r["status"] == term for r in self.rows.values()),
+                                f"{term} is in the vocabulary but no row carries it")
+        self.assertEqual(sorted(p for p, r in self.rows.items() if r["status"] == "compatibility"),
+                         ["schemas/interface.schema.json"],
+                         "the compatibility status exists to carry owner decision G-1's single "
+                         "re-labelled grammar; a second row would mean the split was not confined "
+                         "to the interface schema, and none would mean G-1 was not recorded")
         for path, row in self.rows.items():
             self.assertIn(row["status"], self.document["status_vocabulary"],
                           f"{path} carries a status outside the declared vocabulary")

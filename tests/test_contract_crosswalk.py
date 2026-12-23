@@ -33,7 +33,7 @@ if str(ROOT / "tests") not in sys.path:
     sys.path.insert(0, str(ROOT / "tests"))
 
 from probe_bounds import GIT_BOUND_SECONDS, run_bounded
-from collection_lane import DIALECT_DIR, DIALECT_FORMAT
+from collection_lane import COMPAT_FORMAT, DIALECT_DIR, DIALECT_FORMAT
 
 RECORD_PATH = ROOT / "governance" / "relocation" / "dialect4-contract-crosswalk.json"
 PROSE_PATH = ROOT / "governance" / "relocation" / "dialect4-contract-crosswalk.md"
@@ -251,9 +251,9 @@ def check_format_migration(record, doc):
     for entry in record["contracts"]:
         pred = doc.doc(doc.revision, entry["predecessor"]["path"])
         cur = doc.doc(doc.revision, entry["path"])
-        if pred.get("format") != "oaif/3.0.0":
+        if pred.get("format") != COMPAT_FORMAT:
             problems.append(f"{entry['basename']}: predecessor format is {pred.get('format')!r}, "
-                            f"not the oaif/3.0.0 the entry states")
+                            f"not the {COMPAT_FORMAT} the entry states")
         if cur.get("format") != DIALECT_FORMAT:
             problems.append(f"{entry['basename']}: contract format is {cur.get('format')!r}, "
                             f"not {DIALECT_FORMAT}")
@@ -375,7 +375,7 @@ class Dialect4ContractCrosswalkTests(CrosswalkBase):
 
     def test_xwalk_format_identity_migrated_on_every_pair(self):
         self.refute(check_format_migration(self.record, self),
-                    f"format: each predecessor declares oaif/3.0.0 and each contract {DIALECT_FORMAT}")
+                    f"format: each predecessor declares {COMPAT_FORMAT} and each contract {DIALECT_FORMAT}")
 
     def test_xwalk_identity_and_semantic_statements_are_paired(self):
         self.refute(check_semantic_pair(self.record),

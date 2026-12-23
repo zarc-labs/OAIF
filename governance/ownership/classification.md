@@ -55,7 +55,7 @@ python -c "import json,glob,collections; print(collections.Counter(
 grep -n 'SOURCE_CONTRACT' oaif/sdk.py                    -> 49, and 883, 935, 992
 ```
 
-`oaif/sdk.py:49` reads `SOURCE_CONTRACT = "examples/structured_data.yaml"`. Zero of 13 SDK manifests
+`oaif/sdk.py:54` reads `SOURCE_CONTRACT = "examples/structured_data.yaml"`. Zero of 13 SDK manifests
 mention collection-4.0.0/ and all 13 name a single `org.example.*` demo contract. Therefore:
 
 - **The 13 SDK trees are projections of one example contract, not representations of the 25 shared
@@ -165,7 +165,7 @@ public surface module by module. Therefore:
   manifest's own claim about which revision the shipped bytes came from, which is the only provenance
   the consumer has.
 - **A fix goes to its source, or the generation is re-run.** The same rule OAIF already states for
-  its own projections at `oaif/sdk.py:879`, which emits the line
+  its own projections at `oaif/sdk.py:884`, which emits the line
   "Do not edit: manifest.json pins the digest of this file, so a hand edit is" — detectable rather
   than merely discouraged. Studio's manifest achieves the same effect with a declared `publicModules`
   surface and a pinned `revision`.

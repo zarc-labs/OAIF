@@ -62,7 +62,7 @@ referenced meaning.
 ### The source contract, and why its name matters
 
 `structured_data.yaml` is the only illustrative example that is also an input to a generator:
-`oaif/sdk.py:49` sets `SOURCE_CONTRACT = "examples/structured_data.yaml"`, and all 13 trees under `sdk/`
+`oaif/sdk.py:54` sets `SOURCE_CONTRACT = "examples/structured_data.yaml"`, and all 13 trees under `sdk/`
 are emitted from it. Its contract `id` is `org.example.structured_data` — an `org.example` namespace.
 
 That single fact is the reason the classes above must not be collapsed. `sdk/**` is *generated type

@@ -64,7 +64,7 @@ all.
   `governance/authority-model.md` §7 says why the ledger's "normative prose" framing is not used for it.
 * Placing a script inside governance/adr/ makes the ADR directory mixed-content: five decision records plus
   one derivation. That is a deliberate trade of tidiness for auditability, and it is bounded — no other lane
-  writes there, `oaif/contract.py:36` `DATA_DIRS` already contains `governance`, and nothing globs that
+  writes there, `oaif/contract.py:36` `DATA_DIRS` already contains "governance", and nothing globs that
   directory for `.md` only. If the owner prefers, moving the script to tools/ is a one-line change in the
   register's `generated_by` field plus this record.
 * The exclusion of this lane's own files is a known, stated incompleteness: after commit, the tree has 574

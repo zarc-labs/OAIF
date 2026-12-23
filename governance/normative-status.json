@@ -2,18 +2,19 @@
   "actor": "DELEGATED_AGENT",
   "baseline_revision": "b3ee4be66669e742033a3a48876c42e82519b568",
   "counts": {
-    "informative": 547,
-    "normative": 30,
+    "informative": 548,
+    "normative": 29,
     "historical": 24,
     "rationale": 47,
-    "rows": 648
+    "compatibility": 1,
+    "rows": 649
   },
   "format": "oaif.normative-status/4.0.0",
   "generated_by": "governance/adr/derive-normative-status.py",
   "limitations": [
     "Every review_status is NOT_RECORDED: no human review, approval or sign-off exists for any row, and an agent-authored classification is not an independent review.",
     "The key set is the tracked index at the moment of derivation, not the 560 paths tracked at the 2026-12-22 baseline revision. Dated 2026-12-23: the earlier text said the key set stays the baseline's by construction and that the files later waves add were classified in governance/authority-model.md section 6.1 instead. That description stopped matching the tree once sixty-two tracked paths carried no row anywhere. All 560 rows inherited from the 2026-12-22 derivation keep the status and basis they were given, unchanged -- verified by rebuilding them from this script and the tracked seed and comparing row by row. A record regenerated after a wave covers that wave's files; tests/test_normative_status.py is the check that it is regenerated.",
-    "Two rows carry SUSPENDED status in their basis (schemas/interface.schema.json and collection-4.0.0/dialect4/schema.json). The suspension is a rule, not a winner; fork F-4 stays open.",
+    "Dated 2026-12-23, superseding the sentence this bullet replaced: the earlier text recorded that two rows carried SUSPENDED in their basis because fork F-4 named no winner. Owner decision G-1 of 2026-12-23 resolved the collision by splitting the tokens, so no row is suspended and no row is a rival: collection-4.0.0/dialect4/schema.json is the sole claimant to the bare normative token and stays normative, and schemas/interface.schema.json is classified under the compatibility status added to the vocabulary with governance/authority-model.md section 2 in the same change. Nothing here withdraws a record: no file was deleted and no 3.0.0 declaration was rewritten to the normative token.",
     "The originally authored wave-2 ledger migration-ledger-03.csv is not in this repository and never was; the default input is governance/relocation/normative-status-ledger-seed.csv, reconstructed 2026-12-23 from the ledger tags inside the committed register's own basis column. A seed rebuilt this way records what the register already asserted; it is not independent evidence that a disposition was ever reviewed.",
     "Dated 2026-12-23: the earlier text recorded that no automated check reads this register, with the intended assertion written up as CHECK_NOT_IMPLEMENTED. tests/test_normative_status.py is that assertion, landed; it checks coverage, reproducibility and that no row claims a review, not that any status is correct."
   ],
@@ -525,7 +526,7 @@
       "status": "informative"
     },
     "collection-4.0.0/dialect4/schema.json": {
-      "basis": "R4-EXCEPTION; ledger MIGRATE/authoring-tool-module -- declares const \"oaif/4.0.0\" at :7 with required ['format', 'identity', 'revision', 'purpose', 'types', 'interactions'], which shares only the token field with schemas/interface.schema.json:1456 while requiring ['identity', 'interactions', 'purpose', 'revision'], which that document does not declare, so no record conforms to both; an unresolved rival claimant to the same identity token, suspended with it -- governance/authority-model.md section 5",
+      "basis": "R4-EXCEPTION; ledger MIGRATE/authoring-tool-module -- the normative record grammar and the sole claimant to the bare \"oaif/4.0.0\" token since owner decision G-1 of 2026-12-23: declares const \"oaif/4.0.0\" at :7 with required ['format', 'identity', 'revision', 'purpose', 'types', 'interactions'], which shares only the token field with schemas/interface.schema.json:1459 at \"oaif/3.0.0\" while requiring ['identity', 'interactions', 'purpose', 'revision'], which that document does not declare, so no record conforms to both and the two tokens are what keep the two languages apart -- governance/authority-model.md section 5",
       "review_status": "NOT_RECORDED",
       "status": "normative"
     },
@@ -1424,6 +1425,11 @@
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
+    "governance/owner-decisions-2026-12-23.md": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
     "governance/ownership/acquisition-register.md": {
       "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
       "review_status": "NOT_RECORDED",
@@ -2165,9 +2171,9 @@
       "status": "normative"
     },
     "schemas/interface.schema.json": {
-      "basis": "R4; named the authoritative candidate structure by specification/core.md:5, but SUSPENDED for the 'oaif/4.0.0' identity token: :1456 declares const \"oaif/4.0.0\" with required ['format', 'id', 'version', 'description', 'members'], which shares only the token field with collection-4.0.0/dialect4/schema.json:7 while requiring ['description', 'id', 'members', 'version'], none of which that document declares; fork F-4 is unresolved and no document names a winner -- see governance/authority-model.md section 5",
+      "basis": "R4-EXCEPTION; the interface document grammar, re-labelled a compatibility representation by owner decision G-1 of 2026-12-23 rather than a normative one: :1459 declares const \"oaif/3.0.0\" with required ['format', 'id', 'version', 'description', 'members'], the identity the 25 declarations under collection-4.0.0/contracts/ already carried, and the normative record grammar is collection-4.0.0/dialect4/schema.json:7 at \"oaif/4.0.0\". The two languages remain disjoint -- this document requires ['description', 'id', 'members', 'version'], none of which the normative schema declares -- so the supported mapping between them is the limited field projection in governance/relocation/dialect4-contract-crosswalk.md, never a semantic equivalence; seven capabilities carried here and not by the normative grammar are enumerated with a declared carrier or a documented successor in grammar/capability-matrix.md",
       "review_status": "NOT_RECORDED",
-      "status": "normative"
+      "status": "compatibility"
     },
     "schemas/model-plan.schema.json": {
       "basis": "R4; ledger PRESERVE/json-schema -- structural authority for the shape it declares",
@@ -3261,6 +3267,7 @@
     }
   },
   "status_vocabulary": [
+    "compatibility",
     "historical",
     "informative",
     "normative",

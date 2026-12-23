@@ -7,7 +7,7 @@
 // drift the checker refuses rather than a change it accepts.
 //
 // Contract  : org.example.structured_data 1.0.0
-// Digest    : 560ecb0d7e856dd17138bc7c8fd6dde5485c3dc09c955454d75b64e1055a5b05
+// Digest    : 3a306163179db209f9005b3f997e92465ed9070b5b0a750743936f02a50915dc
 // Source    : examples/structured_data.yaml -- scope DECLARED_DEMO_OF_ONE_EXAMPLE_CONTRACT: one example contract is projected, no collection identity is emitted, and no kit claims equivalence or qualification
 // Format    : oaif.sdk/4.0.0
 // Note      : C11 headers and libc only. Core C has no bound string type, so each ceiling is a macro and the round-trip program applies it. A declared array keeps its length as a type dimension.
@@ -22,9 +22,9 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <string.h>
-static const char CONTRACT_FORMAT[] = "oaif/4.0.0";
+static const char CONTRACT_FORMAT[] = "oaif/3.0.0";
 static const char CONTRACT_ID[] = "org.example.structured_data";
-static const char CONTRACT_SHA256[] = "560ecb0d7e856dd17138bc7c8fd6dde5485c3dc09c955454d75b64e1055a5b05";
+static const char CONTRACT_SHA256[] = "3a306163179db209f9005b3f997e92465ed9070b5b0a750743936f02a50915dc";
 static const char CONTRACT_VERSION[] = "1.0.0";
 static const char RECORD_NAME[] = "Record";
 static const char VALUE_FORMAT[] = "oaif.value/4.0.0";

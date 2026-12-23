@@ -71,7 +71,7 @@
     "grammar_versions": [
       {
         "document_shape": "reference-dialect-3",
-        "note": "The shape the packaged checker and schemas/interface.schema.json admit. 13 example contracts in examples/ carry this token and this shape.",
+        "note": "The shape the packaged checker and schemas/interface.schema.json admit. Since owner decision G-1 of 2026-12-23 that schema's const is oaif/3.0.0, so the shape and the token agree for the first time; the 13 example contracts under examples/ and the 25 under collection-4.0.0/contracts/ both declare it. Not the normative grammar: specification/core.md:5 says so in one sentence and this row is that sentence's registry entry.",
         "required_keys": [
           "description",
           "format",
@@ -79,13 +79,17 @@
           "members",
           "version"
         ],
-        "role": "AUTHORITATIVE_FOR_RELEASE_4",
-        "token": "oaif/4.0.0",
-        "where_declared": "schemas/interface.schema.json properties.format const; specification/core.md:9 states the same token as the only admitted format"
+        "role": "COMPATIBILITY_GRAMMAR_FOR_RELEASE_4",
+        "token": "oaif/3.0.0",
+        "where_declared": "schemas/interface.schema.json properties.format const; specification/core.md:9 states the same token as the interface grammar's own identity",
+        "pre_g1": {
+          "token": "oaif/4.0.0",
+          "role": "AUTHORITATIVE_FOR_RELEASE_4"
+        }
       },
       {
         "document_shape": "collection-dialect-4",
-        "note": "A second complete grammar, not a version substitution. Its vocabulary is disjoint from the reference dialect: no outcome, no facets, no profiles field. 25 indexed declarations plus an engineering and a study contract carry it.",
+        "note": "A second complete grammar, not a version substitution. Its vocabulary is disjoint from the compatibility dialect: no outcome, no facets, no profiles field. 25 indexed declarations plus an engineering and a study contract carry it. Sole claimant to oaif/4.0.0 since G-1; the packaged oaif CLI is not its checker -- measured 0 of 25 accepted, and that gap is recorded in this amendment's own row, not hidden by this role.",
         "required_keys": [
           "format",
           "identity",
@@ -94,13 +98,16 @@
           "revision",
           "types"
         ],
-        "role": "COEXISTING_UNRECONCILED",
+        "role": "NORMATIVE_GRAMMAR_FOR_RELEASE_4",
         "token": "oaif/4.0.0",
-        "where_declared": "collection-4.0.0/dialect4/model.py line 14 FORMAT and collection-4.0.0/dialect4/schema.json required; its syntax vocabulary format is oaif.syntax-classes/4.0.0"
+        "where_declared": "collection-4.0.0/dialect4/model.py line 14 FORMAT and collection-4.0.0/dialect4/schema.json required; its syntax vocabulary format is oaif.syntax-classes/4.0.0",
+        "pre_g1": {
+          "role": "COEXISTING_UNRECONCILED"
+        }
       },
       {
         "document_shape": "legacy-dialect-3",
-        "note": "The 25 contracts under collection-4.0.0/contracts plus study/contract.json declare this token with version rather than revision. The packaged checker refuses them on the format line; a measured refusal, not an inference.",
+        "note": "The 25 contracts under collection-4.0.0/contracts plus study/contract.json declare this token with version rather than revision. Before G-1 the packaged checker refused them on the format line; re-measured 2026-12-23 it accepts 25 of 25, because the refusal was the const and the const moved. This row is kept, per revision_policy.remove_a_row, and after the retokening its shape and token are row 0's: the two differ only in population, not in grammar.",
         "required_keys": [
           "description",
           "format",
@@ -109,9 +116,12 @@
           "types",
           "version"
         ],
-        "role": "REFUSED_BY_THE_REFERENCE_CHECKER",
+        "role": "ACCEPTED_BY_THE_REFERENCE_CHECKER_25_OF_25",
         "token": "oaif/3.0.0",
-        "where_declared": "the format value of each file under collection-4.0.0/contracts; the reference checker's const is schemas/interface.schema.json properties.format"
+        "where_declared": "the format value of each file under collection-4.0.0/contracts; the reference checker's const is schemas/interface.schema.json properties.format and reads oaif/3.0.0",
+        "pre_g1": {
+          "role": "REFUSED_BY_THE_REFERENCE_CHECKER"
+        }
       }
     ],
     "release_version": {
@@ -190,14 +200,15 @@
           "proves": "a refusal for any reason other than the named rule is scored FORGED_PASS rather than as a result"
         }
       ],
-      "grammar_version": "oaif/4.0.0",
+      "grammar_version": "oaif/3.0.0",
       "id": "portable-contract-only",
       "mapping_versions": [
         "4.0.0"
       ],
       "refused_reason": null,
       "source_status": "PRESENT_AND_EXECUTABLE_HERE",
-      "what_it_cannot_claim": "no provider execution, no second implementation, no native target, no hardware, no approval"
+      "what_it_cannot_claim": "no provider execution, no second implementation, no native target, no hardware, no approval",
+      "pre_g1_grammar_version": "oaif/4.0.0"
     },
     {
       "admission": "ADMITTED",
@@ -220,14 +231,15 @@
           "proves": "accept and refuse behaviour of the checker, including the legacy format refusal"
         }
       ],
-      "grammar_version": "oaif/4.0.0",
+      "grammar_version": "oaif/3.0.0",
       "id": "reference-checker-python",
       "mapping_versions": [
         "4.0.0"
       ],
       "refused_reason": null,
       "source_status": "PRESENT_AND_EXECUTABLE_HERE",
-      "what_it_cannot_claim": "the checker is one implementation, so it can never earn INDEPENDENT_IMPLEMENTATION_VERIFIED for itself"
+      "what_it_cannot_claim": "the checker is one implementation, so it can never earn INDEPENDENT_IMPLEMENTATION_VERIFIED for itself",
+      "pre_g1_grammar_version": "oaif/4.0.0"
     },
     {
       "admission": "ADMITTED",
@@ -275,12 +287,13 @@
           "proves": "two canonicalisers agree; both are authored in this repository, so this is not independent-implementation evidence"
         }
       ],
-      "grammar_version": "oaif/4.0.0",
+      "grammar_version": "oaif/3.0.0",
       "id": "canonicalisation-vectors",
       "mapping_versions": [],
       "refused_reason": null,
       "source_status": "PRESENT_AND_EXECUTABLE_HERE",
-      "what_it_cannot_claim": "conformance to RFC 8785; the corpus disclaims it and the escape set differs"
+      "what_it_cannot_claim": "conformance to RFC 8785; the corpus disclaims it and the escape set differs",
+      "pre_g1_grammar_version": "oaif/4.0.0"
     },
     {
       "admission": "ADMITTED",
@@ -303,7 +316,7 @@
           "proves": "manifest bytes agree with the tree beside them"
         }
       ],
-      "grammar_version": "oaif/4.0.0",
+      "grammar_version": "oaif/3.0.0",
       "id": "sdk-generation-13-languages",
       "languages": [
         "C",
@@ -333,7 +346,8 @@
       ],
       "refused_reason": null,
       "source_status": "GENERATED_NOT_COMPILED",
-      "what_it_cannot_claim": "compilation, execution, publication or reproduction on any target. Six languages ship a round-trip program; 7 do not; none of the 13 records a toolchain run."
+      "what_it_cannot_claim": "compilation, execution, publication or reproduction on any target. Six languages ship a round-trip program; 7 do not; none of the 13 records a toolchain run.",
+      "pre_g1_grammar_version": "oaif/4.0.0"
     },
     {
       "admission": "ADMITTED_AS_DECLARATIVE_ONLY",
@@ -350,14 +364,15 @@
           "proves": "the declarative register is complete as a register; it proves nothing about a device"
         }
       ],
-      "grammar_version": "oaif/4.0.0",
+      "grammar_version": "oaif/3.0.0",
       "id": "binding-mappings-declarative",
       "mapping_versions": [
         "4.0.0"
       ],
       "refused_reason": null,
       "source_status": "PRESENT_AND_EXECUTABLE_HERE",
-      "what_it_cannot_claim": "73 EXECUTABLE_SLICE rows are host-binding octet measurements. 47 PLANNED_NOT_TESTED rows are declared intent. 3 ABSENCE_REFUTED rows prove the absence of a dependency, not the presence of a capability. 0 rows are DEVICE_EXERCISED."
+      "what_it_cannot_claim": "73 EXECUTABLE_SLICE rows are host-binding octet measurements. 47 PLANNED_NOT_TESTED rows are declared intent. 3 ABSENCE_REFUTED rows prove the absence of a dependency, not the presence of a capability. 0 rows are DEVICE_EXERCISED.",
+      "pre_g1_grammar_version": "oaif/4.0.0"
     },
     {
       "acquisition_owner": "ROLE autosar-capi-artifact-acquirer (VACANT)",
@@ -415,7 +430,7 @@
       ],
       "contract_revision": "4.0.0",
       "document_shape": "reference-dialect-3",
-      "grammar_version": "oaif/4.0.0",
+      "grammar_version": "oaif/3.0.0",
       "lanes": [
         "portable-contract-only",
         "reference-checker-python",
@@ -427,7 +442,10 @@
         "4.0.0"
       ],
       "notes": "This is the only row whose lanes have executable evidence in this repository today.",
-      "verdict": "SUPPORTED_WITH_DECLARED_LIMITS"
+      "verdict": "SUPPORTED_WITH_DECLARED_LIMITS",
+      "pre_g1": {
+        "grammar_version": "oaif/4.0.0"
+      }
     },
     {
       "conformance_corpus_versions": [
@@ -443,7 +461,10 @@
         "4.0.0"
       ],
       "notes": "Verified only by the collection's own 62 methods behind a workflow scoped to the 4.0.0 branch. Not admitted by the packaged checker.",
-      "verdict": "SUPPORTED_NOT_EXECUTED_ON_THIS_BRANCH"
+      "verdict": "SUPPORTED_NOT_EXECUTED_ON_THIS_BRANCH",
+      "pre_g1": {},
+      "limit": "The packaged reference checker refuses a dialect-4 document: measured 2026-12-23, 0 of 25 accepted, and the refusal is not one message -- 13 messages are common to all 25, among them $: 'description' is a required property. The two grammars are not interchangeable and neither is a superset.",
+      "re_measured_2026_12_23": "python -m oaif validate collection-4.0.0/dialect4/contracts/*.json -> 0 pass / 25 fail"
     },
     {
       "conformance_corpus_versions": [
@@ -458,8 +479,11 @@
       "mapping_versions": [
         "4.0.0"
       ],
-      "notes": "The 25 contracts under collection-4.0.0/contracts carry this token. Their grammar is refused by the reference checker on the format line, measured. They remain readable by the collection's own tools.",
-      "verdict": "REFUSED_BY_REFERENCE_CHECKER_ACCEPTED_BY_COLLECTION_TOOLS"
+      "notes": "The 25 contracts under collection-4.0.0/contracts carry this token. G-1 moved the reference checker's const to oaif/3.0.0, so the row that priced this combination as refused is now the row that passes: measured 25 of 25 by python -m oaif validate. The dialect-4 schema refuses them in turn, 25 of 25, on the same 13-message core. Both directions are measured, not inferred.",
+      "verdict": "ACCEPTED_BY_REFERENCE_CHECKER_REFUSED_BY_THE_DIALECT4_SCHEMA",
+      "pre_g1": {
+        "verdict": "REFUSED_BY_REFERENCE_CHECKER_ACCEPTED_BY_COLLECTION_TOOLS"
+      }
     }
   ],
   "not_claimed": [
@@ -480,5 +504,17 @@
     "decoupling_note": "format uses the bare major form as governance/release-gates.json does, so this record does not restate the release authority and survives a patch release unchanged. A grammar-version change is a deliberate edit here, never a side effect of a release.",
     "remove_a_row": "a row is retired by setting its verdict to a REFUSED_* value and keeping it, so a reader of an older claim can still resolve the combination"
   },
-  "status": "PROPOSED / REVIEW ONLY / NON-NORMATIVE"
+  "status": "PROPOSED / REVIEW ONLY / NON-NORMATIVE",
+  "g1_remeasure_2026-12-23": {
+    "status": "DATED AMENDMENT / MEASURED ON THE DIRTY TREE AT HEAD de50148",
+    "why": "Every verdict above pairing reference-dialect-3 with oaif/4.0.0 was written while one bare token carried two grammars. Owner decision G-1 split them, which inverted three of this record's claims. The prior values are kept on each row as pre_g1 rather than deleted, so an older published claim still resolves.",
+    "measured": [
+      "python -m oaif validate collection-4.0.0/contracts/*.json -> 25 pass / 0 fail",
+      "python -m oaif validate collection-4.0.0/dialect4/contracts/*.json -> 0 pass / 25 fail, first refusal $: 'description' is a required property",
+      "jsonschema 4.26.0: interface schema (const oaif/3.0.0) 25/25 vs the 3.0 corpus, 0/25 vs the 4.0 corpus; dialect4 schema (const oaif/4.0.0) 0/25 vs the 3.0 corpus, 25/25 vs the 4.0 corpus; 13 messages common to all 25 refusals in each off-diagonal cell",
+      "16 qualified oaif.<kind>/4.0.0 declarations elsewhere are a separate, release-derived namespace and were not retokened"
+    ],
+    "consequence_not_recorded_before": "The shipped oaif CLI validates through the compatibility grammar: oaif/contract.py:1007 calls structural(doc, 'interface.schema.json'), and oaif/composition.py:93,109 with oaif/composition_dimensions.py:92 read $defs/facets and $defs/member from the same schema. A consumer that follows specification/core.md:5 and writes a 4.0.0 record in the normative grammar cannot validate it with the packaged command. Filed as CR-2026-12-007 in governance/change-control.md; the composition lane's dialect rule was repaired the same day, and its profiles.md:54 basis amended.",
+    "not_verified": "No lane above was re-executed except the two validate commands and the four schema cells. The tck, sdk, binding-catalog and canonicalisation evidence blocks carry their original measured_result strings and reproduce commands; they describe the tree as at their own measurement date, not as at this amendment."
+  }
 }

@@ -33,15 +33,20 @@ import json
 import re
 from pathlib import PurePosixPath
 
-from . import GRAMMAR_IDENTITY, __version__
+from . import GRAMMAR_IDENTITY, INTERFACE_GRAMMAR_IDENTITY, __version__
 from .contract import InvalidContract, PRIMITIVES, canonical, data_path, digest, load, validate
 
 SDK_ROOT = "sdk"
 SDK_FORMAT = f"oaif.sdk/{GRAMMAR_IDENTITY}"
 RECORD_NAME = "manifest.json"
 # The one carrier sentence every manifest states for its round-trip, built from the version the
-# package declares so no module restates the dialect figure by hand.
-ROUND_TRIP_CARRIER = f"canonical oaif/{GRAMMAR_IDENTITY} review value bytes"
+# package declares so no module restates the dialect figure by hand. The figure is the *compatibility*
+# identity, not the normative one: the contract this campaign generates from is an interface-grammar
+# record, and owner decision G-1 of 2026-12-23 gave that language its own bare token. A reader who
+# takes this sentence for a claim about the normative grammar is reading the wrong thing -- the SDK lane
+# demonstrates the compatibility grammar until a dialect-4 source contract is generated from, which
+# governance/relocation/release-acceptance-matrix-4.0.0.md A09 records as the remaining action.
+ROUND_TRIP_CARRIER = f"canonical oaif/{INTERFACE_GRAMMAR_IDENTITY} review value bytes"
 MISSION_DOC = "governance/missions/oaif-3.0.0-global-sdv-mission.md"
 
 # The contract this campaign generates from, and the review value published beside it. Cited in

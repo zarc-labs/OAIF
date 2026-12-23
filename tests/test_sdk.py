@@ -78,7 +78,8 @@ def path_tokens(text: str) -> set[str]:
     """Every repository-path-shaped token in a manifest's own bytes.
 
     A token must carry a separator and end in a source suffix, which is what keeps the prose the
-    manifests legitimately state ("oaif/4.0.0", "WIT/WASI") out of the citation census.
+    manifests legitimately state ("oaif/3.0.0" as the round-trip carrier, "oaif.sdk/4.0.0" as their own
+    format, "WIT/WASI" as a toolchain row) out of the citation census.
     """
     return {chunk for chunk in re.split(r"[^A-Za-z0-9_./+-]+", text)
             if "/" in chunk and chunk.endswith(PATH_SUFFIXES)}

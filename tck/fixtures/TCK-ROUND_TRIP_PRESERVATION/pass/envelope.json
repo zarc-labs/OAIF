@@ -1,1 +1,1 @@
-{"contract":{"id":"org.oaif.tck.observation","sha256":"99ba33f840fef8bdd1469c94d06cea0808fa52e2cc81457a6f245f5a5ec2d55f","version":"1.0.0"},"document":{"format":"oaif.value/4.0.0","member":"count","value":"4294967295"},"format":"oaif.review-payload/4.0.0"}
+{"contract":{"id":"org.oaif.tck.observation","sha256":"72d12130a3d9c9ee4ceb31b266246b0e475cb9e9f8afa9c98dd6c400d19959bf","version":"1.0.0"},"document":{"format":"oaif.value/4.0.0","member":"count","value":"4294967295"},"format":"oaif.review-payload/4.0.0"}

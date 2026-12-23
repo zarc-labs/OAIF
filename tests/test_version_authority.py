@@ -1,15 +1,17 @@
 """Single version authority gate for the OAIF candidate.
 
-Two authorities are declared in ``oaif/__init__.py`` and this module is what keeps them apart.
+Three authorities are declared in ``oaif/__init__.py`` and this module is what keeps them apart.
 ``__version__`` is the **release** category: the candidate being packaged, frozen and announced.
-``GRAMMAR_IDENTITY`` is the **interface grammar** category: the dialect carried by every
+``GRAMMAR_IDENTITY`` is the **normative grammar** category: the dialect carried by every
 ``oaif[.<kind>]/<identity>`` format token, by each schema ``$id`` major segment and by each
-``profile_version`` the reference implementation emits. A patch release moves the first and must not
-move the second, so each assertion below names the category its site owes rather than comparing
-everything to one constant. The split is what makes a 4.0.1 release a re-pin of release records
-instead of a rewrite of 199 grammar-bearing files; a deliberate grammar change is still drift, because
-every grammar-category assertion reads the grammar constant and a content token that disagrees with it
-is reported.
+``profile_version`` the reference implementation emits. ``INTERFACE_GRAMMAR_IDENTITY`` is the
+**compatibility grammar** category, opened by owner decision G-1 of 2026-12-23: the bare identity the
+interface document grammar speaks now that the dialect record language is the sole claimant to the
+normative one. A patch release moves the first and must not move the second or the third, so each
+assertion below names the category its site owes rather than comparing everything to one constant. The
+split is what makes a 4.0.1 release a re-pin of release records instead of a rewrite of 199
+grammar-bearing files; a deliberate grammar change is still drift, because every grammar-category
+assertion reads the grammar constant and a content token that disagrees with it is reported.
 
 The root ``VERSION`` file is the authoring-side source of the release literal; the packaged literal is
 generated from it by ``tools/version_sync.py`` and cannot be read at runtime, because a root file
@@ -46,6 +48,16 @@ AUTHORITY = oaif.__version__
 # is the whole content of the split, and the assertions below are where it is enforced.
 GRAMMAR = oaif.GRAMMAR_IDENTITY
 GRAMMAR_MAJOR = oaif.GRAMMAR_MAJOR
+# The compatibility grammar category, the third one owner decision G-1 of 2026-12-23 opened. It is a
+# written historical figure, not a derived one, so it belongs in the same ratchet as the other two: a
+# test that spells it in a compared string is a second place a grammar change has to remember.
+INTERFACE = oaif.INTERFACE_GRAMMAR_IDENTITY
+# The only published schemas permitted to carry the compatibility identity, and the pointer each one
+# carries it at. Kept as a declared set rather than inferred from the tree, so a schema that reached
+# for oaif/3.0.0 on its own is a finding instead of a new member of a census that bounds itself.
+COMPATIBILITY_IDENTITY_SITES = {
+    "interface.schema.json": (INTERFACE,),
+}
 
 # Authoring-side release authority, and the generator that carries it into the package. Both are read
 # from disk so a gate failure names the file a release has to edit.
@@ -61,7 +73,12 @@ IDENTITY_SLOT = re.compile(r"(oaif(?:\.[a-z][a-z0-9-]*)?/)([0-9][0-9.]*|\{[^{}]+
 # The only names a derived grammar identity may read. Anything else lets a module bind the grammar
 # to a value the package never declared -- and binding it to ``__version__`` is precisely the coupling
 # this split removes: a grammar token that reads the release moves on a patch release.
+# ``INTERFACE_GRAMMAR_IDENTITY`` is in the bare form only, and ``BARE_AUTHORITY_NAMES`` is what carries
+# it: owner decision G-1 gave the compatibility identity to the *bare* token ``oaif/<identity>``, so an
+# ``oaif.<kind>/<identity>`` qualified token composed from it would put a compatibility figure onto a
+# satellite record the compatibility grammar does not own. The gate splits the two shapes accordingly.
 AUTHORITY_NAMES = frozenset({"GRAMMAR_IDENTITY", "PROFILE_VERSION"})
+BARE_AUTHORITY_NAMES = AUTHORITY_NAMES | {"INTERFACE_GRAMMAR_IDENTITY"}
 # The release-category bindings, listed so a grammar site that reaches for one is a finding rather
 # than an unclassified name. ``__version__`` may appear in a module, but not inside an identity token.
 RELEASE_NAMES = frozenset({"__version__"})
@@ -87,7 +104,8 @@ IDENTITY_TREES = ("oaif", "schemas", "bindings", "examples", "governance")
 # derived from either authority or they would stop refusing anything. The census covers both
 # categories, so a probe is found whether it spells the release or the grammar.
 VERSION_LITERAL = re.compile("|".join(re.escape(value)
-                                      for value in sorted({AUTHORITY, GRAMMAR}, key=len, reverse=True)))
+                                      for value in sorted({AUTHORITY, GRAMMAR, INTERFACE},
+                                                           key=len, reverse=True)))
 VERSION_PROBES = {
     # Four malformed identities (a lookalike prefix, a hyphen, a wrong case, an empty kind) the
     # checker must refuse, so none of them may be composed from the identity it is refusing.
@@ -95,6 +113,10 @@ VERSION_PROBES = {
     # Two contract versions picked to DISAGREE with the fixture's own declared version. They are
     # arbitrary tokens, not the candidate: the example contract they refuse says 1.0.0.
     "test_interop_records.py": 2,
+    # The scratch tree in test_sync_refuses_historical_identifiers is built to HOLD a v3.0.0 and a
+    # v1.0.0 so the generator's refusal to rewrite them can be observed. Deriving either from an
+    # authority would make the fixture describe the candidate rather than history.
+    "test_version_authority.py": 2,
 }
 
 
@@ -141,7 +163,7 @@ NESTED_IDENTITY_SLOT = re.compile(r"(oaif(?:\.[a-z][a-z0-9-]*)*/)([0-9][0-9.]*|\
 # declared values, whether written bare, imported, or reached as an attribute of another module.
 AUTHORITY_READ = re.compile(
     r"^(?:[A-Za-z_][A-Za-z0-9_]*\.)?(GRAMMAR_IDENTITY|GRAMMAR_MAJOR|PROFILE_VERSION"
-    r"|__version__|AUTHORITY_VERSION)$")
+    r"|INTERFACE_GRAMMAR_IDENTITY|__version__|AUTHORITY_VERSION)$")
 
 
 def authority_bound_names(source):
@@ -419,20 +441,39 @@ class VersionAuthority(unittest.TestCase):
 
         A ``format`` value is what the checker accepts or refuses an artifact on, so it moves when the
         grammar moves and not when a release is announced.
+
+        Owner decision G-1 of 2026-12-23 added one permitted exception and closed it the same day:
+        ``interface.schema.json`` is a compatibility grammar, so its const carries
+        ``INTERFACE_GRAMMAR_IDENTITY`` rather than the normative figure. The exception is a declared
+        path-to-value pair in ``COMPATIBILITY_IDENTITY_SITES``, never a widened comparison, so a second
+        schema reaching for the compatibility token fails the same gate and the compatibility schema
+        reaching for any other value fails it too.
         """
         checked = 0
         for path in sorted(SCHEMA_DIR.glob("*.json")):
             with self.subTest(schema=path.name):
+                permitted = (GRAMMAR, GRAMMAR_MAJOR) + COMPATIBILITY_IDENTITY_SITES.get(path.name, ())
                 document = load(path)
                 constants = format_constants(document)
                 if constants:
                     checked += len(constants)
                 for value in constants:
                     version = value.rsplit("/", 1)[1]
-                    self.assertIn(version, (GRAMMAR, GRAMMAR_MAJOR), value)
+                    self.assertIn(version, permitted, value)
+                    if path.name not in COMPATIBILITY_IDENTITY_SITES:
+                        self.assertNotEqual(version, INTERFACE,
+                                            f"{path.name} carries the compatibility identity, which "
+                                            "owner decision G-1 confined to the interface grammar")
                 for value in identity_strings(document):
-                    self.assertIn(value.rsplit("/", 1)[1], (GRAMMAR, GRAMMAR_MAJOR), value)
+                    self.assertIn(value.rsplit("/", 1)[1], permitted, value)
         self.assertGreater(checked, 0, "no format constant found to gate")
+        # The exception is proven live: the compatibility schema really does carry the figure the
+        # normative ones may not, so the branch above is a distinction the tree exercises rather than
+        # an allowance written for a case that never arrives.
+        compat = format_constants(load(SCHEMA_DIR / "interface.schema.json"))
+        self.assertIn(INTERFACE, [value.rsplit("/", 1)[1] for value in compat])
+        others = [name for name in COMPATIBILITY_IDENTITY_SITES if name != "interface.schema.json"]
+        self.assertEqual(others, [], "a second compatibility site arrived without a recorded decision")
 
     def test_schema_profile_version_constraints_match_authority(self):
         """Profile category: a schema that pins profile_version pins it to the grammar, never a legacy value."""
@@ -537,9 +578,23 @@ class VersionAuthority(unittest.TestCase):
                             "category; an identity token reads the grammar identity",
                         )
                         self.assertFalse(
-                            names - AUTHORITY_NAMES,
-                            f"{value} is derived from {sorted(names)}, which the package "
-                            "does not declare as the grammar identity",
+                            coupled,
+                            f"{value} is composed from {sorted(coupled)}, which is the release "
+                            "category; an identity token reads the grammar identity",
+                        )
+                        # Owner decision G-1: the compatibility identity is claimed by the bare token
+                        # only. A qualified oaif.<kind>/ identity names a satellite record of the
+                        # normative grammar, so composing one from the compatibility figure would put
+                        # a historical label on a live surface.
+                        permitted = (BARE_AUTHORITY_NAMES if value.startswith("oaif/{")
+                                     else AUTHORITY_NAMES)
+                        self.assertFalse(
+                            names - permitted,
+                            f"{value} is derived from {sorted(names - permitted)}, which the package "
+                            "does not declare as the "
+                            + ("grammar identity a bare token may read"
+                               if value.startswith("oaif/{")
+                               else "normative grammar identity a qualified token may read"),
                         )
                     found += 1
         self.assertGreater(found, 0, "no emitted format identity found to gate")
@@ -820,6 +875,63 @@ class VersionAuthority(unittest.TestCase):
                                    "register.py": ["GRAMMAR_IDENTITY"],
                                    "wire.py": ["GRAMMAR_IDENTITY"]},
                          "the profile identity is bound from something other than the grammar identity")
+
+    def test_compatibility_identity_declared_once(self):
+        """Compatibility category: one module declares the historical identity and it moves with neither.
+
+        G-1's whole point is that two grammars now have two identities. A second declaration site, or a
+        derivation from either live authority, would put the compatibility token back under the release
+        or grammar checklist -- which is the coupling the split exists to remove. Both refusals are
+        proved against a written near-miss first, so an inert reader cannot be reported as a clean
+        census.
+        """
+        declarers = [
+            path.relative_to(ROOT).as_posix()
+            for path in sorted((ROOT / "oaif").glob("*.py"))
+            if re.search(r"(?m)^INTERFACE_GRAMMAR_IDENTITY\s*=", path.read_text(encoding="utf-8"))
+        ]
+        self.assertEqual(declarers, ["oaif/__init__.py"])
+        declared = module_bindings((ROOT / "oaif" / "__init__.py").read_text(encoding="utf-8"))
+        self.assertEqual(declared["INTERFACE_GRAMMAR_IDENTITY"], INTERFACE)
+        self.assertRegex(INTERFACE, r"^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$")
+        self.assertNotEqual(INTERFACE, GRAMMAR,
+                            "the compatibility identity equals the normative one, so G-1 did not land")
+        # The binding is written, not derived: a name on the right of the equals sign would move with
+        # the authority it reads, and this figure is a historical label on already-published bytes.
+        binding = [node for node in ast.parse((ROOT / "oaif" / "__init__.py").read_text(encoding="utf-8")).body
+                   if isinstance(node, ast.Assign)
+                   and any(getattr(t, "id", None) == "INTERFACE_GRAMMAR_IDENTITY" for t in node.targets)]
+        self.assertEqual(len(binding), 1)
+        self.assertIsInstance(binding[0].value, ast.Constant,
+                              "the compatibility identity is derived from a name, so a grammar or "
+                              "release bump moves it; G-1 fixed it as a historical figure")
+        # Controls: the reader sees a second declaration, and it sees a derivation.
+        second = 'GRAMMAR_IDENTITY = "9.9.9"\nINTERFACE_GRAMMAR_IDENTITY = "9.9.8"\n'
+        self.assertEqual(len(re.findall(r"(?m)^INTERFACE_GRAMMAR_IDENTITY\s*=", second)), 1,
+                         "the declaration reader is inert, so the census above is vacuous")
+        derived = 'INTERFACE_GRAMMAR_IDENTITY = GRAMMAR_IDENTITY.split(".")[0] + ".0.0"\n'
+        node = ast.parse(derived).body[0]
+        self.assertNotIsInstance(node.value, ast.Constant,
+                                "the derivation test cannot tell a written literal from a computed one")
+
+    def test_qualified_tokens_never_read_the_compatibility_identity(self):
+        """G-1 confined the compatibility figure to the bare ``oaif/`` token, and the census can see it.
+
+        ``test_emitted_format_literals_in_code_match_authority`` applies the same rule to the shipped
+        modules. This proves the rule can fail, because a permitted-name set that admits everything and a
+        set that admits the right things are indistinguishable without a planted violation.
+        """
+        qualified = 'FORMAT = f"oaif.sdk/{INTERFACE_GRAMMAR_IDENTITY}"\n'
+        bare = 'FORMAT = f"oaif/{INTERFACE_GRAMMAR_IDENTITY}"\n'
+        for source, label, expect_clean in ((qualified, "qualified", False), (bare, "bare", True)):
+            rows = identity_expressions(source)
+            self.assertEqual(len(rows), 1, f"the identity reader saw nothing in the {label} control")
+            value, _slot, form, names = rows[0]
+            self.assertEqual(form, "derived", f"the {label} control did not read as a derived identity")
+            permitted = BARE_AUTHORITY_NAMES if value.startswith("oaif/{") else AUTHORITY_NAMES
+            self.assertEqual(bool(names - permitted), not expect_clean,
+                             f"a {label} identity composed from the compatibility figure is not "
+                             "classified the way the gate classifies it")
 
     def test_grammar_drift_control_is_live(self):
         """Positive control for the split: a deliberate grammar change is still seen as drift.

@@ -102,8 +102,11 @@ disposition and SOVD attribution tranches landed, and again on 2026-12-22 when t
 gate landed: the candidate global catalog contains 120
 representative technology targets: 73 executable reference slices (15 wire, 8 restricted model,
 50 native API/ABI) and 47 planned/not-tested targets. 0 catalog entries are fully qualified and
-the completion gate stays BLOCKED. The consolidated suite in this tree is 1048 test methods
-(the figure stood at 1044 until 2026-12-23, when `tests/test_artifact_classes.py` gained four methods
+the completion gate stays BLOCKED. The consolidated suite in this tree is 1050 test methods
+(the figure stood at 1048 until 2026-12-23, when `tests/test_version_authority.py` gained two methods
+over the grammar-and-release identity split owner decision G-1 records -- one pinning the bare
+compatibility token to a single declaration site, one refusing any qualified `oaif.<kind>/` token that
+reads it; it stood at 1044 until 2026-12-23, when `tests/test_artifact_classes.py` gained four methods
 over the identity-token census recorded in `governance/authority-model.md` section 5; it stood at 1021
 until the same day, when `tests/test_contract_crosswalk.py` added twelve methods over the per-contract
 dialect4 mapping and `tests/test_review_census.py` added eleven over the published line-level census;
@@ -431,7 +434,7 @@ it settles.
 | [50437848213](https://github.com/zarc-labs/OAIF/actions/runs/50437848213) | `beff1eed362a4e069cb304caf077cb6dc6f8745f` | push to `pre-main` | completed, conclusion `success`; job log reports `Ran 207 tests in 65.208s`, `OK`, CPython 3.12.16, Node `v22.23.5` |
 | [50438604183](https://github.com/zarc-labs/OAIF/actions/runs/50438604183) | `91ee66a34aff93a8c37b2c6ec41d7387bf01b736` | push to `pre-main` | completed, conclusion `success`; job log reports `Ran 209 tests in 62.445s`, `OK`, CPython 3.12.16, Node `v22.23.5` |
 | [50439560122](https://github.com/zarc-labs/OAIF/actions/runs/50439560122) | `6e72b8bace246a6a2699219bb60d5803a1641aa8` | push to `pre-main` | completed, conclusion `success`; job log reports `Ran 210 tests in 79.541s`, `OK`, CPython 3.12.16, Node `v22.23.5` |
-| [50441309045](https://github.com/zarc-labs/OAIF/actions/runs/50441309045) | `7f8a8f6c1c0f5b8771669bcde989529844f79cf4` | push to `pre-main` | completed, conclusion `failure`; job log reports `Ran 211 tests in 81.232s`, `FAILED (failures=1)` with the single red `test_version_authority.VersionAuthority.test_slice_module_constants_are_derived_not_redeclared` at `tests/test_version_authority.py:198`; CPython 3.12.16, Node `v22.23.5`. The `main` push of this same revision, [run 50441543464](https://github.com/zarc-labs/OAIF/actions/runs/50441543464), is likewise `completed` with conclusion `failure` |
+| [50441309045](https://github.com/zarc-labs/OAIF/actions/runs/50441309045) | `7f8a8f6c1c0f5b8771669bcde989529844f79cf4` | push to `pre-main` | completed, conclusion `failure`; job log reports `Ran 211 tests in 81.232s`, `FAILED (failures=1)` with the single red `test_version_authority.VersionAuthority.test_slice_module_constants_are_derived_not_redeclared` at `tests/test_version_authority.py:220`; CPython 3.12.16, Node `v22.23.5`. The `main` push of this same revision, [run 50441543464](https://github.com/zarc-labs/OAIF/actions/runs/50441543464), is likewise `completed` with conclusion `failure` |
 | [50442324586](https://github.com/zarc-labs/OAIF/actions/runs/50442324586) | `f4a34d94a799dea20e4d61a3efeaa12932765b30` | pull request #230 (the derived-version repair) | completed, conclusion `success`; the job log reports `Ran 211 tests in 88.801s` followed by `OK`; CPython 3.12.16, Node `v22.23.5` |
 | [50443346924](https://github.com/zarc-labs/OAIF/actions/runs/50443346924) | `9010e0daac51e5dde79b184f0f91e932f5c32476` | push to `pre-main` (merge of #231) | completed, conclusion `success`; job log reports `Ran 211 tests in 97.346s`, `OK`, CPython 3.12.16, Node `v22.23.5` |
 | [50443649360](https://github.com/zarc-labs/OAIF/actions/runs/50443649360) | `9010e0daac51e5dde79b184f0f91e932f5c32476` | push to `main` (fast-forward promotion of the same revision) | completed, conclusion `success`; job log reports `Ran 211 tests in 72.541s`, `OK`, CPython 3.12.16, Node `v22.23.5` |

@@ -17,9 +17,13 @@ relationship:
   directory name follows the grammar identity. It is a claim about a path, and a release that renames
   the lane without moving the grammar makes this file the place the mismatch surfaces.
 * Every document in the lane carries the candidate revision in its ``revision`` and ``format``
-  segments, including ``REVISION`` below. The lane's own contracts are written in the *previous*
-  dialect -- ``manifest.json`` states ``contract_dialect: oaif/3.0.0`` -- and that value is a historical
-  fact about those files, not a version authority, so it is not composed here and no test derives it.
+  segments, including ``REVISION`` below. The lane's own contracts are written in the *interface*
+  dialect, and ``manifest.json`` names that dialect as its ``contract_dialect``. Until 2026-12-23 the
+  value there was only a historical fact about those files. Owner decision G-1
+  (``governance/owner-decisions-2026-12-23.md``) made it an identity: the interface grammar is a
+  compatibility grammar carrying ``oaif/3.0.0``, and the dialect record language is the sole claimant to
+  ``oaif/4.0.0``. ``COMPAT_FORMAT`` below is therefore composed from the third declared authority, and
+  the ``3.0.0`` figure that used to be written out in ``tests/test_layout.py`` reads it from here.
 
 This module is a fixture, not a test: its name is never collected, it defines no ``test_`` function,
 and ``tests/test_cli_surface.py`` resolves bare imports across ``tests/*.py``, so a portable cell
@@ -39,9 +43,13 @@ if str(ROOT) not in sys.path:
 
 import oaif
 
-# The one version read in this file. Every token below interpolates it, and no string here spells a
-# release number, which is what the second-authority census in tests/ is written to keep true.
+# The version authorities read in this file. Every token below interpolates one of them, and no string
+# here spells a release number, which is what the second-authority census in tests/ is written to keep
+# true. ``INTERFACE`` is the compatibility identity owner decision G-1 gave the interface grammar; it
+# reaches ``COMPAT_FORMAT`` and nothing else, because no qualified ``oaif.<kind>/`` token in this lane
+# speaks the compatibility grammar.
 GRAMMAR = oaif.GRAMMAR_IDENTITY
+INTERFACE = oaif.INTERFACE_GRAMMAR_IDENTITY
 
 # Paths inside the checkout, named for the release the lane demonstrates.
 COLLECTION_DIR = ROOT / f"collection-{GRAMMAR}"
@@ -51,6 +59,8 @@ CONTRACT_DIR = COLLECTION_DIR / "contracts"
 
 # Document identities, each composed from the authority rather than copied from a document.
 DIALECT_FORMAT = f"oaif/{GRAMMAR}"
+# The bare identity of the compatibility grammar, after owner decision G-1 split it off DIALECT_FORMAT.
+COMPAT_FORMAT = f"oaif/{INTERFACE}"
 COLLECTION_FORMAT = f"oaif.collection/{GRAMMAR}"
 COLLECTION_INDEX_FORMAT = f"oaif.collection-index/{GRAMMAR}"
 COLLECTION_TRACE_FORMAT = f"oaif.collection.trace/{GRAMMAR}"

@@ -17,7 +17,7 @@ if str(_LANE_ROOT) not in sys.path:
     # on the path; `python -m unittest tests.<module>` does not put it there and `discover` does.
     sys.path.insert(0, str(_LANE_ROOT))
 
-from collection_lane import DIALECT_DIR, DIALECT_FORMAT
+from collection_lane import COMPAT_FORMAT, DIALECT_DIR, DIALECT_FORMAT
 
 
 from oaif import __version__, artifacts, models
@@ -31,6 +31,12 @@ from oaif.contract import (MAX_BYTES, ROOT, InvalidContract, canonical, digest,
 from oaif.payload import pack, pin
 
 DIALECT_SCHEMA_PATH = (DIALECT_DIR / "schema.json").relative_to(ROOT).as_posix()
+INTERFACE_SCHEMA_PATH = "schemas/interface.schema.json"
+# The two shipped whole-document validators, one per bare grammar. The dialect validator is a module in
+# the collection tree rather than a `structural(document, "<name>.schema.json")` call site in `oaif/`,
+# which is why `wired_schemas()` alone cannot express grammar authority after owner decision G-1.
+DIALECT_VALIDATOR_PATH = (DIALECT_DIR / "check_contracts.py").relative_to(ROOT).as_posix()
+COMPATIBILITY_VALIDATOR_PATH = "oaif/contract.py"
 
 SCHEMA_DIR = ROOT / "schemas"
 SPEC_DIR = ROOT / "specification"
@@ -126,20 +132,36 @@ def object_nodes(node, trail):
 
 
 # --- the identity-token census ---------------------------------------------------------------
-# Owner fork F-4 is open on one observable fact: two documents in this tree pin the identity token
-# `oaif/4.0.0` in a `const`, and the record languages they define do not overlap. The dialect gate
-# `test_spec_named_dialects_have_a_schema_and_a_validator` below cannot see the rival claimant,
-# because its population is `schemas/*.schema.json` and the second declaration sits under
-# `collection-4.0.0/`. These helpers therefore walk the whole tree, so a third claim cannot arrive
-# outside the scope of any gate, and they report where a token is declared rather than what the
-# owner should decide about it.
+# Owner fork F-4 was open on one observable fact: two documents in this tree pinned the identity token
+# `oaif/4.0.0` in a `const`, and the record languages they define do not overlap. Owner decision G-1 of
+# 2026-12-23 (governance/owner-decisions-2026-12-23.md) answered it by splitting the tokens: the dialect
+# record language is the sole claimant to `oaif/4.0.0` and is normative, and the interface document
+# grammar carries `oaif/3.0.0` as a compatibility grammar. The census below therefore measures two
+# single-claimant sets rather than one contested pair, and it still reports where a token is declared
+# rather than what the reader should think about it.
+#
+# The dialect gate `test_spec_named_dialects_have_a_schema_and_a_validator` below cannot see the
+# compatibility schema's rival at all, because its population is `schemas/*.schema.json` and the
+# normative declaration sits under the collection tree. These helpers therefore walk the whole tree, so
+# a third claim cannot arrive outside the scope of any gate.
 IDENTITY_TOKEN_RX = re.compile(r"\Aoaif/[0-9]+\.[0-9]+\.[0-9]+\Z")
-# (path, json-pointer of the property carrying the const) -> token. A claimant outside this pair is
-# a new fork, not a spelling to absorb; and a pair member that disappears closes the fork, which this
-# record has to learn about instead of continuing to publish.
+# (path, json-pointer of the property carrying the const) -> token. A claimant outside a declared set is
+# a new fork, not a spelling to absorb; and a member that disappears reopens the question G-1 closed,
+# which this record has to learn about instead of continuing to publish.
 DECLARED_IDENTITY_CLAIMANTS = {
-    ("schemas/interface.schema.json", "/properties/format"): DIALECT_FORMAT,
     (DIALECT_SCHEMA_PATH, "/properties/format"): DIALECT_FORMAT,
+}
+DECLARED_COMPATIBILITY_CLAIMANTS = {
+    (INTERFACE_SCHEMA_PATH, "/properties/format"): COMPAT_FORMAT,
+}
+# The published grammar authority: for each bare format dialect, the schema that defines it, the
+# validator that applies it, and the standing owner decision G-1 gave it. This is now a declared fact a
+# reader can consult instead of inferring from which directory a file sits in, and
+# `test_spec_named_dialects_have_a_schema_and_a_validator` refuses a row whose schema or validator is
+# absent, renamed, or pointing at the other grammar's token.
+GRAMMAR_AUTHORITY = {
+    DIALECT_FORMAT: (DIALECT_SCHEMA_PATH, DIALECT_VALIDATOR_PATH, "normative"),
+    COMPAT_FORMAT: (INTERFACE_SCHEMA_PATH, COMPATIBILITY_VALIDATOR_PATH, "compatibility"),
 }
 
 
@@ -179,14 +201,28 @@ def identity_claimants(documents):
     return found
 
 
-# The token fork F-4 is open on, spelled as the register spells it in its `basis` prose.
-IDENTITY_TOKEN_TEXT = DIALECT_FORMAT
+# The citation that makes a register row's grammar standing traceable to the decision that set it.
+# G-1 replaced F-4's suspension language, so this is what a row has to carry to be credited with a
+# grammar label at all.
+DECISION_CITATION = "G-1"
 
 
-def register_suspensions(rows):
-    """Paths whose `normative-status.json` basis text suspends them over the identity token."""
-    return sorted(path for path, row in rows.items()
-                  if "uspen" in row["basis"].lower() and IDENTITY_TOKEN_TEXT in row["basis"])
+def register_labelled(rows, citation=DECISION_CITATION):
+    """{path: bare tokens quoted in the row's basis} for rows that cite the labelling decision.
+
+    The predicate is deliberately narrow: a basis that merely names a token is not a standing, and a row
+    that asserts a standing without citing the decision is indistinguishable from a hand-edit to a derived
+    file. `test_identity_claimants_are_the_rows_the_register_labels` plants both decoys.
+    """
+    found = {}
+    for path, row in rows.items():
+        if citation not in row["basis"]:
+            continue
+        quoted = [token for token in (DIALECT_FORMAT, COMPAT_FORMAT)
+                  if f'"{token}"' in row["basis"]]
+        if quoted:
+            found[path] = quoted
+    return found
 
 
 # --- the published-schema lint -------------------------------------------------------------
@@ -442,16 +478,52 @@ class ArtifactClassChecks(unittest.TestCase):
         self.assertRaises(InvalidContract, validate_review_payload, oversized)
 
     def test_spec_named_dialects_have_a_schema_and_a_validator(self):
+        """(A04) Every bare grammar the specification names has exactly one schema and one validator.
+
+        Before owner decision G-1 the population of this gate was `schemas/*.schema.json`, and the other
+        claimant to the contested token lived outside it -- which is precisely how two documents came to
+        declare one identity while no single check ever saw the pair. The gate therefore walks
+        `GRAMMAR_AUTHORITY`, the declared table, and refuses in both directions: a dialect the
+        specification names that no row owns, and a row whose schema or validator is absent, renamed, or
+        declares the other grammar's token. `wired_schemas()` still governs the published schema tree,
+        because a schema under `schemas/` that the shipped checker stops applying is a different defect
+        from a grammar with no published authority.
+        """
         pairs = schema_dialects()
         declared = dict(pairs)
         self.assertEqual(len(pairs), len(declared), "two schemas declare one format dialect")
         unwired = sorted(set(declared.values()) - wired_schemas())
         self.assertEqual(unwired, [], "a structural schema is not applied by the checker")
-        missing = sorted(spec_dialects() - declared.keys())
-        self.assertEqual(missing, [],
-                         "specification names a format dialect with no structural schema")
+        bare = {token for token in spec_dialects() if IDENTITY_TOKEN_RX.match(token)}
+        self.assertEqual(sorted(bare - set(GRAMMAR_AUTHORITY)), [],
+                         "specification names a bare format dialect that no grammar authority row owns")
+        self.assertEqual(sorted(set(GRAMMAR_AUTHORITY) - bare), [],
+                         "the grammar authority table owns a dialect that no specification text names, so "
+                         "the published standard and the table have drifted apart")
+        rows = json.loads((ROOT / "governance" / "normative-status.json")
+                          .read_text(encoding="utf-8"))["rows"]
+        for token, (schema, validator, standing) in sorted(GRAMMAR_AUTHORITY.items()):
+            with self.subTest(grammar=token):
+                self.assertTrue((ROOT / schema).is_file(),
+                                f"{token} is owned by {schema}, which is not in the tree")
+                self.assertTrue((ROOT / validator).is_file(),
+                                f"{token}'s validator {validator} is not in the tree")
+                const = json.loads((ROOT / schema).read_text(encoding="utf-8"))[ \
+                    "properties"]["format"]["const"]
+                self.assertEqual(const, token,
+                                 f"{schema} is the authority row for {token} but declares {const!r}")
+                self.assertIn(Path(schema).name, (ROOT / validator).read_text(encoding="utf-8"),
+                              f"{validator} never names {schema}, so the table claims a validator that "
+                              "does not load this grammar")
+                self.assertEqual(rows[schema]["status"], standing,
+                                 f"the register classifies {schema} {rows[schema]['status']!r} while the "
+                                 f"authority table gives it standing {standing!r}")
         self.assertEqual(declared[REVIEW_VALUE_FORMAT], REVIEW_VALUE_SCHEMA)
         self.assertEqual(declared[REVIEW_PAYLOAD_FORMAT], REVIEW_PAYLOAD_SCHEMA)
+        # Non-vacuity: the loop above would silently pass on an empty table, and the table is the only
+        # place the normative grammar's validator is recorded anywhere in this suite.
+        self.assertEqual(len(GRAMMAR_AUTHORITY), 2,
+                         "the grammar authority table lost a row, so the checks above measured nothing")
 
     def test_committed_schemas_are_documented_in_the_inventory(self):
         text = (SCHEMA_DIR / "README.md").read_text(encoding="utf-8")
@@ -460,18 +532,30 @@ class ArtifactClassChecks(unittest.TestCase):
                 self.assertIn(path.name, text)
 
     def test_identity_token_has_exactly_the_declared_claimants(self):
-        """(A04) The identity-`const` census equals the pair owner fork F-4 is open on.
+        """(A04) The identity-`const` census is the two single-claimant sets owner decision G-1 recorded.
 
         This gate measures, it does not decide: it refuses a third claimant, refuses a declared claim
-        moving to another pointer, and refuses one of the pair vanishing without the record changing.
+        moving to another pointer, and refuses either claim vanishing without the register and
+        `grammar/DECISION.md` changing. The non-vacuity control is per token rather than per census, which
+        is what G-1 made the invariant: `oaif/4.0.0` and `oaif/3.0.0` each have exactly one claimant, so a
+        walker that found nothing could no longer satisfy the equality by losing one side of a pair.
         """
         found = identity_claimants(tree_json_documents())
-        self.assertEqual(found, dict(DECLARED_IDENTITY_CLAIMANTS),
+        self.assertEqual(found, {**DECLARED_IDENTITY_CLAIMANTS, **DECLARED_COMPATIBILITY_CLAIMANTS},
                          "the identity-token declarations are no longer the pair recorded in "
-                         "governance/authority-model.md section 5; correct that record and fork F-4 "
-                         "from the measurement, rather than this expectation from the record")
-        self.assertEqual(len(found), 2,
-                         "the census found nothing, so the equality above would be vacuous")
+                         "governance/authority-model.md section 5 and grammar/DECISION.md; correct those "
+                         "records from the measurement, rather than this expectation from the records")
+        claimants = {}
+        for (path, _pointer), token in found.items():
+            claimants.setdefault(token, []).append(path)
+        self.assertEqual(sorted(claimants), sorted({DIALECT_FORMAT, COMPAT_FORMAT}),
+                         "the bare-token census found a token outside the two G-1 declares")
+        for token, paths in sorted(claimants.items()):
+            with self.subTest(token=token):
+                self.assertEqual(len(paths), 1,
+                                 f"{token} has {len(paths)} claimants ({paths}); owner decision G-1 split "
+                                 "the bare tokens precisely so that each has one, and a second claimant "
+                                 "reopens fork F-4 rather than extending this gate")
 
     def test_identity_census_sees_a_claim_it_has_never_been_given(self):
         """Non-vacuity: the walker finds nested and list-carried claims and ignores near-misses.
@@ -493,64 +577,98 @@ class ArtifactClassChecks(unittest.TestCase):
                           ("b.schema.json",
                            "/$defs/x/properties/entries/1/properties/profile"): "oaif/9.9.8"})
 
-    def test_identity_claimants_are_the_rows_the_register_suspends(self):
-        """The tree's claimant set and the register's suspended set are the same two paths.
+    def test_identity_claimants_are_the_rows_the_register_labels(self):
+        """The tree's claimant set and the register's labelled rows are the same two paths, token by token.
 
-        This is the third assertion `governance/authority-model.md` recorded as
-        `CHECK_NOT_IMPLEMENTED`: fork F-4 suspends both claimants, and the register is the artifact a
-        downstream reader consults, so the two may not drift apart in either direction. A claimant
-        whose row stopped recording the suspension, and a suspended row whose document stopped
-        declaring the token, are both defects this gate reports.
+        This is the third assertion `governance/authority-model.md` recorded as `CHECK_NOT_IMPLEMENTED`.
+        Fork F-4 asked it to catch a *suspension*; owner decision G-1 of 2026-12-23 named a winner, so what
+        it must now catch is a *label* drifting from the declaration -- the same coupling, inverted. A
+        document that declares a bare token the register does not credit it with, and a register row that
+        asserts a standing for a document that no longer declares the token, are both defects this reports.
         """
         rows = json.loads((ROOT / "governance" / "normative-status.json")
                           .read_text(encoding="utf-8"))["rows"]
-        claimants = sorted(path for path, _ in identity_claimants(tree_json_documents()))
-        suspended = register_suspensions(rows)
-        self.assertEqual(suspended, claimants,
-                         "the documents the register suspends for the identity token are no longer "
-                         "the documents that declare it")
-        self.assertEqual(suspended, sorted(path for path, _ in DECLARED_IDENTITY_CLAIMANTS),
-                         "the suspended pair moved, so fork F-4's record needs the measurement")
-        for path in suspended:
-            self.assertEqual(rows[path]["status"], "normative",
-                             f"{path} is suspended as a normative authority but is no longer "
-                             "classified normative")
-        self.assertEqual(
-            register_suspensions({"a.json": {"status": "normative",
-                                             "basis": f'declares const "{DIALECT_FORMAT}" and is the winner'},
-                                  "b.json": {"status": "normative",
-                                             "basis": f"SUSPENDED for the '{DIALECT_FORMAT}' token"}}),
-            ["b.json"], "the predicate credits a row that never says it is suspended")
+        claimants = {}
+        for (path, _pointer), token in identity_claimants(tree_json_documents()).items():
+            claimants[path] = token
+        labelled = register_labelled(rows)
+        self.assertEqual(sorted(labelled), sorted(claimants),
+                         "the documents whose register rows cite owner decision G-1 for a bare identity "
+                         "token are no longer the documents that declare one")
+        self.assertEqual(len(labelled), 2,
+                         "the predicate credited neither row, so the assertions below would be vacuous")
+        for path, token in sorted(claimants.items()):
+            with self.subTest(path=path):
+                self.assertIn(token, labelled[path],
+                              f"{path} declares {token} but its register basis quotes only the other bare "
+                              "token, so the row labels the wrong grammar")
+                self.assertEqual(rows[path]["status"], GRAMMAR_AUTHORITY[token][2],
+                                 f"{path} is the sole claimant to {token}, so its register status must be "
+                                 f"{GRAMMAR_AUTHORITY[token][2]!r}, not {rows[path]['status']!r}")
+        # A basis that names the token but never cites the decision is a hand-edit to a derived record, and
+        # a basis that cites the decision for the wrong grammar class is the same row inverted. Both decoys
+        # must be caught: the first by the predicate, the second by the status test above. The third decoy
+        # proves the predicate reports WHICH token it saw rather than only that one appeared, which is what
+        # makes the assertIn limb above load-bearing.
+        decoys = {
+            "uncited.json": {"status": "normative",
+                             "basis": f'declares const "{DIALECT_FORMAT}" at :7 and wins'},
+            "cited.json": {"status": "normative",
+                           "basis": f'owner decision G-1: the sole claimant to "{DIALECT_FORMAT}"'},
+            "wrong-token.json": {"status": "normative",
+                                 "basis": f'owner decision G-1: the interface grammar, see "{DIALECT_FORMAT}"'},
+        }
+        self.assertEqual(sorted(register_labelled(decoys)), ["cited.json", "wrong-token.json"],
+                         "the predicate credits a basis that never cites the owner decision, or refuses "
+                         "one that does")
+        self.assertEqual(register_labelled(decoys)["wrong-token.json"], [DIALECT_FORMAT],
+                         "the predicate collapses which token a basis quotes into whether one did, so a "
+                         "row labelling the wrong grammar would pass the assertion above")
 
     def test_the_two_identity_claimants_admit_no_common_record(self):
-        """The fork is a real collision: no record conforms to both `oaif/4.0.0` grammars.
+        """The split is real: no record conforms to both grammars, so one token had to be given up.
 
-        Each root closes itself with `additionalProperties: false` while requiring members the other
-        never declares, so a conformant record of one dialect is refused by the other on the
-        unknown-member rule alone. Both premises are read from the committed documents, then each
-        direction is observed through the validator instead of inferred from this paragraph.
+        Owner decision G-1 rests on this being a genuine collision rather than a spelling, and this gate is
+        what keeps the decision honest: if the two languages ever grew a common record, the split would be a
+        label with no referent. Each root closes itself with `additionalProperties: false` while requiring
+        members the other never declares, so a conformant record of one dialect is refused by the other on
+        the unknown-member rule alone. Both premises are read from the committed documents, then each
+        direction is observed through the validator instead of inferred from this paragraph -- and each
+        probe carries the grammar's OWN token, so the only thing it can trip on is the borrowed member.
         """
         interface = read_local_schema("interface.schema.json")
         dialect4 = json.loads((DIALECT_DIR / "schema.json").read_text(encoding="utf-8"))
+        self.assertEqual(interface["properties"]["format"]["const"], COMPAT_FORMAT,
+                         "the compatibility grammar no longer carries the token G-1 split onto it, so the "
+                         "probes below judge a different pair of documents than this gate describes")
         for name, doc in (("interface", interface), ("dialect4", dialect4)):
             self.assertIs(doc["additionalProperties"], False,
-                          f"{name} no longer closes its root, so the collision below may have closed")
+                          f"{name} no longer closes its root, so the collision G-1 resolved may have closed")
         shared = set(interface["required"]) & set(dialect4["required"])
         self.assertEqual(shared, {"format"},
                          "the two required sets now agree on more than the token field itself, which "
-                         "changes the question owner fork F-4 has to answer")
+                         "changes what owner decision G-1 had to split")
         self.assertIn("identity", sorted(set(dialect4["required"]) - set(interface["properties"])),
                       "dialect 4 no longer requires a member the interface schema cannot carry")
         self.assertIn("id", sorted(set(interface["required"]) - set(dialect4["properties"])),
                       "the interface schema no longer requires a member dialect 4 cannot carry")
-        for schema, member in ((interface, "identity"), (dialect4, "id")):
+        for schema, token, member in ((interface, COMPAT_FORMAT, "identity"),
+                                      (dialect4, DIALECT_FORMAT, "id")):
             errors = Draft202012Validator(schema, registry=schema_registry()).iter_errors(
-                {"format": DIALECT_FORMAT, member: {}})
+                {"format": token, member: {}})
             self.assertTrue(any(error.validator == "additionalProperties"
                                 and member in str(error.message) for error in errors),
                             f"{schema.get('title')}: a record carrying the other grammar's "
                             f"{member!r} is refused for some other reason, so this gate no longer "
                             "shows the two grammars being mutually exclusive")
+        # The reverse direction is the half a reader actually hits: a document cannot claim both bare
+        # tokens, so nothing can be filed under both grammar authorities at once.
+        both = {"format": DIALECT_FORMAT, "id": {}, "identity": {}, "version": "1", "revision": "1",
+                "description": "d", "purpose": "p", "members": [], "interactions": [], "types": {}}
+        for schema, token in ((interface, COMPAT_FORMAT), (dialect4, DIALECT_FORMAT)):
+            self.assertFalse(accepts(schema, both),
+                             f"a record claiming both bare tokens conforms to {schema.get('title')}, so the "
+                             "two grammars are not the disjoint languages owner decision G-1 records")
 
     def test_ac_structural_call_sites_use_schema_name_literals(self):
         # Which schema each review intake applies is measured by running it, never by searching the

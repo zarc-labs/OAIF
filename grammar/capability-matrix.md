@@ -42,9 +42,9 @@ included in the re-measurement because the schema field is plural).
 
 | # | Dialect-3 capability | Where declared | Corpus use | Status | Basis / successor |
 | --- | --- | --- | --- | --- | --- |
-| D3-01 | Contract identity token (`id`, ≥3 dot-segments, ≤240) | `schemas/interface.schema.json:1458-1465` | 25/25 | `preserved` | Same value under D4 key `identity`; D4 widens to ≥2 segments (ebnf N1) |
+| D3-01 | Contract identity token (`id`, ≥3 dot-segments, ≤240) | `schemas/interface.schema.json:1461-1468` | 25/25 | `preserved` | Same value under D4 key `identity`; D4 widens to ≥2 segments (ebnf N1) |
 | D3-02 | Content version token (`version`, 9-digit components, ≤32) | `:1466-1472` | 25/25 | `preserved` | D4 `revision`; D4 drops both digit cap and length bound (ebnf N2) |
-| D3-03 | Grammar/format selector (`format`) | `:1457-1459` const `oaif/4.0.0` | 0/25 match | `narrowed-with-rationale` | The const no longer admits the corpus it governs: 25/25 contracts carry `oaif/3.0.0`. See `identity-token-model.md`; resolution is owner-gated |
+| D3-03 | Grammar/format selector (`format`) | `:1457-1459` const `oaif/4.0.0` | 0/25 match | `narrowed-with-rationale` | The const did not admit the corpus it governs: 25/25 contracts carry `oaif/3.0.0`. See `identity-token-model.md`. **Closed 2026-12-23 by owner decision G-1:** the const now reads `oaif/3.0.0`, the grammar is labelled `compatibility`, and `oaif/4.0.0` belongs to dialect 4 alone |
 | D3-04 | Purpose prose (`description`, ≤4096) | `:1473+` | 25/25 root, 410/410 member | `preserved` | Renamed `purpose`; D4 requires non-blank, D3 requires length ≥1 |
 | D3-05 | Member inventory (`members`, 1..128) | `:1490-1497` | 25/25, 410 total | `preserved` | Renamed `interactions`; the 128 ceiling is D3-only (D4 has `minProperties: 1` and no max) |
 | D3-06 | Named type inventory (`types`, 0..128) | `:1480-1486` | 25/25, 869 total | `preserved` | Key and name unchanged; D4 has no property-count ceiling |
@@ -109,7 +109,7 @@ included in the re-measurement because the schema field is plural).
 | D4-16 | Generated Python, ECMAScript and Rust SDK artifacts | `sdk.py`, `bindings.py`; `README.md:15` | 3 emitters | `externally-owned` | Owner: the SDK target layer -- 13 `sdk/*/manifest.json` records plus lane W2-F's platform register. `README.md:15` is explicit that none implements network transport and that Python/Rust need the semantic checker while JS checks values alone |
 | D4-17 | Portable value corpus: 820 cases over the 25 projections | `check_contracts.py:37` | 820 | `preserved` | Census asserted `(members, cases, study_cases) == (410, 820, 34)`; printed total 820+34+64 = **918** |
 | D4-18 | Offline study contract value corpus: 34 cases | `conformance-corpus.jsonl`, `check_contracts.py:34-36` | 34 | `preserved` | Byte-identity to the regenerated corpus is asserted at `:35` |
-| D4-19 | Engineering identifier corpus: 64 cases (26 syntax refusals, 6 duplicate refusals) | `engineering-conformance-corpus.jsonl`, `check_contracts.py:38-44` | 64 | `preserved` | Replayed through the generated ECMAScript module by `tests/test_engineering.py` |
+| D4-19 | Engineering identifier corpus: 64 cases (26 syntax refusals, 6 duplicate refusals) | `engineering-conformance-corpus.jsonl`, `check_contracts.py:38-44` | 64 | `preserved` | Replayed through the generated ECMAScript module by tests/test_engineering.py -- unspanned 2026-12-23 under the published-surface rule; the module is cited as a path from governance/verification.md and stays readable there |
 | D4-20 | `engineering-document-mapping.json`: 297 field paths with per-field dispositions | `README.md:28` | 297 | `externally-owned` | Owner: the source repositories it measures -- ZARC and ZARC-Studio schemas, pinned by Git blob SHA. Regeneration needs checkouts that are outside this repository, and `README.md:30` says the lane "is not portable" |
 | D4-21 | `collection-index.json` closed inventory of 25 projections | `check_contracts.py:13-20` | 25 | `preserved` | Two-way set equality on both count and path set |
 | D4-22 | Independent semantic checker (`Contract`) separate from the schema | `model.py:231+` | all 25 + 2 | `preserved` | This is the counterpart to D3's `oaif/contract.py`; both are live and neither is derived from the other |
@@ -123,7 +123,7 @@ included in the re-measurement because the schema field is plural).
 | --- | --- | --- | --- |
 | X-01 | The `property ↔ event` pairing by `_event` name suffix | `narrowed-with-rationale` | It survives D3→D4 -- the projector only ever emits `observation`/`notification` for the two kinds, and `project.py:43-59` carries names unchanged -- but no production or schema rule stated it. Measured bijection: 205/205 event names strip `_event` to a declared property. `ebnf.txt` §6.3 promotes it from convention to production, which is a narrowing of *silence*, of the data |
 | X-02 | Read-only observability boundary ("without actuation or physical authority") | `preserved` | Stated in prose in every member description and *enforced* at `project.py:48`. §4 below explains why the enforcement point matters more than the field name |
-| X-03 | One authoritative grammar notation | `not-yet-migrated` | `grammar/ebnf.txt` is the first notation; §0.2 of that file declines to name a winner because F-4 is open |
+| X-03 | One authoritative grammar notation | `not-yet-migrated` | `grammar/ebnf.txt` is the first notation; §0.2 declined to name a winner while F-4 was open. G-1 named one on 2026-12-23, so the row stays open for a different reason now: the notation is still incomplete and still self-declared non-authoritative, which is a WP-06 task, not a fork |
 | X-04 | Dialect-4 grammar executed by CI on this branch | `not-yet-migrated` | Consolidated CI discovers every method the suite defines (1,011 `def test_` over 75 `tests/test_*.py` modules at `446e1dd`, 2026-12-23): owner decision F-6 folded the collection's five unittest suites into tests/, so the dialect-4 grammar tests named in those suites now run in the required verdict. Only the 14 `source_study` fixtures remain collection-side, run by `collection-4.0.0/run_checks.py` under `.github/workflows/verify-collection-4.yml`, scoped to the `4.0.0` branch. The figure this cell carried -- 949 of 1,011 with 62 collection methods unreachable -- was true before F-6 and is recorded as superseded here. A restructure can break D4 and stay green |
 | X-05 | Capability census as a preservation obligation | `externally-owned` | Owner: `governance/capability-matrix.json` (35 `CAP-*` ids over 8 domains, authored, not generated -- `tests/test_evidence_classes.py:167` admits there is no writer) with its gate in `tests/test_capability_matrix.py`. All 35 carry `status: null`, and this lane preserves that behaviour rather than filling it in |
 
@@ -200,3 +200,70 @@ text for an existing `OAIF2-*` row:
 D3-12 (`access`), D3-16 (outcome), D3-24 (profiles), D3-25 (extensions), D4-06 (state machine) and
 X-01 (the pairing convention) are the six rows where the status token is doing work that a decision
 should be doing. They are the content of `DECISION.md` and none of them is this lane's to close.
+
+## 7. Dated adjudication after owner decision G-1 (2026-12-23)
+
+Row G-1 of `governance/owner-decisions-2026-12-23.md` makes the interface grammar a compatibility
+representation and closes with an obligation: "the 7 capabilities the interface grammar carries and dialect 4
+does not must each get a declared carrier or a documented successor in `grammar/capability-matrix.md`". This
+section discharges it, states the count's derivation, and names the two items the count does not cover.
+
+**The derivation, so the number is checkable.** Enumerate the normative grammar's key space and ask which
+D3 constructs have no counterpart under any name. Key enumeration over
+`collection-4.0.0/dialect4/schema.json` -- `"([a-z_]+)":` over the file's bytes -- finds none of `stream`,
+`outcome`, `facet`, `profile`, `extension`, `tensor`, `external`, `artifact`, `effect`, `timing`, `delivery`,
+`adaptation`, `distribution` or `compute`; its root properties are `format, identity, interactions, purpose,
+revision, types`. Grouped by capability rather than by schema branch, that is seven:
+
+| # | Capability the compatibility grammar holds | Rows | Disposition | Carrier, successor, or stated loss |
+| --- | --- | --- | --- | --- |
+| 1 | `kind: stream` -- an open notification sequence | D3-11 | documented successor refused | D4 `sample_series` is a bounded finite series; §1 already records that they are not the same capability, and `project.py:58` refuses `stream` rather than mapping it. No carrier. The grammar-level statement is `grammar/ebnf.txt` D3 branch 5, tagged as the compatibility dialect |
+| 2 | `$defs/outcome` -- the 12-value error vocabulary | D3-16 | stated loss | No D4 field and no branch carries it. `grammar/contract-manifest.schema.json` `$defs/lossRecord` (`construct`, `declared_by`, `target`, `disposition`, `disclosed_loss`) is the machine-readable form in which a manifest declares the loss; the structural fact S1 in row D3-16 is the disclosure text |
+| 3 | The `facets` grammar -- timing, delivery, distribution, adaptation, compute, state | D3-18 to D3-23, and D3-14 `effect`, whose own basis says its purpose is to trigger these obligations | split: one partial successor, five carried outside the grammar | Partial successor only for delivery: D4 `sample_series.overflow` (row D3-19). The rest are `externally-owned`: compute and distribution to the platform/binding layer (`bindings/catalog.json`, lane W2-F), state pinning to `schemas/profiles.json`, timing and adaptation to the specialist lanes §6 names. `project.py:9` refuses the key, so nothing is silently dropped on the projection path |
+| 4 | `profiles` -- the 19-value deployment vocabulary | D3-24 | declared carrier outside the grammar | `schemas/profiles.json` (normative in `governance/normative-status.json`) with `conformance/profiles.md` as its reading, and all 13 `sdk/*/manifest.json` records carrying `profiles` under `not_expressed` with a stated reason |
+| 5 | `extensions` / `required_extensions` namespaces | D3-25 | declared carrier outside the grammar | `oaif/extensions.py` plus `extensions/register.json`, governed by the extension lane; the projector refuses the key at `project.py:9` |
+| 6 | `external` type with `$defs/artifactRef` (uri, version, sha256) | D3-28 | carrier, and a named residual | `grammar/contract-manifest.schema.json` `$defs/externalReference` requires `id`, `kind`, `authority`, `locator`, `source_status` and carries `version` -- so an external artifact can be named with authority and revision outside the contract grammar, which is what WP-08 asked for. **The digest half is not carried**: `externalReference` declares no sha256 property, and the manifest's own `manifest_sha256` covers the manifest, not each reference. That residue stays open |
+| 7 | `tensor` with the `layout: opaque` refusal | D3-29 | stated loss | No D4 form. The refusal in `oaif/contract.py` is a compatibility-path rule, and the binding pins that a tensor would carry live in `bindings/catalog.json`, whose 120 entries are labelled by state in the technology-representation register rather than by a grammar field |
+
+**Two items the seven do not cover, and which the count must not be allowed to bury.** Rows D3-39 (the
+1 MiB / depth-48 / 50,000-node input census) and D3-05/D3-06 (the 1..128 inventory ceilings) are not
+grammar capabilities -- they are read-path bounds -- and they are the only two in §1 whose corpus use is
+nonzero, because they apply to every read rather than to a key. Making dialect 4 normative moves the hot
+path to `collection-4.0.0/dialect4/model.py:61-68`, whose `read_json` refuses duplicate keys and bounds
+neither bytes, depth, nor node count. `grammar/DECISION.md` §2 prices this as the security-relevant loss of
+Option P4 and states that no gate would notice. G-1 does not answer it, and this file does not close it: it
+is recorded here as an open obligation whose owner is the release lane, because a byte bound added to the
+normative checker is a change to a checker, not to a register, and it needs its own acceptance evidence.
+
+**What this section changed above, and what it did not.** Row D3-03's "resolution is owner-gated" is now
+dated and closed, and X-03's premise that F-4 is open is corrected in place. No status token in §1 or §2 was
+reassigned by this section: the seven dispositions above are the adjudication of rows that already carried
+`not-yet-migrated`, `superseded-with-successor` or `externally-owned`, stated as a decision record rather
+than as a per-row rewrite, so the measured baseline of 2026-12-22 stays readable. Total row count is
+unchanged at 44 + 25 + 5, 0 blanks.
+
+**Three "sevens", and the limits of the derivation above (added 2026-12-23).** The number in this section
+means one thing only. `grammar/DECISION.md` section 2 Option P3 carries a *different* seven -- the 7 D4-only
+capabilities that become inexpressible if dialect 3 were made normative, the opposite direction, and both
+counts are correct because they count opposite populations. Option P4's row then labels the D3-only loss "6
+capability groups" over an enumeration of eleven items; that row is a pre-decision forecast and is left
+unrewritten here, but it is not the count G-1's obligation refers to, and no reader should reconcile 6, 7
+and 11 by arithmetic.
+
+**What a key-absence derivation cannot see.** The enumeration above asks which D3 *keys* have no D4
+counterpart, so three real losses are outside it by construction, and all three were re-measured
+2026-12-23 rather than inferred:
+
+1. **Value-set narrowing is not a missing key.** D3 `base` enumerates 14 values in
+   `schemas/interface.schema.json`; D4 `representation` enumerates 5 in `dialect4/schema.json`
+   (`int32, int64, rational, uint32, uint64`). `dialect4/model.py:15` `PRIMITIVES` holds 6 -- it also names
+   `bool` -- and `model.py:282` admits `PRIMITIVES - {"bool"}`, which is why the schema and the checker agree
+   at 5. `project.py:23` forwards `src["base"]` verbatim, so a scalar at `float32` projects cleanly and is
+   refused only on validation: the narrowing is enforced by the D4 checker, not by the mapping, and no key
+   census can see it. `grammar/identity-token-model.md` section 3.3 states the corrected figures.
+2. **Member-level `unit`/`range` are refused, not dropped.** `project.py:46` admits only
+   `kind, type, access` on a property and `:50` only `kind, type` on an event, so such a member fails the
+   projection with an unknown-key refusal. A table that lists them as "no target key" understates the
+   mechanism; the same row in `identity-token-model.md` section 3.2 now names it.
+3. **The two read-path bounds already named above** are excluded from the seven by the same rule, which is
+   why this section states them separately rather than letting "seven" read as the total exposure.

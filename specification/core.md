@@ -2,11 +2,11 @@
 
 ## 1. Scope and language
 
-The terms MUST, MUST NOT, SHOULD, MAY express proposed obligations in the RFC 2119 / RFC 8174 sense, subject to normative approval. The authoritative candidate structure is `schemas/interface.schema.json`, with semantics in this document and the profiles document; the reference checker is not a substitute for the specification. Any contradiction blocks admission until resolved.
+The terms MUST, MUST NOT, SHOULD, MAY express proposed obligations in the RFC 2119 / RFC 8174 sense, subject to normative approval. One normative record grammar governs a 4.0.0 record: `collection-4.0.0/dialect4/schema.json`, which declares the identity `oaif/4.0.0`. This document's section 1 table and `schemas/interface.schema.json` together describe the interface document grammar, which carries the compatibility identity `oaif/3.0.0` and the standing `compatibility`; it is the shape the existing declarations conform to and not the grammar a new author targets. Owner decision G-1 of 2026-12-23 (`governance/owner-decisions-2026-12-23.md`) made that split, `governance/authority-model.md` §2.5 defines the standing and §5.3 records the fork it closed, and the supported mapping between the two languages is the limited field projection in `governance/relocation/dialect4-contract-crosswalk.md`. Before that decision this paragraph named `schemas/interface.schema.json` as the authoritative candidate structure while a second schema declared the same identity token for a disjoint language, and no text named a winner; the semantics of the fields below remain in this document and the profiles document, the reference checker is not a substitute for the specification, and any contradiction blocks admission until resolved.
 
 | Field | Meaning |
 | --- | --- |
-| format | Exactly oaif/4.0.0, identifies schema dialect |
+| format | Exactly oaif/3.0.0, the interface document grammar's own identity; it identifies the schema dialect, not the release, and a 4.0.0 record is written in `oaif/4.0.0` under the normative grammar named above |
 | id | Globally scoped reverse-domain-style identifier, lower-case segments separated by dots; choose namespace you control; underscores allowed after segment start |
 | version | Contract version, independent of format version; three nonnegative decimal components, no leading zeros |
 | description | Human-readable purpose |

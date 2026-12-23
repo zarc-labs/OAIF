@@ -137,7 +137,7 @@ and which become declared gaps:
 | Survives, portable and provider-free | Count | Where |
 | --- | --- | --- |
 | Contract value cases | **918** (410 members, 820 + 34 study + 64 engineering) | `collection-4.0.0/dialect4/check_contracts.py:37`; printed line reproduced by `python collection-4.0.0/dialect4/check_contracts.py` |
-| Indexed normative declarations | 25 | `collection-4.0.0/dialect4/collection-index.json` |
+| Indexed normative declarations | 25 | collection-4.0.0/dialect4/collection-index.json (machine twin of the directory beside it; unspanned 2026-12-23 under the published-surface rule) |
 | TCK activities / fixture files | 20 / 48 | tck/cases/, `tck/fixtures/` |
 | Conformance vectors | 35 | conformance/vectors/ |
 | Cross-language byte agreement without a vendor stack | 1 Node peer | `tests/peers/observation.mjs` (200 lines, stays in tests/) |

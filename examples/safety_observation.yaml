@@ -1,4 +1,4 @@
-format: oaif/4.0.0
+format: oaif/3.0.0
 id: org.example.safety_review
 version: 1.0.0
 description: Synthetic safety-related observation; no actual safety claim.

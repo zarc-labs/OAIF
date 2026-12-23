@@ -42,7 +42,7 @@ are printed in each register.
 | --- | --- | --- |
 | Normative contracts / members / types | 25 / 410 / 869 | walk `collection-4.0.0/contracts/*.json` |
 | Used keyspace: root / member / type keys | 6 / 5 / 10 | key union over the same 25 files |
-| Facet families declared at `schemas/interface.schema.json:695` | **14** | `len($defs.facets.properties)` |
+| Facet families declared at `schemas/interface.schema.json:698` | **14** | `len($defs.facets.properties)` |
 | Profiles declared at `schemas/profiles.json` | 19 | `len(profiles)` |
 | Facet families instantiated by the 25 normative contracts | **0** | key-membership test, not substring |
 | Contract-shaped documents **outside** the collection that instantiate facets | **53** | walk `tck/fixtures/**/*.json`, `examples/**` |

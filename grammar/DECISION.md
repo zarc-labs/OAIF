@@ -16,12 +16,12 @@ reserved to the owner, and they are separable from F-4.
 
 | Fact | Measurement |
 | --- | --- |
-| Two schemas declare the same `format` const | `schemas/interface.schema.json:1455-1459` and `collection-4.0.0/dialect4/schema.json:6-8`, both `const "oaif/4.0.0"` |
+| Two schemas declare the same `format` const | `schemas/interface.schema.json:1458-1462` and `collection-4.0.0/dialect4/schema.json:6-8`, both `const "oaif/4.0.0"` |
 | Their required key sets are disjoint | D3 `:1573-1578` requires `format, id, version, description, members`; D4 `:526-533` requires `format, identity, revision, purpose, types, interactions`. No document can satisfy both |
 | The D3 schema rejects its own corpus | 25 of 25 files in collection-4.0.0/contracts/ fail `interface.schema.json`, on one error only: `'oaif/4.0.0' was expected`. Every other assertion holds. Command and output in `identity-token-model.md` §2.1 |
 | Neither grammar is a superset | D4 has no key for `outcome`, `facets`, `profiles`, `effect`, `access`, `stream`, `tensor`, `external` -- verified by substring over `dialect4/schema.json`: all eight absent. D3 has no field for `ACTION_STATES`, the syntax-class `syntax` reference, `min_chars`/`max_chars`, `min_length`, or `unique` |
 | Neither is verified where the other is | Consolidated CI discovers **every method the suite defines** -- 1,011 `def test_` across 75 `tests/test_*.py` modules at `446e1dd` (2026-12-23) -- because owner decision F-6 folded the collection's five unittest suites into tests/; the 14 methods left under `collection-4.0.0/test_fixtures/source_study/test_study.py` are reference fixtures run by `collection-4.0.0/run_checks.py` from `.github/workflows/verify-collection-4.yml`, which is the designed split, not a gap. What the collection lane alone still owns is the dialect-4 grammar execution against the pinned 3.0.0 source validator; no `recon/*` branch runs it. Re-measured 2026-12-23: the sentence this row replaced read "Consolidated CI runs 949 of 1,011 methods; all 62 collection methods ... run only from ...", which F-6 made false |
-| The duplicate-const gate does not span the two trees | `tests/test_artifact_classes.py:367` asserts "two schemas declare one format dialect" but enumerates only `schemas/*.schema.json`, and tests/ has no knowledge of collection-4.0.0/ (verified negative) |
+| The duplicate-const gate does not span the two trees | `tests/test_artifact_classes.py:403` asserts "two schemas declare one format dialect" but enumerates only `schemas/*.schema.json`, and tests/ has no knowledge of collection-4.0.0/ (verified negative) |
 
 ## 2. The two candidate resolutions
 
@@ -90,7 +90,7 @@ code paths say otherwise.
 1. `access` is not decorative; it is an enforced precondition at live sites. Until 2026-12-23
    `oaif/contract.py:1088-1091` *subscripts* `m["access"]` for every `kind: property` member -- a
    property that omits it raises inside Python rather than failing as a grammar error -- and the schema
-   makes it one of three required keys on the property branch at `schemas/interface.schema.json:478`.
+   makes it one of three required keys on the property branch at `schemas/interface.schema.json:481`.
    Owner fork F-7 deleted that subscript together with the unreachable writable branch, so the
    raise-instead-of-refusing behaviour moved rather than disappeared: `oaif/models.py:119` now
    subscripts it for the restricted model projection. `project.py:48` then reads it again and
@@ -191,7 +191,7 @@ construct. U loses nothing today and inherits three unresolved rulings plus an e
 
 `CHECK_NOT_IMPLEMENTED:`
 1. `assertNoDuplicateFormatConst([schemas, collection-4.0.0/dialect4])` -- the F-4 detector, which
-   `tests/test_artifact_classes.py:367` almost is, except that its directory list excludes the
+   `tests/test_artifact_classes.py:403` almost is, except that its directory list excludes the
    collection. Joins the existing `OAIF2-*` row that already governs schema/declared-dialect agreement.
 2. `assertFalse([d for d in contracts if not interface_schema.is_valid(d)])` -- would currently fail
    25/25 and is the exact measure of R-1; it should be enabled only after F-4 closes.
@@ -276,3 +276,88 @@ not re-derivable either: no file in the tree defines "shared record type", so ne
 count can be checked against it. The decision's substance — that a per-type classification is still owed —
 stands; its address does not. `governance/owner-decisions-2026-12-22.md` carries the same routing and is
 corrected there rather than silently, since it is the owner's record.
+## 9. Dated section, 2026-12-23 — owner decision G-1 closes the fork by splitting the bare tokens, and this wave implements it
+
+`governance/owner-decisions-2026-12-23.md` row **G-1** answers the question this file was drafted to
+price. Its decision column, verbatim:
+
+> **Split the tokens; dialect 4 is the normative grammar; the interface schema is
+> historical/compatibility under its own token.** This supersedes row F-4 of 2026-12-22 in the one respect
+> that F-4 said "demote neither".
+
+So the branch this file priced as **Option P** ("pick one dialect and declare the other a projection") is
+the branch taken, with one addition Option P did not contain: the demoted grammar keeps its own identity
+token instead of being relabelled inside the winner's.
+
+**Which sentences above are now stale, named rather than rewritten.** Section 2's premise that the owner
+must still choose between U and P is spent. Section 8 hands back four questions that only exist inside a
+union, and G-1 dissolves two of them -- "whether a carrier is a production, a schema node, or a symbol the
+grammar names", and "whether 'demote neither' survives the union becoming authoritative" -- because there
+is no union. The third, where the authority lives, is answered: `collection-4.0.0/dialect4/schema.json` is
+the sole claimant to `oaif/4.0.0`, and G-2 relocates that file, so its address moves while its identity
+does not. The fourth limb survives as an obligation, not a question: "the 7 capabilities the interface
+grammar carries and dialect 4 does not must each get a declared carrier or a documented successor in
+`grammar/capability-matrix.md`". Sections 1-4 and 8 stand as written, because they are the measurement the
+decision was taken on.
+
+**The reproduction G-1 cites, re-run at this revision.** `jsonschema` 4.26.0, both corpora at 25 tracked
+records, and the only difference from the `06a2948` figures in the decision record being which const
+`schemas/interface.schema.json` now carries:
+
+| Schema | `properties.format.const` | vs the 3.0 corpus | vs the 4.0 corpus |
+| --- | --- | --- | --- |
+| `schemas/interface.schema.json` | `oaif/3.0.0` | **25/25** | 0/25, 13 refusal messages in common |
+| `collection-4.0.0/dialect4/schema.json` | `oaif/4.0.0` | 0/25, 13 refusal messages in common | **25/25** |
+
+The off-diagonal cells were first written as a single message each ("every refusal `'id' is a required
+property`" / "`'identity' is a required property`"). Corrected 2026-12-23 after re-measurement: that message
+is present in all 25, but it is not the whole refusal. Measured message sets per file are 19 to 51 in each
+cell, and **13 of them are common to all 25 files in both cells** -- the const mismatch, the four root keys
+the other grammar requires, the root `Additional properties are not allowed`, and per-type-branch failures
+such as `{'form': 'text', 'limit': 160} is not valid under any of the given schemas`. The remainder is
+per-file. A cross-grammar record is therefore refused as a foreign document, not as a document with one
+typo, and the same 13-message core appearing in both directions is what makes the two grammars disjoint
+rather than merely differently shaped.
+
+At the decision revision the third cell read 0/25 with "every refusal is the `format` const", and changing
+that const alone produced 25/25. Both halves of that statement are now live tree behaviour: the const
+reads `oaif/3.0.0`, and the record set the interface grammar is named after validates cleanly against it.
+Reproduce with the block in `governance/owner-decisions-2026-12-23.md` section 6, or by validating each
+corpus against both schemas and printing the refusal message per pair.
+
+**What the split touches, and what it deliberately does not.** The bare token `oaif/4.0.0` now has exactly
+one claimant, and `oaif/3.0.0` is the interface grammar's own identity -- the value its 25-record corpus
+already declared before any edit was made. The 16 *qualified* `oaif.<kind>/4.0.0` constants counted in the
+decision record (`oaif.sdk/`, `oaif.value/`, `oaif.binding/` and the rest) are a separate namespace and
+were not retokened. Two gates in `tests/test_version_authority.py` keep that boundary honest rather than
+merely stated: `test_emitted_format_literals_in_code_match_authority` applies the split to the shipped
+modules, and `test_qualified_tokens_never_read_the_compatibility_identity` is its planted-violation
+control, because a permitted-name set that admits everything and a set that admits the right things are
+indistinguishable without one. No record in the 3.0 corpus was rewritten to 4.0.0, no schema was deleted, and
+no file was renamed by this decision. Retokening is length-preserving -- `4.0.0` and `3.0.0` are the same
+octet count -- so every artifact's size holds and only its digest moves, which is why the freeze-manifest
+and register re-publish is the last commit of the wave rather than a step inside it.
+
+**Which gates hold the decision open.** Four methods in `tests/test_artifact_classes.py` do, and they are
+not interchangeable. `test_spec_named_dialects_have_a_schema_and_a_validator` walks a two-entry
+`GRAMMAR_AUTHORITY` map -- per bare token, the schema that declares it, the validator that reads it, the
+standing the register gives it -- in both directions against the dialects named in
+`specification/core.md`, so a third schema or a fourth validator cannot arrive unlabelled.
+`test_identity_token_has_exactly_the_declared_claimants` censuses every tracked JSON document and requires
+one claimant per bare token. `test_identity_claimants_are_the_rows_the_register_labels` -- renamed from
+`..._register_suspends`, because after G-1 the register labels the pair instead of holding it pending --
+requires each row's `basis` to carry the citation `G-1` and to quote the token it claims, and reports the
+wrong token rather than merely a missing one. `test_the_two_identity_claimants_admit_no_common_record`
+still proves that no document satisfies both grammars, which is now the intended property of a
+compatibility split rather than the defect this section was written to report. The set was proved able to
+fail: setting `schemas/interface.schema.json`'s const back to `oaif/4.0.0` turned four of these gates red,
+and all four went green again once it read `oaif/3.0.0`. The schema's digest at the wave's final revision
+is the one the freeze manifest republishes; it is not carried here, because a number quoted into prose
+rots the next time the file legitimately moves.
+
+**What G-1 does not do.** It changes no release gate. `release_authorization` stays `NOT_GRANTED`,
+`normative_admission` stays `NOT_APPROVED`, `independent_review` stays `NOT_RUN`, `rights_clearance` stays
+`NOT_RECORDED`, and row G-4 of the same record keeps this wave from tagging or releasing. It qualifies no
+binding, raises no evidence level, and asserts nothing about the content of any external standard. That a
+schema is *authoritative* here means this repository's own contracts are scored against it; it is not a
+claim that any third party, laboratory or regulator has accepted it.

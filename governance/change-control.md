@@ -211,6 +211,27 @@ agent raising a CR is not a decision on it.
 | `approver` | NOT_RECORDED |
 | `approval_date` | NOT_RECORDED |
 
+### CR-2026-12-001, dated sibling — decided by owner, implemented in a tree, still not closable here
+
+2026-12-23. Two of this row's cells described a state that no longer holds, and neither cell has been
+rewritten: `blocks_release` and `disposition` stay as published, because §6's fourth clause makes an
+agent-authored closure impossible and this file records no human approver.
+
+* The conflict is **decided**. Owner decision G-1 in `governance/owner-decisions-2026-12-23.md` splits the
+  bare token: `collection-4.0.0/dialect4/schema.json` is the sole claimant to `oaif/4.0.0`, and
+  `schemas/interface.schema.json` speaks `oaif/3.0.0` as a compatibility grammar. That answers the
+  `proposal` cell's first fork ("the owner decides which identity the token carries") and satisfies the
+  second limb of `governance/maturity-model.md` D1's criterion — "or the conflict is resolved by a recorded
+  owner decision" — which is why D1 carries a dated re-measure there rather than a quiet pass.
+* The decision is **implemented in a working tree, not in a closed record**. The retokening is uncommitted
+  at the time of writing, no register at this revision attests to it, and its own verification is the suite
+  plus a re-published freeze manifest — so this row remains `SUSPENDED` on §6's first clause and the gate
+  still fails. The rule itself lives in `governance/authority-model.md` §5.3; `governance/adr/0002` carries a
+  dated amendment of 2026-12-23 that records the detector landing and corrects its discriminator.
+* What G-1 did **not** do is make the packaged checker read the normative grammar; that is CR-2026-12-007,
+  and the coupling this row's identity fork hid — a checker path comparing a grammar segment to a release
+  segment — is CR-2026-12-008.
+
 ### CR-2026-12-002 — standards tracking: terminology sources
 
 | Field | Value |
@@ -273,6 +294,56 @@ specification, governance, research, bindings, conformance, .github`; a citation
 is never checked rather than failing; `proposal` widen the alternation, or make a non-allowlisted
 `path:line` citation an error; `disposition` OPEN; `blocks_release` false;
 `approver`/`approval_date` `NOT_RECORDED`.
+
+### CR-2026-12-007 — defect: the shipped checker validates the compatibility grammar only
+
+`class` defect (tooling, with a release-representation consequence); `opened` 2026-12-23; `actor`
+DELEGATED_AGENT; `affected_paths` `oaif/contract.py`, `oaif/composition.py`,
+oaif/composition_dimensions.py, `specification/core.md`, `governance/compatibility.json`,
+`oaif/__main__.py`; `trigger` measured on this tree: `python -m oaif validate
+collection-4.0.0/contracts/*.json` is 25 pass / 0 fail, over
+`collection-4.0.0/dialect4/contracts/*.json` it is 0 pass / 25 fail with first refusal `$: 'description' is
+a required property`. The cause is one line per lane: `oaif/contract.py:1007` calls
+`structural(doc, "interface.schema.json")`, and `oaif/composition.py:93,109` with
+`oaif/composition_dimensions.py:92` read `$defs/facets` and `$defs/member` from that same compatibility
+schema. So the packaged command is the *compatibility* grammar's checker, while `specification/core.md:5`
+names the dialect-4 record language as the one normative grammar — a consumer that follows the normative
+sentence cannot validate its own record with the tool this repository ships, and `oaif --help` says nothing
+about which grammar it reads. `proposal` two remedies, priced: (a) route a bare `oaif/4.0.0` record to the
+normative schema and retarget the composition lane's `$defs` reads, which is a build with its own
+acceptance evidence and lands the normative checker inside the package; or (b) state the limit — the
+packaged `validate` is the compatibility checker and the normative grammar's checker is
+collection-4.0.0/dialect4/check_contracts.py — in `specification/core.md`, the CLI help and
+docs/versioning.md, which is a sentence and moves nothing. This wave took neither silently: the
+`governance/compatibility.json` amendment of 2026-12-23 records the measured split and names this row.
+`disposition` OPEN — owner decision, because (a) changes what the candidate ships and (b) changes what the
+candidate claims; `blocks_release` true under §6's first clause (`specification/` and the package are both
+on the release surface, and the candidate's normative grammar is unvalidatable by its own CLI);
+`approver`/`approval_date` `NOT_RECORDED`.
+
+### CR-2026-12-008 — defect: a checker path compared a grammar segment to a release segment
+
+`class` defect (already repaired in this wave); `opened` and `implemented` 2026-12-23; `actor`
+DELEGATED_AGENT; `affected_paths` `oaif/composition.py`, `specification/profiles.md`,
+tests/test_composition_semantics.py; `trigger` `check_dialect` required every pinned contract's bare
+`format` to agree with the profile registry identifier on the major segment. Owner decision G-1 makes that
+bare token a *grammar* identity and `schemas/profiles.json`'s `format` a release-qualified
+`oaif.profiles/4.0.0` token, so the rule asked two independently governed figures to be equal — the §4
+coupling the split exists to remove — and became unsatisfiable rather than merely wrong: every supplied
+contract passes through `validate()` (`oaif/composition.py:871`, which forces the compatibility const, so
+a document that could satisfy the dialect rule could never reach it. 42 methods across
+tests/test_composition_semantics.py, `_scopes`, `_flows` and `_dimensions` failed on the one predicate.
+`proposal` and `implementation` the contract half now admits exactly one identity,
+`oaif.composition.CONTRACT_GRAMMAR_IDENTITY` derived from `INTERFACE_GRAMMAR_IDENTITY` and never from the registry
+token, and refuses anything else: a foreign family, an unreadable major, a qualified satellite token, a
+mixing of grammars, and the normative token itself. The registry/composition/authority coherence checks are
+untouched, so the change strengthens the refusal set; the previously-accepted shape is now a named test arm
+in `test_cp_profile_dialect_mismatch_is_refused`. `specification/profiles.md:54` was amended the same day
+with the reason, because the code and the normative sentence must not disagree. `disposition`
+IMPLEMENTED-IN-TREE — not `CLOSED-FIXED`, because under §6 a closure names a commit that implemented it and
+this work is uncommitted while the register re-publication is still ahead; `blocks_release` false on its
+own account (the defect is repaired and covered by tests), and the row is listed so the normative-sentence
+change is visible to whoever accepts it; `approver`/`approval_date` `NOT_RECORDED`.
 
 ## 10. What is deliberately absent
 

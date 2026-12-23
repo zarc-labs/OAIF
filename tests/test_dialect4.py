@@ -18,7 +18,7 @@ import unittest
 from pathlib import Path
 import types
 
-from collection_lane import DIALECT_DIR, DIALECT_FORMAT, FIXTURE_DIR, REVISION
+from collection_lane import COMPAT_FORMAT, DIALECT_DIR, DIALECT_FORMAT, FIXTURE_DIR, REVISION
 from probe_bounds import run_bounded
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -124,7 +124,7 @@ class DialectTests(unittest.TestCase):
     def test_bad_declarations(self):
         original=self.contracts[0].declaration()
         for change in (
-            lambda d:d.update(format="oaif/3.0.0"),
+            lambda d:d.update(format=COMPAT_FORMAT),
             lambda d:d["types"].update(Recursive={"form":"list","element":"Recursive","limit":1}),
             lambda d:d["types"].update(Bad={"form":"enum","symbols":{"a":1,"b":1}}),
             lambda d:d["types"].update(Bad={"form":"number","representation":"rational","bounds":["1","0"]}),

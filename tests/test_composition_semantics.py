@@ -32,6 +32,12 @@ COMPOSITION_SOURCE = inspect.getsource(composition)
 COMPOSITION_FORMAT = read_local_schema("composition.schema.json")["properties"]["format"]["const"]
 DIALECT_AUTHORITY = composition.AUTHORITY_VERSION
 BARE_IDENTITY = "oaif/" + DIALECT_AUTHORITY
+# The bare token the review admits for a pinned contract, read from the module that enforces it rather
+# than restated here. After owner decision G-1 the two bare tokens below name different things:
+# BARE_IDENTITY is the normative grammar, PINNABLE_IDENTITY the compatibility grammar this lane
+# validates pins through. The refusal arms use the first because it is a live, well-formed identifier
+# that the composition lane must still refuse.
+PINNABLE_IDENTITY = composition.CONTRACT_GRAMMAR_IDENTITY
 
 
 def phase_of_meaning(category):
@@ -353,15 +359,34 @@ class ProfileComposition(unittest.TestCase):
 
     def test_cp_profile_dialect_mismatch_is_refused(self):
         registry, registry_format = profile_registry()
-        # The registry label carries a full version, so the major is its first segment; the
-        # construction below must agree with it on major while differing in the rest.
+        # The registry label carries a full version, so the major is its first segment; the composition
+        # construction below must agree with it on major while differing in the rest. Pinned contracts
+        # are not in that namespace since owner decision G-1: they owe the compatibility grammar
+        # identity the reviewer validates them through, so the arms below refuse a pin that agrees with
+        # the registry instead of with the grammar. Both are read back rather than spelled, so a grammar
+        # bump moves this file with the module rather than leaving a stale pass.
         major = registry_format.rsplit("/", 1)[-1].split(".")[0]
         self.assertEqual(check_dialect(registry_format, "oaif.composition/" + major + ".0.0",
-                                      {"A": "oaif/" + major + ".0.0"}, DIALECT_AUTHORITY), major)
+                                      {"A": PINNABLE_IDENTITY}, DIALECT_AUTHORITY), major)
+        self.assertEqual(check_dialect(registry_format, COMPOSITION_FORMAT, {}, DIALECT_AUTHORITY),
+                         major)
         with self.assertRaisesRegex(InvalidContract, "composition dialect"):
             check_dialect("oaif.profiles/9", COMPOSITION_FORMAT, {}, DIALECT_AUTHORITY)
         with self.assertRaisesRegex(InvalidContract, "contracts.A.format"):
             check_dialect(registry_format, COMPOSITION_FORMAT, {"A": "oaif/1.4.0"}, DIALECT_AUTHORITY)
+        # The shape the pre-G-1 rule accepted: a bare token at the registry's own major. Asserting the
+        # grammar wording, not just a refusal, keeps this from passing on an unrelated malformed token.
+        with self.assertRaisesRegex(InvalidContract, "is not the grammar this reviewer validates"):
+            check_dialect(registry_format, COMPOSITION_FORMAT, {"A": BARE_IDENTITY},
+                          DIALECT_AUTHORITY)
+        # Mixing is refused because exactly one grammar identity is admitted, so two distinct
+        # well-formed tokens cannot both pass the loop.
+        with self.assertRaisesRegex(InvalidContract, "contracts.B.format"):
+            check_dialect(registry_format, COMPOSITION_FORMAT,
+                          {"A": PINNABLE_IDENTITY, "B": BARE_IDENTITY}, DIALECT_AUTHORITY)
+        with self.assertRaisesRegex(InvalidContract, "qualified satellite token"):
+            check_dialect(registry_format, COMPOSITION_FORMAT,
+                          {"A": "oaif.sdk/" + major + ".0.0"}, DIALECT_AUTHORITY)
         with self.assertRaisesRegex(InvalidContract, "reference checker version"):
             check_dialect(registry_format, COMPOSITION_FORMAT, {"A": BARE_IDENTITY}, "1.9.9")
         for lookalike in ("example.com/dialect/2", "oaifxyz/4.0.0", "oaif-x/4.0.0", "OAIF/4.0.0",

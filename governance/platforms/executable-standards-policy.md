@@ -122,7 +122,7 @@ python -c "import json,glob;print(sum(1 for f in glob.glob('sdk/*/manifest.json'
 grep -rl "zarc_labs.oaif.collection" sdk/ | wc -l
 ```
 
-Measured: `oaif/sdk.py:49` `SOURCE_CONTRACT = "examples/structured_data.yaml"`; **0 of 13** manifests
+Measured: `oaif/sdk.py:54` `SOURCE_CONTRACT = "examples/structured_data.yaml"`; **0 of 13** manifests
 reference the collection; **0** files under `sdk/` name a collection contract id; all **32** tracked files
 under `sdk/` (19 language sources, 13 manifests) name the demo contract `structured_data` and none names the
 collection. `specification/engineering-guide.md:111-112` states the same from the other direction —

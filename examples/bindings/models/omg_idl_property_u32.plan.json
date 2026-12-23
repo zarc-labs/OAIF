@@ -5,7 +5,7 @@
   "contract": {
     "id": "org.example.wire_observation",
     "version": "1.0.0",
-    "sha256": "787a14b1ae4544ad5955c36f8ec6aa5f0343e5c44c2a35ac064ee2b9d66037fb"
+    "sha256": "bb09a9f938e3fd0e1eb853f7debed1a9a564b00d9d90690d7383b9cd431fe256"
   },
   "member": "count",
   "technology": "OMG IDL readonly unsigned long attribute",

@@ -60,7 +60,7 @@ Derived from the `slug` and `language` fields of `sdk/*/manifest.json`:
 160 mapping rows in total: 105 `EXACT`, 55 `LOSSY`, with 55 separate loss disclosures. WebAssembly is the
 narrow case — four mappings and nine refusals where every other target carries thirteen. All 13 declare
 `declared_constructs: 13` and all 13 name `examples/structured_data.yaml` / `org.example.structured_data` as
-their contract (`oaif/sdk.py:49`), which is why breadth here measures syntaxes, not contracts: 0 of the 13
+their contract (`oaif/sdk.py:54`), which is why breadth here measures syntaxes, not contracts: 0 of the 13
 manifests reference the interface collection.
 
 ## Reading a binding catalog entry

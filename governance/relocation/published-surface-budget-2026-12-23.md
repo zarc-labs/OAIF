@@ -31,6 +31,8 @@ directory citation to a file one. This file records the pass that applied it.
 | this tree, with these two records held aside | 369 | 6,516,779 | 12,118 | succeeds; 194,107 B and 40 files of headroom under the early-warning ceiling. Measured this way because the pass is what is being measured, and this file plus the F-11 request are themselves part of the surface it describes. The citation closure alone is 362 files / 6,090,805 B, so the pass shed 5,527,670 B of closure and cut the record's node walk by 58,537 |
 | this tree as committed | 371 | 6,536,582 | 12,507 | succeeds; **174,304 B and 38 files of headroom** under the early-warning ceiling, 1,852,026 B and 141 files under the publisher's caps. Citation closure 364 files / 6,110,061 B over 1,166 rows. The two records added 2 files / 19,803 B and 389 nodes to the surface, and their own directory citations had to be flattened: a draft of this file cited `` `research/` `` and expanded 90 files / 2,878,756 B, which is the failure mode the F-10 ceiling exists to catch and the reason it is asserted against the built record rather than against prose |
 | the same tree after the two ledger rows this settlement required were added to `governance/verification.md` (the failed run `51314115498` and the settled run `51317565190`), measured before the rows added to these two records in this same commit | 371 | 6,540,332 | 12,535 | succeeds; 170,554 B of headroom under the early-warning ceiling. No new file: prose added to a document already on the surface costs its own bytes and nothing else, which is the cheap case. Pinned to the content commit deliberately -- the census and manifest re-pins that must follow it change both figures, and their values belong to a later dated row rather than to this one, for the reason given in the last section |
+| de50148 (this branch's tip as of the G-1 wave) -- the clean baseline the wave sits on | 371 | 6,554,799 | 12,577 | succeeds; 156,087 B and 38 files of ceiling headroom. Citation closure 364 files / 6,128,278 B over 1,176 rows |
+| the same tip with the G-1 / post-G-1 wave applied (182 modified paths, 0 added), measured at the state this record ships in | 374 | 6,690,765 | 13,943 | succeeds; **20,121 B and 35 files** of ceiling headroom, 1,697,843 B and 138 files under the publisher's caps. Citation closure 367 files / 6,262,460 B over 1,341 rows -- +3 files, +134,182 B and +165 rows over the baseline. The three newly published paths are governance/owner-decisions-2026-12-23.md, governance/relocation/destination-decision.md and grammar/capability-matrix.md, 60,636 B together, each reached by exact file spans (10 spans in 8 documents, 1 in 1, and 7 in 6); the remaining 73,546 B is the growth of paths HEAD already served. No directory span was added, and nothing dropped out of the closure. **Self-reference:** this file is on the surface it measures, so the row is true one edit before its own final wording and moves by the bytes of that wording; the first two figures in it read 374 / 6,687,077 until the section below this table was written. Reproduce both, at whatever commit carries this file, with the two commands that follow |
 
 Reproduce the record figures from a checkout of the named revision with:
 
@@ -84,6 +86,40 @@ Stated as a rule, because a future wave needs the rule rather than this ledger:
 `specification/**` is exempt from the last clause. A citation the normative text opens is
 claim-bearing by definition, so research/global-sdv-coverage-2026-12-18/coverage-obligations.csv
 stays published through `specification/requirements.md:75`.
+
+## The G-1 wave's own pass over this ceiling (dated 2026-12-23)
+
+The row above is the second time this ceiling has bound a wave, and the second time the wave was
+writing governance prose. Measured mid-pass, before any remedy, the built record stood at **6,884,501
+bytes -- 173,615 B over the early-warning ceiling** -- from edits that added no corpus and removed
+nothing. The cause was the citation rule, not the content: the two change records filed against
+owner decision G-1 (CR-2026-12-007 and CR-2026-12-008) named the checker paths they defect, and a
+code span that names a path publishes it.
+
+The most expensive single span was docs/versioning.md -- unspanned here for the reason this section
+is about -- 8,232 bytes of prose that cites four checker modules by path: oaif/artifacts.py at 5,047 B,
+oaif/digest_index.py at 31,740 B, oaif/payload.py at 2,689 B and oaif/sdk_emitters.py at 39,984 B,
+79,460 B of module tree behind one short document. That is the class-1 and class-3 failure mode of the
+table above arriving fresh: a sentence that is *correct about the coupling* and silently pays for the
+coupling. The first draft of this very section re-spanned that path and the record went 374 -> 379
+files / 6,687,077 -> 6,779,082 bytes, 68,196 B over the ceiling, from one pair of backticks; the
+re-measurement that caught it is the row above.
+
+The remedy was citation-side only, exactly as F-10 prescribes. Two instances are worth naming because
+they are the precedent classes, not one-off tidying: `grammar/capability-matrix.md:112` and
+`governance/relocation/destination-decision.md:140`. In both the path stays in the sentence and only
+the backticks go, so the claim a reader checks is unchanged and the site stops serving a module the
+claim does not need served. No cap, ceiling or closure rule was touched, nothing was deleted, and
+`specification/**` was left alone: that tree is exempt from the rule for the reason given below. After
+the pass the built record sits at the figures in the row above -- some 20,121 bytes and 35 files of
+ceiling headroom -- and `python -m unittest tests.test_status` reports 32 tests, OK, which is the gate
+that asserts the F-10 ceiling rather than the publisher's caps.
+
+What this pass does **not** do is answer F-11. It spends some 154,183 of the 174,304 bytes that the
+previous row left under the ceiling (that row measured at the earlier commit; this one leaves a little
+over 20,000), so the choice the owner is asked to make about the budget is now harder, not resolved: the
+next wave of this size needs a decision about what the site serves, and there is no prose left to compact
+that is not itself the evidence a published claim rests on.
 
 ## What this record does not claim
 

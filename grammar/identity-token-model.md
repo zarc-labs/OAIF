@@ -3,7 +3,11 @@
 What `format` means relative to `version`, measured at `b2e702d` rather than asserted. This file also
 carries the D3↔D4 field correspondence table and states whether `kind: property|event` survives the
 rename. No claim here resolves fork F-4; `DECISION.md` does not exist to be agreed with, it exists to
-be decided on.
+be decided on. **Dated status, 2026-12-23:** it has been decided — owner decision G-1 of
+`governance/owner-decisions-2026-12-23.md` splits the bare tokens, makes `collection-4.0.0/dialect4/schema.json`
+the normative record grammar and puts the interface grammar under `oaif/3.0.0` as compatibility. The
+measurements below are kept because they are the evidence the decision was taken on; `grammar/DECISION.md`
+§9 carries the effect.
 
 ## 1. The two fields answer different questions, and no normative document says which is which
 
@@ -13,7 +17,7 @@ incompatible with at least one other:
 | Reading | Statement | Where it is held | Consequence if adopted |
 | --- | --- | --- | --- |
 | **F-a. parser selector** | "The format identifier is `oaif/4.0.0`; contract revisions are separate metadata and must not be used to select the parser." | `collection-4.0.0/dialect4/README.md:34` | A `format` value is a program version. Two grammars with one token is then a *lie*, not a disagreement -- and the live token collision is exactly that (F-4) |
-| **F-b. schema identity** | `format` is a `const` that the structural schema itself asserts | `schemas/interface.schema.json:1455-1459` (`const "oaif/4.0.0"`); `collection-4.0.0/dialect4/schema.json:6-8` (`const "oaif/4.0.0"`) | Every document of a class carries the same literal, so the field carries zero information within a corpus -- and the D3 schema's own corpus violates it 25/25 (§2) |
+| **F-b. schema identity** | `format` is a `const` that the structural schema itself asserts | `schemas/interface.schema.json:1458-1462` (`const "oaif/4.0.0"`); `collection-4.0.0/dialect4/schema.json:6-8` (`const "oaif/4.0.0"`) | Every document of a class carries the same literal, so the field carries zero information within a corpus -- and the D3 schema's own corpus violates it 25/25 (§2) |
 | **F-c. release lineage** | `format` names the OAIF release the document was authored against | implied by `oaif/contract.py` accepting `oaif/3.0.0` input at `collection-4.0.0/dialect4/project.py:10` | Then `version` inside the same object is redundant or contradictory -- and it is contradictory 25/25 times |
 
 **What the grammar must state, and does not.** `oaif/contract.py` never names `format` outside the
@@ -48,10 +52,21 @@ import json,glob
 from jsonschema import Draft202012Validator
 s=json.load(open('schemas/interface.schema.json',encoding='utf-8'))
 v=Draft202012Validator(s)
-bad=[(f,sorted({e.message for e in v.iter_errors(json.load(open(f,encoding='utf-8'))})) for f in glob.glob('collection-4.0.0/contracts/*.json')]
-print(sum(1 for _,m in bad if m), '/25 files rejected;', {m for _,m in bad})"
-# 25 /25 files rejected; [["'oaif/4.0.0' was expected"]]
+files=glob.glob('collection-4.0.0/contracts/*.json')
+bad=[(f,sorted({e.message for e in v.iter_errors(json.load(open(f,encoding='utf-8')))})) for f in files]
+print(sum(1 for _,m in bad if m),'/'+str(len(files)),'files rejected')
+print(sorted({m for _,ms in bad for m in ms}))"
+# 25 /25 files rejected
+# ["'oaif/4.0.0' was expected"]
 ```
+
+Rewritten 2026-12-23. The block first published here ended `{m for _,m in bad})`, which puts a `list`
+into a set and raises TypeError, so the comment line below it was never that command's output; the
+finding it recorded was nonetheless true, and re-running the corrected block over the schema blob at
+`HEAD` reproduces it exactly -- one message, in all 25 files. Both sides are quoted because owner
+decision G-1 has since moved the const: the same corrected command over the working tree's
+`schemas/interface.schema.json`, whose const is now `oaif/3.0.0`, reports `0 /25 files rejected` and an
+empty message set. The pre-G-1 refusal was the evidence; the post-G-1 pass is the implementation.
 
 So the schema that is *named after* the corpus's dialect rejects 25 of 25 files, on one token, and on
 nothing else. Every structural assertion in `interface.schema.json` -- identity shape, member grammar,
@@ -96,7 +111,7 @@ list, so anything not in this table is **refused**, not dropped (§5).
 | `type` | `value` | renamed, same type reference |
 | `availability` | `availability` | unchanged |
 | `access` | — | **no target key**; read as a gate at `project.py:48` and then discarded |
-| `unit`, `range` (member level) | — | no target key on an interaction; D4 carries them only on a `number` type |
+| `unit`, `range` (member level) | — | **no target key, and the projection refuses rather than drops them**: `project.py:46` admits only `kind, type, access` on a property and `project.py:50` only `kind, type` on an event, so a member carrying `unit` is refused as an unknown key. D4 carries `unit`/`bounds` at the *type* level only (`project.py:22-25`) |
 | `effect`, `execution`, `outcomes`, `input`, `output`, `feedback`, `errors` (operation) | partially | `operation` maps only when `execution == "sync"` and `effect == "read_only"` (`project.py:55`), producing `calculation` with `request`/`result`/`errors` |
 
 ### 3.3 Type level
@@ -110,7 +125,7 @@ list, so anything not in this table is **refused**, not dropped (§5).
 | `values` (enum codes) | `symbols` | renamed |
 | `variants` | `alternatives` | renamed |
 | `fields[].required` (boolean) | `fields[].presence` (`"required"`/`"optional"`) | boolean → enum, converted at `project.py:33-35`, which refuses a non-boolean |
-| `base` | `representation` | renamed; the **value set** narrows from 14 to 6 |
+| `base` | `representation` | renamed; the **value set** narrows from 14 to 5 -- `schemas/interface.schema.json` enumerates 14 `base` values, `dialect4/schema.json` enumerates 5 `representation` values (`int32, int64, rational, uint32, uint64`), and `dialect4/model.py:15` `PRIMITIVES` holds 6 because it also carries `bool`, which `model.py:282` excludes from the admitted representations. The narrowing is enforced by the D4 checker, not by the mapping: `project.py:23` forwards `src["base"]` verbatim |
 | `range` | `bounds` | renamed |
 | `unit` | `unit` | unchanged name, **weaker rule** (D3 lexical UCUM-shaped vs D4 length + no edge whitespace) |
 | `array`, `map`, `nullable`, `tensor`, `external` | — | refused: `unsupported legacy type` |
@@ -227,14 +242,15 @@ lane's statement is:
 
 Whether `format` means F-a, F-b or F-c is the owner's call, because the three readings imply different
 answers to whether the 25 contracts are mislabelled or the D3 schema is. `DECISION.md` §2 prices the
-branches; it does not pick one. Fork F-4 is the owner's, not this lane's.
+branches; it does not pick one. Fork F-4 was the owner's, not this lane's, and the owner picked on
+2026-12-23 — see the dated status above and `grammar/DECISION.md` §9.
 
 ## 8. Intended check, not implemented in this wave
 
 `CHECK_NOT_IMPLEMENTED:` wave 3 should assert that exactly one structural schema declares any given
 `format` const -- i.e. `assertEqual(len(pairs), len(dict(pairs)))` over
 `(properties.format.const, filename)` for every committed schema, which is the assertion
-`tests/test_artifact_classes.py:367` already makes inside tests/ but which does **not** extend to
+`tests/test_artifact_classes.py:403` already makes inside tests/ but which does **not** extend to
 `collection-4.0.0/dialect4/schema.json`, because tests/ has no knowledge of the collection tree
 (verified negative: searching `tests/*.py` for `run_checks`, collection-4.0.0 or `dialect4` returns
 nothing but the unrelated assurance field `not_run_checks`). That missing scope is why two schemas can
@@ -248,8 +264,10 @@ identity census walks `Path(".").rglob("*.json")` over the working tree, skippin
 `collection-4.0.0/dialect4/schema.json` is inside the population and a third claimant anywhere in the tree
 turns `test_identity_token_has_exactly_the_declared_claimants` red -- proven by placing an untracked
 `{"properties": {"format": {"const": "oaif/4.0.0"}}}` at the repository root and watching the gate name that
-path. `test_identity_claimants_are_the_rows_the_register_suspends` then ties the same census to the two
-suspended rows of `governance/normative-status.json` in both directions, which is the enforcement this
+path. `test_identity_claimants_are_the_rows_the_register_labels`, renamed from
+`..._register_suspends` when owner decision G-1 of 2026-12-23 closed the fork, then ties the same census to the two
+labelled rows of `governance/normative-status.json` in both directions (one `normative`, one
+`compatibility` after G-1; they were `SUSPENDED` when this sentence was written), which is the enforcement this
 section asked for under a different name.
 
 The phrase "disjoint required sets" was wrong, and no record here repeats it as fact: the two schemas share
@@ -258,5 +276,6 @@ with `additionalProperties: false` while requiring a member the other never decl
 interface, `identity` for dialect 4 -- which is what
 `test_the_two_identity_claimants_admit_no_common_record` demonstrates at validator level rather than by
 list comparison. What remains open in this section is unchanged by either correction: the census refuses a
-third claim, it does not pick a winner, and fork F-4's four undetermined questions are filed in
-`governance/relocation/owner-decision-request-F-4-implementation.md`.
+third claim, and fork F-4's four undetermined questions were filed in
+`governance/relocation/owner-decision-request-F-4-implementation.md`; G-1 answered them on 2026-12-23 and the
+file carries that outcome as a dated row.

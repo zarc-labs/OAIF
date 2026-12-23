@@ -1,4 +1,4 @@
-format: oaif/4.0.0
+format: oaif/3.0.0
 id: org.example.bench_wheel_speed
 version: 1.0.0
 description: Synthetic bench wheel-speed samples; no actual vehicle control.

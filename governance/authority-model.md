@@ -33,6 +33,21 @@ repository does not own. That gap is measurable, not theoretical:
 | `governance/capability-matrix.json` and `governance/architecture-coverage.json` are authored inputs with no writer anywhere in the tree | `oaif/register.py:77` reads the matrix; the repo admits the class of problem at `tests/test_evidence_classes.py:167` |
 | All 35 `CAP-*` entries in the capability matrix carry `status: null` | `python -c "import json;m=json.load(open('governance/capability-matrix.json'));print(len(m['capabilities']),sum(v['status'] is None for v in m['capabilities'].values()))"` → `35 35` |
 
+**Dated correction, 2026-12-23 (owner decision G-1).** The first and last rows above describe the
+baseline and no longer describe this tree. `schemas/interface.schema.json:1459` now declares
+`const "oaif/3.0.0"` and `collection-4.0.0/dialect4/schema.json:7` is the sole in-tree claimant to
+`"oaif/4.0.0"`, so there is one claimant per token and F-4's "no document names a winner" is closed —
+the winner is dialect 4, and the interface schema is classified `compatibility` (section 2.5) rather
+than demoted to `historical`. The two `required` sets in row two, the `additionalProperties: false`
+closure in row three and their one shared member `format` are untouched by that decision; the line
+number moved from `:1456` to `:1459` with the const and the added `x-oaif-*` fields, and
+`governance/adr/derive-normative-status.py` now reads both from the schemas instead of transcribing
+them. Reproduce the census:
+
+```
+python -c "import json;a=json.load(open('schemas/interface.schema.json'))['properties']['format'];b=json.load(open('collection-4.0.0/dialect4/schema.json'))['properties']['format'];print(a['const'],b['const'])"
+```
+
 Reproduce the two sets and their one shared member yourself:
 
 ```
@@ -53,10 +68,11 @@ that has not been reviewed cannot bind anyone, while the rule for resolving a co
 if it too can be disregarded. A future CCB decision may change section 2–6; only a decision under
 `governance/change-control.md` may change the register rows in section 6.
 
-## 2. The four statuses
+## 2. The five statuses
 
 Each status is defined by what it permits an author to write and what it forbids, not by the
-directory a file sits in.
+directory a file sits in. The fifth, `compatibility`, was added on 2026-12-23 under owner decision
+G-1; sections 2.1–2.4 are unchanged by it.
 
 ### 2.1 `normative`
 
@@ -105,6 +121,34 @@ records). It also forbids being read as live identity: the `3.0.0` in
 `governance/missions/oaif-3.0.0-global-sdv-mission.md` is part of a historical mission identifier,
 not a current version claim, and this repository must not rewrite history to make it one.
 
+### 2.5 `compatibility`
+
+Added 2026-12-23 by owner decision G-1 (`governance/owner-decisions-2026-12-23.md`), which named a
+single normative grammar and left `schemas/interface.schema.json` in force as the representation that
+the 25 declarations under collection-4.0.0/contracts/ were authored in. It sits between 2.1 and 2.4:
+like a `normative` row it is a shape a live record can conform to, and like a `historical` row it is
+not the definition of the current format.
+
+Permits: being the grammar of record for a named, closed population of existing documents; carrying
+its own bare identity token (`oaif/3.0.0` at `:1459`), which must be a token no other in-tree schema
+claims; being validated against; being cited as the source of a field's meaning *within its own
+language*; publishing a declared projection into the successor grammar.
+
+Forbids: originating an obligation for a new author — the normative record grammar is
+`collection-4.0.0/dialect4/schema.json` and a document written today in the compatibility grammar is
+not a 4.0.0 record; sharing an identity token with the normative grammar; being rewritten so its
+records "become" successor records (the projection is a mapping, not an edit — the same rule as
+section 2.4); being called a dialect of one grammar with the normative language, which section 5.3
+and `grammar/DECISION.md` refuse.
+
+Requires: a declared carrier for every capability it holds that the successor grammar lacks, or a
+documented successor for it — `grammar/capability-matrix.md`; a named supported mapping and an explicit
+statement of what is out of its scope — `governance/compatibility.json`; and the banner in section 3.
+
+A `compatibility` row is a *standing*, not a byte-level judgement. G-1 changed the const this schema
+declares and nothing else about how its records are read: no record in the 3.0 corpus was rewritten to
+`4.0.0` and no file was deleted by the decision.
+
 ## 3. Required banner text
 
 The banner is the whole of an informative document's status claim; a reader who never opens the
@@ -128,6 +172,18 @@ Historical:
 > **Historical record.** This document records a state that held at a named revision or date. It is
 > append-only; a later correction is added beside the original with its own date rather than
 > replacing it. It states no present obligation.
+
+Compatibility (added 2026-12-23 under owner decision G-1). In prose documents:
+
+> **Compatibility representation.** This artifact defines a shape that existing records conform to and
+> that new authors MUST NOT target. It states no obligation of the current release; the normative
+> grammar is named here and the supported mapping between the two is declared, with its limits, in
+> `governance/compatibility.json`.
+
+A JSON Schema cannot carry a prose banner, so `schemas/interface.schema.json` carries the same claim in
+three machine-readable fields — `x-oaif-normative-status: "COMPATIBILITY"`,
+`x-oaif-grammar-identity` naming its own bare token, and `x-oaif-successor` naming the successor file —
+and `specification/core.md:5` was amended the same day to stop calling it the authoritative structure.
 
 Normative documents carry no banner; their status is asserted by a row in
 `governance/normative-status.json`, because a document declaring itself normative in its own prose
@@ -200,6 +256,27 @@ declared semantic loss: dialect 4 is a second complete grammar with `ACTION_STAT
 interface schema named at `specification/core.md:5`. Note that this citation is to a
 non-allowlisted path prefix — see section 8.
 
+**This section's F-4 case is closed; the rule stands.** Owner decision G-1 of 2026-12-23 named the
+surviving identity, which is the only act step 3 of the rule allowed to end the suspension, and the
+census in `tests/test_artifact_classes.py` now sees one claimant per bare token rather than two
+claimants per token. What the decision did NOT do is retire this section: the rule still governs any
+future pair of documents that both claim one bare token, and the four steps are still the only lawful
+route out of such a state — a reader may not repair a suspension by preference, recency, byte count or
+which implementation a tool happens to have. Two of the section's premises survive the closure
+unchanged and are the reason it is worth keeping: the two `required` sets still share only `format`, so
+the split was of *standing* and not of a shared language, and dialect 4's `ACTION_STATES` vocabulary is
+still what made the demotion of either side a real loss — which is why `grammar/capability-matrix.md` section 7 now carries a dated disposition for each of the
+seven capabilities the compatibility grammar holds and the normative one does not — one refused successor,
+two stated losses, one partial successor whose rest is carried by named artifacts outside the grammar, and
+three declared carriers outside the grammar — and why the 25 records under collection-4.0.0/contracts/ keep
+their bytes. Rewritten 2026-12-23: the sentence this replaces claimed "a declared carrier or documented
+successor for each of the seven", which two of the seven do not have, and a disposition that reads as a
+successor where the projector only refuses is how an obligation gets recorded as closed without closing.
+That section also states what its key-absence derivation cannot see: D4 narrows `representation` from 14
+values to 5 and refuses a member-level `unit` rather than dropping it, neither of which is a missing key. `specification/core.md:5` was amended the same day, so
+the "promoting it destroys the interface schema named at `specification/core.md:5`" horn of the dilemma
+is closed from the prose side as well as the schema side.
+
 ### 5.4 An external executable-standard authority
 
 External documents (AUTOSAR CAPI, Eclipse S-CORE, ITU-T, ISO, ASAM, UNECE, a national body) have **no
@@ -256,10 +333,30 @@ Counts, reproducible with
 | historical | 24 |
 | **total** | **560** |
 
-The 30 normative rows are: 11 in specification/, 16 in schemas/ (15 `*.schema.json` plus
-`schemas/profiles.json`; `schemas/README.md` is the one `informative` row in that tree), `LICENSE`,
-`NOTICE`, and `collection-4.0.0/dialect4/schema.json` — the last recorded as an unresolved rival
-claimant under section 5.3, not as a winner. Reproduce the per-area split with:
+**Dated re-measure, 2026-12-23 (owner decision G-1).** The table above is the `b2e702d` key set and is
+left intact; the register on this branch was re-derived against the tracked index at the revision G-1
+landed on. Reproduce with
+`python -c "import json;print(json.load(open('governance/normative-status.json'))['counts'])"`:
+
+| status | rows | delta against the table above |
+| --- | --- | --- |
+| informative | 548 | +88 |
+| rationale | 47 | +1 |
+| normative | 29 | −1 |
+| historical | 24 | 0 |
+| compatibility | 1 | +1 (new status, section 2.5) |
+| **total** | **649** | +89 |
+
+The `−1 / +1` pair is G-1 and nothing else: `schemas/interface.schema.json` moved from `normative` to
+`compatibility`, and `collection-4.0.0/dialect4/schema.json` remains the register's only `normative`
+schema outside `schemas/`. So the 29 normative rows are 11 in `specification/`, 15 in `schemas/`
+(`schemas/profiles.json` plus 14 `*.schema.json` — `interface.schema.json` is the row that left this
+population, and `schemas/README.md` remains `informative`), `LICENSE`, `NOTICE`, and the dialect 4
+schema. `git ls-files | wc -l` returns **649** at this revision with **0** rows naming an untracked path
+and **0** tracked paths lacking a row — the coverage assertion
+`tests/test_normative_status.py::test_ns_the_register_covers_every_tracked_path` measures exactly that
+in both directions, so §6.3's "75 tracked-and-unclassified" population is closed here rather than
+carried. Reproduce the per-area split with:
 
 ```
 python -c "import json,collections;d=json.load(open('governance/normative-status.json'))['rows']; \
@@ -425,7 +522,8 @@ than the schema glob the earlier census walked) and `test_ns_no_row_records_a_re
 `review_status` reads `NOT_RECORDED`); the duplicate-claimant limb is the identity-token census in
 `tests/test_artifact_classes.py` -- `test_identity_token_has_exactly_the_declared_claimants`,
 `test_identity_census_sees_a_claim_it_has_never_been_given`,
-`test_identity_claimants_are_the_rows_the_register_suspends` and
+`test_identity_claimants_are_the_rows_the_register_labels`, renamed from
+`..._register_suspends` when owner decision G-1 of 2026-12-23 closed the fork, and
 `test_the_two_identity_claimants_admit_no_common_record` -- cited from the existing `OAIF2-076` row, as
 this paragraph said the join would be, with no new obligation identifier allocated. Second, the third
 limb's own wording was wrong: the two claimants do not have disjoint `required` sets. They share
