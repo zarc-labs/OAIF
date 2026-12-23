@@ -690,7 +690,8 @@ class CompletionRegisterTests(unittest.TestCase):
         """The register credits an implementation where it lives, and owner decision G-3 moved the
         native lane to tools/ on 2026-12-23. A graph rooted only at the package kept walking after the
         move and reported an empty result, which is the failure shape this method exists to refuse: it
-        cost 188 implementation pointers the day it was written, and no other gate noticed."""
+        cost 181 implementation pointers the day it was written -- 290 native and reached-through paths
+        gone, 109 repointed -- and register-verify returned 0 over the shrunken artifact."""
         paths = register.module_paths()
         lane = sorted(rel for rel in paths.values() if rel.startswith("tools/"))
         self.assertTrue(lane, "the import graph names no module outside the shipped package, so a "
