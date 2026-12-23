@@ -13,11 +13,11 @@ interoperability, hardware or approval claim.
 
 from __future__ import annotations
 import ctypes as C
-from .contract import InvalidContract, canonical, digest, fail, structural, validate
-from .wire import PROFILE_VERSION, checked_value
-from .native_pins import ONNXRUNTIME_SDK_INPUT
-from .native_evidence import blocked, observation
-from .profile_registry import NATIVE_PROFILES
+from oaif.contract import InvalidContract, canonical, digest, fail, structural, validate
+from oaif.wire import PROFILE_VERSION, checked_value
+from tools.native_pins import ONNXRUNTIME_SDK_INPUT
+from tools.native_evidence import blocked, observation
+from oaif.profile_registry import NATIVE_PROFILES
 
 # One row per folded native profile: the pinned library's own exchange it dispatches to. It is
 # declared empty here and filled by ``oaif/native.py``, where the slice entry points and the profile

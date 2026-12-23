@@ -4,8 +4,9 @@ The profile vocabulary is three disjoint things and this module keeps them apart
 
 * the *contract* profiles a review selects, declared once in schemas/profiles.json and read from
   there by oaif/contract.py, whose names and obligation columns appear nowhere else as a list;
-* the *slice* profiles an interchange binds, declared by the implementation registry of the layer
-  that runs them: oaif/wire.PROFILES, oaif/models.PROFILES, oaif/native.PROFILES;
+* the *slice* profiles an interchange binds, declared by the registry of the layer that runs them:
+  oaif/wire.PROFILES and oaif/models.PROFILES, plus the native group of
+  oaif/profile_registry.py, which is the same table the quarantined tools/native.py re-exports;
 * the register rows that pair a slice with a technology, whose union of those three groups is the
   invariant oaif/catalog.py checks on every read of bindings/catalog.json.
 
@@ -13,6 +14,12 @@ Authority stays where the work is done. A slice profile that no layer implements
 a plan schema, so the three layer registries remain the source for their groups: moving their names
 into the contract registry would recreate the second declaration this module exists to remove, and
 adding a native slice would again mean editing two files in lockstep.
+
+Changed 2026-12-23 under owner decision G-3: this module may no longer reach a hardware-facing module
+at load time, so the native group is read from ``oaif/catalog.py``, which re-exports the registry leaf
+``oaif/profile_registry.NATIVE_PROFILES`` rather than a copy of it. The identity is asserted by
+``tests/test_layer_contract.py``; the authority is unchanged because that table was always authored in
+the registry leaf, and the quarantined lane's ``PROFILES`` was only ever a re-export of it.
 
 What is generated is the *restatement* of those vocabularies inside the JSON Schemas: the profile
 enums, the ``maxItems`` bounds that pair with them, and the ``required`` key lists that pair with
@@ -43,8 +50,8 @@ import sys
 from pathlib import Path
 from typing import Any, Callable
 
-from . import models, native, wire
-from .catalog import ALL_PROFILES
+from . import models, wire
+from .catalog import ALL_PROFILES, NATIVE_PROFILES
 from .contract import (PROFILE_REGISTRY, PROFILE_REGISTRY_FILE, InvalidContract, ROOT, check_tree,
                        fail, invalidate_schema_registry, read_local_schema)
 
@@ -115,7 +122,7 @@ DERIVED_BLOCKS: tuple[Block, ...] = (
     Block(CATALOG_SCHEMA, "/properties/entries/items/allOf/0/then/properties/profile/enum",
           lambda registry, root: slice_vocabulary()),
     Block(MODEL_SCHEMA, "/properties/profile/enum", lambda registry, root: list(models.PROFILES)),
-    Block(NATIVE_SCHEMA, "/properties/profile/enum", lambda registry, root: list(native.PROFILES)),
+    Block(NATIVE_SCHEMA, "/properties/profile/enum", lambda registry, root: list(NATIVE_PROFILES)),
     Block(WIRE_SCHEMA, "/properties/profile/enum", lambda registry, root: list(wire.PROFILES)),
     # A width map's ``required`` list restates the keys the same document declares. The widths and
     # bases themselves are authored in the schema and read by oaif/wire.py, which refuses a profile
@@ -300,7 +307,7 @@ def count_report() -> dict[str, int]:
     return {"contract_profiles": len(PROFILE_REGISTRY),
             "wire_slices": len(wire.PROFILES),
             "model_slices": len(models.PROFILES),
-            "native_slices": len(native.PROFILES),
+            "native_slices": len(NATIVE_PROFILES),
             "slice_profiles": len(ALL_PROFILES),
             "generated_blocks": len(DERIVED_BLOCKS),
             "generated_files": len({block.name for block in DERIVED_BLOCKS})}

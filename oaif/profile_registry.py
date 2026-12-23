@@ -13,7 +13,8 @@ The dependency direction this establishes.
 
     catalog.py  ------>  profile_registry.py  --+--> oaif.GRAMMAR_IDENTITY (the grammar authority)
     wire.py     -----/                          +--> contract.py      (fail, for the invariants below)
-    models.py   -----/                          +--> native_pins.py    (the ONNX fetched-input record)
+    models.py   -----/                          +--> (nothing else; the ONNX fetched-input record
+                                                |     moved out of the package on 2026-12-23)
     native.py   -----/
 
 The arrow reverses for the three execution modules: they bind their historic attribute names to the
@@ -41,10 +42,21 @@ profile descriptions name them, and a description must not be able to outlive th
 """
 from . import GRAMMAR_IDENTITY as PROFILE_VERSION
 from .contract import fail
-from .native_pins import ONNXRUNTIME_SDK_INPUT
 
 FLATBUFFERS_SDK_VERSION = "25.2.10"
-ONNXRUNTIME_SDK_SERIES = ".".join(ONNXRUNTIME_SDK_INPUT["version"].split(".")[:2])
+# Cut on 2026-12-23 under owner decision G-3: this leaf may not import the native lane, which
+# left the package for tools/, and a load-time edge from the authoring registry into a
+# hardware-facing record is the coupling the decision names. The series the description below
+# publishes is stated here instead, exactly as it was derived: it was, and stays,
+# the first two components of ONNXRUNTIME_SDK_INPUT["version"] in tools/native_pins.py. That is
+# now two holders of one release. What guards the pair today is measured, not hoped: tests/
+# test_spec_claims.py:836 refuses a disagreement between the onnxruntime row of
+# requirements-verification.txt and ONNXRUNTIME_SDK_INPUT["version"] (1.32.0), and
+# tests/test_environment_record.py pins the equivalent FlatBuffers row above — but NO test yet
+# compares THIS constant to the record, which is the gap owner decision G-3 leaves open on purpose
+# rather than describing as closed. A reader must not infer from this comment that the series is
+# pinned; adding that assertion is a named task in the quarantine brief, not an existing gate.
+ONNXRUNTIME_SDK_SERIES = "1.32"
 
 # The wire registry: profile -> (the member kind this slice may project, the technology the plan
 # names). Moved verbatim out of oaif/wire.py, which re-exports it under its own name PROFILES.
@@ -84,7 +96,7 @@ MODEL_FAMILIES=("yaml","json","text")
 MODEL_PROFILES={name:(row[0],row[3]) for name,row in MODEL_SLICES.items()}
 
 # The native registry: profile -> the technology prose the plan carries. Moved verbatim out of
-# oaif/native.py, which re-exports it as its own PROFILES. The two interpolated releases are the
+# tools/native.py, which re-exports it as its own PROFILES. The two interpolated releases are the
 # constants above, so a description tracks the pin it was measured from.
 NATIVE_PROFILES={
     "c_abi_u32": "C ABI uint32_t pure observation transfer",

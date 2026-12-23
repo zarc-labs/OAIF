@@ -10,10 +10,10 @@ from __future__ import annotations
 from pathlib import Path
 import re
 import tempfile
-from .contract import canonical, fail
-from .wire import PROFILE_VERSION, checked_value
-from .native_ceremony import BROKEN_PROBE, _exchange_slice, _executor, _result, check_plan
-from .native_evidence import blocked, measured
+from oaif.contract import canonical, fail
+from oaif.wire import PROFILE_VERSION, checked_value
+from tools.native_ceremony import BROKEN_PROBE, _exchange_slice, _executor, _result, check_plan
+from tools.native_evidence import blocked, measured
 
 
 def _mcp_server(name):

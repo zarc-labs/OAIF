@@ -13,10 +13,10 @@ independent, interoperability, hardware or approval claim.
 """
 
 from __future__ import annotations
-from .contract import fail
-from .wire import checked_value
-from .native_ceremony import _exchange_slice, _refused, _result, check_plan
-from .native_evidence import blocked, measured
+from oaif.contract import fail
+from oaif.wire import checked_value
+from tools.native_ceremony import _exchange_slice, _refused, _result, check_plan
+from tools.native_evidence import blocked, measured
 
 
 _ETSITS_ASN="""ItsPduHeader DEFINITIONS AUTOMATIC TAGS ::= BEGIN

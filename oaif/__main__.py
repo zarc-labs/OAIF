@@ -10,9 +10,27 @@ from .architecture import review as review_deployment
 from .composition import pinned_contract_limit, validate_composition
 from .wire import plan, encode, decode, openapi, PAYLOAD_MAX_OCTETS
 from .catalog import summary as binding_summary
-from . import (artifacts, baseline, digest_index, interop, models, native, payload,
+from . import (artifacts, baseline, digest_index, interop, models, payload,
                 qualification, register)
 from . import __version__
+
+# Owner decision G-3 (2026-12-23): the command-line entry point may not reach a hardware-facing
+# module at load time, so the quarantined native lane is imported inside the ``native-plan``
+# branch below rather than at module scope. The lane ships in no distribution, so this is a
+# source-tree command; it refuses with the reason instead of silently dropping the verb.
+
+
+def _native_lane():
+    """The quarantined native lane, or a refusal naming where it went."""
+    try:
+        from tools import native as lane
+    except ImportError as exc:
+        raise InvalidContract(
+            "the native review-slice lane is outside the oaif package in this checkout "
+            "(governance/relocation/relocation-register.csv, owner decision G-3); run "
+            "`python -m oaif native-plan` from a repository checkout, where the pinned vendor "
+            "SDKs of requirements-verification.txt are also installed") from exc
+    return lane
 
 def safe_text(v: object) -> str:
     # Escape markup; the card can be rendered by a Markdown application.
@@ -297,7 +315,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.command=="qualification-assess":
             return _run_qualification_assess(args)
         if args.command=="native-plan":
-            print(json.dumps(native.plan(validate(load(args.contract)),args.member,args.profile),sort_keys=True));return 0
+            print(json.dumps(_native_lane().plan(validate(load(args.contract)),args.member,args.profile),sort_keys=True));return 0
         if args.command.startswith("model-"):
             return _run_model(args)
         if args.command == "binding-catalog":

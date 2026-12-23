@@ -17,10 +17,10 @@ import ctypes as C
 # loader probe below would die with an AttributeError before it could report an absent HDF5 library.
 import ctypes.util
 import tempfile
-from .contract import fail
-from .wire import checked_value
-from .native_ceremony import _result, check_plan
-from .native_evidence import blocked, measured
+from oaif.contract import fail
+from oaif.wire import checked_value
+from tools.native_ceremony import _result, check_plan
+from tools.native_evidence import blocked, measured
 
 
 def _hdf5():

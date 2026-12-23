@@ -7,9 +7,9 @@ independent, interoperability, hardware or approval claim.
 """
 
 from __future__ import annotations
-from .contract import fail
-from .native_ceremony import _exchange_slice, _refused
-from .native_evidence import measured
+from oaif.contract import fail
+from tools.native_ceremony import _exchange_slice, _refused
+from tools.native_evidence import measured
 
 
 _XCP="0.31.0"

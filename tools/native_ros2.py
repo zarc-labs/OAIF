@@ -7,9 +7,9 @@ independent, interoperability, hardware or approval claim.
 """
 
 from __future__ import annotations
-from .contract import fail
-from .native_ceremony import _exchange_slice
-from .native_evidence import measured
+from oaif.contract import fail
+from tools.native_ceremony import _exchange_slice
+from tools.native_evidence import measured
 
 
 _ROS2 = "0.11.11"

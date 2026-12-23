@@ -72,7 +72,34 @@ DIGEST_INDEX_FORMAT = "oaif.digest-index/" + CANDIDATE_VERSION
 # environment and the guide routes the engineer to the test campaign instead of a subcommand.
 # The anchor sentence is asserted by test_cli_native_campaign_exemption_stays_documented, so an
 # exemption cannot outlive the documentation that justifies it.
-CAMPAIGN_MODULES = {"native"}
+#
+# Owner decision G-3 (2026-12-23) quarantined this lane out of the shipped package into tools/, so
+# the declaration names the 21 moved lane modules plus the one campaign member the decision left in
+# oaif/: dds_types, the CycloneDDS type declarations the lane reaches through this package
+# (governance/relocation/relocation-plan.md section 3.4). Single copy by design: this is the one
+# place the set is written down, and the campaign-reachability assertions in
+# tests/test_layer_contract.py and the boundary exemption in tests/test_release_gates.py both read
+# it out of this file rather than restating it.
+CAMPAIGN_MODULES = {
+    "dds_types", "native", "native_abi", "native_accelerator", "native_bus", "native_ceremony",
+    "native_column", "native_description", "native_device", "native_diagnostics", "native_evidence",
+    "native_industrial", "native_measurement", "native_middleware", "native_osi", "native_pins",
+    "native_ros2", "native_rpc", "native_scenario", "native_serialization", "native_transport",
+    "native_v2x",
+}
+# Lane members that carry no public entry point at all: native_pins is the pinned vendor-layer
+# record, declared as a lane member for its single-holder digest rule
+# (tests/test_native_bindings.py) rather than for an undispatched capability. Naming it here keeps
+# the assertion below two-sided: an entry point appearing in a data module is as much a drift as
+# one disappearing from a capability module.
+CAMPAIGN_DATA_MODULES = {"native_pins"}
+# The campaign members that stayed inside the shipped package. Asserted against the package
+# directory by test_cli_native_campaign_exemption_stays_documented, so a lane module cannot drift
+# back into oaif/ without this line changing, and a declared survivor cannot leave unnoticed.
+CAMPAIGN_PACKAGE_SURVIVORS = {"dds_types"}
+# The quarantined lane's root. Source-only: pyproject.toml ships the oaif package and nothing else,
+# so a module here is in no wheel and reaches no installed consumer.
+LANE = ROOT / "tools"
 COMMAND_TOKEN = re.compile(r"`python -m oaif ([a-z][a-z0-9-]*)(?=[\s`])")
 # The same invocation with its argument text, so a documented flag can be resolved against the
 # parser that has to accept it. COMMAND_TOKEN alone stops at the command name and cannot see
@@ -81,8 +108,30 @@ GUIDE_INVOCATION = re.compile(r"`python -m oaif ([a-z][a-z0-9-]*)((?:\s+[^\n`]*)
 DOCUMENTED_FLAG = re.compile(r"(--[a-z][a-z0-9-]*)")
 
 
-def module_names():
-    return sorted(path.stem for path in PKG.glob("*.py"))
+def module_paths(base=None):
+    """Every module file of a root, recursively.
+
+    Recursive because owner decision G-3 made the non-recursive form a hole rather than a
+    simplification: the reader is pointed at two roots now, and a lane that acquires a
+    subpackage must not become invisible to the surface census the way a subpackage of oaif/
+    would. ``__pycache__`` is excluded so a stale compiled tree cannot answer for a source one.
+    """
+    return sorted(path for path in (PKG if base is None else base).rglob("*.py")
+                  if "__pycache__" not in path.parts)
+
+
+def module_names(base=None):
+    return sorted(path.stem for path in module_paths(base))
+
+
+def module_source(name):
+    """The file a named module is read from: the shipped package first, then the quarantined lane."""
+    for base in (PKG, LANE):
+        path = base / f"{name}.py"
+        if path.is_file():
+            return path
+    raise AssertionError(f"no module {name} in {PKG.relative_to(ROOT)} or "
+                         f"{LANE.relative_to(ROOT)} to read a surface from")
 
 
 PORTABLE = REPO / "verify-portable.yml"
@@ -525,7 +574,7 @@ def site_secret_shapes():
 
 
 def module_tree(name):
-    return ast.parse((PKG / f"{name}.py").read_text(encoding="utf-8"))
+    return ast.parse(module_source(name).read_text(encoding="utf-8"))
 
 
 def referenced(tree):
@@ -747,6 +796,12 @@ class CliSurface(unittest.TestCase):
         for name in module_names():
             if name in self.closure:
                 continue
+            if name in CAMPAIGN_MODULES:
+                # dds_types is the case this branch exists for: after owner decision G-3 the only
+                # module that imports it at module scope lives in tools/, so the shipped CLI reaches
+                # it through no path at all. That is the quarantine working, not an orphan, and the
+                # exemption set -- not a per-module exception -- is what says so.
+                continue
             tree = module_tree(name)
             source = (PKG / f"{name}.py").read_text(encoding="utf-8")
             guarded = f"python -m oaif.{name}" in source and "__name__" in source
@@ -772,11 +827,34 @@ class CliSurface(unittest.TestCase):
 
     def test_cli_native_campaign_exemption_stays_documented(self):
         guide = GUIDE.read_text(encoding="utf-8")
-        self.assertTrue(CAMPAIGN_MODULES <= self.closure,
-                        "an exempted campaign module is not part of the CLI closure")
+        package, lane = set(module_names()), set(module_names(LANE))
+        # The exemption must name modules that exist, and it must name them in the right root. A
+        # name in neither root is a stale exemption; a lane name inside oaif/ or a package name in
+        # tools/ means the quarantine is no longer the one this file declares.
+        self.assertEqual(sorted(CAMPAIGN_MODULES - package - lane), [],
+                         "the campaign exemption names a module neither root carries")
+        self.assertEqual(CAMPAIGN_MODULES & package, CAMPAIGN_PACKAGE_SURVIVORS,
+                         "a campaign module is back inside the shipped package, or a declared "
+                         "survivor left it")
+        self.assertEqual(CAMPAIGN_MODULES - CAMPAIGN_PACKAGE_SURVIVORS, CAMPAIGN_MODULES & lane,
+                         "an exempted campaign module is not in the quarantined lane root")
+        # The whole point of the move: the shipped CLI reaches no lane module, so the exemption is
+        # not hiding an undispatched capability inside the wheel. Read from the closure the checker
+        # builds, not asserted against a copy of it.
+        self.assertEqual(sorted(self.closure & (lane - package)), [],
+                         "the CLI import closure reaches a quarantined lane module")
+        self.assertTrue(CAMPAIGN_PACKAGE_SURVIVORS <= CAMPAIGN_MODULES,
+                         "a declared survivor is not exempted, so it is reported as unreachable")
         for name in sorted(CAMPAIGN_MODULES):
-            self.assertTrue(public_functions(module_tree(name)),
-                            f"{name} is exempted but declares no public entry point to exempt")
+            with self.subTest(module=name):
+                entries = public_functions(module_tree(name))
+                if name in CAMPAIGN_DATA_MODULES:
+                    self.assertEqual(entries, [],
+                                     f"{name} is declared data-only but now declares {sorted(entries)};"
+                                     " it needs the capability exemption it is not carrying")
+                else:
+                    self.assertTrue(entries,
+                                    f"{name} is exempted but declares no public entry point to exempt")
         self.assertIn("exercise adapters through the test campaign", guide,
                       "the sentence justifying the campaign exemption left the guide")
 

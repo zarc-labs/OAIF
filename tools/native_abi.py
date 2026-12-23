@@ -8,10 +8,10 @@ independent, interoperability, hardware or approval claim.
 
 from __future__ import annotations
 import ctypes as C
-from .contract import fail
-from .wire import checked_value
-from .native_ceremony import _result, check_plan
-from .native_evidence import measured
+from oaif.contract import fail
+from oaif.wire import checked_value
+from tools.native_ceremony import _result, check_plan
+from tools.native_evidence import measured
 
 
 def c_abi(contract,p,value,provider):

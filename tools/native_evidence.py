@@ -19,7 +19,7 @@ artifact named beside it. It is not an independent verification, an interoperabi
 hardware qualification or an approval, and it says nothing about any target device.
 """
 from __future__ import annotations
-from .contract import fail
+from oaif.contract import fail
 
 # The ledger: one row per profile whose slice has run in this process.
 RECORDS = {}

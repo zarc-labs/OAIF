@@ -4,7 +4,8 @@ Dependency direction (OAIF-QA-007). This module answers one question -- does the
 describe exactly the profiles this candidate can execute, and under which exercise category -- and it
 answers it from tables, never from behaviour. It used to obtain those tables by importing the three
 execution modules it reports on; it now imports the registry leaf ``oaif/profile_registry.py`` and the
-stable abstraction ``oaif.contract``, and none of ``wire``, ``models`` or ``native``. An encoder, a
+stable abstraction ``oaif.contract``, and none of ``wire``, ``models`` or the quarantined native
+lane. An encoder, a
 projection or an SDK ceremony can therefore change without moving what the catalogue means, and the
 leaf has no edge back out, so the arrangement cannot form a cycle. ``PROFILE_GROUPS`` and
 ``ALL_PROFILES`` stay resolvable from this module because ``oaif.status``, ``oaif.vocabulary`` and the

@@ -19,21 +19,21 @@ in the same commit; both reports say so, and neither was weakened to let the spl
 """
 
 from __future__ import annotations
-from .contract import fail
-from .wire import PROFILE_VERSION, checked_value
+from oaif.contract import fail
+from oaif.wire import PROFILE_VERSION, checked_value
 
-from .native_abi import (
+from tools.native_abi import (
     c_abi,
     dlpack_cpu,
     automotive_frame,
     fmi3_cs,
 )
-from .native_accelerator import (
+from tools.native_accelerator import (
     mpi_local_peer,
     onnx_identity_model,
     onnx_cpu,
 )
-from .native_bus import (
+from tools.native_bus import (
     canopen_sdo_u32,
     _LIN_LDF,
     lin_ldf_signal_u32,
@@ -45,7 +45,7 @@ from .native_bus import (
     _j1939_settle,
     j1939_tp_bam_u32,
 )
-from .native_ceremony import (
+from tools.native_ceremony import (
     EXCHANGE_SLICES,
     _FLATBUFFERS_SDK,
     _ONNXRUNTIME_SERIES,
@@ -69,7 +69,7 @@ from .native_ceremony import (
     _quiet_model_log,
     _dissected_as_message,
 )
-from .native_column import (
+from tools.native_column import (
     _hdf5,
     _ok,
     hdf5_roundtrip,
@@ -77,7 +77,7 @@ from .native_column import (
     parquet_column_u32,
     mdf_channel_u32,
 )
-from .native_description import (
+from tools.native_description import (
     _REQIF_STAMP,
     reqif_attribute_u32,
     _FRANCA,
@@ -89,11 +89,11 @@ from .native_description import (
     _franca_idl_exchange,
     franca_idl_u32,
 )
-from .native_device import (
+from tools.native_device import (
     _ble_att_exchange,
     ble_att_u32,
 )
-from .native_diagnostics import (
+from tools.native_diagnostics import (
     _UDS_DID,
     _uds_codec,
     _isotp_layer,
@@ -110,7 +110,7 @@ from .native_diagnostics import (
     _odx_exchange,
     odx_dop_u32,
 )
-from .native_evidence import (
+from tools.native_evidence import (
     RECORDS,
     MEASURED,
     BLOCKED,
@@ -121,7 +121,7 @@ from .native_evidence import (
     partitions,
     _clear,
 )
-from .native_industrial import (
+from tools.native_industrial import (
     _ethercat_exchange,
     ethercat_dlpdu_u32,
     _ptp_exchange,
@@ -133,7 +133,7 @@ from .native_industrial import (
     _tsn_8021q_frame_exchange,
     tsn_8021q_frame_u32,
 )
-from .native_measurement import (
+from tools.native_measurement import (
     _XCP,
     _pyxcp_pinned,
     _xcp_exchange,
@@ -146,7 +146,7 @@ from .native_measurement import (
     _a2l_description_exchange,
     a2l_description_u32,
 )
-from .native_middleware import (
+from tools.native_middleware import (
     zenoh_keyexpr_u32,
     opcua_variable_u32,
     _UAMQP,
@@ -157,7 +157,7 @@ from .native_middleware import (
     _someip_exchange,
     someip_message_u32,
 )
-from .native_osi import (
+from tools.native_osi import (
     _OSI_TOOLS,
     _OSI_PROTOBUF,
     OSI_MINIMUM_PROTO,
@@ -165,10 +165,10 @@ from .native_osi import (
     _osi_sensor_view_exchange,
     osi_sensor_view_u32,
 )
-from .native_pins import (
+from tools.native_pins import (
     ONNXRUNTIME_SDK_INPUT,
 )
-from .native_ros2 import (
+from tools.native_ros2 import (
     _ROS2,
     _ROS2_OBSERVATION,
     _ROS2_DEFINITIONS,
@@ -183,7 +183,7 @@ from .native_ros2 import (
     _ros2_cdr_exchange,
     ros2_cdr_u32,
 )
-from .native_rpc import (
+from tools.native_rpc import (
     _mcp_server,
     mcp_resource,
     GRPC_PROTO,
@@ -203,25 +203,25 @@ from .native_rpc import (
     _a2a_observation_exchange,
     a2a_jsonrpc_u32,
 )
-from .native_scenario import (
+from tools.native_scenario import (
     _SCENARIOGEN,
     _scenariogeneration_pinned,
     _openscenario_exchange,
     openscenario_u32,
 )
-from .native_serialization import (
+from tools.native_serialization import (
     flatbuffers_u32,
     CAPNP_SCHEMA,
     _CAPNP,
     _capnp_observations,
     capnp_canonical_u32,
 )
-from .native_transport import (
+from tools.native_transport import (
     _review_certificate,
     quic_datagram_u32,
     ocpp_j_data_u32,
 )
-from .native_v2x import (
+from tools.native_v2x import (
     _ETSITS_ASN,
     _ETSITS_VECTORS,
     _J2735_ASN,
@@ -265,7 +265,7 @@ def dds_rtps_u32(contract,p,value):
     from cyclonedds.pub import DataWriter
     from cyclonedds.sub import DataReader
     from cyclonedds.topic import Topic
-    from .dds_types import Observation
+    from oaif.dds_types import Observation
     created=[]
     try:
         # Each entity is recorded as it is built, so an exchange that fails part-way through

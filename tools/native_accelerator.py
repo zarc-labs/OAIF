@@ -11,10 +11,10 @@ from pathlib import Path
 import ctypes as C
 import ctypes.util
 import tempfile
-from .contract import fail
-from .wire import checked_value
-from .native_ceremony import _result, check_plan
-from .native_evidence import blocked, measured
+from oaif.contract import fail
+from oaif.wire import checked_value
+from tools.native_ceremony import _result, check_plan
+from tools.native_evidence import blocked, measured
 
 
 def mpi_local_peer(contract,p,value):
@@ -87,7 +87,7 @@ def onnx_identity_model():
     """Original fixed one-element ONNX IR 8 identity graph (opset 13).
     Minimal Protobuf construction, not a general model generator or parser.
     """
-    from .wire import varint
+    from oaif.wire import varint
     def i(field,n):return varint(field*8)+varint(n)
     def b(field,value):
         if isinstance(value,str):value=value.encode("ascii")

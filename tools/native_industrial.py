@@ -7,9 +7,9 @@ independent, interoperability, hardware or approval claim.
 """
 
 from __future__ import annotations
-from .contract import fail
-from .native_ceremony import _dissected_as_message, _exchange_slice, _quiet_model_log, _refused, _scapy_pinned
-from .native_evidence import measured
+from oaif.contract import fail
+from tools.native_ceremony import _dissected_as_message, _exchange_slice, _quiet_model_log, _refused, _scapy_pinned
+from tools.native_evidence import measured
 
 
 def _ethercat_exchange(n):

@@ -556,7 +556,11 @@ def slug(text: str) -> str:
 
 
 def slice_module(kind) -> str:
-    return {"WIRE": "oaif/wire.py", "MODEL": "oaif/models.py", "NATIVE": "oaif/native.py"}[
+    return {"WIRE": "oaif/wire.py", "MODEL": "oaif/models.py",
+        # Owner decision G-3 (2026-12-23): the native review-slice lane is quarantined outside the
+        # package, so a register row names the lane where it now lives rather than a module that
+        # ships in no distribution.
+        "NATIVE": "tools/native.py"}[
         kind if kind in ("WIRE", "MODEL", "NATIVE") else "NATIVE"]
 
 

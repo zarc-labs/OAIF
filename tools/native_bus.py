@@ -9,10 +9,10 @@ independent, interoperability, hardware or approval claim.
 from __future__ import annotations
 from pathlib import Path
 import tempfile
-from .contract import fail
-from .wire import checked_value
-from .native_ceremony import _refused, _result, check_plan
-from .native_evidence import blocked, measured
+from oaif.contract import fail
+from oaif.wire import checked_value
+from tools.native_ceremony import _refused, _result, check_plan
+from tools.native_evidence import blocked, measured
 
 
 def canopen_sdo_u32(contract,p,value):
