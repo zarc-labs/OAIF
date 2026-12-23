@@ -55,7 +55,7 @@ Actual evidence situation, all of it re-runnable:
   `python collection-4.0.0/dialect4/check_contracts.py` as
   "25 indexed declarations, 410 members, 918 value cases; no provider execution."
 - 105 identifiers in `specification/core.md:99`, of which the kit references none by id: measured, zero
-  `OAIF2-*` strings appear in any file under `tck/cases/`. That missing bridge is the subject of
+  `OAIF2-*` strings appear in any file under tck/cases/. That missing bridge is the subject of
   `conformance/statement-map.md` and is the level's largest honest weakness.
 
 Refusal discipline is the level's real content, not a footnote. A near-miss refused for a reason other

@@ -63,7 +63,7 @@ Everything below was read from the committed tree at the base revision; nothing 
 
 A proposed `schemas/match-result.schema.json` (draft shape only — **not committed here**) describing
 the document `match_offers` already emits. Dialect identity follows every other schema in
-`schemas/`: a `format` const of `oaif/4.0.0`.
+schemas/: a `format` const of `oaif/4.0.0`.
 
 ### 3.1 Result level
 

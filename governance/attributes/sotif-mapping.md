@@ -87,7 +87,7 @@ the invention the wave-2 external-source rule forbids.
    §9/§11 of the owner's program, not a drafting task for this lane.
 2. **Make `availability` mean something before claiming anything about insufficiency.** A model in which
    every member is optional cannot distinguish "this signal may be absent" from "this function may not
-   work here". If the intent is uniform optionality, `grammar/` should say so as a rule — the same F-7
+   work here". If the intent is uniform optionality, grammar/ should say so as a rule — the same F-7
    argument the preservation matrix makes about `access` — rather than store it 410 times.
 3. **Instantiate `$defs/outcome` for the functional-insufficiency case first.** `unsupported` and
    `unavailable` are the two values that would let a contract say "not covered" versus "not present
@@ -103,7 +103,7 @@ the invention the wave-2 external-source rule forbids.
   interface claims a triggering condition or a performance limitation* — i.e. the template must become
   per-item or be relabelled collection policy. Joins **OAIF2-029**.
 - `CHECK_NOT_IMPLEMENTED:` *`availability` is* `required` *for at least one member of every contract whose*
-  *profile is* `safety`*, or the uniform-optional rule is stated in* `grammar/`*.* Joins **OAIF2-016**.
+  *profile is* `safety`*, or the uniform-optional rule is stated in* grammar/*.* Joins **OAIF2-016**.
 - `CHECK_NOT_IMPLEMENTED:` *No member declares* `outcomes` *with* `unsupported` *and* `unavailable`
   *simultaneously unless* `effect` *is declared*, so the covered/not-covered distinction cannot be made
   without the fault/limitation distinction. Joins **OAIF2-016**.

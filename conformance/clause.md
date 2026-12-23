@@ -63,7 +63,7 @@ Permitted, with evidence attached:
   it produced;
 - that it reproduces the canonical bytes of a vector in `conformance/manifest.json`, citing the
   vector id and its `sha256`;
-- that it passes the kit cases in `tck/cases/`, citing case ids and the report `rungs_reached`, with
+- that it passes the kit cases in tck/cases/, citing case ids and the report `rungs_reached`, with
   `oaif/tck.py:115` understood as the rule that makes a near-miss refusal for another reason a
   `FORGED_PASS` rather than a result;
 - which of the 105 identifiers it does not meet. `OAIF2-095` requires a report to state the external
@@ -131,7 +131,7 @@ followed by a digit, and `tests/test_architecture_inventory.py:46` defines the t
 standards register at all, because no licensed clause text was read — "cite the edition and part, or
 not at all".
 
-Therefore, in every document under `conformance/`:
+Therefore, in every document under conformance/:
 
 - a locator of the form *clause N* MAY appear only on the same row as `NOT_VERIFIED`, meaning "this
   locator was not checked against primary text in this environment";
@@ -159,9 +159,9 @@ settled. It records no reviewer and no approval, and none can be recorded by an 
 
 ## 10. Intended check, not implemented in this wave
 
-`CHECK_NOT_IMPLEMENTED`: a wave-3 test SHOULD assert that every document under `conformance/` that
+`CHECK_NOT_IMPLEMENTED`: a wave-3 test SHOULD assert that every document under conformance/ that
 contains a locator matching the clause-claim pattern at `tests/test_architecture_inventory.py:45` also
-contains `NOT_VERIFIED` on the same line, that no document under `conformance/` contains the string
+contains `NOT_VERIFIED` on the same line, that no document under conformance/ contains the string
 "certified" outside a sentence that forbids the claim, and that every `OAIF2-` identifier cited under
-`conformance/` resolves to a bullet of the §7 register. The assertion would join the existing
+conformance/ resolves to a bullet of the §7 register. The assertion would join the existing
 `OAIF2-067` obligation row; no new requirement row is proposed, and none is added here.

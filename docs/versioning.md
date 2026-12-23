@@ -80,7 +80,7 @@ every derived identity site to survive it character for character.
    trees (`python -m oaif.sdk build`), the dialect-four projection
    (`python collection-4.0.0/dialect4/generate_collection.py`) and the
    governance records (`python -m oaif register-build`, `python -m oaif baseline-build`); the remainder
-   is hand-authored in `tck/`, `examples/`, `schemas/`, `conformance/`, `extensions/` and specification/.
+   is hand-authored in tck/, examples/, schemas/, conformance/, extensions/ and specification/.
 
 A grammar change is meant to be expensive and visible. What the split removes is the cost of a release
 that changes no grammar, not the review a grammar change needs.

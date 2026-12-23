@@ -125,7 +125,7 @@ did not record it.
 **No unresolved CR that affects the proposed release may stand at the gate.** Made checkable:
 
 * *Affects* means: `affected_paths` intersects the release surface (the package, the schemas,
-  specification/, `conformance/`, `bindings/`, the freeze manifest), **or** `blocks_release` is
+  specification/, conformance/, bindings/, the freeze manifest), **or** `blocks_release` is
   `true`, **or** the CR's disposition is `SUSPENDED` on an identity token the release declares.
 * *Unresolved* means any state other than `CLOSED-FIXED`, `REJECTED`, or an `ACCEPTED` whose
   `decision_record` names the commit that implemented it.

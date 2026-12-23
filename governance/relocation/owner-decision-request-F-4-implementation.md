@@ -59,7 +59,7 @@ Three shapes are consistent with "union grammar" and they are not interchangeabl
   required in one today is optional in the union or the union refuses records that are valid now;
 * **two schemas behind one token with a discriminator** — least change to either artifact, and the option
   the checker already implements in effect, since `oaif/contract.py:560` takes a schema *file name* from
-  its caller and no file under `oaif/` names `collection-4.0.0/dialect4/schema.json` at all.
+  its caller and no file under oaif/ names `collection-4.0.0/dialect4/schema.json` at all.
 
 Q2 decides whether "no record conforms to both" (proved by
 `test_the_two_identity_claimants_admit_no_common_record`) stops being true, which is the whole content of
@@ -79,7 +79,7 @@ things is decided:
   contradicts "demotes neither" in the plainest reading.
 
 The decision text does not choose among these, and the choice is visible downstream: 30 files under
-`collection-4.0.0/dialect4` carry the quoted identity string and 25 of them are contract documents
+collection-4.0.0/dialect4 carry the quoted identity string and 25 of them are contract documents
 (`git ls-files 'collection-4.0.0/dialect4/contracts/*' | wc -l`), so a re-tokening is a content migration
 of those rows, not an edit to a grammar file.
 
@@ -88,8 +88,8 @@ of those rows, not an edit to a grammar file.
 No text in this repository places the union grammar. Placement is not cosmetic here: the freeze manifest
 pins paths, `governance/normative-status.json` classifies paths, `governance/relocation/review-census-*.csv`
 enumerates them, and `tests/test_layout.py` gates where a module may be imported from. A union under
-`grammar/` lands in the lane that authored `ebnf.txt`; under `schemas/` it lands among the published
-structural schemas with a `$id` and a site path; under `collection-4.0.0/` it inherits the collection's
+grammar/ lands in the lane that authored `ebnf.txt`; under schemas/ it lands among the published
+structural schemas with a `$id` and a site path; under collection-4.0.0/ it inherits the collection's
 separate discovery route. Each answer implies a different set of re-pins, and one of them implies the
 interface schema's published `$id` stops being the identity a normative grammar is read from.
 

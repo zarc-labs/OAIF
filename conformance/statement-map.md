@@ -20,9 +20,9 @@ Three measured disconnects make this a gap rather than a relabelling exercise:
    case *cannot*: `oaif/tck.py:97` fixes the case record to a closed 13-field set with no field for an
    identifier, and `oaif/tck.py` refuses an unknown field.
 2. `grep -rn "OAIF-CAN" specification/requirements.md | wc -l` → **0**. No statement cites a vector; no
-   case file under `tck/cases/` names a vector either.
+   case file under tck/cases/ names a vector either.
 3. The 14 §12 area labels are **SECONDARY_ONLY**: searching the 14 labels as written across
-   specification/, governance/, `conformance/`, research/ and `tck/` yields hits for only 2 of them
+   specification/, governance/, conformance/, research/ and tck/ yields hits for only 2 of them
    (`value representation`, `version compatibility`). Reproduce with
    `git grep -niI "unicode representation" b2e702d | wc -l` → 0. Counts are taken against the baseline
    commit `b2e702d` and not against the working tree, because this very document is one of the files that
@@ -71,7 +71,7 @@ Exactly three, plus the existing edition token:
 **Clause-claim rule, adopted not invented.** `tests/test_architecture_inventory.py:45` defines a clause
 claim as the word "clause" followed by a digit, and `tests/test_architecture_inventory.py:524` asserts
 that `specification/references.md` contains none, on the stated ground that no licensed clause text was
-read. This file extends that convention across `conformance/`: a *clause N* locator may appear only on
+read. This file extends that convention across conformance/: a *clause N* locator may appear only on
 a row that also carries `NOT_VERIFIED` in the same row, and an unmapped row says so rather than going
 blank. Precedent for the wording is `research/r155-csms-traceability-mapping-2026-12-21.md:61` — "The
 regulation text has NOT been read … nothing below cites a clause number, paragraph or verbatim normative
@@ -208,7 +208,7 @@ every one with `conformance: NOT_ASSESSED` and `rights: NOT_RECORDED`.
 
 ## 7. What is deliberately not done here
 
-- **No new TCK fixture, README or note is added under `tck/`.** Rule §5.3 makes that a four-way change and
+- **No new TCK fixture, README or note is added under tck/.** Rule §5.3 makes that a four-way change and
   this lane has no write access to `oaif/tck.py`, `tck/kit.json` or the digest pins.
 - **No new `OAIF2-*` row is proposed.** `specification/requirements.md` closes with a prose obligation
   count that `tests/test_traceability.py:226` asserts, so an added row cascades into `specification/core.md`
@@ -232,7 +232,7 @@ every one with `conformance: NOT_ASSESSED` and `rights: NOT_RECORDED`.
 2. No `test_tck_*` method name appears in a `specification/requirements.md` evidence column other than
    the rows for `OAIF2-094` and `OAIF2-095` unless a case cites that identifier. This is the merge rule of
    §5.1 pointed at the direction that currently has 103 unbridged rows.
-3. Every file under `conformance/` matching the clause-claim pattern at
+3. Every file under conformance/ matching the clause-claim pattern at
    `tests/test_architecture_inventory.py:45` carries `NOT_VERIFIED` on the same row, and no row in this
    file names a clause of a document marked `NOT_OBTAINED`.
 4. The gap ids `GAP-001` … `GAP-006` remain present while the corresponding case carries a non-null

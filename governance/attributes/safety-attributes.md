@@ -55,7 +55,7 @@ artifact, this wave or in a later proposal from this lane.** Rationale, anchored
 1. **Assigning a class through an interface is category error.** `specification/core.md:77` already
    states the principle for the adjacent concept: *"Allowed access does not imply authorization."* An
    ASIL is an output of hazard analysis and risk assessment at item level; a communication interface may
-   inherit requirements from it, but cannot carry it. `research/safety-attribute-vocabulary-draft-2026-12-21.md`
+   inherit requirements from it, but cannot carry it. research/safety-attribute-vocabulary-draft-2026-12-21.md
    records the same rule as the repo's own design constraint: *"Never assign a safety classification
    (ASIL or otherwise) by interface alone — classification contexts are pointers into an item/HARA
    analysis, not the analysis."*
@@ -106,7 +106,7 @@ The directive names SOAFEE's deterministic-scheduling and latency-guarantee requ
 - **One catalog row, and it is not tested.** `bindings/catalog.json` holds exactly one SOAFEE entry:
   `id: SOAFEE`, name *"SOAFEE automotive deployment interfaces"*, layer `component`,
   `qualification_state: NOT_ASSESSED_BY_REFERENCE_TOOL`, evidence basis `NO_SLICE_RECORDED`.
-  `research/soafee-deployment-interface-scoping-2026-12-21.md` records that an earlier two-row claim is
+  research/soafee-deployment-interface-scoping-2026-12-21.md records that an earlier two-row claim is
   **retracted**, and that the document *"admits no row, selects no profile for any contract, and claims no
   qualification"*.
 - **Where the requirement would land.** Determinism and latency in a signal chain are exactly

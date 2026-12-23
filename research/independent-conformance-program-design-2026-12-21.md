@@ -40,15 +40,15 @@ independence, no external verifier and no gate movement".
 
 ## 2. What exists today, and what it is not
 
-- `conformance/` — 35 derivation vectors for the canonical JSON representation declared in
+- conformance/ — 35 derivation vectors for the canonical JSON representation declared in
   `specification/core.md` §2. Status `PROPOSED / REVIEW ONLY / NON-NORMATIVE`. Authored by the
   repository's author; the in-tree differential check proves byte-agreement of two routes inside
   one authorship, which OAIF2-068 itself states establishes **no independence**.
-- `tck/` — 20 mission activities, one executable case each. Nine cases close their activity at
+- tck/ — 20 mission activities, one executable case each. Nine cases close their activity at
   rungs 1–3 against fixtures this repository authored; eleven defer to an external rung and
   external need (OAIF2-095: "only a case deferring nothing closes its activity"). The TCK's own
   independence property (OAIF2-094) is measured: no import, record, resolvable path or opened
-  file of a verify/run reaches `tests/`, and two hash seeds emit byte-identical records — the kit
+  file of a verify/run reaches tests/, and two hash seeds emit byte-identical records — the kit
   *runs outside this repository*, but every pass it can produce is still this repository's
   checker over this repository's fixtures.
 - `governance/release-gates.json` — `independent_review`, `independent_implementations`,
@@ -163,7 +163,7 @@ Confirmed from the tree at the pinned revision:
   in `conformance/README.md` and `specification/core.md` §2; `tests/test_conformance_vectors.py`
   proves consumability by reading the whole corpus in an interpreter with the `oaif` package
   blocked (the test is the gate OAIF2-068 names).
-- The TCK kit has the same measured property (OAIF2-094): no verify/run path reaches `tests/`,
+- The TCK kit has the same measured property (OAIF2-094): no verify/run path reaches tests/,
   and the kit's records are byte-reproducible across hash seeds and checkouts.
 - Residual consumability gaps the program must close before commissioning (design findings, not
   defects to fix here): (i) no published report shape (§5 is a draft of one); (ii) no versioned

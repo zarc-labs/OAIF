@@ -100,7 +100,7 @@ dependencies.
 
 - `research/catalog-test-inventory-2026-12-21.md` (decision D-05): `FLEXRAY` is one of the 12
   planned rows never mentioned in any test file; a case-insensitive probe for `flexray`/`fibex`
-  over `oaif/*.py`, `tests/`, `tck/`, `conformance/`, `sdk/`, `examples/` and `extensions/`
+  over `oaif/*.py`, tests/, tck/, conformance/, `sdk/`, examples/ and extensions/
   returned zero hits at that record's revision (positive control recorded there: the same probe
   form finds `franca` and `dds`).
 - `tests/test_catalog_dispositions.py` `FlexRayDispositionLock` locks the row's recorded state and
@@ -109,7 +109,7 @@ dependencies.
   FlexRay/FIBEX/ISOBUS does not trip the lock; but any future test file or oaif/ module carrying
   a FlexRay-shaped token **must** move the row, the catalogue census, the README and the inventory
   record together, exactly as the lock's failure messages state. The lock names no ISOBUS row.
-  Measured on this branch: a case-insensitive probe for `isobus|11783` over `tests/` returns zero
+  Measured on this branch: a case-insensitive probe for `isobus|11783` over tests/ returns zero
   hits, and the row id itself appears in no test file; the inventory's 12-never-mentioned list does
   not include `ISOBUS` because the loose tier's `iso` token matches `tests/test_interop_matching_semantics.py`,
   `tests/test_environment_record.py` and `tests/test_architecture_inventory.py` — mentions of ISO

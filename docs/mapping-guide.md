@@ -11,7 +11,7 @@ realization of any mapping.
 
 | | Present | Absent |
 | --- | --- | --- |
-| A declarative record that a target can represent a contract | `bindings/catalog.json` (120 entries), `schemas/binding.schema.json`, `examples/bindings/` | — |
+| A declarative record that a target can represent a contract | `bindings/catalog.json` (120 entries), `schemas/binding.schema.json`, examples/bindings/ | — |
 | Machine-generated type definitions in 13 syntaxes | `sdk/<TARGET>/` | a build run for any of them |
 | A narrow executable exercise on this host | 73 entries in state `EXECUTABLE_SLICE` | — |
 | An implementation of the target technology | — | none; `oaif/wire.py` builds bytes with no socket |
@@ -20,7 +20,7 @@ realization of any mapping.
 
 `governance/contract-only-scope.md:11` draws the line in the disposition table itself: OAIF's responsibility is
 "Declarative mapping and portable example vectors", the external party's is "Native integration and
-platform-specific transport". `governance/contract-only-scope.md:23` retains `bindings/` as a "Declarative
+platform-specific transport". `governance/contract-only-scope.md:23` retains bindings/ as a "Declarative
 mapping inventory" and directs the reader to "retain without implying implementation qualification".
 
 So a mapping record here is a claim about **authorship**: someone wrote down how a target would represent this
@@ -30,7 +30,7 @@ meaning, and this host exercised a narrow slice of it. It is not a claim that th
 
 They are different objects with different evidence expectations, and readers conflate them.
 
-**`bindings/` — the target-facing mapping register.** 120 technology targets, declarative only, grouped by
+**bindings/ — the target-facing mapping register.** 120 technology targets, declarative only, grouped by
 `layer` and classified by `exercise_kind`. Read `bindings/README.md` for the program and
 `bindings/catalog.json` for the rows.
 

@@ -158,7 +158,7 @@ GAP-REPORT §2 records FMS as relating to **GSDV-52 (vehicle-to-cloud/fleet)**, 
 with no OAIF2 row. Measured obligation text, `research/global-sdv-coverage-2026-12-18/coverage-obligations.csv`
 line 53: "Define connectivity state, offline queueing, reconciliation, remote telemetry scope and
 tenant boundaries." Acceptance evidence: "Simulate disconnect, reconnect, duplicate delivery and
-eventual reconciliation." The disposition at `research/global-sdv-coverage-2026-12-18/dispositions.md`
+eventual reconciliation." The disposition at research/global-sdv-coverage-2026-12-18/dispositions.md
 line 567 records that OAIF's distribution facet already models connectivity `{connected,
 intermittent, offline}` and partition `{reject, local_fallback, store_forward}` — offline queueing
 has a model-side analogue — while tenant boundaries and reconciliation semantics are absent.

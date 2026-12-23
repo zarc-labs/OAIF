@@ -205,7 +205,7 @@ Three things a governance document in another repository would assert are absent
 The design decisions this file records were taken before the trace and gate machinery, and
 reconstructing a decision log for them would be invention, so the absence is stated rather than
 filled." There are no architecture decision records in this tree and no back-filled ones. The
-decisions are in `specification/architecture.md` and in the dated records under `governance/`, where
+decisions are in `specification/architecture.md` and in the dated records under governance/, where
 they can be read against the revision they describe.
 
 **No approval for the candidate.** The candidate calls itself `FROZEN_REVIEW_CANDIDATE` in three

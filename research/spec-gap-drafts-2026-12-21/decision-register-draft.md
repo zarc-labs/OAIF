@@ -142,7 +142,7 @@ in prose and in an external campaign register.
 | --- | --- |
 | `governance/design-freeze.md` (owner-directed freeze, 2026-12-19) | pre-register; linkable as context, never an entry (§3.2) |
 | `governance/release-gates.json` `decisions` map (future, human-gated) | the admission channel; the register never substitutes for it (§4.3) |
-| `research/global-sdv-coverage-2026-12-18/dispositions.md` (recorded dispositions, 2026-12-20) | pre-register research judgements; linkable, never absorbed |
+| research/global-sdv-coverage-2026-12-18/dispositions.md (recorded dispositions, 2026-12-20) | pre-register research judgements; linkable, never absorbed |
 | `research/dlt-exclusion-disposition-2026-12-21.md` (D-01), `research/catalog-test-inventory-2026-12-21.md` (D-05) | the nearest precedent: decisions already taken under delegation, recorded as dated prose; the register would give future decisions of this class a structured home |
 | Commit `Provenance:` trailers | the same token discipline at commit granularity; the register is its document granularity |
 

@@ -73,8 +73,8 @@ Mention is not exercise, and this record does not upgrade any mention to coverag
 
 The `FLEXRAY` row is one of the 12 never-mentioned rows, and the honest disposition is the one the
 catalogue already carries: OAIF has **no FlexRay or FIBEX implementation** — a case-insensitive
-probe for `flexray`/`fibex` over `oaif/*.py`, `tests/`, `tck/`, `conformance/`, `sdk/`, `examples/`
-and `extensions/` returns zero hits (positive control: the same probe form finds `franca` in
+probe for `flexray`/`fibex` over `oaif/*.py`, tests/, tck/, conformance/, `sdk/`, examples/
+and extensions/ returns zero hits (positive control: the same probe form finds `franca` in
 `oaif/native_description.py` and `dds` in `oaif/dds_types.py`). The row is recorded
 `PLANNED_NOT_TESTED` / `NO_SLICE_RECORDED`, with `profile: null`, `exercise_kind: null`, a scope
 field carrying the measured 2026-12-20 reference-audit grounds (the retired flexray.com host, the
@@ -89,5 +89,5 @@ the row, the catalogue census and this record together.
 
 It fixes nothing. Triaging the 47-row backlog (which planned targets get an implementation-and-test
 campaign, in what order, under which licence clearances) is a campaign decision, and
-`research/reference-audit-2026-12-20.md` already carries the per-row rights/access grounds. The
+research/reference-audit-2026-12-20.md already carries the per-row rights/access grounds. The
 inventory above is the measured input to that triage.

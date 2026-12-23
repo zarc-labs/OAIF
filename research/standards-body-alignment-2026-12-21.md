@@ -37,7 +37,7 @@ anchors are line numbers in `specification/references.md` at the same revision.
 
 The `SCORE` and `OEMIF-OS-MIDDLEWARE` AUTOSAR/Eclipse hits are prose mentions inside other rows'
 measured-ground text, not rows of those bodies; the counts above say so. The Eclipse SDV WG
-section cross-links the companion record `research/eclipse-platform-mapping-2026-12-21.md`
+section cross-links the companion record research/eclipse-platform-mapping-2026-12-21.md
 (issue #346), which carries the per-row tracking and mapping drafts for the four planned Eclipse
 platform rows.
 
@@ -75,7 +75,7 @@ platform rows.
   two sub-pages (`autosar.org/standards/classic-platform`: "Current Release AUTOSAR Classic Release
   R26-11"; `autosar.org/standards/adaptive-platform`: "Current Release ... AUTOSAR Adaptive Release
   R26-11"); `bindings/catalog.json:1954` lists `R26-11` among "Edition tokens read from a fetched
-  document"; `research/oem-interface-evaluation-2026-12-20/oem-interface-evaluation.json` carries
+  document"; research/oem-interface-evaluation-2026-12-20/oem-interface-evaluation.json carries
   `"exact_version": "R26-11"` in its AUTOSAR block; and
   `governance/platforms/platform-capability-matrix.md:135` repeats the token while stating that no
   platform version is asserted beyond the editions the catalog read. `governance/compatibility.json`
@@ -122,7 +122,7 @@ platform rows.
   openDuT, Muto, SDV-LVL (incubating), SDV Landscape, LMOS, AutoSD integration. Kanto survives
   under Eclipse IoT. "Eclipse SDS" survival is UNVERIFIED and is not asserted here.
 - **OAIF touchpoints.** Six catalog rows (table above), including the four planned platform rows
-  tracked in the companion record `research/eclipse-platform-mapping-2026-12-21.md` (issue #346).
+  tracked in the companion record research/eclipse-platform-mapping-2026-12-21.md (issue #346).
   Crosswalk anchors :18 (AAF), :19 (S-CORE), :20 (uProtocol), all edition `NOT_VERIFIED`.
 - **Movement to watch.** S-CORE 1.0 (2026) and OpenSOVD are the survey's strongest adoption
   magnets in this layer; the survey records that OAIF's S-CORE and SOVD rows are both planned.

@@ -125,7 +125,7 @@ mapping table above names them.
 
 ## 5. GSDV-50 / GSDV-79 recorded status, quoted
 
-From `research/global-sdv-coverage-2026-12-18/coverage-obligations.csv` at this revision,
+From research/global-sdv-coverage-2026-12-18/coverage-obligations.csv at this revision,
 verbatim:
 
 - **GSDV-50** "Security lifecycle evidence" (P0, MAP):

@@ -23,7 +23,7 @@ both directions by pinned vectors. It says nothing else, and section 11 lists wh
 
 Three documents carry a verdict and each has its own format identity, derived from the package version
 rather than restated here: the **register** (`extensions/register.json`), one **record** per extension
-identity under `extensions/records/`, and the emitted **decision**, **assessment** and **vector set**
+identity under extensions/records/, and the emitted **decision**, **assessment** and **vector set**
 views. A vector set is pinned content, not a verdict: it is the extension's own admitted cases.
 
 ## 2. The register
@@ -42,7 +42,7 @@ verdict a reader imports would then be carrying its own grant inside itself.
 Each `extensions` row is an entry carrying exactly `canonical_sha256`, `id`, `path`, `refusals`,
 `sha256`, `state`, `uri` and `version`. `sha256` is the digest of the record file's exact bytes,
 `canonical_sha256` is the digest of its OAIF canonical JSON form, `uri` is the artifact identifier of
-that path and `path` is a repository-relative POSIX path inside `extensions/`. The checker re-reads the
+that path and `path` is a repository-relative POSIX path inside extensions/. The checker re-reads the
 record, re-hashes it and re-canonicalises it on every run, so a row cannot outlive the bytes it names.
 
 Each `namespaces` row carries `prefix`, `owner`, `policy` and `basis`. Two prefixes that sit inside one
@@ -58,7 +58,7 @@ oversight.
 with `REGISTER_SHAPE`: the policy is the honest outcome of an unknown obligation, and a register that
 softened it would be a register that resolved unknown to success.
 
-`criteria` is a pin on this document. It is the one pinned artifact that lives outside `extensions/`,
+`criteria` is a pin on this document. It is the one pinned artifact that lives outside extensions/,
 because the rules a verdict is measured against are the specification and not a private copy of them: a
 register that pointed its criteria at a file under its own tree would be checking itself against a
 document no reader of the specification ever opens. The path is fixed, the `uri`, `sha256` and optional
@@ -156,7 +156,7 @@ can reach and stops at a blocking one.
    state, basis, scope, outstanding list and refusals list.
 3. **Claims**: the three fixed non-claims, the disclaimed set, and `independent_review` as `NOT_RECORDED`.
 4. **Artifacts**: the specification and the schema pins re-hashed, the specification inside
-   `extensions/specifications/`, the schema inside `extensions/schemas/`, the schema a valid Draft 2020-12
+   extensions/specifications/, the schema inside extensions/schemas/, the schema a valid Draft 2020-12
    document published under the identifier the pin names, and the record's own `validation.probe`
    accepted by that schema.
 5. **Semantics**: a declared kind, a law stated as a concrete sentence, one to sixteen rules each decided
@@ -191,8 +191,8 @@ carefully":
 
 The single permitted `.py` shape inside an admitted document is a pointer to a test function that already
 exists in this checkout, written `tests/<module>.py::test_<name>`. It names a proof rather than something
-to run, and the evidence rule of section 5 independently demands the `tests/` root, the `test_` prefix and
-a definition of that function in that committed file. A path outside `tests/` is never read as that shape
+to run, and the evidence rule of section 5 independently demands the tests/ root, the `test_` prefix and
+a definition of that function in that committed file. A path outside tests/ is never read as that shape
 and is refused by the scan; a pointer that resolves to nothing is refused as unverifiable evidence.
 
 Nothing in this module imports, evaluates, compiles, runs, retrieves or registers anything a document
@@ -221,7 +221,7 @@ documents are both defects, and `tests/test_extensions.py` gates the census in b
 | `ARTIFACT_ABSENT` | a pinned file is not present, so the verdict rests on bytes nobody can read |
 | `DIGEST_DISAGREES` | a pin's identifier, digest or size disagrees with the bytes, or a record no longer canonicalises to its row |
 | `SCHEMA_UNCHECKABLE` | a schema is unreadable, is not a valid Draft 2020-12 document, claims an identity another file owns, or references something this checkout does not hold |
-| `SPECIFICATION_ABSENT` | the specification pin points outside `extensions/specifications/`, so the public semantic specification is a name and not a document |
+| `SPECIFICATION_ABSENT` | the specification pin points outside extensions/specifications/, so the public semantic specification is a name and not a document |
 | `RULES_EMPTY` | no rule is declared, more than sixteen are, two share an id, or limitations exceed their bound |
 | `SEMANTICS_NOT_DECIDABLE` | the semantic kind or a rule's decision procedure is outside the closed sets |
 | `LIMITATIONS_EMPTY` | the record states no limitation, so it claims a completeness it has not shown |

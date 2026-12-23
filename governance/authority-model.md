@@ -142,8 +142,8 @@ is circular.
 | JSON Schema (`schemas/*.schema.json`, `schemas/profiles.json`, 16 rows) | 1 for structure, 2 for meaning | `specification/core.md:5` names it the authoritative *candidate structure* |
 | Authored governance record | 3 | reports state; `status: null` in the capability matrix is the model behaviour |
 | Generated artifact (`sdk/`, `governance/completion-register.json`, `governance/completion-dashboard.md`, projections) | 4 | restates a declaration; it can be wrong and cannot be right about meaning |
-| Executable/reference checker (oaif/) and tests (`tests/`) | 5 | `specification/core.md:5`, `governance/README.md` |
-| Example fixtures (`examples/`, collection-4.0.0/test_fixtures/) | 6 | labelled non-normative at `collection-4.0.0/README.md:14` |
+| Executable/reference checker (oaif/) and tests (tests/) | 5 | `specification/core.md:5`, `governance/README.md` |
+| Example fixtures (examples/, collection-4.0.0/test_fixtures/) | 6 | labelled non-normative at `collection-4.0.0/README.md:14` |
 | Rationale, research, historical | no rank | never resolve anything |
 
 ## 5. The resolution rule for disagreement
@@ -231,12 +231,12 @@ b2e702d79866ad94709fb7c55e52c2c57d22b25c | wc -l` → `560`. Each row carries `s
 
 **Dated note, 2026-12-23 (owner fork F-6).** The key set is the baseline's, and it stays that way by
 construction: this register is a snapshot of one revision, not a live inventory. Measured at the tip
-that folded the collection's unittest suites into `tests/`, `git ls-files | wc -l` reads **628**, so 68
+that folded the collection's unittest suites into tests/, `git ls-files | wc -l` reads **628**, so 68
 tracked paths — the fifteen reconstruction deliverables among them — have no row, and five rows whose
 keys name `collection-4.0.0/test_*.py` or `collection-4.0.0/dialect4/test_*.py` point at locations the
-same decision moved to `tests/`. `governance/adr/derive-normative-status.py` is therefore not to be run
+same decision moved to tests/. `governance/adr/derive-normative-status.py` is therefore not to be run
 from a post-baseline checkout: its `tracked_paths()` reads the working index, so re-deriving there
-rewrites the key set rather than reproducing the committed bytes. No test in `tests/` reads this file,
+rewrites the key set rather than reproducing the committed bytes. No test in tests/ reads this file,
 so nothing here is gate-enforced in either direction, and re-deriving it is a separate act from the
 fold, not a coupling of it.
 
@@ -256,7 +256,7 @@ Counts, reproducible with
 | historical | 24 |
 | **total** | **560** |
 
-The 30 normative rows are: 11 in specification/, 16 in `schemas/` (15 `*.schema.json` plus
+The 30 normative rows are: 11 in specification/, 16 in schemas/ (15 `*.schema.json` plus
 `schemas/profiles.json`; `schemas/README.md` is the one `informative` row in that tree), `LICENSE`,
 `NOTICE`, and `collection-4.0.0/dialect4/schema.json` — the last recorded as an unresolved rival
 claimant under section 5.3, not as a winner. Reproduce the per-area split with:
@@ -311,13 +311,13 @@ Measured on the merged integration tree, which then carried six lanes rather tha
   figures move with every lane, so they are quoted dated; the formula (tracked minus one) is the part
   that does not decay.
 - §6.1 classifies this lane's fourteen files. Fifty-three of the wave's other additions
-  (`grammar/`, `docs/`, `VERSION`, `governance/attributes/`, `governance/ownership/`,
-  `governance/platforms/`, `governance/relocation/`, `conformance/`) are classified **neither** in the
+  (grammar/, docs/, `VERSION`, governance/attributes/, governance/ownership/,
+  governance/platforms/, governance/relocation/, conformance/) are classified **neither** in the
   register **nor** in §6.1. They are unclassified, not implicitly informative.
 - Re-deriving the register with today's ruleset was measured and **refused**, because `classify()` has
   no rule for these areas: all 67 additions collapse to `informative` under
   `R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root`, which
-  would label `grammar/` — the authoritative grammar under §8 — and `VERSION` — the single version
+  would label grammar/ — the authoritative grammar under §8 — and `VERSION` — the single version
   authority under §7 — as root configuration. Reproduce from a checkout, with `MIGRATION_LEDGER` set to your own copy of the migration ledger CSV (an out-of-tree working input, not carried in this repository):
 
   ```
@@ -330,7 +330,7 @@ Measured on the merged integration tree, which then carried six lanes rather tha
   ```
 
   Wave 3 must add rules for those areas before re-deriving, and each new rule needs its own ADR under
-  `governance/adr/`. This is recorded as a defect in the wave-3 check plan, not closed here.
+  governance/adr/. This is recorded as a defect in the wave-3 check plan, not closed here.
 
   **Correction on 2026-12-23 (owner decision N1, portable provenance).** The reproduction command above
   took its ledger argument as a checkout directory on one machine, so it could not run anywhere else; it
@@ -354,17 +354,17 @@ revision this review froze (`git ls-files | wc -l`, `git show <rev>:governance/n
 - register rows → **560**, unchanged, and `counts` reproduces it: informative 460 + normative 30 +
   historical 24 + rationale 46 = 560, because the key set is frozen to `baseline_revision`
   `b2e702d79866ad94709fb7c55e52c2c57d22b25c`;
-- tracked-and-unclassified → **75**: `governance` 45, `docs` 7, `grammar` 7, `tests` 7, root 4
-  (`.editorconfig`, `CHANGELOG.md`, `GOVERNANCE.md`, `VERSION`), `conformance` 4, `tools` 1. One joined
+- tracked-and-unclassified → **75**: governance 45, docs 7, grammar 7, tests 7, root 4
+  (`.editorconfig`, `CHANGELOG.md`, `GOVERNANCE.md`, `VERSION`), conformance 4, tools 1. One joined
   the population since §6.2: `tests/path_import_probe.py`, added with the collection-harness import
   repair. So the finding stands as a census, not a count: `classify()` still has no rule for any of
-  these areas, and `grammar/` -- the authoritative grammar under §8 -- remains unclassified;
+  these areas, and grammar/ -- the authoritative grammar under §8 -- remains unclassified;
 - register rows naming paths that are no longer tracked → **5**: `collection-4.0.0/dialect4/test_behavior.py`,
   `collection-4.0.0/dialect4/test_dialect4.py`, `collection-4.0.0/dialect4/test_engineering.py`,
   `collection-4.0.0/test_authoring.py`, `collection-4.0.0/test_layout.py`. Owner decision F-6 moved
-  those five files to `tests/`, and the register was not re-derived, so each one now appears twice --
+  those five files to tests/, and the register was not re-derived, so each one now appears twice --
   once as a ghost row naming an absent path and once as an unclassified tracked path. The 5 ghosts and
-  5 of the 7 unclassified `tests/` rows are the two halves of one move, not ten findings;
+  5 of the 7 unclassified tests/ rows are the two halves of one move, not ten findings;
 - the coverage assertion §6.2 asks for is still declared and still unimplemented, in the register's own
   words: `limitations[3]` reads "No automated check reads this register in wave 2 by design. The
   intended assertion is recorded in the wave-2 report as CHECK_NOT_IMPLEMENTED", and
@@ -382,7 +382,7 @@ revision this review froze (`git ls-files | wc -l`, `git show <rev>:governance/n
   `test_ns_the_register_rebuilds_from_tracked_inputs` reproduces the committed rows from it and refuses a
   tampered one. The 75 paths are gone because the register was re-derived: the five ghost rows naming the
   F-6-moved suites are absent from it (`collection-4.0.0/dialect4/test_behavior.py` and its four siblings
-  return `False` to a key lookup), and the unclassified `tests/` and `grammar/` rows are classified by the
+  return `False` to a key lookup), and the unclassified tests/ and grammar/ rows are classified by the
   rules that landed with the re-derivation, each with an ADR. The limitation string in the artifact reads
   the same way now; what remains open here is not the check but the review, which the check cannot perform:
   every row still reads `review_status: NOT_RECORDED`.

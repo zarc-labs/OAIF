@@ -19,15 +19,15 @@ and carries the command that reproduces it.
 `kit.json` carries two path bases in one document, and mixing them is the fastest way to conclude
 that the kit is broken.
 
-- **`cases[].path` is relative to `tck/`.** From the repository root all 20 look missing and all 20
-  resolve under `tck/`:
+- **`cases[].path` is relative to tck/.** From the repository root all 20 look missing and all 20
+  resolve under tck/:
   `python -c "import json,os;d=json.load(open('tck/kit.json',encoding='utf-8'));print(sum(1 for c in d['cases'] if not os.path.isfile(c['path'])),sum(1 for c in d['cases'] if os.path.isfile(os.path.join('tck',c['path'])))"`
   → `20 20`. `oaif/tck.py` joins them to the kit's own directory, so the runner is right and a
   hand-written `open(c['path'])` from the root is wrong.
 - **`activity_source` is relative to the repository root.** It reads
   `governance/missions/oaif-3.0.0-global-sdv-mission.md section 18`, which exists at that base.
 
-A reader who needs one base should resolve case paths against `tck/` and everything else against
+A reader who needs one base should resolve case paths against tck/ and everything else against
 the root; this file exists so the two bases are stated rather than inferred.
 
 ## Running it

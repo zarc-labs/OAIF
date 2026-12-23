@@ -11,7 +11,7 @@ restated, and no archive is claimed for it. Measured at this revision: no script
 99-row register cannot be regenerated from committed bytes. The gap is recorded here, not filled. The row
 count was re-measured this session: `python -c "import csv;print(len(list(csv.reader(open('governance/relocation/relocation-register.csv',encoding='utf-8'))))-1)"` → 99.
 
-**This document plans a move. It does not perform one.** No file in oaif/, `tests/`, `tools/`,
+**This document plans a move. It does not perform one.** No file in oaif/, tests/, tools/,
 collection-4.0.0/ or specification/ was touched by this lane, and none may be moved before WP-21
 executes in wave 3. The reason is a scheduling fact, not a design preference: wave 1's lane 1 holds
 16 modified modules in oaif/ — including `oaif/__init__.py`, `oaif/register.py`, `oaif/tck.py`,
@@ -25,7 +25,7 @@ in a different worktree. A relocation now edits the same lines and destroys that
 | `oaif/native*.py` modules | 21 | `ls oaif/native*.py \| wc -l` |
 | `oaif/dds_types.py` (counts as lane member) | 1 | module-scope `from cyclonedds.idl import IdlStruct` at `:17-18` |
 | native module lines | 7,100 | `cat oaif/native*.py \| wc -l` |
-| `tests/peers/` files / lines | 7 / 655 | `wc -l tests/peers/*` |
+| tests/peers/ files / lines | 7 / 655 | `wc -l tests/peers/*` |
 | `tests/test_native*.py` modules | 14 | `ls tests/test_native*.py \| wc -l` |
 | native test methods | 90 | `grep -c -E '^\s*(async )?def test_' tests/test_native*.py` summed |
 | declared slices | 50 | `NATIVE_SLICES` at `oaif/native.py:998`, read by AST |
@@ -67,16 +67,16 @@ Per-citation byte delta = `len(destination) − len(source)`. Against the 267 B 
 
 | Destination root | `oaif/native.py` | 10 test files | Total | Verdict |
 | --- | --- | --- | --- | --- |
-| stay in oaif/, `tests/` | 0 | 0 | **0 B** | fits |
-| `tools/` (6) | +151 | +123 | **+274 B** | **refused by 7 B** |
-| `docs/` (5) | 0 | −123 | **−123 B** | fits, wrong semantics |
+| stay in oaif/, tests/ | 0 | 0 | **0 B** | fits |
+| tools/ (6) | +151 | +123 | **+274 B** | **refused by 7 B** |
+| docs/ (5) | 0 | −123 | **−123 B** | fits, wrong semantics |
 | `contracts/` (10) | +755 | +492 | +1,247 B | refused |
 | `archive/` (8) | +453 | +246 | +699 B | refused |
 | `archive/native-2026-12-22/` (24) | +2,869 | +2,214 | +5,083 B | refused |
 | `native-lane/` (11) | +906 | +615 | +1,521 B | refused |
 
-Therefore: **moving only the modules and leaving `tests/` untouched costs +151 B and fits.** Moving the
-test modules out of `tests/` with any destination longer than `tests/` does not. This is the single
+Therefore: **moving only the modules and leaving tests/ untouched costs +151 B and fits.** Moving the
+test modules out of tests/ with any destination longer than tests/ does not. This is the single
 fact that should decide the destination, and it is not in the WP-21 text.
 
 ## 3. Couplings that break on a naive move
@@ -90,7 +90,7 @@ fact that should decide the destination, and it is not in the WP-21 text.
    never-imported content, and inadmissible for anything the package reads back.
 2. **Pages gate, not a file move.** `tests/test_status.py:527-533` asserts
    `directory_members("tests")` contains `tests/peers/observation.mjs` *and* that the served set equals
-   the tracked set. `observation.mjs` cannot leave `tests/` without editing that assertion, i.e. without
+   the tracked set. `observation.mjs` cannot leave tests/ without editing that assertion, i.e. without
    changing what the published surface serves.
 3. **Traceability gate.** All 90 native test methods are cited **by name** in
    `specification/requirements.md`, spread over 20 obligation rows (OAIF2-024, -041, -043 ×31, -044,
@@ -145,8 +145,8 @@ fact that should decide the destination, and it is not in the WP-21 text.
 10. **The citation allowlist makes the moved paths invisible rather than red.** `CITATION` at
     `tests/test_architecture_inventory.py:42-43` is anchored to nine literal prefixes —
     `oaif|schemas|tests|specification|governance|research|bindings|conformance|.github`. A destination outside
-    that set (`tools/`, `docs/`, an archive path) matches nothing, so `:483` collects a *smaller* set and the
-    only vacuity guard is `assertTrue(citations, ...)` at `:484`, which the surviving `oaif/...` citations keep
+    that set (tools/, docs/, an archive path) matches nothing, so `:483` collects a *smaller* set and the
+    only vacuity guard is `assertTrue(citations, ...)` at `:484`, which the surviving oaif/... citations keep
     satisfying. Result: 5 citations in `specification/architecture.md` that name boundary paths (3 in `native.py`,
     2 in `native_accelerator.py`; 0 in `references.md`) silently stop being resolved, and the check reports green
     while verifying less than it did. Widen the allowlist in the same commit as the move, or the relocation
@@ -156,7 +156,7 @@ fact that should decide the destination, and it is not in the WP-21 text.
     naming the native-tool-conformance key without its unassessed qualifier on the same line; `:645-649` walks
     the same set (plus `VERIFICATION`) and refuses the presence of the decision-record qualification token that
     no external tool produced. Both constants are declared at `:111-112`. This lane's five files sit in
-    `governance/relocation/` and are therefore outside the walk today — they were still written to satisfy both
+    governance/relocation/ and are therefore outside the walk today — they were still written to satisfy both
     rules, and this paragraph deliberately paraphrases the second token instead of quoting it, because quoting
     it is what the rule refuses. The same is true of any `governance/<subdir>/*.md` written by this wave, so
     wave 3 should either widen the glob to `rglob` (and re-check the subdirectory prose) or state that nested
@@ -190,9 +190,9 @@ Execute as one commit per step; steps 3–7 must not be split.
    delete the now-satisfied exemptions at `tests/test_release_gates.py:231,236-239`. In the same commit edit
    `specification/architecture.md` (21 inventory rows + their dependee cells + any nested row, per §3.9) and
    `tests/test_architecture_inventory.py` (`LOAD_BEARING` keys `:61-85`, the hard-coded oaif/ prefix at
-   `:381`, and the `CITATION` allowlist at `:42-43`, per §3.10) — a specification/ prose edit and a `tests/`
+   `:381`, and the `CITATION` allowlist at `:42-43`, per §3.10) — a specification/ prose edit and a tests/
    edit, both lane-1-owned content, so this step cannot be done by the relocation lane alone.
-7. Update `specification/requirements.md`: for each relocated method either keep it under `tests/` (the
+7. Update `specification/requirements.md`: for each relocated method either keep it under tests/ (the
    recommended disposition — 10 of the 14 native suites have no reason to move) or cite it into the
    20 rows named in §3.3 in the same commit. Row count stays **105**; the prose at `:115` is asserted.
 8. Leave `tests/peers/observation.mjs` where it is (§3.2). Archive the other six peers with the lane.
@@ -239,10 +239,10 @@ def test_no_hardware_dependent_import_reaches_the_contract_only_lane(self):
 with `DENYLISTED = {"ctypes", "socket", "subprocess"}` — the trio `oaif/extensions.py:194,209` already
 refuses to extension authors — and `BOUNDARY_EXEMPT` read from the `CAMPAIGN_MODULES` declaration rather
 than restated, so the exemption set is itself an assertion target rather than a comment. After step 3 the
-same body must run over the **destination** root as well, because nothing under `tools/` (or any other new
+same body must run over the **destination** root as well, because nothing under tools/ (or any other new
 top-level directory) is scanned by a single existing gate: `tests/test_architecture_inventory.py:88-90,134,304,436`
 and `tests/test_layer_contract.py:79-81` are all non-recursive over `PACKAGE = ROOT / "oaif"`, and a `grep`
-of `tests/*.py` for a `tools/` scan returns nothing. A gate that only ever looks at oaif/ proves the
+of `tests/*.py` for a tools/ scan returns nothing. A gate that only ever looks at oaif/ proves the
 boundary is clean **by exiting its field of view**, which is the failure mode this whole plan is written to
 avoid.
 

@@ -32,7 +32,7 @@ orthogonal, and reconciling them is ADR-0004's job.
 | # | Criterion | Clears when |
 | --- | --- | --- |
 | D1 | One identity, one meaning | no two schema documents declare the same identity token with conflicting `required` sets, or the conflict is resolved by a recorded owner decision |
-| D2 | Structure authority exists | every normative structure has a schema in `schemas/` named by a `normative` row in `governance/normative-status.json` |
+| D2 | Structure authority exists | every normative structure has a schema in schemas/ named by a `normative` row in `governance/normative-status.json` |
 | D3 | Obligations are traceable | every obligation row is cited by at least one test method, and every `def test_` in `tests/test_*.py` is cited by name (the C-1 condition) |
 | D4 | Bytes are frozen | a freeze manifest carries one `(path, size, sha256)` row per tracked file and `python -m oaif baseline-verify` is green against it |
 | D5 | Limits are written down | a non-claims register states what the artifact does not provide, in the same document a reader would otherwise over-read |
@@ -91,7 +91,7 @@ the current state as "candidate awaiting release" would overstate it.
 | R3 provenance and signing | **not met** | `supply_chain_integrity: NOT_RUN`; `CONTRIBUTING.md` records `required_signatures` is `false` on both protected branches |
 | R4 implementation report | **not applicable in form, not met in substance** | there is nothing to report on: C1 has no implementations, so the criterion cannot be evaluated; recorded as not met rather than waived, because "not applicable" would launder the gap |
 | R5 authorization recorded | **not met** | `release_authorization: NOT_GRANTED`, `consumer_cutover: NOT_AUTHORIZED` |
-| R6 limitations and migration published | **met in part** | limitations: `specification/assurance.md`, `governance/contract-only-scope.md`; migration: not authored in this lane (`docs/` belongs to another lane) |
+| R6 limitations and migration published | **met in part** | limitations: `specification/assurance.md`, `governance/contract-only-scope.md`; migration: not authored in this lane (docs/ belongs to another lane) |
 
 Tally, reproducible from this table: 4 of 6 Draft criteria met, 0 of 8 Candidate criteria met, 1 of 6
 Recommendation criteria met in part and 0 outright.

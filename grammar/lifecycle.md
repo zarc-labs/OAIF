@@ -10,7 +10,7 @@ recorded anywhere here, and an empty field is honest.
 Three states, in one direction. The names follow the capitalisation the repository already uses for
 record states (`DEVELOPMENT_CANDIDATE`, `NOT_APPROVED` in `collection-4.0.0/manifest.json`) and the
 vocabulary of `grammar/contract-manifest.schema.json` `$defs/lifecycle.state`. That schema was authored
-at `schemas/contract-manifest.schema.json` and moved to `grammar/` on 2026-12-22 with its blob unchanged;
+at `schemas/contract-manifest.schema.json` and moved to grammar/ on 2026-12-22 with its blob unchanged;
 both citations in this document follow it.
 
 | State | Meaning | Consumer obligation | Producer obligation |
@@ -81,7 +81,7 @@ today would have to record `UNKNOWN_AT_AUTHORITY` until the acquisition register
 
 One register, append-only, machine-readable. The schema fields above are its row shape; the register
 itself is **not created by this lane** because the write-set map does not give it one (a JSON register
-outside `grammar/` and the single owned schema is not in scope), and constraint C-2 forbids adding a row
+outside grammar/ and the single owned schema is not in scope), and constraint C-2 forbids adding a row
 to `governance/completion-register.json`. The capacity reason this clause carried -- 267 bytes of headroom
 against a 786 432-byte publication limit, where one row costs ~1 042 B -- expired the day it was written:
 owner decision F-8 (`e3b7d5e`, 2026-12-22) replaced the derived cap with the independent literal
@@ -103,7 +103,7 @@ exist and each has a measured problem:
 | --- | --- | --- |
 | `governance/completion-register.json` | 477 rows at this tip, 476 at `b3ee4be`; `record_classes` = requirement, research_obligation, interface_capability, technology_target, binding, language_sdk, review_finding, verification_activity, qualification_obligation -- **no feature class, no contract class** | 206,141 bytes of headroom at this tip (793,859 B of the 1,000,000 B `PUBLICATION_LIMIT`); "0 bytes of usable headroom (C-2)" was read against the older derived cap of 786,432 B, which owner decision F-8 (`e3b7d5e`, 2026-12-22) decoupled from `MAX_BYTES`; its `implementation_status` vocabulary is `NOT_IMPLEMENTED, PARTIALLY_IMPLEMENTED, IMPLEMENTED, INTEGRATED, SOFTWARE_VERIFIED, INDEPENDENTLY_VERIFIED` -- **it has no Deprecating or Removed state at all**, so the lifecycle cannot be recorded there without a vocabulary change |
 | `collection-4.0.0/manifest.json` | carries `feature_ids` (205), `contract_paths` (25), `trace_paths` (13), `scope_review`, `qualification: NOT_ASSESSED`, `approval: NOT_APPROVED`, `status: DEVELOPMENT_CANDIDATE`, `contract_dialect: oaif/3.0.0` | inside collection-4.0.0/, which constraint C-4 closes: `tests/test_layout.py:78-79` does two-way set equality over the tree's paths |
-| `grammar/` (this lane) | `grammar/` is authored prose, and this wave implements no automated check | a prose register has no gate, so it rots the way the three-generation `format` token rotted |
+| grammar/ (this lane) | grammar/ is authored prose, and this wave implements no automated check | a prose register has no gate, so it rots the way the three-generation `format` token rotted |
 
 Recommendation to the owner, drafted not decided: the registry belongs in a new
 `governance/deprecated-features.json` under lane W2-A's authority, with its own schema (this lane supplies
@@ -147,7 +147,7 @@ measurement above rather than a hedge.
 - It does not claim any feature is deprecated. None is; no decision has been taken, and a date recorded
   here would be invented.
 - It does not claim the twelve-month window has ever been honoured or broken, because no deprecation has
-  ever occurred. `governance/adr/` holds five ADRs -- 0001 the normative-status taxonomy, 0002 the
+  ever occurred. governance/adr/ holds five ADRs -- 0001 the normative-status taxonomy, 0002 the
   authority resolution order, 0003 approver names against the no-human-reviewer rule, 0004 the
   maturity-ladder thresholds, 0005 register derivation -- plus `derive-normative-status.py`, and
   none of the five takes or refuses a deprecation, so no twelve-month window has been honoured or

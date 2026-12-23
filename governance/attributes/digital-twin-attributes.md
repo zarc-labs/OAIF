@@ -16,8 +16,8 @@ This package is not speculative; the twin surface exists in the corpus and is th
 
 | Anchor | Measurement | Location |
 | --- | --- | --- |
-| Twin-family contracts | 4 of 25 — `engineering_twin_01..04`, 80 of 410 members (40 property + 40 event) | `collection-4.0.0/contracts/` |
-| Twin trace items | 40 of 205 | `collection-4.0.0/trace/engineering_twin.json` |
+| Twin-family contracts | 4 of 25 — `engineering_twin_01..04`, 80 of 410 members (40 property + 40 event) | collection-4.0.0/contracts/ |
+| Twin trace items | 40 of 205 | collection-4.0.0/trace/engineering_twin.json |
 | Digital-twin work package | 1 member, `digital_twin_assurance_and_evolution_contracts_fut_wp_oa_12`, priority **P3 (proposed)** | `collection-4.0.0/contracts/foundation_oa_02.json:227` |
 | Simulation-flavoured prose in the corpus | `simulation` 50 occurrences in 8 files — **all inside `description` prose, 0 structural uses of `facets.simulation`** | key-membership test |
 | `facets.simulation` declared | `time_mode` (`virtual`\|`real`), `seed`, `replay` (`deterministic_required`\|`best_effort`), `scenario_ref` | `schemas/interface.schema.json:1362` |
@@ -118,7 +118,7 @@ corpus member that most obviously wants this block, and cannot currently express
 | --- | --- | --- |
 | ITU-T Y.4225 (SDV reference framework, as named by the directive) | virtual-verification / repeatability framing | `NOT_OBTAINED — acquisition owner: standards-body liaison`. No in-tree token exists (measured: 0 hits for `Y.4225` across collection-4.0.0/, specification/, `bindings/catalog.json`), so **no clause, requirement number or scope sentence is stated** |
 | UNECE R155 / R156 (repeatable, evidence-rich virtual verification expectations) | §2.1, §2.3 rationale | `NOT_OBTAINED — acquisition owner: regulatory-affairs liaison`; unece.org returned HTTP 403 on 2026-12-22 |
-| ASAM OpenDRIVE, OpenSCENARIO, OSI, OpenODD, OpenLABEL specifications and schemas | §2.4 alignment targets | `NOT_OBTAINED — acquisition owner: simulation-standards liaison`. `specification/references.md` carries only an `ASAM` portal row at edition `NOT_VERIFIED`, and `research/asam-family-gap-draft-2026-12-21.md` records that ODS, OpenLABEL and OpenCRG have **no catalog row at all** |
+| ASAM OpenDRIVE, OpenSCENARIO, OSI, OpenODD, OpenLABEL specifications and schemas | §2.4 alignment targets | `NOT_OBTAINED — acquisition owner: simulation-standards liaison`. `specification/references.md` carries only an `ASAM` portal row at edition `NOT_VERIFIED`, and research/asam-family-gap-draft-2026-12-21.md records that ODS, OpenLABEL and OpenCRG have **no catalog row at all** |
 | FMI 3 | co-simulation execution framing | `specification/references.md` row exists at `3.0 (url)`; the licensed text was not read here |
 | ISO/PAS 8800, ISO 21448 | the safety-of-intended-functionality reason a twin claim must be bounded | `NOT_OBTAINED`; both rows are edition `NOT_VERIFIED` |
 
@@ -164,6 +164,6 @@ The four twin contracts describe design-and-verification *work*; they are not a 
 evidence", "Feature-specific acceptance on referenced work package; not closed by this collection", and
 the other **36** list "Pinned profile vocabulary and calibration review", "Independent interoperability
 and qualification". All 40 twin-family items are in the first group
-(`collection-4.0.0/trace/engineering_twin.json`). Nothing here makes a twin run verifiable; the registers
+(collection-4.0.0/trace/engineering_twin.json). Nothing here makes a twin run verifiable; the registers
 make the *claim* about a twin run explicit and falsifiable, which is the most a contract-only framework
 can honestly do.

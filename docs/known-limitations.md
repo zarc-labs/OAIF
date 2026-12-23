@@ -164,8 +164,8 @@ assessment**. Five unresolved license names are recorded as gaps, and copyleft d
 compatibility with distributing OAIF is the owner's `rights_clearance` decision — a gate that
 `governance/release-gates.json` records as `NOT_RECORDED`.
 
-**Shows:** `research/third-party-inventory-2026-12-20/README.md`;
-`research/third-party-inventory-2026-12-20/build_third_party_inventory.py`.
+**Shows:** research/third-party-inventory-2026-12-20/README.md;
+research/third-party-inventory-2026-12-20/build_third_party_inventory.py.
 
 ## 8. A grammar notation is committed; no normative grammar exists
 
@@ -210,7 +210,7 @@ closes itself with `additionalProperties: false` while requiring a member the ot
 declares — `identity` on one side, `id` on the other — so a conformant record of either dialect is
 refused by the other on the unknown-member rule alone. The reference checker never reaches that
 contradiction today: `oaif/contract.py:560` takes the schema *file name* from its caller, and no file
-under `oaif/` names `collection-4.0.0/dialect4/schema.json` at all (`grep -rn dialect4 oaif/*.py`
+under oaif/ names `collection-4.0.0/dialect4/schema.json` at all (`grep -rn dialect4 oaif/*.py`
 returns nothing), so the collision is latent in the published grammar rather than observable in a
 validation run. It becomes observable as soon as a document routed by the token exists.
 `tests/test_artifact_classes.py` pins the pair and its one shared member
@@ -252,7 +252,7 @@ governance/; they are not individually numbered, dated, titled or statused.
 
 ## 11. Eleven of twenty conformance-kit activities cannot be closed inside this repository
 
-`tck/` holds `kit.json`, 20 case files under `cases/` and 20 fixtures. The kit declares 20 activities
+tck/ holds `kit.json`, 20 case files under `cases/` and 20 fixtures. The kit declares 20 activities
 against the same seven-rung ladder the register uses (`tck/kit.json`, `ladder`).
 
 11 of the 20 cases carry a non-null `external` field naming a rung the case cannot reach from inside
@@ -267,7 +267,7 @@ So the kit cannot, by construction, lift any target above the third rung. `bindi
 the matching property from the catalog side: `python -m oaif binding-catalog --require-complete`
 "intentionally exits 2 while any entry lacks independently approved qualification."
 
-**Note on this section's evidence base.** There is **no `tck/README.md`** in this repository. `tck/`
+**Note on this section's evidence base.** There is **no `tck/README.md`** in this repository. tck/
 contains exactly `kit.json`, `cases/` and `fixtures/`. The kit's terms are readable in `kit.json` and
 in the per-case `does_not_demonstrate` and `external` fields; a reader looking for prose that explains
 how to run the kit or what it may not claim will not find it there.
@@ -278,14 +278,14 @@ how to run the kit or what it may not claim will not find it there.
 
 The repository quarantines a runtime verification campaign rather than containing a driver stack. The
 quarantine is recorded, not implied: `governance/contract-only-scope.md:28` lists
-`oaif/native*.py`, `tests/peers/`, the native integration suites and `requirements-verification.txt`
+`oaif/native*.py`, tests/peers/, the native integration suites and `requirements-verification.txt`
 as "Inherited technology-specific verification implementation; outside the contract-only lane,
 retained pending separate relocation and dependency review."
 
 Measured at this revision:
 
 - `oaif/native*.py` is 21 modules totalling 7,100 lines.
-- `tests/peers/` is 655 lines across seven peers.
+- tests/peers/ is 655 lines across seven peers.
 - oaif/ is 53 `.py` files, so the quarantined modules are a substantial share of the package.
 
 `governance/contract-only-scope.md:41` then refuses to let the table above read as completion: "The
@@ -380,7 +380,7 @@ Three things this list does **not** claim:
   `specification/requirements.md` (0 uncited), and the required consolidated verdict at `715fecd` (run
   51248400925) reports `Ran 1011 tests in 175.579s` then `OK` with zero `##[error]` lines. The figures
   this bullet carried -- 949 defined, 949 cited, `Ran 949 tests` -- were the census before owner decision
-  F-6 folded the collection's suites into `tests/`. The limitation is about *qualification*, not about
+  F-6 folded the collection's suites into tests/. The limitation is about *qualification*, not about
   whether the suite runs.
 - It does not claim the binding catalog overstates coverage. It does the opposite: the catalog's scope
   field states "Representative worldwide evaluation register; open-ended, not exhaustive", and 73

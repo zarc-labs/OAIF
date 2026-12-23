@@ -35,7 +35,7 @@ version is not proof of identity without a trusted registry/manifest", and that 
 neither executable nor a permission grant.
 
 Two things a contract is not, both stated at `specification/core.md:17,20`: authoring status and approval
-are separate evidence that the author does not self-declare, and `extensions` are informational unless the
+are separate evidence that the author does not self-declare, and extensions are informational unless the
 same key is named in `required_extensions`.
 
 ## obligation
@@ -291,7 +291,7 @@ is preserved. Defined at `specification/interoperability.md:289-294`, together w
 record that carries it — an artifact classified `exact`, `conditional`, `lossy` or `unsupported`, never a
 runtime plugin.
 
-`bindings/` holds declarative mappings and no realizations: `governance/contract-only-scope.md:23` classifies
+bindings/ holds declarative mappings and no realizations: `governance/contract-only-scope.md:23` classifies
 it as a "Declarative mapping inventory; retain without implying implementation qualification", and
 `specification/interoperability.md:291-294` records that in this candidate a binding is a *review* artifact. The
 120 catalog entries are grouped into 20 layers by `layer` and, where a slice exists, classified `WIRE` (15),
@@ -313,7 +313,7 @@ a different evidence expectation.
 - **Realization** — a production implementation of a mapping against a target stack. **None exists in this
   repository**; `governance/contract-only-scope.md` records no such artifact for any catalog entry, and no
   directory here claims one.
-- **Peer** — an out-of-tree program under `tests/peers/` used to test cross-language or portability
+- **Peer** — an out-of-tree program under tests/peers/ used to test cross-language or portability
   behaviour. Seven exist; six are hardware-independent. A peer is a test input, not an implementation of
   OAIF.
 - **Reference checker** — oaif/, the package that validates documents. `governance/verification.md:5`

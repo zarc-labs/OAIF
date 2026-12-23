@@ -27,10 +27,10 @@ it is an approval, and no person is named as its author or approver. Person slot
 | SOAFEE | `NOT_OBTAINED` | `bindings/catalog.json:423` `PLANNED_NOT_TESTED` / `NO_SLICE_RECORDED`: the reachable material "describes architecture specifications and reference firmware rather than a machine-readable message contract"; `specification/references.md:34` `NOT_VERIFIED` |
 | Autoware Open AD Kit as first SOAFEE blueprint | `NOT_OBTAINED` for the kit itself; `SECONDARY_ONLY` for the "first blueprint" claim, which comes from the owner's directive | Autoware occurs **once** in this repository, and as a third-party observation: `research/soafee-deployment-interface-scoping-2026-12-21.md:64` records a GitHub search hit `DensoSVIC/soafee-avp-blueprint`, described there as "A fully-executable SOAFEE Blueprint … runs the Autoware.Auto Autonomous Parking Vehicle", and notes the surviving public blueprint examples "are member-hosted under member repositories with their own rights terms". There is no Autoware catalog row and no Open AD Kit artifact |
 
-`research/eclipse-platform-mapping-2026-12-21.md` sets the precedent this file follows: it is a
+research/eclipse-platform-mapping-2026-12-21.md sets the precedent this file follows: it is a
 "draft tracking record" that "changes no catalog state, admits no row, and claims no qualification,
 conformance, adoption, runtime integration or deployment", and it notes that S-CORE's own baseline rests on a
-survey, not on a primary document read. `research/soafee-deployment-interface-scoping-2026-12-21.md` does the
+survey, not on a primary document read. research/soafee-deployment-interface-scoping-2026-12-21.md does the
 same for SOAFEE and states the ceiling directly: per its survey anchor SOAFEE "standardises deployment/runtime
 architecture, not interface semantics", so each of its three candidate slice surfaces "is where OAIF semantics
 would have to be *authored*, not discovered".
@@ -76,7 +76,7 @@ recorded.
 
 | Rank | Authority | Why it sits here |
 | --- | --- | --- |
-| **A1** | specification/ normative prose and `schemas/` — the grammar and its value rules | the only content OAIF declares normative; `governance/completion-register.json` ties every obligation row to it |
+| **A1** | specification/ normative prose and schemas/ — the grammar and its value rules | the only content OAIF declares normative; `governance/completion-register.json` ties every obligation row to it |
 | **A2** | The 25 contracts in collection-4.0.0/contracts/ (`format: oaif/3.0.0`, `version: 4.0.0`) | the normative declaration set; 410 members, 869 types, 410 interactions |
 | **A3** | The binding register `bindings/catalog.json` + `oaif/catalog.py` evidence vocabulary | declarative mappings, each scoped by its own `scope` text; `qualification_state` `NOT_ASSESSED_BY_REFERENCE_TOOL` × 120 |
 | **A4** | `sdk/` generated trees and their manifests | informative; `GENERATED_NOT_COMPILED` × 13 |
@@ -159,7 +159,7 @@ The rule, applicable the first time both sides are present:
    obligation question. Do **not** add a field to make the artifact fit: that is a grammar change (373 sites in
    199 files per `architecture-02-target.md` §6) and belongs to W2-B and the change-control owner.
 4. Behavioural → the contract's refusal wins as a specification statement; the artifact's behavior becomes a
-   conformance vector in `conformance/`, authored as data and executed by wave 3's checks, not by this lane.
+   conformance vector in conformance/, authored as data and executed by wave 3's checks, not by this lane.
 5. Every resolution is written into `bindings/catalog.json`'s `scope`/`qualification` text for that row and a
    dated record under governance/. `AWAITING_OWNER_APPOINTMENT` marks any step needing a human act.
 

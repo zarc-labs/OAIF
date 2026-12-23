@@ -59,7 +59,7 @@ Existing product contract authority is not transferred by the candidate.
 
 ## Two things that exist in the tree and are easy to mistake for the boundary being crossed
 
-**`oaif/native*.py` and `tests/peers/` are quarantined, not repudiated.** `governance/contract-only-scope.md:28`
+**`oaif/native*.py` and tests/peers/ are quarantined, not repudiated.** `governance/contract-only-scope.md:28`
 places "Inherited technology-specific verification implementation" — 21 modules and 7,100 lines of
 `oaif/native*.py`, 655 lines across seven peers, plus the native integration suites and
 `requirements-verification.txt` — "outside the contract-only lane, retained pending separate relocation and

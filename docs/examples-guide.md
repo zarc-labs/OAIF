@@ -1,10 +1,10 @@
 # Reading the examples
 
-`examples/` is a fixture directory with five different kinds of thing in it, and the kinds differ in how much
+examples/ is a fixture directory with five different kinds of thing in it, and the kinds differ in how much
 weight a reader may put on each. Treating them as one category — "the examples" — is how a non-normative
 artifact ends up carrying a normative claim. This page gives the distinction, then walks the directory.
 
-Nothing in `examples/` is approved, admitted, qualified or certified.
+Nothing in examples/ is approved, admitted, qualified or certified.
 `examples/README.md` states the standing condition for the whole tree: "All examples are fictitious,
 review-only. No real vehicle identifiers, proprietary interfaces, actual model artifacts, executable controls
 or claims of qualified hardware."
@@ -14,9 +14,9 @@ or claims of qualified hardware."
 | Class | What it is | What it may be read as | Where it lives |
 | --- | --- | --- | --- |
 | **Normative contract** | One of the 25 declarations in the interface collection | The candidate's own statement of what a contract may say | `collection-4.0.0/contracts/*.json` |
-| **Technology mapping specification** | A declarative record of how a target represents a contract's meaning | That a mapping was authored, never that it was exercised against a real target | `bindings/catalog.json`, `examples/bindings/` |
+| **Technology mapping specification** | A declarative record of how a target represents a contract's meaning | That a mapping was authored, never that it was exercised against a real target | `bindings/catalog.json`, examples/bindings/ |
 | **Generated type definition** | Machine-emitted language output for one contract | That the declaration surface is projectable, never that the code builds | `sdk/<TARGET>/`, `collection-4.0.0/dialect4/**` |
-| **Illustrative example** | A hand-authored fixture written to demonstrate a semantic | That the specification permits the shape shown | `examples/*.yaml`, `examples/values/`, `examples/compositions/`, `examples/architectures/` |
+| **Illustrative example** | A hand-authored fixture written to demonstrate a semantic | That the specification permits the shape shown | `examples/*.yaml`, examples/values/, examples/compositions/, examples/architectures/ |
 | **External interoperability evidence** | A record of behaviour observed against something outside this repository | The only class that could support an interoperability claim | none present — see below |
 
 The fifth class is the one with no members. `bindings/catalog.json` records all 120 entries with
@@ -28,11 +28,11 @@ evidence in this tree has not missed it.
 Two rules follow from the table. **A generated file is not authored content**: `sdk/**` and
 `collection-4.0.0/dialect4/**` are produced by their generators, and a change belongs in the generator, not in
 the bytes. **An illustrative example is not a conformance vector**: the vectors live in
-`conformance/vectors/`, 35 of them, and are written to be scored by a stranger's implementation.
+conformance/vectors/, 35 of them, and are written to be scored by a stranger's implementation.
 
-## What is in `examples/`
+## What is in examples/
 
-16 files at the top level, plus 16 under `bindings/models/`, 6 more under `bindings/`, 1 in each of
+16 files at the top level, plus 16 under `bindings/models/`, 6 more under bindings/, 1 in each of
 `architectures/` and `compositions/`, and 2 in `values/` — 42 tracked files.
 
 `examples/README.md` is the authoritative table for this directory: it names each fixture and says what it

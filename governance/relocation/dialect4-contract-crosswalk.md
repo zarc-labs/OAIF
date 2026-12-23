@@ -1,7 +1,7 @@
 # Dialect4 contract crosswalk: every migrated contract, field by field
 
 Measured at commit `b3ee4be66669e742033a3a48876c42e82519b568` (short `b3ee4be`), the base of branch `opt/contract-crosswalk`.
-Machine-readable twin: `governance/relocation/dialect4-contract-crosswalk.json`. The prose
+Machine-readable twin: governance/relocation/dialect4-contract-crosswalk.json. The prose
 below is rendered from that record, and `tests/test_contract_crosswalk.py` reads both.
 
 ## 1. What this document changes about the A03 position
@@ -14,7 +14,7 @@ mechanically re-derived from committed bytes, so it no longer rests on an assert
 
 The claim being made is narrow and it is a claim about data, not about a process:
 
-- each of the 25 contract documents under `collection-4.0.0/dialect4/contracts/` has a named
+- each of the 25 contract documents under collection-4.0.0/dialect4/contracts/ has a named
   predecessor document in this repository's history, recorded with its path and blob;
 - the field-name correspondence between the two dialects is published as a vocabulary table;
 - applying that vocabulary to each predecessor **reconstructs the committed 4.0.0 document
@@ -33,9 +33,9 @@ All commands ran at `b3ee4be`. A count without a command is not a measurement.
 
 | # | count | command |
 |---|---|---|
-| 1 | `25` contract documents under `collection-4.0.0/dialect4/contracts/` | `git ls-files 'collection-4.0.0/dialect4/contracts/*' \| wc -l` |
-| 2 | `25` predecessor documents under `collection-4.0.0/contracts/` | `git ls-files 'collection-4.0.0/contracts/*' \| wc -l` |
-| 3 | `45` tracked files under `collection-4.0.0/dialect4/` | `git ls-files 'collection-4.0.0/dialect4/*' \| wc -l` |
+| 1 | `25` contract documents under collection-4.0.0/dialect4/contracts/ | `git ls-files 'collection-4.0.0/dialect4/contracts/*' \| wc -l` |
+| 2 | `25` predecessor documents under collection-4.0.0/contracts/ | `git ls-files 'collection-4.0.0/contracts/*' \| wc -l` |
+| 3 | `45` tracked files under collection-4.0.0/dialect4/ | `git ls-files 'collection-4.0.0/dialect4/*' \| wc -l` |
 | 4 | `30` of those `45` carry the quoted string `"oaif/4.0.0"` | `git grep -l '"oaif/4.0.0"' b3ee4be -- collection-4.0.0/dialect4 \| wc -l` |
 | 5 | `25` predecessor files carry the quoted string `"oaif/3.0.0"` | `git grep -l '"oaif/3.0.0"' b3ee4be -- collection-4.0.0/contracts \| wc -l` |
 | 6 | `25` crosswalk entries; `25` with a predecessor; `0` recorded `NO_PREDECESSOR` | `python -c "import json;d=json.load(open('governance/relocation/dialect4-contract-crosswalk.json',encoding='utf-8'));print(d['counts'])"` |
@@ -188,7 +188,7 @@ document is declarative. Since every predecessor `property` entry carried `acces
 no entry carried any other value, nothing distinguishing was lost within these 25 documents.
 
 Register coverage: `relocation-register.csv` has `99` rows and **no row covers this
-field or any `collection-4.0.0/` path** (`0` path matches). Its `disposition`
+field or any collection-4.0.0/ path** (`0` path matches). Its `disposition`
 vocabulary is `ARCHIVE`, `CONSOLIDATE`, `EXTERNALIZE`, `PRESERVE`, none of which describes a
 key renamed inside a contract document. This is recorded as a gap in the register rather than
 stretched to `PRESERVE`.
@@ -207,10 +207,10 @@ forgotten.
 
 | aspect | value |
 |---|---|
-| 4.0.0 document | `collection-4.0.0/dialect4/contracts/ecosystem_01.json` |
+| 4.0.0 document | collection-4.0.0/dialect4/contracts/ecosystem_01.json |
 | blob at `b3ee4be` | `66faa35a38014c931310956d8979794a9316520d` |
 | declared format | `oaif/4.0.0` |
-| predecessor path | `collection-4.0.0/contracts/ecosystem_01.json` |
+| predecessor path | collection-4.0.0/contracts/ecosystem_01.json |
 | predecessor blob at `b3ee4be` | `c62425bd622b7b566d170fced8a552dce270f43b` |
 | predecessor format | `oaif/3.0.0` |
 | predecessor introduced by | `2f2a57f` |
@@ -250,9 +250,9 @@ Field mapping observed in this pair:
 
 Retired here: `access` on 10 interaction entries, value `read`. Disposition `RETIRED_IN_DIALECT`. No row in governance/relocation/relocation-register.csv names this field; its path column addresses repository files only.
 
-Semantic statement — before: At `collection-4.0.0/contracts/ecosystem_01.json` (blob `c62425bd622b`, format `oaif/3.0.0`) this document asserted a 3.0.0-dialect interface catalogue named `org.zarc_labs.oaif.collection.ecosystem_01` at version `4.0.0`: 38 type declarations keyed by `kind` in {bytes, enum, record, sequence, text, union}, and 20 entries under `members` each keyed by `kind` in {event, property}, `description`, `type` and `availability`, with `access` recorded on 10 of them.
+Semantic statement — before: At collection-4.0.0/contracts/ecosystem_01.json (blob `c62425bd622b`, format `oaif/3.0.0`) this document asserted a 3.0.0-dialect interface catalogue named `org.zarc_labs.oaif.collection.ecosystem_01` at version `4.0.0`: 38 type declarations keyed by `kind` in {bytes, enum, record, sequence, text, union}, and 20 entries under `members` each keyed by `kind` in {event, property}, `description`, `type` and `availability`, with `access` recorded on 10 of them.
 
-After: At `collection-4.0.0/dialect4/contracts/ecosystem_01.json` (blob `66faa35a3801`, format `oaif/4.0.0`) the same catalogue asserts the identical closure under dialect4 names: the same 38 declaration names and the same 20 interaction names, keyed by `form` in {choice, enum, list, octets, struct, text} and `interaction` in {notification, observation}; `access` is absent from all 20 interactions. Parsing both documents at b3ee4be and applying the recorded vocabulary reproduces this document field for field, so no retained assertion changed value.
+After: At collection-4.0.0/dialect4/contracts/ecosystem_01.json (blob `66faa35a3801`, format `oaif/4.0.0`) the same catalogue asserts the identical closure under dialect4 names: the same 38 declaration names and the same 20 interaction names, keyed by `form` in {choice, enum, list, octets, struct, text} and `interaction` in {notification, observation}; `access` is absent from all 20 interactions. Parsing both documents at b3ee4be and applying the recorded vocabulary reproduces this document field for field, so no retained assertion changed value.
 
 Preserved evidence: `id` `org.zarc_labs.oaif.collection.ecosystem_01` -> `identity` `org.zarc_labs.oaif.collection.ecosystem_01` and `version` `4.0.0` -> `revision` `4.0.0` carry the same strings; the document statement under `description` is byte-equal to the one under `purpose`.
 
@@ -260,10 +260,10 @@ Preserved evidence: `id` `org.zarc_labs.oaif.collection.ecosystem_01` -> `identi
 
 | aspect | value |
 |---|---|
-| 4.0.0 document | `collection-4.0.0/dialect4/contracts/ecosystem_02.json` |
+| 4.0.0 document | collection-4.0.0/dialect4/contracts/ecosystem_02.json |
 | blob at `b3ee4be` | `979e25f8d52407a42ecae61ab679fe9c0a61b118` |
 | declared format | `oaif/4.0.0` |
-| predecessor path | `collection-4.0.0/contracts/ecosystem_02.json` |
+| predecessor path | collection-4.0.0/contracts/ecosystem_02.json |
 | predecessor blob at `b3ee4be` | `b42c0515af3fab39379a8a47081a0e6bcd6d234c` |
 | predecessor format | `oaif/3.0.0` |
 | predecessor introduced by | `2f2a57f` |
@@ -306,9 +306,9 @@ Field mapping observed in this pair:
 
 Retired here: `access` on 5 interaction entries, value `read`. Disposition `RETIRED_IN_DIALECT`. No row in governance/relocation/relocation-register.csv names this field; its path column addresses repository files only.
 
-Semantic statement — before: At `collection-4.0.0/contracts/ecosystem_02.json` (blob `b42c0515af3f`, format `oaif/3.0.0`) this document asserted a 3.0.0-dialect interface catalogue named `org.zarc_labs.oaif.collection.ecosystem_02` at version `4.0.0`: 24 type declarations keyed by `kind` in {bytes, enum, record, scalar, sequence, text, union}, and 10 entries under `members` each keyed by `kind` in {event, property}, `description`, `type` and `availability`, with `access` recorded on 5 of them.
+Semantic statement — before: At collection-4.0.0/contracts/ecosystem_02.json (blob `b42c0515af3f`, format `oaif/3.0.0`) this document asserted a 3.0.0-dialect interface catalogue named `org.zarc_labs.oaif.collection.ecosystem_02` at version `4.0.0`: 24 type declarations keyed by `kind` in {bytes, enum, record, scalar, sequence, text, union}, and 10 entries under `members` each keyed by `kind` in {event, property}, `description`, `type` and `availability`, with `access` recorded on 5 of them.
 
-After: At `collection-4.0.0/dialect4/contracts/ecosystem_02.json` (blob `979e25f8d524`, format `oaif/4.0.0`) the same catalogue asserts the identical closure under dialect4 names: the same 24 declaration names and the same 10 interaction names, keyed by `form` in {choice, enum, list, number, octets, struct, text} and `interaction` in {notification, observation}; `access` is absent from all 10 interactions. Parsing both documents at b3ee4be and applying the recorded vocabulary reproduces this document field for field, so no retained assertion changed value.
+After: At collection-4.0.0/dialect4/contracts/ecosystem_02.json (blob `979e25f8d524`, format `oaif/4.0.0`) the same catalogue asserts the identical closure under dialect4 names: the same 24 declaration names and the same 10 interaction names, keyed by `form` in {choice, enum, list, number, octets, struct, text} and `interaction` in {notification, observation}; `access` is absent from all 10 interactions. Parsing both documents at b3ee4be and applying the recorded vocabulary reproduces this document field for field, so no retained assertion changed value.
 
 Preserved evidence: `id` `org.zarc_labs.oaif.collection.ecosystem_02` -> `identity` `org.zarc_labs.oaif.collection.ecosystem_02` and `version` `4.0.0` -> `revision` `4.0.0` carry the same strings; the document statement under `description` is byte-equal to the one under `purpose`.
 
@@ -318,10 +318,10 @@ Preserved evidence: `id` `org.zarc_labs.oaif.collection.ecosystem_02` -> `identi
 
 | aspect | value |
 |---|---|
-| 4.0.0 document | `collection-4.0.0/dialect4/contracts/emerging_01.json` |
+| 4.0.0 document | collection-4.0.0/dialect4/contracts/emerging_01.json |
 | blob at `b3ee4be` | `dd769e514d70036024114dd782e915a8a793dd79` |
 | declared format | `oaif/4.0.0` |
-| predecessor path | `collection-4.0.0/contracts/emerging_01.json` |
+| predecessor path | collection-4.0.0/contracts/emerging_01.json |
 | predecessor blob at `b3ee4be` | `5688c2ed8c616622685067d10913995b7de8c242` |
 | predecessor format | `oaif/3.0.0` |
 | predecessor introduced by | `2f2a57f` |
@@ -365,9 +365,9 @@ Field mapping observed in this pair:
 
 Retired here: `access` on 10 interaction entries, value `read`. Disposition `RETIRED_IN_DIALECT`. No row in governance/relocation/relocation-register.csv names this field; its path column addresses repository files only.
 
-Semantic statement — before: At `collection-4.0.0/contracts/emerging_01.json` (blob `5688c2ed8c61`, format `oaif/3.0.0`) this document asserted a 3.0.0-dialect interface catalogue named `org.zarc_labs.oaif.collection.emerging_01` at version `4.0.0`: 44 type declarations keyed by `kind` in {bytes, enum, record, scalar, sequence, text, union}, and 20 entries under `members` each keyed by `kind` in {event, property}, `description`, `type` and `availability`, with `access` recorded on 10 of them.
+Semantic statement — before: At collection-4.0.0/contracts/emerging_01.json (blob `5688c2ed8c61`, format `oaif/3.0.0`) this document asserted a 3.0.0-dialect interface catalogue named `org.zarc_labs.oaif.collection.emerging_01` at version `4.0.0`: 44 type declarations keyed by `kind` in {bytes, enum, record, scalar, sequence, text, union}, and 20 entries under `members` each keyed by `kind` in {event, property}, `description`, `type` and `availability`, with `access` recorded on 10 of them.
 
-After: At `collection-4.0.0/dialect4/contracts/emerging_01.json` (blob `dd769e514d70`, format `oaif/4.0.0`) the same catalogue asserts the identical closure under dialect4 names: the same 44 declaration names and the same 20 interaction names, keyed by `form` in {choice, enum, list, number, octets, struct, text} and `interaction` in {notification, observation}; `access` is absent from all 20 interactions. Parsing both documents at b3ee4be and applying the recorded vocabulary reproduces this document field for field, so no retained assertion changed value.
+After: At collection-4.0.0/dialect4/contracts/emerging_01.json (blob `dd769e514d70`, format `oaif/4.0.0`) the same catalogue asserts the identical closure under dialect4 names: the same 44 declaration names and the same 20 interaction names, keyed by `form` in {choice, enum, list, number, octets, struct, text} and `interaction` in {notification, observation}; `access` is absent from all 20 interactions. Parsing both documents at b3ee4be and applying the recorded vocabulary reproduces this document field for field, so no retained assertion changed value.
 
 Preserved evidence: `id` `org.zarc_labs.oaif.collection.emerging_01` -> `identity` `org.zarc_labs.oaif.collection.emerging_01` and `version` `4.0.0` -> `revision` `4.0.0` carry the same strings; the document statement under `description` is byte-equal to the one under `purpose`.
 
@@ -375,10 +375,10 @@ Preserved evidence: `id` `org.zarc_labs.oaif.collection.emerging_01` -> `identit
 
 | aspect | value |
 |---|---|
-| 4.0.0 document | `collection-4.0.0/dialect4/contracts/emerging_02.json` |
+| 4.0.0 document | collection-4.0.0/dialect4/contracts/emerging_02.json |
 | blob at `b3ee4be` | `9445ec8c32b4eafe181298ce2a0f748de3922e0e` |
 | declared format | `oaif/4.0.0` |
-| predecessor path | `collection-4.0.0/contracts/emerging_02.json` |
+| predecessor path | collection-4.0.0/contracts/emerging_02.json |
 | predecessor blob at `b3ee4be` | `7c0df1b3658db2863cf602b7e97308b98f55d899` |
 | predecessor format | `oaif/3.0.0` |
 | predecessor introduced by | `2f2a57f` |
@@ -422,9 +422,9 @@ Field mapping observed in this pair:
 
 Retired here: `access` on 8 interaction entries, value `read`. Disposition `RETIRED_IN_DIALECT`. No row in governance/relocation/relocation-register.csv names this field; its path column addresses repository files only.
 
-Semantic statement — before: At `collection-4.0.0/contracts/emerging_02.json` (blob `7c0df1b3658d`, format `oaif/3.0.0`) this document asserted a 3.0.0-dialect interface catalogue named `org.zarc_labs.oaif.collection.emerging_02` at version `4.0.0`: 33 type declarations keyed by `kind` in {bytes, enum, record, scalar, sequence, text, union}, and 16 entries under `members` each keyed by `kind` in {event, property}, `description`, `type` and `availability`, with `access` recorded on 8 of them.
+Semantic statement — before: At collection-4.0.0/contracts/emerging_02.json (blob `7c0df1b3658d`, format `oaif/3.0.0`) this document asserted a 3.0.0-dialect interface catalogue named `org.zarc_labs.oaif.collection.emerging_02` at version `4.0.0`: 33 type declarations keyed by `kind` in {bytes, enum, record, scalar, sequence, text, union}, and 16 entries under `members` each keyed by `kind` in {event, property}, `description`, `type` and `availability`, with `access` recorded on 8 of them.
 
-After: At `collection-4.0.0/dialect4/contracts/emerging_02.json` (blob `9445ec8c32b4`, format `oaif/4.0.0`) the same catalogue asserts the identical closure under dialect4 names: the same 33 declaration names and the same 16 interaction names, keyed by `form` in {choice, enum, list, number, octets, struct, text} and `interaction` in {notification, observation}; `access` is absent from all 16 interactions. Parsing both documents at b3ee4be and applying the recorded vocabulary reproduces this document field for field, so no retained assertion changed value.
+After: At collection-4.0.0/dialect4/contracts/emerging_02.json (blob `9445ec8c32b4`, format `oaif/4.0.0`) the same catalogue asserts the identical closure under dialect4 names: the same 33 declaration names and the same 16 interaction names, keyed by `form` in {choice, enum, list, number, octets, struct, text} and `interaction` in {notification, observation}; `access` is absent from all 16 interactions. Parsing both documents at b3ee4be and applying the recorded vocabulary reproduces this document field for field, so no retained assertion changed value.
 
 Preserved evidence: `id` `org.zarc_labs.oaif.collection.emerging_02` -> `identity` `org.zarc_labs.oaif.collection.emerging_02` and `version` `4.0.0` -> `revision` `4.0.0` carry the same strings; the document statement under `description` is byte-equal to the one under `purpose`.
 
@@ -434,10 +434,10 @@ Preserved evidence: `id` `org.zarc_labs.oaif.collection.emerging_02` -> `identit
 
 | aspect | value |
 |---|---|
-| 4.0.0 document | `collection-4.0.0/dialect4/contracts/engineering_twin_01.json` |
+| 4.0.0 document | collection-4.0.0/dialect4/contracts/engineering_twin_01.json |
 | blob at `b3ee4be` | `b121c167e11813669d9a584bb2a3384ff3fb7b9f` |
 | declared format | `oaif/4.0.0` |
-| predecessor path | `collection-4.0.0/contracts/engineering_twin_01.json` |
+| predecessor path | collection-4.0.0/contracts/engineering_twin_01.json |
 | predecessor blob at `b3ee4be` | `546fc6333f63341c03195efbf77d2cb4811c510c` |
 | predecessor format | `oaif/3.0.0` |
 | predecessor introduced by | `2f2a57f` |
@@ -481,9 +481,9 @@ Field mapping observed in this pair:
 
 Retired here: `access` on 10 interaction entries, value `read`. Disposition `RETIRED_IN_DIALECT`. No row in governance/relocation/relocation-register.csv names this field; its path column addresses repository files only.
 
-Semantic statement — before: At `collection-4.0.0/contracts/engineering_twin_01.json` (blob `546fc6333f63`, format `oaif/3.0.0`) this document asserted a 3.0.0-dialect interface catalogue named `org.zarc_labs.oaif.collection.engineering_twin_01` at version `4.0.0`: 44 type declarations keyed by `kind` in {bytes, enum, record, scalar, sequence, text, union}, and 20 entries under `members` each keyed by `kind` in {event, property}, `description`, `type` and `availability`, with `access` recorded on 10 of them.
+Semantic statement — before: At collection-4.0.0/contracts/engineering_twin_01.json (blob `546fc6333f63`, format `oaif/3.0.0`) this document asserted a 3.0.0-dialect interface catalogue named `org.zarc_labs.oaif.collection.engineering_twin_01` at version `4.0.0`: 44 type declarations keyed by `kind` in {bytes, enum, record, scalar, sequence, text, union}, and 20 entries under `members` each keyed by `kind` in {event, property}, `description`, `type` and `availability`, with `access` recorded on 10 of them.
 
-After: At `collection-4.0.0/dialect4/contracts/engineering_twin_01.json` (blob `b121c167e118`, format `oaif/4.0.0`) the same catalogue asserts the identical closure under dialect4 names: the same 44 declaration names and the same 20 interaction names, keyed by `form` in {choice, enum, list, number, octets, struct, text} and `interaction` in {notification, observation}; `access` is absent from all 20 interactions. Parsing both documents at b3ee4be and applying the recorded vocabulary reproduces this document field for field, so no retained assertion changed value.
+After: At collection-4.0.0/dialect4/contracts/engineering_twin_01.json (blob `b121c167e118`, format `oaif/4.0.0`) the same catalogue asserts the identical closure under dialect4 names: the same 44 declaration names and the same 20 interaction names, keyed by `form` in {choice, enum, list, number, octets, struct, text} and `interaction` in {notification, observation}; `access` is absent from all 20 interactions. Parsing both documents at b3ee4be and applying the recorded vocabulary reproduces this document field for field, so no retained assertion changed value.
 
 Preserved evidence: `id` `org.zarc_labs.oaif.collection.engineering_twin_01` -> `identity` `org.zarc_labs.oaif.collection.engineering_twin_01` and `version` `4.0.0` -> `revision` `4.0.0` carry the same strings; the document statement under `description` is byte-equal to the one under `purpose`.
 
@@ -491,10 +491,10 @@ Preserved evidence: `id` `org.zarc_labs.oaif.collection.engineering_twin_01` -> 
 
 | aspect | value |
 |---|---|
-| 4.0.0 document | `collection-4.0.0/dialect4/contracts/engineering_twin_02.json` |
+| 4.0.0 document | collection-4.0.0/dialect4/contracts/engineering_twin_02.json |
 | blob at `b3ee4be` | `7567a6c0b36cb5afe1804852524e4c10086867fe` |
 | declared format | `oaif/4.0.0` |
-| predecessor path | `collection-4.0.0/contracts/engineering_twin_02.json` |
+| predecessor path | collection-4.0.0/contracts/engineering_twin_02.json |
 | predecessor blob at `b3ee4be` | `724eb2275bd6f9e2aa4ebae59dff93964b4e8a75` |
 | predecessor format | `oaif/3.0.0` |
 | predecessor introduced by | `2f2a57f` |
@@ -538,9 +538,9 @@ Field mapping observed in this pair:
 
 Retired here: `access` on 10 interaction entries, value `read`. Disposition `RETIRED_IN_DIALECT`. No row in governance/relocation/relocation-register.csv names this field; its path column addresses repository files only.
 
-Semantic statement — before: At `collection-4.0.0/contracts/engineering_twin_02.json` (blob `724eb2275bd6`, format `oaif/3.0.0`) this document asserted a 3.0.0-dialect interface catalogue named `org.zarc_labs.oaif.collection.engineering_twin_02` at version `4.0.0`: 41 type declarations keyed by `kind` in {bytes, enum, record, scalar, sequence, text, union}, and 20 entries under `members` each keyed by `kind` in {event, property}, `description`, `type` and `availability`, with `access` recorded on 10 of them.
+Semantic statement — before: At collection-4.0.0/contracts/engineering_twin_02.json (blob `724eb2275bd6`, format `oaif/3.0.0`) this document asserted a 3.0.0-dialect interface catalogue named `org.zarc_labs.oaif.collection.engineering_twin_02` at version `4.0.0`: 41 type declarations keyed by `kind` in {bytes, enum, record, scalar, sequence, text, union}, and 20 entries under `members` each keyed by `kind` in {event, property}, `description`, `type` and `availability`, with `access` recorded on 10 of them.
 
-After: At `collection-4.0.0/dialect4/contracts/engineering_twin_02.json` (blob `7567a6c0b36c`, format `oaif/4.0.0`) the same catalogue asserts the identical closure under dialect4 names: the same 41 declaration names and the same 20 interaction names, keyed by `form` in {choice, enum, list, number, octets, struct, text} and `interaction` in {notification, observation}; `access` is absent from all 20 interactions. Parsing both documents at b3ee4be and applying the recorded vocabulary reproduces this document field for field, so no retained assertion changed value.
+After: At collection-4.0.0/dialect4/contracts/engineering_twin_02.json (blob `7567a6c0b36c`, format `oaif/4.0.0`) the same catalogue asserts the identical closure under dialect4 names: the same 41 declaration names and the same 20 interaction names, keyed by `form` in {choice, enum, list, number, octets, struct, text} and `interaction` in {notification, observation}; `access` is absent from all 20 interactions. Parsing both documents at b3ee4be and applying the recorded vocabulary reproduces this document field for field, so no retained assertion changed value.
 
 Preserved evidence: `id` `org.zarc_labs.oaif.collection.engineering_twin_02` -> `identity` `org.zarc_labs.oaif.collection.engineering_twin_02` and `version` `4.0.0` -> `revision` `4.0.0` carry the same strings; the document statement under `description` is byte-equal to the one under `purpose`.
 
@@ -548,10 +548,10 @@ Preserved evidence: `id` `org.zarc_labs.oaif.collection.engineering_twin_02` -> 
 
 | aspect | value |
 |---|---|
-| 4.0.0 document | `collection-4.0.0/dialect4/contracts/engineering_twin_03.json` |
+| 4.0.0 document | collection-4.0.0/dialect4/contracts/engineering_twin_03.json |
 | blob at `b3ee4be` | `05a28477b1708182000a01d4112e0ea8b4e6e71a` |
 | declared format | `oaif/4.0.0` |
-| predecessor path | `collection-4.0.0/contracts/engineering_twin_03.json` |
+| predecessor path | collection-4.0.0/contracts/engineering_twin_03.json |
 | predecessor blob at `b3ee4be` | `6cca3929e698167dd405b0c552104408f7c4251e` |
 | predecessor format | `oaif/3.0.0` |
 | predecessor introduced by | `2f2a57f` |
@@ -588,9 +588,9 @@ Field mapping observed in this pair:
 
 Retired here: `access` on 10 interaction entries, value `read`. Disposition `RETIRED_IN_DIALECT`. No row in governance/relocation/relocation-register.csv names this field; its path column addresses repository files only.
 
-Semantic statement — before: At `collection-4.0.0/contracts/engineering_twin_03.json` (blob `6cca3929e698`, format `oaif/3.0.0`) this document asserted a 3.0.0-dialect interface catalogue named `org.zarc_labs.oaif.collection.engineering_twin_03` at version `4.0.0`: 37 type declarations keyed by `kind` in {bytes, enum, record, text, union}, and 20 entries under `members` each keyed by `kind` in {event, property}, `description`, `type` and `availability`, with `access` recorded on 10 of them.
+Semantic statement — before: At collection-4.0.0/contracts/engineering_twin_03.json (blob `6cca3929e698`, format `oaif/3.0.0`) this document asserted a 3.0.0-dialect interface catalogue named `org.zarc_labs.oaif.collection.engineering_twin_03` at version `4.0.0`: 37 type declarations keyed by `kind` in {bytes, enum, record, text, union}, and 20 entries under `members` each keyed by `kind` in {event, property}, `description`, `type` and `availability`, with `access` recorded on 10 of them.
 
-After: At `collection-4.0.0/dialect4/contracts/engineering_twin_03.json` (blob `05a28477b170`, format `oaif/4.0.0`) the same catalogue asserts the identical closure under dialect4 names: the same 37 declaration names and the same 20 interaction names, keyed by `form` in {choice, enum, octets, struct, text} and `interaction` in {notification, observation}; `access` is absent from all 20 interactions. Parsing both documents at b3ee4be and applying the recorded vocabulary reproduces this document field for field, so no retained assertion changed value.
+After: At collection-4.0.0/dialect4/contracts/engineering_twin_03.json (blob `05a28477b170`, format `oaif/4.0.0`) the same catalogue asserts the identical closure under dialect4 names: the same 37 declaration names and the same 20 interaction names, keyed by `form` in {choice, enum, octets, struct, text} and `interaction` in {notification, observation}; `access` is absent from all 20 interactions. Parsing both documents at b3ee4be and applying the recorded vocabulary reproduces this document field for field, so no retained assertion changed value.
 
 Preserved evidence: `id` `org.zarc_labs.oaif.collection.engineering_twin_03` -> `identity` `org.zarc_labs.oaif.collection.engineering_twin_03` and `version` `4.0.0` -> `revision` `4.0.0` carry the same strings; the document statement under `description` is byte-equal to the one under `purpose`.
 
@@ -598,10 +598,10 @@ Preserved evidence: `id` `org.zarc_labs.oaif.collection.engineering_twin_03` -> 
 
 | aspect | value |
 |---|---|
-| 4.0.0 document | `collection-4.0.0/dialect4/contracts/engineering_twin_04.json` |
+| 4.0.0 document | collection-4.0.0/dialect4/contracts/engineering_twin_04.json |
 | blob at `b3ee4be` | `9c20b6612692e807854cef2312dcf10917910ff2` |
 | declared format | `oaif/4.0.0` |
-| predecessor path | `collection-4.0.0/contracts/engineering_twin_04.json` |
+| predecessor path | collection-4.0.0/contracts/engineering_twin_04.json |
 | predecessor blob at `b3ee4be` | `89f59e0d33159e9b400e6055c192a773b971614d` |
 | predecessor format | `oaif/3.0.0` |
 | predecessor introduced by | `2f2a57f` |
@@ -645,9 +645,9 @@ Field mapping observed in this pair:
 
 Retired here: `access` on 10 interaction entries, value `read`. Disposition `RETIRED_IN_DIALECT`. No row in governance/relocation/relocation-register.csv names this field; its path column addresses repository files only.
 
-Semantic statement — before: At `collection-4.0.0/contracts/engineering_twin_04.json` (blob `89f59e0d3315`, format `oaif/3.0.0`) this document asserted a 3.0.0-dialect interface catalogue named `org.zarc_labs.oaif.collection.engineering_twin_04` at version `4.0.0`: 39 type declarations keyed by `kind` in {bytes, enum, record, scalar, sequence, text, union}, and 20 entries under `members` each keyed by `kind` in {event, property}, `description`, `type` and `availability`, with `access` recorded on 10 of them.
+Semantic statement — before: At collection-4.0.0/contracts/engineering_twin_04.json (blob `89f59e0d3315`, format `oaif/3.0.0`) this document asserted a 3.0.0-dialect interface catalogue named `org.zarc_labs.oaif.collection.engineering_twin_04` at version `4.0.0`: 39 type declarations keyed by `kind` in {bytes, enum, record, scalar, sequence, text, union}, and 20 entries under `members` each keyed by `kind` in {event, property}, `description`, `type` and `availability`, with `access` recorded on 10 of them.
 
-After: At `collection-4.0.0/dialect4/contracts/engineering_twin_04.json` (blob `9c20b6612692`, format `oaif/4.0.0`) the same catalogue asserts the identical closure under dialect4 names: the same 39 declaration names and the same 20 interaction names, keyed by `form` in {choice, enum, list, number, octets, struct, text} and `interaction` in {notification, observation}; `access` is absent from all 20 interactions. Parsing both documents at b3ee4be and applying the recorded vocabulary reproduces this document field for field, so no retained assertion changed value.
+After: At collection-4.0.0/dialect4/contracts/engineering_twin_04.json (blob `9c20b6612692`, format `oaif/4.0.0`) the same catalogue asserts the identical closure under dialect4 names: the same 39 declaration names and the same 20 interaction names, keyed by `form` in {choice, enum, list, number, octets, struct, text} and `interaction` in {notification, observation}; `access` is absent from all 20 interactions. Parsing both documents at b3ee4be and applying the recorded vocabulary reproduces this document field for field, so no retained assertion changed value.
 
 Preserved evidence: `id` `org.zarc_labs.oaif.collection.engineering_twin_04` -> `identity` `org.zarc_labs.oaif.collection.engineering_twin_04` and `version` `4.0.0` -> `revision` `4.0.0` carry the same strings; the document statement under `description` is byte-equal to the one under `purpose`.
 
@@ -657,10 +657,10 @@ Preserved evidence: `id` `org.zarc_labs.oaif.collection.engineering_twin_04` -> 
 
 | aspect | value |
 |---|---|
-| 4.0.0 document | `collection-4.0.0/dialect4/contracts/foundation_oa_01.json` |
+| 4.0.0 document | collection-4.0.0/dialect4/contracts/foundation_oa_01.json |
 | blob at `b3ee4be` | `8bd7932be2aca7ddca73102098b3e0e694926ebe` |
 | declared format | `oaif/4.0.0` |
-| predecessor path | `collection-4.0.0/contracts/foundation_oa_01.json` |
+| predecessor path | collection-4.0.0/contracts/foundation_oa_01.json |
 | predecessor blob at `b3ee4be` | `2691e6daea791cdc8c94750dc717cd9fe685673e` |
 | predecessor format | `oaif/3.0.0` |
 | predecessor introduced by | `2f2a57f` |
@@ -704,9 +704,9 @@ Field mapping observed in this pair:
 
 Retired here: `access` on 10 interaction entries, value `read`. Disposition `RETIRED_IN_DIALECT`. No row in governance/relocation/relocation-register.csv names this field; its path column addresses repository files only.
 
-Semantic statement — before: At `collection-4.0.0/contracts/foundation_oa_01.json` (blob `2691e6daea79`, format `oaif/3.0.0`) this document asserted a 3.0.0-dialect interface catalogue named `org.zarc_labs.oaif.collection.foundation_oa_01` at version `4.0.0`: 39 type declarations keyed by `kind` in {bytes, enum, record, scalar, sequence, text, union}, and 20 entries under `members` each keyed by `kind` in {event, property}, `description`, `type` and `availability`, with `access` recorded on 10 of them.
+Semantic statement — before: At collection-4.0.0/contracts/foundation_oa_01.json (blob `2691e6daea79`, format `oaif/3.0.0`) this document asserted a 3.0.0-dialect interface catalogue named `org.zarc_labs.oaif.collection.foundation_oa_01` at version `4.0.0`: 39 type declarations keyed by `kind` in {bytes, enum, record, scalar, sequence, text, union}, and 20 entries under `members` each keyed by `kind` in {event, property}, `description`, `type` and `availability`, with `access` recorded on 10 of them.
 
-After: At `collection-4.0.0/dialect4/contracts/foundation_oa_01.json` (blob `8bd7932be2ac`, format `oaif/4.0.0`) the same catalogue asserts the identical closure under dialect4 names: the same 39 declaration names and the same 20 interaction names, keyed by `form` in {choice, enum, list, number, octets, struct, text} and `interaction` in {notification, observation}; `access` is absent from all 20 interactions. Parsing both documents at b3ee4be and applying the recorded vocabulary reproduces this document field for field, so no retained assertion changed value.
+After: At collection-4.0.0/dialect4/contracts/foundation_oa_01.json (blob `8bd7932be2ac`, format `oaif/4.0.0`) the same catalogue asserts the identical closure under dialect4 names: the same 39 declaration names and the same 20 interaction names, keyed by `form` in {choice, enum, list, number, octets, struct, text} and `interaction` in {notification, observation}; `access` is absent from all 20 interactions. Parsing both documents at b3ee4be and applying the recorded vocabulary reproduces this document field for field, so no retained assertion changed value.
 
 Preserved evidence: `id` `org.zarc_labs.oaif.collection.foundation_oa_01` -> `identity` `org.zarc_labs.oaif.collection.foundation_oa_01` and `version` `4.0.0` -> `revision` `4.0.0` carry the same strings; the document statement under `description` is byte-equal to the one under `purpose`.
 
@@ -714,10 +714,10 @@ Preserved evidence: `id` `org.zarc_labs.oaif.collection.foundation_oa_01` -> `id
 
 | aspect | value |
 |---|---|
-| 4.0.0 document | `collection-4.0.0/dialect4/contracts/foundation_oa_02.json` |
+| 4.0.0 document | collection-4.0.0/dialect4/contracts/foundation_oa_02.json |
 | blob at `b3ee4be` | `e36aebfad0aa9ba60eee38ac8df736b094785e8c` |
 | declared format | `oaif/4.0.0` |
-| predecessor path | `collection-4.0.0/contracts/foundation_oa_02.json` |
+| predecessor path | collection-4.0.0/contracts/foundation_oa_02.json |
 | predecessor blob at `b3ee4be` | `2f8ae57c92fb15624df252a011c69e83f931939c` |
 | predecessor format | `oaif/3.0.0` |
 | predecessor introduced by | `2f2a57f` |
@@ -754,9 +754,9 @@ Field mapping observed in this pair:
 
 Retired here: `access` on 2 interaction entries, value `read`. Disposition `RETIRED_IN_DIALECT`. No row in governance/relocation/relocation-register.csv names this field; its path column addresses repository files only.
 
-Semantic statement — before: At `collection-4.0.0/contracts/foundation_oa_02.json` (blob `2f8ae57c92fb`, format `oaif/3.0.0`) this document asserted a 3.0.0-dialect interface catalogue named `org.zarc_labs.oaif.collection.foundation_oa_02` at version `4.0.0`: 13 type declarations keyed by `kind` in {bytes, enum, record, text, union}, and 4 entries under `members` each keyed by `kind` in {event, property}, `description`, `type` and `availability`, with `access` recorded on 2 of them.
+Semantic statement — before: At collection-4.0.0/contracts/foundation_oa_02.json (blob `2f8ae57c92fb`, format `oaif/3.0.0`) this document asserted a 3.0.0-dialect interface catalogue named `org.zarc_labs.oaif.collection.foundation_oa_02` at version `4.0.0`: 13 type declarations keyed by `kind` in {bytes, enum, record, text, union}, and 4 entries under `members` each keyed by `kind` in {event, property}, `description`, `type` and `availability`, with `access` recorded on 2 of them.
 
-After: At `collection-4.0.0/dialect4/contracts/foundation_oa_02.json` (blob `e36aebfad0aa`, format `oaif/4.0.0`) the same catalogue asserts the identical closure under dialect4 names: the same 13 declaration names and the same 4 interaction names, keyed by `form` in {choice, enum, octets, struct, text} and `interaction` in {notification, observation}; `access` is absent from all 4 interactions. Parsing both documents at b3ee4be and applying the recorded vocabulary reproduces this document field for field, so no retained assertion changed value.
+After: At collection-4.0.0/dialect4/contracts/foundation_oa_02.json (blob `e36aebfad0aa`, format `oaif/4.0.0`) the same catalogue asserts the identical closure under dialect4 names: the same 13 declaration names and the same 4 interaction names, keyed by `form` in {choice, enum, octets, struct, text} and `interaction` in {notification, observation}; `access` is absent from all 4 interactions. Parsing both documents at b3ee4be and applying the recorded vocabulary reproduces this document field for field, so no retained assertion changed value.
 
 Preserved evidence: `id` `org.zarc_labs.oaif.collection.foundation_oa_02` -> `identity` `org.zarc_labs.oaif.collection.foundation_oa_02` and `version` `4.0.0` -> `revision` `4.0.0` carry the same strings; the document statement under `description` is byte-equal to the one under `purpose`.
 
@@ -766,10 +766,10 @@ Preserved evidence: `id` `org.zarc_labs.oaif.collection.foundation_oa_02` -> `id
 
 | aspect | value |
 |---|---|
-| 4.0.0 document | `collection-4.0.0/dialect4/contracts/foundation_st_01.json` |
+| 4.0.0 document | collection-4.0.0/dialect4/contracts/foundation_st_01.json |
 | blob at `b3ee4be` | `7c686b2593a2e187ac29e6ee640c20b037ab6096` |
 | declared format | `oaif/4.0.0` |
-| predecessor path | `collection-4.0.0/contracts/foundation_st_01.json` |
+| predecessor path | collection-4.0.0/contracts/foundation_st_01.json |
 | predecessor blob at `b3ee4be` | `9529450359e9f132ee0cec6df502aa605d77f725` |
 | predecessor format | `oaif/3.0.0` |
 | predecessor introduced by | `2f2a57f` |
@@ -810,9 +810,9 @@ Field mapping observed in this pair:
 
 Retired here: `access` on 10 interaction entries, value `read`. Disposition `RETIRED_IN_DIALECT`. No row in governance/relocation/relocation-register.csv names this field; its path column addresses repository files only.
 
-Semantic statement — before: At `collection-4.0.0/contracts/foundation_st_01.json` (blob `9529450359e9`, format `oaif/3.0.0`) this document asserted a 3.0.0-dialect interface catalogue named `org.zarc_labs.oaif.collection.foundation_st_01` at version `4.0.0`: 38 type declarations keyed by `kind` in {bytes, enum, record, scalar, text, union}, and 20 entries under `members` each keyed by `kind` in {event, property}, `description`, `type` and `availability`, with `access` recorded on 10 of them.
+Semantic statement — before: At collection-4.0.0/contracts/foundation_st_01.json (blob `9529450359e9`, format `oaif/3.0.0`) this document asserted a 3.0.0-dialect interface catalogue named `org.zarc_labs.oaif.collection.foundation_st_01` at version `4.0.0`: 38 type declarations keyed by `kind` in {bytes, enum, record, scalar, text, union}, and 20 entries under `members` each keyed by `kind` in {event, property}, `description`, `type` and `availability`, with `access` recorded on 10 of them.
 
-After: At `collection-4.0.0/dialect4/contracts/foundation_st_01.json` (blob `7c686b2593a2`, format `oaif/4.0.0`) the same catalogue asserts the identical closure under dialect4 names: the same 38 declaration names and the same 20 interaction names, keyed by `form` in {choice, enum, number, octets, struct, text} and `interaction` in {notification, observation}; `access` is absent from all 20 interactions. Parsing both documents at b3ee4be and applying the recorded vocabulary reproduces this document field for field, so no retained assertion changed value.
+After: At collection-4.0.0/dialect4/contracts/foundation_st_01.json (blob `7c686b2593a2`, format `oaif/4.0.0`) the same catalogue asserts the identical closure under dialect4 names: the same 38 declaration names and the same 20 interaction names, keyed by `form` in {choice, enum, number, octets, struct, text} and `interaction` in {notification, observation}; `access` is absent from all 20 interactions. Parsing both documents at b3ee4be and applying the recorded vocabulary reproduces this document field for field, so no retained assertion changed value.
 
 Preserved evidence: `id` `org.zarc_labs.oaif.collection.foundation_st_01` -> `identity` `org.zarc_labs.oaif.collection.foundation_st_01` and `version` `4.0.0` -> `revision` `4.0.0` carry the same strings; the document statement under `description` is byte-equal to the one under `purpose`.
 
@@ -820,10 +820,10 @@ Preserved evidence: `id` `org.zarc_labs.oaif.collection.foundation_st_01` -> `id
 
 | aspect | value |
 |---|---|
-| 4.0.0 document | `collection-4.0.0/dialect4/contracts/foundation_st_02.json` |
+| 4.0.0 document | collection-4.0.0/dialect4/contracts/foundation_st_02.json |
 | blob at `b3ee4be` | `71752acc99805ae4fc4803ab9d188ad92bb73e2d` |
 | declared format | `oaif/4.0.0` |
-| predecessor path | `collection-4.0.0/contracts/foundation_st_02.json` |
+| predecessor path | collection-4.0.0/contracts/foundation_st_02.json |
 | predecessor blob at `b3ee4be` | `24adf12a5c30b243ab768fefdac679372eae16dd` |
 | predecessor format | `oaif/3.0.0` |
 | predecessor introduced by | `2f2a57f` |
@@ -860,9 +860,9 @@ Field mapping observed in this pair:
 
 Retired here: `access` on 4 interaction entries, value `read`. Disposition `RETIRED_IN_DIALECT`. No row in governance/relocation/relocation-register.csv names this field; its path column addresses repository files only.
 
-Semantic statement — before: At `collection-4.0.0/contracts/foundation_st_02.json` (blob `24adf12a5c30`, format `oaif/3.0.0`) this document asserted a 3.0.0-dialect interface catalogue named `org.zarc_labs.oaif.collection.foundation_st_02` at version `4.0.0`: 19 type declarations keyed by `kind` in {bytes, enum, record, text, union}, and 8 entries under `members` each keyed by `kind` in {event, property}, `description`, `type` and `availability`, with `access` recorded on 4 of them.
+Semantic statement — before: At collection-4.0.0/contracts/foundation_st_02.json (blob `24adf12a5c30`, format `oaif/3.0.0`) this document asserted a 3.0.0-dialect interface catalogue named `org.zarc_labs.oaif.collection.foundation_st_02` at version `4.0.0`: 19 type declarations keyed by `kind` in {bytes, enum, record, text, union}, and 8 entries under `members` each keyed by `kind` in {event, property}, `description`, `type` and `availability`, with `access` recorded on 4 of them.
 
-After: At `collection-4.0.0/dialect4/contracts/foundation_st_02.json` (blob `71752acc9980`, format `oaif/4.0.0`) the same catalogue asserts the identical closure under dialect4 names: the same 19 declaration names and the same 8 interaction names, keyed by `form` in {choice, enum, octets, struct, text} and `interaction` in {notification, observation}; `access` is absent from all 8 interactions. Parsing both documents at b3ee4be and applying the recorded vocabulary reproduces this document field for field, so no retained assertion changed value.
+After: At collection-4.0.0/dialect4/contracts/foundation_st_02.json (blob `71752acc9980`, format `oaif/4.0.0`) the same catalogue asserts the identical closure under dialect4 names: the same 19 declaration names and the same 8 interaction names, keyed by `form` in {choice, enum, octets, struct, text} and `interaction` in {notification, observation}; `access` is absent from all 8 interactions. Parsing both documents at b3ee4be and applying the recorded vocabulary reproduces this document field for field, so no retained assertion changed value.
 
 Preserved evidence: `id` `org.zarc_labs.oaif.collection.foundation_st_02` -> `identity` `org.zarc_labs.oaif.collection.foundation_st_02` and `version` `4.0.0` -> `revision` `4.0.0` carry the same strings; the document statement under `description` is byte-equal to the one under `purpose`.
 
@@ -872,10 +872,10 @@ Preserved evidence: `id` `org.zarc_labs.oaif.collection.foundation_st_02` -> `id
 
 | aspect | value |
 |---|---|
-| 4.0.0 document | `collection-4.0.0/dialect4/contracts/foundation_x_01.json` |
+| 4.0.0 document | collection-4.0.0/dialect4/contracts/foundation_x_01.json |
 | blob at `b3ee4be` | `21a62930128af3449f6fea4309261b9d591d028b` |
 | declared format | `oaif/4.0.0` |
-| predecessor path | `collection-4.0.0/contracts/foundation_x_01.json` |
+| predecessor path | collection-4.0.0/contracts/foundation_x_01.json |
 | predecessor blob at `b3ee4be` | `7c437c5402f7544bdb0253080285a056c6208faa` |
 | predecessor format | `oaif/3.0.0` |
 | predecessor introduced by | `2f2a57f` |
@@ -912,9 +912,9 @@ Field mapping observed in this pair:
 
 Retired here: `access` on 6 interaction entries, value `read`. Disposition `RETIRED_IN_DIALECT`. No row in governance/relocation/relocation-register.csv names this field; its path column addresses repository files only.
 
-Semantic statement — before: At `collection-4.0.0/contracts/foundation_x_01.json` (blob `7c437c5402f7`, format `oaif/3.0.0`) this document asserted a 3.0.0-dialect interface catalogue named `org.zarc_labs.oaif.collection.foundation_x_01` at version `4.0.0`: 25 type declarations keyed by `kind` in {bytes, enum, record, text, union}, and 12 entries under `members` each keyed by `kind` in {event, property}, `description`, `type` and `availability`, with `access` recorded on 6 of them.
+Semantic statement — before: At collection-4.0.0/contracts/foundation_x_01.json (blob `7c437c5402f7`, format `oaif/3.0.0`) this document asserted a 3.0.0-dialect interface catalogue named `org.zarc_labs.oaif.collection.foundation_x_01` at version `4.0.0`: 25 type declarations keyed by `kind` in {bytes, enum, record, text, union}, and 12 entries under `members` each keyed by `kind` in {event, property}, `description`, `type` and `availability`, with `access` recorded on 6 of them.
 
-After: At `collection-4.0.0/dialect4/contracts/foundation_x_01.json` (blob `21a62930128a`, format `oaif/4.0.0`) the same catalogue asserts the identical closure under dialect4 names: the same 25 declaration names and the same 12 interaction names, keyed by `form` in {choice, enum, octets, struct, text} and `interaction` in {notification, observation}; `access` is absent from all 12 interactions. Parsing both documents at b3ee4be and applying the recorded vocabulary reproduces this document field for field, so no retained assertion changed value.
+After: At collection-4.0.0/dialect4/contracts/foundation_x_01.json (blob `21a62930128a`, format `oaif/4.0.0`) the same catalogue asserts the identical closure under dialect4 names: the same 25 declaration names and the same 12 interaction names, keyed by `form` in {choice, enum, octets, struct, text} and `interaction` in {notification, observation}; `access` is absent from all 12 interactions. Parsing both documents at b3ee4be and applying the recorded vocabulary reproduces this document field for field, so no retained assertion changed value.
 
 Preserved evidence: `id` `org.zarc_labs.oaif.collection.foundation_x_01` -> `identity` `org.zarc_labs.oaif.collection.foundation_x_01` and `version` `4.0.0` -> `revision` `4.0.0` carry the same strings; the document statement under `description` is byte-equal to the one under `purpose`.
 
@@ -924,10 +924,10 @@ Preserved evidence: `id` `org.zarc_labs.oaif.collection.foundation_x_01` -> `ide
 
 | aspect | value |
 |---|---|
-| 4.0.0 document | `collection-4.0.0/dialect4/contracts/foundation_za_01.json` |
+| 4.0.0 document | collection-4.0.0/dialect4/contracts/foundation_za_01.json |
 | blob at `b3ee4be` | `36abac1d2d5333438eb44005944bf054dab73dba` |
 | declared format | `oaif/4.0.0` |
-| predecessor path | `collection-4.0.0/contracts/foundation_za_01.json` |
+| predecessor path | collection-4.0.0/contracts/foundation_za_01.json |
 | predecessor blob at `b3ee4be` | `151270d52ef064caf1d70c415dbe781aa6977115` |
 | predecessor format | `oaif/3.0.0` |
 | predecessor introduced by | `2f2a57f` |
@@ -968,9 +968,9 @@ Field mapping observed in this pair:
 
 Retired here: `access` on 10 interaction entries, value `read`. Disposition `RETIRED_IN_DIALECT`. No row in governance/relocation/relocation-register.csv names this field; its path column addresses repository files only.
 
-Semantic statement — before: At `collection-4.0.0/contracts/foundation_za_01.json` (blob `151270d52ef0`, format `oaif/3.0.0`) this document asserted a 3.0.0-dialect interface catalogue named `org.zarc_labs.oaif.collection.foundation_za_01` at version `4.0.0`: 40 type declarations keyed by `kind` in {bytes, enum, record, scalar, text, union}, and 20 entries under `members` each keyed by `kind` in {event, property}, `description`, `type` and `availability`, with `access` recorded on 10 of them.
+Semantic statement — before: At collection-4.0.0/contracts/foundation_za_01.json (blob `151270d52ef0`, format `oaif/3.0.0`) this document asserted a 3.0.0-dialect interface catalogue named `org.zarc_labs.oaif.collection.foundation_za_01` at version `4.0.0`: 40 type declarations keyed by `kind` in {bytes, enum, record, scalar, text, union}, and 20 entries under `members` each keyed by `kind` in {event, property}, `description`, `type` and `availability`, with `access` recorded on 10 of them.
 
-After: At `collection-4.0.0/dialect4/contracts/foundation_za_01.json` (blob `36abac1d2d53`, format `oaif/4.0.0`) the same catalogue asserts the identical closure under dialect4 names: the same 40 declaration names and the same 20 interaction names, keyed by `form` in {choice, enum, number, octets, struct, text} and `interaction` in {notification, observation}; `access` is absent from all 20 interactions. Parsing both documents at b3ee4be and applying the recorded vocabulary reproduces this document field for field, so no retained assertion changed value.
+After: At collection-4.0.0/dialect4/contracts/foundation_za_01.json (blob `36abac1d2d53`, format `oaif/4.0.0`) the same catalogue asserts the identical closure under dialect4 names: the same 40 declaration names and the same 20 interaction names, keyed by `form` in {choice, enum, number, octets, struct, text} and `interaction` in {notification, observation}; `access` is absent from all 20 interactions. Parsing both documents at b3ee4be and applying the recorded vocabulary reproduces this document field for field, so no retained assertion changed value.
 
 Preserved evidence: `id` `org.zarc_labs.oaif.collection.foundation_za_01` -> `identity` `org.zarc_labs.oaif.collection.foundation_za_01` and `version` `4.0.0` -> `revision` `4.0.0` carry the same strings; the document statement under `description` is byte-equal to the one under `purpose`.
 
@@ -978,10 +978,10 @@ Preserved evidence: `id` `org.zarc_labs.oaif.collection.foundation_za_01` -> `id
 
 | aspect | value |
 |---|---|
-| 4.0.0 document | `collection-4.0.0/dialect4/contracts/foundation_za_02.json` |
+| 4.0.0 document | collection-4.0.0/dialect4/contracts/foundation_za_02.json |
 | blob at `b3ee4be` | `9344305ee74713bf61e8cd80a384fbb63cef9742` |
 | declared format | `oaif/4.0.0` |
-| predecessor path | `collection-4.0.0/contracts/foundation_za_02.json` |
+| predecessor path | collection-4.0.0/contracts/foundation_za_02.json |
 | predecessor blob at `b3ee4be` | `fbed479a8cbad76b5b5946c4eebc53b7756ba902` |
 | predecessor format | `oaif/3.0.0` |
 | predecessor introduced by | `2f2a57f` |
@@ -1018,9 +1018,9 @@ Field mapping observed in this pair:
 
 Retired here: `access` on 4 interaction entries, value `read`. Disposition `RETIRED_IN_DIALECT`. No row in governance/relocation/relocation-register.csv names this field; its path column addresses repository files only.
 
-Semantic statement — before: At `collection-4.0.0/contracts/foundation_za_02.json` (blob `fbed479a8cba`, format `oaif/3.0.0`) this document asserted a 3.0.0-dialect interface catalogue named `org.zarc_labs.oaif.collection.foundation_za_02` at version `4.0.0`: 19 type declarations keyed by `kind` in {bytes, enum, record, text, union}, and 8 entries under `members` each keyed by `kind` in {event, property}, `description`, `type` and `availability`, with `access` recorded on 4 of them.
+Semantic statement — before: At collection-4.0.0/contracts/foundation_za_02.json (blob `fbed479a8cba`, format `oaif/3.0.0`) this document asserted a 3.0.0-dialect interface catalogue named `org.zarc_labs.oaif.collection.foundation_za_02` at version `4.0.0`: 19 type declarations keyed by `kind` in {bytes, enum, record, text, union}, and 8 entries under `members` each keyed by `kind` in {event, property}, `description`, `type` and `availability`, with `access` recorded on 4 of them.
 
-After: At `collection-4.0.0/dialect4/contracts/foundation_za_02.json` (blob `9344305ee747`, format `oaif/4.0.0`) the same catalogue asserts the identical closure under dialect4 names: the same 19 declaration names and the same 8 interaction names, keyed by `form` in {choice, enum, octets, struct, text} and `interaction` in {notification, observation}; `access` is absent from all 8 interactions. Parsing both documents at b3ee4be and applying the recorded vocabulary reproduces this document field for field, so no retained assertion changed value.
+After: At collection-4.0.0/dialect4/contracts/foundation_za_02.json (blob `9344305ee747`, format `oaif/4.0.0`) the same catalogue asserts the identical closure under dialect4 names: the same 19 declaration names and the same 8 interaction names, keyed by `form` in {choice, enum, octets, struct, text} and `interaction` in {notification, observation}; `access` is absent from all 8 interactions. Parsing both documents at b3ee4be and applying the recorded vocabulary reproduces this document field for field, so no retained assertion changed value.
 
 Preserved evidence: `id` `org.zarc_labs.oaif.collection.foundation_za_02` -> `identity` `org.zarc_labs.oaif.collection.foundation_za_02` and `version` `4.0.0` -> `revision` `4.0.0` carry the same strings; the document statement under `description` is byte-equal to the one under `purpose`.
 
@@ -1030,10 +1030,10 @@ Preserved evidence: `id` `org.zarc_labs.oaif.collection.foundation_za_02` -> `id
 
 | aspect | value |
 |---|---|
-| 4.0.0 document | `collection-4.0.0/dialect4/contracts/vehicle_domain_01.json` |
+| 4.0.0 document | collection-4.0.0/dialect4/contracts/vehicle_domain_01.json |
 | blob at `b3ee4be` | `3ae202b97c42b42423955032bc1d0930c2ee6f37` |
 | declared format | `oaif/4.0.0` |
-| predecessor path | `collection-4.0.0/contracts/vehicle_domain_01.json` |
+| predecessor path | collection-4.0.0/contracts/vehicle_domain_01.json |
 | predecessor blob at `b3ee4be` | `57ac989ebd93b1df5c5262e73ef51f1e34ae655c` |
 | predecessor format | `oaif/3.0.0` |
 | predecessor introduced by | `485c913` |
@@ -1074,9 +1074,9 @@ Field mapping observed in this pair:
 
 Retired here: `access` on 9 interaction entries, value `read`. Disposition `RETIRED_IN_DIALECT`. No row in governance/relocation/relocation-register.csv names this field; its path column addresses repository files only.
 
-Semantic statement — before: At `collection-4.0.0/contracts/vehicle_domain_01.json` (blob `57ac989ebd93`, format `oaif/3.0.0`) this document asserted a 3.0.0-dialect interface catalogue named `org.zarc_labs.oaif.collection.vehicle_domain_01` at version `4.0.0`: 38 type declarations keyed by `kind` in {bytes, enum, record, scalar, text, union}, and 18 entries under `members` each keyed by `kind` in {event, property}, `description`, `type` and `availability`, with `access` recorded on 9 of them.
+Semantic statement — before: At collection-4.0.0/contracts/vehicle_domain_01.json (blob `57ac989ebd93`, format `oaif/3.0.0`) this document asserted a 3.0.0-dialect interface catalogue named `org.zarc_labs.oaif.collection.vehicle_domain_01` at version `4.0.0`: 38 type declarations keyed by `kind` in {bytes, enum, record, scalar, text, union}, and 18 entries under `members` each keyed by `kind` in {event, property}, `description`, `type` and `availability`, with `access` recorded on 9 of them.
 
-After: At `collection-4.0.0/dialect4/contracts/vehicle_domain_01.json` (blob `3ae202b97c42`, format `oaif/4.0.0`) the same catalogue asserts the identical closure under dialect4 names: the same 38 declaration names and the same 18 interaction names, keyed by `form` in {choice, enum, number, octets, struct, text} and `interaction` in {notification, observation}; `access` is absent from all 18 interactions. Parsing both documents at b3ee4be and applying the recorded vocabulary reproduces this document field for field, so no retained assertion changed value.
+After: At collection-4.0.0/dialect4/contracts/vehicle_domain_01.json (blob `3ae202b97c42`, format `oaif/4.0.0`) the same catalogue asserts the identical closure under dialect4 names: the same 38 declaration names and the same 18 interaction names, keyed by `form` in {choice, enum, number, octets, struct, text} and `interaction` in {notification, observation}; `access` is absent from all 18 interactions. Parsing both documents at b3ee4be and applying the recorded vocabulary reproduces this document field for field, so no retained assertion changed value.
 
 Preserved evidence: `id` `org.zarc_labs.oaif.collection.vehicle_domain_01` -> `identity` `org.zarc_labs.oaif.collection.vehicle_domain_01` and `version` `4.0.0` -> `revision` `4.0.0` carry the same strings; the document statement under `description` is byte-equal to the one under `purpose`.
 
@@ -1084,10 +1084,10 @@ Preserved evidence: `id` `org.zarc_labs.oaif.collection.vehicle_domain_01` -> `i
 
 | aspect | value |
 |---|---|
-| 4.0.0 document | `collection-4.0.0/dialect4/contracts/vehicle_domain_02.json` |
+| 4.0.0 document | collection-4.0.0/dialect4/contracts/vehicle_domain_02.json |
 | blob at `b3ee4be` | `770aef4a64f1dbe8976726c87fcf8855f1db5842` |
 | declared format | `oaif/4.0.0` |
-| predecessor path | `collection-4.0.0/contracts/vehicle_domain_02.json` |
+| predecessor path | collection-4.0.0/contracts/vehicle_domain_02.json |
 | predecessor blob at `b3ee4be` | `7cfa7a3f074054883288716a6915416714ed6859` |
 | predecessor format | `oaif/3.0.0` |
 | predecessor introduced by | `485c913` |
@@ -1128,9 +1128,9 @@ Field mapping observed in this pair:
 
 Retired here: `access` on 9 interaction entries, value `read`. Disposition `RETIRED_IN_DIALECT`. No row in governance/relocation/relocation-register.csv names this field; its path column addresses repository files only.
 
-Semantic statement — before: At `collection-4.0.0/contracts/vehicle_domain_02.json` (blob `7cfa7a3f0740`, format `oaif/3.0.0`) this document asserted a 3.0.0-dialect interface catalogue named `org.zarc_labs.oaif.collection.vehicle_domain_02` at version `4.0.0`: 44 type declarations keyed by `kind` in {bytes, enum, record, scalar, text, union}, and 18 entries under `members` each keyed by `kind` in {event, property}, `description`, `type` and `availability`, with `access` recorded on 9 of them.
+Semantic statement — before: At collection-4.0.0/contracts/vehicle_domain_02.json (blob `7cfa7a3f0740`, format `oaif/3.0.0`) this document asserted a 3.0.0-dialect interface catalogue named `org.zarc_labs.oaif.collection.vehicle_domain_02` at version `4.0.0`: 44 type declarations keyed by `kind` in {bytes, enum, record, scalar, text, union}, and 18 entries under `members` each keyed by `kind` in {event, property}, `description`, `type` and `availability`, with `access` recorded on 9 of them.
 
-After: At `collection-4.0.0/dialect4/contracts/vehicle_domain_02.json` (blob `770aef4a64f1`, format `oaif/4.0.0`) the same catalogue asserts the identical closure under dialect4 names: the same 44 declaration names and the same 18 interaction names, keyed by `form` in {choice, enum, number, octets, struct, text} and `interaction` in {notification, observation}; `access` is absent from all 18 interactions. Parsing both documents at b3ee4be and applying the recorded vocabulary reproduces this document field for field, so no retained assertion changed value.
+After: At collection-4.0.0/dialect4/contracts/vehicle_domain_02.json (blob `770aef4a64f1`, format `oaif/4.0.0`) the same catalogue asserts the identical closure under dialect4 names: the same 44 declaration names and the same 18 interaction names, keyed by `form` in {choice, enum, number, octets, struct, text} and `interaction` in {notification, observation}; `access` is absent from all 18 interactions. Parsing both documents at b3ee4be and applying the recorded vocabulary reproduces this document field for field, so no retained assertion changed value.
 
 Preserved evidence: `id` `org.zarc_labs.oaif.collection.vehicle_domain_02` -> `identity` `org.zarc_labs.oaif.collection.vehicle_domain_02` and `version` `4.0.0` -> `revision` `4.0.0` carry the same strings; the document statement under `description` is byte-equal to the one under `purpose`.
 
@@ -1138,10 +1138,10 @@ Preserved evidence: `id` `org.zarc_labs.oaif.collection.vehicle_domain_02` -> `i
 
 | aspect | value |
 |---|---|
-| 4.0.0 document | `collection-4.0.0/dialect4/contracts/vehicle_domain_03.json` |
+| 4.0.0 document | collection-4.0.0/dialect4/contracts/vehicle_domain_03.json |
 | blob at `b3ee4be` | `68fec61e1cb3afe07cd77e2853baf6881134f6d9` |
 | declared format | `oaif/4.0.0` |
-| predecessor path | `collection-4.0.0/contracts/vehicle_domain_03.json` |
+| predecessor path | collection-4.0.0/contracts/vehicle_domain_03.json |
 | predecessor blob at `b3ee4be` | `fdd32f9dc8e4c8096500976333577827dcbbbf76` |
 | predecessor format | `oaif/3.0.0` |
 | predecessor introduced by | `485c913` |
@@ -1185,9 +1185,9 @@ Field mapping observed in this pair:
 
 Retired here: `access` on 9 interaction entries, value `read`. Disposition `RETIRED_IN_DIALECT`. No row in governance/relocation/relocation-register.csv names this field; its path column addresses repository files only.
 
-Semantic statement — before: At `collection-4.0.0/contracts/vehicle_domain_03.json` (blob `fdd32f9dc8e4`, format `oaif/3.0.0`) this document asserted a 3.0.0-dialect interface catalogue named `org.zarc_labs.oaif.collection.vehicle_domain_03` at version `4.0.0`: 38 type declarations keyed by `kind` in {bytes, enum, record, scalar, sequence, text, union}, and 18 entries under `members` each keyed by `kind` in {event, property}, `description`, `type` and `availability`, with `access` recorded on 9 of them.
+Semantic statement — before: At collection-4.0.0/contracts/vehicle_domain_03.json (blob `fdd32f9dc8e4`, format `oaif/3.0.0`) this document asserted a 3.0.0-dialect interface catalogue named `org.zarc_labs.oaif.collection.vehicle_domain_03` at version `4.0.0`: 38 type declarations keyed by `kind` in {bytes, enum, record, scalar, sequence, text, union}, and 18 entries under `members` each keyed by `kind` in {event, property}, `description`, `type` and `availability`, with `access` recorded on 9 of them.
 
-After: At `collection-4.0.0/dialect4/contracts/vehicle_domain_03.json` (blob `68fec61e1cb3`, format `oaif/4.0.0`) the same catalogue asserts the identical closure under dialect4 names: the same 38 declaration names and the same 18 interaction names, keyed by `form` in {choice, enum, list, number, octets, struct, text} and `interaction` in {notification, observation}; `access` is absent from all 18 interactions. Parsing both documents at b3ee4be and applying the recorded vocabulary reproduces this document field for field, so no retained assertion changed value.
+After: At collection-4.0.0/dialect4/contracts/vehicle_domain_03.json (blob `68fec61e1cb3`, format `oaif/4.0.0`) the same catalogue asserts the identical closure under dialect4 names: the same 38 declaration names and the same 18 interaction names, keyed by `form` in {choice, enum, list, number, octets, struct, text} and `interaction` in {notification, observation}; `access` is absent from all 18 interactions. Parsing both documents at b3ee4be and applying the recorded vocabulary reproduces this document field for field, so no retained assertion changed value.
 
 Preserved evidence: `id` `org.zarc_labs.oaif.collection.vehicle_domain_03` -> `identity` `org.zarc_labs.oaif.collection.vehicle_domain_03` and `version` `4.0.0` -> `revision` `4.0.0` carry the same strings; the document statement under `description` is byte-equal to the one under `purpose`.
 
@@ -1195,10 +1195,10 @@ Preserved evidence: `id` `org.zarc_labs.oaif.collection.vehicle_domain_03` -> `i
 
 | aspect | value |
 |---|---|
-| 4.0.0 document | `collection-4.0.0/dialect4/contracts/vehicle_domain_04.json` |
+| 4.0.0 document | collection-4.0.0/dialect4/contracts/vehicle_domain_04.json |
 | blob at `b3ee4be` | `af3d91bd81b418e998925945b395373c6a7d8e41` |
 | declared format | `oaif/4.0.0` |
-| predecessor path | `collection-4.0.0/contracts/vehicle_domain_04.json` |
+| predecessor path | collection-4.0.0/contracts/vehicle_domain_04.json |
 | predecessor blob at `b3ee4be` | `3449d6bf23340dd135fa97b378398c326fad9a6d` |
 | predecessor format | `oaif/3.0.0` |
 | predecessor introduced by | `485c913` |
@@ -1239,9 +1239,9 @@ Field mapping observed in this pair:
 
 Retired here: `access` on 9 interaction entries, value `read`. Disposition `RETIRED_IN_DIALECT`. No row in governance/relocation/relocation-register.csv names this field; its path column addresses repository files only.
 
-Semantic statement — before: At `collection-4.0.0/contracts/vehicle_domain_04.json` (blob `3449d6bf2334`, format `oaif/3.0.0`) this document asserted a 3.0.0-dialect interface catalogue named `org.zarc_labs.oaif.collection.vehicle_domain_04` at version `4.0.0`: 38 type declarations keyed by `kind` in {bytes, enum, record, scalar, text, union}, and 18 entries under `members` each keyed by `kind` in {event, property}, `description`, `type` and `availability`, with `access` recorded on 9 of them.
+Semantic statement — before: At collection-4.0.0/contracts/vehicle_domain_04.json (blob `3449d6bf2334`, format `oaif/3.0.0`) this document asserted a 3.0.0-dialect interface catalogue named `org.zarc_labs.oaif.collection.vehicle_domain_04` at version `4.0.0`: 38 type declarations keyed by `kind` in {bytes, enum, record, scalar, text, union}, and 18 entries under `members` each keyed by `kind` in {event, property}, `description`, `type` and `availability`, with `access` recorded on 9 of them.
 
-After: At `collection-4.0.0/dialect4/contracts/vehicle_domain_04.json` (blob `af3d91bd81b4`, format `oaif/4.0.0`) the same catalogue asserts the identical closure under dialect4 names: the same 38 declaration names and the same 18 interaction names, keyed by `form` in {choice, enum, number, octets, struct, text} and `interaction` in {notification, observation}; `access` is absent from all 18 interactions. Parsing both documents at b3ee4be and applying the recorded vocabulary reproduces this document field for field, so no retained assertion changed value.
+After: At collection-4.0.0/dialect4/contracts/vehicle_domain_04.json (blob `af3d91bd81b4`, format `oaif/4.0.0`) the same catalogue asserts the identical closure under dialect4 names: the same 38 declaration names and the same 18 interaction names, keyed by `form` in {choice, enum, number, octets, struct, text} and `interaction` in {notification, observation}; `access` is absent from all 18 interactions. Parsing both documents at b3ee4be and applying the recorded vocabulary reproduces this document field for field, so no retained assertion changed value.
 
 Preserved evidence: `id` `org.zarc_labs.oaif.collection.vehicle_domain_04` -> `identity` `org.zarc_labs.oaif.collection.vehicle_domain_04` and `version` `4.0.0` -> `revision` `4.0.0` carry the same strings; the document statement under `description` is byte-equal to the one under `purpose`.
 
@@ -1251,10 +1251,10 @@ Preserved evidence: `id` `org.zarc_labs.oaif.collection.vehicle_domain_04` -> `i
 
 | aspect | value |
 |---|---|
-| 4.0.0 document | `collection-4.0.0/dialect4/contracts/vehicle_lifecycle_01.json` |
+| 4.0.0 document | collection-4.0.0/dialect4/contracts/vehicle_lifecycle_01.json |
 | blob at `b3ee4be` | `7de0b62edcf0be0e4b8cf6fd59f0761c7a5e940a` |
 | declared format | `oaif/4.0.0` |
-| predecessor path | `collection-4.0.0/contracts/vehicle_lifecycle_01.json` |
+| predecessor path | collection-4.0.0/contracts/vehicle_lifecycle_01.json |
 | predecessor blob at `b3ee4be` | `513ef6ce3203a4d7e87ea3eab7698cb4aa1dc6f4` |
 | predecessor format | `oaif/3.0.0` |
 | predecessor introduced by | `2f2a57f` |
@@ -1298,9 +1298,9 @@ Field mapping observed in this pair:
 
 Retired here: `access` on 10 interaction entries, value `read`. Disposition `RETIRED_IN_DIALECT`. No row in governance/relocation/relocation-register.csv names this field; its path column addresses repository files only.
 
-Semantic statement — before: At `collection-4.0.0/contracts/vehicle_lifecycle_01.json` (blob `513ef6ce3203`, format `oaif/3.0.0`) this document asserted a 3.0.0-dialect interface catalogue named `org.zarc_labs.oaif.collection.vehicle_lifecycle_01` at version `4.0.0`: 41 type declarations keyed by `kind` in {bytes, enum, record, scalar, sequence, text, union}, and 20 entries under `members` each keyed by `kind` in {event, property}, `description`, `type` and `availability`, with `access` recorded on 10 of them.
+Semantic statement — before: At collection-4.0.0/contracts/vehicle_lifecycle_01.json (blob `513ef6ce3203`, format `oaif/3.0.0`) this document asserted a 3.0.0-dialect interface catalogue named `org.zarc_labs.oaif.collection.vehicle_lifecycle_01` at version `4.0.0`: 41 type declarations keyed by `kind` in {bytes, enum, record, scalar, sequence, text, union}, and 20 entries under `members` each keyed by `kind` in {event, property}, `description`, `type` and `availability`, with `access` recorded on 10 of them.
 
-After: At `collection-4.0.0/dialect4/contracts/vehicle_lifecycle_01.json` (blob `7de0b62edcf0`, format `oaif/4.0.0`) the same catalogue asserts the identical closure under dialect4 names: the same 41 declaration names and the same 20 interaction names, keyed by `form` in {choice, enum, list, number, octets, struct, text} and `interaction` in {notification, observation}; `access` is absent from all 20 interactions. Parsing both documents at b3ee4be and applying the recorded vocabulary reproduces this document field for field, so no retained assertion changed value.
+After: At collection-4.0.0/dialect4/contracts/vehicle_lifecycle_01.json (blob `7de0b62edcf0`, format `oaif/4.0.0`) the same catalogue asserts the identical closure under dialect4 names: the same 41 declaration names and the same 20 interaction names, keyed by `form` in {choice, enum, list, number, octets, struct, text} and `interaction` in {notification, observation}; `access` is absent from all 20 interactions. Parsing both documents at b3ee4be and applying the recorded vocabulary reproduces this document field for field, so no retained assertion changed value.
 
 Preserved evidence: `id` `org.zarc_labs.oaif.collection.vehicle_lifecycle_01` -> `identity` `org.zarc_labs.oaif.collection.vehicle_lifecycle_01` and `version` `4.0.0` -> `revision` `4.0.0` carry the same strings; the document statement under `description` is byte-equal to the one under `purpose`.
 
@@ -1308,10 +1308,10 @@ Preserved evidence: `id` `org.zarc_labs.oaif.collection.vehicle_lifecycle_01` ->
 
 | aspect | value |
 |---|---|
-| 4.0.0 document | `collection-4.0.0/dialect4/contracts/vehicle_lifecycle_02.json` |
+| 4.0.0 document | collection-4.0.0/dialect4/contracts/vehicle_lifecycle_02.json |
 | blob at `b3ee4be` | `e78eb415f7079e1ee4c397f96c1643245233cd97` |
 | declared format | `oaif/4.0.0` |
-| predecessor path | `collection-4.0.0/contracts/vehicle_lifecycle_02.json` |
+| predecessor path | collection-4.0.0/contracts/vehicle_lifecycle_02.json |
 | predecessor blob at `b3ee4be` | `4cbf377d50f6117346b4ec635289898788d33e6e` |
 | predecessor format | `oaif/3.0.0` |
 | predecessor introduced by | `2f2a57f` |
@@ -1355,9 +1355,9 @@ Field mapping observed in this pair:
 
 Retired here: `access` on 10 interaction entries, value `read`. Disposition `RETIRED_IN_DIALECT`. No row in governance/relocation/relocation-register.csv names this field; its path column addresses repository files only.
 
-Semantic statement — before: At `collection-4.0.0/contracts/vehicle_lifecycle_02.json` (blob `4cbf377d50f6`, format `oaif/3.0.0`) this document asserted a 3.0.0-dialect interface catalogue named `org.zarc_labs.oaif.collection.vehicle_lifecycle_02` at version `4.0.0`: 43 type declarations keyed by `kind` in {bytes, enum, record, scalar, sequence, text, union}, and 20 entries under `members` each keyed by `kind` in {event, property}, `description`, `type` and `availability`, with `access` recorded on 10 of them.
+Semantic statement — before: At collection-4.0.0/contracts/vehicle_lifecycle_02.json (blob `4cbf377d50f6`, format `oaif/3.0.0`) this document asserted a 3.0.0-dialect interface catalogue named `org.zarc_labs.oaif.collection.vehicle_lifecycle_02` at version `4.0.0`: 43 type declarations keyed by `kind` in {bytes, enum, record, scalar, sequence, text, union}, and 20 entries under `members` each keyed by `kind` in {event, property}, `description`, `type` and `availability`, with `access` recorded on 10 of them.
 
-After: At `collection-4.0.0/dialect4/contracts/vehicle_lifecycle_02.json` (blob `e78eb415f707`, format `oaif/4.0.0`) the same catalogue asserts the identical closure under dialect4 names: the same 43 declaration names and the same 20 interaction names, keyed by `form` in {choice, enum, list, number, octets, struct, text} and `interaction` in {notification, observation}; `access` is absent from all 20 interactions. Parsing both documents at b3ee4be and applying the recorded vocabulary reproduces this document field for field, so no retained assertion changed value.
+After: At collection-4.0.0/dialect4/contracts/vehicle_lifecycle_02.json (blob `e78eb415f707`, format `oaif/4.0.0`) the same catalogue asserts the identical closure under dialect4 names: the same 43 declaration names and the same 20 interaction names, keyed by `form` in {choice, enum, list, number, octets, struct, text} and `interaction` in {notification, observation}; `access` is absent from all 20 interactions. Parsing both documents at b3ee4be and applying the recorded vocabulary reproduces this document field for field, so no retained assertion changed value.
 
 Preserved evidence: `id` `org.zarc_labs.oaif.collection.vehicle_lifecycle_02` -> `identity` `org.zarc_labs.oaif.collection.vehicle_lifecycle_02` and `version` `4.0.0` -> `revision` `4.0.0` carry the same strings; the document statement under `description` is byte-equal to the one under `purpose`.
 
@@ -1365,10 +1365,10 @@ Preserved evidence: `id` `org.zarc_labs.oaif.collection.vehicle_lifecycle_02` ->
 
 | aspect | value |
 |---|---|
-| 4.0.0 document | `collection-4.0.0/dialect4/contracts/vehicle_lifecycle_03.json` |
+| 4.0.0 document | collection-4.0.0/dialect4/contracts/vehicle_lifecycle_03.json |
 | blob at `b3ee4be` | `da17c70d0f456c58957455f29bcfa687f807dc41` |
 | declared format | `oaif/4.0.0` |
-| predecessor path | `collection-4.0.0/contracts/vehicle_lifecycle_03.json` |
+| predecessor path | collection-4.0.0/contracts/vehicle_lifecycle_03.json |
 | predecessor blob at `b3ee4be` | `03f9e4099461477ccceeeb89a246056d3338c950` |
 | predecessor format | `oaif/3.0.0` |
 | predecessor introduced by | `2f2a57f` |
@@ -1409,9 +1409,9 @@ Field mapping observed in this pair:
 
 Retired here: `access` on 5 interaction entries, value `read`. Disposition `RETIRED_IN_DIALECT`. No row in governance/relocation/relocation-register.csv names this field; its path column addresses repository files only.
 
-Semantic statement — before: At `collection-4.0.0/contracts/vehicle_lifecycle_03.json` (blob `03f9e4099461`, format `oaif/3.0.0`) this document asserted a 3.0.0-dialect interface catalogue named `org.zarc_labs.oaif.collection.vehicle_lifecycle_03` at version `4.0.0`: 23 type declarations keyed by `kind` in {bytes, enum, record, scalar, text, union}, and 10 entries under `members` each keyed by `kind` in {event, property}, `description`, `type` and `availability`, with `access` recorded on 5 of them.
+Semantic statement — before: At collection-4.0.0/contracts/vehicle_lifecycle_03.json (blob `03f9e4099461`, format `oaif/3.0.0`) this document asserted a 3.0.0-dialect interface catalogue named `org.zarc_labs.oaif.collection.vehicle_lifecycle_03` at version `4.0.0`: 23 type declarations keyed by `kind` in {bytes, enum, record, scalar, text, union}, and 10 entries under `members` each keyed by `kind` in {event, property}, `description`, `type` and `availability`, with `access` recorded on 5 of them.
 
-After: At `collection-4.0.0/dialect4/contracts/vehicle_lifecycle_03.json` (blob `da17c70d0f45`, format `oaif/4.0.0`) the same catalogue asserts the identical closure under dialect4 names: the same 23 declaration names and the same 10 interaction names, keyed by `form` in {choice, enum, number, octets, struct, text} and `interaction` in {notification, observation}; `access` is absent from all 10 interactions. Parsing both documents at b3ee4be and applying the recorded vocabulary reproduces this document field for field, so no retained assertion changed value.
+After: At collection-4.0.0/dialect4/contracts/vehicle_lifecycle_03.json (blob `da17c70d0f45`, format `oaif/4.0.0`) the same catalogue asserts the identical closure under dialect4 names: the same 23 declaration names and the same 10 interaction names, keyed by `form` in {choice, enum, number, octets, struct, text} and `interaction` in {notification, observation}; `access` is absent from all 10 interactions. Parsing both documents at b3ee4be and applying the recorded vocabulary reproduces this document field for field, so no retained assertion changed value.
 
 Preserved evidence: `id` `org.zarc_labs.oaif.collection.vehicle_lifecycle_03` -> `identity` `org.zarc_labs.oaif.collection.vehicle_lifecycle_03` and `version` `4.0.0` -> `revision` `4.0.0` carry the same strings; the document statement under `description` is byte-equal to the one under `purpose`.
 
@@ -1421,10 +1421,10 @@ Preserved evidence: `id` `org.zarc_labs.oaif.collection.vehicle_lifecycle_03` ->
 
 | aspect | value |
 |---|---|
-| 4.0.0 document | `collection-4.0.0/dialect4/contracts/vehicle_semantics_01.json` |
+| 4.0.0 document | collection-4.0.0/dialect4/contracts/vehicle_semantics_01.json |
 | blob at `b3ee4be` | `0b0bd8391fe42b324f8b432ce2dffd9507fc0e2d` |
 | declared format | `oaif/4.0.0` |
-| predecessor path | `collection-4.0.0/contracts/vehicle_semantics_01.json` |
+| predecessor path | collection-4.0.0/contracts/vehicle_semantics_01.json |
 | predecessor blob at `b3ee4be` | `004c0a86ee4d3f64bdd07a0fc35b6934370e3b92` |
 | predecessor format | `oaif/3.0.0` |
 | predecessor introduced by | `2f2a57f` |
@@ -1468,9 +1468,9 @@ Field mapping observed in this pair:
 
 Retired here: `access` on 10 interaction entries, value `read`. Disposition `RETIRED_IN_DIALECT`. No row in governance/relocation/relocation-register.csv names this field; its path column addresses repository files only.
 
-Semantic statement — before: At `collection-4.0.0/contracts/vehicle_semantics_01.json` (blob `004c0a86ee4d`, format `oaif/3.0.0`) this document asserted a 3.0.0-dialect interface catalogue named `org.zarc_labs.oaif.collection.vehicle_semantics_01` at version `4.0.0`: 43 type declarations keyed by `kind` in {bytes, enum, record, scalar, sequence, text, union}, and 20 entries under `members` each keyed by `kind` in {event, property}, `description`, `type` and `availability`, with `access` recorded on 10 of them.
+Semantic statement — before: At collection-4.0.0/contracts/vehicle_semantics_01.json (blob `004c0a86ee4d`, format `oaif/3.0.0`) this document asserted a 3.0.0-dialect interface catalogue named `org.zarc_labs.oaif.collection.vehicle_semantics_01` at version `4.0.0`: 43 type declarations keyed by `kind` in {bytes, enum, record, scalar, sequence, text, union}, and 20 entries under `members` each keyed by `kind` in {event, property}, `description`, `type` and `availability`, with `access` recorded on 10 of them.
 
-After: At `collection-4.0.0/dialect4/contracts/vehicle_semantics_01.json` (blob `0b0bd8391fe4`, format `oaif/4.0.0`) the same catalogue asserts the identical closure under dialect4 names: the same 43 declaration names and the same 20 interaction names, keyed by `form` in {choice, enum, list, number, octets, struct, text} and `interaction` in {notification, observation}; `access` is absent from all 20 interactions. Parsing both documents at b3ee4be and applying the recorded vocabulary reproduces this document field for field, so no retained assertion changed value.
+After: At collection-4.0.0/dialect4/contracts/vehicle_semantics_01.json (blob `0b0bd8391fe4`, format `oaif/4.0.0`) the same catalogue asserts the identical closure under dialect4 names: the same 43 declaration names and the same 20 interaction names, keyed by `form` in {choice, enum, list, number, octets, struct, text} and `interaction` in {notification, observation}; `access` is absent from all 20 interactions. Parsing both documents at b3ee4be and applying the recorded vocabulary reproduces this document field for field, so no retained assertion changed value.
 
 Preserved evidence: `id` `org.zarc_labs.oaif.collection.vehicle_semantics_01` -> `identity` `org.zarc_labs.oaif.collection.vehicle_semantics_01` and `version` `4.0.0` -> `revision` `4.0.0` carry the same strings; the document statement under `description` is byte-equal to the one under `purpose`.
 
@@ -1478,10 +1478,10 @@ Preserved evidence: `id` `org.zarc_labs.oaif.collection.vehicle_semantics_01` ->
 
 | aspect | value |
 |---|---|
-| 4.0.0 document | `collection-4.0.0/dialect4/contracts/vehicle_semantics_02.json` |
+| 4.0.0 document | collection-4.0.0/dialect4/contracts/vehicle_semantics_02.json |
 | blob at `b3ee4be` | `ea290154542e34f99ded3f95f78f57cb24010b3c` |
 | declared format | `oaif/4.0.0` |
-| predecessor path | `collection-4.0.0/contracts/vehicle_semantics_02.json` |
+| predecessor path | collection-4.0.0/contracts/vehicle_semantics_02.json |
 | predecessor blob at `b3ee4be` | `a762bb9cfe5052bb5c0cddbf4a806ae0d2563078` |
 | predecessor format | `oaif/3.0.0` |
 | predecessor introduced by | `2f2a57f` |
@@ -1525,9 +1525,9 @@ Field mapping observed in this pair:
 
 Retired here: `access` on 10 interaction entries, value `read`. Disposition `RETIRED_IN_DIALECT`. No row in governance/relocation/relocation-register.csv names this field; its path column addresses repository files only.
 
-Semantic statement — before: At `collection-4.0.0/contracts/vehicle_semantics_02.json` (blob `a762bb9cfe50`, format `oaif/3.0.0`) this document asserted a 3.0.0-dialect interface catalogue named `org.zarc_labs.oaif.collection.vehicle_semantics_02` at version `4.0.0`: 45 type declarations keyed by `kind` in {bytes, enum, record, scalar, sequence, text, union}, and 20 entries under `members` each keyed by `kind` in {event, property}, `description`, `type` and `availability`, with `access` recorded on 10 of them.
+Semantic statement — before: At collection-4.0.0/contracts/vehicle_semantics_02.json (blob `a762bb9cfe50`, format `oaif/3.0.0`) this document asserted a 3.0.0-dialect interface catalogue named `org.zarc_labs.oaif.collection.vehicle_semantics_02` at version `4.0.0`: 45 type declarations keyed by `kind` in {bytes, enum, record, scalar, sequence, text, union}, and 20 entries under `members` each keyed by `kind` in {event, property}, `description`, `type` and `availability`, with `access` recorded on 10 of them.
 
-After: At `collection-4.0.0/dialect4/contracts/vehicle_semantics_02.json` (blob `ea290154542e`, format `oaif/4.0.0`) the same catalogue asserts the identical closure under dialect4 names: the same 45 declaration names and the same 20 interaction names, keyed by `form` in {choice, enum, list, number, octets, struct, text} and `interaction` in {notification, observation}; `access` is absent from all 20 interactions. Parsing both documents at b3ee4be and applying the recorded vocabulary reproduces this document field for field, so no retained assertion changed value.
+After: At collection-4.0.0/dialect4/contracts/vehicle_semantics_02.json (blob `ea290154542e`, format `oaif/4.0.0`) the same catalogue asserts the identical closure under dialect4 names: the same 45 declaration names and the same 20 interaction names, keyed by `form` in {choice, enum, list, number, octets, struct, text} and `interaction` in {notification, observation}; `access` is absent from all 20 interactions. Parsing both documents at b3ee4be and applying the recorded vocabulary reproduces this document field for field, so no retained assertion changed value.
 
 Preserved evidence: `id` `org.zarc_labs.oaif.collection.vehicle_semantics_02` -> `identity` `org.zarc_labs.oaif.collection.vehicle_semantics_02` and `version` `4.0.0` -> `revision` `4.0.0` carry the same strings; the document statement under `description` is byte-equal to the one under `purpose`.
 
@@ -1535,10 +1535,10 @@ Preserved evidence: `id` `org.zarc_labs.oaif.collection.vehicle_semantics_02` ->
 
 | aspect | value |
 |---|---|
-| 4.0.0 document | `collection-4.0.0/dialect4/contracts/vehicle_semantics_03.json` |
+| 4.0.0 document | collection-4.0.0/dialect4/contracts/vehicle_semantics_03.json |
 | blob at `b3ee4be` | `2e118982ad58af07337baef51a635a1acc9014e7` |
 | declared format | `oaif/4.0.0` |
-| predecessor path | `collection-4.0.0/contracts/vehicle_semantics_03.json` |
+| predecessor path | collection-4.0.0/contracts/vehicle_semantics_03.json |
 | predecessor blob at `b3ee4be` | `1febef4ab48c10cd328ae018bfe053734cf03c63` |
 | predecessor format | `oaif/3.0.0` |
 | predecessor introduced by | `2f2a57f` |
@@ -1579,9 +1579,9 @@ Field mapping observed in this pair:
 
 Retired here: `access` on 5 interaction entries, value `read`. Disposition `RETIRED_IN_DIALECT`. No row in governance/relocation/relocation-register.csv names this field; its path column addresses repository files only.
 
-Semantic statement — before: At `collection-4.0.0/contracts/vehicle_semantics_03.json` (blob `1febef4ab48c`, format `oaif/3.0.0`) this document asserted a 3.0.0-dialect interface catalogue named `org.zarc_labs.oaif.collection.vehicle_semantics_03` at version `4.0.0`: 23 type declarations keyed by `kind` in {bytes, enum, record, scalar, text, union}, and 10 entries under `members` each keyed by `kind` in {event, property}, `description`, `type` and `availability`, with `access` recorded on 5 of them.
+Semantic statement — before: At collection-4.0.0/contracts/vehicle_semantics_03.json (blob `1febef4ab48c`, format `oaif/3.0.0`) this document asserted a 3.0.0-dialect interface catalogue named `org.zarc_labs.oaif.collection.vehicle_semantics_03` at version `4.0.0`: 23 type declarations keyed by `kind` in {bytes, enum, record, scalar, text, union}, and 10 entries under `members` each keyed by `kind` in {event, property}, `description`, `type` and `availability`, with `access` recorded on 5 of them.
 
-After: At `collection-4.0.0/dialect4/contracts/vehicle_semantics_03.json` (blob `2e118982ad58`, format `oaif/4.0.0`) the same catalogue asserts the identical closure under dialect4 names: the same 23 declaration names and the same 10 interaction names, keyed by `form` in {choice, enum, number, octets, struct, text} and `interaction` in {notification, observation}; `access` is absent from all 10 interactions. Parsing both documents at b3ee4be and applying the recorded vocabulary reproduces this document field for field, so no retained assertion changed value.
+After: At collection-4.0.0/dialect4/contracts/vehicle_semantics_03.json (blob `2e118982ad58`, format `oaif/4.0.0`) the same catalogue asserts the identical closure under dialect4 names: the same 23 declaration names and the same 10 interaction names, keyed by `form` in {choice, enum, number, octets, struct, text} and `interaction` in {notification, observation}; `access` is absent from all 10 interactions. Parsing both documents at b3ee4be and applying the recorded vocabulary reproduces this document field for field, so no retained assertion changed value.
 
 Preserved evidence: `id` `org.zarc_labs.oaif.collection.vehicle_semantics_03` -> `identity` `org.zarc_labs.oaif.collection.vehicle_semantics_03` and `version` `4.0.0` -> `revision` `4.0.0` carry the same strings; the document statement under `description` is byte-equal to the one under `purpose`.
 

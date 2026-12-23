@@ -61,7 +61,7 @@ planned implementation-and-test campaign, which contradicts this decision: DLT i
 planned. Recording it as anything else would require a schema change, which is a normative act on
 a frozen surface. The honest home for a deliberate exclusion is therefore this dated disposition
 record, in the research layer where the estate's other dated dispositions live
-(`research/global-sdv-coverage-2026-12-18/dispositions.md`,
+(research/global-sdv-coverage-2026-12-18/dispositions.md,
 `research/reference-audit-2026-12-20.md`). `tests/test_catalog_dispositions.py` locks the measured
 absence so a future change cannot silently reverse the exclusion without updating this record.
 

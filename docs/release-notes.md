@@ -95,7 +95,7 @@ These are refusals the artifacts already enforce, collected in one place so a no
 ## Where a note must say what it does not establish
 
 Every normative document in this repository carries such a passage — `conformance/README.md` opens with
-"Status: PROPOSED / REVIEW ONLY / NON-NORMATIVE", `research/third-party-inventory-2026-12-20/README.md`
+"Status: PROPOSED / REVIEW ONLY / NON-NORMATIVE", research/third-party-inventory-2026-12-20/README.md
 states "It is not a rights clearance, not an approval, not qualification evidence and not release evidence",
 and `governance/evidence-retention.md` says its own file "is not an approval, a review, an attestation, a
 retention certificate or a release decision, and it records none". A release note follows the same habit: a

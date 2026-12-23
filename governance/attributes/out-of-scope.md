@@ -52,7 +52,7 @@ substitution this register explicitly refuses.
 | Out-of-scope activity | Why | Responsible party (role) | Nearest in-tree carrier, and why it is not the activity |
 | --- | --- | --- | --- |
 | Operational cybersecurity assessment / penetration testing | Requires a running system; the reference package is an authoring tool. `specification/assurance.md`: *"policy decisions are made by an independently enforced trusted boundary, not by an AI or self-declared annotation"* | Product security assessment team of the manufacturer or an independent lab | `facets.trust.*` declarations are author assertions; `tck/cases/TCK-DEFENSIVE_AUTHORIZATION_BEHAVIOR.json` states *"Nothing enforced this. No policy decision point, token, credential or runtime check participated"* |
-| TARA / threat analysis and risk assessment | No threat vocabulary exists in the corpus (`cyber` 0, `security` 0 across 25 contracts) and the ISO/SAE 21434 text was not available | Cybersecurity engineer per item, per ISO/SAE 21434 process | `facets.trust.policy_ref` may locate the analysis; no field can hold one. Recorded unmapped in `research/r155-csms-traceability-mapping-2026-12-21.md` §4 ("TARA-on-interfaces unmapped") |
+| TARA / threat analysis and risk assessment | No threat vocabulary exists in the corpus (`cyber` 0, `security` 0 across 25 contracts) and the ISO/SAE 21434 text was not available | Cybersecurity engineer per item, per ISO/SAE 21434 process | `facets.trust.policy_ref` may locate the analysis; no field can hold one. Recorded unmapped in research/r155-csms-traceability-mapping-2026-12-21.md §4 ("TARA-on-interfaces unmapped") |
 | CSMS / SUMS audit and type-approval submission | An approval authority act; no body is designated here | Approval authority / Technical Service; vehicle manufacturer | Freeze manifest + completion register have the *evidence shape* only, and `INDEPENDENTLY_VERIFIED: 0` |
 | Cryptographic design: algorithms, key lengths, certificate and key lifecycle | Runtime concern; `oaif/extensions.py:194,209` even denylists `socket`, `subprocess`, `ctypes` for extension authors while the quarantined native campaign uses them | Product security engineering | no carrier, and none proposed |
 | Vulnerability handling, incident response, monitoring, OTA campaign execution | Operating-phase duties of an organization, not of an interface declaration | Manufacturer CSMS operations; update-manager | `ISO24089`/`UN156` trace tokens mark relevance only |
@@ -98,7 +98,7 @@ instantiation, a passing `python -m oaif` check, a green consolidated CI verdict
 a TCK case, or the existence of this register. The repository's own wording governs:
 *"A reference is a future or existing artifact locator, not evidence of approval… Safety classification
 and analyses remain independent"* (`specification/profiles.md`, quoted in
-`research/safety-attribute-vocabulary-draft-2026-12-21.md`), and *"A self-attestation or unchecked
+research/safety-attribute-vocabulary-draft-2026-12-21.md), and *"A self-attestation or unchecked
 reference is not independently verified evidence"* (`specification/assurance.md`).
 
 ## 4. Intended checks — not implemented this wave
@@ -114,8 +114,8 @@ reference is not independently verified evidence"* (`specification/assurance.md`
 
 1. Adding the missing instrument rows to `specification/references.md` (not owned by this lane, and the
    edition cells must be earned as `(url)` or `(catalogue YYYY-MM-DD)`, never recalled).
-2. Deciding whether `governance/attributes/*.schema.json` proposals relocate into `schemas/`, are
-   rejected, or are moved to `extensions/` records — the `DATA_DIRS` and digest-cascade question in
+2. Deciding whether `governance/attributes/*.schema.json` proposals relocate into schemas/, are
+   rejected, or are moved to extensions/ records — the `DATA_DIRS` and digest-cascade question in
    `governance/attributes/README.md`.
 3. Appointing the acquisition roles named throughout; every one of them is `VACANT`, so nothing in this
    file can become primary-sourced until that happens.

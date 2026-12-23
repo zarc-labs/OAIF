@@ -6,7 +6,7 @@ Status: **DRAFT**. Authored 2026-12-21 in branch `gap/issue-357-safety-vocabular
 `9540a15524f90bdb5ca38d59b2279185bed06eec` (origin/pre-main), against OAIF issue #357
 (`owner-gated`). This refines the *proposed text* of coverage obligation GSDV-47
 ("Functional safety interface obligations") from
-`research/global-sdv-coverage-2026-12-18/coverage-obligations.csv` row 48. It is a research
+research/global-sdv-coverage-2026-12-18/coverage-obligations.csv row 48. It is a research
 proposal only: the CSV row is not edited, no obligation is admitted, and `normative_admission`
 stays `NOT_APPROVED` (`governance/release-gates.json`; RFC 2119 terms in `specification/core.md:5`
 are "subject to normative approval").
@@ -98,4 +98,4 @@ Drafting (agent, delegated decisions) is complete as of 2026-12-21. Reserved for
 whether this obligation text is admitted in any form, whether the companion vocabulary proceeds,
 and the disposition of GSDV-47's two blockers. No decision here binds the owner.
 
-Companion draft: `research/safety-attribute-vocabulary-draft-2026-12-21.md`.
+Companion draft: research/safety-attribute-vocabulary-draft-2026-12-21.md.

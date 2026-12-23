@@ -13,10 +13,10 @@ will later mistake for an authority.
 
 | Class | Defining test | Who may edit it | Authority | Example measured at this baseline |
 | --- | --- | --- | --- | --- |
-| **Independently authored normative spec** | A human or a delegated agent wrote the bytes *as the thing itself*; the file's own document declares it is what a checker validates against, and no generator in the tree can reproduce it. | The role that owns the artifact, through change control | It is the authority | `specification/architecture.md`, `specification/core.md`, `schemas/interface.schema.json`, the 25 files under `collection-4.0.0/contracts/` |
+| **Independently authored normative spec** | A human or a delegated agent wrote the bytes *as the thing itself*; the file's own document declares it is what a checker validates against, and no generator in the tree can reproduce it. | The role that owns the artifact, through change control | It is the authority | `specification/architecture.md`, `specification/core.md`, `schemas/interface.schema.json`, the 25 files under collection-4.0.0/contracts/ |
 | **Generated projection** | A declared generator entry point in this repository reproduces it byte-for-byte from a named source contract, and a digest pins it. | Nobody; you change the source and regenerate | Derived from its source, never independent | `sdk/*/manifest.json` and its representation files, 13 of 13 declaring `generator.entry_point` = `python -m oaif.sdk build` |
 | **Mirrored copy in a consuming repository** | Bytes reproduced from *another* repository's pinned revision, carried so the consumer can work offline. It has a pin, a digest and a vendor manifest pointing outward. | The consumer, only by re-vendoring from a new pinned revision | Upstream holds authority; the copy holds none | zarc-labs/ZARC at commit `aaae1b10` → `docs/upstream/oaif-2.0.0/`, 5 prefixes, 26 artifacts, pinned to OAIF `932cdee` |
-| **Private implementation detail** | The artifact exists to make one repository's build, tests or runtime work, and its correctness is only meaningful inside that repository. | Its originating repository, freely | Its originating repository, exclusively | oaif/ the reference checker and `tests/`, both named in ZARC's pin as `vendor_excludes` |
+| **Private implementation detail** | The artifact exists to make one repository's build, tests or runtime work, and its correctness is only meaningful inside that repository. | Its originating repository, freely | Its originating repository, exclusively | oaif/ the reference checker and tests/, both named in ZARC's pin as `vendor_excludes` |
 
 ### 1.1 The discriminator, stated as a question you can actually ask
 
@@ -59,7 +59,7 @@ grep -n 'SOURCE_CONTRACT' oaif/sdk.py                    -> 49, and 883, 935, 99
 mention collection-4.0.0/ and all 13 name a single `org.example.*` demo contract. Therefore:
 
 - **The 13 SDK trees are projections of one example contract, not representations of the 25 shared
-  contracts.** No consumer obtaining `sdk/RUST/` or `sdk/JAVA/` receives anything derived from the
+  contracts.** No consumer obtaining sdk/RUST/ or sdk/JAVA/ receives anything derived from the
   collection.
 - **The correct disposition is disclosure, not silent expansion.** All 13 manifests already declare
   `contract.id`, `contract.source`, `contract.sha256`, `generator`, `losses`, `not_expressed` and
@@ -203,8 +203,8 @@ in wave 3, joined to existing `OAIF2-*` obligation rows rather than adding new o
    {`OBTAINED_AT=…`, `SECONDARY_ONLY`, `NOT_OBTAINED`}, a named `owning_role`, and a `required_by`
    date; and requires every `OBTAINED_AT=` value to resolve to a real commit object reachable in the
    named sibling checkout. This is what stops the register decaying into plausible prose.
-4. **Private detail stays private.** *Assertion:* no file under oaif/ or `tests/` is cited as the
-   *authority* for a contract's meaning anywhere in specification/, `schemas/` or
+4. **Private detail stays private.** *Assertion:* no file under oaif/ or tests/ is cited as the
+   *authority* for a contract's meaning anywhere in specification/, schemas/ or
    collection-4.0.0/. Prose may point at a checker for mechanics; authority must point at the
    specification.
 

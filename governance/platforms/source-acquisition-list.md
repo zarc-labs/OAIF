@@ -14,7 +14,7 @@ host, which state reachability and nothing else. Each `NOT_OBTAINED` is one line
 
 Acquisition roles are lane-local labels, not the ownership register. The authoritative role definitions are
 W2-A's (`governance/authority-model.md`, `governance/tool-qualification.md`) and W2-D's
-(`governance/ownership/`); where those define different names, theirs win and this file is a pointer update.
+(governance/ownership/); where those define different names, theirs win and this file is a pointer update.
 No person is named anywhere in this list. `AWAITING_OWNER_APPOINTMENT` marks an item whose completion requires
 a human act this repository cannot take. Blocker classes are the existing tokens from
 `governance/external-qualification-plan.md:19-30` (`EXTERNAL_SPECIFICATION_REQUIRED`,
@@ -72,7 +72,7 @@ Recorded separately so the wave lead can tell "waiting on a document" from "wait
 | `INT-FACET-CARRIER` | 0 of 25 normative contracts declare `facets`; `max_items` on 13 of 869 types; `availability` `optional` on 410 of 410 | every QoS, optionality and cardinality row in §4, §5 and `platform-capability-matrix.md` §4 | W2-B grammar decision; not this lane's authority |
 | `INT-ZONE-JOIN` | no rule ties a contract `zone_id`/`zone_count`/`zonal_profile` field to a `zonal_controller` component in a deployment | `zonal-mapping-guide.md` §2, §5.1 | W2-B/W2-E; `GSDV-20` is `RECORDED_NEW_REQUIREMENT` |
 | `INT-PRIORITY-CARRIER` | no priority field exists in `$defs/facets` or anywhere in oaif/ | §4 "Priority handling"; the `rtos` class assumption | grammar change; owner decision |
-| `INT-CITATION-PREFIXES` | `tests/test_architecture_inventory.py:42-43` `CITATION` allowlist omits `sdk/`, `examples/`, `grammar/`, `docs/`, `tck/`, `extensions/`, so citations to those roots are **silently unchecked** | verifiability of every `examples/…` and `sdk/…` citation in this lane | logged for wave 3, per the brief's C-6 |
+| `INT-CITATION-PREFIXES` | `tests/test_architecture_inventory.py:42-43` `CITATION` allowlist omits `sdk/`, examples/, grammar/, docs/, tck/, extensions/, so citations to those roots are **silently unchecked** | verifiability of every `examples/…` and `sdk/…` citation in this lane | logged for wave 3, per the brief's C-6 |
 | `INT-CHECKS` | the intended assertions in §5 below | wave-3 check integration | `CHECK_NOT_IMPLEMENTED` for all of them |
 
 ## 5. Intended checks this lane requests (none implemented in wave 2)
@@ -80,7 +80,7 @@ Recorded separately so the wave lead can tell "waiting on a document" from "wait
 `CHECK_NOT_IMPLEMENTED` — the exact assertion each document wants, and the existing `OAIF2-*` row it would
 join, per the brief's constraint C-1. No test file was written and no requirement row is proposed.
 
-1. Every matrix row's `evidence_level` ∈ `{E0, E1, E2, E2a}` and no row anywhere in `governance/platforms/`
+1. Every matrix row's `evidence_level` ∈ `{E0, E1, E2, E2a}` and no row anywhere in governance/platforms/
    contains the token `DEVICE_EXERCISED` except in the sentence stating the count is 0. Joins
    **OAIF2-088** ("keep every architecture coverage claim at the level its evidence supports") and the
    evidence-class half of **OAIF2-105**.

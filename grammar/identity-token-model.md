@@ -234,8 +234,8 @@ branches; it does not pick one. Fork F-4 is the owner's, not this lane's.
 `CHECK_NOT_IMPLEMENTED:` wave 3 should assert that exactly one structural schema declares any given
 `format` const -- i.e. `assertEqual(len(pairs), len(dict(pairs)))` over
 `(properties.format.const, filename)` for every committed schema, which is the assertion
-`tests/test_artifact_classes.py:367` already makes inside `tests/` but which does **not** extend to
-`collection-4.0.0/dialect4/schema.json`, because `tests/` has no knowledge of the collection tree
+`tests/test_artifact_classes.py:367` already makes inside tests/ but which does **not** extend to
+`collection-4.0.0/dialect4/schema.json`, because tests/ has no knowledge of the collection tree
 (verified negative: searching `tests/*.py` for `run_checks`, collection-4.0.0 or `dialect4` returns
 nothing but the unrelated assurance field `not_run_checks`). That missing scope is why two schemas can
 declare `oaif/4.0.0` with disjoint required sets and CI stays green. Assertion text for an existing

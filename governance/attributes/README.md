@@ -12,7 +12,7 @@ no file in this directory is cited by `governance/completion-register.json`. `no
 for every drafting decision recorded in these registers is `DELEGATED_AGENT`; person slots are
 `VACANT` or `NOT_RECORDED`, and no reviewer, approver or sign-off is implied.
 
-## Why the draft schemas live here and not in `schemas/`
+## Why the draft schemas live here and not in schemas/
 
 Each `*.schema.json` in this directory is a **proposal awaiting relocation**. It is not a normative
 surface and must not be treated as one. Three committed facts force the location, not preference:
@@ -20,7 +20,7 @@ surface and must not be treated as one. Three committed facts force the location
 1. `oaif/contract.py:36` `DATA_DIRS` is a three-way lock — read by `.github/workflows/verify.yml`
    through `ast.literal_eval`, and pinned equal to the directories the shipped code actually opens by
    `tests/test_packaging.py`. No wave-2 lane may make package code open a new location.
-2. `schemas/` is owned by lane W2-B this wave. `schemas/interface.schema.json` is additionally
+2. schemas/ is owned by lane W2-B this wave. `schemas/interface.schema.json` is additionally
    byte-locked by the freeze manifest's digest pins -- 559 rows at the `b2e702d` baseline, **629** rows
    over 630 tracked files at `446e1dd` (2026-12-23) -- so any edit there requires the register and the
    manifest to be regenerated in the same wave.
@@ -28,7 +28,7 @@ surface and must not be treated as one. Three committed facts force the location
    ceiling. measured 2026-12-23 at `446e1dd`: the register is 789,049 B, **210,951 B inside** `oaif/register.py:1637 PUBLICATION_LIMIT = 1_000_000`; the 267-byte figure this item carried was measured against the cap that owner decision F-8 (`e3b7d5e`, 2026-12-22) decoupled the bound from `MAX_BYTES`, replacing the derived `MAX_BYTES * 3 // 4` = 786,432 replaced, and the register is 2,617 B over that retired cap today.
 
 A proposal in this directory can therefore be read, argued with and rejected without touching a single
-digest. Relocation into `schemas/` is a later, owner-authorized act with its own digest cascade; until
+digest. Relocation into schemas/ is a later, owner-authorized act with its own digest cascade; until
 it happens, the reference checker does not read these files and a contract that carried their
 attributes would be refused as an undeclared key.
 
@@ -51,7 +51,7 @@ are printed in each register.
 The 53 files matter more than they look. `facets.trust` is instantiated by 16 of them, `facets.timing`
 by 6, `facets.simulation` by 3, `facets.ai`, `facets.safety`, `facets.diagnostics`, `facets.compute`
 and `facets.robotics` by 1 each (`examples/safety_observation.yaml`,
-`examples/simulator.yaml`, `examples/ai_perception.yaml`, `tck/fixtures/TCK-TIME_DOMAINS/pass/`). So
+`examples/simulator.yaml`, `examples/ai_perception.yaml`, tck/fixtures/TCK-TIME_DOMAINS/pass/). So
 for most of the attributes the work packages asked for, **the design question is already answered**: a
 carrier exists, has a worked example, and in several cases has a checker refusal behind it. The open
 work is instantiation plus a dialect-4 projection, not vocabulary invention. Each register says which

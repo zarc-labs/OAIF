@@ -7,8 +7,9 @@ recorded here.
 
 ## What this is
 
-A language-neutral set of derivation vectors for the canonical JSON representation OAIF
-declares in [core specification §2](../specification/core.md). Each vector gives an input
+A language-neutral set of derivation vectors under `conformance/vectors/`, one JSON document per
+vector, for the canonical JSON representation OAIF declares in
+[core specification §2](../specification/core.md). Each vector gives an input
 document and the exact bytes this representation produces for it, plus the SHA-256 of
 those bytes. A team implementing OAIF in Go, Rust, Java or C can score its own
 canonicaliser against these vectors without adopting this repository, without installing
@@ -31,7 +32,7 @@ interpreter with the `oaif` package blocked.
 - Not complete: 35 vectors exercise the stated rules. They are not a fuzz corpus and they
   do not enumerate every input the reference checker refuses.
 - Not the Technology Compatibility Kit, and not a rival to it. This corpus pins the
-  canonical representation of a document and needs no implementation to exist; `tck/`
+  canonical representation of a document and needs no implementation to exist; the kit under tck/
   pins one executable case per mission section 18 activity and carries a qualification
   ladder. Neither pass implies the other. The kit and its ladder are described in `oaif/tck.py`.
 

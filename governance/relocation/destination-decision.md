@@ -31,22 +31,22 @@ tests/test_native*.py                             (STAY, 14 modules, 90 methods)
 oaif/native_pins.py                               (STAYS, 114 lines)
 ```
 
-`tools/` is chosen because it is the only destination that satisfies all four binding tests at once:
+tools/ is chosen because it is the only destination that satisfies all four binding tests at once:
 
 1. **Not in `DATA_DIRS`.** `oaif/contract.py:36` enumerates `bindings, conformance, examples, extensions,
    governance, research, schemas, sdk, specification, tck, tests`. `tools/` is absent, and
    `tests/test_packaging.py:218-226` only compares that tuple against directories that `oaif/*.py` names
    as a tracked-path literal (`tests/test_packaging.py:101-126` walks `PACKAGE.glob("*.py")`). Since the
-   archived lane is source-only and no surviving oaif/ module names a file under `tools/`, the move
+   archived lane is source-only and no surviving oaif/ module names a file under tools/, the move
    adds nothing to `opened_data_directories` and **the packaging lock is unperturbed.** Measured precedent
-   that this holds: `governance/completion-register.json` contains **0** occurrences of `tools/`, while
+   that this holds: `governance/completion-register.json` contains **0** occurrences of tools/, while
    collection-4.0.0 — also outside the tuple — is cited **0** times and named in **0** Python files.
 2. **Register bytes.** `governance/completion-register.json` had 213,627 B of headroom against
    `oaif/register.py:1637 PUBLICATION_LIMIT = 1_000_000`, an independent bound the owner set on
    2026-12-22, and `:1750` refuses on overflow. This row read "267 B of headroom against
    `oaif/register.py:1633 PUBLICATION_LIMIT = MAX_BYTES * 3 // 4` = 786,432" until then: the figure was a
    planning estimate, and the register measured 59 B free against the old derived cap. Re-measured 2026-12-23 at `446e1dd` the register is 789,049 B, so 210,951 B sits inside the bound; the row is quoted dated and re-measured with `python -c "import os; s=os.path.getsize('governance/completion-register.json'); print(s, 1_000_000 - s)"`. Only `oaif/native.py` (151 citations) and `oaif/native_pins.py` (129) of the 22 modules are
-   cited, plus 123 citations across 10 `tests/test_native*.py` files and 4 across `tests/peers/`.
+   cited, plus 123 citations across 10 `tests/test_native*.py` files and 4 across tests/peers/.
    `tools/native.py` is one byte longer than `oaif/native.py` → **+151 B, inside the ceiling.** Every
    dated-archive alternative is outside it: `archive/native-2026-12-22/` costs +2,869 B on that one file
    (+5,083 B with the test modules), `archive/` +699 B, `contracts/` +1,247 B, `native-lane/` +1,521 B.
@@ -55,13 +55,13 @@ oaif/native_pins.py                               (STAYS, 114 lines)
    payload and digest row quotes (`oaif/artifacts.py:45,77`, `oaif/payload.py:38,45`,
    `oaif/digest_index.py:356`) — a normative change, not a relocation.
 3. **It already holds the lane.** `tools/native_headers.py` (139 lines) is the lane's fetch helper, and
-   `governance/contract-only-scope.md:33` already places `tools/` outside the contract-only lane:
+   `governance/contract-only-scope.md:33` already places tools/ outside the contract-only lane:
    "Single repository-local helper (`tools/native_headers.py`), outside the contract-only lane and outside
    the portable check." The boundary line exists; this move stops putting 7,100 lines on the wrong side
    of it.
-4. **No new top-level directory.** `SHARED-WAVE2.md` forbids lanes from creating one. `tools/` exists.
+4. **No new top-level directory.** `SHARED-WAVE2.md` forbids lanes from creating one. tools/ exists.
 
-One naming cost is stated rather than hidden: `architecture-02-target.md:45` describes `tools/` as
+One naming cost is stated rather than hidden: `architecture-02-target.md:45` describes tools/ as
 "authoring + regeneration, hardware-independent". Putting the hardware-dependent lane there contradicts
 that line, so the wave-3 commit must amend that sentence in the same change, or the owner must pick a
 5- or 6-character root with more honest semantics (there is no such candidate in the current tree that is
@@ -69,10 +69,10 @@ neither a `DATA_DIRS` member nor already owned by another lane).
 
 ### The cost this destination pays: verification reach drops to zero out of tree
 
-`tools/` satisfies the four binding tests and is the cheapest byte-wise home, and it is also **invisible to
+tools/ satisfies the four binding tests and is the cheapest byte-wise home, and it is also **invisible to
 every reference-tool gate in the repository.** Measured:
 
-- `grep` of `tests/*.py` for a scan of `tools/` returns **no hits**. The architecture, layer and CLI readers
+- `grep` of `tests/*.py` for a scan of tools/ returns **no hits**. The architecture, layer and CLI readers
   are all non-recursive over the package: `tests/test_architecture_inventory.py:27 PACKAGE = ROOT / "oaif"`
   with `PACKAGE.glob("*.py")` at `:88-90,134,304,436`, `tests/test_layer_contract.py:22 PKG = ROOT / "oaif"`,
   `tests/test_cli_surface.py:35 PKG = ROOT / "oaif"`.
@@ -82,14 +82,14 @@ every reference-tool gate in the repository.** Measured:
   move deletes 21 normative rows from a specification/ file — the directory this wave may not edit.
 - Two of the six rows in the nested-import table are boundary edges (`oaif/native.py:268`,
   `oaif/native_accelerator.py:90`), and `:381` synthesises the measured path as `f"oaif/{source}.py"`, so a
-  nested site that lands in `tools/` cannot be expressed in the table at all without changing the reader.
+  nested site that lands in tools/ cannot be expressed in the table at all without changing the reader.
 - Four of the fourteen `LOAD_BEARING` keys (`:61-85`) are boundary files whose pinned tokens are exactly the
   import edges the move rewrites, and `:493-494` reads them unguarded — `FileNotFoundError`, not an assertion.
 - The `CITATION` allowlist at `:42-43` names nine prefixes and **`tools` is not among them**, so 5 citations in
   `specification/architecture.md` stop being resolved while `test_cited_paths_and_lines_resolve` still reports
   green. See `relocation-plan.md` §3.10.
 
-The honest reading is that `tools/` is cheap precisely because nothing looks there. If the owner accepts this
+The honest reading is that tools/ is cheap precisely because nothing looks there. If the owner accepts this
 destination, wave 3 must ship the §5 gate with its scan rooted at the **destination** directory alongside
 oaif/, plus the `specification/architecture.md` and `tests/test_architecture_inventory.py` amendments above,
 or the relocation converts 7,100 lines from "verified, and wrongly inside the contract" to "unverified, and
@@ -109,7 +109,7 @@ quietly outside the reference-tool census". That trade is the owner's to make, n
 - **The 14 `tests/test_native*.py` modules stay.** They are cited 123 times in the register (only 4 more
   bytes of headroom would be spent), they hold 90 method names that are cited **by name** across 20
   `specification/requirements.md` obligation rows, and `tests/test_traceability.py:202-209` fails on any
-  cited token with no definition under `tests/*.py`. Moving them out of `tests/` also removes them from
+  cited token with no definition under `tests/*.py`. Moving them out of tests/ also removes them from
   `unittest discover -s tests` (`.github/workflows/verify.yml:213`) — the suite census would fall from 949
   collected methods to 859 with nothing gained.
 
@@ -117,9 +117,9 @@ quietly outside the reference-tool census". That trade is the owner's to make, n
 
 `tck` **is** a `DATA_DIRS` member; the collection root **is not**.
 
-- Folding `tck/` under `conformance/` edits `oaif/contract.py:36`, the `ast.literal_eval` assertion at
+- Folding tck/ under conformance/ edits `oaif/contract.py:36`, the `ast.literal_eval` assertion at
   `.github/workflows/verify.yml:302-313,688-691`, `tck/kit.json`'s format strings and every fixture
-  digest — and `tck/` is cited 60 times in the register on top of that. Expensive, cosmetic, deferred.
+  digest — and tck/ is cited 60 times in the register on top of that. Expensive, cosmetic, deferred.
 - Renaming collection-4.0.0/ → `contracts/` is nearly free of *packaging* coupling: 0 register
   occurrences, 0 Python files contain the literal path (all uses are `HERE = Path(__file__).resolve().parent`),
   and no test asserts the directory name. Its cost is a different one entirely —
@@ -138,10 +138,10 @@ and which become declared gaps:
 | --- | --- | --- |
 | Contract value cases | **918** (410 members, 820 + 34 study + 64 engineering) | `collection-4.0.0/dialect4/check_contracts.py:37`; printed line reproduced by `python collection-4.0.0/dialect4/check_contracts.py` |
 | Indexed normative declarations | 25 | `collection-4.0.0/dialect4/collection-index.json` |
-| TCK activities / fixture files | 20 / 48 | `tck/cases/`, `tck/fixtures/` |
-| Conformance vectors | 35 | `conformance/vectors/` |
-| Cross-language byte agreement without a vendor stack | 1 Node peer | `tests/peers/observation.mjs` (200 lines, stays in `tests/`) |
-| Specification suite | 949 collected methods when this row was measured (954 `def test_` across 71 modules; the 5-method difference was the `gapped` set in `tests/test_traceability.py:191-197`). Re-measured 2026-12-23 at `446e1dd`: 1,011 `def test_` across 75 modules, 1,011 cited, 0 gapped -- the F-6 fold and the gates that followed changed both counts | `tests/` |
+| TCK activities / fixture files | 20 / 48 | tck/cases/, `tck/fixtures/` |
+| Conformance vectors | 35 | conformance/vectors/ |
+| Cross-language byte agreement without a vendor stack | 1 Node peer | `tests/peers/observation.mjs` (200 lines, stays in tests/) |
+| Specification suite | 949 collected methods when this row was measured (954 `def test_` across 71 modules; the 5-method difference was the `gapped` set in `tests/test_traceability.py:191-197`). Re-measured 2026-12-23 at `446e1dd`: 1,011 `def test_` across 75 modules, 1,011 cited, 0 gapped -- the F-6 fold and the gates that followed changed both counts | tests/ |
 
 | Lost, with no portable substitute | Why |
 | --- | --- |

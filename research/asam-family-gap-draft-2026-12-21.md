@@ -95,7 +95,7 @@ tooling" — the family precedent this record's rows extend.
 
 ## 3. Licence status per standard — all member/purchase-gated; clearance is a prerequisite
 
-Measured grounds, taken only from the repository's dated audit `research/reference-audit-2026-12-20.md`
+Measured grounds, taken only from the repository's dated audit research/reference-audit-2026-12-20.md
 (no new fetches were made for this record):
 
 - The audit's rights table (lines 350, 353) records that ASAM's License Terms page, measured http

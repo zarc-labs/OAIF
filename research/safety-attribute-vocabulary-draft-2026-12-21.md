@@ -83,14 +83,14 @@ premises of the issue body were reproduced as stated above.
 
 The string `ASIL` occurs **0** times across `oaif/*.py`, `schemas/*.json` and `specification/*.md`
 (re-measure: `grep -rn ASIL oaif/*.py schemas/*.json specification/*.md | wc -l`), matching the
-GSDV-47 row of `research/global-sdv-coverage-2026-12-18/dispositions.md`.
+GSDV-47 row of research/global-sdv-coverage-2026-12-18/dispositions.md.
 
 Key structural constraint: the facet key set in `schemas/interface.schema.json` is **closed**
 (`additionalProperties: false` on the facet node; `:698` records that no `patternProperties` block
 exists anywhere in the published schema tree and that a test refuses one). A new safety-attribute
 vocabulary therefore **cannot** be added as core facet keys by this record or by an agent; it would
 be a normative change to a published model. That is why the sketch in section 4 rides in the
-`extensions/` record style as a draft, and why the existing four-field `facets.safety` is treated
+extensions/ record style as a draft, and why the existing four-field `facets.safety` is treated
 as the in-tree anchor rather than replaced.
 
 ## 3. Industry anchor (survey summaries only; clause content UNVERIFIED)
@@ -113,7 +113,7 @@ authority on what this repository may assert, and it asserts series-level only.
 
 ## 4. DRAFT vocabulary sketch (extension-record style, NOT admitted)
 
-Proposed as a future `extensions/` record of kind SEMANTICS (sketch below; `extensions/register.json`
+Proposed as a future extensions/ record of kind SEMANTICS (sketch below; `extensions/register.json`
 currently holds 4 provisional records, 0 admitted, and this record adds nothing to it). Every
 attribute is a **declaration or locator**: names a thing an author asserts or a thing elsewhere, and
 never computes, verifies or grants. Design rules inherited from the tree's own stance:
@@ -183,7 +183,7 @@ Illustrative sketch (documentation only — not a schema, not a register row, no
 - **Owner checkpoint (reserved):** (1) whether the vocabulary proceeds at all; (2) namespace and
   admission state of any extension record; (3) whether any catalog row may reference the
   vocabulary; (4) the GSDV-47 obligation text as refined in the companion draft
-  (`research/gsdv-47-obligation-refinement-draft-2026-12-21.md`). None of these is decided here,
+  (research/gsdv-47-obligation-refinement-draft-2026-12-21.md). None of these is decided here,
   and no decision in this record binds the owner.
 
-Companion draft: `research/gsdv-47-obligation-refinement-draft-2026-12-21.md`.
+Companion draft: research/gsdv-47-obligation-refinement-draft-2026-12-21.md.

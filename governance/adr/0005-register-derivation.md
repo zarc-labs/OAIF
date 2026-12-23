@@ -18,8 +18,8 @@ and the method determines whether the result is auditable:
   that was built with evidence per row, and it keeps this register honest against the ledger by construction:
   the brief requires consistency with those dispositions and forbids silent divergence.
 
-There was also a placement question. The wave-2 write set gives this lane eight files plus `governance/adr/`,
-and no `tools/` or `scripts/` path, so a generator had either to live in the ADR directory or not be kept at
+There was also a placement question. The wave-2 write set gives this lane eight files plus governance/adr/,
+and no tools/ or `scripts/` path, so a generator had either to live in the ADR directory or not be kept at
 all.
 
 ## Decision
@@ -62,10 +62,10 @@ all.
 * Ledger coupling means this register inherits the ledger's classification errors. The divergence this lane
   found is recorded rather than absorbed: `specification/architecture.md` is `rationale` here, and
   `governance/authority-model.md` §7 says why the ledger's "normative prose" framing is not used for it.
-* Placing a script inside `governance/adr/` makes the ADR directory mixed-content: five decision records plus
+* Placing a script inside governance/adr/ makes the ADR directory mixed-content: five decision records plus
   one derivation. That is a deliberate trade of tidiness for auditability, and it is bounded — no other lane
   writes there, `oaif/contract.py:36` `DATA_DIRS` already contains `governance`, and nothing globs that
-  directory for `.md` only. If the owner prefers, moving the script to `tools/` is a one-line change in the
+  directory for `.md` only. If the owner prefers, moving the script to tools/ is a one-line change in the
   register's `generated_by` field plus this record.
 * The exclusion of this lane's own files is a known, stated incompleteness: after commit, the tree has 574
   tracked paths and the register still has 560 rows. Any check added in wave 3 must compare against the
@@ -108,7 +108,7 @@ named rather than quietly corrected.
 Again the text above stands; three things changed after the amendment was written, and each is named.
 
 * **The rule table is R1–R17, not R1–R16.** Decision item 1 said "rules R1–R16 plus an explicit
-  per-path override table", and R16 is the tree-root catch-all. Seven paths under `grammar/` had no rule
+  per-path override table", and R16 is the tree-root catch-all. Seven paths under grammar/ had no rule
   of their own and fell into it, so each carried the basis "repository configuration or policy at the tree
   root" -- untrue of a directory that is neither configuration nor at the root, and the more visible for it
   now that the register covers the whole tracked set instead of a baseline slice. `R17` classifies the
@@ -134,8 +134,8 @@ Again the text above stands; three things changed after the amendment was writte
 * **The rule table is R1–R18, not R1–R17 -- and the sentence above is a snapshot of the same moment it
   describes.** Writing "R1–R17" three paragraphs earlier fixed a number to a revision while the paragraph's
   own point was that counts move; this bullet is the correction that was already forming when it was
-  written. `R14` classifies every path under `conformance/` as a "portable vector or index", which is true
-  of the 35 files in `conformance/vectors/` and of `conformance/manifest.json`, and false of the six
+  written. `R14` classifies every path under conformance/ as a "portable vector or index", which is true
+  of the 35 files in conformance/vectors/ and of `conformance/manifest.json`, and false of the six
   markdown documents that share the prefix: `README.md`, `clause.md`, `errata.md`, `ics-proforma.md`,
   `profiles.md`, `statement-map.md`. A reader who took that basis at face value would look for a vector in
   a document that is the route an implementer uses to make a conformance claim. `R18` matches
@@ -145,7 +145,7 @@ Again the text above stands; three things changed after the amendment was writte
   A first draft of this bullet attributed PROPOSED to `clause.md`, REVIEW ONLY to `ics-proforma.md` and
   NON-NORMATIVE to `errata.md`; `grep -m1 "^Status:" conformance/*.md` shows that distribution was
   invented. Measured with the command below → 42 rows, 6 of them now R18 and 36 R14. The defect class is
-  the one the `grammar/` bullet above describes, found by reading the four newest rows after regeneration
+  the one the grammar/ bullet above describes, found by reading the four newest rows after regeneration
   rather than by trusting the count.
 
   ```sh

@@ -5,7 +5,7 @@ ADR-style record. Authored 2026-12-22 in lane W2-D against baseline
 human sign-off is recorded, and none can be: this is agent-authored analysis, so **status is
 `PROPOSED_EXCLUSION_AWAITING_OWNER ratification`**, not `ACCEPTED`.
 
-Intended to be referenced from `governance/adr/` (lane W2-A) as
+Intended to be referenced from governance/adr/ (lane W2-A) as
 `ADR: software-component and dependency metadata is out of the contract collection`.
 
 ## Context

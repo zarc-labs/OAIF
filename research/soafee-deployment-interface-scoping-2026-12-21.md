@@ -44,7 +44,7 @@ deployment interfaces (×2 rows: automotive_model + component layer)" and the ca
 `inputs/oaif-coverage-inventory-2026-12-21.md` §1 lists under `component (5)` "SOAFEE
 automotive deployment interfaces (P — duplicate target, distinct row)" with §6 note 6 stating
 "SOAFEE appears twice as two rows". Both claims are **retracted**: the repo parse above shows a
-single row. (The in-repo `research/catalog-test-inventory-2026-12-21.md` carries no SOAFEE
+single row. (The in-repo research/catalog-test-inventory-2026-12-21.md carries no SOAFEE
 mention at all — the duplicate claim lived in the campaign inputs, not in that record.) The
 planned-row total (47) is unaffected, and GAP-REPORT note 7's own planned-by-layer arithmetic
 (component 3: AIDL, SOAFEE, RUST-FFI) already presupposes the single-row fact; the "46 vs 47"

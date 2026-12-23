@@ -20,8 +20,8 @@ reserved to the owner, and they are separable from F-4.
 | Their required key sets are disjoint | D3 `:1573-1578` requires `format, id, version, description, members`; D4 `:526-533` requires `format, identity, revision, purpose, types, interactions`. No document can satisfy both |
 | The D3 schema rejects its own corpus | 25 of 25 files in collection-4.0.0/contracts/ fail `interface.schema.json`, on one error only: `'oaif/4.0.0' was expected`. Every other assertion holds. Command and output in `identity-token-model.md` §2.1 |
 | Neither grammar is a superset | D4 has no key for `outcome`, `facets`, `profiles`, `effect`, `access`, `stream`, `tensor`, `external` -- verified by substring over `dialect4/schema.json`: all eight absent. D3 has no field for `ACTION_STATES`, the syntax-class `syntax` reference, `min_chars`/`max_chars`, `min_length`, or `unique` |
-| Neither is verified where the other is | Consolidated CI discovers **every method the suite defines** -- 1,011 `def test_` across 75 `tests/test_*.py` modules at `446e1dd` (2026-12-23) -- because owner decision F-6 folded the collection's five unittest suites into `tests/`; the 14 methods left under `collection-4.0.0/test_fixtures/source_study/test_study.py` are reference fixtures run by `collection-4.0.0/run_checks.py` from `.github/workflows/verify-collection-4.yml`, which is the designed split, not a gap. What the collection lane alone still owns is the dialect-4 grammar execution against the pinned 3.0.0 source validator; no `recon/*` branch runs it. Re-measured 2026-12-23: the sentence this row replaced read "Consolidated CI runs 949 of 1,011 methods; all 62 collection methods ... run only from ...", which F-6 made false |
-| The duplicate-const gate does not span the two trees | `tests/test_artifact_classes.py:367` asserts "two schemas declare one format dialect" but enumerates only `schemas/*.schema.json`, and `tests/` has no knowledge of collection-4.0.0/ (verified negative) |
+| Neither is verified where the other is | Consolidated CI discovers **every method the suite defines** -- 1,011 `def test_` across 75 `tests/test_*.py` modules at `446e1dd` (2026-12-23) -- because owner decision F-6 folded the collection's five unittest suites into tests/; the 14 methods left under `collection-4.0.0/test_fixtures/source_study/test_study.py` are reference fixtures run by `collection-4.0.0/run_checks.py` from `.github/workflows/verify-collection-4.yml`, which is the designed split, not a gap. What the collection lane alone still owns is the dialect-4 grammar execution against the pinned 3.0.0 source validator; no `recon/*` branch runs it. Re-measured 2026-12-23: the sentence this row replaced read "Consolidated CI runs 949 of 1,011 methods; all 62 collection methods ... run only from ...", which F-6 made false |
+| The duplicate-const gate does not span the two trees | `tests/test_artifact_classes.py:367` asserts "two schemas declare one format dialect" but enumerates only `schemas/*.schema.json`, and tests/ has no knowledge of collection-4.0.0/ (verified negative) |
 
 ## 2. The two candidate resolutions
 
@@ -59,7 +59,7 @@ Two sub-branches, because "pick one" has two directions and their losses are not
 
 | Loss | Measured content |
 | --- | --- |
-| D3-only capabilities | **6 capability groups are destroyed**, and two of them are *used*: `kind: stream` (0 uses); member-level `unit`/`range` (used by D3's member branches, 0 of 410 instantiated); the 12-value outcome vocabulary (0 uses); the whole `facets` grammar across 6 axes (0 uses); `profiles`, 19 values (0 uses); `extensions`/`required_extensions` (0 uses); `external` + `$defs/artifactRef` (0 uses -- but it is the **only** construct in either grammar that can name an external artifact with a digest, which is exactly what WP-08 needs and what L-9 records); `tensor` with `layout: opaque` (0 uses); 12 of 14 scalar bases (0 uses); the 1 MiB / depth-48 / 50 000-node input census (**in use** on every read); the 1..128 inventory ceilings (**in use**) |
+| D3-only capabilities | **6 capability groups are destroyed**, and two of them are *used*: `kind: stream` (0 uses); member-level `unit`/`range` (used by D3's member branches, 0 of 410 instantiated); the 12-value outcome vocabulary (0 uses); the whole `facets` grammar across 6 axes (0 uses); `profiles`, 19 values (0 uses); extensions/`required_extensions` (0 uses); `external` + `$defs/artifactRef` (0 uses -- but it is the **only** construct in either grammar that can name an external artifact with a digest, which is exactly what WP-08 needs and what L-9 records); `tensor` with `layout: opaque` (0 uses); 12 of 14 scalar bases (0 uses); the 1 MiB / depth-48 / 50 000-node input census (**in use** on every read); the 1..128 inventory ceilings (**in use**) |
 | Security-relevant loss | The input census is the DoS floor. D4 `read_json` (`model.py:61-68`) checks duplicate keys and nothing else. Adopting D4 as authoritative removes the only byte, depth and node bound on untrusted input, and no gate would notice, because D4's tests do not measure it |
 | Identity widening | D4 `identity` and `revision` have no length bound (L-14, L-15), so the "authoritative" grammar becomes the *looser* one in three places: identifiers, revisions, unit labels (L-16) |
 | Consumer reality | Both known external consumers pin `oaif/2.0.0`, which neither dialect emits. Choosing D4 does not move a consumer closer to the installed pins |
@@ -74,7 +74,7 @@ Two sub-branches, because "pick one" has two directions and their losses are not
    `profiles`, `extensions`, `ACTION_STATES`, `stream`, `tensor`, `external`, or any scalar base other
    than `rational`/`uint64`. The non-zero exceptions, which are what actually breaks on decision day,
    are: the D3 input census (used on every read), the 1..128 ceilings (used), the 918 value cases
-   (D4), the 62 collection tests (D4 -- 48 of those methods moved into `tests/` under owner decision F-6 and 14 remain
+   (D4), the 62 collection tests (D4 -- 48 of those methods moved into tests/ under owner decision F-6 and 14 remain
    collection-side fixtures; the count names the same tests either way), and the three SDK emitters (D4).
 3. **Any branch that changes a contract file collides with wave 1 lane 1** (16 modified modules,
    including `oaif/contract.py`) and with constraint C-2b (un-pinned until the wave's final re-pin).
@@ -83,7 +83,7 @@ Two sub-branches, because "pick one" has two directions and their losses are not
 ## 3. Drafted decision 1 -- `access` is CARRIED, not deleted
 
 The prior assessment recommended deleting `access` and promoting read-only observability into a prose
-rule of `grammar/`. **This lane drafts the opposite, because the measurement contradicts the premise.**
+rule of grammar/. **This lane drafts the opposite, because the measurement contradicts the premise.**
 The premise was that a field whose only legal value is `read` is "documentation disguised as data". Two
 code paths say otherwise.
 
@@ -98,7 +98,7 @@ code paths say otherwise.
    So the field is the **only machine-readable form of the actuation boundary** in either grammar.
 2. Deleting it converts a checked boundary into an unchecked sentence. The contracts already carry the
    prose -- "without actuation or physical authority", "no unlock commands", "never command or infer
-   deployment" -- and prose is not enforced by either checker. A `grammar/` rule that says "OAIF models
+   deployment" -- and prose is not enforced by either checker. A grammar/ rule that says "OAIF models
    read-observable state only" would have no refusal behind it until wave 3 writes one, and the field it
    replaced would already be gone.
 
@@ -175,7 +175,7 @@ and are corrected here, because §5's branch prices depend on them.
 There is one low-cost step that is independent of F-4 and unblocks four other wave-2 lanes: **split the
 `format` token from the release version and give each grammar its own identifier.** That is the only
 change that makes R-1 false without choosing a dialect, and it is expressible as a `const` edit in two
-schema files plus the 25 contract files. It is not this lane's to perform: it touches `schemas/` beyond
+schema files plus the 25 contract files. It is not this lane's to perform: it touches schemas/ beyond
 its one owned file, collection-4.0.0/ (blocked by C-4) and oaif/ (owned by wave 1 lane 1).
 
 The remaining question, in the owner's terms: **is OAIF's normative grammar the one that is wired into
@@ -231,7 +231,7 @@ dated correction; §8 stands as what was known when it was committed.
 nothing in CI refuses a second claimant to `oaif/4.0.0` appearing tomorrow" is superseded.
 `tests/test_artifact_classes.py` now carries four gates: `test_identity_token_has_exactly_the_declared_claimants`
 censuses **every** JSON document in the tree, not just `schemas/*.schema.json`, so the rival under
-`collection-4.0.0/` is inside its population rather than outside it, and refuses a third claimant, a
+collection-4.0.0/ is inside its population rather than outside it, and refuses a third claimant, a
 claimant that moved pointer, and a pair member that vanished;
 `test_identity_claimants_are_the_rows_the_register_suspends` ties that census to the two `SUSPENDED`
 rows of `governance/normative-status.json` in both directions; and

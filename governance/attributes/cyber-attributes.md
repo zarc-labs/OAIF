@@ -3,7 +3,7 @@
 Status: **PROPOSED / NOT NORMATIVE**. Authored 2026-12-22 by lane W2-E (actor `DELEGATED_AGENT`) at
 baseline `b2e702d79866ad94709fb7c55e52c2c57d22b25c`. The companion
 `governance/attributes/cyber-attributes.schema.json` is a proposal awaiting relocation and is read by
-nothing today; see `governance/attributes/README.md` for why it cannot sit at `schemas/` this wave.
+nothing today; see `governance/attributes/README.md` for why it cannot sit at schemas/ this wave.
 No reviewer, approver or sign-off is recorded. Nothing here is an approval, a security assessment, a
 threat analysis, a penetration test result or a compliance statement, and no reader may infer one.
 
@@ -162,7 +162,7 @@ Rationale, each limb anchored in a committed fact:
    `specification/architecture.md:208-212` ("Resource and liveness non-claims"), which states
    *"Bounded execution: no claim is made"* and *"Liveness: delegated, not provided"*.
 2. **The runtime that would give the words meaning is outside this package.** `governance/contract-only-scope.md:28`
-   places `oaif/native*.py` and `tests/peers/` *"outside the contract-only lane"*, and `:41` states the
+   places `oaif/native*.py` and tests/peers/ *"outside the contract-only lane"*, and `:41` states the
    strict whole-repository boundary is *"not yet satisfied"`. Actuation, policy enforcement and
    credential handling are ZARC runtime concerns under §5 of the target architecture.
 3. **Existing declarations are self-attested and unassessed.** All 120 `bindings/catalog.json` entries
@@ -201,9 +201,9 @@ row each would join (`specification/requirements.md`), are:
 - `CHECK_NOT_IMPLEMENTED:` *Every facet family enumerated at* `schemas/interface.schema.json:695`
   *is read by at least one refusal rule in* `oaif/contract.py`*.* Today `confidentiality` fails it.
   Joins **OAIF2-029** (External standards evaluation, licensing and provenance).
-- `CHECK_NOT_IMPLEMENTED:` *No governance-attribute proposal file in* `governance/attributes/` *is
+- `CHECK_NOT_IMPLEMENTED:` *No governance-attribute proposal file in* governance/attributes/ *is
   discoverable as a normative schema,* i.e. `oaif.contract.read_local_schema` *never resolves a path
-  under* `governance/attributes/`*.* Joins **OAIF2-052**.
+  under* governance/attributes/*.* Joins **OAIF2-052**.
 - `CHECK_NOT_IMPLEMENTED:` *Every* `clause <digit>` *claim outside* `specification/references.md` *is
   within 200 characters of a* `NOT_VERIFIED` *token.* Joins **OAIF2-052** alongside the existing
   key-location gates.

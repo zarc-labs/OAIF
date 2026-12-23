@@ -89,7 +89,7 @@ GSDV-45 is recorded in
 "GSDV-45","update","P0","MAP","OTA and software maintenance","Define update metadata, compatibility, staged state, rollback/forward recovery, evidence and software inventory; map Uptane/TUF where appropriate.","Exercise interrupted update and safe recovery on isolated virtual targets.","OAIF2-030","RECORDED_REFINE_EXISTING[EXTERNAL_SPECIFICATION_REQUIRED]"
 ```
 
-and elaborated in `research/global-sdv-coverage-2026-12-18/dispositions.md` (line 560): current
+and elaborated in research/global-sdv-coverage-2026-12-18/dispositions.md (line 560): current
 carrier is **OAIF2-030** ("No silent release admission, certification or cutover",
 `specification/requirements.md:36`, exercised by `test_release_gates_non_approval_preserved` and
 the release-gate test family), with `governance/release-gates.json` `release_authorization:

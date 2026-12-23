@@ -225,7 +225,7 @@ id are proposals; the catalogue's `layer` field is free text and the observed vo
 
 ### 4.1 The caveat, stated precisely
 
-`research/reference-audit-2026-12-20.md` measured, with the prescribed command and a control probe,
+research/reference-audit-2026-12-20.md measured, with the prescribed command and a control probe,
 that `https://morth.gov.in/AIS-140` and an impossible PDF path
 (`.../ASI/definitely-not-a-real-file-9182734.pdf`) both answered `200 text/html 40934` — the same
 40934-byte document MoRTH answers the catalogue's AIS-140 citation with. The audit's words (lines
@@ -285,7 +285,7 @@ read).
 
 The audit's MoRTH caveat was precise, its control-probe discipline was the right discipline, and
 this pass reproduces it with stronger evidence (byte identity, not size agreement). No correction
-to `research/reference-audit-2026-12-20.md` or to the register is owed on the strength of this
+to research/reference-audit-2026-12-20.md or to the register is owed on the strength of this
 re-verification. Two honest observations, neither a defect claim:
 
 1. The finding is **citation provenance, not slice invalidity**. The `INDIA-AIS140` row's own scope
@@ -304,7 +304,7 @@ construction subject matter that would not serve an interface-spec leg regardles
 
 ## 5. Repository-state note
 
-This record adds one new tracked file (`research/regional-standards-tcsae-ais-2026-12-21.md`).
+This record adds one new tracked file (research/regional-standards-tcsae-ais-2026-12-21.md).
 `governance/baseline-4.0.0.json` pins a sha256 per tracked file and is republished by a governance
 step after a research tranche lands (the established pattern: a research commit followed by a
 "governance: republish the freeze manifest" commit). This record's branch does not and must not

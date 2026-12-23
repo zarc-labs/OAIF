@@ -112,7 +112,7 @@ following are **not** security issues in this repository:
   administration rather than defects in the specification or the checker.
 - An unmet release gate that `governance/release-gates.json` already records as
   unmet, including absent independent review and absent qualification.
-- Hardening absent from `examples/` or generated synthetic content.
+- Hardening absent from examples/ or generated synthetic content.
 
 Send findings that do depend on a deployed runtime to whichever implementer
 deployed it; this candidate cannot remediate them.

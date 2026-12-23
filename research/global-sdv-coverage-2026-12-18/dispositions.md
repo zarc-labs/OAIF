@@ -7,7 +7,7 @@ coverage-obligations.csv); `specification/core.md` sections 3, 4 and 7; `specifi
 `specification/interoperability.md`; `specification/future-interoperability.md`;
 `specification/references.md`; `specification/requirements.md`; `schemas/*.json`;
 `bindings/catalog.json`; `governance/release-gates.json`; `governance/register-overlay.json`;
-`governance/design-freeze.md`; `oaif/register.py`; and the committed `tests/` tree.
+`governance/design-freeze.md`; `oaif/register.py`; and the committed tests/ tree.
 
 This file disposes rows. It does not implement, verify, qualify or approve anything. The completion
 register keeps every one of these 80 rows at `implementation_status: NOT_IMPLEMENTED` and
@@ -32,7 +32,7 @@ The research `README.md` in this directory was **not** edited: it is an existing
 writable set, and `tests/test_research_coverage_register.py::test_readme_pre_declares_figures_are_not_current_tree_counts`
 pins the literal `Status: PROPOSED / REVIEW ONLY / NON-NORMATIVE` in it. That literal now describes
 the review proposal columns, not the `status` column. The integrator must reconcile the two; doing
-it means changing that pinned literal in a `tests/` file, which I may not touch. This divergence is
+it means changing that pinned literal in a tests/ file, which I may not touch. This divergence is
 reported, not hidden.
 
 ## 2. Method
@@ -236,8 +236,8 @@ GSDV-77, GSDV-78, GSDV-80
 
 ## 5. Machine-checkable consistency assertions
 
-These are data assertions on this directory's own files. They are deliberately **not** a `tests/`
-module: `tests/` is single-writer, and adding one here would also move the register's derived
+These are data assertions on this directory's own files. They are deliberately **not** a tests/
+module: tests/ is single-writer, and adding one here would also move the register's derived
 test census and break `tests/test_traceability.py`'s citation rule for a file nobody owns yet.
 
 - **A1** — `coverage-obligations.csv` has exactly 80 data rows and no row still reads

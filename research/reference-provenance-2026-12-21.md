@@ -132,7 +132,7 @@ ISO 24089, ISO/PAS 8800); the rows say so themselves. What was measured for them
   (ISO 24089), `iso.org/standard/83303.html` (ISO/PAS 8800) — **all six measured 403**.
 * Control: the page-fetch tool returned 403 for `iso.org/standard/77520.html`, a page whose edition
   is already catalogue-verified in the file — the host refuses this environment regardless of page.
-* Neighbour precedent: `research/reference-audit-2026-12-20.md` measured `iso.org/` and four further
+* Neighbour precedent: research/reference-audit-2026-12-20.md measured `iso.org/` and four further
   paths 403 under both the prescribed command and a browser user agent.
 * `web.archive.org`: the 2026-11-20 snapshot of `68383.html` itself serves a Cloudflare
   "Just a moment..." interstitial; the other four snapshot fetches returned 429 (rate-limited). The
@@ -182,7 +182,7 @@ under ISSUE-25.
 * `specification/references.md` was **not edited**. The file is digest-pinned:
   `governance/baseline-4.0.0.json` carries its row (`sha256 06d4e13e…`, size 11123), and the freeze
   gate that CI runs (`python -m oaif baseline-verify`, step in `.github/workflows/verify.yml`) reads
-  that manifest. `grep -rl references.md .github/` names no workflow file directly and `tools/` does
+  that manifest. `grep -rl references.md .github/` names no workflow file directly and tools/ does
   not exist, but the pin is real: the manifest pins every tracked file. The pin-regeneration
   procedure (`oaif baseline-build`) writes `governance/baseline-4.0.0.json`, which this finding was
   instructed never to edit and does not own; the neighbour audit of 2026-12-20 set the precedent of
@@ -235,7 +235,7 @@ rows are attributions, not editions. The rate-limit row is a measurement limit, 
 ## What this finding does not claim
 
 * It does not claim that any binding, slice, state or qualification value moved. Nothing in
-  `bindings/catalog.json`, oaif/, `tests/` or governance/ was touched;
+  `bindings/catalog.json`, oaif/, tests/ or governance/ was touched;
   `specification/references.md` is byte-identical to the base commit.
 * It does not claim that any of the 13 `VERIFIED-EDITION` readings is the edition an admitted
   binding should pin; it claims only what each source said on 2026-12-21.
@@ -254,7 +254,7 @@ rows are attributions, not editions. The rate-limit row is a measurement limit, 
 Listed, not done. Those files are single-writer or derived, and this finding does not own them.
 
 1. `governance/baseline-4.0.0.json` — this finding adds one tracked file
-   (`research/reference-provenance-2026-12-21.md`), so the freeze inventory no longer equals the
+   (research/reference-provenance-2026-12-21.md), so the freeze inventory no longer equals the
    tracked inventory until the manifest is re-pinned. Expected measured failure after the commit:
    `python -m unittest tests.test_baseline` and `python -m oaif baseline-verify` refuse with
    "freeze inventory is not the tracked inventory: omitted research/reference-provenance-2026-12-21.md".

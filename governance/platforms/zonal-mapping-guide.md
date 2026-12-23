@@ -47,7 +47,7 @@ chain:
 **What this does and does not establish.** A zone is named, not modelled. `zone_id` is an opaque `Id`; there
 is no zone type, no zone membership, no zone-to-controller binding, no gateway, no failure domain.
 `GSDV-20 Distributed/domain/zonal topology` in
-`research/global-sdv-coverage-2026-12-18/dispositions.md` states exactly this — "No node/zone/gateway/failure-domain
+research/global-sdv-coverage-2026-12-18/dispositions.md states exactly this — "No node/zone/gateway/failure-domain
 vocabulary exists", disposition `RECORDED_NEW_REQUIREMENT`. `governance/architecture-coverage.json` does
 carry `zonal_controller`, `automotive_hpc` and `central_vehicle_computer` as *classes*, but they live in the
 architecture-deployment document shape, not in the contract shape, and nothing joins a `zone_id` string in a
@@ -166,7 +166,7 @@ pinning contract digest `914de337…` = `examples/embedded_speed.yaml`), `camera
 
 That is the shape a zonal mapping row needs — a nesting graph, a substrate per component, a ceiling per
 class, and one component that carries an obligation the class does not and says so. It is one file, in
-`examples/`, for a synthetic pair of contracts. It is not the normative collection, and under C-6 a citation
+examples/, for a synthetic pair of contracts. It is not the normative collection, and under C-6 a citation
 to `examples/…` is silently unchecked by `tests/test_architecture_inventory.py:42-43`.
 
 ## 5. What a future zonal row must state before it can be admitted

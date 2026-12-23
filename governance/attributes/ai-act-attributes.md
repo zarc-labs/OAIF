@@ -73,7 +73,7 @@ Reasoning, each limb anchored:
 4. **The premises the directive supplied do not survive checking, and the ones that matter are
    unverifiable from here.** See §5. Authoring attributes whose legal trigger date is contested would
    bake a contested reading into normative surface.
-5. **A prior in-tree draft already stopped at the same line.** `research/safety-attribute-vocabulary-draft-2026-12-21.md`
+5. **A prior in-tree draft already stopped at the same line.** research/safety-attribute-vocabulary-draft-2026-12-21.md
    proposes *locators only* and states that the facet key set is closed, that no safety or AI classification
    may be assigned by interface, and that adding a normative attribute is an owner act
    (`governance/release-gates.json`: `normative_admission: NOT_APPROVED`).
@@ -118,7 +118,7 @@ the digest-pinned corpus and the write-set map alone. It is unchanged; its reaso
 
 ## 6. Intended checks — not implemented this wave
 
-- `CHECK_NOT_IMPLEMENTED:` *No governance-attribute proposal in* `governance/attributes/` *uses a
+- `CHECK_NOT_IMPLEMENTED:` *No governance-attribute proposal in* governance/attributes/ *uses a
   compliance or classification token for the AI Act* — forbidden-token set over the directory
   (`conformant`, `compliant`, `classified as high-risk`, `discharges`, `certified`). Joins **OAIF2-029**.
 - `CHECK_NOT_IMPLEMENTED:` *Every* `training_data_provenance` *instance carries a* `rights_basis` *and a*

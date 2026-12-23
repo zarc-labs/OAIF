@@ -39,7 +39,7 @@ GSDV-05,GSDV-20,GSDV-23,GSDV-26,GSDV-30,GSDV-33,GSDV-37,GSDV-42,GSDV-44,GSDV-46,
 
 This matches the 21 IDs listed in issue #361 exactly; the issue premise was verified, not
 assumed. The `RECORDED_NEW_REQUIREMENT` vocabulary is defined at
-`research/global-sdv-coverage-2026-12-18/dispositions.md` §3: "Relevance confirmed; no current
+research/global-sdv-coverage-2026-12-18/dispositions.md §3: "Relevance confirmed; no current
 `OAIF2-nnn` row carries the subject, so a new requirement is needed." The per-row "why no
 existing row carries the subject" statements in §4 below are condensed from the measured
 "Basis examined" column of that file's §9 per-row record.

@@ -184,7 +184,7 @@ range, unit, values, variants`). What exists instead:
 - `examples/architectures/zonal_vehicle.yaml`, which places a `charging_interface` and a `roadside_unit`
   on `external_service` across a boundary.
 
-`GSDV-20` in `research/global-sdv-coverage-2026-12-18/dispositions.md` records the gap plainly:
+`GSDV-20` in research/global-sdv-coverage-2026-12-18/dispositions.md records the gap plainly:
 "OAIF2-017, OAIF2-011/035 composition … **No node/zone/gateway/failure-domain vocabulary exists**",
 disposition `RECORDED_NEW_REQUIREMENT`. A gateway mapping row cannot be authored honestly until that
 vocabulary has a carrier; proposing one now would be the fabrication this lane exists to avoid.

@@ -1,0 +1,106 @@
+# Published surface budget -- the 2026-12-23 narrowing pass
+
+Status: MEASURED RECORD / NON-NORMATIVE / REVIEW ONLY. Nothing here is approved, admitted,
+qualified or certified, and no reviewer, actor or decision date is recorded. Every figure was
+measured on the revision named beside it; the reproduction command is given once, below, so a
+reader can re-derive all of them rather than trust this file.
+
+## What is bounded, and by what
+
+Three separate bounds govern the candidate status surface, and only the first two are the site's own:
+
+| Bound | Value | Where it is asserted |
+| --- | --- | --- |
+| Publisher refusal, files | 512 | `oaif/status.py:109` and `:252`, re-checked at `:422` |
+| Publisher refusal, bytes | 8,388,608 | `oaif/status.py:108` and `:254`, re-checked at `:424` |
+| Early-warning ceiling, files | 409 (four fifths) | `tests/test_status.py:440`, owner decision F-10 of 2026-12-22 |
+| Early-warning ceiling, bytes | 6,710,886 (four fifths) | `tests/test_status.py:455`, owner decision F-10 of 2026-12-22 |
+| Record self-limit, tree nodes | 50,000 | `oaif/contract.py:40`, enforced by `check_tree` through `canonical` on the record itself |
+
+F-10 keeps the closure rule and both caps untouched and adds the early-warning ceiling instead, so
+a wave is told to narrow its prose *while prose can still be compacted* rather than after the
+publisher refuses. The remedy that decision names is a citation remedy: de-span a token, or narrow a
+directory citation to a file one. This file records the pass that applied it.
+
+## Measured states
+
+| Revision | Published files | Published bytes | Record tree nodes | Build verdict |
+| --- | --- | --- | --- | --- |
+| `b3ee4be66669e742033a3a48876c42e82519b568` (`main` = `pre-main` = 4.0.0) | 344 | 5,811,015 | -- | succeeds; 899,871 B of ceiling headroom |
+| `cc7d556` (this branch's tip, before the pass) | -- | -- | 70,655 | **refused twice**. At the committed caps: `status: published surface exceeds 8388608 bytes`. With both caps lifted for measurement only, the citation closure is 614 files / 11,618,475 B over 7,478 citation rows, and the build still refuses at `source: parsed node or depth limit exceeded`: contract.check_tree, which counts a mapping key as a node, walks 70,655 nodes in the record against `contract.MAX_NODES` = 50,000. No record total exists at this revision because the record never finishes serialising |
+| this tree, with these two records held aside | 369 | 6,516,779 | 12,118 | succeeds; 194,107 B and 40 files of headroom under the early-warning ceiling. Measured this way because the pass is what is being measured, and this file plus the F-11 request are themselves part of the surface it describes. The citation closure alone is 362 files / 6,090,805 B, so the pass shed 5,527,670 B of closure and cut the record's node walk by 58,537 |
+| this tree as committed | 371 | 6,534,242 | 12,507 | succeeds; **176,644 B and 38 files of headroom** under the early-warning ceiling, 1,854,366 B and 141 files under the publisher's caps. Citation closure 364 files / 6,107,722 B over 1,166 rows. The two records added 2 files / 17,463 B and 389 nodes to the surface, and their own directory citations had to be flattened: a draft of this file cited `` `research/` `` and expanded 90 files / 2,878,756 B, which is the failure mode the F-10 ceiling exists to catch and the reason it is asserted against the built record rather than against prose |
+
+Reproduce the record figures from a checkout of the named revision with:
+
+```text
+python -c "import sys;sys.path.insert(0,'.');from oaif import status;\
+rec,_=status.build('0123456789abcdef0123456789abcdef01234567');\
+print(rec['published']['file_count'], rec['published']['total_bytes'])"
+```
+
+Reproduce a citation-closure figure, which is what the caps-lifted rows above are, with the same call
+after raising both bounds -- the refusal is the point of measuring it, not an obstacle to it:
+
+```text
+python -c "import sys;sys.path.insert(0,'.');from oaif import status;\
+status.MAX_SITE_BYTES=10**12;status.MAX_SITE_FILES=10**9;\
+f,_,_,c=status.surface('4.0.0');print(len(f),sum(x['bytes'] for x in f),len(c['published']))"
+```
+
+The byte figures are the **built record**, which carries seven generated entries totalling 431,175 B
+(index.html and the five role views plus the suggestion lane). A raw citation-closure sum understates
+them by exactly that amount, which is why the pass is measured here against the record and not against
+`status.surface()`.
+
+## What the pass narrowed, by class
+
+| # | Class | Edits | Surface effect |
+| --- | --- | --- | --- |
+| 1 | Duplicate predecessor-contract path spans in the wave's own crosswalk prose | 100 spans in `governance/relocation/dialect4-contract-crosswalk.md` | the gate that reads that file needs its headings and 12-character blob prefixes, not its path spans, and still passes |
+| 2 | Directory spans in wave documents | 111 | each cited directory had been served file by file at every depth |
+| 3 | Trailing-slash directory spans estate-wide | 161 | the largest single class; governance/, tests/, oaif/ and collection-4.0.0/ trees |
+| 4 | Five heavy dated artifacts cited as blobs | 5 spans | research/oem-interface-evaluation-2026-12-20/oem-interface-evaluation.json, its third-party-inventory.cdx.json, collection-4.0.0/trace/engineering_twin.json, research/global-sdv-coverage-2026-12-18/dispositions.md, collection-4.0.0/review-census-2f2a57f.csv |
+| 5 | The research derivation class | 38 spans across 14 served documents | 21 files / 427,814 B: 14 of the 15 research notes, plus the 6 tests/ modules and oaif/native_description.py that nothing but research cited. Measured as 22 files / 455,388 B with every research edge removed; one of them, research/global-sdv-coverage-2026-12-18/coverage-obligations.csv at 27,574 B, stayed published through the specification exemption below |
+| 6 | The crosswalk machine twin | 2 spans | governance/relocation/dialect4-contract-crosswalk.json, 202,347 B -- its prose rendering is published, so the crosswalk was on the site twice |
+| 7 | One prose-shaped span | 1 | `` `oaif/...` `` in `governance/relocation/relocation-plan.md`: it matches no path, so it published nothing and only opened a `DIRECTORY_NOT_PUBLISHED` gap that the zero-gap assertion refuses |
+| 8 | Restored after over-reach | 8 spans put back | field and member names (`profiles`, `facets`, `extensions`, `examples`, `DATA_DIRS`, governance) that the sweep had flattened although they name no location |
+| 9 | One citation **added** | 1 | `conformance/vectors/` in `conformance/README.md`: `views/engineers.html` links all 35 vectors and `role_views()` refuses a view link the surface does not serve, so the corpus has to be cited for the site to be publishable |
+
+## The rule this pass applied
+
+Stated as a rule, because a future wave needs the rule rather than this ledger:
+
+> The published surface serves the normative corpus, the gate records, the machine registers that
+> published counts are taken from, the conformance corpus, and the checker and test sources cited by
+> path. It does not serve a second copy of a record whose rendering it already serves, and it does
+> not serve dated research derivation notes -- `governance/normative-status.json` classifies every
+> path under research/ as `rationale`, which "states no obligation". A document that names one of
+> those still names it: the repository path stays in the sentence and only the code span, which is
+> what makes the site publish the file, goes.
+
+`specification/**` is exempt from the last clause. A citation the normative text opens is
+claim-bearing by definition, so research/global-sdv-coverage-2026-12-18/coverage-obligations.csv
+stays published through `specification/requirements.md:75`.
+
+## What this record does not claim
+
+- No cap, ceiling or closure rule was changed, and no assertion was relaxed: `oaif/status.py:108-109`
+  and `tests/test_status.py:440-458` read as owner decision F-10 left them.
+- Nothing was deleted from the repository. All 15 research notes and both crosswalk forms remain
+  tracked; the pass changed which of them the *site* serves.
+- No reviewer, approval, decision date or qualification is recorded here or implied by it.
+- The figures above are true of the revisions named. The register, census and freeze re-pin that
+  follow this commit change several of them, and are recorded as their own dated rows rather than
+  by rewriting these.
+- **The ceiling is now the binding constraint, not the cap.** The base revision spent 5,811,015 of the
+  6,710,886 B ceiling. This branch's tip could not build a surface at all, and clearing it for the
+  commit that follows needed 5,510,753 B of citation closure shed (5,527,670 B of that is the narrowing
+  itself, measured with these two records held aside) -- after which the record still sits
+  723,227 B above the base and leaves 176,644 B of the ceiling unspent. The next wave that publishes
+  material of this size cannot be absorbed by de-spanning, because what remains to be de-spanned is
+  evidence that a published claim rests on: the machine registers published counts are taken from, the
+  conformance corpus the engineer view links, the checker and test sources cited by path, and the
+  attribute and ownership records whose derivation this pass already gave up. That is an owner decision
+  about the budget, and it is filed as governance/relocation/owner-decision-request-F-11-surface-budget.md
+  rather than being settled here by removing citations or raising a number.

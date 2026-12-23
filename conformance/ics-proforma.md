@@ -125,7 +125,7 @@ that discharge it, evidence, exclusion reason. Two facts to keep in view:
 - 24 further MUST/MUST-NOT/SHOULD/MAY verbs sit in §1–§6 of `specification/core.md` with no identifier
   and no case; they are recorded in `conformance/statement-map.md` as `STATEMENT_WITHOUT_ID`, and an ICS
   MAY NOT claim them.
-- Zero `OAIF2-*` ids appear anywhere under `tck/` — `grep -rlE "OAIF2-[0-9]{3}" tck/ | wc -l` → 0 — so
+- Zero `OAIF2-*` ids appear anywhere under tck/ — `grep -rlE "OAIF2-[0-9]{3}" tck/ | wc -l` → 0 — so
   for a `contract-only` filing the "case ids" column is empty by fact, not by laziness.
   `OAIF2-067` forbids claiming an identifier the register does not state, and nothing here forbids
   claiming one the register states but no case discharges — that gap is closed by the merge rule in
@@ -212,7 +212,7 @@ section, or restating a deferred activity as passed because its fixture executed
 7. No term from §2.4 appears.
 
 `CHECK_NOT_IMPLEMENTED`: in wave 3 a document-level assertion should enforce rules 1, 4, 5 and 7 for
-every file under `conformance/`, and should assert that `governance/compatibility.json` still resolves
+every file under conformance/, and should assert that `governance/compatibility.json` still resolves
 each tuple an ICS uses. The assertion belongs to the existing `OAIF2-067` row (claims bind to stated
 identifiers) and the existing `OAIF2-095` row (a report states its rungs and its deferred stage and
 carries no approval); no new requirement row is proposed here, because the closing prose of
