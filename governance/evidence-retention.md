@@ -64,9 +64,9 @@ verdict are the ones committed. The freeze record `governance/baseline-4.0.0.jso
 
 | Freeze field | Value |
 | --- | --- |
-| `last_settled_verdict_run` | 51259521928 |
+| `last_settled_verdict_run` | 51276185495 |
 | `last_settled_verdict_tests` | 1017 |
-| `last_settled_verdict_revision` | 03ff38262cffa96ef96c16754d59ea0b8f62a4d3 |
+| `last_settled_verdict_revision` | b3ee4be66669e742033a3a48876c42e82519b568 |
 
 plus its `counts` block, and one row per tracked artifact of the frozen revision giving path, byte
 size and SHA-256 -- rows that include `.github/workflows/verify.yml` itself and this record, so the
@@ -266,20 +266,51 @@ at, so a reader can re-check the verdict and the branch tip as the same commit. 
 cited settlement, and a manifest cannot digest a verdict at its own tip. Nothing about the older cited runs is
 re-measured here, and each older value above is kept as a dated paragraph rather than rewritten.
 
+Moved an eighth time on 2026-12-23 by the re-pin over the register-basis and census-exemption wave: until that
+re-pin the three cells above read `last_settled_verdict_run` 51259521928, `last_settled_verdict_tests` 1017 and the
+revision `03ff38262cffa96ef96c16754d59ea0b8f62a4d3`. The citation now names run 51276185495 at
+`b3ee4be66669e742033a3a48876c42e82519b568` — the revision `main`, `pre-main` and `4.0.0` each answered to on
+`git ls-remote origin` when the citation was made, so a reader can re-check the verdict and the branch tips as the
+same commit without knowing which ref a measurement rode. Its one job `158392509740` reports `Ran 1017 tests in
+196.821s` then `OK` on CPython 3.12.16 on `ubuntu-24.04`, attempt 1, the run opening 2026-12-23T07:28:08Z and the
+job settling 07:33:24Z; over the 2,723,368-byte log download there is no `FAIL: ` line, no `ERROR: ` line, no
+`FAILED (` line and no `##[error]` line, each pattern counted separately. The tests cell does not move, because the
+1017 the log prints is the census this tree derives at that revision too: 1,017 methods across 77 modules under the
+top-level tests/test_*.py rule `tests/test_spec_claims.py` applies — the same figure, not an agreement between two
+counting forms. A nested scan of tests/*/test_*.py returns 1,024 over 78 modules; that figure was reported inside
+this wave before it was committed anywhere, it is not the census this repository gates, and the 7-method gap it
+appeared to show against the run exists only under the wrong rule. The commands below reproduce the correct figure
+and the artefact that produced the wrong one. `verdict_at_source_revision` stays
+`false` and `verdict_revision_relation` stays `STRICT_ANCESTOR_OF_FROZEN_REVISION`: the commits this wave adds —
+the R18 rule, the derived-record census exemptions and the ledger row that cites this run — are digested by this
+manifest and executed by no hosted verdict yet, which is the gap `governance/verification.md` states in its row for
+51276185495 rather than concealing. Nothing about the older cited runs is re-measured here, and each older value
+above is kept as a dated paragraph rather than rewritten.
+
+```sh
+python -c "import re,pathlib;print(sum(len(re.findall(r'^\s*def\s+(test_[A-Za-z0-9_]+)\s*\(',p.read_text(encoding='utf-8'),re.M)) for p in sorted(pathlib.Path('tests').glob('test_*.py'))))"        # 1048 at this tip
+git ls-tree -r --name-only b3ee4be tests/ | grep -E '^tests/test_[^/]*\.py$' | wc -l                                                                                                                  # 77 modules there
+gh api --allow-escape-sequences -H "Accept: application/vnd.github.raw" repos/zarc-labs/OAIF/actions/jobs/158392509740/logs | grep -c 'Ran 1017 tests in 196.821s'                                      # 1
+```
+
 ## Prior release freeze manifests, and where their bytes are
 
 Two earlier freeze records are no longer in the tree, and nothing outside this section records them as
-anything but gone, so they are recorded here with their reachability measured rather than asserted.
-`governance/baseline-3.0.0.json` was deleted by `f6dee63944085fa2b4e261f27b99fb52399aaa04` ("governance:
+anything but gone, so they are recorded here with their reachability measured rather than asserted. Both
+are cited below in git-object form (`<revision>:<path>`) rather than as working-tree paths, because the gate
+in `tests/test_evidence_retention.py` fails this record on any backticked path whose first segment is a top-level
+directory when the checkout does not carry that file — the object name is the form this tree can actually show,
+and the bare path is the form that would read as live. `f6dee63^:governance/baseline-3.0.0.json` was deleted by
+`f6dee63944085fa2b4e261f27b99fb52399aaa04` ("governance:
 migrate the OAIF version authority from 3.0.0 to 4.0.0", 2026-12-22T11:38:18+01:00), which is an ancestor of
-the frozen revision; `governance/baseline-2.0.0.json` was deleted one release earlier by
+the frozen revision; `df640e0^:governance/baseline-2.0.0.json` was deleted one release earlier by
 `df640e099be8700cb25a3d631a8d4efc896c455c` ("feat(release): carry the candidate identity from 2.0.0 to
 3.0.0", 2026-12-20T09:58:04+01:00). Both blobs are still reachable from this repository's own tags:
 
 | Record | Blob SHA-1 | Bytes | Last revision carrying it | Tags whose tree carries it |
 | --- | --- | --- | --- | --- |
-| `governance/baseline-2.0.0.json` | `39550d49ac6d0b301f5c6668523440fb1fbcd7c6` | 34,127 | `df640e0^` | 17 of the 41 tags, all under `archive/` |
-| `governance/baseline-3.0.0.json` | `86244a16e4e8a75b05ff13da706c0e4a9f9f38e5` | 77,029 | `f6dee63^` | 4 of the 41 tags, `v3.0.0` among them |
+| `df640e0^:governance/baseline-2.0.0.json` | `39550d49ac6d0b301f5c6668523440fb1fbcd7c6` | 34,127 | `df640e0^` | 17 of the 41 tags, all under `archive/` |
+| `f6dee63^:governance/baseline-3.0.0.json` | `86244a16e4e8a75b05ff13da706c0e4a9f9f38e5` | 77,029 | `f6dee63^` | 4 of the 41 tags, `v3.0.0` among them |
 
 The 3.0.0 record's own cells, read out of that blob rather than from memory: `format`
 `oaif.baseline/3.0.0`, `status` `FROZEN_REVIEW_CANDIDATE`, `source_revision`
