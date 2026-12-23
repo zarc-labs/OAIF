@@ -259,6 +259,63 @@ Two defects this check inherits and must not silently accept, both already docum
 `tests/test_cli_surface.py:83-84` `module_names()` is a non-recursive `PKG.glob("*.py")`. A relocation
 that introduces a subpackage would make both gates pass vacuously. Fix the readers before step 3.
 
+### 5a. Dated correction of 2026-12-23 — what the native quarantine actually executed
+
+Everything above this heading is the plan as wave 3 received it and stays unaltered; it is the
+planning lane's record of a decision that had not been made yet. This sub-section records what
+executed, measured at the quarantine commit 017cc5b and re-measured at the integration tip 3382277.
+
+The scope that moved: 21 modules, oaif/native.py plus the 20 native_* protocol, ABI, measurement and
+serialization leaves, rewritten out of the package to tools/native*.py with absolute oaif.* imports.
+The destination root holds 22 tracked native files, not 21, because tools/native_headers.py was already
+there; git ls-files is the authority and tests/test_release_gates.py:126 pins the whole lane at the 24
+modules of MEASURED_LANE_CENSUS. oaif/dds_types.py did not move: it is the sole member of
+PACKAGE_SURVIVORS at tests/test_layer_contract.py:136, the sole CAMPAIGN_PACKAGE_SURVIVORS entry at
+tests/test_cli_surface.py:99 and the sole MEASURED_CAMPAIGN_IN_PACKAGE value at
+tests/test_release_gates.py:141, asserted against the measurement at :428. A survivor is not an
+externalisation waiting on a decision, and its row in governance/relocation/relocation-register.csv
+said EXTERNALIZE before this correction said PRESERVE.
+
+Why the destination is tools/ and not archive/: pyproject.toml:121 declares packages = ["oaif"], so
+tools/ ships in no wheel and is not an importable package of record. That is the whole obligation of a
+quarantine — the hardware-facing code leaves the installed surface while staying present, readable and
+runnable in the source tree — and it is why no tools/__init__.py was added: one would make the directory
+a package of record, contradicting that declaration. The lane is read through the implicit namespace
+package exactly as oaif/__main__.py:26 does it.
+
+The readers had to be repaired before the move, and that repair is what the move actually cost. The two
+defects named above were real: the layer gate's import graph required the statement module attribute to
+be truthy, so a bare relative import has no module and oaif/vocabulary.py:46 and oaif/__main__.py:13 sat
+in the graph as zeros — two edges recorded as nothing, in the file whose job is to see edges; and both
+module_names() and the architecture inventory's package scan walked only the top level of oaif/. All three
+read recursively now, with an existence filter so that a package-symbol import is not misread as a module
+edge, and the repair is measured rather than asserted: bare_import_edges() at tests/test_layer_contract.py:119
+compares the repaired reader against a reproduction of the defective rule, so its pin is empty exactly when
+the repair stops working. The vacuous glob the move then exposed was the one this section never mentions
+because it did not exist as a plan: tests/test_native_bindings.py had globbed oaif/ for native*.py, which
+returned an empty list the moment the files moved, so every structural guard in that module would have
+passed over zero input. It reads the destination root at tests/test_native_bindings.py:26 and refuses an
+empty or short field of view at :34-37 with NATIVE_MODULE_COUNT = 22.
+
+The check itself landed, and not as written. A denylist of ctypes, socket and subprocess run over the
+destination root cannot pass: the destination is exactly where owner decision G-3 authorised those modules
+to keep those imports, so the scan either refuses what the decision granted or needs an exemption set wide
+enough to prove nothing — the same vacuity this section warns about, arriving from the opposite direction.
+What runs instead is test_no_hardware_dependent_import_reaches_the_contract_only_lane at
+tests/test_release_gates.py:398, which keeps both roots in view through BOUNDARY_ROOTS at :111 without
+refusing the quarantine. It pins each root's census so neither can shrink to green, refuses host imports
+only where a declaration covers them, records the destination's host requirement as data in
+MEASURED_HOST_IMPORT_CENSUS at :161 rather than asserting it away, refuses an exemption that suppresses
+nothing, refuses dds_types moving back into the package, and carries six anti-vacuity probes including
+that a pathlib import is not detected. The obligation is cited once into OAIF2-028 in
+specification/requirements.md, beside the existing test_no_mandatory_runtime_dependencies.
+
+What this correction does not claim: it does not record a reviewer, it does not declare the contract-only
+boundary satisfied, and it does not close the derived records. governance/completion-register.json,
+governance/relocation/normative-status-ledger-seed.csv and governance/relocation/review-census-*.csv still
+carry pre-move paths and are regenerated by the wave's last commit, which is the orchestrator's, not this
+lane's.
+
 ## 6. What this plan does not decide
 
 It does not decide whether the native lane should leave at all — that is fork F-1 and it is the owner's,

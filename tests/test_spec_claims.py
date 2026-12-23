@@ -910,5 +910,66 @@ class DocumentationTrace(ProseGates):
                                   f"{ledger_test_count(ledger[run])} from that job's own log")
 
 
+    def test_onnx_runtime_series_leaf_agrees_with_both_holders(self):
+        """The package-side ONNX series leaf, the native record and the install pin are one release.
+
+        Owner decision G-3 quarantined the native lane out of the package into tools/, which severed
+        the load-time edge from ``oaif/profile_registry.py`` to ``tools/native_pins.py`` and left the
+        same release stated by two holders: the leaf constant ``ONNXRUNTIME_SDK_SERIES`` and the
+        record's ``ONNXRUNTIME_SDK_INPUT["version"]``. The leaf's provenance comment recorded that
+        split as a gap deliberately left open, and named this method as the way to close it. It now
+        closes it: the leaf constant must equal the first two components of the record version, and
+        both must equal the series of the ``onnxruntime`` row that ``requirements-verification.txt``
+        pins for the CI install. Three holders, one gate, so a release bump that touches two of the
+        three cannot pass.
+
+        Vacuity is the failure mode this method exists to avoid, so every input is required to be
+        present and to have the shape the derivation assumes before any comparison is made: a reader
+        that stops matching the requirement row, or a record version that loses its second component,
+        fails here rather than passing over an empty set. The two comparisons below are unconditional
+        asserts, not a loop over a derived collection, so there is no empty-collection path.
+        """
+        from oaif.profile_registry import ONNXRUNTIME_SDK_SERIES
+
+        self.assertTrue(
+            re.fullmatch(r"\d+\.\d+", ONNXRUNTIME_SDK_SERIES),
+            f"tools/native_pins.py holds a full version and requirements-verification.txt pins one; "
+            f"the leaf constant {ONNXRUNTIME_SDK_SERIES!r} is not a two-component series, so the "
+            "comparison below would be between a series and something else")
+
+        record_version = ONNXRUNTIME_SDK_INPUT["version"]
+        record_parts = record_version.split(".")
+        self.assertGreaterEqual(
+            len(record_parts), 2,
+            f"ONNXRUNTIME_SDK_INPUT['version'] is {record_version!r}, which has no second component, "
+            "so the series the leaf is derived from cannot be read")
+        series_from_record = ".".join(record_parts[:2])
+
+        pins = requirement_pins()
+        pinned_version = pins.get("onnxruntime")
+        self.assertIsNotNone(
+            pinned_version,
+            "requirements-verification.txt no longer declares an onnxruntime==<version> row, so the "
+            "install side of the claim has no holder and the prose that cites it attests to nothing")
+        self.assertGreaterEqual(
+            len(pinned_version.split(".")), 2,
+            f"the onnxruntime requirement row pins {pinned_version!r}, which has no second component")
+        series_from_requirement = ".".join(pinned_version.split(".")[:2])
+
+        self.assertEqual(
+            ONNXRUNTIME_SDK_SERIES, series_from_record,
+            f"oaif/profile_registry.py publishes ONNXRUNTIME_SDK_SERIES "
+            f"{ONNXRUNTIME_SDK_SERIES!r} while the quarantined native record "
+            f"tools/native_pins.py names {record_version!r}; a profile description and the header "
+            "fetch the qualification runs against would then name different releases, which is the "
+            "two-holders-of-one-release defect class owner decision G-1 already recorded")
+        self.assertEqual(
+            ONNXRUNTIME_SDK_SERIES, series_from_requirement,
+            f"oaif/profile_registry.py publishes ONNXRUNTIME_SDK_SERIES "
+            f"{ONNXRUNTIME_SDK_SERIES!r} while requirements-verification.txt installs "
+            f"onnxruntime=={pinned_version}; the CI job that compiles the slice installs a release "
+            "the package description does not name")
+
+
 if __name__ == "__main__":
     unittest.main()

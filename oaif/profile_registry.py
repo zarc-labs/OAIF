@@ -49,13 +49,21 @@ FLATBUFFERS_SDK_VERSION = "25.2.10"
 # hardware-facing record is the coupling the decision names. The series the description below
 # publishes is stated here instead, exactly as it was derived: it was, and stays,
 # the first two components of ONNXRUNTIME_SDK_INPUT["version"] in tools/native_pins.py. That is
-# now two holders of one release. What guards the pair today is measured, not hoped: tests/
-# test_spec_claims.py:836 refuses a disagreement between the onnxruntime row of
-# requirements-verification.txt and ONNXRUNTIME_SDK_INPUT["version"] (1.32.0), and
-# tests/test_environment_record.py pins the equivalent FlatBuffers row above — but NO test yet
-# compares THIS constant to the record, which is the gap owner decision G-3 leaves open on purpose
-# rather than describing as closed. A reader must not infer from this comment that the series is
-# pinned; adding that assertion is a named task in the quarantine brief, not an existing gate.
+# now two holders of one release, and the pair is gated here and not only in prose: tests/
+# test_spec_claims.py:959 refuses a disagreement between THIS constant and the record's first two
+# components, and :966 refuses a disagreement between this constant and the series of the onnxruntime
+# row of requirements-verification.txt. tests/test_spec_claims.py:836 already refuses a disagreement
+# between that row and ONNXRUNTIME_SDK_INPUT["version"] (1.32.0), and
+# tests/test_environment_record.py pins the equivalent FlatBuffers row above. All three holders of the
+# release therefore agree or the suite is red.
+# Dated record of the open gap, kept because it is what the cut actually shipped: when owner decision
+# G-3 landed on 2026-12-23 no test compared THIS constant to the record, and this comment said so
+# rather than describing the split as closed -- "NO test yet compares THIS constant to the record,
+# which is the gap owner decision G-3 leaves open on purpose rather than describing as closed. A
+# reader must not infer from this comment that the series is pinned; adding that assertion is a named
+# task in the quarantine brief, not an existing gate." That assertion landed the same day as
+# test_onnx_runtime_series_leaf_agrees_with_both_holders, so the sentence above is history, not an
+# instruction.
 ONNXRUNTIME_SDK_SERIES = "1.32"
 
 # The wire registry: profile -> (the member kind this slice may project, the technology the plan
