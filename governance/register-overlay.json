@@ -49,6 +49,15 @@
           "Section 24's second line-by-line review, which is the only thing that can turn the gate criterion documentation_matches_implementation from NOT_ASSESSED into a measured verdict."
         ]
       },
+      "OAIF2-106": {
+        "integration_status": "NOT_INTEGRATED",
+        "known_limitations": "tests/test_normative_status.py and the derivation it re-runs read the tracked path set, the relocation ledger seed and governance/normative-status.json; they import no module from oaif/, so this obligation is enforced as a repository check over the tree, not as a path through the shipped package. The register classifies artifacts and records no review: every row carries review_status NOT_RECORDED, and coverage is not admission.",
+        "remaining_dependencies": [
+          "A shipped check that re-derives the classification outside the repository's own test tree.",
+          "A human classification review, which no row of the register may record from inside this repository.",
+          "Section 24's second line-by-line review, which is the only thing that can turn the gate criterion documentation_matches_implementation from NOT_ASSESSED into a measured verdict."
+        ]
+      },
       "_default": {
         "evidence_level": "REFERENCE_IMPLEMENTATION_EXECUTED",
         "evidence_provenance": "The oaif reference implementation in oaif/, exercised by the consolidated suite in tests/ that CI runs at the frozen candidate revision. Integration means inside one implementation: independent-peer interchange is INTEROPERABILITY_VERIFIED and no row here claims it.",
