@@ -64,9 +64,9 @@ verdict are the ones committed. The freeze record `governance/baseline-4.0.0.jso
 
 | Freeze field | Value |
 | --- | --- |
-| `last_settled_verdict_run` | 51324842402 |
+| `last_settled_verdict_run` | 51399055929 |
 | `last_settled_verdict_tests` | 1048 |
-| `last_settled_verdict_revision` | 3ad02586d0d127b2b7e91409037bda42ce0dcc2e |
+| `last_settled_verdict_revision` | c2bd654a87ec7819e726f3ec07298935c7eec62a |
 
 plus its `counts` block, and one row per tracked artifact of the frozen revision giving path, byte
 size and SHA-256 -- rows that include `.github/workflows/verify.yml` itself and this record, so the
@@ -326,6 +326,8 @@ than an interruption; its rerun settled `success` and stands as the same tree's 
 `verdict_at_source_revision` stays `false` and `verdict_revision_relation` stays `STRICT_ANCESTOR_OF_FROZEN_REVISION`:
 the commits after `3ad0258` re-pin the census, this table and the manifest itself, and no hosted verdict had executed
 at the revision this record pins when the citation was taken.
+
+Moved an eleventh time on 2026-12-23 by the re-pin this CI-repair fold lands. Until that re-pin the three cells above read `last_settled_verdict_run` 51324842402 and the revision `3ad02586d0d127b2b7e91409037bda42ce0dcc2e`, which had been true of the freeze record since the promotion of the settled tip to all three refs. The cells now travel with the citation in this same commit, because `tests/test_evidence_retention.py` compares them against the record and the wave that first moved one without the other was refused by exactly that comparison. The citation names run 51399055929, dispatched by the push that landed `c2bd654a87ec7819e726f3ec07298935c7eec62a` on `main`, whose job `158813281128` reports `Ran 1048 tests in 216.404s` then `OK` over the 2,732,091-byte log with every failure pattern counted separately against a same-block positive control -- `governance/verification.md` carries that settlement, its four earlier siblings and the two red verdicts at `d24d555` as its own rows, which is where the measurement lives rather than here. It is the last settled green consolidated verdict in the lineage this fold freezes: the two runs at `521eff8` and the two at `d24d555` all concluded `failure`, so no later settlement could be cited without the gate that requires a green row refusing the record. The test count moves with the citation only in the sense that it does not: 1048 methods settled at `c2bd654` against 1056 in the tree the citation is taken over, and `verdict_at_source_revision` stays `false` with `verdict_revision_relation` `STRICT_ANCESTOR_OF_FROZEN_REVISION` because the commits between them are records the manifest digests and the manifest cannot digest its own later bytes. Nothing about the older cited runs is re-measured here, and each older value above is kept as a dated paragraph rather than rewritten.
 
 ```sh
 python -c "import re,pathlib;print(sum(len(re.findall(r'^\s*def\s+(test_[A-Za-z0-9_]+)\s*\(',p.read_text(encoding='utf-8'),re.M)) for p in sorted(pathlib.Path('tests').glob('test_*.py'))))"        # 1048 at this tip
