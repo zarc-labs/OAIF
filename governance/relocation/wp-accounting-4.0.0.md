@@ -191,7 +191,7 @@ git grep -n -E "[Ww]ork package [0-9]{2}" b3ee4be -- '*.md' | wc -l           # 
 grep -icE "ipr|patent|rights|legal" governance/owner-decisions-2026-12-22.md  # 0 lines
 grep -nE "^### CR-" governance/change-control.md | wc -l                     # 6 change requests
 python -c "import csv,collections;r=list(csv.DictReader(open('governance/relocation/relocation-register.csv',encoding='utf-8')));print(len(r), collections.Counter(x['review_status'] for x in r))"   # 99, NOT_RECORDED x99
-python -c "import json;print(len(json.load(open('governance/completion-register.json',encoding='utf-8'))['rows']))"                    # 476
+python -c "import json;print(len(json.load(open('governance/completion-register.json',encoding='utf-8'))['rows']))"                    # 476 at b3ee4be, 477 at this tip
 python -c "import json;print(len(json.load(open('governance/normative-status.json',encoding='utf-8'))['rows']))"                      # 560
 python -c "import json;print(len(json.load(open('governance/ownership/register.json',encoding='utf-8'))['entries']))"                 # 16
 python -c "import json;d=json.load(open('governance/compatibility.json',encoding='utf-8'));print(len(d['lanes']),len(d['matrix']))"    # 9 lanes, 3 rows

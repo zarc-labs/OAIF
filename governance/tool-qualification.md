@@ -81,8 +81,9 @@ Three consequences, each tied to a number above:
    status as a verdict — which is the same category error `specification/core.md:89` warns about from the
    other direction: "The refusal is the normative result; the diagnostic is not."
 
-Register-side, the same shape: `governance/completion-register.json` holds 476 rows of which 475 are
-`qualification_status: NOT_RUN` and 1 is `BLOCKED_EXTERNAL`, and 396 rows carry an empty disposition —
+Register-side, the same shape: `governance/completion-register.json` holds 477 rows at this tip (476 at
+`b3ee4be`), of which 476 are `qualification_status: NOT_RUN` and 1 is `BLOCKED_EXTERNAL`, and 397 rows
+carry an empty disposition —
 verify with
 `python -c "import json,collections;r=json.load(open('governance/completion-register.json'))['rows'];print(len(r),collections.Counter(x['qualification_status'] for x in r),sum(1 for x in r if not x['disposition']))"`.
 

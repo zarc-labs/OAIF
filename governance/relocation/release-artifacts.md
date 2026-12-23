@@ -12,7 +12,7 @@ nothing here is built, pinned or published by this lane, and no reviewer or rele
 | A3 | **Conformance corpus** | `conformance/manifest.json` + 35 `conformance/vectors/*.json`; `tck/` 20 cases + 48 fixtures; `collection-4.0.0/dialect4/conformance-corpus.jsonl` 34 records | `oaif/tck.py`, `collection-4.0.0/dialect4/check_contracts.py:37` |
 | A4 | **Generated representations** | `sdk/` 13 language trees, each `manifest.json` + representation file(s) | `oaif/sdk.py`, entry point `python -m oaif.sdk build` |
 | A5 | **Freeze manifest** | `governance/baseline-4.0.0.json`: `format, status, source_revision, last_settled_verdict_run/tests/revision, verdict_at_source_revision, verdict_revision_relation, counts, files[559]` | `oaif/baseline.py`; name derived at `oaif/baseline.py:21` |
-| A6 | **Completion register / dashboard** | `governance/completion-register.json` 476 rows, 786,373 B; `governance/completion-dashboard.md` | `oaif/register.py`, `PUBLICATION_LIMIT` at `:1637` |
+| A6 | **Completion register / dashboard** | `governance/completion-register.json` 477 rows, 793,859 B at this tip (476 rows, 786,373 B at `b3ee4be`; `PUBLICATION_LIMIT` is 1,000,000 B, so the headroom the earlier record called zero is 206,141 B); `governance/completion-dashboard.md` | `oaif/register.py`, `PUBLICATION_LIMIT` at `:1637` |
 | A7 | **Release gate record** | `governance/release-gates.json`: 15 gates, `candidate_version 4.0.0`, `gate_state_provenance.self_attested = true`, `external_pinned_record = false` | `tests/test_release_gates.py` |
 | A8 | **Changelog** | **ABSENT** — no `CHANGELOG.md` at the baseline | none; created by lane 4 |
 | A9 | **Wheel + sdist** | exactly one of each, built per revision | `.github/workflows/verify.yml:329-330,336-338` |

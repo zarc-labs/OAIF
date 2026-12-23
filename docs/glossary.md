@@ -60,7 +60,7 @@ directive names them at `oaif/register.py:80-84`: `requirement`, `research_oblig
 which evidence the overlay may attach to it; `oaif/register.py` treats a class in the register but not in
 the tuple, or the reverse, as a refusal.
 
-Measured distribution across the 476 rows: `technology_target` 120, `requirement` 105,
+Measured distribution across the 477 rows at this tip: `technology_target` 120, `requirement` 106,
 `research_obligation` 80, `binding` 73, `interface_capability` 35, `verification_activity` 20,
 `qualification_obligation` 15, `review_finding` 15, `language_sdk` 13.
 
@@ -113,7 +113,8 @@ Each belongs to one specific vocabulary; a token does not mean the same thing in
 - **`NOT_RUN`** — the state was never exercised. In `oaif/qualification.py:29`
   `CAMPAIGN_STATES = ("PASS", "FAIL", "NOT_RUN", "PLANNED")` a campaign state, and `:31` groups
   `NOT_RUN` and `PLANNED` together as `PENDING_STATES`. In the register it is one of four permitted
-  `qualification_status` values, and 475 of 476 rows hold it. It is also a `verification_status` value.
+  `qualification_status` values, and 476 of 477 rows hold it (475 of 476 at `b3ee4be`). It is also a
+  `verification_status` value.
   It records that nothing happened, and claims nothing about the outcome.
 - **`NOT_RECORDED`** — the honest-empty-field sentinel. `oaif/qualification.py:33` binds it to the name
   `NOT_RECORDED` and uses it wherever a qualification record would need a date, an identity, a timestamp

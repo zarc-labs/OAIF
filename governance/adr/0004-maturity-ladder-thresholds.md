@@ -13,7 +13,8 @@ fixed so they can be reviewed) and it hints at a maturity level (the document is
 Recommendation). Nothing distinguishes them, so "the 4.0.0 candidate" reads as if a release were merely
 pending.
 
-The measured state argues the other way. `governance/completion-register.json` has 476 rows, of which 475
+The measured state argues the other way. `governance/completion-register.json` has 477 rows at the tip
+this record lands on (476 at `b3ee4be`), of which 476
 read `qualification_status: NOT_RUN` and 396 have an empty `disposition`; `governance/release-gates.json`
 records `normative_admission: NOT_APPROVED`, `independent_review: NOT_RUN`,
 `independent_implementations: NOT_RUN`, `rights_clearance: NOT_RECORDED`, `supply_chain_integrity: NOT_RUN`,
@@ -43,7 +44,7 @@ A ladder was needed whose criteria are objective and whose thresholds are named.
 | Reviewing parties at wide review | **3**, each filing findings linked to a CR with a disposition | fewer than three cannot distinguish an oversight from a pattern, and a single approving reviewer is what §5 of the decision model already forbids for a merge |
 | Terminology | **100 % of terms used inside an obligation statement `Approved`** | a partial list is the current failure mode in disguise: today zero terms are approved, so the criterion is met by nobody and says so |
 | Target-reaching evidence | ≥1 catalog row per profile family with `evidence_basis: DEVICE_EXERCISED`, **or** an explicit declaration that none exists | a disjunction, because the honest alternative to hardware evidence is saying plainly that there is none; `DEVICE_EXERCISED` is legal at `schemas/binding-catalog.schema.json:63` and used zero times |
-| Empty dispositions | **0** rows | 396 empty dispositions today; a register whose rows have no disposition cannot gate anything |
+| Empty dispositions | **0** rows | 396 empty dispositions at `b3ee4be`, 397 at the tip this record lands on -- the extra one is `OAIF2-106`, whose disposition the owner has not issued; a register whose rows have no disposition cannot gate anything |
 | Gate at RC → Recommendation | no unresolved CR affecting the release, evaluated as a named list, empty | a boolean would hide which CR blocks; the list is the deliverable |
 
 Two further decisions are baked into the ladder:

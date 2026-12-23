@@ -58,7 +58,8 @@ These are refusals the artifacts already enforce, collected in one place so a no
   independent review. `independent_review` reads `NOT_RUN` and `release_authorization` reads `NOT_GRANTED` in
   `governance/release-gates.json`. A note repeats those states or says nothing about them.
 - **A completion percentage.** Nothing in this repository asserts one, and the register publishes
-  per-criterion counts instead. `governance/completion-register.json` has 476 rows, 475 of which read
+  per-criterion counts instead. `governance/completion-register.json` has 477 rows at this tip (476 at
+  `b3ee4be`), 476 of which read
   `NOT_RUN` for qualification and 0 of which reach `QUALIFIED`; a percentage computed from that would either
   read as total failure or hide the denominator. State the counts.
 - **That a binding is qualified, or a device exercised.** The register reserves `QUALIFIED` for

@@ -32,12 +32,12 @@ Measured at the baseline:
 
 | Fact | Value | Consequence for this register |
 | --- | --- | --- |
-| Completion-register rows | 476 | the whole evidence population |
+| Completion-register rows | 477 at this tip, 476 at `b3ee4be` | the whole evidence population |
 | `independently_verified` | **0** | nothing here has been checked by anyone outside the authoring act |
 | `hardware_qualified` | **0** | no physical qualification exists to point at |
 | `qualification_status` | `NOT_RUN` 475, `BLOCKED_EXTERNAL` 1, `QUALIFIED` 0 | a declared property is not an assessed one |
 | `verification_status` | `INDEPENDENTLY_VERIFIED` 0, `NOT_RUN` 192, `PARTIALLY_VERIFIED` 179, `SOFTWARE_VERIFIED` 105 | author-side only |
-| `documentation_matches_implementation` | `NOT_ASSESSED` for **476 of 476** | even the documentation-equality criterion is unassessed |
+| `documentation_matches_implementation` | `NOT_ASSESSED` for **every row** (477 of 477 at this tip) | even the documentation-equality criterion is unassessed |
 | TCK cases whose claim defers to an external level | **11 of 20** | `INDEPENDENT_IMPLEMENTATION_VERIFIED` 5, `PHYSICAL_HARDWARE_QUALIFIED` 3, `NATIVE_TARGET_INTEROPERABILITY_VERIFIED` 3 |
 | Binding catalog | 120 entries, all `qualification_state: NOT_ASSESSED_BY_REFERENCE_TOOL`, `evidence_basis` = `HOST_BINDING_ONLY` 70 / `NO_SLICE_RECORDED` 47 / `ABSENCE_REFUTED` 3, `DEVICE_EXERCISED` **0** | no mapping is qualified on a device |
 

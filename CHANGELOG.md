@@ -83,7 +83,8 @@ records were moved to the measured position rather than the assertion being kept
 
 - No fully qualified binding exists. All 120 entries in `bindings/catalog.json` remain in the
   qualification backlog; see `docs/known-limitations.md`.
-- No register row is qualification-complete. 475 of 476 read `NOT_RUN`, the remaining one reads
+- No register row is qualification-complete. 475 of 476 read `NOT_RUN` at `b3ee4be`, and 476 of 477 at
+  the tip this entry lands on, the remaining row reads
   `BLOCKED_EXTERNAL`, and `QUALIFIED` counts 0.
 - No normative admission, rights clearance, independent review or release authorization is recorded.
   `governance/release-gates.json` reads `normative_admission: NOT_APPROVED`,
@@ -99,7 +100,9 @@ Release was created for this version.** The tag exists as a fixed reference poin
 The 3.0.0 line carried the global binding program and the mission section numbering that the
 register vocabulary and the conformance kit still cite: `tck/kit.json` names its activity source as
 `governance/missions/oaif-3.0.0-global-sdv-mission.md section 18`, and
-`governance/completion-register.json` records 476 rows against that section 20 and 21 vocabulary.
+`governance/completion-register.json` records 476 rows at `b3ee4be` against that section 20 and 21
+vocabulary, and 477 at the tip this entry lands on: the extra row is the classification obligation
+`OAIF2-106`, added by `5759358` and first carried by a rebuilt register in this wave.
 `governance/design-freeze.md` records the 4.0.0 candidate as a clean-sheet review baseline and states
 that no legacy support is required; historical API migration and backwards compatibility with the
 earlier tree are out of scope (`specification/architecture.md:100`).

@@ -18,7 +18,8 @@ whole-repository version of that boundary is **not yet satisfied**.
 
 ## 1. Nothing in the completion register is qualification-complete
 
-`governance/completion-register.json` carries 476 rows. Their `qualification_status` values are:
+`governance/completion-register.json` carries 477 rows at this tip and carried 476 at `b3ee4be`; the
+row the wave added is `OAIF2-106`. Their `qualification_status` values are:
 
 | Value | Rows |
 | --- | --- |
@@ -35,7 +36,8 @@ has reached it. The one row that is not simply unrun is blocked on a party outsi
 ## 2. No register row's documentation criterion has been assessed
 
 The register's eleventh acceptance criterion is `documentation_matches_implementation`. It reads
-`NOT_ASSESSED` for **all 476 rows** — not `NOT_SATISFIED`, which would be a finding, and not
+`NOT_ASSESSED` for **every row** (477 at this tip, 476 at `b3ee4be`) — not `NOT_SATISFIED`, which
+would be a finding, and not
 `SATISFIED`, which would be a claim nobody has earned. The gap is unmeasured rather than measured and
 failed, which is the weaker position and the honest one.
 
@@ -56,12 +58,14 @@ and the register counts them at zero each.
 | `PHYSICAL_HARDWARE_QUALIFIED` | 0 |
 | `NATIVE_TARGET_INTEROPERABILITY_VERIFIED` | 0 |
 | `INDEPENDENT_IMPLEMENTATION_VERIFIED` | 0 |
-| `REFERENCE_IMPLEMENTATION_EXECUTED` | 105 |
+| `REFERENCE_IMPLEMENTATION_EXECUTED` | 106 |
 | `SEMANTICALLY_VALIDATED` | 73 |
 | `STRUCTURALLY_VALIDATED` | 0 |
 | `UNDECLARED` | 298 |
 
-298 of 476 rows declare no rung at all. A row with no rung is reported as `UNDECLARED` rather than
+298 of 477 rows declare no rung at all -- 298 of 476 at `b3ee4be`, unchanged, because the row this wave
+added cites the same reference-implementation rung as every other requirement row. A row with no rung
+is reported as `UNDECLARED` rather than
 dropped from the table, by design — `oaif/register.py:156-158` — so an absent claim stays visible
 instead of becoming an invisible denominator.
 

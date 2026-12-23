@@ -252,16 +252,16 @@ stale paragraph behind.
   179 rows -- see each row's own `acceptance_gate` field.
 - `implementation_exists`: 20 not satisfied, 0 not assessed
   20 rows -- see each row's own `acceptance_gate` field.
-- `integration_established`: 34 not satisfied, 0 not assessed
-  34 rows -- see each row's own `acceptance_gate` field.
+- `integration_established`: 35 not satisfied, 0 not assessed
+  35 rows -- see each row's own `acceptance_gate` field.
 - `normal_behavior_verified`: 33 not satisfied, 0 not assessed
   33 rows -- see each row's own `acceptance_gate` field.
-- `refusal_behavior_verified`: 22 not satisfied, 0 not assessed
-  22 rows -- see each row's own `acceptance_gate` field.
+- `refusal_behavior_verified`: 23 not satisfied, 0 not assessed
+  23 rows -- see each row's own `acceptance_gate` field.
 - `dependencies_and_rights_documented`: 193 not satisfied, 0 not assessed
   193 rows -- see each row's own `acceptance_gate` field.
-- `documentation_matches_implementation`: 0 not satisfied, 476 not assessed
-  476 rows -- see each row's own `acceptance_gate` field.
+- `documentation_matches_implementation`: 0 not satisfied, 477 not assessed
+  477 rows -- see each row's own `acceptance_gate` field.
 
 159 rows state no implementation yet, so the criteria about behaviour are not
 applicable to them and their gate reads as a work item rather than a pass.
@@ -277,7 +277,7 @@ assessed for every row, and no row is reported ready.
 | --- | --- |
 | STRUCTURALLY_VALIDATED | 0 |
 | SEMANTICALLY_VALIDATED | 73 |
-| REFERENCE_IMPLEMENTATION_EXECUTED | 105 |
+| REFERENCE_IMPLEMENTATION_EXECUTED | 106 |
 | INDEPENDENT_IMPLEMENTATION_VERIFIED | 0 |
 | NATIVE_TARGET_INTEROPERABILITY_VERIFIED | 0 |
 | PHYSICAL_HARDWARE_QUALIFIED | 0 |
