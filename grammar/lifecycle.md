@@ -143,8 +143,15 @@ measurement above rather than a hedge.
 - It does not claim any feature is deprecated. None is; no decision has been taken, and a date recorded
   here would be invented.
 - It does not claim the twelve-month window has ever been honoured or broken, because no deprecation has
-  ever occurred. `governance/adr/` holds zero ADRs at this baseline and
-  `specification/architecture.md:241` refuses to reconstruct historical decisions as invention -- the
+  ever occurred. `governance/adr/` holds five ADRs -- 0001 the normative-status taxonomy, 0002 the
+  authority resolution order, 0003 approver names against the no-human-reviewer rule, 0004 the
+  maturity-ladder thresholds, 0005 register derivation -- plus `derive-normative-status.py`, and
+  none of the five takes or refuses a deprecation, so no twelve-month window has been honoured or
+  broken on any record here. Re-measured 2026-12-23 with `git ls-files governance/adr/`: the
+  sentence this bullet carried until then said the directory "holds zero ADRs at this baseline",
+  which its own census refutes, and this policy's refusal to reconstruct deprecation history does
+  not depend on that refusal being empty. `specification/architecture.md:241` refuses to
+  reconstruct historical decisions as invention -- the
   same rule applied here forbids back-filling a deprecation history.
 - It does not claim the TCK or the 918 value cases constitute removal-eligible coverage. They do not
   cover the contracts (§6), and `conformance/README.md` is explicit that its 35 vectors "pin the

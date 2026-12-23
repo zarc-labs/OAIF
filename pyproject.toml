@@ -22,12 +22,19 @@
 # missing file. tests/test_packaging.py proves the declared set and the in-package data set agree,
 # so a future file placed inside the package without a declaration fails that gate.
 #
-# CI as of this revision (base 41c7443, 2026-12-20): the hosted jobs install their pinned
-# requirements files (verify.yml via `-r requirements-verification.txt`, which itself pulls
-# `-r requirements.txt`; publish.yml via `-r requirements.txt`) and run the checker from the
-# checkout. No workflow step at this commit builds or installs this project, so the installed
-# behaviour recorded above is not exercised by any build here. A later build step would supersede
-# this sentence and must re-verify it, not inherit it.
+# CI as re-measured at `5d003f6258cebd6694c7467496e52210965c7e99` on 2026-12-23: the hosted jobs
+# install their pinned requirements files (verify.yml via `-r requirements-verification.txt`, which
+# itself pulls `-r requirements.txt`; publish.yml via `-r requirements.txt`) and run the checker from
+# the checkout. This project IS built and installed by the consolidated verdict: the step "Build the
+# wheel and sdist at the checked-out revision" in `.github/workflows/verify.yml` runs the PEP 517 hooks
+# in a throwaway venv, `pip install`s each artifact into its own venv, and the step "Compare the built
+# archives" prints the reproducibility census. The installed behaviour recorded above is therefore
+# exercised by a build, and run 51235381820 is the hosted evidence that it passes: `OAIF packaging smoke
+# builds at commit 5d003f62...`, `OAIF built artifacts agree with the commit: 53 package modules
+# byte-identical to HEAD`, and both an `env-wheel` and an `env-sdist` smoke that refuse informatively.
+# The earlier sentence here read "No workflow step at this commit builds or installs this project",
+# written at base `41c7443` on 2026-12-20 and superseded by the packaging lane that landed after it. A
+# later change to either step supersedes this paragraph and must re-verify it, not inherit it.
 
 [build-system]
 # Pinned, not floored (audit item OAIF-QA-025: this row read `setuptools>=77`). A floor leaves the
@@ -50,8 +57,12 @@
 # does not: setuptools writes each sdist member's mtime from os.stat and carries no SOURCE_DATE_EPOCH
 # path at all. That step prints the census, and this comment deliberately does not restate it,
 # because every figure restated here has gone stale the moment a module joined the package -- the note
-# read 25 payloads, then 29, while the tree at 0d869fc builds 59 wheel members against 133 sdist
-# entries (measured 2026-12-21 with setuptools 84.2.1, one clean copy per build). Each build there
+# read 25 payloads, then 29. The census line this step prints is the authority, not this comment; the
+# values it reported at `5d003f6258cebd6694c7467496e52210965c7e99` (run 51235381820, 2026-12-23) are
+# `wheel members=59 ... sdist files=140`, where the sentence this replaces restated 59 wheel members
+# against 133 sdist entries as measured 2026-12-21 at `0d869fc` with setuptools 84.2.1 -- so the wheel
+# figure held across that range and the sdist figure did not, which is the drift this paragraph warns
+# about being caught by its own reproduction command rather than by an edit. Each build there
 # runs in its own interpreter: distutils caches directory creation per process, so a second in-process
 # build_wheel writes into the staging directory the first build removed, which the earlier note never
 # recorded. 84.2.1 behaves the same way as the pinned 84.1.0, so that is not a question of choosing a

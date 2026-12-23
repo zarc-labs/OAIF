@@ -291,7 +291,7 @@ here, and a wave-3 re-derivation must place them in the register under the same 
 
 ### 6.2 Integrator correction at wave-2 merge, 2026-12-22
 
-Measured on the merged integration tree, which now carries six lanes rather than this lane alone:
+Measured on the merged integration tree, which then carried six lanes rather than this lane alone; the census at the revision this review froze is §6.3:
 
 - `git ls-files | wc -l` returns **627**, not `560` and not the `574` stated at the end of §6.1. That
   figure was true of this lane's own commit only. The reproduction command in §6 therefore no longer
@@ -331,6 +331,37 @@ Measured on the merged integration tree, which now carries six lanes rather than
   revision as §6 already had to do for 560.
 
 No status in §6.1 is changed by this section, and no review, approval or ratification is recorded.
+
+### 6.3 Re-measurement at the 4.0.0 review close, 2026-12-23
+
+The §6.2 figures are the wave-2 merge tree and the 2026-12-23 correction above it. Re-measured at the
+revision this review froze (`git ls-files | wc -l`, `git show <rev>:governance/normative-status.json`):
+
+- tracked files → **630** (the §6.2 figure 627 and the §6.1 figure 574 are each true of their own tree);
+- register rows → **560**, unchanged, and `counts` reproduces it: informative 460 + normative 30 +
+  historical 24 + rationale 46 = 560, because the key set is frozen to `baseline_revision`
+  `b2e702d79866ad94709fb7c55e52c2c57d22b25c`;
+- tracked-and-unclassified → **75**: `governance` 45, `docs` 7, `grammar` 7, `tests` 7, root 4
+  (`.editorconfig`, `CHANGELOG.md`, `GOVERNANCE.md`, `VERSION`), `conformance` 4, `tools` 1. One joined
+  the population since §6.2: `tests/path_import_probe.py`, added with the collection-harness import
+  repair. So the finding stands as a census, not a count: `classify()` still has no rule for any of
+  these areas, and `grammar/` -- the authoritative grammar under §8 -- remains unclassified;
+- register rows naming paths that are no longer tracked → **5**: `collection-4.0.0/dialect4/test_behavior.py`,
+  `collection-4.0.0/dialect4/test_dialect4.py`, `collection-4.0.0/dialect4/test_engineering.py`,
+  `collection-4.0.0/test_authoring.py`, `collection-4.0.0/test_layout.py`. Owner decision F-6 moved
+  those five files to `tests/`, and the register was not re-derived, so each one now appears twice --
+  once as a ghost row naming an absent path and once as an unclassified tracked path. The 5 ghosts and
+  5 of the 7 unclassified `tests/` rows are the two halves of one move, not ten findings;
+- the coverage assertion §6.2 asks for is still declared and still unimplemented, in the register's own
+  words: `limitations[3]` reads "No automated check reads this register in wave 2 by design. The
+  intended assertion is recorded in the wave-2 report as CHECK_NOT_IMPLEMENTED", and
+  `governance/adr/0001-normative-status-taxonomy.md:58` records the same `CHECK_NOT_IMPLEMENTED` for
+  "every tracked path appears exactly once". Adding that gate at this revision would fail on the 75
+  paths above, and §6.2's stated reason for refusing to re-derive still holds: re-derivation needs the
+  out-of-tree `MIGRATION_LEDGER` input this repository does not carry, and each new classification rule
+  needs its own ADR. This section therefore records the measured gap and names the precondition.
+
+No status in §6.1 or §6.2 is changed by this section, and no review, approval or ratification is recorded.
 
 ## 7. Divergences from the migration ledger, declared
 

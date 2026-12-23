@@ -24,11 +24,11 @@ name: OAIF typed-boundary check
 #   ``tests/test_cli_surface.py::CliSurface.test_cli_ci_step_runs_the_frozen_inventory_check``
 #   pins ``verify.yml`` to exactly one job; a second job inside that file would break a deliberate
 #   assertion rather than a bug.
-# * A green run here qualifies nothing. It records that two modules type-checked under one named
-#   mypy version at one commit. It is not a release artifact, carries no approval, and no
+# * A green run here qualifies nothing. It records that the ten modules below type-checked under one
+#   named mypy version at one commit. It is not a release artifact, carries no approval, and no
 #   ``governance`` record may cite it as evidence of a settled verdict.
 # * It does not claim the repository is typed. The scope below is the whole claim: ten modules out of
-#   the twenty-three in ``oaif/``. The
+#   the fifty-three in ``oaif/``. The
 #   record step prints the definition census of every module in ``oaif/``, in scope and out, computed
 #   from the checkout it is running on, so the ratio this job governs is never a carried figure.
 #
@@ -64,8 +64,8 @@ name: OAIF typed-boundary check
 #   no annotation; they are admitted because a boundary that governs 58 real definitions and is enforced
 #   on none of them is a comment, not a gate.
 #
-# That is 139 definitions governed across ten modules, against 55 across the same five on this tree
-# (the header's earlier 54 and 27 were censused at ``4d8fd95`` and before); the
+# That is 161 definitions governed across ten modules, against 71 across the same five on this tree
+# (both are the AST census this job prints, re-measured at this commit; the 139 and 55 that sat here were carried from an ancestor and had drifted); the
 # record step prints the live total over
 # ``oaif/``, so the ratio is a measurement of the checkout rather than a figure copied forward. Nine
 # of the ten files carry no counted ``type: ignore``; ``oaif/qualification.py`` carried ten and ``oaif/value.py`` carried three, and

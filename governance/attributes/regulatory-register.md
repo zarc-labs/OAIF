@@ -138,7 +138,7 @@ No `OBTAINED_AT` token exists anywhere in this file.
 | GB 44495-2024, GB 44496-2024 (clause text, official English if any) | §2 GB rows | regional-compliance liaison |
 | ISO/SAE 21434:2021 (esp. the distributed-interface agreement recommendation) | §2, WP-14 §5.3 | cybersecurity-engineering liaison |
 | ISO 26262 parts, ISO 21448:2022, ISO 24089 | §2, WP-31, `sotif-mapping.md` | functional-safety liaison |
-| ITU-T Y.4225 recommendation text | §2 — currently no in-tree token at all | standards-body liaison |
+| ITU-T Y.4225 recommendation text | §2 — the framework is already a row above; the recommendation text itself is what is absent | standards-body liaison |
 | ASAM OpenDRIVE / OpenSCENARIO / OSI / OpenODD / OpenLABEL schemas | WP-25 carriers | simulation-standards liaison |
 
 One `SECONDARY_ONLY` note, recorded because it changes a date the directive asserted: non-primary web
