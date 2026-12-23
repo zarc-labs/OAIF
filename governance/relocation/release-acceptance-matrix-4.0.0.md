@@ -140,6 +140,62 @@ What changes is that the row cannot say "41 tags" and mean the estate. Pushing a
 refs, or minting a `4.0.0` tag, is an owner act; this register proposes neither, and 4.0.0 remains a
 declaration only.
 
+## Measured a fourth time, 2026-12-23, at the revision this register now sits on
+
+The previous block measured at `ff74a03`. The reconstruction has since been published: `main` and `pre-main`
+both carry `bfe25451c`, and this page is one of the files in that tree. Two things became true at that revision
+that were not true at `ff74a03`, and one statement in the block above is false of this tree; each is recorded
+here as a dated sibling rather than by rewriting the earlier rows.
+
+**What changed in kind:** `bfe25451c` is the second revision of this wave whose consolidated run reaches the test
+suite, and the first where the suite reaches a single failure. `Verify the frozen inventory through the CLI` —
+step 13 of `verify.yml`, which runs before the suite and whose exit 2 skips everything after it — reported
+`success` in run `51433849023`. Measured step by step across the three runs in this lineage: at `521eff86a`
+(`51420982135`) step 13 passed and the suite ran to `Ran 1056 tests in 194.316s`, `FAILED (failures=15)`; at the
+next content tip `d24d55585` (`51431577552`) step 13 itself failed — the review census had been renamed without
+regeneration over the relocation — and steps 14 through 17 were `skipped`, so that run carried no suite result at
+all; at `bfe25451c` step 13 passes again and the suite reports `Ran 1056 tests in 276.101s`, `FAILED (failures=1)`.
+The 15 failures at `521eff86a` are therefore 1 fewer only in count — 14 of them are closed, and the one that
+remains is named, and it is the owner-gated surface assertion, not a defect:
+
+```
+FAIL: test_published_surface_stays_inside_its_early_warning_margin (test_status.StatusRecordChecks…)
+AssertionError: 437 not less than or equal to 409 : the published surface is 437 files against the
+512 cap, past the 409 early-warning ceiling; a directory citation was added rather than a file one
+```
+
+so 1,055 of the 1,056 methods the tree defines pass at the published revision, and the one that does not is the
+subject of `governance/relocation/owner-decision-request-F-11-surface-budget.md`, which stays
+`AWAITING_OWNER_DECISION`. The pre-main twin `51433855638` concluded the same way. The wheel/sdist build,
+reproducibility and installed-scope steps remain `skipped` — they are `needs:`-gated on the suite step, so this
+verdict says nothing about artifact reproducibility, and no row above should be read as saying it does.
+
+**Figures re-measured at `bfe25451c`, with the command in the reproduction section:**
+
+| Quantity | at `ff74a03` | at `bfe25451c` | how read |
+|---|---|---|---|
+| tracked paths | 653 | **653** | `git ls-files \| wc -l` |
+| freeze-manifest file rows | 647 | **652** | `len(baseline-4.0.0.json["files"])` — tracked minus the manifest, which excludes itself |
+| manifest citation | — | `source_revision e199296`, run `51399055929`, 1048 tests, verdict revision `c2bd654`, `verdict_at_source_revision false`, `STRICT_ANCESTOR_OF_FROZEN_REVISION` | the re-pin moved `source_revision` only; the cited green verdict stays attached to the revision that actually ran it |
+| live review census | `review-census-484b15b.csv`, 645 rows, 380 rows naming a blob the tree no longer held | **`review-census-6da3690.csv`, 650 rows**, 0 rows disagreeing with `git ls-tree -r HEAD`, 2 commits of lag | the census is named for the content commit it measures; the regeneration is what step 13 now attests |
+| normative-status coverage | 649 rows, red against its own gate: 127 tracked paths with no row, 123 rows keying an untracked path | **653 rows, 0 missing, 0 stale, and all 653 still `review_status: NOT_RECORDED`** | the claim above is false of this tree; `derive-normative-status.py` was re-run, and the count moved while the consent did not |
+| completion register | 477 rows, 1,966 location tokens, 809,658 B | **477 rows**, `register-verify` passes (it is now inside the executed suite rather than run only by hand) | same command |
+| relocation register | 201 rows: EXTERNALIZE 73 / MIGRATE 102 / ARCHIVE 20 / PRESERVE 4 / CONSOLIDATE 2, none REMOVE, `NOT_RECORDED` on all 201 | **201 rows, same six totals** — but the tokens now name their authority: 102 read `MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)`, 21 `EXTERNALIZE (OWNER DECISION G-3 QUARANTINE ACCEPTED 2026-12-23)`, 1 `PRESERVE (OWNER DECISION G-3: SURVIVOR)`, and `NOT_RECORDED` on all 201 | `csv.DictReader` over `disposition` |
+| test methods defined | 1055 | **1056** — and 1,056 is what CI reports as executed, which it never had before | the anchored `def test_` census |
+| published surface | 437 files / 8,140,017 B | **437 files**, from the assertion quoted above. The byte limb was **not** re-measured at this revision: the file assertion is the one that fires first, and the byte figure carried in the F-11 ledger is `58c3cfc`'s | `tests/test_status.py:440` |
+| citation residue (A10) | 112 under the publisher's shape rule; 65 under D1's narrower scan | **191 under a third rule** — `PATHISH_RX.fullmatch` over inline spans in tracked markdown, which admits identity tokens such as `oaif/4.0.0` and `oaif.release-gates/4` that are not pointers at all | stated as a rule difference, not as growth. `citation_state` over the same corpus returns `file` 1,367, `directory` 41, `absent` 1,109, and `absent` is not residue: it is prose that is not path-shaped. None of the three figures is adjudicated, and this row still does not claim one is |
+| published tags / releases | 43 remote tags, 41 archive, 0 `v4.0.0`, 1 GitHub Release | **46 remote tags, 41 under `archive/` and 5 not, `refs/tags/v4\.0\.0` 0, exactly one GitHub Release (`v1.0.0`)** | `git ls-remote --tags origin`, peeled refs excluded, re-measured on the remote |
+| WP identifiers named | 31 | **31** | `grep -rohE "WP-[0-9]{2}" --include=*.md . \| sort -u \| wc -l` |
+
+**No row of the matrix above changes status.** A01 through A15 remain `PARTIAL`, and the reason is not that the
+engineering half is unfinished — it is that every remaining limb in that set is an act the directive reserves:
+the disposition and reviewer behind each census marker (A01), the relocation review behind `independent_review:
+NOT_RUN` with the approver role `VACANT` (A02), the four undetermined questions in F-4's text (A03, A04, A05),
+the out-of-tree runner and the dependency review for the quarantined lane (A06, A13), the published-surface
+budget (A15's owner list and the one failing test), `rights_clearance NOT_RECORDED` (A12), the release itself
+under `release_authorization: NOT_GRANTED` (A11), and A14's structural inability to cite its own commit. Per the
+directive, no percentage is stated anywhere in this file as a substitute for the table.
+
 ## Why A14 cannot be closed by sequencing
 
 An earlier draft of this register claimed the `--revision` flag on `oaif baseline-build` would let a wave push
