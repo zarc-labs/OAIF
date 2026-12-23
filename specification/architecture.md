@@ -123,10 +123,10 @@ The table and the nested-site list below are gated.
 
 | Layer | Name | Responsibility |
 |---|---|---|
-| L1 | Core semantics | Contract identity, types and interaction kinds, the closed outcome categories, bounded review values |
-| L2 | Representation and catalogue | Wire bindings, the review-value envelope, native model projections, the binding catalogue, the profile vocabulary, native pins, DDS type declarations |
-| L3 | Review and derivation | Artifact intake, the freeze baseline, the digest index, interop records, qualification intake, composition review, the published status record |
-| L4 | Entry point | The command line |
+| L1 | Core semantics (`foundation`) | Contract identity, types and interaction kinds, the closed outcome categories, bounded review values |
+| L2 | Representation and catalogue (`vocabulary-and-pins`) | Wire bindings, the review-value envelope, native model projections, the binding catalogue, the profile vocabulary, native pins, DDS type declarations |
+| L3 | Review and derivation (`catalog-and-composition-shapes`) | Artifact intake, the freeze baseline, the digest index, interop records, qualification intake, composition review, the published status record |
+| L4 | Model and value (`model-and-value`) | The freeze record, the composition review shape, the static SDK surface and the review-value domain; the command line is not here — `__main__` is assigned L9 |
 
 The layer assignment is a design decision recorded here; the edges are a measurement. The rule the assignment imposes is: **a module MAY import only from a module in its own layer or a lower-numbered one.** An edge that points upward is a design decision, not a refactor. It requires this layer table, the inventory and the acyclicity check to be changed together, and the gate refuses an inventory that contradicts the code without regard to whether the new edge looks reasonable.
 
@@ -239,3 +239,46 @@ This file is an architecture description in the sense of ISO/IEC/IEEE 42010:2022
 * **A new audience is a new path, not a new format.** Adding a viewpoint means adding a path to the surface manifest (`oaif/status_render.py:33`), not adding a tracked source or a normative document.
 * **Correspondence to the layer view.** The layers above are the same decomposition the module inventory measures: moving from what this package is made of to what a given audience needs to see crosses no unstated boundary.
 * **What is not modelled.** No decision register exists. The design decisions this file records were taken before the trace and gate machinery, and reconstructing a decision log for them would be invention, so the absence is stated rather than filled.
+
+## Layer table completion, 2026-12-23 (review finding RC-035)
+
+The table above defined L1-L4 while the module inventory assigns its `53` rows across nine layers -
+measured census at this revision: L1 3, L2 6, L3 5, L4 4, L5 5, L6 4, L7 21, L8 3, L9 2 - so `35`
+rows sat at layers no table row defined and no prose described them. The names and rosters below are
+not new design intent: they are the nine tuples and the nine identifiers the layer gate already
+declares at `tests/test_layer_contract.py:28` and `tests/test_layer_contract.py:53`, transcribed. What
+changed is that this document now states what that gate already enforces.
+
+| Layer | Identifier (`LAYER_NAMES`) | Modules assigned, measured from the inventory |
+|---|---|---|
+| L5 | architecture-and-wire | `architecture`, `digest_index`, `extensions`, `status_io`, `wire` |
+| L6 | models-and-ceremony | `models`, `native_ceremony`, `payload`, `status` |
+| L7 | native-protocols-and-aggregates | `artifacts`, `dds_types`, the 17 `native_*` protocol sub-modules, `qualification`, `register` |
+| L8 | interop-and-tck | `interop`, `native`, `tck` |
+| L9 | cli-and-vocabulary | `__main__`, `vocabulary` |
+
+**The numbering offset, stated once.** The gate's comments at `tests/test_layer_contract.py:28` are
+0-based (L0-L8); this document is 1-based (L1-L9). L0 there is L1 here, and L8 there is L9 here. The
+rosters are identical in order - that identity is what the gate recomputes from the module-scope
+graph, so the transcription is checkable rather than plausible.
+
+**The L4 caption was wrong, not merely incomplete.** The row read "Entry point | The command line".
+The inventory's L4 rows are `baseline`, `composition`, `sdk_static` and `value`; the module that *is*
+the command line, `__main__`, is assigned L9. The caption was corrected in place rather than the
+layers renumbered, because the assignment is the measurement and the caption was the outlier. Each of
+the four original rows now also carries its `LAYER_NAMES` identifier inline, so the document and the
+gate use one vocabulary rather than two.
+
+**What this section does not do.** It adds no edge, changes no module's assignment, admits no
+qualification and records no reviewer, approver or sign-off. The rule above the inventory is
+unchanged - a module may import only from its own layer or a lower-numbered one - and an upward edge
+remains a design decision that requires the table, the inventory and the acyclicity check to move
+together.
+
+**The check added with this section.** `test_layer_table_defines_every_layer_the_inventory_uses` in
+`tests/test_architecture_inventory.py` reads every layer-definition row in this file, wherever it
+sits, and refuses four things: an inventory that assigns a module to a layer no row defines, a row
+for a layer no module uses, numbering that is not contiguous from L1, and a row count that no longer
+matches the nine identifiers in `tests/test_layer_contract.py:53`. Its falsification witness is an
+inventory row renumbered to an undefined layer. Before it the gap was reproducible only by reading
+the document; the method is a new gate, so the suite census moves by one.

@@ -529,6 +529,43 @@ class ArchitectureInventory(unittest.TestCase):
         self.assertIsNotNone(CLAUSE_CLAIM.search("see ISO 26262-6:2011 clause 6.4.4"),
                              "the clause reader does not see a clause citation, so it forbids nothing")
 
+    def test_layer_table_defines_every_layer_the_inventory_uses(self):
+        """Every layer the inventory assigns has a table row, and the table has no dead rows.
+
+        The row count is measured, not asserted as a literal, and the layer names are the ones the
+        layer contract declares in ``tests/test_layer_contract.py``, so this document cannot quietly
+        invent a ninth layer or drop one a reader would need to find.
+        """
+        layer_row = re.compile(r"^\| (L[0-9]+) \|", re.M)
+        defined = set(layer_row.findall(self.text))
+        used = {f"L{layer}" for _, (layer, _) in read_inventory(self.text).items()}
+        self.assertTrue(defined, "no layer-definition row was parsed, so this check is vacuous")
+        self.assertTrue(used, "the module inventory assigns no layers")
+        undefined = sorted(used - defined, key=lambda name: int(name[1:]))
+        self.assertEqual(undefined, [],
+                         "the inventory assigns modules to a layer no table row defines")
+        unused = sorted(defined - used, key=lambda name: int(name[1:]))
+        self.assertEqual(unused, [], "the layer table defines a layer no module is assigned to")
+        numbers = sorted(int(name[1:]) for name in defined)
+        self.assertEqual(numbers, list(range(1, len(numbers) + 1)),
+                         "the layer table is not contiguous from L1")
+        contract = (ROOT / "tests" / "test_layer_contract.py").read_text(encoding="utf-8")
+        block = contract.split("LAYER_NAMES", 1)[1].split(")", 1)[0]
+        names = re.findall(r'"([a-z0-9-]+)"', block)
+        self.assertEqual(len(names), len(defined),
+                         "the layer table's row count no longer matches the layer contract's names")
+        for name in names:
+            self.assertIn(name, self.text,
+                          f"the layer contract calls a layer {name!r} and this document never says so")
+        self.assertNotIn("no-such-layer-name", self.text,
+                         "the name check is satisfied by anything, so it proves nothing")
+        doctored = self.text.replace("| `interop` | L8 |", "| `interop` | L11 |")
+        self.assertNotEqual(doctored, self.text, "the tampered inventory row was not applied")
+        tampered = {f"L{layer}" for _, (layer, _) in read_inventory(doctored).items()}
+        self.assertIn("L11", tampered, "the inventory reader does not see a renumbered row")
+        self.assertEqual(sorted(tampered - defined, key=lambda name: int(name[1:])), ["L11"],
+                         "an inventory at an undefined layer passes the table, so it forbids nothing")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -121,10 +121,10 @@ Three consequences OAIF must honour:
    of 1,011 methods on this branch, ZARC's pin records 87 tests in one upstream run and 83 in
    another, and Studio's own suite is a Node pipeline. A cross-repository count that mixes these is
    wrong regardless of direction. Re-measured 2026-12-23: the pair above is the `b2e702d` snapshot,
-   not a present ratio. The tree now defines 1,008 `def test_` methods across 75 `tests/test_*.py`
-   modules, and the newest settled consolidated verdict (run 51235381820 at
-   `5d003f6258cebd6694c7467496e52210965c7e99`) reports `Ran 1006 tests in 218.659s` then `OK` -- 1,006
-   because the two gates added since that revision are not in its checkout. So the ratio the F-6
+   not a present ratio. The tree now defines 1,009 `def test_` methods across 75 `tests/test_*.py`
+   modules, and the newest settled consolidated verdict (run 51241348220 at
+   `7f3c9ff6eaf08198f46935c2b05c7613f5269b58`) reports `Ran 1008 tests in 271.404s` then `OK` -- 1,008
+   because the layer-table gate added since that revision is not in its checkout. So the ratio the F-6
    decision expected (949 of 1,011) never held: the fold landed and the verdict runs every method the
    tree defines at the revision it settles. The rule this item states is untouched by that -- it
    never depended on the numbers being current, only on the three inventories being unlike.
