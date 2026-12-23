@@ -159,7 +159,7 @@ The citation now names run 51226593095, which is the verdict that settled last o
 its one job `158229405416` reports `Ran 1006 tests in 190.890s` then `FAILED (failures=1)`, the single refusal
 being the present-tense-citation assertion at tests/test_spec_claims.py:867, which the rewrite of `67fba9e` left
 with no sentence for the gate to hold the record to. It is the same 1006-method population as the green ancestor,
-because nothing under `tests/` moved between them: the defect is a ledger sentence, and the commit re-pinning here
+because nothing under the tests tree moved between them: the defect is a ledger sentence, and the commit re-pinning here
 repairs exactly that sentence. `governance/verification.md` carries all three rows,
 `test_fi_cited_verdict_is_one_ledger_row_in_the_pinned_lineage` is what keeps the citation, that ledger and this
 table from disagreeing, and `verdict_revision_relation` stays `STRICT_ANCESTOR_OF_FROZEN_REVISION` because this
