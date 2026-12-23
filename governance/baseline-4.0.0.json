@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "618338d4fdb2cef210d0c8b7d101967c09627b1e",
+  "source_revision": "c5d5f8b1217aa2612935bb71302c16546e8adce2",
   "last_settled_verdict_run": 51324842402,
   "last_settled_verdict_tests": 1048,
   "last_settled_verdict_revision": "3ad02586d0d127b2b7e91409037bda42ce0dcc2e",
@@ -1554,7 +1554,7 @@
     },
     {
       "path": "governance/relocation/review-census-484b15b.csv",
-      "sha256": "0a05b40a73a15178ddd9fdf1ca43ac874f1e1bebd94bf63e2fd4e300a871cb79",
+      "sha256": "cd320f79ab66af28fdbc2b4d86688784b3d5139aab427d1cc7fc2dde28d3043e",
       "size": 78300
     },
     {
@@ -3214,8 +3214,8 @@
     },
     {
       "path": "tests/test_value_bounds.py",
-      "sha256": "36d83bdec921638a9c9e3f58be8c9f85ebfa6ea251f204435e3936efb297b32e",
-      "size": 53345
+      "sha256": "9e30d95dcb43dad95b24c6c9e02861370cb3e6a52db30cc48f203b9cf9648bbd",
+      "size": 54447
     },
     {
       "path": "tests/test_version_authority.py",
