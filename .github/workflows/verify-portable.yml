@@ -218,6 +218,7 @@ jobs:
             test_engineering \
             test_evidence_classes \
             test_evidence_retention \
+            test_extension_generator \
             test_extensions \
             test_freeze_integrity \
             test_function_length \
@@ -244,6 +245,7 @@ jobs:
             test_spec_claims \
             test_status \
             test_tck \
+            test_temp_hygiene \
             test_traceability \
             test_value \
             test_value_bounds \

@@ -12,6 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
+from oaif import __version__ as RELEASE_VERSION  # noqa: E402
 from oaif import extensions as X  # noqa: E402
 from oaif.contract import ROOT as _R, canonical, data_path, digest, load  # noqa: E402
 
@@ -85,13 +86,15 @@ def criteria_pin():
 
     ``artifact_pin`` runs every path through ``extension_artifact``, which refuses a first segment that is
     not ``extensions``; the criteria document is the specification itself (``X.CRITERIA_PATH``), so its
-    identity is measured through the same byte-identity reader ``criteria_identity`` re-checks with, under
-    the version this build declares, which is what ``verify_all`` holds the pin to.
+    identity is measured through the same byte-identity reader ``criteria_identity`` re-checks with. Its
+    version is the release category (``oaif.__version__``), not the grammar category: the field names which
+    candidate's specification these bytes are, and a patch release republishes the criteria document while
+    the grammar identity stays where it was.
     """
     rel = X.CRITERIA_PATH
     measured = X.file_identity(_R / rel, X.MAX_ARTIFACT_BYTES, f"extensions: {rel}")
     return {"path": rel, "sha256": measured["sha256"], "size": measured["size"],
-            "uri": X.ARTIFACT_URI_PREFIX + rel, "version": X.__version__, "media_type": "text/markdown"}
+            "uri": X.ARTIFACT_URI_PREFIX + rel, "version": RELEASE_VERSION, "media_type": "text/markdown"}
 
 
 def rules(pairs):
@@ -428,10 +431,9 @@ records[DELEGATE] = record(
                   "The register's refusal census for this row is re-derived on every suite run.")],
     probe_of(DELEGATE_VECTORS))
 
+# Populated by main(), and read by build_register() to assemble the rows: a record's measured digests
+# are what its register entry cites, so the register cannot be built before the records are written.
 written = {}
-for key, document in records.items():
-    rel = f"extensions/records/{key}.json"
-    written[key] = (rel, write(ROOT / rel, document))
 
 # The rejected row's declared refusal list must equal exactly what diagnose derives, so the register is
 # assembled, then verified, then the record patched and rewritten if the two disagree.
@@ -537,19 +539,30 @@ def declines():
     ]
 
 
-write(ROOT / "extensions/register.json", build_register())
-document = X.load_register()
-derived = {row["id"]: X.diagnose(document, row["id"], row["version"]) for row in document["extensions"]
-           if row["state"] == "REJECTED"}
-print("derived refusals:", derived)
-for key, codes in derived.items():
-    path = ROOT / f"extensions/records/{key}.json"
-    body = load(path)
-    if body["admission"]["refusals"] != list(codes):
-        body["admission"]["refusals"] = list(codes)
-        written[key] = (f"extensions/records/{key}.json", write(path, body))
-        write(ROOT / f"extensions/records/{key}.json", build_register())
-        print("re-patched", key)
-report = X.verify_all()
-print(json.dumps(report["extensions"], indent=1, sort_keys=True)[:1500])
-print("criteria:", report["criteria"])
+def main():
+    for key, doc in records.items():
+        rel = f"extensions/records/{key}.json"
+        written[key] = (rel, write(ROOT / rel, doc))
+
+    write(ROOT / "extensions/register.json", build_register())
+    register = X.load_register()
+    derived = {row["id"]: X.diagnose(register, row["id"], row["version"])
+               for row in register["extensions"] if row["state"] == "REJECTED"}
+    print("derived refusals:", derived)
+    for key, codes in derived.items():
+        path = ROOT / f"extensions/records/{key}.json"
+        body = load(path)
+        if body["admission"]["refusals"] != list(codes):
+            body["admission"]["refusals"] = list(codes)
+            written[key] = (f"extensions/records/{key}.json", write(path, body))
+            # The register row carries the record's measured digests, so patching a record invalidates
+            # its own row. The register is what gets re-published here; the record was just written.
+            write(ROOT / "extensions/register.json", build_register())
+            print("re-patched", key)
+    report = X.verify_all()
+    print(json.dumps(report["extensions"], indent=1, sort_keys=True)[:1500])
+    print("criteria:", report["criteria"])
+
+
+if __name__ == "__main__":
+    main()

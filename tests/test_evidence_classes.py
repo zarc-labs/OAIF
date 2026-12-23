@@ -114,6 +114,11 @@ RECORDED_STATIC_MODULES = {
     "test_layer_contract.py":
         "the subject is the import graph, read as syntax trees; executing an import would not "
         "show whether the declared layering holds.",
+    "test_temp_hygiene.py":
+        "the subject is the shipped package's own syntax trees: each module is parsed to locate a "
+        "scratch-creating call and the enclosing scope is re-parsed for the cleanup it references. "
+        "Running the call would leak the directory being measured, so the pairing is asserted from "
+        "the tree. The module imports no oaif name, runs no subprocess and invokes no checker CLI.",
     "test_traceability.py":
         "the subject is the obligation table and section 7 of core.md; the gate reads documents.",
 }
