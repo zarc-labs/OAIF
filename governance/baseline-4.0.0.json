@@ -1,10 +1,10 @@
 {
   "format": "oaif.baseline/4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "0b135da26210aebea0531550ce8154fee052bb42",
-  "last_settled_verdict_run": 51241348220,
-  "last_settled_verdict_tests": 1008,
-  "last_settled_verdict_revision": "7f3c9ff6eaf08198f46935c2b05c7613f5269b58",
+  "source_revision": "700c67f427809525cc4bff8c03d1593734ee2445",
+  "last_settled_verdict_run": 51248400925,
+  "last_settled_verdict_tests": 1011,
+  "last_settled_verdict_revision": "715fecd7b91b66d9e73139e5bd62141bd384f53c",
   "verdict_at_source_revision": false,
   "verdict_revision_relation": "STRICT_ANCESTOR_OF_FROZEN_REVISION",
   "counts": {
@@ -719,8 +719,8 @@
     },
     {
       "path": "conformance/statement-map.md",
-      "sha256": "73634421fdde8da746639e30e8b993f08edb9a781aec3f7904ff12acbfed9766",
-      "size": 23497
+      "sha256": "5c43595619f070a6b30138d4f617caa863b271d1eab43f8310a69df9e198ebc7",
+      "size": 23631
     },
     {
       "path": "conformance/vectors/OAIF-CAN-001.json",
@@ -904,17 +904,17 @@
     },
     {
       "path": "docs/glossary.md",
-      "sha256": "c0aede0e05a530b65d0e4b22f705b7071279fa4a7fa2803ec17f32d57c5ae327",
-      "size": 22246
+      "sha256": "14ef7a6beeb3c75c81ce1c00fd112a575734ec07c77dde4807501a2497088cd6",
+      "size": 22356
     },
     {
       "path": "docs/known-limitations.md",
-      "sha256": "1bc352a153c0c170be8ee4f39636851375b4db455a10f7b6a203e40629f73697",
-      "size": 23103
+      "sha256": "6f0cbde60076ca98d7c24b0772ffe5b725e318f22d5be5ad51c96f0f83ee2c80",
+      "size": 23442
     },
     {
       "path": "docs/mapping-guide.md",
-      "sha256": "afd6091c14ce7840d27bf6630ae06b4f2733db8f41232bf93e11635ea2a669f4",
+      "sha256": "2cf89de83c00d0d3d8e95c73fe706a0b8672da1a43f78165197e971b4602a76e",
       "size": 12463
     },
     {
@@ -1379,8 +1379,8 @@
     },
     {
       "path": "governance/evidence-retention.md",
-      "sha256": "fef71eff55a28b4396a42627e8836a7b0dc5e3a2b79058136874fbcffaf66505",
-      "size": 22660
+      "sha256": "90316f287b5d9abae2431efe060c3cbb3067dbcbf3049ecbab04977cb24d192a",
+      "size": 24119
     },
     {
       "path": "governance/external-qualification-plan.md",
@@ -1489,8 +1489,8 @@
     },
     {
       "path": "governance/relocation/destination-decision.md",
-      "sha256": "eab143df90ccc6695845d815836ef9ac69e21af41cf2bc1badcfd41d50fb7c8f",
-      "size": 13054
+      "sha256": "55289e6d694ba24ff186fbd5348c7c176acfaa19e273a3c4c887168d4763dcb6",
+      "size": 13243
     },
     {
       "path": "governance/relocation/release-artifacts.md",
@@ -1499,8 +1499,8 @@
     },
     {
       "path": "governance/relocation/release-readiness-scaffold.md",
-      "sha256": "703364fccf8ece84550f97030073d361146a0d16939c91cc7e1447afb5b7790a",
-      "size": 8533
+      "sha256": "fc081c8977b12881dc9371a16bf909bbde3e729abf8e796fce15ed961eb0762c",
+      "size": 8748
     },
     {
       "path": "governance/relocation/relocation-plan.md",
@@ -1519,23 +1519,23 @@
     },
     {
       "path": "governance/tool-qualification.md",
-      "sha256": "5c98bc48c959d9811c7b3bacccbff6b7f76a0b77acd08b80cdf111a9377a6038",
-      "size": 12548
+      "sha256": "97ffd280d99c2e43fa6e86a7ced12d57c0e37287892a4ade7c2c4b212506ef8a",
+      "size": 12977
     },
     {
       "path": "governance/verification.md",
-      "sha256": "68d58cacda64010d479bd7e4b42313c82d4fc086d226175801c148a2d4584730",
-      "size": 181494
+      "sha256": "adab344540f2107ffa2b73049c6e557c9783840556dd3b4569f1846d29f4af1e",
+      "size": 183495
     },
     {
       "path": "grammar/DECISION.md",
-      "sha256": "3834c3090e89a7d8f6adc091c3e1b2b6f4e7d89e2bb8060101b61f7c5960caf2",
-      "size": 20623
+      "sha256": "8786173d1836a10d03dc386b18a9581d23183268024beecf4e2ebf381e44462f",
+      "size": 21329
     },
     {
       "path": "grammar/capability-matrix.md",
-      "sha256": "455436264f2d227306c1f28037c22396d4f3677b3f3f377e7213b5d84c7f9bed",
-      "size": 25819
+      "sha256": "d8bb44104b8cc7e8d141e7f27d99e7f65303c22be6e57751c9fb38c61dd8355e",
+      "size": 26207
     },
     {
       "path": "grammar/contract-manifest.schema.json",
