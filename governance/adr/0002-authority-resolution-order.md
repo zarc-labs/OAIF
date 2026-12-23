@@ -99,7 +99,7 @@ The last bullet above is superseded in its mechanism, and its first half now has
   `..._register_suspends` when owner decision G-1 of 2026-12-23 closed the fork, and
   `test_the_two_identity_claimants_admit_no_common_record` -- cited from the existing `OAIF2-076` row. The
   census walks every tracked `.json` for a `const` whose value matches `oaif/<semver>` at any depth, so a
-  claimant under collection-4.0.0/ is inside its scope rather than outside it, and the third method ties
+  claimant under collection/ is inside its scope rather than outside it, and the third method ties
   the census to the register in both directions: a claim that no row suspends fails, and a suspension with no
   claim behind it fails.
 * **"non-equal `required` sets" was the wrong discriminator.** Measured at the two claimants, the required
