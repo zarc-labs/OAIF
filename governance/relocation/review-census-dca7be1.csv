@@ -22,7 +22,7 @@ CHANGELOG.md,901730e2eca9e888dde93a490ca1d200ddcc6a26,15489,227,text,UTF-8 line 
 CODEOWNERS,129c6bb1d0281e927cccbf682144041773f205d3,107,2,text,UTF-8 line scan,0,0
 CODE_OF_CONDUCT.md,944a88fc0f489ca4552e15b9bde05e5a0e58566b,7246,115,text,UTF-8 line scan,0,0
 CONTRIBUTING.md,495575ab358ded42765c6201bcd05f104deddc98,8971,87,text,UTF-8 line scan,0,0
-GOVERNANCE.md,60712e225cf2158aee40583d5aba328f4b342be7,13739,224,text,UTF-8 line scan,0,0
+GOVERNANCE.md,6eb5624db58d09b5781357dd5e637f781372da22,14613,234,text,UTF-8 line scan,0,0
 LICENSE,349cd42133645709a52eade61afa34f82dbee9b8,11349,201,text,UTF-8 line scan,0,0
 NOTICE,8212d02b2d1d9307a7374ff4c614a7b5fab59578,3870,46,text,UTF-8 line scan,0,0
 README.md,5c867c550000bef0cde5ba1eb0b80bcada11371a,10357,143,text,UTF-8 line scan,0,0
@@ -303,7 +303,7 @@ governance/relocation/normative-status-ledger-seed.csv,6ec5805a31094833f5ebdcad7
 governance/relocation/owner-decision-request-F-11-surface-budget.md,209b19c9733ac4a9b80e9aebaada7f9d491dc3c3,7345,108,text,UTF-8 line scan,0,0
 governance/relocation/owner-decision-request-F-4-implementation.md,5d0c32b5f28089eae6dfe125505f1fec9c7d64a1,11005,150,text,UTF-8 line scan,0,0
 governance/relocation/published-surface-budget-2026-12-23.md,555167847e0c19f2bd9e19515d9c514e3e0c8a70,18712,153,text,UTF-8 line scan,0,0
-governance/relocation/release-acceptance-matrix-4.0.0.md,324a3d441daf68f20d7e4b51cf44bfa399c514e1,44280,276,text,UTF-8 line scan,0,0
+governance/relocation/release-acceptance-matrix-4.0.0.md,f1de1cc20447f93dbda24bf2dd4e6a7eee379de3,44280,276,text,UTF-8 line scan,0,0
 governance/relocation/release-artifacts.md,590c0e418f639eb3e04fc93c3b80b1ae0b168dd3,14856,173,text,UTF-8 line scan,0,0
 governance/relocation/release-readiness-scaffold.md,69426f73f79f5b5610a9eb53247c12a63ff19aaa,10372,114,text,UTF-8 line scan,0,0
 governance/relocation/relocation-plan.md,31032bb52b4239d279adaed010f2f9b460d25cad,26288,326,text,UTF-8 line scan,0,0
