@@ -151,7 +151,7 @@ That is a property of the frozen candidate, not of these twelve issues.
 - **`#412` PARTIAL - one limb cannot be implemented as written.** Landed: the dangling
   `BUILD-EVIDENCE` citation was dropped (`a5c0a4c`), absence is now stated by the emitter
   (`oaif/sdk.py:675-680` -> "no build evidence is committed for this tree" in all 13
-  `sdk/*/manifest.json`), and `tests/test_sdk.py:142 test_no_tree_states_a_build_fact` forbids any
+  `sdk/*/manifest.json`), and `tests/test_sdk.py:169 test_no_tree_states_a_build_fact` forbids any
   tree asserting a build fact. The issue's second limb asks for a **committed per-toolchain build
   evidence artifact**, which is exactly what that landed gate refuses; `.github/workflows/verify-sdk-compile.yml:34`
   compiles 3 of 13 trees and its green run exists only as ledger prose. Implementing the limb as

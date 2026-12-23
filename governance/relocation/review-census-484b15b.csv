@@ -358,7 +358,7 @@ oaif/payload.py,559fd0237af98575ac35e217c98e266ea34aaaf9,2689,57,text,UTF-8 line
 oaif/profile_registry.py,30825b11762af6902b441a356b37e5451425e36d,15518,189,text,UTF-8 line scan; Python AST,0,0
 oaif/qualification.py,337687ac96a26ca3272f0678bac407c9a788b499,34804,689,text,UTF-8 line scan; Python AST,0,0
 oaif/register.py,3cf4ab510ed29420913270d1df42218eed01404b,105744,1822,text,UTF-8 line scan; Python AST,0,0
-oaif/sdk.py,98ec43bae14f1d6cfbb5d2e1f7b5340d8ab7f802,66845,1108,text,UTF-8 line scan; Python AST,0,0
+oaif/sdk.py,d9d7bfe6996f0a5fd2e256dc93f6a4cd55c4de62,68556,1135,text,UTF-8 line scan; Python AST,0,0
 oaif/sdk_emitters.py,801de7edc2501e694abd9e83d1efc01aee8e99e9,39984,668,text,UTF-8 line scan; Python AST,0,0
 oaif/sdk_static.py,0a7b6a2dae5f3a9e2f0361c00e9a50c5b47f8769,28055,434,text,UTF-8 line scan; Python AST,0,0
 oaif/semantics.py,89aa1538379e948ac4a4dced1cb49c24cedb7ff0,47370,913,text,UTF-8 line scan; Python AST,0,0
@@ -396,7 +396,7 @@ research/normative-admission-readiness-2026-12-21.md,53cddf21b2120915156d4af6ad1
 research/oem-interface-evaluation-2026-12-20/build_oem_interface_evaluation.py,c7f5c106d5aa5acb23674e07c53a1d278f5aed71,102189,1500,text,UTF-8 line scan; Python AST,0,0
 research/oem-interface-evaluation-2026-12-20/oem-interface-evaluation.json,e9d61d0410eb5ed82789d29c6cb0109e8fdc7297,342150,6645,text,UTF-8 line scan; JSON parse,0,0
 research/opc-ua-fx-tracking-2026-12-21.md,430ca3b9b2fcae0ecbe94be93373a687ad2bb348,8056,121,text,UTF-8 line scan,0,0
-research/open-issue-gap-assessment-2026-12-23.md,18bb25cc612ff77bc26f491ee054033e8137adf4,15687,190,text,UTF-8 line scan,0,0
+research/open-issue-gap-assessment-2026-12-23.md,7d542b0523e088522637bd4b8714ea5ffb7584d8,15687,190,text,UTF-8 line scan,0,0
 research/otx-sovd-slice-plan-2026-12-21.md,cdaff1db5b2b3a2e074903c8d37b53ebfe0e6e66,5844,96,text,UTF-8 line scan,0,0
 research/planned-row-binding-scope-drafts-2026-12-21.md,6e382ed06e41897653606c0a6e52acb20de86f67,24182,313,text,UTF-8 line scan,0,0
 research/qualification-campaign-plan-2026-12-21.md,a8be742bf5a440b957fcece98a06706d33928936,13568,180,text,UTF-8 line scan,0,0
@@ -629,7 +629,7 @@ tests/test_release_gates.py,be0fcde399f27dab2354e22cab7c7142f38ab35e,15355,269,t
 tests/test_research_coverage_register.py,2196e2b1ea5295224cc7cee2ce14f81b840f76b2,17476,304,text,UTF-8 line scan; Python AST,0,0
 tests/test_review_census.py,5cca6d47ed551c832a0ef1c576cb079696a5f116,21747,382,text,UTF-8 line scan; Python AST,0,0
 tests/test_schema_resolution.py,e23b375ca0fb7913fe23050693a10344482074f5,32830,572,text,UTF-8 line scan; Python AST,0,0
-tests/test_sdk.py,6c5c7b653bb709fa913065a6279dd391bafcc856,28348,499,text,UTF-8 line scan; Python AST,0,0
+tests/test_sdk.py,f4d6b24a58fffdcd6c63423e8f697de0ad52ee25,30849,535,text,UTF-8 line scan; Python AST,0,0
 tests/test_semantics.py,ba4465cf8064c3b7eb49df2b59cc93349629c2a6,29145,517,text,UTF-8 line scan; Python AST,0,0
 tests/test_spec_claims.py,a50d76ae2919eb1ba5402addd95caab12629b31b,55548,914,text,UTF-8 line scan; Python AST,0,0
 tests/test_status.py,9c122751079605217851eb3df3a722013547a863,73190,1156,text,UTF-8 line scan; Python AST,0,0
