@@ -27,20 +27,20 @@ Optional `unique` on a list refuses repeated canonical element representations. 
 
 `engineering-document-mapping.json` is the complete field-level mapping: 297 field paths across the 12 source schemas, each recording its source constraint, a syntax disposition, a bound disposition and an explicit `agreed_bound`. Array elements are recorded as their own field paths, so an element constraint such as `design:/designs[]/interface_ids[]` carries its pattern separately from the `uniqueItems` array that contains it. 51 text fields and 29 list fields are unbounded in the source and 127 fields carry no constraint at all. Of the 25 measured `uniqueItems` collections only 3 have a pattern-constrained element (`interface_ids`, `derived_from`, `depends_on`); the other 22 place no pattern on their elements. That includes 11 of the 12 collections whose field name ends in `_ids`, so the suffix is a naming convention in this source and not a constraint — imposing identifier syntax on those 11 would be an undeclared narrowing, and is not done. **No agreed upper bound is invented** — every one is recorded as `OPEN` for an owner or standards decision.
 
-Regenerate the two measured artifacts with `python collection-4.0.0/generate_engineering.py --zarc-root <ZARC checkout> --studio-root <Studio checkout>`, and add `--check` to detect drift. That lane is not portable: it needs the source schemas, which live outside this repository. The committed artifacts are therefore the deliverable, their recording is pinned by blob SHA, and `tests/test_layout.py` and `tests/test_engineering.py` re-derive the census from those artifacts rather than re-measuring the sources.
+Regenerate the two measured artifacts with `python collection/generate_engineering.py --zarc-root <ZARC checkout> --studio-root <Studio checkout>`, and add `--check` to detect drift. That lane is not portable: it needs the source schemas, which live outside this repository. The committed artifacts are therefore the deliverable, their recording is pinned by blob SHA, and `tests/test_layout.py` and `tests/test_engineering.py` re-derive the census from those artifacts rather than re-measuring the sources.
 
 ## Commands
 
-The independent collection checks run from the repository root with `python collection-4.0.0/run_checks.py --portable` and require no legacy validator. They already require the existing JSON Schema dependency, Node and Rust; the engineering ECMAScript mirror gate introduces no new dependency. The full candidate checks also retain legacy source regression checks and require the separately pinned reference checkout (`--oaif-root`). The commands below target this dialect directly. The format identifier is `oaif/4.0.0`; contract revisions are separate metadata and must not be used to select the parser.
+The independent collection checks run from the repository root with `python collection/run_checks.py --portable` and require no legacy validator. They already require the existing JSON Schema dependency, Node and Rust; the engineering ECMAScript mirror gate introduces no new dependency. The full candidate checks also retain legacy source regression checks and require the separately pinned reference checkout (`--oaif-root`). The commands below target this dialect directly. The format identifier is `oaif/4.0.0`; contract revisions are separate metadata and must not be used to select the parser.
 
 ```sh
-python collection-4.0.0/dialect4/cli.py --version
-python collection-4.0.0/dialect4/cli.py project collection-4.0.0/contracts/vehicle_domain_01.json
-python collection-4.0.0/dialect4/cli.py validate collection-4.0.0/dialect4/study-contract.json
-python collection-4.0.0/dialect4/cli.py python-sdk collection-4.0.0/dialect4/study-contract.json
-python collection-4.0.0/dialect4/cli.py javascript-sdk collection-4.0.0/dialect4/study-contract.json
-python collection-4.0.0/dialect4/cli.py rust-sdk collection-4.0.0/dialect4/study-contract.json
-python collection-4.0.0/dialect4/cli.py conformance collection-4.0.0/dialect4/study-contract.json
+python collection/dialect4/cli.py --version
+python collection/dialect4/cli.py project collection/contracts/vehicle_domain_01.json
+python collection/dialect4/cli.py validate collection/dialect4/study-contract.json
+python collection/dialect4/cli.py python-sdk collection/dialect4/study-contract.json
+python collection/dialect4/cli.py javascript-sdk collection/dialect4/study-contract.json
+python collection/dialect4/cli.py rust-sdk collection/dialect4/study-contract.json
+python collection/dialect4/cli.py conformance collection/dialect4/study-contract.json
 python tests/test_dialect4.py
 ```
 
@@ -48,7 +48,7 @@ The tests require the existing JSON Schema dependency, Node and Rust, and exerci
 
 ## Materialized collection
 
-`contracts/` contains the exact 25 projected native 4.0.0 declarations, indexed by `collection-index.json`. Regenerate with `python collection-4.0.0/dialect4/generate_collection.py`; verify byte-for-byte agreement with `--check`. They are an explicit structural projection, not a normative release or application behavior proof.
+`contracts/` contains the exact 25 projected native 4.0.0 declarations, indexed by `collection-index.json`. Regenerate with `python collection/dialect4/generate_collection.py`; verify byte-for-byte agreement with `--check`. They are an explicit structural projection, not a normative release or application behavior proof.
 
 ## Cooperative studies, sample series and additional file representations
 

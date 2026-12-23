@@ -16,12 +16,12 @@ ROOT = HERE.parent
 # read the pinned 3.0.0 source validator stay in this tree.
 CHECKS = (
     ("layout and versions", "tests/test_layout.py", (), False),
-    ("portable contract declarations", "collection-4.0.0/dialect4/check_contracts.py", (), False),
-    ("source collection", "collection-4.0.0/validate.py", (), True),
-    ("source study reference fixture", "collection-4.0.0/test_fixtures/source_study/test_study.py", (), True),
+    ("portable contract declarations", "collection/dialect4/check_contracts.py", (), False),
+    ("source collection", "collection/validate.py", (), True),
+    ("source study reference fixture", "collection/test_fixtures/source_study/test_study.py", (), True),
     ("catalogue", "tests/test_authoring.py", (), False),
-    ("projection regeneration", "collection-4.0.0/dialect4/generate_collection.py", ("--check",), False),
-    ("portable conformance corpus", "collection-4.0.0/dialect4/generate_conformance.py", ("--check",), False),
+    ("projection regeneration", "collection/dialect4/generate_collection.py", ("--check",), False),
+    ("portable conformance corpus", "collection/dialect4/generate_conformance.py", ("--check",), False),
     ("independent dialect", "tests/test_dialect4.py", (), False),
     ("independent behavior", "tests/test_behavior.py", (), False),
     ("engineering identifier equivalence", "tests/test_engineering.py", (), False),

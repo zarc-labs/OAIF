@@ -28,7 +28,7 @@ The local action implements the declared state transitions: start accepts only f
 In a full repository checkout, with the existing authoring dependencies installed:
 
 ```sh
-python collection-4.0.0/test_fixtures/source_study/test_study.py --oaif-root /path/to/oaif-main-ecc57329
+python collection/test_fixtures/source_study/test_study.py --oaif-root /path/to/oaif-main-ecc57329
 ```
 
 All examples are synthetic. No external devices, networks, runtime, certification or qualification are involved.
@@ -36,7 +36,7 @@ All examples are synthetic. No external devices, networks, runtime, certificatio
 Example CLI (synthetic samples):
 
 ```sh
-python collection-4.0.0/test_fixtures/source_study/cli.py --oaif-root /path/to/oaif-main-ecc57329 summarize collection-4.0.0/study/example-summary.json
+python collection/test_fixtures/source_study/cli.py --oaif-root /path/to/oaif-main-ecc57329 summarize collection/study/example-summary.json
 ```
 
 Expected result: count 3, minimum -1 m, maximum 2 m, mean 1/2 m. The CLI returns code 2 for a typed or malformed input error and does not start any external process or operate any vehicle.

@@ -2,7 +2,7 @@
 
 Folded into the discovery root on 2026-12-23 by owner decision F-6, recorded in
 `governance/owner-decisions-2026-12-22.md`, so that the required consolidated verdict executes this
-suite instead of leaving it to the collection-scoped workflow. `collection-4.0.0/authoring.py` keeps
+suite instead of leaving it to the collection-scoped workflow. `collection/authoring.py` keeps
 its own location-derived `HERE`, so only the import path is prepared here and then restored: leaving
 the collection directory on `sys.path` would let a bare `sdk` or `conformance` import reach the
 dialect modules instead of the repository's own `sdk/` and `conformance/` trees.

@@ -76,7 +76,7 @@ def _listed(names: list[str]) -> str:
 # derivation that restated the contested token would keep asserting the collision after the tree had
 # resolved it, so the register reads each schema's own `/properties/format` const instead.
 INTERFACE_SCHEMA = "schemas/interface.schema.json"
-DIALECT4_SCHEMA = "collection-4.0.0/dialect4/schema.json"
+DIALECT4_SCHEMA = "collection/dialect4/schema.json"
 
 
 def _format_const(path: str) -> str:
@@ -127,7 +127,7 @@ OVERRIDES: dict[str, tuple[str, str]] = {
         "R4-EXCEPTION; the interface document grammar, re-labelled a compatibility representation by "
         f"owner decision G-1 of 2026-12-23 rather than a normative one: :{INTERFACE_CONST} declares "
         f"const \"{COMPATIBILITY_TOKEN}\" with required {_listed(INTERFACE_REQUIRED)}, the identity the "
-        "25 declarations under collection-4.0.0/contracts/ already carried, and the normative record "
+        "25 declarations under collection/contracts/ already carried, and the normative record "
         f"grammar is {DIALECT4_SCHEMA}:{DIALECT4_CONST} at \"{NORMATIVE_TOKEN}\". The two languages "
         f"remain disjoint -- this document requires "
         f"{_listed(sorted(set(INTERFACE_REQUIRED) - set(DIALECT4_REQUIRED)))}, none of which the "
@@ -136,7 +136,7 @@ OVERRIDES: dict[str, tuple[str, str]] = {
         "equivalence; seven capabilities carried here and not by the normative grammar are enumerated "
         "with a declared carrier or a documented successor in grammar/capability-matrix.md",
     ),
-    "collection-4.0.0/dialect4/schema.json": (
+    "collection/dialect4/schema.json": (
         "normative", "R4-EXCEPTION; see the classification branch below",
     ),
     "governance/capability-matrix.json": (
@@ -219,7 +219,7 @@ def classify(path: str, ledger: dict[str, str]) -> tuple[str, str]:
     if path.startswith("sdk/"):
         return "informative", f"R14; {tag} -- generated language representation; regenerated, not edited"
     if path.startswith("examples/"):
-        return "informative", f"R14; {tag} -- illustrative fixture; collection-4.0.0/README.md:14 " \
+        return "informative", f"R14; {tag} -- illustrative fixture; collection/README.md:14 " \
                               "labels the fixtures non-normative"
     if path.startswith("tck/"):
         return "informative", f"R14; {tag} -- executable conformance material; it demonstrates, it " \
@@ -231,7 +231,7 @@ def classify(path: str, ledger: dict[str, str]) -> tuple[str, str]:
     if path.startswith("conformance/"):
         return "informative", f"R14; {tag} -- portable vector or index; the clause that binds it is " \
                               "not yet authored"
-    if path.startswith("collection-4.0.0/"):
+    if path.startswith("collection/"):
         return "informative", f"R14; {tag} -- candidate contract collection; its own README:3 states " \
                               "'Development branch; not a frozen or normative release'"
     if path.startswith("extensions/"):
@@ -258,7 +258,7 @@ def derive_rows(ledger: dict[str, dict[str, str]], paths: list[str]) -> dict[str
     for path in paths:
         if path in OVERRIDES:
             status, basis = OVERRIDES[path]
-            if path == "collection-4.0.0/dialect4/schema.json":
+            if path == "collection/dialect4/schema.json":
                 basis = ("R4-EXCEPTION; ledger MIGRATE/authoring-tool-module -- the normative record "
                          f"grammar and the sole claimant to the bare \"{NORMATIVE_TOKEN}\" token since "
                          f"owner decision G-1 of 2026-12-23: declares const \"{NORMATIVE_TOKEN}\" at "
@@ -340,7 +340,7 @@ def main() -> int:
             "Dated 2026-12-23, superseding the sentence this bullet replaced: the earlier text recorded "
             "that two rows carried SUSPENDED in their basis because fork F-4 named no winner. Owner "
             "decision G-1 of 2026-12-23 resolved the collision by splitting the tokens, so no row is "
-            "suspended and no row is a rival: collection-4.0.0/dialect4/schema.json is the sole "
+            "suspended and no row is a rival: collection/dialect4/schema.json is the sole "
             "claimant to the bare normative token and stays normative, and schemas/interface.schema.json "
             "is classified under the compatibility status added to the vocabulary with "
             "governance/authority-model.md section 2 in the same change. Nothing here withdraws a "

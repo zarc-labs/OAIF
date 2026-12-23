@@ -288,7 +288,7 @@ class DialectTests(unittest.TestCase):
         # stronger than the pair they replace: no import the provider path performs names `oaif`, which
         # a cached-module import satisfies and a `sys.modules` read cannot see; running the provider
         # loads no new `oaif` module, which is the original check and is what still bites when this
-        # module runs alone under `collection-4.0.0/run_checks.py`; and no dialect module binds an
+        # module runs alone under `collection/run_checks.py`; and no dialect module binds an
         # `oaif` symbol, which is what still bites when the reach is a module-level import made before
         # any test method ran.
         requested = []

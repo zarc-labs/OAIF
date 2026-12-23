@@ -37,7 +37,7 @@
 #   governance/architecture-coverage.json python -m oaif register-build
 #   governance/baseline-4.0.0.json        python -m oaif baseline-build
 #   sdk/**                                oaif/sdk.py
-#   collection-4.0.0/dialect4/**          the generator in collection-4.0.0/dialect4
+#   collection/dialect4/**          the generator in collection/dialect4
 # If one of those needs to change, change its generator and regenerate.
 #
 # Nothing in this file overrides that rule. A tracked file is pinned by digest whatever its type;
@@ -128,7 +128,7 @@ max_line_length = off
 # Two distinct shapes are committed and both are correct, so this section governs only the files
 # a person edits:
 #   * pretty-printed at indent 2 — bindings/catalog.json, schemas/*.json,
-#     collection-4.0.0/contracts/*.json, research/**/*.json, examples/bindings/**. Measured base
+#     collection/contracts/*.json, research/**/*.json, examples/bindings/**. Measured base
 #     indent is 2 at every nesting level; the single exception among the 254 tracked .json files
 #     (measured 2026-12-23 at 76afb03; 247 when this line was written) is
 #     schemas/architecture-deployment.schema.json:61, where a long enum is continued at 19 to
@@ -147,8 +147,8 @@ max_line_length = off
 # ---------------------------------------------------------------------------
 # JSON Lines — one record per line, nothing indented.
 #
-# collection-4.0.0/dialect4/conformance-corpus.jsonl and
-# collection-4.0.0/dialect4/engineering-conformance-corpus.jsonl: 98 lines, every one at column 0,
+# collection/dialect4/conformance-corpus.jsonl and
+# collection/dialect4/engineering-conformance-corpus.jsonl: 98 lines, every one at column 0,
 # each a complete record. indent_size is unset rather than 2 because there is no nesting for a
 # width to describe, and a tool that re-indented one would split a record across lines and
 # destroy the corpus.
@@ -159,13 +159,14 @@ insert_final_newline = unset
 max_line_length = off
 
 # ---------------------------------------------------------------------------
-# Measured line-ending exception — CRLF under collection-4.0.0.
+# Measured line-ending exception — CRLF under collection/ (collection-4.0.0 until G-2).
 #
-# 40 tracked files carry CRLF in the stored blob and on disk: 25 under
-# collection-4.0.0/contracts/, 13 under collection-4.0.0/trace/, plus
-# collection-4.0.0/manifest.json and collection-4.0.0/standards-crosswalk.json. All 40 are
+# 40 tracked files carry CRLF in the stored blob and on disk (measured under the
+# collection-4.0.0 name they held then): 25 under
+# collection/contracts/, 13 under collection/trace/, plus
+# collection/manifest.json and collection/standards-crosswalk.json. All 40 are
 # recorded in governance/baseline-4.0.0.json by the digest of those CRLF bytes — verified on
-# collection-4.0.0/manifest.json, whose 261 carriage returns are 261 bytes of difference and
+# collection/manifest.json, whose 261 carriage returns are 261 bytes of difference and
 # whose LF-normalised form does not match the recorded sha256. This contradicts .gitattributes:5,
 # which sets "* text=auto eol=lf" for every path; that attribute predates the commit that added
 # these files and no checkout has normalised them.
@@ -173,10 +174,10 @@ max_line_length = off
 # end_of_line is unset here rather than crlf. The committed bytes are the contract, and a rule
 # that writes CRLF on save would be as wrong as one that writes LF. Leave these files alone.
 # ---------------------------------------------------------------------------
-[collection-4.0.0/**.json]
+[collection/**.json]
 end_of_line = unset
 
-[collection-4.0.0/trace/**]
+[collection/trace/**]
 end_of_line = unset
 
 # ---------------------------------------------------------------------------
@@ -196,7 +197,7 @@ insert_final_newline = false
 # TOML: pyproject.toml is the only tracked .toml and has no indented line at all (104 lines at
 #       76afb03, each at column 0; 88 when this line was written), so indent_size is unset rather than a width this tree does not demonstrate.
 # CSV:  the three tracked .csv files carry no indentation (two when this line was written; the
-#       third is collection-4.0.0/review-census-2f2a57f.csv);
+#       third is collection/review-census-2f2a57f.csv);
 #       research/global-sdv-coverage-2026-12-18/coverage-obligations.csv has 103 quoted cells
 #       containing a comma and no cell containing a newline. Trimming and newline insertion are
 #       cancelled because these files are inputs a register build counts rows from.
@@ -208,7 +209,7 @@ insert_final_newline = false
 # Go, Rust, C++, C#, Java, Kotlin, Swift, WIT: 4 at the first level and 8 at the second, measured
 #       one or two files each.
 # JavaScript and TypeScript: sdk/JAVASCRIPT and sdk/TYPESCRIPT indent at 4, while
-#       tests/peers/observation.mjs and collection-4.0.0/dialect4/sdk-js-runtime.mjs indent at 2.
+#       tests/peers/observation.mjs and collection/dialect4/sdk-js-runtime.mjs indent at 2.
 #       They disagree, so no single value is declared for those extensions here; the SDK trees are
 #       regenerated by oaif/sdk.py, so edit the generator rather than their contents.
 # XML, VSPEC, YANG, AVSC, FBS, PROTO, IDL, WAT: example bindings and SDK fixtures, 2 at the first
@@ -301,7 +302,7 @@ indent_size = unset
 insert_final_newline = unset
 max_line_length = off
 
-[collection-4.0.0/dialect4/**.json]
+[collection/dialect4/**.json]
 indent_size = unset
 max_line_length = off
 

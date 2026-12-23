@@ -190,7 +190,7 @@ roles, and every holder is `VACANT`.
 | GB 44495-2024 | `NOT_OBTAINED`; the token appears 0 times at the baseline — `git grep -niI "44495" b2e702d \| wc -l` → 0 | 0 | 0 | OUT OF SCOPE — the repository refuses this at the source: `bindings/catalog.json:1761` records that no grammar is authored over unopened national standards | `gb-44495-text-acquirer` (VACANT) |
 | GB 44496-2024 | `NOT_OBTAINED` (0 occurrences at the baseline, same command with `44496`) | 0 | 0 | OUT OF SCOPE — as above | `gb-44496-text-acquirer` (VACANT) |
 | EU AI Act, Articles 9–15 | `SECONDARY_ONLY` — the article range is named in the owner's directive, not read from the Official Journal | 0 | 0 | OUT OF SCOPE — OAIF models declared interfaces, not a risk-management process; `specification/assurance.md:3` states that no interface declaration establishes regulatory compliance | `eu-ai-act-text-acquirer` (VACANT) |
-| ISO 26262 series | `NOT_VERIFIED` edition (`collection-4.0.0/standards-crosswalk.json` family `ISO26262`, conformance `NOT_ASSESSED`, rights `NOT_RECORDED`) | 0 | 0 | OUT OF SCOPE — part and edition not verified from a licensed text; `specification/assurance.md:3` denies that any passing check establishes functional safety | `iso-26262-rights-and-text-acquirer` (VACANT) |
+| ISO 26262 series | `NOT_VERIFIED` edition (`collection/standards-crosswalk.json` family `ISO26262`, conformance `NOT_ASSESSED`, rights `NOT_RECORDED`) | 0 | 0 | OUT OF SCOPE — part and edition not verified from a licensed text; `specification/assurance.md:3` denies that any passing check establishes functional safety | `iso-26262-rights-and-text-acquirer` (VACANT) |
 | ISO 21448 (SOTIF) | `NOT_VERIFIED` 2022 catalogue entry only | 0 | 0 | OUT OF SCOPE — catalogue description read, document not read | `iso-21448-text-acquirer` (VACANT) |
 | ISO/SAE 21434 | `NOT_OBTAINED`; `research/r155-csms-traceability-mapping-2026-12-21.md:126` says "not held, not mapped" | 0 | 0 | OUT OF SCOPE — named as a required external specification by `GSDV-50`, and still absent | `iso-sae-21434-text-acquirer` (VACANT) |
 | ASAM (MCD-2/ODX, OpenX) | `NOT_VERIFIED`; `bindings/catalog.json` records a measured 404/403 audit for one MCD-2 path | 0 direct; `OAIF2-055`, `OAIF2-066` forbid the claim | `TCK-*` none | OUT OF SCOPE, and additionally **prohibited as a claim**: `OAIF2-055` and `OAIF2-066` state that a diagnostic or scenario exercise MUST NOT claim conformance to any ASAM specification | `asam-membership-liaison` (VACANT) |
@@ -201,9 +201,9 @@ roles, and every holder is `VACANT`.
 
 **Standing result:** 0 of 14 external instruments have an OAIF-side mapping. That is not a formality —
 it means an external conformance claim cannot be assembled from OAIF evidence even in principle today,
-because there is no row to cite. The `collection-4.0.0/standards-crosswalk.json` register holds 31
+because there is no row to cite. The `collection/standards-crosswalk.json` register holds 31
 families in the same posture (reproduce:
-`python -c "import json;print(len(json.load(open('collection-4.0.0/standards-crosswalk.json',encoding='utf-8'))['families']))"`),
+`python -c "import json;print(len(json.load(open('collection/standards-crosswalk.json',encoding='utf-8'))['families']))"`),
 every one with `conformance: NOT_ASSESSED` and `rights: NOT_RECORDED`.
 
 ## 7. What is deliberately not done here

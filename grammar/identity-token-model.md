@@ -4,7 +4,7 @@ What `format` means relative to `version`, measured at `b2e702d` rather than ass
 carries the D3↔D4 field correspondence table and states whether `kind: property|event` survives the
 rename. No claim here resolves fork F-4; `DECISION.md` does not exist to be agreed with, it exists to
 be decided on. **Dated status, 2026-12-23:** it has been decided — owner decision G-1 of
-`governance/owner-decisions-2026-12-23.md` splits the bare tokens, makes `collection-4.0.0/dialect4/schema.json`
+`governance/owner-decisions-2026-12-23.md` splits the bare tokens, makes `collection/dialect4/schema.json`
 the normative record grammar and puts the interface grammar under `oaif/3.0.0` as compatibility. The
 measurements below are kept because they are the evidence the decision was taken on; `grammar/DECISION.md`
 §9 carries the effect.
@@ -16,9 +16,9 @@ incompatible with at least one other:
 
 | Reading | Statement | Where it is held | Consequence if adopted |
 | --- | --- | --- | --- |
-| **F-a. parser selector** | "The format identifier is `oaif/4.0.0`; contract revisions are separate metadata and must not be used to select the parser." | `collection-4.0.0/dialect4/README.md:34` | A `format` value is a program version. Two grammars with one token is then a *lie*, not a disagreement -- and the live token collision is exactly that (F-4) |
-| **F-b. schema identity** | `format` is a `const` that the structural schema itself asserts | `schemas/interface.schema.json:1458-1462` (`const "oaif/4.0.0"`); `collection-4.0.0/dialect4/schema.json:6-8` (`const "oaif/4.0.0"`) | Every document of a class carries the same literal, so the field carries zero information within a corpus -- and the D3 schema's own corpus violates it 25/25 (§2) |
-| **F-c. release lineage** | `format` names the OAIF release the document was authored against | implied by `oaif/contract.py` accepting `oaif/3.0.0` input at `collection-4.0.0/dialect4/project.py:10` | Then `version` inside the same object is redundant or contradictory -- and it is contradictory 25/25 times |
+| **F-a. parser selector** | "The format identifier is `oaif/4.0.0`; contract revisions are separate metadata and must not be used to select the parser." | `collection/dialect4/README.md:34` | A `format` value is a program version. Two grammars with one token is then a *lie*, not a disagreement -- and the live token collision is exactly that (F-4) |
+| **F-b. schema identity** | `format` is a `const` that the structural schema itself asserts | `schemas/interface.schema.json:1458-1462` (`const "oaif/4.0.0"`); `collection/dialect4/schema.json:6-8` (`const "oaif/4.0.0"`) | Every document of a class carries the same literal, so the field carries zero information within a corpus -- and the D3 schema's own corpus violates it 25/25 (§2) |
+| **F-c. release lineage** | `format` names the OAIF release the document was authored against | implied by `oaif/contract.py` accepting `oaif/3.0.0` input at `collection/dialect4/project.py:10` | Then `version` inside the same object is redundant or contradictory -- and it is contradictory 25/25 times |
 
 **What the grammar must state, and does not.** `oaif/contract.py` never names `format` outside the
 schema, so the Python checker enforces the value only through JSON Schema. Under reading F-a a parser
@@ -34,10 +34,10 @@ semver content revision, and the projection carries it unchanged as a value (`pr
 
 | Emitter or consumer | Token it states | Measured at this baseline |
 | --- | --- | --- |
-| The 25 normative contracts (`collection-4.0.0/contracts/*.json`) | `format: "oaif/3.0.0"` **and** `version: "4.0.0"` in the same object | 25/25 for `oaif/3.0.0`; 25/25 for `4.0.0`. Reproduce: `python -c "import json,glob,collections;ds=[json.load(open(f,encoding='utf-8')) for f in glob.glob('collection-4.0.0/contracts/*.json')];print(collections.Counter(d['format'] for d in ds),collections.Counter(d['version'] for d in ds))"` |
+| The 25 normative contracts (`collection/contracts/*.json`) | `format: "oaif/3.0.0"` **and** `version: "4.0.0"` in the same object | 25/25 for `oaif/3.0.0`; 25/25 for `4.0.0`. Reproduce: `python -c "import json,glob,collections;ds=[json.load(open(f,encoding='utf-8')) for f in glob.glob('collection/contracts/*.json')];print(collections.Counter(d['format'] for d in ds),collections.Counter(d['version'] for d in ds))"` |
 | The dialect-4 projection | `format: "oaif/4.0.0"`, `revision: "4.0.0"` | 25/25 each |
 | **`schemas/interface.schema.json`, the D3 schema itself** | `properties.format.const = "oaif/4.0.0"` | 1 declaration |
-| **`collection-4.0.0/dialect4/schema.json`** | `properties.format.const = "oaif/4.0.0"` | 1 declaration, **the same token, disjoint required set** |
+| **`collection/dialect4/schema.json`** | `properties.format.const = "oaif/4.0.0"` | 1 declaration, **the same token, disjoint required set** |
 | ZARC's pin | `oaif/2.0.0` | cross-repository; `SECONDARY_ONLY` -- known from the owner's directive text, not from the primary source, which is not available in this environment. Acquisition owner: the ownership/platform lane (W2-D/W2-F), which is the lane that holds a cross-repository pin register |
 | ZARC-Studio's pin | `oaif/2.0.0` | `SECONDARY_ONLY`, same acquisition owner |
 
@@ -52,7 +52,7 @@ import json,glob
 from jsonschema import Draft202012Validator
 s=json.load(open('schemas/interface.schema.json',encoding='utf-8'))
 v=Draft202012Validator(s)
-files=glob.glob('collection-4.0.0/contracts/*.json')
+files=glob.glob('collection/contracts/*.json')
 bad=[(f,sorted({e.message for e in v.iter_errors(json.load(open(f,encoding='utf-8')))})) for f in files]
 print(sum(1 for _,m in bad if m),'/'+str(len(files)),'files rejected')
 print(sorted({m for _,ms in bad for m in ms}))"
@@ -87,7 +87,7 @@ it is `SECONDARY_ONLY` from here -- nothing in this repository observes them.
 ## 3. Field correspondence across the D3 → D4 rename
 
 The whole rename is six root keys and four member keys. Verified by projection code, not by inference:
-`collection-4.0.0/dialect4/project.py:9-59` is the only mapping that exists, and it is a closed key
+`collection/dialect4/project.py:9-59` is the only mapping that exists, and it is a closed key
 list, so anything not in this table is **refused**, not dropped (§5).
 
 ### 3.1 Root
@@ -150,7 +150,7 @@ Cross-tab over all 410 members, from the projection output rather than from the 
 Reproduce:
 `python -c "
 import json,glob,os,collections
-print(collections.Counter((a['members'][k]['kind'],json.load(open('collection-4.0.0/dialect4/contracts/'+os.path.basename(f),encoding='utf-8'))['interactions'][k]['interaction']) for f in glob.glob('collection-4.0.0/contracts/*.json') for a in [json.load(open(f,encoding='utf-8'))] for k in a['members']))"`
+print(collections.Counter((a['members'][k]['kind'],json.load(open('collection/dialect4/contracts/'+os.path.basename(f),encoding='utf-8'))['interactions'][k]['interaction']) for f in glob.glob('collection/contracts/*.json') for a in [json.load(open(f,encoding='utf-8'))] for k in a['members']))"`
 -- `Counter({('property', 'observation'): 205, ('event', 'notification'): 205})`, no third key.
 
 The two name-sets are identical per file (`set(members) == set(interactions)`, 0 names missing
@@ -251,7 +251,7 @@ branches; it does not pick one. Fork F-4 was the owner's, not this lane's, and t
 `format` const -- i.e. `assertEqual(len(pairs), len(dict(pairs)))` over
 `(properties.format.const, filename)` for every committed schema, which is the assertion
 `tests/test_artifact_classes.py:403` already makes inside tests/ but which does **not** extend to
-`collection-4.0.0/dialect4/schema.json`, because tests/ has no knowledge of the collection tree
+`collection/dialect4/schema.json`, because tests/ has no knowledge of the collection tree
 (verified negative: searching `tests/*.py` for `run_checks`, collection-4.0.0 or `dialect4` returns
 nothing but the unrelated assurance field `not_run_checks`). That missing scope is why two schemas can
 declare `oaif/4.0.0` with disjoint required sets and CI stays green. Assertion text for an existing
@@ -261,7 +261,7 @@ declare `oaif/4.0.0` with disjoint required sets and CI stays green. Assertion t
 Correction, 2026-12-23. This section's premise and its proposed scope are both superseded, and the verified
 negative above is the part that changed. `tests/test_artifact_classes.py` does know the collection tree: the
 identity census walks `Path(".").rglob("*.json")` over the working tree, skipping dot-directories, so
-`collection-4.0.0/dialect4/schema.json` is inside the population and a third claimant anywhere in the tree
+`collection/dialect4/schema.json` is inside the population and a third claimant anywhere in the tree
 turns `test_identity_token_has_exactly_the_declared_claimants` red -- proven by placing an untracked
 `{"properties": {"format": {"const": "oaif/4.0.0"}}}` at the repository root and watching the gate name that
 path. `test_identity_claimants_are_the_rows_the_register_labels`, renamed from

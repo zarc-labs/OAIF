@@ -29,7 +29,7 @@ __version__ = "4.0.0"
 # constant or a name bound from it; none of them reads ``__version__``. A site that does is coupling
 # the grammar to a release and the version-authority suite refuses it. Since owner decision G-1 it is
 # also the sole claimant to the *bare* token ``oaif/<identity>``, which the dialect record language in
-# ``collection-4.0.0/dialect4/schema.json`` declares for its own records.
+# ``collection/dialect4/schema.json`` declares for its own records.
 GRAMMAR_IDENTITY = "4.0.0"
 # The bare-major form the grammar identity is written in when a surface carries a major rather than
 # a full dialect: a schema ``$id`` segment, and the format value of a record addressed by major.
@@ -48,7 +48,7 @@ GRAMMAR_MAJOR = GRAMMAR_IDENTITY.split(".")[0]
 # 4 of the reconstruction directive forbids. It is not the release literal either, and a release bump
 # must not move it. It reaches exactly two kinds of site: the ``/properties/format`` const of
 # ``schemas/interface.schema.json``, and records that document validates -- the 25 under
-# ``collection-4.0.0/contracts/``, the published examples, and the technology-compatibility fixtures
+# ``collection/contracts/``, the published examples, and the technology-compatibility fixtures
 # written in the same language. No ``oaif.<kind>/`` qualified token may be composed from it, and the
 # version-authority suite refuses one that is.
 INTERFACE_GRAMMAR_IDENTITY = "3.0.0"

@@ -9,7 +9,7 @@ migrated the capability yet. `externally-owned` rows name the owning authority. 
 not a failure here; a silent omission would be.
 
 Measured 2026-12-22 at baseline `b2e702d`, over the 25 normative contracts in
-collection-4.0.0/contracts/ and their 25 projections in collection-4.0.0/dialect4/contracts/.
+collection/contracts/ and their 25 projections in collection/dialect4/contracts/.
 Nothing in this file certifies compliance and no reviewer is recorded.
 
 ## 0. Why the table has two directions
@@ -26,7 +26,7 @@ variants`). Reproduce:
 `python -c "
 import json,glob,collections
 r=collections.Counter();m=collections.Counter();t=collections.Counter()
-for d in (json.load(open(f,encoding='utf-8')) for f in glob.glob('collection-4.0.0/contracts/*.json')):
+for d in (json.load(open(f,encoding='utf-8')) for f in glob.glob('collection/contracts/*.json')):
     r.update(d.keys())
     for v in d['members'].values(): m.update(v.keys())
     for v in d['types'].values(): t.update(v.keys())
@@ -87,7 +87,7 @@ included in the re-measurement because the schema field is plural).
 | D3-43 | `-0` refusal as a canonical integer token | `contract.py:179` | enforced | `preserved` | D4 refuses it via `str(Fraction(v)) == v` (`model.py:51-52`) |
 | D3-44 | Member-name / type-name 80-char bound | `$defs/name` `maxLength: 80`, `contract.py:44` | enforced in schema only | `preserved` | D4 states it in the regex `{0,79}` and re-checks in code. Two owners of one number; ebnf N3 says the grammar must name one |
 
-## 2. Dialect-4 grammar capabilities (collection-4.0.0/dialect4/)
+## 2. Dialect-4 grammar capabilities (collection/dialect4/)
 
 | # | Dialect-4 capability | Where declared | Corpus use | Status | Basis / successor |
 | --- | --- | --- | --- | --- | --- |
@@ -124,7 +124,7 @@ included in the re-measurement because the schema field is plural).
 | X-01 | The `property ↔ event` pairing by `_event` name suffix | `narrowed-with-rationale` | It survives D3→D4 -- the projector only ever emits `observation`/`notification` for the two kinds, and `project.py:43-59` carries names unchanged -- but no production or schema rule stated it. Measured bijection: 205/205 event names strip `_event` to a declared property. `ebnf.txt` §6.3 promotes it from convention to production, which is a narrowing of *silence*, of the data |
 | X-02 | Read-only observability boundary ("without actuation or physical authority") | `preserved` | Stated in prose in every member description and *enforced* at `project.py:48`. §4 below explains why the enforcement point matters more than the field name |
 | X-03 | One authoritative grammar notation | `not-yet-migrated` | `grammar/ebnf.txt` is the first notation; §0.2 declined to name a winner while F-4 was open. G-1 named one on 2026-12-23, so the row stays open for a different reason now: the notation is still incomplete and still self-declared non-authoritative, which is a WP-06 task, not a fork |
-| X-04 | Dialect-4 grammar executed by CI on this branch | `not-yet-migrated` | Consolidated CI discovers every method the suite defines (1,011 `def test_` over 75 `tests/test_*.py` modules at `446e1dd`, 2026-12-23): owner decision F-6 folded the collection's five unittest suites into tests/, so the dialect-4 grammar tests named in those suites now run in the required verdict. Only the 14 `source_study` fixtures remain collection-side, run by `collection-4.0.0/run_checks.py` under `.github/workflows/verify-collection-4.yml`, scoped to the `4.0.0` branch. The figure this cell carried -- 949 of 1,011 with 62 collection methods unreachable -- was true before F-6 and is recorded as superseded here. A restructure can break D4 and stay green |
+| X-04 | Dialect-4 grammar executed by CI on this branch | `not-yet-migrated` | Consolidated CI discovers every method the suite defines (1,011 `def test_` over 75 `tests/test_*.py` modules at `446e1dd`, 2026-12-23): owner decision F-6 folded the collection's five unittest suites into tests/, so the dialect-4 grammar tests named in those suites now run in the required verdict. Only the 14 `source_study` fixtures remain collection-side, run by `collection/run_checks.py` under `.github/workflows/verify-collection-4.yml`, scoped to the `4.0.0` branch. The figure this cell carried -- 949 of 1,011 with 62 collection methods unreachable -- was true before F-6 and is recorded as superseded here. A restructure can break D4 and stay green |
 | X-05 | Capability census as a preservation obligation | `externally-owned` | Owner: `governance/capability-matrix.json` (35 `CAP-*` ids over 8 domains, authored, not generated -- `tests/test_evidence_classes.py:167` admits there is no writer) with its gate in `tests/test_capability_matrix.py`. All 35 carry `status: null`, and this lane preserves that behaviour rather than filling it in |
 
 ## 4. The measured asymmetry, stated once
@@ -157,7 +157,7 @@ print(len(tk),tk); print(len(mk),mk)"`
 command:
 `python -c "
 import re
-L=open('collection-4.0.0/dialect4/project.py',encoding='utf-8').read().splitlines()
+L=open('collection/dialect4/project.py',encoding='utf-8').read().splitlines()
 q=re.compile('\"([a-z_]+)\"')
 sp=next(i for i,l in enumerate(L) if 'for name, src in doc' in l)
 def br(a,b): return [x for l in L[a:b] if l.strip().startswith(('if kind','elif kind')) for x in q.findall(l)]
@@ -169,13 +169,13 @@ print(len(br(0,sp)),br(0,sp)); print(len(br(sp,len(L))),br(sp,len(L)))"`
 refusal is unreachable from the normative corpus**. The only refusal any test exercises is the root-key
 one -- `tests/test_dialect4.py:217-220` (`test_loss_refusal`) injects `profiles` and expects
 `ModelError` -- and no test asserts on the strings `unsupported legacy type` or `unsupported legacy
-interaction`: `grep -c 'unsupported legacy' collection-4.0.0/dialect4/*.py` reports 2, both in
+interaction`: `grep -c 'unsupported legacy' collection/dialect4/*.py` reports 2, both in
 `project.py:41,58`, and 0 in the other 12 modules. So the `execution`/`effect` and `access` value gates
 are likewise unexercised by any test or by the corpus. Reproduce the census with:
 `python -c "
 import json,glob,collections
 kc=collections.Counter(); mk=collections.Counter()
-for f in glob.glob('collection-4.0.0/contracts/*.json'):
+for f in glob.glob('collection/contracts/*.json'):
     d=json.load(open(f,encoding='utf-8'))
     kc.update(t['kind'] for t in d['types'].values())
     mk.update(m['kind'] for m in d['members'].values())
@@ -210,7 +210,7 @@ section discharges it, states the count's derivation, and names the two items th
 
 **The derivation, so the number is checkable.** Enumerate the normative grammar's key space and ask which
 D3 constructs have no counterpart under any name. Key enumeration over
-`collection-4.0.0/dialect4/schema.json` -- `"([a-z_]+)":` over the file's bytes -- finds none of `stream`,
+`collection/dialect4/schema.json` -- `"([a-z_]+)":` over the file's bytes -- finds none of `stream`,
 `outcome`, `facet`, `profile`, `extension`, `tensor`, `external`, `artifact`, `effect`, `timing`, `delivery`,
 `adaptation`, `distribution` or `compute`; its root properties are `format, identity, interactions, purpose,
 revision, types`. Grouped by capability rather than by schema branch, that is seven:
@@ -229,7 +229,7 @@ revision, types`. Grouped by capability rather than by schema branch, that is se
 1 MiB / depth-48 / 50,000-node input census) and D3-05/D3-06 (the 1..128 inventory ceilings) are not
 grammar capabilities -- they are read-path bounds -- and they are the only two in §1 whose corpus use is
 nonzero, because they apply to every read rather than to a key. Making dialect 4 normative moves the hot
-path to `collection-4.0.0/dialect4/model.py:61-68`, whose `read_json` refuses duplicate keys and bounds
+path to `collection/dialect4/model.py:61-68`, whose `read_json` refuses duplicate keys and bounds
 neither bytes, depth, nor node count. `grammar/DECISION.md` §2 prices this as the security-relevant loss of
 Option P4 and states that no gate would notice. G-1 does not answer it, and this file does not close it: it
 is recorded here as an open obligation whose owner is the release lane, because a byte bound added to the

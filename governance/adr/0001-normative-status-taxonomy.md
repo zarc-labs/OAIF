@@ -9,7 +9,7 @@
 The tree has 560 tracked files and no statement, anywhere, of which of them oblige anything. The words
 `normative` and `non-normative` appear in scattered places — `specification/core.md:5` names the schema
 the authoritative candidate structure, `governance/README.md` calls the checker and examples "reference
-authoring artifacts", `collection-4.0.0/README.md:14` labels fixtures "Non-normative reference
+authoring artifacts", `collection/README.md:14` labels fixtures "Non-normative reference
 implementations" — and nothing collects them. A reader who wants to know whether a given file can be
 cited as a reason for a conformance condition has to infer it per document, which is how a generated
 file ends up being quoted as authority.

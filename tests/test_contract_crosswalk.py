@@ -1,7 +1,7 @@
 """Gate the per-contract field and semantic crosswalk for the dialect4 collection.
 
 `governance/relocation/dialect4-contract-crosswalk.json` is the machine-readable claim: for each
-of the 25 contract documents under `collection-4.0.0/dialect4/contracts/` it names a predecessor
+of the 25 contract documents under `collection/dialect4/contracts/` it names a predecessor
 document, its blob, the field-name correspondence between the two dialects, the fields the
 projection retires, and the before/after semantic statement. `governance/relocation/dialect4-contract-crosswalk.md`
 is the prose rendering of the same record.

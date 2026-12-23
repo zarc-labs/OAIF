@@ -52,7 +52,7 @@ Actual evidence situation, all of it re-runnable:
 - 35 canonicalisation vectors, 22 accept / 13 refuse, pinned in `conformance/manifest.json:1` as
   profile `oaif-canonical-json/1`, `profile_version` 4.0.0.
 - 918 value cases in the collection lane, printed by
-  `python collection-4.0.0/dialect4/check_contracts.py` as
+  `python collection/dialect4/check_contracts.py` as
   "25 indexed declarations, 410 members, 918 value cases; no provider execution."
 - 105 identifiers in `specification/core.md:99`, of which the kit references none by id: measured, zero
   `OAIF2-*` strings appear in any file under tck/cases/. That missing bridge is the subject of

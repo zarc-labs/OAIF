@@ -189,7 +189,7 @@ class SdkTrees(unittest.TestCase):
         the same for all thirteen trees. Every tree also states the scope class in exactly one of the
         sources it emits, which is the header a reader opens before the manifest. And no identity the
         interface collection declares reaches a tree: the contract identities under
-        collection-4.0.0/contracts/ are read at run time and required absent from every committed
+        collection/contracts/ are read at run time and required absent from every committed
         file, with the example contract's own id required present in the same scan so the probe is
         shown to see a presence before it is trusted with an absence.
         """
