@@ -129,6 +129,33 @@ class BaselineChecks(unittest.TestCase):
         self.assertNotIn(b"\r", raw)
         self.assertTrue(raw.endswith(b"\n"))
 
+    def test_tracked_index_bytes_agree_with_the_declared_eol_policy(self):
+        """Finding RC-097: the attribute file declares LF for everything; the index is what freezes.
+
+        The assertion above holds one generated artifact. This holds every tracked path, because the
+        bytes the index carries are the bytes the freeze record digests, and forty of them disagreed
+        with the declared policy at the revision the 4.0.0 review closed on -- a renormalization would
+        then move forty recorded digests for a change no reader can see.
+        """
+        attrs = (ROOT / ".gitattributes").read_text(encoding="utf-8")
+        self.assertIn("eol=lf", attrs,
+                      "the attribute file no longer declares the policy this check holds it to")
+        out = check_output_bounded(["git", "ls-files", "--eol", "-z"], cwd=str(ROOT),
+                                   bound=GIT_BOUND_SECONDS)
+        entries = [chunk.decode("utf-8", "replace") for chunk in out.split(b"\0") if chunk]
+        self.assertGreater(len(entries), 100,
+                           f"the eol census saw {len(entries)} paths, so it proves nothing")
+        ungoverned = [e.split("\t")[-1] for e in entries if "eol=lf" not in e]
+        self.assertEqual(ungoverned, [],
+                         f"tracked paths the census below would skip: {ungoverned[:5]}")
+        offenders = [e.split("\t")[-1] for e in entries if "i/crlf" in e]
+        self.assertEqual(offenders, [],
+                         f"tracked blobs the index holds as CRLF: {offenders[:5]}")
+        probe = ["i/lf    w/lf    attr/text=auto eol=lf \tclean.py",
+                 "i/crlf    w/crlf    attr/text=auto eol=lf \tdrifted.json"]
+        self.assertEqual([e.split("\t")[-1] for e in probe if "i/crlf" in e], ["drifted.json"],
+                         "the reader no longer recognises a CRLF entry, so the check above is vacuous")
+
     def test_builder_refuses_unmeasured_ci_facts(self):
         for prior_run, prior_tests in ((0, 83), (None, 83), (50424937942, 0),
                                        (50424937942, None), (True, 83), (50424937942, True)):

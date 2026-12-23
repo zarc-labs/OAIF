@@ -185,11 +185,13 @@ the newest settlement when it was written. The citation now names run 5123538182
 `5d003f6258cebd6694c7467496e52210965c7e99` -- the revision the 4.0.0 review closed on -- and it is the first
 verdict to settle on the release branch itself: its one job `158258571789` reports `Ran 1006 tests in 218.659s`
 then `OK`, with no `FAIL:` line and no `##[error]` line in its retained log. The test count in the table is that
-run's own measurement, not this tree's census: the tree this record freezes derives **1007** methods, because
+run's own measurement, not this tree's census: the tree this record freezes derives **1008** methods, because
 review finding RC-098 added `test_fi_cited_verdict_records_a_green_conclusion_in_its_ledger_row` -- the assertion
-that refuses a freeze record citing a verdict which settled `failure`, which is the state this table's own
-history passed through twice (rows 51226593095 and 51198992159 in `governance/verification.md` record red
-citations that every assertion here accepted). `verdict_at_source_revision` stays `false` and
+that refuses a freeze record citing a verdict which settled `failure` -- the state this table's own history
+passed through twice (rows 51226593095 and 51198992159 in `governance/verification.md` record red citations
+that every assertion here accepted) -- and RC-097 added
+`test_tracked_index_bytes_agree_with_the_declared_eol_policy`, which refuses a tracked blob whose index side
+is CRLF while `.gitattributes` declares `eol=lf`, the forty collection blobs this re-pin renormalizes. `verdict_at_source_revision` stays `false` and
 `verdict_revision_relation` stays `STRICT_ANCESTOR_OF_FROZEN_REVISION`, because a manifest cannot cite a verdict
 at its own tip. Nothing about the older cited runs is re-measured here, and each older value above is kept as a
 dated paragraph rather than rewritten.
