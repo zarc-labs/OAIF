@@ -33,10 +33,10 @@ no criterion in this set is inapplicable to a contract-and-reference-implementat
 | A01 | Artifact accounting, line-level review, dispositions | PARTIAL | `governance/baseline-4.0.0.json` carries one row per tracked file: 633 rows while the tree tracks 634, the gap being the manifest's own exclusion at `oaif/baseline.py:304`. 483 files were tracked at `2f2a57f`; 152 have been added and 1 removed since, the last of the additions being this register | Extend the line-level review census over the files added since `2f2a57f` |
 | A02 | No valid engineering work silently lost | PARTIAL | `governance/relocation/relocation-register.csv`: 99 rows, dispositions EXTERNALIZE 73 / ARCHIVE 20 / PRESERVE 4 / CONSOLIDATE 2, none REMOVE | Record the review the register declares absent; resolve the missing archive named at `governance/verification.md:790` |
 | A03 | Migrated contract identity, mapping, preserved evidence | PARTIAL | 45 tracked files under collection-4.0.0/dialect4; 30 carry the quoted identity string `"oaif/4.0.0"`, of which 25 are the contract documents and all 25 declare it as their `format`; source revision recorded at `CHANGELOG.md:96` | Publish per-contract field and semantic mapping rather than a declared structural projection |
-| A04 | One authoritative normative grammar | **BLOCKED** | `grammar/DECISION.md:187` reads `AWAITING_OWNER_DECISION` on section 2, fork F-4, for all three branches | Owner decision F-4. No agent-held act can produce it |
-| A05 | Contracts traceable; no duplicate authorities | PARTIAL | `governance/completion-register.json`: 476 rows, requirement_reference distributed 276 mission / 149 `specification/requirements.md` / 36 research / 15 `governance/release-gates.json`; the `test_traceability.py` suite keeps the OAIF2 identifier sequence contiguous | Same fork as A04: two candidate grammar identities is the duplicate authority this criterion refuses |
-| A06 | No hardware-dependent production realization; examples non-normative | PARTIAL | 21 modules match `oaif/native*.py`; two `CDLL` call sites, `oaif/native_accelerator.py:44` and `oaif/native_column.py:39`; the phrase "non-normative" occurs once across twelve `specification/*.md` files | Adopt one example-normativity marker and apply it; land the F-1 quarantine the row at `governance/owner-decisions-2026-12-22.md:27` shows is open |
-| A07 | Central version authority; explicit contract revisions | PARTIAL | `VERSION` read by `tools/version_sync.py`, whose `--check` exits 0; release identity bound at `oaif/__init__.py:22`; grammar identity declared separately at `oaif/__init__.py:28` | Derive the `oaif.binding-catalog/4.0.0` token written at `bindings/catalog.json:2` from its own authority instead of authoring the literal |
+| A04 | One authoritative normative grammar | PARTIAL (read **BLOCKED** when this register was published; that was a false premise, corrected below) | Owner fork F-4 was answered on 2026-12-22: row F-4 of `governance/owner-decisions-2026-12-22.md` directs a union grammar, demotes neither artifact, and names four capability classes that must have a declared carrier. `grammar/DECISION.md` carried the drafting-time status until it was corrected on 2026-12-23 at its new section 8. Both claimants to `oaif/4.0.0` remain tracked, and the duplicate-`format`-const detector listed as `CHECK_NOT_IMPLEMENTED` is unwritten | Write the union grammar with a carrier for each of the four named classes, then the detector that refuses a second claimant. Engineering remains; no owner act does |
+| A05 | Contracts traceable; no duplicate authorities | PARTIAL | `governance/completion-register.json`: 476 rows, requirement_reference distributed 276 mission / 149 `specification/requirements.md` / 36 research / 15 `governance/release-gates.json`; the `test_traceability.py` suite keeps the OAIF2 identifier sequence contiguous | The duplicate authority this row described is A04's, and its cause was measured wrong above: two grammar claimants are live not because a decision is outstanding but because the decided union grammar is unwritten. Land A04's residual and this row's limb closes with it |
+| A06 | No hardware-dependent production realization; examples non-normative | PARTIAL | 21 modules match `oaif/native*.py`; two `CDLL` call sites, `oaif/native_accelerator.py:44` and `oaif/native_column.py:39`; the phrase "non-normative" occurs once across twelve `specification/*.md` files; `governance/normative-status.json` classifies `examples/README.md` informative, and `specification/*.md` holds zero `Example` headings | Land the F-1 quarantine the row at `governance/owner-decisions-2026-12-22.md:27` shows is open. The example-marker action published with this row is retracted below: it named no defect |
+| A07 | Central version authority; explicit contract revisions | PARTIAL | `VERSION` read by `tools/version_sync.py`, whose `--check` exits 0; release identity bound at `oaif/__init__.py:22`; grammar identity declared separately at `oaif/__init__.py:28`; the catalog token is gated, not free: `tests/test_version_authority.py:568` compares it to `"oaif.binding-catalog/" + GRAMMAR` and `schemas/binding-catalog.schema.json:16` pins it as a `const` | Nothing agent-completable remains as this row was written; the retraction is below. The open version-authority work is A10's re-derivation and the F-1 boundary, not this token |
 | A08 | Claimed representations trace to authoritative declarations | PARTIAL | `bindings/catalog.json`: 120 entries, 120 carry a reference; `test_model_bindings.py` gates checked-in artifacts against exact regeneration | Nothing agent-completable remains for the 120; the limitation sentences stay where `bindings/README.md` puts them |
 | A09 | Portable conformance evidence; uncovered semantics recorded | PARTIAL | `tck/kit.json`: 20 activities, 20 cases, a 7-rung ladder; `governance/completion-register.json` evidence_level: SEMANTICALLY_VALIDATED 73, REFERENCE_IMPLEMENTATION_EXECUTED 105, blank 298; qualification_status NOT_RUN 475 | Rungs 4 through 7 need independent implementations and hardware, which `governance/release-gates.json` records as NOT_RUN; the 298 blank evidence levels are a register gap, not a pass |
 | A10 | Documentation coherence and currency | PARTIAL | `CHANGELOG.md` records the unreleased line as unreleased; `docs/release-notes.md` corrected at line 17 to cite `oaif/__init__.py:22`; `docs/known-limitations.md` carries the gaps | Re-derive at HEAD the historical figures `CHANGELOG.md:150-151` and `governance/maturity-model.md:78` pin to their own revisions |
@@ -46,14 +46,39 @@ no criterion in this set is inapplicable to a contract-and-reference-implementat
 | A14 | Acceptance evidence corresponds to the proposed revision | PARTIAL | `governance/baseline-4.0.0.json`: `verdict_at_source_revision` false, `verdict_revision_relation` STRICT_ANCESTOR_OF_FROZEN_REVISION, `self_attested` true | Nothing. See the structural note below: the manifest pins itself, so it can never cite a verdict at its own tip |
 | A15 | Disposition and governance decisions recorded; no unsupported claims | PARTIAL | `governance/release-gates.json` states 15 gates, of which the non-green ones are listed below; `bindings/catalog.json` contains `DEVICE_EXERCISED` 0 times | Owner acts only: reviewer identity, normative admission, rights clearance, release authorization, and any `4.0.0` tag |
 
-## Why A04 is BLOCKED rather than PARTIAL
+## Three rows of this register were wrong, corrected 2026-12-23
 
-`grammar/DECISION.md:187` records `AWAITING_OWNER_DECISION` for section 2 across all three candidate branches,
-and owner decision F-4 is written into `governance/owner-decisions-2026-12-22.md` as the fork that decides which
-grammar is authoritative. A blocked row is the honest shape here: engineering cannot shrink the fork to a default
-without changing the normative surface, and the directive forbids modifying the authoritative reference to satisfy
-the wording of the prompt. A05 inherits the same blocker because two live grammar identities are exactly the
-"duplicate independent authority" A05 refuses.
+Published on 2026-12-23 with A04 as `BLOCKED` and with two remaining actions that named no defect. Each
+is retracted here by name, with the measurement that retracted it, and the row text above carries the
+correction rather than a silent rewrite.
+
+* **A04 was not blocked.** The row read: "`grammar/DECISION.md:187` records `AWAITING_OWNER_DECISION` for
+  section 2 across all three candidate branches, and owner decision F-4 is written into
+  `governance/owner-decisions-2026-12-22.md` as the fork that decides which grammar is authoritative."
+  The second clause contradicted the first and I did not read it. Row F-4 of that file states the owner's
+  answer -- define a union grammar, demote neither artifact, and give the 5-state action lifecycle, the
+  primitive vocabulary, the lexical regexes and the syntax classes each a declared carrier -- and the same
+  file says so twice in prose (":60 F-4 is decided and not implemented, and one record still says
+  otherwise", ":89 F-4 (decided, unimplemented)"). `grammar/DECISION.md` was the record still saying
+  otherwise, and it now carries a dated section 8 instead of a stale status. A04 is therefore PARTIAL with
+  engineering remaining, and A05's duplicate-authority limb is the unwritten union grammar, not an
+  unmade decision. This is the failure mode the directive names: treating a lagging record as the state of
+  the world.
+* **A07's remaining action was false.** It asked that the `oaif.binding-catalog/4.0.0` token written at
+  `bindings/catalog.json:2` be "derived from its own authority instead of authored as a literal". The
+  literal is already bound twice over: `tests/test_version_authority.py:568` asserts
+  `catalog["format"] == "oaif.binding-catalog/" + GRAMMAR`, and `schemas/binding-catalog.schema.json:16`
+  pins the same string as a `const` that the artifact validates against. A third mechanism would guard a
+  drift no reader can introduce silently. Converting the checked-in catalog into a generated artifact is a
+  design change to a shipped file, not a residual of this criterion, and it is not what this row asked for.
+* **A06's example-marker action was false.** It asked that one example-normativity marker be adopted and
+  applied, after measuring that the phrase "non-normative" occurs once across twelve
+  `specification/*.md` files. Measured again on 2026-12-23: `specification/*.md` contains zero headings
+  matching `^#.*[Ee]xample` (`grep -rn "^#.*[Ee]xample" specification/*.md | wc -l` returns 0), so there is
+  no example section in the normative prose to mark, and `governance/normative-status.json` already carries
+  `examples/README.md` as `informative` with its basis naming the label at `collection-4.0.0/README.md:14`.
+  The single occurrence in `docs/examples-guide.md:4` is the caution that explains the split, which is the
+  thing the action claimed was missing. A06's real residue is the F-1 quarantine, and it stays open.
 
 ## Why A14 cannot be closed by sequencing
 

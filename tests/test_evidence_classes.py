@@ -114,6 +114,15 @@ RECORDED_STATIC_MODULES = {
     "test_layer_contract.py":
         "the subject is the import graph, read as syntax trees; executing an import would not "
         "show whether the declared layering holds.",
+    "test_normative_status.py":
+        "folded in on 2026-12-23. The subject is the classification register: its rows are read "
+        "as JSON and rebuilt in memory through the derivation's pure rule table, while the "
+        "tracked census comes from ``git ls-files``. The module imports no name from the shipped "
+        "package and invokes no checker CLI, so under this gate's vocabulary -- behavioural means "
+        "reaches ``oaif`` or runs a program -- every method is static. Recording it is a "
+        "classification, not an exemption: it does start one child process, the same ``git`` read "
+        "``test_identifier_stability.py`` is recorded for, and this gate does not count that as "
+        "behaviour.",
     "test_temp_hygiene.py":
         "the subject is the shipped package's own syntax trees: each module is parsed to locate a "
         "scratch-creating call and the enclosing scope is re-parsed for the cleanup it references. "

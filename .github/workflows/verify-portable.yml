@@ -231,6 +231,7 @@ jobs:
             test_model_bindings \
             test_model_projection \
             test_native_slice_ceremony \
+            test_normative_status \
             test_oem_interface_evaluation \
             test_outcome \
             test_packaging \

@@ -1,6 +1,6 @@
 # Grammar reconciliation decision (WP-06)
 
-**Status: `AWAITING_OWNER_DECISION`.**
+**Status: answered by the owner on 2026-12-22, unimplemented. Drafted on 2026-12-22 under `AWAITING_OWNER_DECISION`, which was then true of fork F-4 and is now stale -- see §8.**
 
 This file does not pick a winner. Fork F-4 -- two live, mutually unsatisfiable structural grammars
 carrying one identity token -- is the owner's to close, and a grammar lane that silently chose a dialect
@@ -184,7 +184,7 @@ code, and has an emitter plus a 918-case value corpus behind it (D4)?** P3 keeps
 declared capabilities. P4 keeps the second and loses the input census plus the only external-reference
 construct. U loses nothing today and inherits three unresolved rulings plus an emitter rewrite.
 
-`AWAITING_OWNER_DECISION` on §2 (F-4, all three branches). Drafted and ready for ratification on §3 and
+`Section 2 was `AWAITING_OWNER_DECISION` when this was drafted on 2026-12-22 across all three branches. Corrected 2026-12-23: the owner answered fork F-4 the next day (row F-4 of `governance/owner-decisions-2026-12-22.md`), and §8 records what that answer directs and what remains. Drafted and ready for ratification on §3 and §4.
 §4.
 
 ## 7. Intended checks, not implemented in this wave
@@ -197,3 +197,27 @@ construct. U loses nothing today and inherits three unresolved rulings plus an e
    25/25 and is the exact measure of R-1; it should be enabled only after F-4 closes.
 3. `assertEqual(set(access_values()), {"read"})` -- pins the §3 constant so a future writable property
    cannot appear without an owner decision, and would make `DECISION.md` §3's first bullet checkable.
+
+## 8. Dated correction, 2026-12-23 — fork F-4 is answered, and the union grammar is not written
+
+Row F-4 of `governance/owner-decisions-2026-12-22.md` records the owner's answer to the question §6
+asked: **define a union grammar and prove each side's unique capability has a carrier in it**, with
+the constraint that *neither existing artifact is demoted* and that the 5-state action lifecycle, the
+primitive vocabulary, the lexical regexes and the syntax classes must all have a declared carrier
+before "one authoritative grammar" may be claimed. That row's own consequence paragraph is
+reproduced here rather than paraphrased: "The union grammar (F-4) is a design and conformance
+programme, not an edit; it has no acceptance evidence at this revision and none is claimed."
+
+Three consequences for a reader of this file:
+
+* §1 and §2 stay as drafted. They price the branches so the decision could be made on numbers, and
+  the numbers were measured at the revision named in them; they are not a live status report.
+* No branch above was chosen, because the answer is not one of the three: the owner directed a
+  fourth shape, the union. `collection-4.0.0/dialect4/schema.json` and
+  `schemas/interface.schema.json` therefore remain both live, and `CHECK_NOT_IMPLEMENTED` item 1 of
+  §7 -- the duplicate-`format`-const detector -- remains unwritten, so nothing in CI refuses a second
+  claimant to `oaif/4.0.0` appearing tomorrow.
+* What engineering remains is named, not guessed: the four carrier requirements above, the per-type
+  classification of the 22 undeclared shared record types routed as OQ-3 in
+  `governance/ownership/acquisition-register.md`, and the acceptance evidence the directive says does
+  not exist yet. None of it is an owner act any more, and none of it has been done.

@@ -102,7 +102,7 @@ disposition and SOVD attribution tranches landed, and again on 2026-12-22 when t
 gate landed: the candidate global catalog contains 120
 representative technology targets: 73 executable reference slices (15 wire, 8 restricted model,
 50 native API/ABI) and 47 planned/not-tested targets. 0 catalog entries are fully qualified and
-the completion gate stays BLOCKED. The consolidated suite in this tree is 1017 test methods
+the completion gate stays BLOCKED. The consolidated suite in this tree is 1021 test methods
 (the figure stood at 955 until owner decision F-6 of 2026-12-23 folded the collection's five
 unittest suites into the discovery root, which added 48 defs and left the 14 source-study reference
 fixture methods in `collection-4.0.0/test_fixtures/`; owner decisions F-2 and F-5 landed on the same
@@ -128,7 +128,12 @@ criteria pin's version must be bound from the release authority. The first of th
 modification times as well as bytes, because the generator is deterministic: a rebuild at import time
 leaves identical content, so a census of digests alone reports a clean tree over a module that
 republished every artifact while only meaning to look.
-
+ Four more landed on 2026-12-23 with `tests/test_normative_status.py`, the classification gate over
+`governance/normative-status.json`: it refuses a tracked path carrying no status row, a row naming a path the tree no
+longer tracks, a record that no longer rebuilds from the derivation together with
+`governance/relocation/normative-status-ledger-seed.csv` (the ledger the derivation consumes was an untracked working
+file before that date, so no reader could reproduce the `basis` text), a row that records a review, and a regeneration
+that loses the `PENDING OWNER DECISION F-1` annotation from the native family's basis.
 The last settled hosted verdicts on the lineage this tree descends from are the pair measured on
 2026-12-20 at the landing revision `c6965405a964c31c2531bd214cc4fa578bf07a1a` (the merge of #283, which is where both `main` and
 `pre-main` stood when that pair was read): the

@@ -5,12 +5,18 @@ This file is the complete record of how the register was produced: the register 
 hand-authored, and a row is never written without the rule that put it there. Rerunning this
 script against the same baseline revision and the same ledger reproduces the committed bytes.
 
-Inputs (both read-only):
-  * ``git ls-files`` at the baseline revision -- the key set of the register.
+Inputs (all read-only, all tracked since 2026-12-23):
+  * ``git ls-files`` at the revision being classified -- the key set of the register.
   * the migration ledger CSV, whose ``disposition`` and ``artifact_class`` columns the rules
     below consume, so that a row cannot disagree with its own disposition silently.
-    The wave-2 ledger is an out-of-tree working input, not carried in this repository: it was
-    authored under the file name ``migration-ledger-03.csv``; pass your own path as ``--ledger``.
+    The wave-2 ledger was an out-of-tree working input: it was authored under the file name
+    ``migration-ledger-03.csv``, that file was never tracked, and it exists in no revision of
+    this repository's history. Dated 2026-12-23: ``governance/relocation/normative-status-ledger-seed.csv``
+    now carries the 549 ledger facts the committed register depends on, reconstructed from the
+    ``ledger <DISPOSITION>/<artifact-class>`` tag inside each row's own ``basis`` text, and it is
+    the default ``--ledger``. The eleven rows with no such tag are the per-path overrides below,
+    which never consult the ledger. ``--emit-ledger-seed`` rewrites the seed from the register, so
+    the reconstruction is itself re-runnable rather than a one-time hand edit.
 
 Output: governance/normative-status.json, 2-space indent, LF, sorted keys, byte-stable.
 
@@ -22,13 +28,15 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import re
 import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "governance" / "normative-status.json"
-BASELINE = "b2e702d79866ad94709fb7c55e52c2c57d22b25c"
-RECORDED_ON = "2026-12-22"
+SEED = ROOT / "governance" / "relocation" / "normative-status-ledger-seed.csv"
+BASELINE = "b3ee4be66669e742033a3a48876c42e82519b568"
+RECORDED_ON = "2026-12-23"
 
 HISTORICAL_GOVERNANCE = (
     "governance/design-freeze.md",
@@ -172,16 +180,12 @@ def classify(path: str, ledger: dict[str, str]) -> tuple[str, str]:
     return "informative", f"R16; {tag} -- repository configuration or policy at the tree root"
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--ledger", required=True, type=Path,
-                        help="path to migration-ledger-03.csv")
-    parser.add_argument("--check", action="store_true",
-                        help="report whether the committed register matches, writing nothing")
-    args = parser.parse_args()
+def derive_rows(ledger: dict[str, dict[str, str]], paths: list[str]) -> dict[str, dict[str, str]]:
+    """The register's ``rows`` mapping, from the rule table alone. Writes nothing.
 
-    ledger = load_ledger(args.ledger)
-    paths = tracked_paths()
+    Extracted 2026-12-23 so that ``tests/test_normative_status.py`` can rebuild the record and
+    compare it against the committed bytes without importing a function that touches the tree.
+    """
     rows: dict[str, dict[str, str]] = {}
     for path in paths:
         if path in OVERRIDES:
@@ -196,6 +200,48 @@ def main() -> int:
         else:
             status, basis = classify(path, ledger.get(path, {}))
         rows[path] = {"basis": basis, "review_status": "NOT_RECORDED", "status": status}
+    return rows
+
+
+#: A ``basis`` string written by ``classify`` names the ledger row it consumed. The seed file is
+#: rebuilt from that tag, which is why the register can be re-derived from tracked inputs alone.
+LEDGER_TAG = re.compile(r"^(?:R\d+(?:-[A-Z]+)?); ledger ([A-Z_][A-Z_ /()A-Za-z0-9-]*?)/([a-z-]+) --")
+
+
+def emit_ledger_seed(destination: Path) -> int:
+    """Rewrite the seed CSV from the committed register, so the reconstruction is re-runnable."""
+    committed = json.loads(OUT.read_text(encoding="utf-8"))["rows"]
+    pairs = {}
+    for path, row in committed.items():
+        match = LEDGER_TAG.match(row["basis"])
+        if match:
+            pairs[path] = (match.group(1).strip(), match.group(2))
+    with destination.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.writer(handle, lineterminator="\n")
+        writer.writerow(["original_path", "disposition", "artifact_class"])
+        for path in sorted(pairs):
+            writer.writerow([path, *pairs[path]])
+    print(f"wrote {destination} ({len(pairs)} rows) from {OUT.name}")
+    return 0
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--ledger", type=Path, default=SEED,
+                        help="ledger CSV with original_path/disposition/artifact_class columns "
+                             "(default: the tracked reconstruction seed)")
+    parser.add_argument("--check", action="store_true",
+                        help="report whether the committed register matches, writing nothing")
+    parser.add_argument("--emit-ledger-seed", type=Path, metavar="CSV",
+                        help="rebuild the seed CSV from the committed register and exit")
+    args = parser.parse_args()
+
+    if args.emit_ledger_seed:
+        return emit_ledger_seed(args.emit_ledger_seed)
+
+    ledger = load_ledger(args.ledger)
+    paths = tracked_paths()
+    rows = derive_rows(ledger, paths)
 
     counts: dict[str, int] = {}
     for row in rows.values():
@@ -210,14 +256,28 @@ def main() -> int:
         "limitations": [
             "Every review_status is NOT_RECORDED: no human review, approval or sign-off exists for "
             "any row, and an agent-authored classification is not an independent review.",
-            "The key set is the 560 paths tracked at the baseline revision. The files this lane adds "
-            "are classified in governance/authority-model.md section 6.1 instead, because they were "
-            "untracked when the register was derived and a register must not cite its own output.",
+            "The key set is the tracked index at the moment of derivation, not the 560 paths tracked "
+            "at the 2026-12-22 baseline revision. Dated 2026-12-23: the earlier text said the key "
+            "set stays the baseline's by construction and that the files later waves add were "
+            "classified in governance/authority-model.md section 6.1 instead. That description "
+            "stopped matching the tree once sixty-two tracked paths carried no row anywhere. All "
+            "560 rows inherited from the 2026-12-22 derivation keep the status and basis they were "
+            "given, unchanged -- verified by rebuilding them from this script and the tracked seed "
+            "and comparing row by row. A record regenerated after a wave covers that wave's files; "
+            "tests/test_normative_status.py is the check that it is regenerated.",
             "Two rows carry SUSPENDED status in their basis (schemas/interface.schema.json and "
             "collection-4.0.0/dialect4/schema.json). The suspension is a rule, not a winner; fork "
             "F-4 stays open.",
-            "No automated check reads this register in wave 2 by design. The intended assertion is "
-            "recorded in the wave-2 report as CHECK_NOT_IMPLEMENTED.",
+            "The originally authored wave-2 ledger migration-ledger-03.csv is not in this "
+            "repository and never was; the default input is "
+            "governance/relocation/normative-status-ledger-seed.csv, reconstructed 2026-12-23 from "
+            "the ledger tags inside the committed register's own basis column. A seed rebuilt this "
+            "way records what the register already asserted; it is not independent evidence that a "
+            "disposition was ever reviewed.",
+            "Dated 2026-12-23: the earlier text recorded that no automated check reads this "
+            "register, with the intended assertion written up as CHECK_NOT_IMPLEMENTED. "
+            "tests/test_normative_status.py is that assertion, landed; it checks coverage, "
+            "reproducibility and that no row claims a review, not that any status is correct.",
         ],
         "recorded_on": RECORDED_ON,
         "rows": rows,

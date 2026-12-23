@@ -1,25 +1,31 @@
 {
   "actor": "DELEGATED_AGENT",
-  "baseline_revision": "b2e702d79866ad94709fb7c55e52c2c57d22b25c",
+  "baseline_revision": "b3ee4be66669e742033a3a48876c42e82519b568",
   "counts": {
-    "informative": 460,
+    "informative": 536,
     "normative": 30,
     "historical": 24,
     "rationale": 46,
-    "rows": 560
+    "rows": 636
   },
   "format": "oaif.normative-status/4.0.0",
   "generated_by": "governance/adr/derive-normative-status.py",
   "limitations": [
     "Every review_status is NOT_RECORDED: no human review, approval or sign-off exists for any row, and an agent-authored classification is not an independent review.",
-    "The key set is the 560 paths tracked at the baseline revision. The files this lane adds are classified in governance/authority-model.md section 6.1 instead, because they were untracked when the register was derived and a register must not cite its own output.",
+    "The key set is the tracked index at the moment of derivation, not the 560 paths tracked at the 2026-12-22 baseline revision. Dated 2026-12-23: the earlier text said the key set stays the baseline's by construction and that the files later waves add were classified in governance/authority-model.md section 6.1 instead. That description stopped matching the tree once sixty-two tracked paths carried no row anywhere. All 560 rows inherited from the 2026-12-22 derivation keep the status and basis they were given, unchanged -- verified by rebuilding them from this script and the tracked seed and comparing row by row. A record regenerated after a wave covers that wave's files; tests/test_normative_status.py is the check that it is regenerated.",
     "Two rows carry SUSPENDED status in their basis (schemas/interface.schema.json and collection-4.0.0/dialect4/schema.json). The suspension is a rule, not a winner; fork F-4 stays open.",
-    "No automated check reads this register in wave 2 by design. The intended assertion is recorded in the wave-2 report as CHECK_NOT_IMPLEMENTED."
+    "The originally authored wave-2 ledger migration-ledger-03.csv is not in this repository and never was; the default input is governance/relocation/normative-status-ledger-seed.csv, reconstructed 2026-12-23 from the ledger tags inside the committed register's own basis column. A seed rebuilt this way records what the register already asserted; it is not independent evidence that a disposition was ever reviewed.",
+    "Dated 2026-12-23: the earlier text recorded that no automated check reads this register, with the intended assertion written up as CHECK_NOT_IMPLEMENTED. tests/test_normative_status.py is that assertion, landed; it checks coverage, reproducibility and that no row claims a review, not that any status is correct."
   ],
-  "recorded_on": "2026-12-22",
+  "recorded_on": "2026-12-23",
   "rows": {
     ".coveragerc": {
       "basis": "R16; ledger PRESERVE/repository-config -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    ".editorconfig": {
+      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
@@ -108,6 +114,11 @@
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
+    "CHANGELOG.md": {
+      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
     "CODEOWNERS": {
       "basis": "R16; ledger PRESERVE/repository-config -- repository configuration or policy at the tree root",
       "review_status": "NOT_RECORDED",
@@ -120,6 +131,11 @@
     },
     "CONTRIBUTING.md": {
       "basis": "R16; ledger PRESERVE/markdown-document -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "GOVERNANCE.md": {
+      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
@@ -145,6 +161,11 @@
     },
     "SUPPORT.md": {
       "basis": "R16; ledger PRESERVE/markdown-document -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "VERSION": {
+      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
@@ -528,21 +549,6 @@
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/dialect4/test_behavior.py": {
-      "basis": "R14; ledger MIGRATE/python-test-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
-    "collection-4.0.0/dialect4/test_dialect4.py": {
-      "basis": "R14; ledger MIGRATE/python-test-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
-    "collection-4.0.0/dialect4/test_engineering.py": {
-      "basis": "R14; ledger MIGRATE/python-test-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
     "collection-4.0.0/generate_engineering.py": {
       "basis": "R14; ledger MIGRATE/authoring-tool-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
@@ -583,11 +589,6 @@
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "collection-4.0.0/test_authoring.py": {
-      "basis": "R14; ledger MIGRATE/python-test-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
     "collection-4.0.0/test_fixtures/README.md": {
       "basis": "R14; ledger MIGRATE/markdown-document -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
@@ -620,11 +621,6 @@
     },
     "collection-4.0.0/test_fixtures/study_math.py": {
       "basis": "R14; ledger MIGRATE/authoring-tool-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
-    "collection-4.0.0/test_layout.py": {
-      "basis": "R14; ledger MIGRATE/python-test-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
@@ -703,8 +699,28 @@
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
+    "conformance/clause.md": {
+      "basis": "R14; ledger UNLISTED/unclassified -- portable vector or index; the clause that binds it is not yet authored",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "conformance/ics-proforma.md": {
+      "basis": "R14; ledger UNLISTED/unclassified -- portable vector or index; the clause that binds it is not yet authored",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
     "conformance/manifest.json": {
       "basis": "R14; ledger MIGRATE/conformance-vector -- portable vector or index; the clause that binds it is not yet authored",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "conformance/profiles.md": {
+      "basis": "R14; ledger UNLISTED/unclassified -- portable vector or index; the clause that binds it is not yet authored",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "conformance/statement-map.md": {
+      "basis": "R14; ledger UNLISTED/unclassified -- portable vector or index; the clause that binds it is not yet authored",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
@@ -880,6 +896,41 @@
     },
     "conformance/vectors/OAIF-REF-013.json": {
       "basis": "R14; ledger MIGRATE/conformance-vector -- portable vector or index; the clause that binds it is not yet authored",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "docs/examples-guide.md": {
+      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "docs/glossary.md": {
+      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "docs/known-limitations.md": {
+      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "docs/mapping-guide.md": {
+      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "docs/non-goals.md": {
+      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "docs/release-notes.md": {
+      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "docs/versioning.md": {
+      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
@@ -1193,8 +1244,98 @@
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
+    "governance/adr/0001-normative-status-taxonomy.md": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/adr/0002-authority-resolution-order.md": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/adr/0003-approver-names.md": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/adr/0004-maturity-ladder-thresholds.md": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/adr/0005-register-derivation.md": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/adr/derive-normative-status.py": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
     "governance/architecture-coverage.json": {
       "basis": "R10; AUTHORED INPUT with no writer in the tree (loaded by oaif/architecture.py); its own 'approval' and 'status' fields carry no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/attributes/README.md": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/attributes/ai-act-attributes.md": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/attributes/ai-act-attributes.schema.json": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/attributes/cyber-attributes.md": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/attributes/cyber-attributes.schema.json": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/attributes/digital-twin-attributes.md": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/attributes/digital-twin-attributes.schema.json": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/attributes/out-of-scope.md": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/attributes/regulatory-register.md": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/attributes/safety-attributes.md": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/attributes/sotif-mapping.md": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/authority-model.md": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
@@ -1205,6 +1346,16 @@
     },
     "governance/capability-matrix.json": {
       "basis": "R10; AUTHORED INPUT with no writer in the tree (oaif/register.py:77 reads it); 35 CAP ids over 8 domains, every one carrying status: null, so it describes coverage without claiming any -- preserved behaviour",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/change-control.md": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/compatibility.json": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
@@ -1223,6 +1374,11 @@
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
+    "governance/decision-model.md": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
     "governance/design-freeze.md": {
       "basis": "R8; ledger PRESERVE/markdown-document -- a dated governance record of one revision's state",
       "review_status": "NOT_RECORDED",
@@ -1238,8 +1394,93 @@
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
+    "governance/ipr-policy.md": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/maturity-model.md": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
     "governance/missions/oaif-3.0.0-global-sdv-mission.md": {
       "basis": "R10; ledger PRESERVE/markdown-document -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/normative-status.json": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/owner-decisions-2026-12-22.md": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/ownership/acquisition-register.md": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/ownership/classification.md": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/ownership/itu-t-alignment.md": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/ownership/regional-harmonization.md": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/ownership/register.json": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/ownership/sbom-decision.md": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/platforms/executable-standards-policy.md": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/platforms/fleet-clouddata-mapping.md": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/platforms/hal-mapping-guide.md": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/platforms/middleware-capability-matrix.md": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/platforms/platform-capability-matrix.md": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/platforms/source-acquisition-list.md": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/platforms/zonal-mapping-guide.md": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
@@ -1253,10 +1494,90 @@
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
+    "governance/relocation/destination-decision.md": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/relocation/normative-status-ledger-seed.csv": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/relocation/release-acceptance-matrix-4.0.0.md": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/relocation/release-artifacts.md": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/relocation/release-readiness-scaffold.md": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/relocation/relocation-plan.md": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/relocation/relocation-register.csv": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/terminology.md": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/tool-qualification.md": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
     "governance/verification.md": {
       "basis": "R8; ledger PRESERVE/markdown-document -- a dated governance record of one revision's state",
       "review_status": "NOT_RECORDED",
       "status": "historical"
+    },
+    "grammar/DECISION.md": {
+      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "grammar/capability-matrix.md": {
+      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "grammar/contract-manifest.schema.json": {
+      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "grammar/ebnf.txt": {
+      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "grammar/identity-token-model.md": {
+      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "grammar/lifecycle.md": {
+      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "grammar/representation-limits.md": {
+      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
     },
     "oaif/__init__.py": {
       "basis": "R12; ledger MIGRATE/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
@@ -2068,6 +2389,11 @@
       "review_status": "NOT_RECORDED",
       "status": "normative"
     },
+    "tck/README.md": {
+      "basis": "R14; ledger UNLISTED/unclassified -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
     "tck/cases/TCK-BINDING_CONFORMANCE.json": {
       "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
       "review_status": "NOT_RECORDED",
@@ -2413,6 +2739,11 @@
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
+    "tests/collection_lane.py": {
+      "basis": "R13; ledger UNLISTED/unclassified -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
     "tests/evidence_class_samples.py": {
       "basis": "R13; ledger PRESERVE/test-support-helper -- test evidence traced from an obligation row; a pass is evidence, never the rule",
       "review_status": "NOT_RECORDED",
@@ -2420,6 +2751,11 @@
     },
     "tests/mutation_probe.py": {
       "basis": "R13; ledger PRESERVE/test-support-helper -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/path_import_probe.py": {
+      "basis": "R13; ledger UNLISTED/unclassified -- test evidence traced from an obligation row; a pass is evidence, never the rule",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
@@ -2488,8 +2824,18 @@
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
+    "tests/test_authoring.py": {
+      "basis": "R13; ledger UNLISTED/unclassified -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
     "tests/test_baseline.py": {
       "basis": "R13; ledger PRESERVE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/test_behavior.py": {
+      "basis": "R13; ledger UNLISTED/unclassified -- test evidence traced from an obligation row; a pass is evidence, never the rule",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
@@ -2568,8 +2914,18 @@
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
+    "tests/test_dialect4.py": {
+      "basis": "R13; ledger UNLISTED/unclassified -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
     "tests/test_digest_index.py": {
       "basis": "R13; ledger PRESERVE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/test_engineering.py": {
+      "basis": "R13; ledger UNLISTED/unclassified -- test evidence traced from an obligation row; a pass is evidence, never the rule",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
@@ -2585,6 +2941,11 @@
     },
     "tests/test_evidence_retention.py": {
       "basis": "R13; ledger PRESERVE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/test_extension_generator.py": {
+      "basis": "R13; ledger UNLISTED/unclassified -- test evidence traced from an obligation row; a pass is evidence, never the rule",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
@@ -2625,6 +2986,11 @@
     },
     "tests/test_layer_contract.py": {
       "basis": "R13; ledger CONSOLIDATE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/test_layout.py": {
+      "basis": "R13; ledger UNLISTED/unclassified -- test evidence traced from an obligation row; a pass is evidence, never the rule",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
@@ -2708,6 +3074,11 @@
       "review_status": "NOT_RECORDED",
       "status": "historical"
     },
+    "tests/test_normative_status.py": {
+      "basis": "R13; ledger UNLISTED/unclassified -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
     "tests/test_oem_interface_evaluation.py": {
       "basis": "R13; ledger REGENERATE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
       "review_status": "NOT_RECORDED",
@@ -2783,6 +3154,11 @@
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
+    "tests/test_temp_hygiene.py": {
+      "basis": "R13; ledger UNLISTED/unclassified -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
     "tests/test_traceability.py": {
       "basis": "R13; ledger PRESERVE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
       "review_status": "NOT_RECORDED",
@@ -2815,6 +3191,11 @@
     },
     "tools/native_headers.py": {
       "basis": "R12; ledger MIGRATE/authoring-tool-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tools/version_sync.py": {
+      "basis": "R12; ledger UNLISTED/unclassified -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     }

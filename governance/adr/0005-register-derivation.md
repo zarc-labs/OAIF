@@ -70,3 +70,35 @@ all.
 * The exclusion of this lane's own files is a known, stated incompleteness: after commit, the tree has 574
   tracked paths and the register still has 560 rows. Any check added in wave 3 must compare against the
   baseline set or re-derive, not assume equality with `git ls-files` at HEAD.
+
+
+## Amendment, 2026-12-23 (wave 6)
+
+This record is left as written above; the following supersedes three of its statements and each is
+named rather than quietly corrected.
+
+* **The out-of-tree input is now tracked.** "reproducing it is one command: `python
+  governance/adr/derive-normative-status.py --ledger <path to migration-ledger-03.csv> --check`" was
+  not reproducible by any reader, because that ledger was never committed and exists in no revision:
+  `git log --all --oneline --diff-filter=D -- '*migration-ledger*'` returns nothing and `git ls-files |
+  grep -c ledger` returned 0 at `b3ee4be`. The default `--ledger` is now
+  `governance/relocation/normative-status-ledger-seed.csv`, 549 rows reconstructed from the
+  `ledger <DISPOSITION>/<artifact-class>` tag inside each committed row's own `basis` text, and
+  `--emit-ledger-seed` rebuilds that file from the register. Verified at `b3ee4be`: rebuilding all 560
+  rows in memory through `derive_rows` and comparing row by row returns zero differences in `status`
+  and zero in `basis`. The reconstruction records what the register already asserted; it is not
+  independent evidence that a disposition was reviewed.
+* **The exclusion of a wave's own files is no longer accepted.** The final bullet above instructed a
+  future check to "compare against the baseline set or re-derive, not assume equality with `git
+  ls-files` at HEAD". Measured on 2026-12-23 at `b3ee4be`, that instruction is what left
+  `git ls-files | wc -l` at 634 with 62 of those paths carrying a status in no document at all — the
+  §6.1 prose list named 17 of them and the register held none. `governance/normative-status.json` is
+  now keyed to the tracked set, so the row count and the tracked count are equal by assertion, and the
+  560 inherited rows keep the status and basis they were given: the refresh added rows and relabelled
+  none. Five rows whose keys named the `collection-4.0.0/test_*.py` locations owner decision F-6 moved
+  on 2026-12-22 dropped out, and their moved counterparts appear under their current paths.
+* **A check now reads the register.** `tests/test_normative_status.py`, obligated as OAIF2-106,
+  asserts coverage in both directions, rebuilds the rows from tracked inputs with a tampered-seed
+  control, refuses any row that records a review, and refuses a regeneration that loses the
+  `PENDING OWNER DECISION F-1` annotation from the native family's basis. It asserts none of the
+  statuses is correct. `governance/authority-model.md` §6.4 carries the dated census.
