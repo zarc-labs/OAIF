@@ -179,7 +179,7 @@ conformance/vectors/OAIF-REF-013.json,cd98b1ff0276a846240ea97abe61dde12b828819,1
 docs/examples-guide.md,b573a77710b0dfe5fd89e9624aa4395e56e065d1,10167,145,text,UTF-8 line scan,0,0
 docs/glossary.md,af831ad8a725fbe38edd448003688e0f2e4d37a0,22502,327,text,UTF-8 line scan,0,0
 docs/known-limitations.md,5d46c0f3f2244d839b07f575639b02dc79df04c3,30149,451,text,UTF-8 line scan,0,0
-docs/mapping-guide.md,1b5fc14e91e8efd954376f824b907a963e31891d,12566,215,text,UTF-8 line scan,0,0
+docs/mapping-guide.md,a58f4f4b0360e8a2dfea00121c2d4eb2cfb96f72,12590,215,text,UTF-8 line scan,0,0
 docs/non-goals.md,36db9ceba8576603fc5ffa83c3d0d7c3f747cae4,10180,123,text,UTF-8 line scan,0,0
 docs/release-notes.md,3f23263ed48ab7b38e92eddfcf4be0237380163b,11296,175,text,UTF-8 line scan,0,0
 docs/versioning.md,5ab091097d1686198aa677bc84879a9f0826c47a,8313,106,text,UTF-8 line scan,0,0
@@ -272,7 +272,7 @@ governance/completion-register.json,53732fcc1878d5e0441e0cffbca30eba1621e2a9,809
 governance/contract-only-scope.md,4e44e0e2678c4e579dd0e1ff08a68c2330ff9dc5,7226,51,text,UTF-8 line scan,0,0
 governance/decision-model.md,bae6c4311efc869b2808065850d1d0d1ee10ccc5,14602,192,text,UTF-8 line scan,0,0
 governance/design-freeze.md,8410ca1e107421905fb881e6822d960b1f8b2ced,11175,103,text,UTF-8 line scan,0,0
-governance/evidence-retention.md,2c240e817bc18fd0b64b67f72adb4447be66b73d,39920,423,text,UTF-8 line scan,0,0
+governance/evidence-retention.md,4facfb7c39ded626d90cc288002176bf0bd3fca8,41767,425,text,UTF-8 line scan,0,0
 governance/external-qualification-plan.md,4d51a9f10291a0779f04dad7362a9fbd98e03b3e,33208,289,text,UTF-8 line scan,0,0
 governance/ipr-policy.md,471c9971a8fc08c15f9a5ac914fe971220d460d7,15203,201,text,UTF-8 line scan,0,0
 governance/maturity-model.md,3bc91ebf0f5251edfa17a82b2978f899a6a696db,21937,137,text,UTF-8 line scan,0,0
@@ -311,7 +311,7 @@ governance/relocation/relocation-register.csv,eb800c120e81c6d4410f0548cf5e157a44
 governance/relocation/wp-accounting-4.0.0.md,e6c6dcf76adeca186da56a71d849d56a47d12a60,36459,208,text,UTF-8 line scan,0,0
 governance/terminology.md,cbb2bedc407456ac1eef2eba1196d0fde7c84b42,16446,199,text,UTF-8 line scan,0,0
 governance/tool-qualification.md,7c320d1ec759cd166c632be27ffe95384c86bf11,12989,168,text,UTF-8 line scan,0,0
-governance/verification.md,5f85c74fc03feb29dfb82b2afed0a55b21e98da1,216970,1091,text,UTF-8 line scan,0,0
+governance/verification.md,d30c2658f3776fe340220e25a1663390ff196e17,221830,1093,text,UTF-8 line scan,0,0
 grammar/DECISION.md,a7766bbc964160b69450f95887985e70322a8512,35511,363,text,UTF-8 line scan,0,0
 grammar/capability-matrix.md,c79eef6986e0ff8c234d918377b9ff8d38b3f824,34417,269,text,UTF-8 line scan,0,0
 grammar/contract-manifest.schema.json,51e7f82d3d4ff95ede3f2011d38c1a6d8e2d1e6a,25328,601,text,UTF-8 line scan; JSON parse,0,0
