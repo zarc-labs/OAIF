@@ -5,8 +5,8 @@
     "informative": 547,
     "normative": 30,
     "historical": 24,
-    "rationale": 46,
-    "rows": 647
+    "rationale": 47,
+    "rows": 648
   },
   "format": "oaif.normative-status/4.0.0",
   "generated_by": "governance/adr/derive-normative-status.py",
@@ -2016,6 +2016,11 @@
     },
     "research/opc-ua-fx-tracking-2026-12-21.md": {
       "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
+      "review_status": "NOT_RECORDED",
+      "status": "rationale"
+    },
+    "research/open-issue-gap-assessment-2026-12-23.md": {
+      "basis": "R11; ledger UNLISTED/unclassified -- dated design rationale and derivation input; it states no obligation",
       "review_status": "NOT_RECORDED",
       "status": "rationale"
     },
