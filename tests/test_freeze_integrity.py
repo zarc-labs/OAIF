@@ -393,6 +393,31 @@ class FreezeIntegrity(unittest.TestCase):
                 with self.assertRaises(InvalidContract):
                     file_identity(link, None, "probe")
 
+    def test_fi_cited_verdict_records_a_green_conclusion_in_its_ledger_row(self):
+        # Finding RC-098: the assertions above hold for a run that settled `failure`, because the
+        # manifest's field is named for what last *settled* rather than for what succeeded, and the
+        # ledger is the only place this repository records a hosted conclusion. A red citation backs
+        # the record's present-tense gate sentence with a verdict that attests nothing.
+        # Kept inside the method: `governance/relocation/destination-decision.md:128` cites this
+        # file by line number, and a module-level constant above would move every line it names.
+        conclusion = re.compile(r"conclusion `([a-z_]+)`")
+        outcomes = {}
+        for raw in ledger_rows():
+            cells = [c.strip() for c in raw.strip().strip("|").split("|")]
+            run_id = int(RUN_LINK.search(cells[0]).group(1))
+            token = conclusion.search(cells[3])
+            self.assertIsNotNone(token, f"ledger row {run_id} records no hosted conclusion")
+            self.assertNotIn(run_id, outcomes, "a run ID is recorded in two ledger rows")
+            outcomes[run_id] = token.group(1)
+        self.assertTrue(outcomes, "no ledger row was read, so this check is vacuous")
+        self.assertIn("failure", set(outcomes.values()),
+                      "the reader would accept a row that records no red verdict at all")
+        cited = self.record.get("last_settled_verdict_run", self.record.get("prior_ci_run"))
+        self.assertIsNotNone(cited, "the freeze record cites no settled verdict")
+        self.assertIn(cited, outcomes, f"the cited run {cited} has no ledger row")
+        self.assertEqual(outcomes[cited], "success",
+                         f"the freeze record cites a verdict whose row records {outcomes[cited]}")
+
 
 if __name__ == "__main__":
     unittest.main()

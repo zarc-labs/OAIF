@@ -64,9 +64,9 @@ verdict are the ones committed. The freeze record `governance/baseline-4.0.0.jso
 
 | Freeze field | Value |
 | --- | --- |
-| `last_settled_verdict_run` | 51228195168 |
+| `last_settled_verdict_run` | 51235381820 |
 | `last_settled_verdict_tests` | 1006 |
-| `last_settled_verdict_revision` | e88f63dd1af287a06e45e809964a95d07c48fe60 |
+| `last_settled_verdict_revision` | 5d003f6258cebd6694c7467496e52210965c7e99 |
 
 plus its `counts` block, and one row per tracked artifact of the frozen revision giving path, byte
 size and SHA-256 -- rows that include `.github/workflows/verify.yml` itself and this record, so the
@@ -178,6 +178,21 @@ record depends on -- passes inside the attested lineage. It is the same 1006-met
 above it, because nothing under the tests tree moved between those two revisions. Nothing about the older
 cited runs is re-measured here, and both rows stay in `governance/verification.md` with the date on which
 each was true.
+Moved again on 2026-12-23 by the re-pin over the promotion of the reviewed tip to the release branch: until
+that re-pin the three cells above read `last_settled_verdict_run` 51228195168, `last_settled_verdict_tests`
+1006 and the revision `e88f63dd1af287a06e45e809964a95d07c48fe60`, which is a green `pre-main` verdict and was
+the newest settlement when it was written. The citation now names run 51235381820, dispatched by the push of
+`5d003f6258cebd6694c7467496e52210965c7e99` -- the revision the 4.0.0 review closed on -- and it is the first
+verdict to settle on the release branch itself: its one job `158258571789` reports `Ran 1006 tests in 218.659s`
+then `OK`, with no `FAIL:` line and no `##[error]` line in its retained log. The test count in the table is that
+run's own measurement, not this tree's census: the tree this record freezes derives **1007** methods, because
+review finding RC-098 added `test_fi_cited_verdict_records_a_green_conclusion_in_its_ledger_row` -- the assertion
+that refuses a freeze record citing a verdict which settled `failure`, which is the state this table's own
+history passed through twice (rows 51226593095 and 51198992159 in `governance/verification.md` record red
+citations that every assertion here accepted). `verdict_at_source_revision` stays `false` and
+`verdict_revision_relation` stays `STRICT_ANCESTOR_OF_FROZEN_REVISION`, because a manifest cannot cite a verdict
+at its own tip. Nothing about the older cited runs is re-measured here, and each older value above is kept as a
+dated paragraph rather than rewritten.
 
 ## What is NOT retained
 
