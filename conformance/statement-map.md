@@ -9,7 +9,7 @@ marked candidate; nothing here admits an obligation, maps a standard, or records
 | Identity system | Authority | Members | Traces to |
 | --- | --- | --- | --- |
 | Normative statements | `specification/core.md:99` (§7 register, bullets from `specification/core.md:103`) | **105** `OAIF2-NNN` | `specification/requirements.md` rows, which cite test methods by name |
-| Specification-suite cases | `tests/*.py` | **949** methods, `^\s*(?:async\s+)?def\s+(test_\w+)` | 105 statements, via `tests/test_traceability.py:184` |
+| Specification-suite cases | `tests/*.py` | **1,011** methods (949 before owner decision F-6 folded the collection's suites in), `^\s*(?:async\s+)?def\s+(test_\w+)` | 105 statements, via `tests/test_traceability.py:184` |
 | Kit activities | `governance/missions/oaif-3.0.0-global-sdv-mission.md` §18, read by `oaif/tck.py:213` | **20** `TCK-*` cases over 48 fixture files | mission bullets **only** |
 | Canonicalisation vectors | `conformance/manifest.json:1` | **35** `OAIF-CAN-NNN` | `tests/test_conformance_vectors.py`, not to any statement |
 | §12 verification areas | the owner's directive | 14 | nothing in-tree |
@@ -51,7 +51,7 @@ Three measured disconnects make this a gap rather than a relabelling exercise:
 | --- | --- | --- |
 | `TCK-*` | a kit case, one per mission §18 activity | name is `TCK-` + slug of the bullet; derived at `oaif/tck.py:213`, so it arrives with the bullet or not at all |
 | `OAIF-CAN-NNN` | a canonicalisation vector | pinned in `conformance/manifest.json` with its own `sha256` |
-| `test_*` | a suite method acting as a case | already bound by `tests/test_traceability.py:184`; 949 unique names over 980 citation instances, so 31 names serve two statements |
+| `test_*` | a suite method acting as a case | already bound by `tests/test_traceability.py:184`; 1,011 unique names over 1,042 citation instances, so 21 names serve more than one statement (15 twice, 3 thrice, 2 four times, 1 five times) |
 | `OAIF-E-N` | an erratum | see `conformance/errata.md` |
 | `GAP-<NNN>` | a declared gap in this file | allocated here only, monotonic, never reused |
 
@@ -87,13 +87,13 @@ The mechanical trace that exists today, with its measured aggregates:
 | `OAIF2-094` | the kit register is re-derived from the tree it claims on | 18 `test_tck_*` names | all 20 implicitly | none | **TRACED** |
 | `OAIF2-095` | both directions execute; a mismatched refusal is a forged pass; rungs and deferral stated | 16 `test_tck_*` names (34 distinct across the two rows) | all 20 | none | **TRACED** |
 | `OAIF2-067` | no claim against an unstated identifier | 0 kit, suite only | none | none | PARTIAL — the rule exists, nothing enforces statement↔case binding |
-| `OAIF2-001` … `OAIF2-105` | — | 949 names over 105 rows | **2 rows cite kit methods; 103 do not** | 0 rows cite a vector | **UNBRIDGED** |
+| `OAIF2-001` … `OAIF2-105` | — | 1,011 names over 105 rows | **2 rows cite kit methods; 103 do not** | 0 rows cite a vector | **UNBRIDGED** |
 
 Reproduce with
 `python -c "import re,pathlib;t=pathlib.Path('specification/requirements.md').read_text(encoding='utf-8');r=dict((m[0],m[2]) for m in re.findall(r'(?m)^\| (OAIF2-\d{3}) \| (.+?) \| (.+?) \|$',t));print([len(set(re.findall(r'test_tck_[A-Za-z0-9_]+',r[k]))) for k in ('OAIF2-094','OAIF2-095')])"`
 → `[18, 16]`.
 
-The reading: the suite side is already bridged — every one of the 949 methods is cited by name from an
+The reading: the suite side is already bridged — every one of the 1,011 methods is cited by name from an
 obligation row, which is what makes lost coverage visible. The kit side is bridged at exactly two
 statements, and both of them are *about the kit* rather than about a subject. No statement about timing,
 state, resources or performance has a kit-side trace, because the kit's identifiers come from the

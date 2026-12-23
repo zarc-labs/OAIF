@@ -141,7 +141,7 @@ and which become declared gaps:
 | TCK activities / fixture files | 20 / 48 | `tck/cases/`, `tck/fixtures/` |
 | Conformance vectors | 35 | `conformance/vectors/` |
 | Cross-language byte agreement without a vendor stack | 1 Node peer | `tests/peers/observation.mjs` (200 lines, stays in `tests/`) |
-| Specification suite | 949 collected methods (954 `def test_` across 71 modules; the 5-method difference is the `gapped` set in `tests/test_traceability.py:191-197`) | `tests/` |
+| Specification suite | 949 collected methods when this row was measured (954 `def test_` across 71 modules; the 5-method difference was the `gapped` set in `tests/test_traceability.py:191-197`). Re-measured 2026-12-23 at `446e1dd`: 1,011 `def test_` across 75 modules, 1,011 cited, 0 gapped -- the F-6 fold and the gates that followed changed both counts | `tests/` |
 
 | Lost, with no portable substitute | Why |
 | --- | --- |

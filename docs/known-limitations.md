@@ -343,9 +343,13 @@ its generator, not in the bytes.
 
 Three things this list does **not** claim:
 
-- It does not claim the contract surface is untested. 949 test methods are defined, all 949 are cited
-  by name in `specification/requirements.md`, and the freeze record cites a settled run reporting
-  `Ran 949 tests`. The limitation is about *qualification*, not about whether the suite runs.
+- It does not claim the contract surface is untested. Re-measured 2026-12-23 at `446e1dd`: 1,011 test
+  methods are defined across 75 `tests/test_*.py` modules, all 1,011 are cited by name in
+  `specification/requirements.md` (0 uncited), and the required consolidated verdict at `715fecd` (run
+  51248400925) reports `Ran 1011 tests in 175.579s` then `OK` with zero `##[error]` lines. The figures
+  this bullet carried -- 949 defined, 949 cited, `Ran 949 tests` -- were the census before owner decision
+  F-6 folded the collection's suites into `tests/`. The limitation is about *qualification*, not about
+  whether the suite runs.
 - It does not claim the binding catalog overstates coverage. It does the opposite: the catalog's scope
   field states "Representative worldwide evaluation register; open-ended, not exhaustive", and 73
   `EXECUTABLE_SLICE` labels are narrow by design — each carries exactly one read-only uint32 property or

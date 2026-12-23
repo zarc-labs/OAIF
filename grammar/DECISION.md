@@ -20,7 +20,7 @@ reserved to the owner, and they are separable from F-4.
 | Their required key sets are disjoint | D3 `:1573-1578` requires `format, id, version, description, members`; D4 `:526-533` requires `format, identity, revision, purpose, types, interactions`. No document can satisfy both |
 | The D3 schema rejects its own corpus | 25 of 25 files in collection-4.0.0/contracts/ fail `interface.schema.json`, on one error only: `'oaif/4.0.0' was expected`. Every other assertion holds. Command and output in `identity-token-model.md` §2.1 |
 | Neither grammar is a superset | D4 has no key for `outcome`, `facets`, `profiles`, `effect`, `access`, `stream`, `tensor`, `external` -- verified by substring over `dialect4/schema.json`: all eight absent. D3 has no field for `ACTION_STATES`, the syntax-class `syntax` reference, `min_chars`/`max_chars`, `min_length`, or `unique` |
-| Neither is verified where the other is | Consolidated CI runs 949 of 1,011 methods; all 62 collection methods, including every dialect-4 grammar test, run only from `.github/workflows/verify-collection-4.yml`, scoped to the `4.0.0` branch. Nothing on `recon/*` executes the D4 grammar |
+| Neither is verified where the other is | Consolidated CI discovers **every method the suite defines** -- 1,011 `def test_` across 75 `tests/test_*.py` modules at `446e1dd` (2026-12-23) -- because owner decision F-6 folded the collection's five unittest suites into `tests/`; the 14 methods left under `collection-4.0.0/test_fixtures/source_study/test_study.py` are reference fixtures run by `collection-4.0.0/run_checks.py` from `.github/workflows/verify-collection-4.yml`, which is the designed split, not a gap. What the collection lane alone still owns is the dialect-4 grammar execution against the pinned 3.0.0 source validator; no `recon/*` branch runs it. Re-measured 2026-12-23: the sentence this row replaced read "Consolidated CI runs 949 of 1,011 methods; all 62 collection methods ... run only from ...", which F-6 made false |
 | The duplicate-const gate does not span the two trees | `tests/test_artifact_classes.py:367` asserts "two schemas declare one format dialect" but enumerates only `schemas/*.schema.json`, and `tests/` has no knowledge of collection-4.0.0/ (verified negative) |
 
 ## 2. The two candidate resolutions
@@ -74,7 +74,8 @@ Two sub-branches, because "pick one" has two directions and their losses are not
    `profiles`, `extensions`, `ACTION_STATES`, `stream`, `tensor`, `external`, or any scalar base other
    than `rational`/`uint64`. The non-zero exceptions, which are what actually breaks on decision day,
    are: the D3 input census (used on every read), the 1..128 ceilings (used), the 918 value cases
-   (D4), the 62 collection tests (D4), and the three SDK emitters (D4).
+   (D4), the 62 collection tests (D4 -- 48 of those methods moved into `tests/` under owner decision F-6 and 14 remain
+   collection-side fixtures; the count names the same tests either way), and the three SDK emitters (D4).
 3. **Any branch that changes a contract file collides with wave 1 lane 1** (16 modified modules,
    including `oaif/contract.py`) and with constraint C-2b (un-pinned until the wave's final re-pin).
    This is a scheduling fact about the decision, not an argument against it.

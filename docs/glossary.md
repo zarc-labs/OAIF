@@ -44,7 +44,7 @@ Defined normatively at `specification/interoperability.md:328-333`, in three sen
 distinguish. The register sense — a row `OAIF2-nnn` in `specification/requirements.md` labelled
 "Proposed obligation" and traced to named test evidence — is the one this glossary's remaining entries
 depend on. 105 such rows exist, measured by `tests/test_traceability.py`, and every `def test_` in the
-suite must be cited by name in one of them: 949 defined, 949 cited, 0 uncited, 0 gaps.
+suite must be cited by name in one of them: re-measured 2026-12-23 at `446e1dd`, 1,011 defined, 1,011 cited, 0 uncited, 0 gaps (949 was the census before the F-6 fold and the RC-035/RC-033 gates).
 
 The word's second sense is the RFC 2119 MUST/SHOULD statement (`specification/core.md:5`), and
 `specification/core.md:5` qualifies even that: the terms "express **proposed** obligations … subject to
