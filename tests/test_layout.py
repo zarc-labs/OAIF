@@ -141,7 +141,7 @@ class LayoutTests(unittest.TestCase):
         covered by this leg automatically, and running it where the harness runs it moves the failure
         into the required job.
         """
-        source = (ROOT / "collection-4.0.0" / "run_checks.py").read_text(encoding="utf-8")
+        source = (HERE / "run_checks.py").read_text(encoding="utf-8")
         tree = ast.parse(source)
         selected = None
         for node in tree.body:
