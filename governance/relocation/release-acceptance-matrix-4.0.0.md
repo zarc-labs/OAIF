@@ -13,10 +13,13 @@ The directive also states, verbatim, that "No blanket percentage may substitute 
 percentage appears anywhere below — and that "A successful CI run is necessary where applicable but not
 sufficient."
 
-**Revisions referenced.** Baseline: `2f2a57f`, the revision the reconstruction started from. Proposed release
-revision: `03ff38262cffa96ef96c16754d59ea0b8f62a4d3`, the tip every figure below was measured at and the
-revision the last settled green verdict ran on. Every count is reproducible from the commands in the last
-section at that revision; none is carried from an earlier document.
+**Revisions referenced.** Baseline: `2f2a57f`, the revision the reconstruction started from. Verdict revision:
+`03ff38262cffa96ef96c16754d59ea0b8f62a4d3`, the revision the cited green run executed and the tip `main`,
+`pre-main` and `4.0.0` carried when this register was written. Every count below was measured at that revision
+and is reproducible from the commands in the last section, and none is carried from an earlier document. One
+figure moves by the act of reading this page: a file census at the revision carrying this register returns one
+more tracked path than the verdict revision does, because this file is that addition. Where a row depends on such
+a count it states both, which is the only form a self-referential register can honestly take.
 
 **Status vocabulary.** `MET` means the criterion holds at the proposed revision with the evidence reachable from
 this tree. `PARTIAL` means in-scope work exists and is verified but a stated limb does not hold. `BLOCKED` means
@@ -27,9 +30,9 @@ no criterion in this set is inapplicable to a contract-and-reference-implementat
 
 | ID | Criterion (owner's wording, abbreviated) | Status | Decisive evidence at `03ff3826` | Remaining action |
 |---|---|---|---|---|
-| A01 | Artifact accounting, line-level review, dispositions | PARTIAL | `governance/baseline-4.0.0.json` carries one row per tracked file; 633 tracked, 483 at `2f2a57f`, 151 added, 1 removed | Extend the line-level review census over the 151 added files |
+| A01 | Artifact accounting, line-level review, dispositions | PARTIAL | `governance/baseline-4.0.0.json` carries one row per tracked file: 633 rows while the tree tracks 634, the gap being the manifest's own exclusion at `oaif/baseline.py:304`. 483 files were tracked at `2f2a57f`; 152 have been added and 1 removed since, the last of the additions being this register | Extend the line-level review census over the files added since `2f2a57f` |
 | A02 | No valid engineering work silently lost | PARTIAL | `governance/relocation/relocation-register.csv`: 99 rows, dispositions EXTERNALIZE 73 / ARCHIVE 20 / PRESERVE 4 / CONSOLIDATE 2, none REMOVE | Record the review the register declares absent; resolve the missing archive named at `governance/verification.md:790` |
-| A03 | Migrated contract identity, mapping, preserved evidence | PARTIAL | 45 tracked files under collection-4.0.0/dialect4; each contract declares `"format": "oaif/4.0.0"`; source revision recorded at `CHANGELOG.md:96` | Publish per-contract field and semantic mapping rather than a declared structural projection |
+| A03 | Migrated contract identity, mapping, preserved evidence | PARTIAL | 45 tracked files under collection-4.0.0/dialect4; 30 carry the quoted identity string `"oaif/4.0.0"`, of which 25 are the contract documents and all 25 declare it as their `format`; source revision recorded at `CHANGELOG.md:96` | Publish per-contract field and semantic mapping rather than a declared structural projection |
 | A04 | One authoritative normative grammar | **BLOCKED** | `grammar/DECISION.md:187` reads `AWAITING_OWNER_DECISION` on section 2, fork F-4, for all three branches | Owner decision F-4. No agent-held act can produce it |
 | A05 | Contracts traceable; no duplicate authorities | PARTIAL | `governance/completion-register.json`: 476 rows, requirement_reference distributed 276 mission / 149 `specification/requirements.md` / 36 research / 15 `governance/release-gates.json`; the `test_traceability.py` suite keeps the OAIF2 identifier sequence contiguous | Same fork as A04: two candidate grammar identities is the duplicate authority this criterion refuses |
 | A06 | No hardware-dependent production realization; examples non-normative | PARTIAL | 21 modules match `oaif/native*.py`; two `CDLL` call sites, `oaif/native_accelerator.py:44` and `oaif/native_column.py:39`; the phrase "non-normative" occurs once across twelve `specification/*.md` files | Adopt one example-normativity marker and apply it; land the F-1 quarantine the row at `governance/owner-decisions-2026-12-22.md:27` shows is open |
@@ -101,22 +104,25 @@ file's own provenance that `self_attested` is true and `external_pinned_record` 
 Run these at `03ff38262cffa96ef96c16754d59ea0b8f62a4d3`. Each prints a number this table states.
 
 ```bash
-git ls-files | wc -l                                                     # 633 tracked files
-git ls-tree -r --name-only 2f2a57f | wc -l                               # 483 at the baseline
-git diff --name-only --diff-filter=A 2f2a57f HEAD | wc -l                # 151 added
-git diff --name-only --diff-filter=D 2f2a57f HEAD | wc -l                # 1 removed
+git ls-tree -r --name-only 2f2a57f | wc -l                         # 483 tracked at the baseline
+git ls-files | wc -l                                               # 633 at 03ff3826, 634 at this register
+git diff --name-only --diff-filter=A 2f2a57f 03ff3826 | wc -l      # 151 added by the verdict revision
+git diff --name-only --diff-filter=D 2f2a57f 03ff3826 | wc -l      # 1 removed
+git show 03ff3826:governance/baseline-4.0.0.json | python -c "import json,sys;print(len(json.load(sys.stdin)['files']))"  # 632 pinned rows then
 python -c "import json;print(len(json.load(open('governance/completion-register.json',encoding='utf-8'))['rows']))"        # 476
 python -c "import csv;r=list(csv.DictReader(open('governance/relocation/relocation-register.csv',encoding='utf-8')));print(len(r),{k:[x['disposition'] for x in r].count(k) for k in set(x['disposition'] for x in r)})"   # 99 rows
 python -c "import json;t=json.load(open('tck/kit.json',encoding='utf-8'));print(len(t['activities']),len(t['cases']),len(t['ladder']))"                 # 20 20 7
 python -c "import json;print(len(json.load(open('bindings/catalog.json',encoding='utf-8'))['entries']))"        # 120
-git ls-files 'collection-4.0.0/dialect4/*' | wc -l                       # 45 migrated files
-ls oaif/native*.py | wc -l                                               # 21 campaign modules
-grep -rn CDLL oaif --include='*.py' | wc -l                              # 2 real call sites
-git tag | grep -cE '^v'                                                  # 2 release-shaped tags of 41
+git ls-files 'collection-4.0.0/dialect4/*' | wc -l                 # 45 migrated files
+git ls-files 'collection-4.0.0/dialect4/contracts/*' | wc -l       # 25 of them are contract documents
+git grep -l '"oaif/4.0.0"' 03ff3826 -- collection-4.0.0/dialect4 | wc -l   # 30 files carry the quoted identity
+ls oaif/native*.py | wc -l                                         # 21 campaign modules
+grep -rn CDLL oaif --include='*.py' | wc -l                        # 2 real call sites
+git tag | grep -cE '^v'                                            # 2 release-shaped tags of 41
 git cat-file -s $(git rev-parse f6dee63^:governance/baseline-3.0.0.json) # 77029
-python -m tools.version_sync --check; echo "rc=$?"                       # rc=0
+python -m tools.version_sync --check; echo "rc=$?"                 # rc=0
 python -c "import re,pathlib;print(sum(len(re.findall(r'^\s*def\s+(test_[A-Za-z0-9_]+)\s*\(',p.read_text(encoding='utf-8'),re.M)) for p in sorted(pathlib.Path('tests').glob('test_*.py'))))"   # 1017 test methods
-gh run view 51259521928 -R zarc-labs/OAIF --log | grep -E "Ran [0-9]+ tests|^.* OK$" | tail -2
+gh run view 51259521928 -R zarc-labs/OAIF --log | grep -E "Ran [0-9]+ tests in | OK$" | tail -2
 ```
 
 One caution that cost a correction: the last-but-one line is the census `tests/test_spec_claims.py` publishes. A
