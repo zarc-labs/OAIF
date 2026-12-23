@@ -160,7 +160,8 @@ Three further refusals are already recorded in the normative text and a mapping 
 what they deny:
 
 1. **A projection is not a toolchain qualification.** For the eight restricted model targets, the published
-   native schema and compiler tools are not run, and `governance/verification.md:1004-1005` records the acceptance
+   native schema and compiler tools are not run, and `governance/verification.md:1085-1086` -- the pointer,
+   re-derived on 2026-12-23, which read `:1004-1005` until the records above that clause grew -- records the acceptance
    clause as "unmet for all eight, and they stay restricted", because `oaif/models.py` checking its own
    projection is exactly why the register asks for an external one.
 2. **Soundness plus completeness-within-declared-caps is not language equality.** The engineering-identifier
