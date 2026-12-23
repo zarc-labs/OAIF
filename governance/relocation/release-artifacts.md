@@ -33,7 +33,30 @@ Three independent hash layers exist and the rebuild must keep all three rather t
    `tests/test_release_gates.py` / OAIF2-098 require the tree to be a pure function of its inputs:
    "no clock, no host fact, no environment".
 3. **Provenance pins.** Source-trace and crosswalk rows carry `git_blob_sha1`; `collection-4.0.0/review-census-2f2a57f.csv`
-   is byte-frozen because it carries its own blob column.
+   is byte-frozen because it carries its own blob column. That instrument is no longer only a hand-assembled
+   record: `tools/review_census.py [REV] --out governance/relocation/review-census-<sha7>.csv` regenerates it
+   for any named revision, taking every figure from git objects rather than from the checkout — `git ls-tree -r -z REV`
+   for the blob id, one `git cat-file --batch` stream for the bytes, each id then confirmed a second way from the
+   same path — so a host whose line endings differ from the repository's cannot move `bytes` or `lines`. Its output
+   is byte-stable for one revision: two runs hash identically (`python tools/review_census.py 2f2a57f | sha1sum`, twice).
+   Measured against the committed instrument at `2f2a57f`, it reproduces **482 of the 483** rows field for field,
+   including the single `trailing_whitespace_lines` hit and all 483 zero `marker_candidates`. The exception is
+   `conformance/vectors/OAIF-CAN-009.json`: its row reads `lines=5` while the blob it names — the same
+   `git_blob_sha1` the row carries, `492c0d0987dc08734c98b35e547cd7e798463024` — holds one LF-terminated line
+   (`git cat-file blob 2f2a57f:conformance/vectors/OAIF-CAN-009.json | wc -l` → `1`), so those two figures do not
+   describe the same object. The published 2f2a57f file is also not sorted as a whole: its first 449 rows are the
+   parent tree's paths in sorted order, with no descent among them, and its last 34 are appended out of that order,
+   with 14 descents inside that block.
+   The split is verified rather than inferred — `git ls-tree -r --name-only ecc57329 | wc -l` returns 449 for the
+   parent `2f2a57f` names, and those last 34 rows are exactly the 34 paths `2f2a57f` adds over it. This is the
+   shape `REVIEW-2026-12-22.md` describes when it records reading 449 parent blobs and separately obtaining the
+   SHA of 34 added branch files. The generator imposes one order instead (every row sorted by the UTF-8 bytes of
+   the path), so a reader can diff two revisions' censuses positionally. `tests/test_review_census.py`
+   gates a published census against HEAD's tree in both directions and against HEAD's blobs; like the freeze
+   manifest it excludes its own path, since a file cannot carry its own SHA-1, so the record measures the commit
+   that lands the generator and is published in the commit after it. This says which mechanical scan ran over each
+   blob and what it counted — it records no review, disposition, approval or reviewer, and it does not close the
+   A01 row of `release-acceptance-matrix-4.0.0.md`, which remains for the owner's review to settle.
 
 The reproducibility rule to state in the release record, verbatim as an acceptance item:
 
