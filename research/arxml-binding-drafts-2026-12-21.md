@@ -53,6 +53,15 @@ items are not asserted anywhere in this record:
   XML-schema-heavy, exactly the portability gap an OAIF-style normalized model targets.
 - Release rhythm verified twice yearly: **R23-11 → R24-11 → R25-11** (latest published
   2025-11). Any release newer than R25-11 is out of this record's scope and **UNVERIFIED**.
+- **Amendment, 2026-12-23 (review finding RC-037).** The bullet above is superseded on the edition
+  and sound on the method. `research/reference-provenance-2026-12-21.md:90` quotes the publisher's
+  own Classic and Adaptive pages as "Current Release AUTOSAR Classic Release R26-11" and "Current
+  Release … AUTOSAR Adaptive Release R26-11", and
+  `research/standards-body-alignment-2026-12-21.md` carries the dated reconciliation of the two
+  captures taken the same day, including the measurement that the `/standards` portal itself names no
+  edition. Nothing else here moves: the edition a slice pins is still an owner input rather than a
+  value this record adopts, the checklist below is still entirely uncleared, and the blocker on these
+  drafts is the rights position, not the edition number.
 - "OME-T" could not be verified as an AUTOSAR artefact (survey finding); this record asserts
   neither its existence nor anything else the survey refused.
 - GAP-REPORT §2 ranks the ARXML rows "the highest-value binding targets" with rights routed
@@ -118,8 +127,10 @@ partnership named as the route. Rights holder: AUTOSAR e.V. The checklist below 
 prerequisite list a future admission campaign must clear; **none of it is cleared**:
 
 1. AUTOSAR membership, partnership or licence tier sufficient to read the ARXML schemas of
-   the edition a slice pins (the survey-verified latest is R25-11; a later edition would need
-   fresh verification). **EXTERNAL PREREQUISITE — not obtained; no request recorded.**
+   the edition a slice pins (the capture this draft was written from said R25-11; the provenance
+   survey of the same date quotes the publisher at R26-11, so the edition is re-read from the
+   publisher rather than inherited from either record — corrected 2026-12-23 under RC-037).
+   **EXTERNAL PREREQUISITE — not obtained; no request recorded.**
 2. A rights determination covering publication of any derived mapping material. Open per the
    rows' own prose: no partnership or licence position was ever requested, so nothing is
    recorded on what it would permit.

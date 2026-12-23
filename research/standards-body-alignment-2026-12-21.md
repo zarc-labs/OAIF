@@ -59,7 +59,7 @@ platform rows.
 - **Body surface (survey).** AUTOSAR Partner e.V.; Classic (statically configured, signal-oriented)
   and Adaptive (ARA: service-oriented, POSIX, SOME/IP, IPC, network management, OTA-capable)
   platforms; interface contracts as ARXML. Cadence verified twice yearly: R23-11, R24-11,
-  **R25-11 latest (published 2025-11)**. SOME/IP is mandatory in Adaptive; open reference
+  **R25-11 latest (published 2025-11)** — superseded on 2026-12-23, see the amendment below. SOME/IP is mandatory in Adaptive; open reference
   implementation vsomeip (COVESA). Open-source tooling: openDuT (Eclipse).
 - **OAIF touchpoints.** Five catalog rows (table above): `AUTOSAR-CLASSIC` and `AUTOSAR-ADAPTIVE`
   are `PLANNED_NOT_TESTED`; `AUTOSAR-FO` is an `EXECUTABLE_SLICE` exercising a SOME/IP request
@@ -68,6 +68,30 @@ platform rows.
   rather than the portal.
 - **Movement to watch.** R25-11 is the latest published release per the survey; the next cadence
   point is not recorded in the survey and would be UNVERIFIED here.
+- **Amendment, 2026-12-23 (review finding RC-037).** The "latest published release" figure in the two
+  bullets above is the outlier among the captures this wave produced, and it is superseded here
+  rather than deleted: `research/reference-provenance-2026-12-21.md:90` records row 17 as
+  `VERIFIED-EDITION` / `R26-11 (Classic and Adaptive)` and quotes the publisher's own wording from
+  two sub-pages (`autosar.org/standards/classic-platform`: "Current Release AUTOSAR Classic Release
+  R26-11"; `autosar.org/standards/adaptive-platform`: "Current Release ... AUTOSAR Adaptive Release
+  R26-11"); `bindings/catalog.json:1954` lists `R26-11` among "Edition tokens read from a fetched
+  document"; `research/oem-interface-evaluation-2026-12-20/oem-interface-evaluation.json` carries
+  `"exact_version": "R26-11"` in its AUTOSAR block; and
+  `governance/platforms/platform-capability-matrix.md:135` repeats the token while stating that no
+  platform version is asserted beyond the editions the catalog read. `governance/compatibility.json`
+  already quarantines the same row as "an AUTOSAR platform edition, not a CAPI edition, and this lane
+  did not re-read it". So the disagreement is between two dated captures taken on 2026-12-21, not
+  between a read and a guess, and the capture that quoted the publisher is the one this record ignored.
+- **Re-read attempted, 2026-12-23.** `autosar.org/standards` was fetched again: its readable text
+  names the Classic Platform, Adaptive Platform and Foundation sections and their links and carries
+  **no release token at all**, which is precisely the limitation the provenance row's own limitation
+  column recorded ("the cited portal (autosar.org/standards/) names no edition"). This amendment
+  therefore does not newly establish a current edition from the publisher; it establishes that the
+  sub-page quotations are the only publisher-read edition evidence in the tree and that the R25-11
+  figure above was survey-captured and never re-read. Nothing is admitted by it:
+  `specification/references.md:17` stays `NOT_VERIFIED` and gated, crosswalk :17's rule that an
+  admitted binding pins a release rather than the rolling portal stands unchanged, and the edition a
+  future binding pins remains an owner-verified input rather than a value this record adopts.
 - **Gap.** The survey ranks ARXML interface/service templates (+ SOME/IP bindings) as OAIF's most
   direct competitive frame — high overlap, weaker portability/tool-independence. An ARXML↔OAIF
   crosswalk draft is the obvious next mapping exercise; it is not filed here and remains an
