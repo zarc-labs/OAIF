@@ -138,10 +138,20 @@ govern them, all recorded in the artifacts themselves:
 neighbours. None of them is edited by hand; a hand-edited derived record is a defect even when the
 bytes it ends up with look right.
 
-The completion register is capped: `oaif/register.py:1637` sets `PUBLICATION_LIMIT = 1_000_000` and
-`oaif/register.py:1750` refuses a payload over it. This is a real design constraint on evidence, not a
+The completion register is capped: `oaif/register.py:1641` sets `PUBLICATION_LIMIT = 1_000_000` and
+`oaif/register.py:1754` refuses a payload over it. This is a real design constraint on evidence, not a
 formality: adding a row is a decision with a measured cost, and the register carries a ceiling precisely
 so that growth is visible before it is silently accommodated.
+
+Dated 2026-12-23, at the revision this wave publishes: those two line numbers moved by four. The
+constant stood at `:1637` and the refusal at `:1750` at `446e1dd`, which is the revision the records
+below and in `governance/relocation/` measured against. The four are net and attributable: the
+quarantine commit `017cc5b` grew the `slice_module` branch at `oaif/register.py:559` from one line to
+five, and `bb68ea6` changed three lines in place without moving anything; measured as
+`git diff -U0 446e1dd 92a2f6f -- oaif/register.py`. `0d8b7a5` then restored the file to 1826 lines
+exactly, so the citations still resolving are the ones this corpus means. A record here that quotes
+`:1637` or `:1750` is quoting its own measurement revision and is left alone rather than rewritten; the
+two in this paragraph are the present-tense rule, so they are the ones that had to move.
 
 **Correction 2026-12-23.** This paragraph read "`oaif/register.py:1633` sets `PUBLICATION_LIMIT =
 MAX_BYTES * 3 // 4` — 786,432 bytes — and `oaif/register.py:1746` refuses" until the bound moved: owner decision F-8 (`e3b7d5e`, 2026-12-22) decoupled the bound from `MAX_BYTES`, replacing the derived `MAX_BYTES * 3 // 4` = 786,432,
