@@ -1,10 +1,10 @@
 {
   "format": "oaif.baseline/4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "1f1be028c34d8a49a0026cfca6cf556d15738b9b",
-  "last_settled_verdict_run": 51154574127,
-  "last_settled_verdict_tests": 949,
-  "last_settled_verdict_revision": "b2e702d79866ad94709fb7c55e52c2c57d22b25c",
+  "source_revision": "185be910e40c3f7b08e041209ddfe6f0e042fc12",
+  "last_settled_verdict_run": 51198992159,
+  "last_settled_verdict_tests": 955,
+  "last_settled_verdict_revision": "ddfb7463f51912d7c7a0d927a78bc13331218594",
   "verdict_at_source_revision": false,
   "verdict_revision_relation": "STRICT_ANCESTOR_OF_FROZEN_REVISION",
   "counts": {
@@ -1334,8 +1334,8 @@
     },
     {
       "path": "governance/authority-model.md",
-      "sha256": "a40425af00db189f9d51112159d12886ac4972c743860805544b33dd5ddc7eb4",
-      "size": 23482
+      "sha256": "399d453f76262cc0164b71e921aac21b9128b12b2b7d6548771962b4e956c0d9",
+      "size": 23874
     },
     {
       "path": "governance/capability-matrix.json",
@@ -1344,8 +1344,8 @@
     },
     {
       "path": "governance/change-control.md",
-      "sha256": "73b4526da40a2d5c7d730fe7a9d53d18427cfe1b18a6cea914201d4133e2fff7",
-      "size": 20035
+      "sha256": "d39d02b477e6e27c8fdcd51e799e06655d014c751fc7720ba01f5e365631b97c",
+      "size": 20335
     },
     {
       "path": "governance/compatibility.json",
@@ -1379,8 +1379,8 @@
     },
     {
       "path": "governance/evidence-retention.md",
-      "sha256": "5d7a2c1c9bb207e50635b5e7f8afdd4d79ece00c0c5cc20952e4139d9d1eedbf",
-      "size": 12942
+      "sha256": "32c60e2318d8af81319fa697e7aff617cd2c27714d328c0a72e1dfdcdd87c57a",
+      "size": 14150
     },
     {
       "path": "governance/external-qualification-plan.md",
@@ -1409,8 +1409,8 @@
     },
     {
       "path": "governance/owner-decisions-2026-12-22.md",
-      "sha256": "070f2e5a11d0320988c5d5120e42f5a3c57413c7694c81a8d3733be1345e04a0",
-      "size": 9195
+      "sha256": "fea103664a872838b366e5695c548b88cfbbeaf4085d9c571dc2f03f04fe7dd3",
+      "size": 17042
     },
     {
       "path": "governance/ownership/acquisition-register.md",
@@ -1524,8 +1524,8 @@
     },
     {
       "path": "governance/verification.md",
-      "sha256": "9e3f833c1979b0deefa2123ec4bd148eaf4d63f7b427db186da7c9b3c891a675",
-      "size": 155898
+      "sha256": "9f6a8764b7e31e7c45ae07e9b6d64bad7daafb540d47fd772883e72009136530",
+      "size": 157596
     },
     {
       "path": "grammar/DECISION.md",
@@ -2718,6 +2718,11 @@
       "size": 4013
     },
     {
+      "path": "tests/collection_lane.py",
+      "sha256": "cdb53c4213ac573b8b86a01120b1183834d74c3cad8f661487434f6950c98bea",
+      "size": 3278
+    },
+    {
       "path": "tests/evidence_class_samples.py",
       "sha256": "27588edabe862f13853a5113fb7d5557f533bff73c393f7cc768d827cc0cc9fe",
       "size": 2157
@@ -2794,8 +2799,8 @@
     },
     {
       "path": "tests/test_authoring.py",
-      "sha256": "44862200b077b419ef242b51c1addb49fb29200556708b04361b82d453e0e470",
-      "size": 3592
+      "sha256": "7da6c6fb5da8599257e2b7f70659af65630586c8bd8e9dafc01d539673a91d1c",
+      "size": 3714
     },
     {
       "path": "tests/test_baseline.py",
@@ -2804,8 +2809,8 @@
     },
     {
       "path": "tests/test_behavior.py",
-      "sha256": "8e71678e405a75b6ef62c0096becb7cdb2387b57391a72c4917e04a8d7b99bed",
-      "size": 8946
+      "sha256": "75b69e0e6318b57f3b8ddbb041b2757d16984703b808c06599eaa522ff37a981",
+      "size": 8927
     },
     {
       "path": "tests/test_binding_catalog.py",
@@ -2884,8 +2889,8 @@
     },
     {
       "path": "tests/test_dialect4.py",
-      "sha256": "cf9b9f9514df9938d4868aa4f99fc5644b1d2e9fe03b466aef298bc4ca7f59ec",
-      "size": 18390
+      "sha256": "1716fc14ce06f6d4c4ebffc9f8f20b02c83b434c8c45773ca16a038e3f289c1b",
+      "size": 18403
     },
     {
       "path": "tests/test_digest_index.py",
@@ -2894,8 +2899,8 @@
     },
     {
       "path": "tests/test_engineering.py",
-      "sha256": "238e335d2206124f5d7f04cc7d658e085fdc8837a9b4683047fec5cff02ee0d9",
-      "size": 18171
+      "sha256": "e7bda2789cec9d616d55f76f4b1f741c46bc342023c0530952912e3dd01a1d8c",
+      "size": 18213
     },
     {
       "path": "tests/test_environment_record.py",
@@ -2904,8 +2909,8 @@
     },
     {
       "path": "tests/test_evidence_classes.py",
-      "sha256": "6b5145742b84b6f3c0f8ff5a0212e66e4f785c1e1fe7ad965d544ef9e7064e49",
-      "size": 34961
+      "sha256": "bde021f2e654fa19c6df9b4e7d19ea1c4f456967473384ef809abb2283c7ffd5",
+      "size": 35040
     },
     {
       "path": "tests/test_evidence_retention.py",
@@ -2954,8 +2959,8 @@
     },
     {
       "path": "tests/test_layout.py",
-      "sha256": "90e2e4b920e441a35fa8926fd999c2f760a678b77986030ce959edd5c3cbf14b",
-      "size": 6813
+      "sha256": "579477c975b89f1a37c90456283044f5bea8be4425afe8e095237e085eabf97e",
+      "size": 7063
     },
     {
       "path": "tests/test_model_bindings.py",
@@ -3089,8 +3094,8 @@
     },
     {
       "path": "tests/test_sdk.py",
-      "sha256": "fdc9e0f5fdfc3402dbae1141a0d00ebeaf98f9547e9722d8973c27344e86b533",
-      "size": 28334
+      "sha256": "5dab48a4c491ebfc4ba3976240d549ecde18567af851f7e5ea44c51bc61cd193",
+      "size": 28348
     },
     {
       "path": "tests/test_semantics.py",
@@ -3129,8 +3134,8 @@
     },
     {
       "path": "tests/test_version_authority.py",
-      "sha256": "fdd64ccfc353163c5262939989ebf4d1b01c4cdd1c15863090e0ff62fc305a3e",
-      "size": 41193
+      "sha256": "b09852d788ba6020b08c66c81cdbc97ee98981644855311a012917e4e108639c",
+      "size": 49442
     },
     {
       "path": "tests/test_wire_encoding.py",
