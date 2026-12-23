@@ -1,10 +1,10 @@
 {
   "format": "oaif.baseline/4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "c326b7de0a5ad3c1f2d030949e10cd52e1bff034",
-  "last_settled_verdict_run": 51250672324,
+  "source_revision": "09b7df94d6453d9fbdeed8042f62bb8ae60ca021",
+  "last_settled_verdict_run": 51252273527,
   "last_settled_verdict_tests": 1011,
-  "last_settled_verdict_revision": "76afb036529540efb9333866452a061f21946865",
+  "last_settled_verdict_revision": "5a19804c0a21ad330c5efc946483e2e3e772bb08",
   "verdict_at_source_revision": false,
   "verdict_revision_relation": "STRICT_ANCESTOR_OF_FROZEN_REVISION",
   "counts": {
@@ -914,8 +914,8 @@
     },
     {
       "path": "docs/mapping-guide.md",
-      "sha256": "ec029b5b489bc2aec84e5f891c5e306f4d183636ef4b832f82a090779d382b8d",
-      "size": 12463
+      "sha256": "7012e6b8772671b733260d42b25663d754357b0ed7379ee58b07b47cc16c427a",
+      "size": 12465
     },
     {
       "path": "docs/non-goals.md",
@@ -1359,8 +1359,8 @@
     },
     {
       "path": "governance/completion-register.json",
-      "sha256": "abf01583d6c22e892d3eba3608c8561870b327f1f98855dbd4183a5cca31a403",
-      "size": 789434
+      "sha256": "7427869556fd9787d5c692814a0e56f004cc3287930fc7c49340469b51c7d0ec",
+      "size": 789564
     },
     {
       "path": "governance/contract-only-scope.md",
@@ -1379,8 +1379,8 @@
     },
     {
       "path": "governance/evidence-retention.md",
-      "sha256": "ff69fd079bf9d1403dfa4d3098e8623af7931f96d3c209fb4479ca1dbb97e0ae",
-      "size": 25069
+      "sha256": "2b17631f57da75a6672f11ac485d453a613b195e8118aeb18c89212b15d3b2a7",
+      "size": 25809
     },
     {
       "path": "governance/external-qualification-plan.md",
@@ -1524,8 +1524,8 @@
     },
     {
       "path": "governance/verification.md",
-      "sha256": "bf756a16f12997a82fb2ad12b69045a1a97dd9a1c6ac7bc4296c155a9e6d51f9",
-      "size": 185019
+      "sha256": "399a5a8cd04e453558bf0e7cee3eb15a4007bc27167d7615ce770e635459e842",
+      "size": 187078
     },
     {
       "path": "grammar/DECISION.md",
@@ -1729,13 +1729,13 @@
     },
     {
       "path": "oaif/native_scenario.py",
-      "sha256": "9febcbe4d8ea5565de12639cb02ebb18e2a5f4952eed3d77252e592c015ef6a8",
-      "size": 32839
+      "sha256": "2767612b0dacd7ae80b255a2d20c1d40f9852f87587fefd5c19a71a1e2f85493",
+      "size": 33619
     },
     {
       "path": "oaif/native_serialization.py",
-      "sha256": "61a46990a733be84308dccaa2a79aff7af9e0bdc79d1dc23d5ab4d04846b5255",
-      "size": 5510
+      "sha256": "92f0c5f886b3a2cbad5e38ed4c8f75fedf6eed65720e3587cdac34698ce7ec4d",
+      "size": 5817
     },
     {
       "path": "oaif/native_transport.py",
@@ -1829,8 +1829,8 @@
     },
     {
       "path": "pyproject.toml",
-      "sha256": "b7cf21796eeaa16d233820e5be15adee80ba8897dcb3aaffadff6b86fb44a722",
-      "size": 8787
+      "sha256": "b3e53b799c1dfc76c1e21d0b8d0e555abb7865039f75e08631df442368a65432",
+      "size": 9889
     },
     {
       "path": "requirements-verification.txt",
@@ -2359,8 +2359,8 @@
     },
     {
       "path": "specification/requirements.md",
-      "sha256": "6a896b96339c38652eafbe67e4783879fc95f7fbc98b8fa53dfe7b66d3d47b96",
-      "size": 103447
+      "sha256": "79b0c5e0fd9a746ac1ae92f7ca16ee59fef56601edf292476b3fff4e85851c68",
+      "size": 103546
     },
     {
       "path": "specification/review-values.md",
@@ -2371,6 +2371,11 @@
       "path": "specification/semantics.md",
       "sha256": "04f296584475dc5115db515ac92eb6de681cd158b8d07dfc1bbffe4fa7b05892",
       "size": 14099
+    },
+    {
+      "path": "tck/README.md",
+      "sha256": "cfa6a2c69018ca5ad850cb7747cf047a59ad92285ae5fb9d5d21037d7d75c8a6",
+      "size": 3973
     },
     {
       "path": "tck/cases/TCK-BINDING_CONFORMANCE.json",
@@ -3119,8 +3124,13 @@
     },
     {
       "path": "tests/test_tck.py",
-      "sha256": "31530047f0c31a0e8b3c157e1ac0b78b7428c4a8cbd9c8e519ae460eacc0fb4a",
-      "size": 80260
+      "sha256": "f39a44dbd483608db2e5600f712ed07086f842e51da144b47cd249fc68b1e34d",
+      "size": 80967
+    },
+    {
+      "path": "tests/test_temp_hygiene.py",
+      "sha256": "699b24f18ada51f1dde15dcd4d13e13c36074aed58f115aab74b2c39cec55fa3",
+      "size": 5185
     },
     {
       "path": "tests/test_traceability.py",
