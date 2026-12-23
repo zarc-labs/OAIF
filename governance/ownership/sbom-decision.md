@@ -23,16 +23,16 @@ run and is recorded below. Both candidate external anchors were also searched.
 
 ```
 for t in sbom bill-of-materials bom component dependenc; do
-  echo "$t files=$(grep -ril "$t" collection-4.0.0/contracts collection-4.0.0/trace | wc -l)"; done
+  echo "$t files=$(grep -ril "$t" collection/contracts collection/trace | wc -l)"; done
 ```
 
 | Probe | Result | Reading |
 | --- | --- | --- |
 | `sbom` | **0 files** in contracts and trace | No SBOM vocabulary in the collection |
 | `bill-of-materials` | **0 files** | No BOM vocabulary |
-| `bom` | **2 files**, 2 lines, and both are the same hardware-cost sentence: `collection-4.0.0/contracts/engineering_twin_02.json:870` "Compare authorized component catalogues, compute/memory/energy requirements, **BOM** and lifecycle support", mirrored at `collection-4.0.0/trace/engineering_twin.json:1076` | Hardware bill of materials in a selection heuristic, not software composition |
+| `bom` | **2 files**, 2 lines, and both are the same hardware-cost sentence: `collection/contracts/engineering_twin_02.json:870` "Compare authorized component catalogues, compute/memory/energy requirements, **BOM** and lifecycle support", mirrored at `collection/trace/engineering_twin.json:1076` | Hardware bill of materials in a selection heuristic, not software composition |
 | `component` | **22 files**, 215 lines | Needs care: the hits are dominated by physical parts — battery and component passport, wear and remaining-useful-life, replacement compatibility, supplier component performance |
-| `dependenc` | **6 files**, 33 lines | The only member literally named `dependencies` is `collection-4.0.0/contracts/vehicle_lifecycle_01.json`, member `vehicle_wide_startup_sequencing_and_dependency_management_za_n03`, whose own description reads "Dependency graph, **boot ordering**, readiness, timeouts, resource arbitration, degraded modes and startup evidence". Runtime start-up ordering, not artifact composition |
+| `dependenc` | **6 files**, 33 lines | The only member literally named `dependencies` is `collection/contracts/vehicle_lifecycle_01.json`, member `vehicle_wide_startup_sequencing_and_dependency_management_za_n03`, whose own description reads "Dependency graph, **boot ordering**, readiness, timeouts, resource arbitration, degraded modes and startup evidence". Runtime start-up ordering, not artifact composition |
 | `CX-0158` (repo-wide) | **0 files** | Not referenced anywhere in OAIF |
 | `OpenChain` (repo-wide) | **0 files** | Not referenced anywhere in OAIF |
 | `SBOM` (repo-wide) | **2 files, both refusals** | `governance/missions/oaif-3.0.0-global-sdv-mission.md:775` lists "SBOM generation" as mission scope, and `research/global-sdv-coverage-2026-12-18/dispositions.md:565` states for GSDV-50: "**No SBOM, vulnerability-response or incident-status semantics**; ISO/SAE 21434 not held; no authorised build pipeline" |
@@ -44,14 +44,14 @@ for t in sbom bill-of-materials bom component dependenc; do
 
 One feature in the collection does describe software-component metadata:
 
-- `collection-4.0.0/contracts/emerging_02.json`, member
+- `collection/contracts/emerging_02.json`, member
   `reusable_portable_automotive_component_ecosystem_em_n18` — "Reusable portable automotive component
   ecosystem. Define reusable component packaging, capability declarations, lifecycle compatibility,
   **license** and evidence metadata across vehicle variants."
 - Its type `TEMN18Data` (`emerging_02.json:577-597`) has exactly four fields:
   `component_package` (`Id`), `capability_requirements` (`Labels`), `license_ref` (`Id`),
   `compatibility`.
-- Trace: `collection-4.0.0/trace/emerging.json`, feature `EM-N18`, `standards_families`
+- Trace: `collection/trace/emerging.json`, feature `EM-N18`, `standards_families`
   `['AUTOSAR','REGIONAL','ISO24089','UN156']`, `standard_mapping_status`
   `CANDIDATE_ONLY_NO_NORMATIVE_EQUIVALENCE`.
 
@@ -87,7 +87,7 @@ pattern and needs no change.
 Positive:
 
 1. No new contract identity, no new crosswalk family, no new catalog row. `bindings/catalog.json` and
-   collection-4.0.0/ are frozen byte surfaces at this baseline and
+   collection/ are frozen byte surfaces at this baseline and
    `tests/test_layout.py:34-56` enforces a closed inventory with two-way set equality, so
    adding files inside the collection would break it. The exclusion costs nothing in digests.
 2. The GSDV-50 finding at `research/global-sdv-coverage-2026-12-18/dispositions.md:565` stays accurate.
@@ -124,8 +124,8 @@ Negative, and stated rather than minimized:
 
 ## Compliance and intended check
 
-`CHECK_NOT_IMPLEMENTED` — *Assertion:* no file under collection-4.0.0/contracts/ or
-collection-4.0.0/dialect4/contracts/ introduces a member or type whose name matches
+`CHECK_NOT_IMPLEMENTED` — *Assertion:* no file under collection/contracts/ or
+collection/dialect4/contracts/ introduces a member or type whose name matches
 `(^|_)(sbom|bill_of_materials|software_bom)(_|$)`, and any member carrying a `*_ref` field naming an
 external component standard also carries a `description` that names the external owner. *Would pass
 today* on the first half (0 occurrences) and *would fail* on the second half for the three

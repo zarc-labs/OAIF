@@ -34,7 +34,7 @@ fabrication wearing arithmetic.
 The repository already sets this standard twice over, and this document follows it:
 `bindings/catalog.json` records for the Korean TTA ITS row that the evidence "could not be obtained by
 any route" and declines to author anything from it; and
-`collection-4.0.0/standards-crosswalk.json` marks `conformance: NOT_ASSESSED` and `rights: NOT_RECORDED`
+`collection/standards-crosswalk.json` marks `conformance: NOT_ASSESSED` and `rights: NOT_RECORDED`
 on **31 of 31** families, with the edition policy "Public catalogue/document descriptions only, rolling
 portals not pinned normative editions."
 
@@ -54,7 +54,7 @@ point of listing them this way:
 Selection rule applied in §4, mechanically: `REFERENCE_EXTERNALLY` where the contract's trace features
 carry the leg's family tag **and** the family exists in `standards-crosswalk.json` **and** a
 `bindings/catalog.json` row exists; otherwise `UNDECIDED_PENDING_SOURCE`. Family tags are computed from
-`collection-4.0.0/trace/*.json` `standards_families`; CAAM, JASPAR, OSDVI and ITU-T have **no** family,
+`collection/trace/*.json` `standards_families`; CAAM, JASPAR, OSDVI and ITU-T have **no** family,
 so the rule cannot select anything but `UNDECIDED_PENDING_SOURCE` for them, and does not.
 
 ## 3. The three legs, as far as they can currently be described
@@ -63,7 +63,7 @@ so the rule cannot select anything but `UNDECIDED_PENDING_SOURCE` for them, and 
 
 | Item | In-tree anchor (measured) | Status |
 | --- | --- | --- |
-| VSS family | `bindings/catalog.json:230` (row `VSS`, name "COVESA VSS", reference `https://covesa.github.io/vehicle_signal_specification/`), `specification/references.md:15` (Edition `NOT_VERIFIED`), `collection-4.0.0/standards-crosswalk.json` family `VSS` (`public_edition_evidence`: "unversioned public overview") | `SECONDARY_ONLY`; 81 of 205 trace features tagged `VSS`, across 12 of 25 contracts |
+| VSS family | `bindings/catalog.json:230` (row `VSS`, name "COVESA VSS", reference `https://covesa.github.io/vehicle_signal_specification/`), `specification/references.md:15` (Edition `NOT_VERIFIED`), `collection/standards-crosswalk.json` family `VSS` (`public_edition_evidence`: "unversioned public overview") | `SECONDARY_ONLY`; 81 of 205 trace features tagged `VSS`, across 12 of 25 contracts |
 | VISS family | `bindings/catalog.json:247` (row `VISS`, `PLANNED`); **no** `VISS` row in `specification/references.md` (measured `grep -c VISS specification/references.md` → **0**) and **no** `VISS` key among the 31 crosswalk families | `NOT_OBTAINED`; the service leg is the weaker of the two in-tree |
 | uServices / Kuksa | `bindings/catalog.json:264` (row `USERVICES`); mapping draft `research/covesa-uservices-viss-kuksa-mapping-2026-12-21.md` | `NOT_OBTAINED` |
 | COVESA-JASPAR MoU | **absent**: no occurrence in any tracked file; JASPAR is named in the survey institution list at `research/global-sdv-coverage-2026-12-18/README.md:31` and in the Japan Mobility DX leg at `:51` | `NOT_OBTAINED` |
@@ -107,11 +107,11 @@ one with the least evidence — worth saying in those terms rather than implying
 Columns: `mem` = dialect-3 members, `feat` = trace features (mem = 2 × feat throughout: 410 = 2 × 205),
 `fams` = distinct `standards_families` tags on that contract's features, `VSS` = features tagged `VSS`,
 `AUT` = features tagged `AUTOSAR`, `REG` = features tagged `REGIONAL`. Counts from
-`collection-4.0.0/trace/*.json` and `collection-4.0.0/contracts/*.json`, reproducible with:
+`collection/trace/*.json` and `collection/contracts/*.json`, reproducible with:
 
 ```
 python -c "import json,glob,collections; per=collections.defaultdict(collections.Counter); f=collections.Counter
-for p in glob.glob('collection-4.0.0/trace/*.json'):
+for p in glob.glob('collection/trace/*.json'):
  d=json.load(open(p,encoding='utf-8'))
  for it in d['items']:
   c=it['contract_id'].split('.')[-1]; f[c]+=1
@@ -150,8 +150,8 @@ print([(c,f[c],dict(per[c])) for c in sorted(per)])"
 Totals: `REFERENCE_EXTERNALLY` 12, `UNDECIDED_PENDING_SOURCE` (untagged, VSS column) 13, and
 **100 of 100 non-COVESA cells `UNDECIDED_PENDING_SOURCE`**. No cell asserts alignment, supersession or
 divergence. Every contract identity in the table is `org.zarc_labs.oaif.collection.<name>` and each
-exists twice, at `format: oaif/3.0.0` (collection-4.0.0/contracts/) and `oaif/4.0.0`
-(collection-4.0.0/dialect4/contracts/) — measured set intersection 25, symmetric difference 0 — which
+exists twice, at `format: oaif/3.0.0` (collection/contracts/) and `oaif/4.0.0`
+(collection/dialect4/contracts/) — measured set intersection 25, symmetric difference 0 — which
 is why "align the OAIF contract" is not yet a well-formed instruction to anyone reading this table.
 
 **What would change a row.** Fill `current_authoritative_revision` for the leg in
@@ -183,7 +183,7 @@ These are the useful findings of this pass, and none of them depends on opening 
    `oaif/contract.py`-independent — dialect 4 has no field for outcome, facets or profiles under any
    name.
 5. **A scope premise exists for exactly 2 of 25 contracts.** The word `actuation` occurs in only 2
-   contract files (`grep -rl actuation collection-4.0.0/contracts | wc -l` → 2): a lamp-position
+   contract files (`grep -rl actuation collection/contracts | wc -l` → 2): a lamp-position
    observation described "without actuation or physical authority", and telemetry "no actuation
    authorization". All 25 do carry a *general* no-authority disclaimer (21 use "not runtime authority",
    4 use "physical control authority"; measured). The refinement matters: the wave-2 brief's
@@ -197,7 +197,7 @@ These are the useful findings of this pass, and none of them depends on opening 
   and 60 figures.
 - It does not claim a single divergence. §5 records premises only.
 - It does not add a crosswalk family, a catalog row, a contract, a trace item or a test.
-  `bindings/catalog.json` and collection-4.0.0/ are frozen byte surfaces at this baseline and
+  `bindings/catalog.json` and collection/ are frozen byte surfaces at this baseline and
   `tests/test_layout.py:34-56` is a closed inventory.
 - It does not name a person. Every acquiring role is defined in `governance/ownership/register.json`
   `legend.roles` and every person slot is `VACANT` / `NOT_RECORDED`; appointment is
@@ -205,9 +205,9 @@ These are the useful findings of this pass, and none of them depends on opening 
 
 ## 7. Intended check
 
-`CHECK_NOT_IMPLEMENTED` — *Assertion:* for every contract identity under collection-4.0.0/contracts/,
+`CHECK_NOT_IMPLEMENTED` — *Assertion:* for every contract identity under collection/contracts/,
 the union of `standards_families` over its trace items is a subset of the keys of
-`collection-4.0.0/standards-crosswalk.json` `families`, and every family in that union has a
+`collection/standards-crosswalk.json` `families`, and every family in that union has a
 `bindings/catalog.json` row whose `id` set contains a row naming it; a family present in trace but
 absent from the crosswalk fails with the family name and the contract. *Measured today:* the subset
 half holds — the trace family set and the crosswalk family set are **equal at 31** (symmetric
