@@ -24,8 +24,8 @@ tracked bytes is admitted by this record, and no later edit to those files inher
 
 **The project owner's answer, given 2026-12-24, was: "Apply to the candidate now."**
 
-Recorded mechanically as exactly one change of one value: `gates.normative_admission` moves from
-`NOT_APPROVED` to `APPROVED` in `governance/release-gates.json`, with a `decisions.normative_admission`
+Recorded mechanically as exactly one change of one value: the key `normative_admission` in
+`governance/release-gates.json` moves from `NOT_APPROVED` to `APPROVED`, with a `decisions.normative_admission`
 entry naming `PROJECT_OWNER` as actor, 2026-12-24 as the date and this file as the record. The candidate
 stays `FROZEN_REVIEW_CANDIDATE`; it is a review candidate, not a release.
 
