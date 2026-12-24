@@ -64,9 +64,9 @@ verdict are the ones committed. The freeze record `governance/baseline-4.0.0.jso
 
 | Freeze field | Value |
 | --- | --- |
-| `last_settled_verdict_run` | 51633057762 |
+| `last_settled_verdict_run` | 51646733894 |
 | `last_settled_verdict_tests` | 1061 |
-| `last_settled_verdict_revision` | 3ee02e0c9a59d6263fa4968e4ef73e0780cd96c1 |
+| `last_settled_verdict_revision` | c122cbe3bf7824e142b27c41cb46b3f2cd0d1c20 |
 
 plus its `counts` block, and one row per tracked artifact of the frozen revision giving path, byte
 size and SHA-256 -- rows that include `.github/workflows/verify.yml` itself and this record, so the
@@ -510,6 +510,15 @@ gh run view 51635991780 --job 159606691058 --log | grep -c '^.*FAIL: test_cited_
 gh run view 51635991780 --job 159606691058 --log | grep -c 'Ran 1061 tests in 224.828s'   # 1, this row's suite line
 gh run view 51635991780 --job 159606691058 --log | grep -c 'Ran 1062 tests in 224.828s'   # 0, the same-block negative control
 gh api repos/zarc-labs/OAIF/actions/runs/51635991780/artifacts --jq '.artifacts[].id'     # 17787304319
+```
+
+Moved an eighteenth time on 2026-12-24 by the fold that ledgered the green pair at `c122cbe`. Until that fold the three cells above read 51633057762, 1061 and `3ee02e0c9a59d6263fa4968e4ef73e0780cd96c1`, which is what the seventeenth move put there, and they stayed there through three further tips on purpose: the runs those tips dispatched settled red, and a verdict that settled `failure` is not citable. The citation now names run 51646733894 at `c122cbe3bf7824e142b27c41cb46b3f2cd0d1c20`, dispatched by the push that landed that revision on `main`, whose one job `159642415060` reports `Ran 1061 tests in 164.121s` then `OK` over the 2,730,413-byte log with all 24 steps `success`, and whose `pre-main` sibling at the same revision is 51646750349 (job `159642470913`, `Ran 1061 tests in 279.421s`, also 24 of 24). The verification ledger carries those two rows and holds their measurements; nothing is re-derived here. The digest index did not travel -- `b35622012618002513bc90311c41ed325bdfa1581628dd03dcfb620f17f2c6b5` over 29 artifacts at 8,885 B, the same index the red pair at `7c46b9b` carried -- because a fold that moves governance prose, the census key and the status record edits no binding, schema or specification file, so the index is again a statement about the frozen contract surface rather than about this band's prose. The wheel did travel, and this record says so because the wheel is where a byte claim would be made: 318,807 B at the epoch identity `b64968528ec7c7b09ee370e1c6065725` against the 318,794 B at `555574fdfc8d4ec4b4a01e899a33c282` the cited revision built, which is `fcfb390`'s one-annotation diff to `oaif/__main__.py` arriving in a shipped archive. The suite population is unchanged at 1061, so the claim that the count of methods the cited tree defines equals the count the cited log executed is carried forward from the fifteenth move rather than re-earned here, and is stated that way deliberately: a carried claim and a re-measured claim are not the same kind of record. `verdict_at_source_revision` stays `false` and `verdict_revision_relation` stays `STRICT_ANCESTOR_OF_FROZEN_REVISION` for the arithmetic this file states as ordering: content, then the register re-derivation where the register needs it, then the census re-key with this record, then the manifest last -- so no commit cites its own writing. Two things this band does not claim. It does not narrate the settled pair at `62f4301`, whose two runs concluded green on 2026-12-24 and have no ledger row, because this repository's ledger records the settlement the citation trails plus the refusals that explain a fold, and that pair is neither; the omission is stated in the verification ledger rather than left to be inferred from a gap. And it does not narrate a nineteenth move: whether the pair above holds at the tip this lands on is a hosted fact this record cannot read from its own tree.
+
+```sh
+gh api repos/zarc-labs/OAIF/actions/runs/51646733894 --jq '[.status,.conclusion,.head_sha]|@tsv'   # completed, success, this revision
+gh api --allow-escape-sequences -H 'Accept: application/vnd.github.raw' repos/zarc-labs/OAIF/actions/jobs/159642415060/logs | grep -c 'Ran 1061 tests in 164.121s'   # 1, this citation
+gh api --allow-escape-sequences -H 'Accept: application/vnd.github.raw' repos/zarc-labs/OAIF/actions/jobs/159642415060/logs | grep -c 'Ran 1062 tests in 164.121s'   # 0, the same-block negative control
+gh api --allow-escape-sequences -H 'Accept: application/vnd.github.raw' repos/zarc-labs/OAIF/actions/jobs/159642470913/logs | grep -c 'Ran 1061 tests in 279.421s'   # 1, the sibling trigger
 ```
 
 ## Prior release freeze manifests, and where their bytes are
