@@ -1086,10 +1086,16 @@ def verify_trees() -> dict:
 # identity in the collection namespace is. `tests/test_sdk.py` reads the collection's own ids at run
 # time and requires each of them absent from every committed tree.
 #
-# This block sits at the end of the module rather than beside `SOURCE_CONTRACT` above because four
-# committed records cite `oaif/sdk.py` by line number -- :49, :52, :879 and the nested emitter import
+# This block used to sit at the end of the module rather than beside `SOURCE_CONTRACT` because four
+# committed records cited `oaif/sdk.py` by line number -- :49, :52, :879 and the nested emitter import
 # at :914 that `specification/architecture.md` names -- and inserting declarations ahead of them would
-# rot those citations. Python resolves these names when the functions run, so the order is a layout
+# have rotted those citations. Corrected 2026-12-24, measured at 85f69e3: the defence had already
+# failed. `SOURCE_CONTRACT` is at :54, `DISPOSITIONS` at :57, the 'Do not edit' emitter line at :884 and
+# the nested emitter import at :919, because the module grew from 1,049 lines at b2e702d to 1,140 here;
+# :52 never named a symbol at all. Records now cite these by symbol name and
+# tests/test_record_locators.py holds any line citation in governance/ownership or governance/relocation
+# to the line it claims, so a moved declaration fails a leg instead of quietly misleading a reader.
+# Python resolves these names when the functions run, so the order is still a layout
 # choice, not a dependency.
 # --------------------------------------------------------------------------------------------
 COLLECTION_NAMESPACE = "org.zarc_labs.oaif.collection."

@@ -159,26 +159,35 @@ insert_final_newline = unset
 max_line_length = off
 
 # ---------------------------------------------------------------------------
-# Measured line-ending exception — CRLF under collection/ (collection-4.0.0 until G-2).
+# Line endings under collection/ — the exception, and its 2026-12-24 removal.
 #
-# 40 tracked files carry CRLF in the stored blob and on disk (measured under the
-# collection-4.0.0 name they held then): 25 under
-# collection/contracts/, 13 under collection/trace/, plus
-# collection/manifest.json and collection/standards-crosswalk.json. All 40 are
-# recorded in governance/baseline-4.0.0.json by the digest of those CRLF bytes — verified on
-# collection/manifest.json, whose 261 carriage returns are 261 bytes of difference and
-# whose LF-normalised form does not match the recorded sha256. This contradicts .gitattributes:5,
-# which sets "* text=auto eol=lf" for every path; that attribute predates the commit that added
-# these files and no checkout has normalised them.
+# This block declared a measured CRLF exception: 40 tracked files carrying CRLF in the stored
+# blob and on disk (25 under collection/contracts/, 13 under collection/trace/, plus
+# collection-4.0.0/manifest.json and collection-4.0.0/standards-crosswalk.json), and it set
+# end_of_line = unset for the collection JSON and trace paths so an editor would not "correct"
+# bytes the freeze record digests. That census was true at b2e702d, whose tree held 560 tracked
+# files of which 40 carry a CR byte, and the reference to collection-4.0.0 in its own heading is
+# the date stamp that shows it.
 #
-# end_of_line is unset here rather than crlf. The committed bytes are the contract, and a rule
-# that writes CRLF on save would be as wrong as one that writes LF. Leave these files alone.
+# Corrected 2026-12-24, measured at 85f69e3: the exception no longer has a subject. Commit
+# db6c0cb (2026-12-23, "chore: renormalize the 40 collection blobs the index still held as
+# CRLF") folded those blobs back to LF, and owner decision G-2 then moved the lane root to
+# collection/. Since then `git ls-files --eol` reports 653 i/lf w/lf and 2 i/none w/none, and a
+# byte walk of all 655 tracked blobs finds 0 containing a carriage return. collection/manifest.json
+# holds 0 CR bytes at 5,117 bytes with sha256
+# a4f43843354eda20410948caf475f7a6fd88dde36c6cb20e6351e5e4781ab4ef, which is the digest
+# governance/baseline-4.0.0.json records for it — so the LF bytes are the frozen bytes and no
+# renormalisation is pending.
+#
+# measured-crlf-blobs = 0
+#
+# The sections are therefore removed rather than restated: nothing under collection/ disagrees
+# with the global end_of_line = lf at [*], which is what .gitattributes:5 has always declared, and
+# a carve-out that describes an absent condition is a rule a reader has to disbelieve. The marker
+# line above is not prose: tests/test_baseline.py::BaselineChecks.test_editorconfig_crlf_claim_
+# matches_the_measured_census compares it against `git ls-files --eol`, so a blob that reintroduces
+# CRLF fails the gate instead of silently outdating this note.
 # ---------------------------------------------------------------------------
-[collection/**.json]
-end_of_line = unset
-
-[collection/trace/**]
-end_of_line = unset
 
 # ---------------------------------------------------------------------------
 # Measured final-newline exception — the two review-payload fixtures.

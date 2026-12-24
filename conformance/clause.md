@@ -98,7 +98,7 @@ So the distinction this clause draws is:
 | --- | --- | --- |
 | Self-declaration naming identifiers, evidence and exclusions | YES | this is what `specification/core.md:221` describes |
 | Self-certification ("we certify ourselves OAIF-conformant") | NO | no mark, no designated body, no evaluator, no approved normative status |
-| Third-party attestation | NOT DEFINED | the role exists in `conformance/interop-programme.md` and is `VACANT` |
+| Third-party attestation | NOT DEFINED | the role is designed at `research/independent-conformance-program-design-2026-12-21.md:67` §3 as witness / scorer, which records "none exists" for today; the programme document this row cited until 2026-12-24 (`interop-programme.md`, under this directory) is not a tracked path — WP-13 is PARTIAL, see `governance/relocation/wp-accounting-4.0.0.md:157` |
 | An agent asserting conformance on an implementer's behalf | NO | agent-authored work is not an independent review |
 
 The Implementation Conformance Statement in `conformance/ics-proforma.md` is the vehicle for the one

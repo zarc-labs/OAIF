@@ -10,6 +10,7 @@ import copy
 import inspect
 import json
 import pathlib
+import re
 import tempfile
 import unittest
 from unittest import mock
@@ -213,6 +214,42 @@ class BaselineChecks(unittest.TestCase):
                  "i/crlf    w/crlf    attr/text=auto eol=lf \tdrifted.json"]
         self.assertEqual([e.split("\t")[-1] for e in probe if "i/crlf" in e], ["drifted.json"],
                          "the reader no longer recognises a CRLF entry, so the check above is vacuous")
+
+    def test_editorconfig_crlf_claim_matches_the_measured_census(self):
+        """Finding O2-029: a line-ending exception is a measurement, so it must be re-measured.
+
+        The block that stood at ``.editorconfig:162-181`` declared 40 tracked blobs carrying CRLF
+        under ``collection/`` and set ``end_of_line = unset`` for those paths. That was true at the
+        revision it measured; ``db6c0cb`` renormalised the 40 blobs on 2026-12-23 and the declaration
+        outlived its subject, which is the failure mode every prose census has. The replacement block
+        carries its figure on a ``measured-crlf-blobs`` marker line, and this test holds that marker
+        against the same census the assertion above reads, so a stale exception fails the leg instead
+        of quietly becoming a lie a reader has to disbelieve.
+        """
+        text = (ROOT / ".editorconfig").read_text(encoding="utf-8")
+        claimed = re.findall(r"^# measured-crlf-blobs = (\d+)$", text, re.MULTILINE)
+        self.assertEqual(len(claimed), 1,
+                         f"the eol note must carry exactly one census marker, found {claimed}")
+        # Only live assignment lines are read: the note itself quotes the carve-out it removed.
+        live = [ln.strip() for ln in text.splitlines() if not ln.lstrip().startswith("#")]
+        self.assertIn("end_of_line = lf", live,
+                      "the global line-ending policy the marker is measured against is gone")
+        out = check_output_bounded(["git", "ls-files", "--eol", "-z"], cwd=str(ROOT),
+                                   bound=GIT_BOUND_SECONDS)
+        entries = [chunk.decode("utf-8", "replace") for chunk in out.split(b"\0") if chunk]
+        self.assertGreater(len(entries), 100,
+                           f"the eol census saw {len(entries)} paths, so it proves nothing")
+        offenders = [e.split("\t")[-1] for e in entries if "i/crlf" in e or "w/crlf" in e]
+        self.assertEqual(int(claimed[0]), len(offenders),
+                         f".editorconfig claims {claimed[0]} CRLF blobs while the index holds "
+                         f"{len(offenders)}: {offenders[:5]}")
+        # With no subject, the carve-out must not survive on its own: it would re-authorise the
+        # exact drift the block above refuses.
+        if not offenders:
+            self.assertNotIn("end_of_line = crlf", live,
+                             "a CRLF carve-out returned while the census is zero")
+            self.assertNotIn("end_of_line = unset", live,
+                             "an end_of_line carve-out returned while the census is zero")
 
     def test_builder_refuses_unmeasured_ci_facts(self):
         for prior_run, prior_tests in ((0, 83), (None, 83), (50424937942, 0),
