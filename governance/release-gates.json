@@ -10,7 +10,7 @@
   },
   "gates": {
     "owner_design_direction": "RECORDED",
-    "normative_admission": "NOT_APPROVED",
+    "normative_admission": "APPROVED",
     "rights_clearance": "NOT_RECORDED",
     "independent_review": "NOT_RUN",
     "independent_implementations": "NOT_RUN",
@@ -32,9 +32,9 @@
       "planned_method": null
     },
     "normative_admission": {
-      "evidence": null,
-      "owner": "@zarc-labs/maintainers (review routing per CODEOWNERS)",
-      "planned_method": "no admission campaign is scheduled; an admission would be recorded as a decisions entry in this file naming a human actor and an in-tree record path, refused without one by tests/test_release_gates.py::test_granted_gates_require_decision_records"
+      "evidence": "governance/adr/normative-admission-2026-12-24.md",
+      "owner": "@zarc-labs/maintainers (review routing per CODEOWNERS); the admission itself is the project owner's act of 2026-12-24, recorded in governance/adr/normative-admission-2026-12-24.md, whose text is DELEGATED_AGENT-authored on that instruction",
+      "planned_method": "the method recorded on 2026-12-24 is a decisions entry in this file naming the owner as actor and an in-tree record path, refused without one by tests/test_release_gates.py::test_granted_gates_require_decision_records; the entry is present, so the method has been used rather than planned"
     },
     "rights_clearance": {
       "evidence": null,
@@ -100,6 +100,13 @@
       "evidence": "governance/baseline-4.0.0.json",
       "owner": "@zarc-labs/maintainers (review routing per CODEOWNERS); the freeze decision is recorded as owner-directed in governance/design-freeze.md",
       "planned_method": null
+    }
+  },
+  "decisions": {
+    "normative_admission": {
+      "record": "governance/adr/normative-admission-2026-12-24.md",
+      "actor": "PROJECT_OWNER",
+      "date": "2026-12-24"
     }
   }
 }

@@ -1,9 +1,10 @@
 """Executable backing for governance/release-gates.json and release-posture claims.
 
-This suite pins the truthful gate state: admission-shaped gates stay in their
-not-approved literals (NOT_APPROVED, NOT_RECORDED, NOT_RUN, NOT_GRANTED,
-NOT_AUTHORIZED, BLOCKED) and any positive admission additionally requires a
-decision record that exists in the tree. It never fabricates, infers or
+This suite pins the truthful gate state: the gates no owner decision has moved stay in their
+not-approved literals (NOT_APPROVED, NOT_RECORDED, NOT_RUN, NOT_GRANTED, NOT_AUTHORIZED, BLOCKED)
+and any positive admission additionally requires a decision record that exists in the tree. The
+one admitted gate as of 2026-12-24 is normative_admission, whose record is named in the PRESERVED
+comment below; every other admission-shaped value stays un-approved. It never fabricates, infers or
 auto-satisfies an approval; passing here means the recorded state is intact, not
 that any gate is approved. It also checks the mechanical release-posture claim
 behind OAIF2-028: the authoring surface pulls in no cloud, vendor or AI runtime.
@@ -53,11 +54,18 @@ ADMISSION_POSITIVE = {
     "release_authorization": "GRANTED",
     "consumer_cutover": "AUTHORIZED",
 }
-# The truthful state measured at authoring time; a flip must be a deliberate,
+# The truthful state of every gate no owner decision has moved. A flip must be a deliberate,
 # human-recorded change, so it fails here until a decision record exists (see the
 # decision-record test) and this expectation is consciously rewritten.
+# Dated 2026-12-24: one entry below was rewritten, because the project owner answered the standing
+# admission question "Apply to the candidate now" and the register now carries the decisions entry that
+# entry describes (governance/adr/normative-admission-2026-12-24.md). That is the only such entry: the
+# other fourteen are untouched and still fail if edited. What still polices the moved one is
+# test_granted_gates_require_decision_records, which demands a record path that exists in the tree, a
+# non-agent actor and a dated actor field, so an admission-shaped value without its decision record is red
+# here rather than merely a different expected string.
 PRESERVED = {
-    "normative_admission": "NOT_APPROVED",
+    "normative_admission": "APPROVED",
     "rights_clearance": "NOT_RECORDED",
     "independent_review": "NOT_RUN",
     "independent_implementations": "NOT_RUN",
