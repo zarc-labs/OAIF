@@ -535,7 +535,7 @@ One value in that list is not what it was when this section was first written. `
 
 - It is not a review. No reviewer, review date or signature is recorded here, and none exists anywhere in this repository. The one approval in the tree is `normative_admission`, recorded 2026-12-24 in `governance/release-gates.json` as the owner's act with agent-authored text; it is a decision about the specification set, not a review of this register, and it grants no release authority,
   and the 99 relocation rows and the rows of `governance/normative-status.json` stay exactly as recorded. That
-  register carries 654 rows at the tip this sentence re-measures, against 560 at `b3ee4be`, 636 at `31e88e3` and 643 at the tip the earlier reading of this line named
+  register carries 655 rows at the tip this record lands on -- one more than the 654 counted in the content leg that wrote this sentence, because the fold's own census re-key renames a tracked path and the status record keys on the tracked set, which is the mechanism and not a discrepancy -- against 560 at `b3ee4be`, 636 at `31e88e3` and 643 at the tip the earlier reading of this line named
   (`git show <rev>:governance/normative-status.json | python -c "import json,sys;print(len(json.load(sys.stdin)['rows']))"`)
   -- the increase being the paths the wave added plus the whole-tree walk that replaced the
   `schemas/*.schema.json`-scoped census -- and every one of them still reads `review_status: NOT_RECORDED`.
