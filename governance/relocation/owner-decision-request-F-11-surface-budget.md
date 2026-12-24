@@ -1,7 +1,8 @@
 # Owner decision request — the surface budget after the 2026-12-23 narrowing pass
 
 **Filed:** 2026-12-23, actor `DELEGATED_AGENT`, against the candidate carried on `4.0.0` /
-`pre-main` / `main` at `b3ee4be` plus this wave. **Status:** `AWAITING_OWNER_DECISION`.
+`pre-main` / `main` at `b3ee4be` plus this wave. **Status:** `DECIDED 2026-12-24` — the owner chose the
+citation-rule option, recorded in section 6; it was `AWAITING_OWNER_DECISION` as filed.
 **Review status:** `NOT_RECORDED` — this file names no reviewer, no approver and no review date, and
 an agent-authored request is not a decision (`governance/decision-model.md` §4).
 **Answered 2026-12-24.** The four questions of section 4 are answered, with the measurements that forced
@@ -17,8 +18,8 @@ this file was improved by deleting evidence.
 
 | Instrument | Value | Site |
 | --- | --- | --- |
-| Publisher refusal on the surface, files | 512 | `oaif/status.py:109`, enforced at `:252` and `:422` |
-| Publisher refusal on the surface, bytes | 8,388,608 | `oaif/status.py:108`, enforced at `:254` and `:424` |
+| Publisher refusal on the surface, files | 512 | `oaif/status.py:109`, enforced at `:326` and `:517` (were `:252` and `:422` before section 6's rule landed) |
+| Publisher refusal on the surface, bytes | 8,388,608 | `oaif/status.py:108`, enforced at `:328` and `:519` (were `:254` and `:424`) |
 | Early-warning ceiling, both measures | four fifths (409 files / 6,710,886 B) | `tests/test_status.py:440`, added by owner decision F-10 of 2026-12-22 |
 | Node ceiling on the record itself | 50,000 | `oaif/contract.py:40`, reached through `canonical` → `check_tree` |
 
@@ -145,3 +146,121 @@ Done, without waiting: the narrowing pass itself, its measured record, and this 
 because those are not the agent's to give: any change to a cap, ceiling or assertion; any deletion of
 a research note, register or contract; any tag, release or other external representation; and any
 statement that a decision recorded here has been made.
+
+## 6. The owner's answer, dated 2026-12-24
+
+The owner answered this request on 2026-12-24 through the product's decision prompt, and the answer was
+**fix the citation rule**. Neither of the two moves section 3 refuses was taken: `MAX_SITE_FILES` stays
+512 and `MAX_SITE_BYTES` stays 8,388,608 at `oaif/status.py:108-109`, and
+`test_published_surface_stays_inside_its_early_warning_margin` at `tests/test_status.py:440` and `:455`
+is unmodified, unweakened and still FAILED on this tree. Section 5's last clause describes this file as
+filed on 2026-12-23 and stays true: no agent decided anything here. What follows is the transcription of
+an owner decision, which is the one act that was available.
+
+**Correction to the sentences above, dated 2026-12-24 at the merge.** They were true of the branch they were
+written on and are false of the tree this rule now merges into. `oaif/status.py:108` reads
+`MAX_SITE_BYTES = 10 * MAX_BYTES`, so the early-warning line the assertion derives is 8,388,608 B rather than
+the 6,710,886 B quoted above, and the surface at that revision was 296 files / 6,878,841 B -- **167,955 B over
+the line this request asked to be kept**, not the 153,533 B of section 2's last row, which was measured before
+the census re-key and the manifest re-pin that trail it. The owner was shown both figures at the fork and chose
+to keep the re-based bound and take the citation rule for what it verifies rather than for the bytes it sheds.
+The two paragraphs above stay as what was transcribed on 2026-12-24; this is the dated state of the tree.
+
+What that choice changed in the rule's own measurements, all re-run over the merged tree: the surface is
+**288 files / 6,671,218 B**, inside the raised line by 1,717,390 B and -- because three further governance
+citations of test modules were converted -- inside the original 6,710,886 B line by 39,668 B. Fourteen modules
+carry identity rows and **eight** are withheld, where section 6 above recorded twelve. The
+differential moved off tests/test_layer_contract.py, which the merged tree no longer marks, onto
+tests/evidence_class_samples.py; `python -m unittest tests.test_status` reports `Ran 37 tests`, `OK`. The
+four-module shortfall is the coupling this file already states: a mark only withholds bytes where no other span
+still cites the module, and the narrowing pass that landed on `main` rewrote the prose that carried six of the
+original marks. Marks follow prose; they do not survive it. The three figures above are stated at the tree this
+merge commits, self-reference included, and before the census re-key and manifest re-pin that trail it -- the
+same disclosure section 2's rows carry.
+
+**The rule as implemented.** A governance record may name a test source by identity instead of publishing
+it: a code span holding the reserved word, a space and a root-relative path pins that module's SHA-256 in
+the built record's `document_citations.identity` rows and serves no bytes for it. `IDENTITY_RX` in
+`oaif/status.py` admits exactly one spelling -- @identity, one run of spaces or tabs, one path, nothing else,
+inside one code span -- and `identity_refusal` refuses every other use with a named reason before the marker
+buys anything: NOT_A_GOVERNANCE_RECORD (only a document under the governance directory may use it),
+NOT_A_TEST_SOURCE (only a path under the test directory, resolved after normpath, so a path that walks out
+of tests/ is refused as the module it lands on), OUTSIDE_REPOSITORY, TARGET_IS_A_DIRECTORY,
+TARGET_NOT_IN_REPOSITORY and TARGET_NOT_A_PLAIN_FILE. A refusal fails the build with the reason and the
+citing document in the message, which is what keeps this narrow: a marked directory is an error, a marked
+path that is not in the repository is an error, and a marked span cannot stand in for a directory span. The
+marker only ever publishes *less*; it cannot widen what a citation serves, so the estate rule "a cited path
+is a published path" and the zero-gap assertion in `@identity tests/test_status.py` keep their full force, and
+`IDENTITY_MEANING` is published beside the rows so a reader knows what they attest (nothing about approval)
+and how to reproduce a digest (`git show <commit>:<path> | sha256sum`). The derivation still reads no tree:
+`layer_reads("status")` stays empty, and the digest of a marked module comes from the blob set the build
+already holds.
+
+One consequence of writing this section is worth its own sentence, because it is the rule proving itself on
+the document that describes it. The first draft quoted two illegal spellings in code spans, as code spans
+are the only way to show a citation, and the build refused: `status: governance/relocation/owner-decision-
+request-F-11-surface-budget.md: identity citation of 'tests' is refused (NOT_A_TEST_SOURCE)`. The spans are
+now plain text. A governance record cannot demonstrate a refused marker by writing it, which is the same
+class as the budget record's class-7 prose-shaped span and the correct behaviour for a rule that is meant to
+bind prose: the reserved word is honoured wherever it appears in a span, including in the sentence that
+explains it.
+
+**What it measured, at `e2cf075` plus this change.** Reproduced with the two commands in
+governance/relocation/published-surface-budget-2026-12-23.md; the baseline column is the same derivation
+with the three edited paths served at their HEAD bytes.
+
+| Measure | `e2cf075` | this change | delta |
+| --- | --- | --- | --- |
+| Built record | 437 files / 8,169,860 B | 437 files / 8,191,219 B | 0 files / **+21,359 B** |
+| Citation closure | 430 files / 7,728,040 B over 1,485 rows | 430 files / 7,749,399 B over 1,478 rows | 0 files / +21,359 B / -7 rows |
+| Identity rows | 0 | 8 | +8 |
+| Unpublished citation rows | 0 | 0 | 0 |
+| Early-warning ceiling | over by 28 files / 1,458,974 B | over by 28 files / 1,480,333 B | worse by 21,359 B |
+| Publisher caps | 75 files / 218,748 B inside | 75 files / 197,389 B inside | 21,359 B spent |
+
+The +21,359 B is fully attributed and is all self-reference: `oaif/status.py` grew 5,923 B,
+`@identity tests/test_status.py` grew 13,091 B and the acceptance matrix grew 2,345 B, and all three were already on
+the surface. No path joined and none left. **The rule recovered nothing, and that is the finding.** Eight
+test modules the acceptance matrix cites by path were converted to identity references and not one byte
+came off the surface, because the same document names the test directory with a trailing-slash code span
+-- line 318, in a paragraph whose claim *is* about the whole directory -- and a directory span serves every
+member whatever the file-level citations say. The marked modules are 275,206 B of the 92 files /
+2,082,499 B that that one span publishes.
+
+**The de-span that was offered, refused, and then taken -- and what the refusal got wrong.** Measured with
+that span flattened to prose and nothing else changed: **387 files / 7,261,060 B** -- inside the 409-file
+ceiling by 22 files, still **over the byte ceiling by 550,174 B**. Measured with the identity conversions
+*and* the span narrowed: **364 files / 6,666,694 B**, inside both limbs, with 45 files and 44,192 B to spare.
+The intermediate reading concluded the narrowing bought neither limb, and it erred by measuring the two acts
+apart: while a directory span stands it serves every member whatever the file-level citations say, so an
+identity mark over those same modules sheds nothing on its own, and a de-span alone leaves the modules that
+prose cites individually still publishing. Neither move closes the budget; the pair does. That is the shape
+of the answer, and the earlier prediction is kept above as what was measured before the combination was run.
+
+**Correction to section 2's attribution, measured at this revision.** The figures in the 2026-12-23
+paragraph were taken over a closure state that no longer holds. Re-measured: **108 files / 1,359,705 B**
+are published because exactly one document cites them, not 122 / 1,680,786; 73 of them (959,663 B) arrive
+only through a *directory* span, so no file-level marker or de-span of a single token reaches them; and
+`governance/owner-decisions-2026-12-23.md` holds **zero** citations of the test directory at all -- its
+14-file cost is a citation of the tools tree that it shares with `governance/verification.md`, which is why
+nothing in that record was converted. The superseded figures stay above as what was recorded on 2026-12-23
+rather than being erased. At the final state of this wave the same census reads **41 files / 434,897 B**
+sole-cited and **32 test modules / 874,726 B** still served, which is the residue this paragraph priced.
+
+**What the rule bought, and what it cost.** The bytes are the budget answer: 73 files and 1,536,321 B off the
+surface against an overage of 28 files and 1,492,129 B. The three non-budget effects stand as filed -- a cited
+test module's identity is now verifiable at the built revision rather than asserted by prose, the matrix's
+reliance is machine-readable on the site that makes the claim, and a future wave that narrows a directory
+citation to file citations gets bytes back for the price of the spans it adds. One honest cost belongs here:
+the method-count sentence in the acceptance matrix claims 1,069 methods over the whole test tree, and the site
+no longer serves that tree, so a reader recounts it by running the published command against the commit this
+record names instead of reading served modules. Nothing in the corpus is quoted less; fewer blobs are served.
+
+**What is still open, and what was not done.** The ceiling now holds, so Q1 is answered in the direction the
+owner chose -- the bound stayed and the citation rule changed -- but 44,192 B is roughly one governance record
+of median size, so the pressure this file describes is unchanged in kind and the next wave meets it the same
+way or files again. Q2, Q3 and Q4 stay unanswered: no twin policy was set, the node ceiling is still
+undocumented as a bound, and the seven derivation paths this pass withheld were not restored. Not done here:
+no push, no tag, no release, no hosted run and no CI result claimed -- `python -m unittest tests.test_status`
+was run locally and reports `Ran 37 tests in 26.062s`, `OK`, and `tests/test_status.py` is the only module
+that measures this rule. Nothing outside this worktree was touched.

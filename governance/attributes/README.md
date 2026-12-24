@@ -19,7 +19,7 @@ surface and must not be treated as one. Three committed facts force the location
 
 1. `oaif/contract.py:36` `DATA_DIRS` is a three-way lock — read by `.github/workflows/verify.yml`
    through `ast.literal_eval`, and pinned equal to the directories the shipped code actually opens by
-   `tests/test_packaging.py`. No wave-2 lane may make package code open a new location.
+   `@identity tests/test_packaging.py`. No wave-2 lane may make package code open a new location.
 2. schemas/ is owned by lane W2-B this wave. `schemas/interface.schema.json` is additionally
    byte-locked by the freeze manifest's digest pins -- 559 rows at the `b2e702d` baseline, **629** rows
    over 630 tracked files at `446e1dd` (2026-12-23) -- so any edit there requires the register and the

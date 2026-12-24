@@ -80,7 +80,7 @@ noun its Objective names. Representative rows (the full list is in the per-issue
 | `#431` | OA-N17 | observation class/confidence/validity only; no covariance, frame or dimensions, so "refuse incompatible coordinate frames" is unrepresentable |
 | `#436` | OA-N22 | calibration id, configuration digest, measurement ref, validation; no typed parameter value, bounds, scaling or unit field |
 | `#433` | OA-N24 | passport/component/lifecycle/digest only; no composition, sustainability or visibility policy, and zero Catena-X crosswalk rows |
-| `#441` | EM-N07 | chemistry profile, measurement ref, energy density, feasibility; the issue's primary deliverable (a solid-state feasibility record) has zero hits under `research/`, `governance/`, `specification/` |
+| `#441` | EM-N07 | chemistry profile, measurement ref, energy density, feasibility; the issue's primary deliverable (a solid-state feasibility record) has zero hits under research/, governance/, specification/ |
 | `#445` | EM-N11 | strongest row: five region-tagged standards families crosswalked, but editions unpinned, `rights: NOT_RECORDED`, `collection_mapping: NOT_VERIFIED`, no profile-comparison or rejection test |
 
 Why none is DELIVERED, in the collection's own words: every trace row carries
@@ -89,7 +89,7 @@ Why none is DELIVERED, in the collection's own words: every trace row carries
 collection"]`; `collection-4.0.0/REVIEW-2026-12-22.md:17` states that "Domain experts **must** review
 all 205 profiles for precision, field granularity, signal taxonomies, coordinate/clock conventions,
 physical limits, applicability, uncertainty"; and no `OA-N*`/`EM-N*` identifier appears anywhere in
-`specification/` or `governance/` (positive control: the same probe hits `OA-N13`, `OA-N14`,
+specification/ or governance/ (positive control: the same probe hits `OA-N13`, `OA-N14`,
 `XR-N01`, `XR-N15`, `ST-N35`, `EM-N18` where those *are* reconciled).
 
 **Deliberate non-action on field authoring.** Extending these dictionaries is technically feasible -
@@ -109,8 +109,8 @@ issue text itself asks for.
 ## `[FUT-WP-OA-*]` - 12 issues, 11 PARTIAL and 1 OWNER-GATED
 
 Each of these has a capability-matrix row and a real in-tree implementation behind it, with the
-residual recorded as a state token rather than a code gap. No `FUT-WP-OA-*` token exists in `oaif/`,
-`schemas/`, `tests/`, `bindings/`, `specification/` or `governance/`; the machine-readable mirrors
+residual recorded as a state token rather than a code gap. No `FUT-WP-OA-*` token exists in oaif/,
+schemas/, tests/, bindings/, specification/ or governance/; the machine-readable mirrors
 are `collection-4.0.0/trace/foundation_oa.json` (status `DRAFT`) and `manifest.json`, which is a
 tracker, not an implementation.
 
@@ -143,8 +143,8 @@ That is a property of the frozen candidate, not of these twelve issues.
   ecc573291..HEAD -- tests/test_value_bounds.py` was empty across 193 commits. Implemented on branch
   `fix/issue-411-negative-zero-lexical-cases`: each case is now a distinct JSON source token with its
   own expected refusing location, the collapse itself is pinned as an assertion, no semantics were
-  changed to make the test pass, and the AST census of duplicate literal dict keys over `tests/`,
-  `oaif/` and `tools/` goes from 1 instance to 0. Measured: `python -m unittest
+  changed to make the test pass, and the AST census of duplicate literal dict keys over tests/,
+  oaif/ and tools/ goes from 1 instance to 0. Measured: `python -m unittest
   tests.test_value_bounds` -> `Ran 18 tests ... OK`; the focused method alone -> `OK`; tamper control
   (claiming `-0` refuses at `source:`) -> `FAILED (failures=1)`, restored -> `OK`; suite method count
   unchanged at 1048, so no derived count record moves.

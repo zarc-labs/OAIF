@@ -104,7 +104,7 @@ representative technology targets: 73 executable reference slices (15 wire, 8 re
 50 native API/ABI) and 47 planned/not-tested targets. 0 catalog entries are fully qualified and
 the completion gate stays BLOCKED. The consolidated suite in this tree is 1056 test methods
 (it stood at 1055 until the register's import graph was widened across the quarantine boundary, when
-`tests/test_completion_register.py` gained the one method that refuses a graph able to see only the
+`@identity tests/test_completion_register.py` gained the one method that refuses a graph able to see only the
 package; the figure stood at 1050 until 2026-12-23, when owner decision G-3's native quarantine and the ONNX series
 pin added five methods -- three in tests/test_layer_contract.py over the repointed readers, the recursive
 reader and a planted-violation control, one in tests/test_release_gates.py refusing a hardware-dependent
@@ -140,7 +140,7 @@ finding RC-098: `test_fi_cited_verdict_records_a_green_conclusion_in_its_ledger_
 because the field is named for what last *settled* and every other assertion in that module holds
 of a red run. A second landed the same day for RC-097: `tests/test_baseline.py` refuses a tracked
 blob whose index side is CRLF while `.gitattributes` declares `eol=lf` -- forty such blobs were in
-the collection, and no assertion read the attribute file before. A third landed the same day for RC-035: `test_layer_table_defines_every_layer_the_inventory_uses` in `tests/test_architecture_inventory.py` refuses an inventory row at a layer no table row defines, after the layers table was found to define four of the nine layers the inventory uses and to caption its L4 row with the command line, which the inventory assigns to L9. A fourth and fifth landed for RC-033: `tests/test_completion_register.py` refuses a shared vocabulary restated in two modules -- `FAMILY_DISPOSITIONS` and the family tuple were both duplicated between `oaif/register.py` and `oaif/semantics.py`, and `oaif/catalog.py` bound the bare name `NOT_ASSESSED` to a token no other module means by it -- because a restatement diverges silently the first time one half is edited. Two more landed for RC-110:
+the collection, and no assertion read the attribute file before. A third landed the same day for RC-035: `test_layer_table_defines_every_layer_the_inventory_uses` in `tests/test_architecture_inventory.py` refuses an inventory row at a layer no table row defines, after the layers table was found to define four of the nine layers the inventory uses and to caption its L4 row with the command line, which the inventory assigns to L9. A fourth and fifth landed for RC-033: `@identity tests/test_completion_register.py` refuses a shared vocabulary restated in two modules -- `FAMILY_DISPOSITIONS` and the family tuple were both duplicated between `oaif/register.py` and `oaif/semantics.py`, and `oaif/catalog.py` bound the bare name `NOT_ASSESSED` to a token no other module means by it -- because a restatement diverges silently the first time one half is edited. Two more landed for RC-110:
 `tests/test_temp_hygiene.py` refuses a scratch-directory site in the shipped package whose creating
 call has no paired removal in the same scope, and names the mechanism each of the two sites uses -- function-return
 `shutil.rmtree` for the OpenSCENARIO exchange, an `atexit` hook for the Cap'n Proto compile, because
@@ -731,7 +731,7 @@ campaign container while the expanded campaign was still being provisioned. It e
 did not have on 2026-12-18 and nothing about any later host. The re-measurement of every tool and
 module named below, each row bound to the version authority that governs it, is in
 [Environment record for the restricted model projections](#environment-record-for-the-restricted-model-projections-oaif-qa-017)
-at the end of this file; `tests/test_environment_record.py` refuses this list if it loses that
+at the end of this file; `@identity tests/test_environment_record.py` refuses this list if it loses that
 provenance again.
 
 - No CAN interface was returned by the local CAN link query; no actual vehicle,
@@ -901,7 +901,7 @@ sibling became a `$ref` jsonschema resolved it by fetching the published identit
 verdict therefore judged deployed bytes for those assertions, not the bytes under test; the helper now
 passes the committed registry, and running that module with `DeprecationWarning` as an error is silent,
 which is how the retrieval was found. The native ceremony fold moved each slice's refusal behind the
-`EXCHANGE_SLICES` table, so the by-name caller walk in `tests/test_binding_catalog.py` no longer saw
+`EXCHANGE_SLICES` table, so the by-name caller walk in `@identity tests/test_binding_catalog.py` no longer saw
 that `_matter_exchange` is reached from `matter_tlv_u32`, and `MATTER` dropped out of the pinned set
 while `CUDA` and `ROCM` stayed through their by-name helper chains; the scan now reads a string-keyed
 table as a dispatch edge, and only for a literal some function body spells, so an orphan entry credits
@@ -1051,7 +1051,7 @@ measurement classified 59 of the 70 requirement rows `ABSENT`, 8 `PRESENT_OFF_PI
 None of the figures in this table, and no condition cell in it, is asserted by the suite. A hosted
 runner and a developer laptop have different environments, so a test that re-derives "protoc is
 absent" would simply be wrong somewhere, and a green run would prove nothing about the candidate. What
-`tests/test_environment_record.py` re-derives instead is every part of this section that a file in
+`@identity tests/test_environment_record.py` re-derives instead is every part of this section that a file in
 this tree can decide: that each `name==version` authority cell still equals the row in
 `requirements-verification.txt`, that each measured version agrees with the condition label written
 beside it, that a row claiming `no requirement row` genuinely has none, that the interpreter authority
@@ -1090,7 +1090,7 @@ files under examples/bindings/models and states that the published native schema
 are not run for these targets; its profile table is `bindings/README.md:47-56`, the classification
 sentence that an exact model projection is not a native toolchain qualification is
 `bindings/README.md:45`, the emission is `oaif/models.py:274-276`, and the scope token is written at
-`oaif/models.py:143`. `tests/test_environment_record.py` resolves the cited location and refuses a
+`oaif/models.py:143`. `@identity tests/test_environment_record.py` resolves the cited location and refuses a
 citation that lands on a native-profile table row or on a line that states neither, so a pointer of
 that kind cannot recur unnoticed.
 

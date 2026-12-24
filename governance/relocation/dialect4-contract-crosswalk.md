@@ -2,7 +2,7 @@
 
 Measured at commit `91888e7a823c91f5ccde9702fb1ae368e61bf01e` (short `91888e7`), the base of branch `opt/contract-crosswalk`.
 Machine-readable twin: governance/relocation/dialect4-contract-crosswalk.json. The prose
-below is rendered from that record, and `tests/test_contract_crosswalk.py` reads both.
+below is rendered from that record, and `@identity tests/test_contract_crosswalk.py` reads both.
 
 ## 1. What this document changes about the A03 position
 
