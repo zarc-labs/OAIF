@@ -1,10 +1,10 @@
 {
   "format": "oaif.baseline/4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "5513f89982c6d6d3414407480b5ab3baaf351a60",
-  "last_settled_verdict_run": 51633057762,
+  "source_revision": "99ae8e3cefd3c4440150d14e0701056b29169f0f",
+  "last_settled_verdict_run": 51646733894,
   "last_settled_verdict_tests": 1061,
-  "last_settled_verdict_revision": "3ee02e0c9a59d6263fa4968e4ef73e0780cd96c1",
+  "last_settled_verdict_revision": "c122cbe3bf7824e142b27c41cb46b3f2cd0d1c20",
   "verdict_at_source_revision": false,
   "verdict_revision_relation": "STRICT_ANCESTOR_OF_FROZEN_REVISION",
   "counts": {
@@ -919,8 +919,8 @@
     },
     {
       "path": "docs/mapping-guide.md",
-      "sha256": "628f93620421e44e6ff65567b888aa8567fea6aa53a3c392628b375afff29c19",
-      "size": 14297
+      "sha256": "1431160a500872cd2803e90876217abbb114b7a1e5fab9c50a07bc70e8a8e9ac",
+      "size": 14458
     },
     {
       "path": "docs/non-goals.md",
@@ -1389,8 +1389,8 @@
     },
     {
       "path": "governance/evidence-retention.md",
-      "sha256": "2c0981f4e3b97babce1b7094e47fef36a3163fe4ff657594cf04365aeb3b2eb9",
-      "size": 61386
+      "sha256": "2ab8c6e1a89092eaf77d924014c5e845b444b957309c2d38440232cfc49e5e22",
+      "size": 65013
     },
     {
       "path": "governance/external-qualification-plan.md",
@@ -1414,7 +1414,7 @@
     },
     {
       "path": "governance/normative-status.json",
-      "sha256": "4eeaebb3f898ae4fb29fd68059fb2745f87954db6712462f40ee44d9ea08162d",
+      "sha256": "ad38cb486b335989f8b71893d1ae1c65831bdc34f5a76f1e1693355ee258cc09",
       "size": 183192
     },
     {
@@ -1578,8 +1578,8 @@
       "size": 134265
     },
     {
-      "path": "governance/relocation/review-census-0264126.csv",
-      "sha256": "f6bff069d057b88795477788713d43a5a9115fc6dbafe77ae163a7db77803fd7",
+      "path": "governance/relocation/review-census-727b2dc.csv",
+      "sha256": "3e545c429a041987b765a58a2abe76e42d3cc672ec4319eee8dc5bd0612859c9",
       "size": 78690
     },
     {
@@ -1599,8 +1599,8 @@
     },
     {
       "path": "governance/verification.md",
-      "sha256": "662117393b6e8b93b38ff771b21ef1ca612d223383416c9a48f835f333c788ee",
-      "size": 341352
+      "sha256": "9e36ec0fb9c98137c12ccaab1de49b708fe8b6ae5132975acaddf6d5ed4ecfc4",
+      "size": 353908
     },
     {
       "path": "grammar/DECISION.md",
