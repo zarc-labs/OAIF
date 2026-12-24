@@ -392,17 +392,29 @@ tip shortens it again. So the number that matters is not the distance at the ins
 whether the record names the newest settled green consolidated verdict that exists, and it does now. `0465fe1`
 is the first such verdict taken at a revision this programme pushed, which is why the manifest can name it
 without inheriting a claim the run did not make: the suite at that revision ran the register that covers 654
-tracked paths -- `tests/test_normative_status.py:61` holds `test_ns_the_register_covers_every_tracked_path` and
+tracked paths -- line 61 of `tests/test_normative_status.py` holds `test_ns_the_register_covers_every_tracked_path` and
 passed it there -- where the superseded citation named a run that settled before the census was renamed at all,
 and `derive-normative-status.py --check` refused the tree at `5f22893` for exactly that reason. After this fold
 writes its tail the distance is that tail alone: this content commit, the census re-key that re-derives the
 register beside it, and the manifest commit last -- `git rev-list --count 0465fe1b08496d7e7fd18fd94925af04e52840eb..HEAD`
 answers what that is, because a count written here would decay before the push. It cannot reach zero, and the
-reason is in the generator rather than in the schedule: `oaif/baseline.py:297` refuses to pin uncommitted bytes,
-so the manifest necessarily trails the tree it digests, and `oaif/baseline.py:304` excludes its own path from
-what it digests. `verdict_at_source_revision` stays `false` with `verdict_revision_relation`
+reason is in the generator rather than in the schedule: line 297 of `oaif/baseline.py` refuses to pin
+uncommitted bytes, so the manifest necessarily trails the tree it digests, and line 304 of the same module
+excludes its own path from what it digests. `verdict_at_source_revision` stays `false` with `verdict_revision_relation`
 `STRICT_ANCESTOR_OF_FROZEN_REVISION`, describing that floor rather than a backlog. Nothing about the older cited
 runs is re-measured here, and each older value above is kept as a dated paragraph rather than rewritten.
+
+Dated the same day, because the fold that made this move then failed the rule this record already
+states two sections below. Its two consolidated runs -- 51583862266 on `main` (job `159432293782`) and
+51583867965 on `pre-main` (job `159432310316`) -- each read `Ran 1056 tests in` and then `FAILED (failures=3)`, and all three failures are subTests of one method, `test_record_names_only_paths_and_urls_the_tree_can_show`, on the three line-number citations the paragraph above had just written. The publication law
+and this gate disagree about the colon: the surface treats `path:297` as prose, which is why the published
+file count did not move when those tokens were added, while the gate resolves the literal as a path claim and
+does not strip the suffix. So the three are restated as "line 297 of `oaif/baseline.py`", which keeps the
+citation, and the record's checked-path population is 53 tokens after the rewrite against the floor of
+three that same method asserts. Nothing else in the three cells moved: the citation stays run 51580181265 at
+`0465fe1b08496d7e7fd18fd94925af04e52840eb`, because a verdict that settled `failure` is not citable --
+`test_fi_cited_verdict_records_a_green_conclusion_in_its_ledger_row` is the assertion that refuses it -- and
+the two red runs are ledgered as rows in `governance/verification.md`, where the measurement lives.
 
 ```sh
 gh api --allow-escape-sequences -H "Accept: application/vnd.github.raw" repos/zarc-labs/OAIF/actions/jobs/159420047644/logs | grep -c 'Ran 1056 tests in 185.270s'   # 1, this citation

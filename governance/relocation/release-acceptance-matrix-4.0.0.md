@@ -316,13 +316,57 @@ gh api --allow-escape-sequences -H "Accept: application/vnd.github.raw" repos/za
 git ls-remote --tags origin | grep -c 'refs/tags/v4\.0\.0$'   # 0, the reserved tag still unissued
 ```
 
+### Measured a seventh time, 2026-12-24, at the tip the citation fold pushed -- and it was red
+
+The sixth block closes by noting that a freeze record can now name the newest settled green consolidated
+verdict rather than the newest one that happens to predate a backlog. The fold it describes then pushed
+`fe1b8885e28f7715576fccbccf5856d6e0958c17`, and the two runs that push dispatched settled `failure` at 12:25Z: 51583862266 on `main` (job
+`159432293782`, `Ran 1056 tests in 179.348s`) and 51583867965 on `pre-main` (job `159432310316`, `Ran 1056
+tests in 193.773s`). One method, three subTests, one cause: `governance/evidence-retention.md` cited three
+lines of source with backticked `path:line` tokens, and
+`test_record_names_only_paths_and_urls_the_tree_can_show` resolves each literal as a file and does not strip
+the suffix. The publication law that decides which files reach the site reads the same suffix as prose -- which
+is why the surface grew by bytes alone and not by files -- so the two rules disagree about the colon, and a
+record that has to satisfy both writes "line 297 of `oaif/baseline.py`".
+
+| Quantity | the sixth block, at `0465fe1` | this block, at `fe1b888` | how read |
+|---|---|---|---|
+| consolidated verdict | 51580181265 and 51580183863, both `success`, 24 of 24 steps | **both `failure`**, 18 of 24 steps each, one failing step and five skipped | the two job logs, 2,656,865 and 2,657,104 bytes |
+| what the red consists of | -- | 3 subTests of one prose gate in one record; `ERROR: ` counting 0 and `##[error]` counting 1 in each | counted per pattern against `Ran 1056 tests in` as the same-block control |
+| what the run could not measure | the full build limb set, all executed | **no wheel, no sdist, no reproducibility line, no installed smoke** -- steps 15-17 skipped behind the refusal | the step census of each job |
+| what the run still proved | 653 files verified, STRICT_ANCESTOR_OF_FROZEN_REVISION | the same, from step 13 at this tip, plus a published 199,684-byte bundle from the always-run archive limb | the verifier outcome block inside each log |
+| citation | moved to 51580181265 at `0465fe1` | **unchanged, deliberately** -- a verdict that settled `failure` is not citable | `test_fi_cited_verdict_records_a_green_conclusion_in_its_ledger_row` |
+| published surface | 296 files / 6,830,889 B | 296 files / 6,851,084 B at the pushed tip, and 6,864,419 B at the tip this fold writes | the same public builder `oaif/status.py` exposes, read in a clean tree for the former |
+| live Pages surface | replaced from `0465fe1` by 51580181416 | replaced again from `fe1b888` by 51583862350 (derive 16 steps, deploy 3, both `success`) **while its own verdict stayed red** | the Pages run's two jobs, read on the remote |
+| this register's own wording | the fifth block's claims carried | two dated corrections: the deictic "the tip this fold pushes" in `governance/verification.md` named the wrong revision at three sites, and the sentence below said "one commit" where the tail measures three | `git rev-list --count 0465fe1b08496d7e7fd18fd94925af04e52840eb..fe1b8885e28f7715576fccbccf5856d6e0958c17` returns 3 |
+
+**No row of the matrix changes status**, for the same reason the fifth and sixth blocks gave: every unmet limb
+is an act this directive reserves to a human role. What the red does change is the sequencing claim, and it
+changes it in the conservative direction -- the fold that carries the citation onto a green verdict can itself
+be refused by the prose it writes, so a green tip is a measurement the next fold inherits rather than an
+assurance this fold holds. The repair lands beside these rows, in the same record that states the rule it
+broke, and the surface figures move with it.
+
+Three things this block does not buy. It does not make `fe1b8885e28f7715576fccbccf5856d6e0958c17` citable: the record still names 51580181265 at
+`0465fe1b08496d7e7fd18fd94925af04e52840eb`, and the next green verdict has to be dispatched and settled before anything downstream can cite it.
+It does not retire the sixth block, which stays as the dated measurement it was. And it does not touch the
+reserved limbs: `v4.0.0` stays untagged, `release_authorization` stays NOT_GRANTED under owner decision G-4,
+no reviewer, approver or relocation-review disposition is recorded anywhere in this fold, and the Pages
+surface that now renders a red-verdict revision carries no more authority than the assertion the suite owns.
+
+```sh
+gh api --allow-escape-sequences -H "Accept: application/vnd.github.raw" repos/zarc-labs/OAIF/actions/jobs/159432293782/logs | grep -c 'FAILED (failures=3)'   # 1, the red on main
+gh api --allow-escape-sequences -H "Accept: application/vnd.github.raw" repos/zarc-labs/OAIF/actions/jobs/159432310316/logs | grep -c 'ERROR: '              # 0, so the three are failures and not errors
+git rev-list --count 0465fe1b08496d7e7fd18fd94925af04e52840eb..fe1b8885e28f7715576fccbccf5856d6e0958c17   # 3, the generator tail this fold's citation sits behind
+```
+
 ## Why A14 cannot be closed by sequencing
 
 An earlier draft of this register claimed the `--revision` flag on `oaif baseline-build` would let a wave push
 content, wait for a green verdict at that tip, then pin a manifest citing that run and revision and read
 `verdict_at_source_revision: true`. That claim is retracted. `oaif/baseline.py:297` refuses to pin a tree with
 uncommitted bytes, and `oaif/baseline.py:304` excludes the manifest from its own inventory, so the commit that
-adds the manifest is always one commit past the revision the cited verdict ran on. The measurement `governance/relocation/release-readiness-scaffold.md`
+adds the manifest always trails the revision the cited verdict ran on -- by one generator tail, which every fold in this lineage has measured as three commits (`git rev-list --count` across the four manifests that cited one run returns 3, 6, 9 and 12) rather than the single commit an earlier draft claimed here. The measurement `governance/relocation/release-readiness-scaffold.md`
 recorded as C-02 -- that a freeze record cannot cite itself -- is confirmed independently and stands; the field
 that records it is `verdict_revision_relation`, and its value `STRICT_ANCESTOR_OF_FROZEN_REVISION` is the accurate
 statement, not a deficiency to schedule away.
