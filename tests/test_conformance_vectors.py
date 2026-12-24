@@ -15,6 +15,7 @@ does not qualify, certify, approve or admit anything.
 import hashlib
 import json
 import pathlib
+import re
 import subprocess
 import sys
 import tempfile
@@ -72,6 +73,133 @@ def _regenerate(vector):
             handle.write_bytes(payload)
             return canonical(load(handle))
     return canonical(load(ROOT / source["path"]))
+
+
+# --------------------------------------------------------------------------- #
+# Re-derivation of the two conformance records that publish counts as prose.  #
+# --------------------------------------------------------------------------- #
+# ``conformance/statement-map.md`` is the conformance index: it publishes the figures the trace rests on
+# and states the recipe for each one. ``conformance/statement-index.json`` is the same trace in
+# machine-readable form, one entry per obligation row. Neither file is compiled, so before this block the
+# only thing that reacted to a wrong figure was the freeze manifest's whole-tree byte fingerprint — which
+# passes any number that is wrong as committed. The helpers below run the recipes the record states
+# against the tree and refuse a disagreement, in the shape ``tests/test_spec_claims.py`` already applies to
+# prose numbers. A new ``def test_`` is deliberately not added here: ``tests/test_traceability.py:184``
+# requires every test function to be cited by an obligation row in ``specification/requirements.md``, which
+# is a normative edit, so the checks join the manifest-consistency gate they belong beside.
+STATEMENT_MAP = CORPUS / "statement-map.md"
+STATEMENT_INDEX = CORPUS / "statement-index.json"
+INDEX_FORMAT = "oaif.conformance.statement-index/1"
+METHOD_DEF = re.compile(r"^\s*(?:async\s+)?def\s+(test_\w+)", re.M)
+OBLIGATION_ROW = re.compile(r"^\|\s*(OAIF2-\d{3})\s*\|", re.M)
+CITED_TOKEN = re.compile(r"test_[A-Za-z0-9_]+")
+VECTOR_TOKEN = re.compile(r"OAIF-CAN-[0-9]{3}")
+REGISTER_CLAUSE_ID = re.compile(r"^- (OAIF2-\d{3}) [—-] ", re.M)
+REGISTER_HEADING = "## 7. Normative obligation register"
+# Each probe is the wording the record actually carries; a value is read out of the prose, never assumed.
+MAP_PROBES = {
+    "statements": r"\*\*([\d,]+)\*\* `OAIF2-NNN`",
+    "test_method_definitions": r"\*\*([\d,]+)\*\* methods",
+    "test_modules": r"the ([\d,]+) `tests/test_\*\.py` modules",
+    "tck_activities": r"\*\*([\d,]+)\*\* `TCK-\*` cases",
+    "tck_fixtures": r"cases over ([\d,]+) fixture files",
+    "canonicalisation_vectors": r"\*\*([\d,]+)\*\* `OAIF-CAN-NNN`",
+    "unique_cited_names": r"([0-9,]+) unique names",
+    "citation_instances": r"over ([0-9,]+) citation instances",
+    "names_serving_more_than_one_row": r"([0-9,]+) names serve more than one statement",
+}
+# Deliberately not probed: the 14 section-12 verification areas. The record states they are
+# SECONDARY_ONLY and traceable to nothing in-tree, so no re-derivation can bound that figure, and a test
+# that compared a written 14 against a written 14 would be a tautology rather than a gate. What is checked
+# instead, below, is that both files still say the figure is not derivable.
+NON_DERIVABLE_ROW = r"§12 verification areas \| the owner's directive \| [\d,]+ \| nothing in-tree"
+
+
+def _number(text):
+    return int(text.replace(",", ""))
+
+
+def _map_probes(text):
+    """The figures the record publishes, read out of its own prose."""
+    found = {}
+    for key, pattern in MAP_PROBES.items():
+        match = re.search(pattern, text)
+        if match:
+            found[key] = _number(match.group(1))
+    missing = sorted(set(MAP_PROBES) - set(found))
+    if missing:
+        raise AssertionError("conformance/statement-map.md no longer states the figure this gate reads for "
+                             + ", ".join(missing) + "; point the probe at the new wording or keep the figure")
+    return found
+
+
+def _suite_census():
+    """(definition instances, unique names, module count) under the recipe the record states."""
+    modules = sorted((ROOT / "tests").glob("test_*.py"))
+    names = set()
+    instances = 0
+    for path in modules:
+        found = METHOD_DEF.findall(path.read_text(encoding="utf-8"))
+        instances += len(found)
+        names.update(found)
+    return instances, names, len(modules)
+
+
+def _derive_index():
+    """Rebuild the statement index from the tracked bytes it claims to be projected from."""
+    rows, order = {}, []
+    for line in (ROOT / "specification" / "requirements.md").read_text(encoding="utf-8").splitlines():
+        match = OBLIGATION_ROW.match(line)
+        if not match:
+            continue
+        oid = match.group(1)
+        if oid in rows:
+            raise AssertionError(f"{oid} appears in more than one obligation row")
+        rows[oid] = (CITED_TOKEN.findall(line), line)
+        order.append(oid)
+    core = (ROOT / "specification" / "core.md").read_text(encoding="utf-8")
+    if REGISTER_HEADING not in core:
+        raise AssertionError(f"specification/core.md no longer declares {REGISTER_HEADING!r}")
+    body = core.split(REGISTER_HEADING, 1)[1]
+    following = re.search(r"^## ", body, re.M)
+    clauses = REGISTER_CLAUSE_ID.findall(body[:following.start()] if following else body)
+    _instances, defined, modules = _suite_census()
+    entries, fan = [], {}
+    for oid in order:
+        tokens, line = rows[oid]
+        methods = sorted(set(tokens) & defined)
+        for name in methods:
+            fan[name] = fan.get(name, 0) + 1
+        entries.append({"id": oid, "methods": methods, "token_instances": len(tokens),
+                        "kit_methods": [m for m in methods if m.startswith("test_tck_")],
+                        "vectors": sorted(set(VECTOR_TOKEN.findall(line)))})
+    kit_rows = [e for e in entries if e["kit_methods"]]
+    uncited = sorted(defined - set(fan))
+    vectors = _read(MANIFEST)["vectors"]
+    kit = _read(ROOT / "tck" / "kit.json")
+    fixtures = [p for p in (ROOT / "tck" / "fixtures").rglob("*") if p.is_file()]
+    counts = {}
+    for hits in fan.values():
+        counts[hits] = counts.get(hits, 0) + 1
+    aggregates = {
+        "statements": len(entries), "register_clauses": len(set(clauses)),
+        "test_method_definitions": _instances, "unique_test_method_names": len(defined),
+        "test_modules": modules, "tck_activities": len(kit["activities"]),
+        "tck_fixtures": len(fixtures), "canonicalisation_vectors": len(vectors),
+        "citation_instances": sum(e["token_instances"] for e in entries),
+        "unique_cited_names": len(fan),
+        "names_serving_more_than_one_row": sum(c for k, c in counts.items() if k > 1),
+        "multiplicity_distribution": {str(k): c for k, c in sorted(counts.items()) if k > 1},
+        "rows_citing_a_kit_suite_method": len(kit_rows),
+        "kit_row_identifiers": [e["id"] for e in kit_rows],
+        "distinct_kit_suite_method_names": len({m for e in kit_rows for m in e["kit_methods"]}),
+        "rows_citing_a_vector": sum(1 for e in entries if e["vectors"]),
+    }
+    return entries, aggregates, uncited
+
+
+def _index_rows(document):
+    return {row["id"]: row for row in document["rows"]}
 
 
 class ConformanceVectors(unittest.TestCase):
@@ -206,6 +334,60 @@ class ConformanceVectors(unittest.TestCase):
                          manifest["counts"]["total"])
         self.assertEqual(MANIFEST.read_bytes(), canonical(manifest) + b"\n",
                          "the manifest is not its own canonical bytes plus one final LF")
+        # The two record files beside the corpus publish the same class of claim — a count a reader carries
+        # forward. The census above proves the manifest still describes its vectors; this proves the index
+        # still describes the trace, and that the prose record still matches the tree it indexes. Every
+        # value is re-derived from specification/, tests/, tck/ and the manifest, never read back from the
+        # document it is meant to check.
+        self.assertTrue(STATEMENT_INDEX.is_file(), "the machine-readable statement index is absent")
+        index = _read(STATEMENT_INDEX)
+        self.assertEqual(index["format"], INDEX_FORMAT,
+                         "the statement index names a format this gate does not read")
+        self.assertEqual(STATEMENT_INDEX.read_bytes(), canonical(index) + b"\n",
+                         "the statement index is not its own canonical bytes plus one final LF, so it is "
+                         "not digest-identifiable the way every other document in this corpus is")
+        self.assertEqual(index["status"], manifest["status"],
+                         "the statement index and the corpus manifest no longer declare the same status")
+        derived, aggregates, uncited = _derive_index()
+        self.assertEqual(uncited, [],
+                         "defined test functions no obligation row cites: the index would publish a trace "
+                         "narrower than the suite the record counts")
+        published_rows = _index_rows(index)
+        self.assertEqual(sorted(published_rows), sorted(r["id"] for r in derived),
+                         "the statement index and specification/requirements.md are not the same rows")
+        for row in derived:
+            with self.subTest(statement=row["id"]):
+                self.assertEqual(published_rows[row["id"]], row,
+                                 f"{row['id']} is indexed differently than its obligation row reads")
+        restated = {k: v for k, v in index["aggregates"].items() if k in aggregates}
+        self.assertEqual(restated, aggregates,
+                         "the statement index restates an aggregate the tree no longer produces")
+        self.assertEqual(set(index["aggregates"]) - set(aggregates),
+                         {"verification_areas", "verification_areas_provenance"},
+                         "the index carries an aggregate this gate neither derives nor names, so a wrong "
+                         "figure in it would pass unobserved")
+        text = STATEMENT_MAP.read_text(encoding="utf-8")
+        for key, value in _map_probes(text).items():
+            with self.subTest(figure=key):
+                self.assertEqual(aggregates[key], value,
+                                 f"conformance/statement-map.md publishes {key} as {value} while the tree "
+                                 f"now yields {aggregates[key]}; move the figure with the census in the "
+                                 "same change, or the record asserts a number it cannot reproduce")
+        areas = re.search(NON_DERIVABLE_ROW, text)
+        self.assertTrue(areas,
+                        "the record no longer states that the section-12 area count traces to nothing "
+                        "in-tree, so the one figure this gate cannot re-derive would read as measured")
+        self.assertTrue(index["aggregates"]["verification_areas_provenance"].startswith("SECONDARY_ONLY"),
+                        "the index restates the area count without the provenance that says it is not a "
+                        "measurement of this tree")
+        # Positive control: the prose reader is shown to see a figure that disagrees with the register, so
+        # the comparison above cannot be satisfied by a probe that silently matches nothing.
+        shown = f"**{aggregates['statements']}** `OAIF2-NNN`"
+        self.assertIn(shown, text, "the reader no longer recognises the statement figure it bounds")
+        perturbed = _map_probes(text.replace(shown, f"**{aggregates['statements'] + 1}** `OAIF2-NNN`", 1))
+        self.assertEqual(perturbed["statements"], aggregates["statements"] + 1,
+                         "a statement count one higher than the register is invisible to the probe, so the "
+                         "figure check above is vacuous")
 
     def test_tracked_vector_inputs_match_their_pinned_source_digests(self):
         """Vectors that cite a file in this repository must still describe that file."""

@@ -181,6 +181,37 @@ So the sentence a reader should carry from this section is not a single count. I
 48 local, 5 of them local-only, one GitHub Release, no `v4.0.0`** — with the two figures kept apart
 because they answer different questions, one about the estate and one about somebody's clone.
 
+Third correction, dated 2026-12-24, and this one about the remote rather than the wording. The census above
+is a dated observation of `zarc-labs/OAIF` taken 2026-12-23, and the estate has moved since. Re-measured on
+2026-12-24 with the same probe — `git ls-remote --tags origin | grep -v '\^{}'`, peeled refs excluded, which
+agrees ref-for-ref with `gh api repos/zarc-labs/OAIF/git/refs/tags --paginate --jq '.[].ref'` — the remote
+carries **46 published tags: 43 under `archive/`, one under `rescue/`, and `v1.0.0` and `v3.0.0`**. The
+published `archive/` set splits 18 at `archive/2026-12-18/`, 17 at `archive/2026-12-19/`, 7 at
+`archive/2026-12-23/` and one at `archive/superseded-2026-12-19/`, which is the whole 43 with none counted
+twice. Three of the five refs the paragraph above names as "local-only and have never been pushed" are now
+published — `archive/2026-12-19/oaif-role-views-my-resolved-merge`,
+`archive/superseded-2026-12-19/oaif-pr208-onnx-soname` and `rescue/native-pre-provenance-fix` — and two
+remain local to this clone: `oaif-3000-merged-46d523c` and `rescue/premerge-422ed0f`. Reproduce with
+`comm -23 <(git tag -l | sort) <(git ls-remote --tags origin | grep -v '\^{}' | sed 's|.*refs/tags/||' | sort)`
+→ those two names, against the empty result of the same command with `comm -13`: the clone is still a
+superset of the estate, and 48 against 46 is a gap of two refs rather than five.
+
+So the owner-act sentence above is overtaken by events rather than by argument: publication of those three
+refs has happened. This record does not say who pushed them, because nothing in-tree records it, and a
+published ref is not a release — none of the three carries a GitHub Release, and `gh release list
+-R zarc-labs/OAIF` re-run on 2026-12-24 prints exactly one row, `v1.0.0`. Minting a `4.0.0` tag remains an
+owner act and remains undone: `git ls-remote --tags origin | grep -v '\^{}' | grep -c 'refs/tags/v4\.0\.0'`
+→ 0 against the same form for `v3.0.0` → 1.
+
+The sibling records that repeat the 2026-12-23 figures — row R2 of `governance/maturity-model.md`, the tag
+paragraph of `governance/verification.md`, and the tag row of
+`governance/relocation/release-acceptance-matrix-4.0.0.md` — are left as they stand: each is a dated
+observation, and this lane read one remote at one moment. A reader who needs the estate's current census
+re-runs the probe above rather than trusting any of the four.
+
+Carried sentence, re-derived: **46 published, 48 local, 2 of them local-only, one GitHub Release, no
+`v4.0.0`** — the same two questions, with the estate's answer moved by three publications.
+
 The commit counts on this page are equally revision-bound and have moved: read at
 `b2e702d79866ad94709fb7c55e52c2c57d22b25c` they were 1,632 on the line and 49 since `ecc57329`; at the
 candidate tip `b3ee4be` they are **1,747** and **164** (`git rev-list --count b3ee4be`,
@@ -197,7 +228,12 @@ git ls-remote --tags origin | grep -v '\^{}' | grep -c 'refs/tags/archive/'    #
 git ls-remote --tags origin | grep -v '\^{}' | grep 'refs/tags/archive/2026-12-23/' | wc -l  # 7
 git ls-remote --tags origin | grep -v '\^{}' | grep -c 'refs/tags/v4\.0\.0'    # 0: no v4.0.0 tag
 git ls-remote --tags origin | grep -v '\^{}' | grep -c 'refs/tags/v3\.0\.0'    # 1 (positive control)
-gh release list -R zarc-labs/OAIF               # exactly one row, v1.0.0
+# Re-measured 2026-12-24 from this worktree, after three of the local-only refs were published. The 43/41/7
+# figures above are the 2026-12-23 observation and are kept as that day's reading.
+git ls-remote --tags origin | grep -v '\^{}' | wc -l                  # 46 published tags
+git ls-remote --tags origin | grep -v '\^{}' | grep -c 'refs/tags/archive/'    # 43 under archive/
+git ls-remote --tags origin | grep -v '\^{}' | grep -c 'refs/tags/rescue/'     # 1 under rescue/
+gh release list -R zarc-labs/OAIF               # exactly one row, v1.0.0 (re-run 2026-12-24)
 
 # CLONE state — these do not depend on the checked-out revision. 48 / 43 / 35 as measured 2026-12-23;
 # the same three commands returned 41 / 36 / 35 at b2e702d7, and that earlier pair is the record the
@@ -208,10 +244,11 @@ git tag -l 'archive/2026-12-1*' | wc -l         # 35, unchanged; 34 of the 35 ar
 git tag -l | grep -vc '^archive/'               # 5 non-archive tags: 3 markers, v1.0.0, v3.0.0
 git tag -l '*4*' | grep -x 'v4.0.0'             # no match: no 4.0.0 tag exists
 
-# The two censuses, diffed. First list is local-only (5, never pushed); second is empty.
+# The two censuses, diffed. 2026-12-23 measured 5 local-only and nothing the other way; 2026-12-24 measures
+# 2 local-only and still nothing the other way. First list is local-only, second is empty.
 git tag -l | sort > /tmp/local.txt
 git ls-remote --tags origin | grep -v '\^{}' | sed 's|.*refs/tags/||' | sort > /tmp/pub.txt
-comm -23 /tmp/local.txt /tmp/pub.txt            # the 5 local-only refs named in this section
+comm -23 /tmp/local.txt /tmp/pub.txt            # 2026-12-24: oaif-3000-merged-46d523c, rescue/premerge-422ed0f
 comm -13 /tmp/local.txt /tmp/pub.txt            # nothing: the clone is a superset of the estate
 
 git rev-parse v1.0.0 v1.0.0^{commit}            # tag object, then the commit it peels to

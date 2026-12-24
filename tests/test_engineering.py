@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import itertools
 import json
+import os
 import random
 import re
 import shutil
@@ -23,6 +24,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 
 from collection_lane import DIALECT_DIR, REVISION, SYNTAX_CLASSES_FORMAT
@@ -317,12 +319,82 @@ class MappingTests(unittest.TestCase):
         self.assertEqual(found, {p for d in self.vocabulary["classes"].values() for p in d["source_patterns"]})
 
     def test_source_identity_is_pinned(self):
+        # Twelve rows here publish `byte_identical: true` beside a `zarc_blob` and a `studio_blob`, and
+        # an OAIF checkout cannot compute any of those three: `collection/generate_engineering.py`
+        # measured them against two repositories this tree does not ship, which is why
+        # `governance/contract-only-scope.md` calls the generator "not part of the portable lane".
+        # The assertion that stood here read the flag out of the file and required it to be true, so it
+        # passed on a row whose two recorded blobs differed -- self-attestation, not a gate. Everything
+        # checkable inside this tree is now checked: the flag is recomputed from the pair it describes,
+        # both halves are git-object shaped, the row set equals the mapped-document set in both
+        # directions, the date the artifact publishes is the date the generator states and is not later
+        # than the revision that ships it, and the generator still derives the flag from
+        # `zarc_blob == studio_blob` instead of restating it. The external leg is opt-in, because a
+        # release gate that changes when another repository commits is not a gate: set OAIF_ZARC_ROOT
+        # and OAIF_STUDIO_ROOT to the two checkouts and every row is re-measured from the fetched bytes
+        # through the generator's own `blob()`. Absent them, the dated tie above is the whole claim.
+        authority = self.mapping["source_authority"]
+        tool = ROOT / "collection" / "generate_engineering.py"
+        self.assertIn('"byte_identical": zarc_blob == studio_blob', tool.read_text(encoding="utf-8"),
+                      "collection/generate_engineering.py no longer derives the identity flag from the "
+                      "two blobs it computes, so the published rows assert a relationship nothing produces")
+        spec = spec_from_file_location("engineering_generator_probe", tool)
+        generator = module_from_spec(spec)
+        spec.loader.exec_module(generator)
+        self.assertEqual(authority["measured_at"], generator.MEASURED_AT,
+                         "the mapping and its generator disagree on when the identity pair was measured, "
+                         "so neither record can be quoted as the measurement")
+        self.assertRegex(authority["measured_at"], r"^\d{4}-\d{2}-\d{2}$",
+                         f"source_authority.measured_at {authority['measured_at']!r} is not an ISO date, "
+                         "so a reader cannot tell how old the identity claim is")
+        head = subprocess.run(["git", "-C", str(ROOT), "log", "-1", "--format=%cI"],
+                              capture_output=True, text=True)
+        if head.returncode == 0 and head.stdout.strip():
+            self.assertLessEqual(authority["measured_at"], head.stdout.strip()[:10],
+                                 f"source_authority.measured_at {authority['measured_at']} postdates the "
+                                 f"revision that publishes it ({head.stdout.strip()[:10]}), so the record "
+                                 "claims a measurement that has not happened yet")
+        self.assertEqual(sorted(authority["repositories"]),
+                         sorted(["zarc-labs/ZARC", "zarc-labs/ZARC-Studio"]),
+                         "source_authority.repositories no longer names the two upstream trees the blob "
+                         "pairs come from, so the claim has no stated source")
+        names = set(self.mapping["documents"])
+        self.assertEqual(set(authority["schemas"]), names,
+                         "the identity rows and the mapped documents are not the same twelve files, so a "
+                         "document ships without a pinned source or a pin describes nothing")
+        # The same twelve rows ship twice, once per generated artifact, and nothing compared the copies
+        # before: a reader of `syntax-classes.json` and a reader of the mapping were able to be reading
+        # two different claims about the same upstream bytes.
+        self.assertEqual(self.vocabulary["provenance"]["schemas"], authority["schemas"],
+                         "the two generated artifacts publish different copies of the identity rows, so "
+                         "the mapping and the vocabulary no longer make the same claim about the source")
+        self.assertEqual(self.vocabulary["provenance"]["measured_at"], authority["measured_at"],
+                         "the vocabulary and the mapping date the same identity measurement differently")
+        roots = [os.environ.get(name) for name in ("OAIF_ZARC_ROOT", "OAIF_STUDIO_ROOT")]
+        live = all(roots) and all(Path(root).is_dir() for root in roots)
+        re_measured = 0
         for name, document in self.mapping["documents"].items():
             with self.subTest(name=name):
-                identity = self.mapping["source_authority"]["schemas"][name]
+                identity = authority["schemas"][name]
                 self.assertEqual(document["$id"], identity["$id"])
-                self.assertEqual(len(identity["zarc_blob"]), 40)
-                self.assertIs(identity["byte_identical"], True)
+                for field in ("zarc_blob", "studio_blob"):
+                    self.assertRegex(identity[field], r"^[0-9a-f]{40}$",
+                                     f"{name}.{field} is not a 40-character lower-case hex object id, so it "
+                                     "names no git blob and the row's identity claim is filler")
+                self.assertIs(identity["byte_identical"], identity["zarc_blob"] == identity["studio_blob"],
+                              f"{name}: the byte_identical flag disagrees with the blob pair the same row "
+                              "publishes; the flag is a statement about those two ids and nothing else")
+                if live:
+                    pair = (generator.blob(Path(roots[0]), generator.SCHEMA_DIR / f"{name}.schema.json"),
+                            generator.blob(Path(roots[1]), generator.STUDIO_DIR / f"{name}.schema.json"))
+                    self.assertEqual(pair, (identity["zarc_blob"], identity["studio_blob"]),
+                                     f"{name}: the recorded pair does not match the bytes under "
+                                     "OAIF_ZARC_ROOT / OAIF_STUDIO_ROOT, so the mapping is stale against "
+                                     "the upstream it claims to mirror")
+                    re_measured += 1
+        self.assertEqual(re_measured, len(names) if live else 0,
+                         "the cross-repo leg reported a row count that does not match whether the two "
+                         "upstream roots were reachable, so the suite cannot say what it verified")
 
     def test_agreed_bounds_are_open_not_invented(self):
         self.assertEqual(self.mapping["disposition_vocabulary"]["OPEN"],
