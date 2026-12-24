@@ -31,7 +31,7 @@
         "says": "Single source, multiple views: 'The source definition uses one contract identity, members and type graph … A generated view is bound to the source digest and version and cannot modify that source silently.'"
       }
     ],
-    "measured_counter_evidence": "Both consumers pin OAIF at revision 932cdee7d47ff94adbf844ca27daca90bb932a30 and format token oaif/2.0.0, while this repository's own release authority is 4.0.0 (oaif/__init__.py:2) and its contracts declare oaif/3.0.0 and oaif/4.0.0. The shared-contract population actually in force at the two consumers is therefore NOT the population this repository currently authors. See OWN-ZARC-PIN and OWN-STUDIO-PIN."
+    "measured_counter_evidence": "Both consumers pin OAIF at revision 932cdee7d47ff94adbf844ca27daca90bb932a30 and format token oaif/2.0.0, while this repository's own release authority is 4.0.0 (oaif/__init__.py:25) and its contracts declare oaif/3.0.0 and oaif/4.0.0. The shared-contract population actually in force at the two consumers is therefore NOT the population this repository currently authors. See OWN-ZARC-PIN and OWN-STUDIO-PIN."
   },
   "counts": {
     "assertion": "No external body in this register is recorded as having been read. No recommendation number, clause, API count or document title is asserted for any of them. 5 of 16 rows carry a revision read from a local repository object in this session: the two consumer pins, Studio's generated SDK manifest, OAIF's own sdk/ manifests, and the collection's dual-grammar identity census.",
@@ -527,7 +527,7 @@
       "producers": [
         "COLLECTION_OWNER"
       ],
-      "proposed_oaif_contract": "None. This row exists to record a measured refutation, because it constrains what any later ownership claim may say: 0 of 13 sdk/*/manifest.json reference collection-4.0.0/ (grep -l 'collection-4.0.0' sdk/*/manifest.json | wc -l -> 0), and all 13 declare contract.source examples/structured_data.yaml with contract.id org.example.structured_data. oaif/sdk.py:49 sets SOURCE_CONTRACT = \"examples/structured_data.yaml\". The SDK trees are therefore NOT contract-derived from the collection.",
+      "proposed_oaif_contract": "None. This row exists to record a measured refutation, because it constrains what any later ownership claim may say: 0 of 13 sdk/*/manifest.json reference collection-4.0.0/ (grep -l 'collection-4.0.0' sdk/*/manifest.json | wc -l -> 0), and all 13 declare contract.source examples/structured_data.yaml with contract.id org.example.structured_data. oaif/sdk.py:54 sets SOURCE_CONTRACT = \"examples/structured_data.yaml\" — re-measured 2026-12-24 at 85f69e3, where this row had recorded line 49 at the register's own baseline revision b2e702d; the symbol is the durable half of this citation, the number is not. The SDK trees are therefore NOT contract-derived from the collection.",
       "representation_differences": "Measured from sdk/PYTHON/manifest.json: generator.entry_point 'python -m oaif.sdk build', declared_constructs 13, losses and not_expressed arrays disclosing int16 bounds and the profiles and facets limbs, toolchain.status GENERATED_NOT_COMPILED with measured_on_this_host false.",
       "source_repository": "zarc-labs/OAIF, branch main, commit b2e702d79866ad94709fb7c55e52c2c57d22b25c, path sdk/",
       "surface": "OAIF's own sdk/ directory, 13 language trees"
@@ -624,7 +624,7 @@
     },
     "note": "Every count below was measured in this session at the baseline revision. The command is printed with the figure so any reader can re-derive it.",
     "sdk_trees": {
-      "authority_line": "oaif/sdk.py:49 SOURCE_CONTRACT = \"examples/structured_data.yaml\"",
+      "authority_line": "oaif/sdk.py:54 SOURCE_CONTRACT = \"examples/structured_data.yaml\" (re-measured 2026-12-24 at 85f69e3; this field recorded line 49 at the register's baseline revision b2e702d)",
       "command": "ls sdk/ | wc -l",
       "conclusion": "The SDK trees are not contract-derived from the collection. See classification.md.",
       "declared_source": "13 of 13 declare contract.id org.example.structured_data and contract.source examples/structured_data.yaml; 13 of 13 declare generator.entry_point 'python -m oaif.sdk build' and format oaif.sdk/4.0.0. Measured with python -c \"import json,glob,collections;print([collections.Counter(json.load(open(p,encoding='utf-8'))['contract']['source'] for p in glob.glob('sdk/*/manifest.json'))])\".",
@@ -634,7 +634,7 @@
         "command": "grep -l 'collection-4.0.0' sdk/*/manifest.json | wc -l",
         "value": 0
       },
-      "no_hand_edit_rule": "oaif/sdk.py:879 emits 'Do not edit: manifest.json pins the digest of this file, so a hand edit is' — the tree already carries the rule against hand editing."
+      "no_hand_edit_rule": "oaif/sdk.py:884 emits 'Do not edit: manifest.json pins the digest of this file, so a hand edit is' (re-measured 2026-12-24 at 85f69e3; this field recorded line 879 at the register's baseline revision b2e702d) — the tree already carries the rule against hand editing."
     },
     "sibling_estate": {
       "OAIF_head": "b2e702d79866ad94709fb7c55e52c2c57d22b25c",
