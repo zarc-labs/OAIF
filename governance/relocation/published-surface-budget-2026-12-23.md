@@ -9,13 +9,23 @@ reader can re-derive all of them rather than trust this file.
 
 Three separate bounds govern the candidate status surface, and only the first two are the site's own:
 
-| Bound | Value | Where it is asserted |
-| --- | --- | --- |
-| Publisher refusal, files | 512 | `oaif/status.py:109` and `:326`, re-checked at `:517` (were `:252` and `:422`; the identity rule filed under owner decision F-11 on 2026-12-24 grew the module by 95 lines, so only the positions of these two checks moved, never their bounds or their form) |
-| Publisher refusal, bytes | 8,388,608 | `oaif/status.py:108` and `:328`, re-checked at `:519` (were `:254` and `:424`) |
-| Early-warning ceiling, files | 409 (four fifths) | `tests/test_status.py:440`, owner decision F-10 of 2026-12-22 |
-| Early-warning ceiling, bytes | 6,710,886 (four fifths) | `tests/test_status.py:455`, owner decision F-10 of 2026-12-22 |
-| Record self-limit, tree nodes | 50,000 | `oaif/contract.py:40`, enforced by `check_tree` through `canonical` on the record itself |
+This table is the live map, so it is re-derived rather than remembered. One command reproduces every
+figure in the Value column from the source constants --
+`python -c "from oaif import status; print(status.MAX_BYTES, status.MAX_SITE_BYTES, status.MAX_SITE_FILES, status.MAX_SITE_BYTES * 4 // 5, status.MAX_SITE_FILES * 4 // 5)"`
+-> `1048576 10485760 512 8388608 409` (run 2026-12-24 at `85f69e3`) -- and the decision column names who
+set each bound, so a re-base has one place to update. The locators were re-measured the same day: this
+table cited `oaif/status.py:108`/`:109`/`:326`/`:328`/`:517`/`:519` and `tests/test_status.py:440`/`:455`,
+eight positions that had already moved out from under it -- `oaif/status.py` is 619 lines at `85f69e3`
+against 474 at `e2cf075`, and `:108` now carries a comment while the multiplier sits at `:117`. They are
+given by symbol with the line beside it, because the symbol is the durable half.
+
+| Bound | Value | Owner decision that set it | Where it is asserted, re-measured 2026-12-24 |
+| --- | --- | --- | --- |
+| Publisher refusal, files | 512 | F-10 of 2026-12-22 (cap kept, warning added) | `MAX_SITE_FILES = 512` at `oaif/status.py:118`; refused during the walk at `:369-370` and again at `:405`, re-checked on the assembled surface at `:567-568` |
+| Publisher refusal, bytes | 10,485,760 = 10 x `MAX_BYTES` (1,048,576) | multiplier re-based 8 -> 10 by F-11 of 2026-12-24 | `MAX_SITE_BYTES = 10 * MAX_BYTES` at `oaif/status.py:117`; refused at `:371-372`, re-checked at `:569-570` |
+| Early-warning ceiling, files | 409 = four fifths of 512 | F-10 of 2026-12-22 | `tests/test_status.py:505-522`, `file_ceiling` at `:514` |
+| Early-warning ceiling, bytes | 8,388,608 = four fifths of 10,485,760 | F-10's ratio applied to F-11's cap | same test, `byte_ceiling` at `:515` -- this figure is what the table below recorded as the refusal for a day |
+| Record self-limit, tree nodes | 50,000 | named as a third published bound by F-11's answer to its own Q4 | `MAX_NODES = 50_000` at `oaif/contract.py:40`, enforced by `check_tree` through `canonical` on the record itself |
 
 F-10 keeps the closure rule and both caps untouched and adds the early-warning ceiling instead, so
 a wave is told to narrow its prose *while prose can still be compacted* rather than after the
@@ -167,7 +177,9 @@ that is not itself the evidence a published claim rests on.
 ## Dated 2026-12-24 -- one row of the bound table moved, and what it means for this file
 
 Owner decision F-11, answered in `governance/owner-decisions-2026-12-24.md`, re-based the multiplier inside
-`oaif/status.py:108` from 8 to 10. In the table at the head of this file that changes exactly one row, and it
+`MAX_SITE_BYTES` from 8 to 10 (the declaration stood at `oaif/status.py:108` when this section was written and
+sits at `oaif/status.py:117` as of the 2026-12-24 re-measurement above; the value it computes is unchanged by
+the move). In the table at the head of this file that changes exactly one row, and it
 changes it in the reader's direction rather than this file's: the publisher's byte refusal is now 10,485,760 B,
 so the four-fifths early-warning line it feeds is now 8,388,608 B. **8,388,608 B, which every row above
 records as the refusal, is now the warning.** The file bound stays 512 with a 409-file warning, the ratio
