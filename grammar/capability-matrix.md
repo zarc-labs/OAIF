@@ -287,19 +287,19 @@ line. Nothing here admits, approves or reviews anything: `governance/release-gat
 **8.1 The residual is 13 rows, not 7.** §1 has 44 D3 rows, classified -- measured over the file's own rows, not
 from the prose:
 
-| Class | §1 rows | Before 2026-12-24 | After 2026-12-24 |
-| --- | --- | --- | --- |
-| `preserved` | 19 | 19 | 19 |
-| `narrowed-with-rationale` | 11 | 6 | 11 |
-| `superseded-with-successor` | 6 | 6 | 6 |
-| `externally-owned` | 4 | 3 | 4 |
-| `not-yet-migrated` | 4 | 10 | 4 |
-| **Total** | **44** | **44** | **44** |
+| Class | Before 2026-12-24 | After 2026-12-24 |
+| --- | --- | --- |
+| `preserved` | 19 | 19 |
+| `narrowed-with-rationale` | 6 | 11 |
+| `superseded-with-successor` | 6 | 6 |
+| `externally-owned` | 3 | 4 |
+| `not-yet-migrated` | 10 | 4 |
+| **Total** | **44** | **44** |
 
-The 2026-12-22 column is the census §1 carried before this section; the 2026-12-24 column is the census as the
-rows now stand, and both sum to 44. Reproduce against the rows themselves rather than against this prose: take
-every line starting `| D3-` that splits on the pipe into exactly eight fields -- that filter excludes the
-adjudication table in 8.3 below, whose rows also begin with a D3 identifier -- and count field 5. Measured at
+The "Before" column is the census §1 carried from the 2026-12-22 measurement; the "After" column is the census
+as the rows now stand, and both sum to 44. Reproduce against the rows themselves rather than against this
+prose: take every line starting `| D3-` that splits on the pipe into exactly eight fields -- that filter excludes
+the adjudication table in 8.3 below, whose rows also begin with a D3 identifier -- and count field 5. Measured at
 authoring time: 44 rows, 19 + 11 + 6 + 4 + 4 = 44, and no row has a token outside the five named at the head of
 this file.
 
@@ -319,6 +319,12 @@ play -- D3-39 -- sat outside the count entirely. This section is written against
 lives in this file and in the F-4 Q1 answer line.
 
 **8.3 The thirteen rows, as adjudicated.** "Carrier" means a dialect-4 construct that can state the capability.
+The key census quoted throughout is `grep -oE '"[A-Za-z_][A-Za-z0-9_]*"[[:space:]]*:' collection/dialect4/schema.json | sort -u` reduced to its 53 distinct names -- JSON-Schema keywords included, camelCase ones such as
+`additionalProperties` and `oneOf` among them, and the schema declares no `$defs`, so every branch is inline --
+and "no key named X" below means X is absent from the whole artifact, not merely from the root. That census
+contains none of `stream`, `outcome`, `effect`, `timing`, `delivery`, `distribution`, `adaptation`, `compute`,
+`state`, `mode`, `profile`, `extension`, `external`, `artifact`, `tensor`, `shape`, `layout`, `sha256` or
+`digest`.
 
 | Row | Disposition taken 2026-12-24 | Status token after | Evidence, or the stated reason none exists |
 | --- | --- | --- | --- |
