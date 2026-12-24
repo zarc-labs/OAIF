@@ -51,7 +51,7 @@ Three measured disconnects make this a gap rather than a relabelling exercise:
 | --- | --- | --- |
 | `TCK-*` | a kit case, one per mission §18 activity | name is `TCK-` + slug of the bullet; derived at `oaif/tck.py:213`, so it arrives with the bullet or not at all |
 | `OAIF-CAN-NNN` | a canonicalisation vector | pinned in `conformance/manifest.json` with its own `sha256` |
-| `test_*` | a suite method acting as a case | already bound by `tests/test_traceability.py:184`; re-measured 2026-12-23: 1,048 unique names over 1,079 citation instances, so 21 names serve more than one statement (15 twice, 3 thrice, 2 four times, 1 five times). This row said 1,011 over 1,042 when it was written, against the same 21 multi-use names and the same multiplicity distribution -- the counts move with the suite, the shape of the sharing does not. Both halves are read from the obligation rows in `specification/requirements.md`, which `tests/test_traceability.py:136` parses: the tokens are its `TOKEN` matches per row, counted over the match list rather than a set, so a double assignment stays visible |
+| `test_*` | a suite method acting as a case | already bound by `tests/test_traceability.py:184`; re-measured 2026-12-24: 1,061 unique names over 1,092 citation instances, so 21 names serve more than one statement (15 twice, 3 thrice, 2 four times, 1 five times). This row said 1,011 over 1,042 when it was written, and 1,048 over 1,079 on 2026-12-23, against the same 21 multi-use names and the same multiplicity distribution each time -- the counts move with the suite, the shape of the sharing does not, and section 9 now refuses a row that stops saying so. Both halves are read from the obligation rows in `specification/requirements.md`, which `tests/test_traceability.py:136` parses: the tokens are its `TOKEN` matches per row, counted over the match list rather than a set, so a double assignment stays visible |
 | `OAIF-E-N` | an erratum | see `conformance/errata.md` |
 | `GAP-<NNN>` | a declared gap in this file | allocated here only, monotonic, never reused |
 
@@ -238,4 +238,38 @@ every one with `conformance: NOT_ASSESSED` and `rights: NOT_RECORDED`.
 4. The gap ids `GAP-001` … `GAP-006` remain present while the corresponding case carries a non-null
    `external`, so a future promotion of a deferring activity cannot erase the record that it defers.
 5. `grep -c` counts quoted in `conformance/*.md` still equal the values a re-run produces, the same shape
-   of gate `tests/test_spec_claims.py` already applies to prose numbers.
+   of gate `tests/test_spec_claims.py` already applies to prose numbers. **Landed 2026-12-24 for this file**
+   — see section 9 — over the section 1 and section 2.2 figures; items 1 to 4 above stay unwritten, and they
+   are the ones blocked on an `oaif/` edit rather than on authoring.
+
+## 9. Re-derivation, landed 2026-12-24
+
+Section 8 listed the checks this record wanted and did not have. Its fifth item now exists, and the
+machine-readable index those counts describe is committed beside this file.
+
+- `conformance/statement-index.json` — `oaif.conformance.statement-index/1`, one entry per obligation row
+  carrying the cited methods, the citation-instance count, the kit-suite methods and any vector tokens, plus
+  the section 1 aggregates and the exact recipe that produced each figure. It is written in the corpus's own
+  canonical byte form — sorted keys, compact separators, one final LF — so it is digest-identifiable the way
+  `conformance/manifest.json` is. It is a projection rather than an authority: the rows in
+  `specification/requirements.md` remain the thing being read, and a disagreement between the two is the
+  index's fault, never the register's.
+- `tests/test_conformance_vectors.py::test_corpus_manifest_digests_are_self_consistent` re-derives that whole
+  index from `specification/`, `tests/`, `tck/` and `conformance/manifest.json`, refuses any row or aggregate
+  that disagrees with the bytes, then reads the section 1 and section 2.2 figures out of this file's prose and
+  refuses any count the tree no longer produces. A probe-control inside the same gate shows the reader sees a
+  statement figure moved by one, so the comparison cannot be satisfied by a pattern that matches nothing.
+
+Two properties of that gate are deliberate. The checks joined an existing test instead of a new module
+because `tests/test_traceability.py:184` requires every defined test function to be cited by an obligation
+row, and writing the gate as a new suite would therefore have meant editing `specification/requirements.md`
+— a normative file this lane does not own — to add evidence for its own method names. And the section 12
+area count is left unprobed: it is `SECONDARY_ONLY`, so a test comparing a written 14 against a written 14
+would report an assurance this tree cannot give. What is asserted instead is that both files still say the
+figure traces to nothing in-tree, so no reader can mistake it for a measurement.
+
+Nothing above moves a figure. Re-measured at this revision the section 1 census still reads 106 statements,
+1,061 methods over 80 modules, 20 activities over 48 fixtures and 35 vectors; the two section 2.2 citation
+figures had drifted from this suite and are corrected in the row above, with the superseded pair kept
+visible as that day's reading.
+
