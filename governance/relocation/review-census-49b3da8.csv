@@ -273,7 +273,7 @@ governance/completion-register.json,70dc4ae2313b9f9f4cf06afb403e6c49e6211c26,810
 governance/contract-only-scope.md,c633a33dee5ce209b4a9b693823541bf1d44f786,7510,51,text,UTF-8 line scan,0,0
 governance/decision-model.md,bae6c4311efc869b2808065850d1d0d1ee10ccc5,14602,192,text,UTF-8 line scan,0,0
 governance/design-freeze.md,c6b2de2a1859d19a761c79527f973096352e55fe,11205,103,text,UTF-8 line scan,0,0
-governance/evidence-retention.md,8dd4bc27526313b28fe975a04d5af649af8c4819,58617,588,text,UTF-8 line scan,0,0
+governance/evidence-retention.md,98fef4bccb45014224e8222ec995c5e308c61b70,58617,588,text,UTF-8 line scan,0,0
 governance/external-qualification-plan.md,bbd3a599e0068cd1f87f8f7f8872478475e280ed,33204,289,text,UTF-8 line scan,0,0
 governance/ipr-policy.md,471c9971a8fc08c15f9a5ac914fe971220d460d7,15203,201,text,UTF-8 line scan,0,0
 governance/maturity-model.md,64afe2e0c333a30f57833d380b36b80eac8eee3a,22442,137,text,UTF-8 line scan,0,0
@@ -313,7 +313,7 @@ governance/relocation/relocation-register.csv,eb800c120e81c6d4410f0548cf5e157a44
 governance/relocation/wp-accounting-4.0.0.md,d024962d2949616016fef7f3e9bc5c05d963eddb,37395,208,text,UTF-8 line scan,0,0
 governance/terminology.md,088cbbd2e02ec8090f2b23cc5a248a7f6bc75bd6,16447,199,text,UTF-8 line scan,0,0
 governance/tool-qualification.md,66aa0272804c05f3caf4c624852eeb2e2cf21241,12989,168,text,UTF-8 line scan,0,0
-governance/verification.md,826dcec3ee34aa713d3ee24a117e254c0a974be4,310303,1328,text,UTF-8 line scan,0,0
+governance/verification.md,b291b3c56e6b9631b8e247ecd1d831e9eab4f7c0,317389,1330,text,UTF-8 line scan,0,0
 grammar/DECISION.md,36ffbe6ceaffc3894f2b436272a719b52d866086,35880,365,text,UTF-8 line scan,0,0
 grammar/capability-matrix.md,5d62406b70bc3d8575774cab3a6390758b207670,58367,364,text,UTF-8 line scan,0,0
 grammar/contract-manifest.schema.json,51e7f82d3d4ff95ede3f2011d38c1a6d8e2d1e6a,25328,601,text,UTF-8 line scan; JSON parse,0,0
@@ -322,7 +322,7 @@ grammar/identity-token-model.md,536f52ac58005407b4a01c8c86b593ff3cd00847,21942,2
 grammar/lifecycle.md,27288005ceb0f0f48f2338f76984768f6c37a697,15803,185,text,UTF-8 line scan,0,0
 grammar/representation-limits.md,9e50570e50d3011602e46d1826beac782ddd6859,16369,101,text,UTF-8 line scan,0,0
 oaif/__init__.py,7a886cc1db9724bdaacdd224683c7672f85bf4a7,4107,54,text,UTF-8 line scan; Python AST,0,0
-oaif/__main__.py,f1c279a24470e01b0472c132c86f3b19eea682ba,24487,409,text,UTF-8 line scan; Python AST,0,0
+oaif/__main__.py,d78ae58225f9f53ae37a66c35d8e9c32c0e2cb78,24530,410,text,UTF-8 line scan; Python AST,0,0
 oaif/architecture.py,af70201e23f5d77e8e7074bb67842bc3c3d1fb25,40583,770,text,UTF-8 line scan; Python AST,0,0
 oaif/artifacts.py,0680ed475c1c621af8c74c94081cc208afdb6b12,5047,96,text,UTF-8 line scan; Python AST,0,0
 oaif/baseline.py,8d0a14d47c847f802ceb6131dc6c31f92db03459,21619,356,text,UTF-8 line scan; Python AST,0,0
