@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "04ca08741a7bc08e56baaf5b1008f336090f4322",
+  "source_revision": "aa9eb1897a3fe910f05369839437c4bc6fdfb822",
   "last_settled_verdict_run": 51587102929,
   "last_settled_verdict_tests": 1056,
   "last_settled_verdict_revision": "b4380ef35212963072b6472d92da90629e7e2854",
@@ -1284,8 +1284,8 @@
     },
     {
       "path": "governance/attributes/README.md",
-      "sha256": "c1267c0cce9e0f23e689319e48af8fe5690e8b73678dc1dc65b67d856f4b762f",
-      "size": 7542
+      "sha256": "aa63f670970543d06d992308db96a221ea32dac72bfaa0a90a3772f7dfd00843",
+      "size": 7552
     },
     {
       "path": "governance/attributes/ai-act-attributes.md",
@@ -1339,8 +1339,8 @@
     },
     {
       "path": "governance/authority-model.md",
-      "sha256": "dc0b0343a026ae7c1b79ee350226f671accf9b7a88ab1f86f2ce4ac01a21a30c",
-      "size": 38289
+      "sha256": "d6abd1d9c9b341b68b45dad80752e227b8d6d6b5d3b436f7816a9d6bc171578a",
+      "size": 38285
     },
     {
       "path": "governance/capability-matrix.json",
@@ -1349,8 +1349,8 @@
     },
     {
       "path": "governance/change-control.md",
-      "sha256": "71262b9235cb2be60f3fa1d12c4210ca7a4bd72de41fc0af2131d1ec566b400a",
-      "size": 26532
+      "sha256": "4f433768386efe688b0ee1e53c3985e50a4fe12cd448a4c80a706e90ace3434e",
+      "size": 26540
     },
     {
       "path": "governance/compatibility.json",
@@ -1379,13 +1379,13 @@
     },
     {
       "path": "governance/design-freeze.md",
-      "sha256": "2f55f5051b512616f54826f4ac7e9d35bb7d50f689709f957104cd860f5620a6",
-      "size": 11175
+      "sha256": "f4a3f9e92440a07bcc2cbdccca24a70fd581d02562c2aa97c5783754c4a1444d",
+      "size": 11205
     },
     {
       "path": "governance/evidence-retention.md",
-      "sha256": "efc07d8f2db984e0a7e1c5a6f24d00d79a86c9a524e864d740bb5848d58d1b8e",
-      "size": 52253
+      "sha256": "5174560d8ddce86884d5ee0ccffc8c005a091f594794aa365dd1082ba7f98326",
+      "size": 52333
     },
     {
       "path": "governance/external-qualification-plan.md",
@@ -1409,13 +1409,13 @@
     },
     {
       "path": "governance/normative-status.json",
-      "sha256": "19e25edb086559e7bdf4a5b2bf59e28cff14b01b9bc52a4699216410a48e573a",
+      "sha256": "0b6015eef5ea8fd8705e36096368bfa5abb17e41bc517c126987df7dc3e1d220",
       "size": 182541
     },
     {
       "path": "governance/owner-decisions-2026-12-22.md",
-      "sha256": "10471e8bf4b3caee1822263a47497644763d990c29900e945b679255d44fef9c",
-      "size": 19127
+      "sha256": "ab1bcf1499a7829d9e7356f49e07d06a18e41ac76a58e0af5de6c7d8bc4ae176",
+      "size": 20283
     },
     {
       "path": "governance/owner-decisions-2026-12-23.md",
@@ -1519,8 +1519,8 @@
     },
     {
       "path": "governance/relocation/dialect4-contract-crosswalk.md",
-      "sha256": "b46fe8d7d4dcac6ddd6bf8dfcbd663c97afaef99cbd48afb76cec08ff4ddf030",
-      "size": 118886
+      "sha256": "a816417395e606841a8611bcf3413baf5d93b7c84fb570a8da12a377f7099533",
+      "size": 118896
     },
     {
       "path": "governance/relocation/native-quarantine-2026-12-23.md",
@@ -1534,8 +1534,8 @@
     },
     {
       "path": "governance/relocation/owner-decision-request-F-11-surface-budget.md",
-      "sha256": "2234b37e6dd247d4bf62cd228802dfd3f551a3e90220675fdd0242969b0822de",
-      "size": 11375
+      "sha256": "fd64b6fd00cd770a7403b0d63cef48a0ea4d0bb1a2323d3e2b4df23802304413",
+      "size": 21913
     },
     {
       "path": "governance/relocation/owner-decision-request-F-4-implementation.md",
@@ -1544,18 +1544,18 @@
     },
     {
       "path": "governance/relocation/published-surface-budget-2026-12-23.md",
-      "sha256": "68423cff5e1e3fa09684a786212753309a50068a8247381f54ae5687411a57b7",
-      "size": 24307
+      "sha256": "5d6d1989c9d82e73d4709ca5664295a9ca9589f54a414e0dae0577e89e1d74ea",
+      "size": 26487
     },
     {
       "path": "governance/relocation/release-acceptance-matrix-4.0.0.md",
-      "sha256": "3f835bc1b6fc509f6c8e5f002cb88f073ccba0834659f8e87d9563bdcb0d19b8",
-      "size": 79332
+      "sha256": "7e0efd9312c0d01ef5375cf5a8563712b2cbb53050662fdb2649983e6df4cdab",
+      "size": 79959
     },
     {
       "path": "governance/relocation/release-artifacts.md",
-      "sha256": "fb3fe697150a75ab625f46b17090b2a5407a776434d6d7255053020b5e2ffb9e",
-      "size": 14856
+      "sha256": "7168a8e30cb1ca04d9e1105acd9780ad2c266aa79eca612cdf8fc585376a19bd",
+      "size": 14866
     },
     {
       "path": "governance/relocation/release-readiness-scaffold.md",
@@ -1573,8 +1573,8 @@
       "size": 134265
     },
     {
-      "path": "governance/relocation/review-census-e0b4fb5.csv",
-      "sha256": "6261bf3a5bd73d66deaefde5769e6aa495f5771ef30f3b31b511c0660beced7b",
+      "path": "governance/relocation/review-census-1c6eeb0.csv",
+      "sha256": "df424bb93f3af4ccf96856ee04aedfb9a488042d87e4957c5c52333edb72722a",
       "size": 78566
     },
     {
@@ -1594,8 +1594,8 @@
     },
     {
       "path": "governance/verification.md",
-      "sha256": "40af4c2a8f931eae354c9208e4013133eec772a5b51a742c9dbdc161b4cd94b6",
-      "size": 256280
+      "sha256": "2b001c79d2b938dc5476a042e5a6494d3cb397b12e27e8c42c2b2a507c62c755",
+      "size": 256340
     },
     {
       "path": "grammar/DECISION.md",
@@ -1759,8 +1759,8 @@
     },
     {
       "path": "oaif/status.py",
-      "sha256": "e45386fdd27d41bbd0fed69661468bf0a9bc1896e612050b8d5d8096a3bb9e6b",
-      "size": 25446
+      "sha256": "5dfbb0037ad1580b3e32d5bba5760caf2e7ec50f5f8bc097de0bbca0c28dc855",
+      "size": 31369
     },
     {
       "path": "oaif/status_io.py",
@@ -1929,8 +1929,8 @@
     },
     {
       "path": "research/open-issue-gap-assessment-2026-12-23.md",
-      "sha256": "357ae8ea4c1d7eef08a70b9c271f3b6270619b61296c01ad2d202d97e011ce83",
-      "size": 15687
+      "sha256": "81c689772c2f2c31f4a5ee8ac802868fb994c37af90e3c49ef4751b6ca2fded5",
+      "size": 15659
     },
     {
       "path": "research/otx-sovd-slice-plan-2026-12-21.md",
@@ -3119,8 +3119,8 @@
     },
     {
       "path": "tests/test_status.py",
-      "sha256": "1b1d7d57cd279e3e3d9925eed2cc8104c3f9aaa7028f2da9a5080e1ca141b64e",
-      "size": 73190
+      "sha256": "c68ebb8f4ae85eea525c655655da35e36b61bf145d257a9ccdcb732403a2e501",
+      "size": 88358
     },
     {
       "path": "tests/test_tck.py",
