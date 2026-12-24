@@ -227,6 +227,43 @@ revision; it is not a review, an admission, a qualification or a release decisio
 refuse at the early-warning line -- the question F-11 §7 leaves open stays open, answered as open rather than by
 silence.
 
+### Corrected the same day, at the tip this fold actually pushes
+
+The row above says `review_census --check`, `derive-normative-status --check`, `baseline-verify` and
+`register-verify` each return 0 at the tip this fold pushes. Measured at the tip the fold had staged
+before that row was written -- `5f22893` -- the assertion was false for one of the four:
+`governance/adr/derive-normative-status.py` returned 1 in `--check` mode, because the committed register
+published 653 rows where the tree tracked 654 paths and no row keyed the census this fold renamed. The
+cause is the ordering rule this register states for itself. The generator takes its key set from
+`git ls-files`, which reads the index, and both re-key commits ran it between removing the superseded
+census and adding its replacement, so at each of those two moments the index held no census path at all.
+`tests/test_normative_status.py` asserts that the register's key set equals the tracked set in both
+directions, so the hosted suite would have failed the fold on exactly this row; the correction is a
+correction rather than a retraction of a published record only because neither tip was ever pushed.
+
+The repair is three commits. `386e492` regenerates the register (654 rows, informative 551, 265 B
+larger) and carries the F-11 record's figures across that growth. `11ae010` re-keys the census to
+governance/relocation/review-census-386e492.csv -- 651 rows, 78,566 B, byte-for-byte the same length as
+the record it replaces, because its rows carry fixed-width digests and decimal sizes and the file does
+not cite itself -- and re-derives the register against a staged index. `6ff9454` re-pins the freeze
+manifest (653 pinned paths, 112,542 B, `source_revision` at the re-key commit) with the cited verdict
+carried rather than moved: run 51574905266, 1056 tests, at `c7258b27f6c2018dfa38f95a8e28171391310914`,
+because these three commits add records and no test method, and no verdict dispatched after them has
+settled to be citable -- a red or in-flight run is not a citation.
+
+Measured at the tip this push carries: the published surface is 296 files and 6,830,889 B through the
+same public builder the assertion calls, inside the 409-file line and inside the 8,388,608 B line owner
+decision F-11 records; the anchored `def test_` census is 1056 and the tracked set is 654 paths; the
+re-keyed census stays off the published surface, which is why a rename moves no byte here while the
+register's growth moves the whole difference; and all four committed checkers return 0, re-read at that
+tip rather than inferred from the repair commit.
+
+What the correction does not buy is the same list as before it: no row of this matrix changes status, the
+reviewer, approver, rights and relocation-review limbs stay unfilled, `release_authorization` stays
+NOT_GRANTED under owner decision G-4, `v4.0.0` stays untagged, and the fifth block's own argument -- that
+a green hosted verdict measures what a pipeline did at a revision rather than performing a review -- is
+precisely why this fold answers a red checker by repairing the record and not by moving a bound.
+
 ## Why A14 cannot be closed by sequencing
 
 An earlier draft of this register claimed the `--revision` flag on `oaif baseline-build` would let a wave push
