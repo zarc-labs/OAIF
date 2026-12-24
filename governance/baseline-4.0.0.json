@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "aa9eb1897a3fe910f05369839437c4bc6fdfb822",
+  "source_revision": "48ea00665b198be89b9bb217cdf4f8949b4a5bda",
   "last_settled_verdict_run": 51587102929,
   "last_settled_verdict_tests": 1056,
   "last_settled_verdict_revision": "b4380ef35212963072b6472d92da90629e7e2854",
@@ -1409,7 +1409,7 @@
     },
     {
       "path": "governance/normative-status.json",
-      "sha256": "0b6015eef5ea8fd8705e36096368bfa5abb17e41bc517c126987df7dc3e1d220",
+      "sha256": "f4a8090e419540421c4600aaf307515a887183497e412865866ae54dc39da222",
       "size": 182541
     },
     {
@@ -1539,8 +1539,8 @@
     },
     {
       "path": "governance/relocation/owner-decision-request-F-4-implementation.md",
-      "sha256": "1e5dc9dd6a878aec59434ce433ba2585c8d8d362ee0436c3e5d46a6845349687",
-      "size": 11005
+      "sha256": "a49e94af0b3744e17a91b1055896950368839cf50d6a31e37710736e2e5f6c57",
+      "size": 13822
     },
     {
       "path": "governance/relocation/published-surface-budget-2026-12-23.md",
@@ -1573,8 +1573,8 @@
       "size": 134265
     },
     {
-      "path": "governance/relocation/review-census-1c6eeb0.csv",
-      "sha256": "df424bb93f3af4ccf96856ee04aedfb9a488042d87e4957c5c52333edb72722a",
+      "path": "governance/relocation/review-census-190fa12.csv",
+      "sha256": "e2aa4d2f876c13e8aaecc2e1c51da9e7f7caa7fc7d389f185b4957e1c63b3289",
       "size": 78566
     },
     {
@@ -1604,8 +1604,8 @@
     },
     {
       "path": "grammar/capability-matrix.md",
-      "sha256": "4c19aa3dc463f554ccc26b691b44525fae2ddd151f0fab930a1d03e17d613801",
-      "size": 34417
+      "sha256": "17daf789d3710073738d4d337f31be60416341fb83476e40b4e2bab1dd469183",
+      "size": 56718
     },
     {
       "path": "grammar/contract-manifest.schema.json",
