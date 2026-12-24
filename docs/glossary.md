@@ -298,7 +298,7 @@ it as a "Declarative mapping inventory; retain without implying implementation q
 `MODEL` (8) or `NATIVE` (50) by `exercise_kind` — the same split the root README reports.
 `docs/mapping-guide.md` is the reading guide.
 
-A *technology mapping* and a *language representation* are different objects. `sdk/` is the latter: generated
+A *technology mapping* and a *language representation* are different objects. sdk/ is the latter: generated
 type definitions for one contract in thirteen syntaxes, regenerated rather than hand-edited, and labelled
 "Representation examples and language-specific evidence, not required for contract authoring" by
 `governance/contract-only-scope.md:27`.

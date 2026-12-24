@@ -68,7 +68,7 @@ trim_trailing_whitespace = true
 # figures this comment carried (17,602/1,689 and 20,676/3,112) were read at an earlier revision and
 # are kept here as the difference, not as present values. The remainder are continuation lines
 # aligning arguments inside an
-# open bracket, for example oaif/__main__.py:136-138 -- the span this comment read as 135-137 until 2026-12-24, when the typed-boundaries repair added one line to that module's header and moved every statement from it down by one. Alignment is not an indent level, and an
+# open bracket, for example oaif/__main__.py:154-156 -- three aligned continuations of the print that opens at 153, which is the block this comment named when it was written and which has since moved by more than the one line a re-aim that follows only that day's typed-boundaries repair would land on: at 136 the statement opens the bracket, 137 is its aligned continuation, and 138 is a flat statement at base indent. Alignment is not an indent level, and an
 # editor should not force it back to a multiple of four.
 #
 # max_line_length is deliberately off. No gate enforces a width and the committed code holds

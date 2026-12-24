@@ -98,7 +98,7 @@ the generators and gates are all in-tree (`collection-4.0.0/generate_collection.
 reasons. First, the counts the fields participate in are pinned across the tree: 410 members,
 869 types, 2,925 struct fields, 825 payload fields and 205 features are asserted in
 `tests/test_authoring.py`, `tests/test_dialect4.py`, `check_contracts.py`,
-`governance/relocation/dialect4-contract-crosswalk.json` and several published prose records, so any
+governance/relocation/dialect4-contract-crosswalk.json and several published prose records, so any
 field addition is a cross-record re-pin wave, not an edit. Second, and decisive, the unmet limb for
 these rows is *review of field granularity* by a domain expert; an agent adding unreviewed fields
 would widen the very surface the issue is waiting on and would read as progress while making the
