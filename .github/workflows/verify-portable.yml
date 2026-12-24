@@ -183,6 +183,9 @@ jobs:
         # of them is qualified as portable by this list. The cell results say what a cell did, and a
         # module that fails on a non-Linux cell for a reason the checker itself declares becomes a
         # declared exclusion with that reason, which is the only other answer the gate accepts.
+        # ``test_record_locators`` joined the list on 2026-12-24 with the governance locator gate it
+        # carries: it reads repository files only, so it qualifies by the same ``requirements.txt``-only
+        # test the four static-tree gates above were admitted by.
         # The five modules owner decision F-6 folded out of the collection on 2026-12-23
         # (``test_authoring``, ``test_behavior``, ``test_dialect4``, ``test_engineering``,
         # ``test_layout``) joined the same way. They reach their dialect fixtures by bare name through
@@ -240,6 +243,7 @@ jobs:
             test_payload \
             test_profile_vocabulary \
             test_record_key_claims \
+            test_record_locators \
             test_release_gates \
             test_review_census \
             test_research_coverage_register \
