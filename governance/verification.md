@@ -1363,8 +1363,8 @@ F-10 set the four-fifths rule, and owner decision F-11 on 2026-12-24 re-based th
 red push printed the same figures independently, `files 363 bytes 8285536`, so the ceiling is not being read from
 one place twice. One span in `docs/known-limitations.md:384` -- backticks around the four characters tools/ --
 publishes thirteen files and 313,956 bytes of the quarantined native lane as site content; this fold writes those characters in prose, which
-withdraws them. After this fold the surface reads **350 files and 7,985,064 bytes** -- 59 files and 403,544 bytes inside those
-same lines -- and the delta is exactly the thirteen withdrawals less 13,484 bytes of prose this fold adds to served
+withdraws them. After this fold the surface reads **350 files and 7,985,063 bytes** -- 59 files and 403,545 bytes inside those
+same lines -- and the delta is exactly the thirteen withdrawals less 13,483 bytes of prose this fold adds to served
 documents: no path
 entered that was not already served, withheld test sources stay at 8 where the pin asserts 8, not-published entries
 stay 0, and `oaif/status.py` is unchanged because F-10 set those lines precisely so that a wave de-spans instead of
