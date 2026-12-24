@@ -418,6 +418,52 @@ gh api --allow-escape-sequences -H "Accept: application/vnd.github.raw" repos/za
 git rev-list --count b4380ef35212963072b6472d92da90629e7e2854..HEAD   # 1 read at this content commit, 3 once the re-key and the re-pin land: the tail, measured at whatever tip carries this line
 ```
 
+### Measured a ninth time, 2026-12-24, at the tip the citation fold's repairs settled green on
+
+The eighth block cited `b4380ef` because that was the newest settled green consolidated verdict when it
+was written, and the citation then travelled forward across three tips without moving: the tip the
+citation fold pushed settled red, the tip the capability fold pushed settled red, and a verdict that
+settled `failure` is not citable. This block measures the tip that settled green again. Every figure below
+came from a hosted job log read at that job's own id rather than from the tree this fold writes -- the
+verdict legs are job `159476837559` of run 51597221355 and job `159476862415` of its same-revision
+sibling 51597229297, and the published-surface figures are from job `159476836492` of the Pages run
+51597221310 -- which is why the surface row can state a hosted census instead of a worktree reading.
+
+| Quantity | the eighth block, at `b4380ef` | this block, at `6fe1a3f12` | how read |
+|---|---|---|---|
+| consolidated verdict | 51587102929 and 51587108048, both `success`, 24 of 24 steps each, `Ran 1056 tests` | 51594283605 and 51594293201 `failure` at the citation fold's tip and 51594780155 `failure` at the capability fold's tip, then **51597221355 and 51597229297 both `success` with 24 of 24 steps each**, reading `Ran 1061 tests in 290.819s` and `Ran 1061 tests in 189.311s` then `OK` | each job's own downloaded log, 2,729,679 B and 2,730,004 B |
+| what the red band consisted of | one prose gate, three subTests, repaired before this block | the same three names in every one of the three reds -- the snapshot's derived counts, the citation owed to every defined test function, and the second version authority -- one `failure` step and five `skipped` behind it, and exactly one error-annotation line per download, which is that step's terminator rather than a fourth finding | counted per pattern per download, against `Ran 1061 tests in` as the same-block positive control |
+| test methods | 1056 defined and 1056 executed | **1061 defined and 1061 executed**, and the executed set is the defined set rather than a subset that agrees in size: the module-and-method pairs recovered from the green log have an empty symmetric difference against the anchored census | the downloaded log beside the census in the tree at the cited revision |
+| what the build legs prove | wheel 314,859 B, one cross-trigger identity | wheel 316,680 B at `307dcadf7fc0defc6750ea48817ad4cb` on both epoch arms and `ff4f42058759b44cdd72a20e731ac14a` on the shifted arm, and **all three arms byte-identical across the two triggers**, with the sdist still differing -- 821,395 B and 821,403 B against 821,331 B and 821,330 B -- over 48 members on each side | the reproducibility step's own lines in each log |
+| digest index | `864fda73b1f3321f`, carried unchanged across four tips because no fold touched an indexed path | **`e5210ffbeccaa539`**, the first move in this band, over the same 29 artifacts, the same 8,885 B and the same groups of 1 binding, 16 schemas and 12 specification -- one commit between the red tip and this one edits a specification row, and that edit is the citation the rule required | the digest-index line each verdict job prints |
+| freeze-manifest citation | moved to 51587102929 at `b4380ef`, the fourteenth move | **moved to 51597221355 at `6fe1a3f125e2f5660cda755f07a350963e9c1842` with 1061 tests, the fifteenth move**, with the three provenance cells of `governance/evidence-retention.md` travelling in the same fold and `verdict_at_source_revision` still false beside `verdict_revision_relation` STRICT_ANCESTOR_OF_FROZEN_REVISION | `git show <tip>:governance/baseline-4.0.0.json` |
+| published surface | 296 files / 6,864,419 B read in a clean detached worktree at the cited revision | **340 files built, 340 verified against the record, two independent builds agreeing, and the served census reading 339 files over 7,575,512 B** -- a hosted figure at the cited revision rather than a local one | the derive leg's own output lines in job `159476836492` |
+| what Pages holds | replaced from `b4380ef` by 51587103009 while the verdict was green | replaced from `6fe1a3f12` by 51597221310, both jobs `success`, artifact `17772982410` at 1,818,749 B, and the declaration scan reports candidate state FROZEN_REVIEW_CANDIDATE across 8 published files with no affirmative decision found | the Pages run's jobs, artifact listing and declaration step |
+
+**No row of the matrix changes status, and this block adds no assurance the eighth block lacked.** The
+green is a pipeline verdict over 1061 self-tests of this repository's own records; every unmet limb of
+A01-A15 is an act this directive reserves to a human role or to an external artifact, and none of those
+came into existence because two runs concluded `success`. `v4.0.0` stays untagged, `release_authorization`
+stays NOT_GRANTED under owner decision G-4, and no reviewer, review date, approver or relocation-review
+disposition is recorded anywhere in this fold. What the move buys is currency: the record names the newest
+settled green consolidated verdict in its lineage instead of one four tips behind it, and it is the first
+citation in this band whose own verdict ran the suite that includes the citation rule the record now
+states. What it does not buy is a shorter tail -- the cited revision stays behind the manifest that names
+it. The ordering law is content, then the register re-derivation whenever the register needs it, then the
+census re-key and status record, then the manifest, because a generator that reads committed bytes cannot
+share a commit with them and a manifest cannot cite its own writing. This fold's register verifies
+unchanged and contributes no commit, so its own tail is three and the two governance restatements that
+landed before its content make the distance five -- the figure the control line in this block's fence
+measures at whatever tip carries it.
+
+```sh
+gh api --allow-escape-sequences -H "Accept: application/vnd.github.raw" repos/zarc-labs/OAIF/actions/jobs/159476837559/logs | grep -c 'Ran 1061 tests in 290.819s'   # 1, the cited suite line
+gh api --allow-escape-sequences -H "Accept: application/vnd.github.raw" repos/zarc-labs/OAIF/actions/jobs/159476837559/logs | grep -c 'Ran 1061 tests in 999.999s'   # 0, the same-block negative control
+gh api --allow-escape-sequences -H "Accept: application/vnd.github.raw" repos/zarc-labs/OAIF/actions/jobs/159476836492/logs | grep -c 'files 339 bytes 7575512'      # 1, the hosted surface census
+gh api --allow-escape-sequences -H "Accept: application/vnd.github.raw" repos/zarc-labs/OAIF/actions/jobs/159466981808/logs | grep -c -F 'FAILED (failures=3)'       # 1, one leg of the red band
+git rev-list --count 6fe1a3f125e2f5660cda755f07a350963e9c1842..HEAD                                     # 5 at the manifest commit, and whatever the tip has accumulated since
+```
+
 ## Why A14 cannot be closed by sequencing
 
 An earlier draft of this register claimed the `--revision` flag on `oaif baseline-build` would let a wave push
