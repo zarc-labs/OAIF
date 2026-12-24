@@ -2,12 +2,12 @@
   "actor": "DELEGATED_AGENT",
   "baseline_revision": "b3ee4be66669e742033a3a48876c42e82519b568",
   "counts": {
-    "informative": 551,
+    "informative": 552,
     "normative": 29,
     "historical": 24,
     "rationale": 49,
     "compatibility": 1,
-    "rows": 654
+    "rows": 655
   },
   "format": "oaif.normative-status/4.0.0",
   "generated_by": "governance/adr/derive-normative-status.py",
@@ -1280,6 +1280,11 @@
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
+    "governance/adr/normative-admission-2026-12-24.md": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
     "governance/architecture-coverage.json": {
       "basis": "R10; AUTHORED INPUT with no writer in the tree (loaded by oaif/architecture.py); its own 'approval' and 'status' fields carry no approval",
       "review_status": "NOT_RECORDED",
@@ -1580,7 +1585,7 @@
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "governance/relocation/review-census-cb71ff0.csv": {
+    "governance/relocation/review-census-3165125.csv": {
       "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
       "review_status": "NOT_RECORDED",
       "status": "informative"
@@ -2306,7 +2311,7 @@
       "status": "rationale"
     },
     "specification/assurance.md": {
-      "basis": "R3; ledger PRESERVE/markdown-document -- candidate normative prose; normative_admission is NOT_APPROVED in governance/release-gates.json, so it is proposed, not admitted",
+      "basis": "R3; ledger PRESERVE/markdown-document -- candidate normative prose; normative_admission is APPROVED in governance/release-gates.json by the owner decision of 2026-12-24, which admits this revision's bytes and not later edits",
       "review_status": "NOT_RECORDED",
       "status": "normative"
     },
@@ -2316,17 +2321,17 @@
       "status": "normative"
     },
     "specification/engineering-guide.md": {
-      "basis": "R3; ledger PRESERVE/markdown-document -- candidate normative prose; normative_admission is NOT_APPROVED in governance/release-gates.json, so it is proposed, not admitted",
+      "basis": "R3; ledger PRESERVE/markdown-document -- candidate normative prose; normative_admission is APPROVED in governance/release-gates.json by the owner decision of 2026-12-24, which admits this revision's bytes and not later edits",
       "review_status": "NOT_RECORDED",
       "status": "normative"
     },
     "specification/extensions.md": {
-      "basis": "R3; ledger PRESERVE/markdown-document -- candidate normative prose; normative_admission is NOT_APPROVED in governance/release-gates.json, so it is proposed, not admitted",
+      "basis": "R3; ledger PRESERVE/markdown-document -- candidate normative prose; normative_admission is APPROVED in governance/release-gates.json by the owner decision of 2026-12-24, which admits this revision's bytes and not later edits",
       "review_status": "NOT_RECORDED",
       "status": "normative"
     },
     "specification/future-interoperability.md": {
-      "basis": "R3; ledger PRESERVE/markdown-document -- candidate normative prose; normative_admission is NOT_APPROVED in governance/release-gates.json, so it is proposed, not admitted",
+      "basis": "R3; ledger PRESERVE/markdown-document -- candidate normative prose; normative_admission is APPROVED in governance/release-gates.json by the owner decision of 2026-12-24, which admits this revision's bytes and not later edits",
       "review_status": "NOT_RECORDED",
       "status": "normative"
     },
@@ -2336,7 +2341,7 @@
       "status": "normative"
     },
     "specification/profiles.md": {
-      "basis": "R3; ledger PRESERVE/markdown-document -- candidate normative prose; normative_admission is NOT_APPROVED in governance/release-gates.json, so it is proposed, not admitted",
+      "basis": "R3; ledger PRESERVE/markdown-document -- candidate normative prose; normative_admission is APPROVED in governance/release-gates.json by the owner decision of 2026-12-24, which admits this revision's bytes and not later edits",
       "review_status": "NOT_RECORDED",
       "status": "normative"
     },
@@ -2351,12 +2356,12 @@
       "status": "normative"
     },
     "specification/review-values.md": {
-      "basis": "R3; ledger PRESERVE/markdown-document -- candidate normative prose; normative_admission is NOT_APPROVED in governance/release-gates.json, so it is proposed, not admitted",
+      "basis": "R3; ledger PRESERVE/markdown-document -- candidate normative prose; normative_admission is APPROVED in governance/release-gates.json by the owner decision of 2026-12-24, which admits this revision's bytes and not later edits",
       "review_status": "NOT_RECORDED",
       "status": "normative"
     },
     "specification/semantics.md": {
-      "basis": "R3; ledger PRESERVE/markdown-document -- candidate normative prose; normative_admission is NOT_APPROVED in governance/release-gates.json, so it is proposed, not admitted",
+      "basis": "R3; ledger PRESERVE/markdown-document -- candidate normative prose; normative_admission is APPROVED in governance/release-gates.json by the owner decision of 2026-12-24, which admits this revision's bytes and not later edits",
       "review_status": "NOT_RECORDED",
       "status": "normative"
     },
