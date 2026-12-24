@@ -127,3 +127,48 @@ every register row still reads review_status NOT_RECORDED, which is what accepta
 matrix asks for and what this wave does not silently satisfy. It does not claim a hosted verdict at the
 revision this file lands on, because the run that describes it had not been dispatched when these words were
 written; the verdict, its run id and its test count are recorded in the freeze manifest that follows.
+
+## Addendum, 2026-12-24 — the retired name can survive locally as untracked bytecode
+
+Audit finding PRD-308 measured a working copy in which `collection-4.0.0/` still existed after the
+rename, holding ten `__pycache__/*.pyc` files compiled from the live `collection/` package and no tracked
+file at all, while every clean check in that wave reported the tree as clean. This addendum records the
+reference search that finding asked for, re-run at this base (85f69e3) in a worktree that has never
+imported the lane:
+
+* `git ls-files collection-4.0.0` returns 0 paths, and it returned 0 paths at the audit revision too —
+  the directory has never been tracked, before or after 5982410.
+* `find . -name "*.pyc" -not -path "./.git/*"` returns 0 files here, so the residue is not a state any
+  commit carries. It is a build leftover in whichever working copy ran the suite across the rename: the
+  interpreter writes `__pycache__` beside the source it imported, and the directory it wrote into kept
+  the name the source had at import time.
+* `git grep -l collection-4.0.0` returns 29 tracked files. Every one is prose or a register — the
+  relocation records, the review censuses, `.editorconfig`, `docs/known-limitations.md`, the dated
+  owner-decision and ADR files — and none is an import, a `sys.path` entry, a packaging include or a
+  test fixture path. So a stale compiled tree under the retired name has zero tracked readers, and no
+  module can be importing from it.
+
+What this does not authorise. Owner decision G-2 rule-preserves this lane, and nothing here is licence to
+delete a tracked path or to treat the name itself as cruft: the 102 rows that rename contributed to
+`governance/relocation/relocation-register.csv` are the record of why the destination is one root and why
+no further move is free. Removing a local `collection-4.0.0/`
+bytecode leftover is an act on one developer's working copy, out of band and outside any commit — which is
+also why no gate here can retire it for you. `git status --porcelain` will keep reporting such a tree
+clean, because `.gitignore:1-2` ignore `__pycache__/` and `*.py[cod]`; that file's own comment is explicit
+that those entries are "a `git status` readability rule, not an integrity rule", and a clean status has
+never claimed that no untracked bytes sit beside the tracked ones.
+
+What the tree already does about that gap, and exactly how far it reaches — measured rather than asserted.
+The freeze inventory enumerates `git ls-files` through `oaif/baseline.py:244 tracked_paths()`, whose
+docstring records that `__pycache__` is therefore "absent from each by construction rather than by an
+exclusion list", and `oaif/baseline.py:158 refuse_build_artifacts()` refuses a tree carrying `build/`,
+`dist/` or `*.egg-info` through `baseline-verify`, so a hosted run cannot pass over such bytes. Both
+statements are narrower than a reader might infer: the walk names only tracked paths, so it cannot see an
+untracked shadow at all, and the refusal globs `ROOT` (`oaif/baseline.py:168`), so a stale compiled tree
+under a retired *lane* name is outside its field of view. `oaif/sdk.py:1066` drops
+`__pycache__` from the shipped mirror, and the tree-scanning tests exclude it on their own terms
+(`tests/test_layout.py:82`, `tests/test_layer_contract.py:70`, `tests/test_release_gates.py:227`,
+`tests/test_cli_surface.py:120`) — which is why a leftover can neither be attested nor mistaken for source
+by those readers, but also why nothing in this tree reports one. This wave adds no wider bytecode sweep: a
+repository-wide "no untracked importable bytes" gate is a new check with a new test file and a new red on
+every contributor's cache directory, and choosing that trade is an owner act, not a documentation fix.
