@@ -140,7 +140,7 @@ conformance/errata.md,4191cbf7cf0603a3db208d051e3f154ea61f640f,6896,101,text,UTF
 conformance/ics-proforma.md,0ed70e9a5d9dca7bfe3e0b8138f5363fb0216e89,14059,229,text,UTF-8 line scan,0,0
 conformance/manifest.json,c8d09e8f9424a82172c8624fecbaae024d522470,7622,1,text,UTF-8 line scan; JSON parse,0,0
 conformance/profiles.md,e1efdc98a0a522b5712554ae0f3d3caef2e2fe2c,9478,142,text,UTF-8 line scan,0,0
-conformance/statement-map.md,1dedbb73dbfd82669f98945ace9cade7f4b7a9b1,25884,241,text,UTF-8 line scan,0,0
+conformance/statement-map.md,a4f6f7243c32397b10e4e006e3bd82a38e5bcfb3,25882,241,text,UTF-8 line scan,0,0
 conformance/vectors/OAIF-CAN-001.json,1edc902f70597e1e720249eda73e45799aee7bd7,588,1,text,UTF-8 line scan; JSON parse,0,0
 conformance/vectors/OAIF-CAN-002.json,1fa6e6c254bd8280d04f1e1917504349cfeeeeba,825,1,text,UTF-8 line scan; JSON parse,0,0
 conformance/vectors/OAIF-CAN-003.json,7d3139683f50c2b49171d4bc9b71d3333ac1899f,748,1,text,UTF-8 line scan; JSON parse,0,0
@@ -273,7 +273,7 @@ governance/completion-register.json,70dc4ae2313b9f9f4cf06afb403e6c49e6211c26,810
 governance/contract-only-scope.md,c633a33dee5ce209b4a9b693823541bf1d44f786,7510,51,text,UTF-8 line scan,0,0
 governance/decision-model.md,bae6c4311efc869b2808065850d1d0d1ee10ccc5,14602,192,text,UTF-8 line scan,0,0
 governance/design-freeze.md,c6b2de2a1859d19a761c79527f973096352e55fe,11205,103,text,UTF-8 line scan,0,0
-governance/evidence-retention.md,b6544092795694ce1f1e6dc7d8aec6da5d9d463e,58617,588,text,UTF-8 line scan,0,0
+governance/evidence-retention.md,8dd4bc27526313b28fe975a04d5af649af8c4819,58617,588,text,UTF-8 line scan,0,0
 governance/external-qualification-plan.md,bbd3a599e0068cd1f87f8f7f8872478475e280ed,33204,289,text,UTF-8 line scan,0,0
 governance/ipr-policy.md,471c9971a8fc08c15f9a5ac914fe971220d460d7,15203,201,text,UTF-8 line scan,0,0
 governance/maturity-model.md,64afe2e0c333a30f57833d380b36b80eac8eee3a,22442,137,text,UTF-8 line scan,0,0
@@ -313,7 +313,7 @@ governance/relocation/relocation-register.csv,eb800c120e81c6d4410f0548cf5e157a44
 governance/relocation/wp-accounting-4.0.0.md,d024962d2949616016fef7f3e9bc5c05d963eddb,37395,208,text,UTF-8 line scan,0,0
 governance/terminology.md,088cbbd2e02ec8090f2b23cc5a248a7f6bc75bd6,16447,199,text,UTF-8 line scan,0,0
 governance/tool-qualification.md,66aa0272804c05f3caf4c624852eeb2e2cf21241,12989,168,text,UTF-8 line scan,0,0
-governance/verification.md,ed3e9aa47f96c1e7f935573ba5414e53254dfd51,291913,1319,text,UTF-8 line scan,0,0
+governance/verification.md,826dcec3ee34aa713d3ee24a117e254c0a974be4,310303,1328,text,UTF-8 line scan,0,0
 grammar/DECISION.md,36ffbe6ceaffc3894f2b436272a719b52d866086,35880,365,text,UTF-8 line scan,0,0
 grammar/capability-matrix.md,5d62406b70bc3d8575774cab3a6390758b207670,58367,364,text,UTF-8 line scan,0,0
 grammar/contract-manifest.schema.json,51e7f82d3d4ff95ede3f2011d38c1a6d8e2d1e6a,25328,601,text,UTF-8 line scan; JSON parse,0,0
