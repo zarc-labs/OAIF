@@ -1,7 +1,7 @@
 name: Conformance claim
 description: Submit or examine a conformance claim against the OAIF 4.0.0 candidate. This intake does not verify, qualify or approve any claim.
 title: "[conformance]: "
-labels: ["conformance"]
+labels: ["task"]
 body:
   - type: markdown
     attributes:
