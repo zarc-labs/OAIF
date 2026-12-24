@@ -74,7 +74,10 @@ LOAD_BEARING = {
     # those citations load-bearing instead of decorative.
     "tools/native.py:268": "from oaif.dds_types import",
     "tools/native_accelerator.py:90": "from oaif.wire import",
-    "oaif/__main__.py:176": "from .contract import",
+    # Re-pinned 2026-12-24: `fcfb390` inserted `from types import ModuleType` above the payload
+    # branch, moving the documented nested import from 176 to 177. The pin stays an exact-line
+    # assertion — a tolerant check would let the document cite a statement it no longer names.
+    "oaif/__main__.py:177": "from .contract import",
     "tools/native.py:326": "importlib.import_module",
     # specification/architecture.md's stated-limitation paragraph names this function as the
     # run-time edge the static reader cannot see. The document loop above bounds-checks citations
