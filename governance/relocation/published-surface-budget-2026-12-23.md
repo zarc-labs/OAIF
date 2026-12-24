@@ -13,8 +13,8 @@ Three separate bounds govern the candidate status surface, and only the first tw
 | --- | --- | --- |
 | Publisher refusal, files | 512 | `oaif/status.py:109` and `:326`, re-checked at `:517` (were `:252` and `:422`; the identity rule filed under owner decision F-11 on 2026-12-24 grew the module by 95 lines, so only the positions of these two checks moved, never their bounds or their form) |
 | Publisher refusal, bytes | 8,388,608 | `oaif/status.py:108` and `:328`, re-checked at `:519` (were `:254` and `:424`) |
-| Early-warning ceiling, files | 409 (four fifths) | `tests/test_status.py:440`, owner decision F-10 of 2026-12-22 |
-| Early-warning ceiling, bytes | 6,710,886 (four fifths) | `tests/test_status.py:455`, owner decision F-10 of 2026-12-22 |
+| Early-warning ceiling, files | 409 (four fifths) | `tests/test_status.py:505`, owner decision F-10 of 2026-12-22 |
+| Early-warning ceiling, bytes | 6,710,886 (four fifths) | `tests/test_status.py:520`, owner decision F-10 of 2026-12-22 |
 | Record self-limit, tree nodes | 50,000 | `oaif/contract.py:40`, enforced by `check_tree` through `canonical` on the record itself |
 
 F-10 keeps the closure rule and both caps untouched and adds the early-warning ceiling instead, so
@@ -135,12 +135,12 @@ that is not itself the evidence a published claim rests on.
 
 ## What this record does not claim
 
-- No cap, ceiling or closure rule was changed, and no assertion was relaxed: `oaif/status.py:108-109`
-  and `tests/test_status.py:440-458` read as owner decision F-10 left them. **Re-verified 2026-12-24** after
-  the F-11 identity rule landed: the caps are still on those two lines, and every test added by that rule was
-  inserted below line 539 precisely so that `:440`, `:449-457`, `:455` and `:527-533` kept naming the code
-  their citations name them at. Only the two enforcement sites in the table above moved, and they are
-  re-pointed there rather than re-pinned silently.
+- No cap, ceiling or closure rule was changed, and no assertion was relaxed: the cap constants at
+  `oaif/status.py:117-118` (this row wrote `:108-109`) and the ceiling test at `tests/test_status.py:505-523`
+  (it wrote `:440-458`) carry the bounds owner decision F-10 set. **Re-aimed 2026-12-24, not relaxed:** the
+  F-11 insertions below line 539 held `:440`, `:449-457`, `:455` and `:527-533` when this was written, and a
+  later fold then put 65 lines above that test, so `:505`, `:514-522`, `:520` and `:592-598` name the same
+  code. Only the enforcement sites in the table above moved, and they are re-pointed there not silently.
 - Nothing was deleted from the repository. All 15 research notes and both crosswalk forms remain
   tracked; the pass changed which of them the *site* serves.
 - The pass is not free of couplings. A directory span in normative prose is both a publication decision
