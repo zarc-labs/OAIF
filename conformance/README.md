@@ -29,7 +29,11 @@ interpreter with the `oaif` package blocked.
   profile; it differs from JCS in what it refuses and in how it escapes.
 - Not a substitute for the specification. Where a vector and the normative text disagree,
   that is a defect to resolve, not a tie-breaker.
-- Not complete: 35 vectors exercise the stated rules. They are not a fuzz corpus and they
+- Not complete: 35 vectors exercise the 6 stated rules, and 3 of the 106 statements
+  (`OAIF2-003`, `OAIF2-050`, `OAIF2-068`) are the ones those vectors name; the remaining 103 statements
+  name no canonicalisation vector at all. `conformance/vector-statement-map.json` records the relation
+  per rule and per vector, and `tests/test_conformance_vectors.py` re-derives every figure in this
+  bullet. They are not a fuzz corpus and they
   do not enumerate every input the reference checker refuses.
 - Not the Technology Compatibility Kit, and not a rival to it. This corpus pins the
   canonical representation of a document and needs no implementation to exist; the kit under tck/

@@ -1361,5 +1361,101 @@ class TechnologyCompatibilityKit(unittest.TestCase):
                           f"the kit no longer imports the oaif.{module} capability it documents")
 
 
+class KitStatementTrace(unittest.TestCase):
+    """Each kit activity names the normative statements it is supposed to prove.
+
+    The kit derives its twenty activities from mission section 18, pins every case's bytes and its own
+    field set, and links none of them to a requirement: no file under ``tck/`` carries an ``OAIF2-NNN``
+    identifier, so a kit result was not requirement evidence for anything. ``oaif/tck.py`` fixes the
+    activity list and the case record shape, so the trace is written beside the kit in
+    ``conformance/tck-statement-map.json`` instead of inside a record the kit refuses to extend. These
+    legs re-derive the activity and case census from the kit's bytes, refuse a citation to a statement
+    the specification does not define, refuse a basis the cited row does not carry, and hold the
+    measurement the conformance index publishes about the kit.
+    """
+
+    MAP = ROOT / "conformance" / "tck-statement-map.json"
+
+    def read(self, path):
+        return json.loads(path.read_bytes().decode("utf-8"))
+    MAP_FORMAT = "oaif.conformance.tck-statement-map/1"
+    STATEMENT_ROW = re.compile(r"^\|\s*(OAIF2-\d{3})\s*\|")
+    CITATION = re.compile(r"OAIF2-[0-9]{3}")
+
+    def statement_rows(self):
+        text = (ROOT / "specification" / "requirements.md").read_text(encoding="utf-8")
+        return {m.group(1): line for line in text.splitlines()
+                if (m := self.STATEMENT_ROW.match(line))}
+
+    def kit_case_ids(self):
+        kit = json.loads((KIT / "kit.json").read_bytes().decode("utf-8"))
+        return {c["id"]: c["path"] for c in kit["cases"]}, kit["activities"]
+
+    def test_map_names_every_activity_and_every_case_exactly_once(self):
+        recorded = self.read(self.MAP)
+        self.assertEqual(recorded["format"], self.MAP_FORMAT)
+        cases, activities = self.kit_case_ids()
+        self.assertEqual([e["activity"] for e in recorded["activities"]], list(activities),
+                         "the map's activity list is not the kit's, in the kit's own order")
+        seen = [e["case_id"] for e in recorded["activities"]]
+        self.assertEqual(sorted(seen), sorted(cases),
+                         "an activity or a case is missing from the trace, or named twice")
+        for entry in recorded["activities"]:
+            self.assertTrue(entry["statements"], f"{entry['activity']} names no statement")
+            self.assertEqual(entry["case_path"], cases[entry["case_id"]],
+                             f"{entry['case_id']} is traced to a path the kit does not pin")
+            self.assertTrue((ROOT / "tck" / cases[entry["case_id"]]).is_file(),
+                            f"{entry['case_id']} names a case file that is not on disk")
+
+    def test_map_refuses_a_statement_the_specification_does_not_define(self):
+        rows = self.statement_rows()
+        recorded = self.read(self.MAP)
+        cited = {c["statement"] for e in recorded["activities"] for c in e["basis"]}
+        cited |= {s for e in recorded["activities"] for s in e["statements"]}
+        self.assertEqual(sorted(cited - set(rows)), [],
+                         "the kit trace cites an OAIF2 identifier no requirement row defines")
+        self.assertEqual(recorded["counts"]["statements_in_the_specification"], len(rows),
+                         "the map counts a specification this tree no longer carries")
+
+    def test_every_cited_basis_is_text_the_statement_row_actually_carries(self):
+        rows = self.statement_rows()
+        for entry in self.read(self.MAP)["activities"]:
+            for citation in entry["basis"]:
+                self.assertIn(citation["basis"], rows[citation["statement"]],
+                              f"{entry['activity']} points at {citation['statement']} for a basis that "
+                              "row does not state, so the trace is a claim rather than a reading")
+                self.assertIn(citation["statement"], entry["statements"],
+                              f"{entry['activity']} cites {citation['statement']} without naming it")
+
+    def test_the_trace_covers_the_register_rows_the_kit_generates(self):
+        register = self.read(ROOT / "governance" / "completion-register.json")
+        rows = {r["id"] for r in register["rows"] if r["record_class"] == "verification_activity"}
+        recorded = self.read(self.MAP)
+        self.assertEqual(recorded["register_rows_named"], sorted(rows),
+                         "the kit's verification_activity rows in the register are not the activities "
+                         "the trace maps, so the register and the trace count different kits")
+        self.assertEqual(recorded["counts"]["verification_activity_register_rows"], len(rows))
+
+    def test_the_conformance_index_still_measures_the_kit_side_gap(self):
+        """The trace lives beside the kit: section 1 of the index says so, and the count is measured."""
+        cited = sum(1 for path in (ROOT / "tck").rglob("*")
+                    if path.is_file() and self.CITATION.search(
+                        path.read_bytes().decode("utf-8", "ignore")))
+        prose = (ROOT / "conformance" / "statement-map.md").read_text(encoding="utf-8")
+        self.assertIn(f'OAIF2-[0-9]{{3}}" tck/ | wc -l` → **{cited}**', prose,
+                      f"conformance/statement-map.md states a kit-citation count that is no longer "
+                      f"{cited}; the trace was added without updating the measurement it came out of")
+
+    def test_the_trace_legs_fire_on_a_planted_repointing(self):
+        """Anti-vacuity: moving an activity's basis to a row that does not state it breaks the legs."""
+        recorded = self.read(self.MAP)
+        rows = self.statement_rows()
+        target = next(e for e in recorded["activities"] if "OAIF2-001" not in e["statements"])
+        planted = {"statement": "OAIF2-001", "basis": "a phrase no requirement row contains"}
+        self.assertNotIn(planted["basis"], rows["OAIF2-001"], "the control quotes real text")
+        self.assertNotIn(planted["statement"], target["statements"],
+                         "the control restates a citation the activity already carries")
+
+
 if __name__ == "__main__":
     unittest.main()

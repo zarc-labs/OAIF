@@ -102,8 +102,14 @@ disposition and SOVD attribution tranches landed, and again on 2026-12-22 when t
 gate landed: the candidate global catalog contains 120
 representative technology targets: 73 executable reference slices (15 wire, 8 restricted model,
 50 native API/ABI) and 47 planned/not-tested targets. 0 catalog entries are fully qualified and
-the completion gate stays BLOCKED. The consolidated suite in this tree is 1082 test methods
-(it stood at 1076 until 2026-12-24, when the style contract landed six methods in
+the completion gate stays BLOCKED. The consolidated suite in this tree is 1106 test methods
+(re-measured 2026-12-25 at `84848b9` with `grep -c -E "^[[:space:]]*def test_[A-Za-z0-9_]+[[:space:]]*\("
+tests/test_*.py` summed over the 81 tracked modules, the same rule `tests/test_spec_claims.py` gates
+this sentence with; it stood at 1082 until 2026-12-25, when the fix wave landed 24 methods over the
+record-integrity gaps its rows name -- eleven in the new `tests/test_record_locators.py`, nine in
+`tests/test_cli_surface.py`, three in `tests/test_baseline.py` and one in
+`tests/test_research_coverage_register.py`, measured as the per-module delta between `017dbc4`, the
+commit that wrote the 1082 figure, and this tree; it stood at 1076 until 2026-12-24, when the style contract landed six methods in
 `tests/test_temp_hygiene.py` over the record that `.editorconfig` stated a whitespace census it never
 asserted and no route ran a formatter; it stood at 1073 until 2026-12-24, when the published-document
 validity census landed three methods in `tests/test_schema_resolution.py` over the record that the
@@ -144,13 +150,16 @@ fixture methods in collection/test_fixtures/; owner decisions F-2 and F-5 landed
 day and added the two more, one per declared-surface gate, then one more on 2026-12-23 when `tests/test_layout.py` gained the by-path import leg that the collection harness's invocation needed), counted by the same rule `tests/test_spec_claims.py` gates this sentence with -- the pattern `\\s*def\\s+(test_[A-Za-z0-9_]+)\\s*()`
 applied per line, so a method-level definition counts and a mention inside a comment or a sample string
 does not. Stated because the two figures differ: summing `grep -c "def test_" tests/test_*.py` over the
-same 80 modules returns 1062 -- six of those lines are the phrase inside a docstring, comment or
-failure message, in `tests/test_capability_matrix.py`, `tests/test_evidence_classes.py`,
-`tests/test_spec_claims.py` and `tests/test_traceability.py` -- and 1048 is what `python -m unittest discover -s tests` printed at the verdict this record
+same 81 modules returns 1114 -- eight of those lines are the phrase inside a docstring, comment or
+failure message, two each in `tests/test_capability_matrix.py` and `tests/test_traceability.py` and one
+each in `tests/test_cli_surface.py`, `tests/test_conformance_vectors.py`,
+`tests/test_evidence_classes.py` and `tests/test_spec_claims.py`, re-measured 2026-12-25 at `84848b9` --
+and 1048 is what `python -m unittest discover -s tests` printed at the verdict this record
 carried from the re-pin of 2026-12-23 until the re-pin of 2026-12-24: when the sentence was first taken that settled verdict was run 51324842402 at revision
 3ad02586, the 2026-12-23 re-pin carried 51399055929 at c2bd654a87ec7819e726f3ec07298935c7eec62a at the same 1048, and the citation now in the record is run
-51574905266 at c7258b27f6c2018dfa38f95a8e28171391310914, whose log prints `Ran 1056 tests in 193.786s` -- the figure the definition census of this tree
-returns, which is what a hosted run reports.
+51574905266 at c7258b27f6c2018dfa38f95a8e28171391310914, whose log prints `Ran 1056 tests in 193.786s` -- the figure the definition census returned at
+that revision, which is what a hosted run reports, and not the figure this tree returns, which the
+sentence above measures.
 It is quoted dated, not as this tree's count: the runner census and the definition census above
 count the same rule at two different revisions, and a figure that decays is published against the
 revision that measured it. Re-running the suite is what the remote consolidated verdict does, so

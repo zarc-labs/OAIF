@@ -104,3 +104,44 @@ wrote and which it preserved. A passing version-authority gate is an internal co
 about identifiers. It does not say a contract is correct, that any qualification ran, or that a
 release may be published; those remain with `governance/release-gates.json`, the completion register
 and a decision made outside this repository.
+
+## 5. Field aliases from the 3.0.0 grammar to the 4.0.0 dialect
+
+The two grammars share no required root field name beyond `format`. The mapping is not a lookup this
+repository expects a reader to reconstruct: it is committed once, as the `vocabulary` object of
+`governance/relocation/dialect4-contract-crosswalk.json` — its `top_keys` member is the root-field table
+below, `member_keys` the per-member renames, `kind_value` the interaction-sort values and `type_keys` the
+per-form field names — and `tests/test_contract_crosswalk.py` re-derives it against the tracked bytes on
+both sides rather than trusting the table. Measured at this revision:
+
+| 3.0.0 root | 4.0.0 root | direction | what the dialect has no slot for |
+| --- | --- | --- | --- |
+| `id` | `identity` | rename | -- the 4.0.0 `identity` pattern drops the 3.0.0 two-segment floor |
+| `version` | `revision` | rename | -- same three-component shape, unbounded components |
+| `description` | `purpose` | rename | the 4.0.0 `purpose` carries no length ceiling |
+| `members` | `interactions` | rename | `access` is gone: a member's read/write axis has no field, so `kind_value` maps `event` to `notification` and `property` to `observation` and the migration record counts 205 dropped access fields |
+| `types` | `types` | kept | the container survives; `forms` renames the seven value forms and `type_keys` renames each form's fields |
+| `format` | `format` | kept | the value moves from `oaif/3.0.0` to `oaif/4.0.0`, which is why the pair cannot validate one document |
+
+Per-member renames are `member_keys` (`description` to `purpose`, `kind` to `interaction`, `type` to
+`value`). Two discriminators move: a member's sort, which 3.0.0 spells `kind` and 4.0.0 spells
+`interaction`, and a type's form, which the crosswalk gate names `OLD_DISCRIMINATOR = kind` against
+`NEW_DISCRIMINATOR = form` with `forms` carrying the seven value-form renames.
+
+Three 3.0.0 concepts have **no carrier** in the 4.0.0 dialect, and the crosswalk records their
+disposition rather than inventing a slot for them:
+
+- `access` (read/write) is dropped -- 205 occurrences across the 25 migrated contracts, counted by
+  `counts.access_fields_dropped_total`. The 4.0.0 grammar describes contract surface, not a grant, so
+  nothing replaces it; a consumer that relied on `access` must read it from the 3.0.0 predecessor.
+- `profiles` and the `facets` block have no 4.0.0 field. `governance/maturity-model.md:83` states the
+  consequence plainly: dialect 4 has no field for `$defs`/outcome, facets or profiles, so one structure
+  has two authorities. The migration therefore does not move them; it records that the 4.0.0 projection
+  does not carry them.
+- the `$defs/outcome` vocabulary (a closed 13-value enum) has no 4.0.0 field either; the 4.0.0
+  `errors` list on a calculation is the nearest thing to it and is not the same claim.
+
+`collection/dialect4/schema.json` keeps `$defs` empty on purpose: the 4.0.0 dialect declares its
+interaction and type shapes inline under `properties`, so an empty `$defs` is not a hole to fill. The
+published `schemas/4/interface.schema.json` and this normative dialect are deliberately different
+generations and are not reconciled here.

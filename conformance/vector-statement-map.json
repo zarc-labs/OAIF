@@ -1,0 +1,726 @@
+{
+  "counts": {
+    "accept": 22,
+    "normalization_rules": 6,
+    "refuse": 13,
+    "statements_in_the_specification": 106,
+    "statements_named_by_at_least_one_vector": 3,
+    "statements_with_no_vector": 103,
+    "vectors": 35
+  },
+  "derived_from": {
+    "rule_meanings": "the six rows of the table 'The rules the vectors pin' in conformance/README.md",
+    "statements": "specification/requirements.md, one row per OAIF2 identifier",
+    "vectors": "conformance/manifest.json's vector list and each vector file's own normalization_rules field"
+  },
+  "format": "oaif.conformance.vector-statement-map/1",
+  "non_claims": [
+    "A named statement is not a covered statement: the 103 statements no vector names stay uncovered.",
+    "This map records an author-declared relation from each vector's own rule set to the rows that state that rule. It is not derived from an executed verdict and it is not conformance evidence for any implementation.",
+    "No obligation, admission, reviewer identity, approval or qualification is recorded here."
+  ],
+  "purpose": "Which normative statements each canonicalisation vector exercises. Before this map `grep -rn OAIF-CAN specification/requirements.md | wc -l` returned 0 and conformance/statement-index.json measured rows_citing_a_vector 0, so the corpus and the 106 statements named each other nowhere. The relation is declared here from the rule set each vector file itself carries; it is not a claim that the statement was tested, reviewed, admitted or qualified.",
+  "recipes": {
+    "rederive_and_refuse_drift": "python -m unittest tests.test_conformance_vectors (the vector-map legs recompute every entry from the vector bytes and the requirement rows and refuse a committed map that disagrees)",
+    "statements": "grep -cE '^\\|\\s*OAIF2-[0-9]{3}\\s*\\|' specification/requirements.md",
+    "statements_named_by_a_vector": "python -c \"import json;print(len({s for v in json.load(open('conformance/vector-statement-map.json',encoding='utf-8'))['vectors'] for s in v['statements']}))\"",
+    "vectors": "python -c \"import json;print(len(json.load(open('conformance/manifest.json',encoding='utf-8'))['vectors']))\""
+  },
+  "recorded_on": "2026-12-25",
+  "rule_statements": {
+    "array-order-preserved": [
+      {
+        "basis": "Deterministic canonical JSON and digest",
+        "statement": "OAIF2-003"
+      }
+    ],
+    "compact-separators-no-insignificant-whitespace": [
+      {
+        "basis": "Deterministic canonical JSON and digest",
+        "statement": "OAIF2-003"
+      }
+    ],
+    "digest-input-has-no-trailing-newline": [
+      {
+        "basis": "final_lf_excluded_from_digest",
+        "statement": "OAIF2-003"
+      },
+      {
+        "basis": "digest input",
+        "statement": "OAIF2-068"
+      }
+    ],
+    "object-keys-sorted-by-code-point": [
+      {
+        "basis": "Deterministic canonical JSON and digest",
+        "statement": "OAIF2-003"
+      },
+      {
+        "basis": "Unicode key ordering",
+        "statement": "OAIF2-050"
+      },
+      {
+        "basis": "key ordering",
+        "statement": "OAIF2-068"
+      }
+    ],
+    "sha256-lowercase-hex": [
+      {
+        "basis": "Deterministic canonical JSON and digest",
+        "statement": "OAIF2-003"
+      },
+      {
+        "basis": "byte for byte",
+        "statement": "OAIF2-068"
+      }
+    ],
+    "utf8-no-ascii-escaping-beyond-json-required": [
+      {
+        "basis": "test_canonical_sorting_and_utf8",
+        "statement": "OAIF2-003"
+      },
+      {
+        "basis": "escape set",
+        "statement": "OAIF2-068"
+      }
+    ]
+  },
+  "statements_named_by_at_least_one_vector": [
+    "OAIF2-003",
+    "OAIF2-050",
+    "OAIF2-068"
+  ],
+  "status": "PROPOSED / REVIEW ONLY / NON-NORMATIVE",
+  "vectors": [
+    {
+      "normalization_rules": [
+        "object-keys-sorted-by-code-point",
+        "compact-separators-no-insignificant-whitespace",
+        "utf8-no-ascii-escaping-beyond-json-required",
+        "array-order-preserved",
+        "digest-input-has-no-trailing-newline",
+        "sha256-lowercase-hex"
+      ],
+      "outcome": "ACCEPT",
+      "profile": "oaif-canonical-json/1",
+      "statements": [
+        "OAIF2-003",
+        "OAIF2-050",
+        "OAIF2-068"
+      ],
+      "vector": "OAIF-CAN-001"
+    },
+    {
+      "normalization_rules": [
+        "object-keys-sorted-by-code-point",
+        "compact-separators-no-insignificant-whitespace",
+        "utf8-no-ascii-escaping-beyond-json-required",
+        "array-order-preserved",
+        "digest-input-has-no-trailing-newline",
+        "sha256-lowercase-hex"
+      ],
+      "outcome": "ACCEPT",
+      "profile": "oaif-canonical-json/1",
+      "statements": [
+        "OAIF2-003",
+        "OAIF2-050",
+        "OAIF2-068"
+      ],
+      "vector": "OAIF-CAN-002"
+    },
+    {
+      "normalization_rules": [
+        "object-keys-sorted-by-code-point",
+        "compact-separators-no-insignificant-whitespace",
+        "utf8-no-ascii-escaping-beyond-json-required",
+        "array-order-preserved",
+        "digest-input-has-no-trailing-newline",
+        "sha256-lowercase-hex"
+      ],
+      "outcome": "ACCEPT",
+      "profile": "oaif-canonical-json/1",
+      "statements": [
+        "OAIF2-003",
+        "OAIF2-050",
+        "OAIF2-068"
+      ],
+      "vector": "OAIF-CAN-003"
+    },
+    {
+      "normalization_rules": [
+        "object-keys-sorted-by-code-point",
+        "compact-separators-no-insignificant-whitespace",
+        "utf8-no-ascii-escaping-beyond-json-required",
+        "array-order-preserved",
+        "digest-input-has-no-trailing-newline",
+        "sha256-lowercase-hex"
+      ],
+      "outcome": "ACCEPT",
+      "profile": "oaif-canonical-json/1",
+      "statements": [
+        "OAIF2-003",
+        "OAIF2-050",
+        "OAIF2-068"
+      ],
+      "vector": "OAIF-CAN-004"
+    },
+    {
+      "normalization_rules": [
+        "object-keys-sorted-by-code-point",
+        "compact-separators-no-insignificant-whitespace",
+        "utf8-no-ascii-escaping-beyond-json-required",
+        "array-order-preserved",
+        "digest-input-has-no-trailing-newline",
+        "sha256-lowercase-hex"
+      ],
+      "outcome": "ACCEPT",
+      "profile": "oaif-canonical-json/1",
+      "statements": [
+        "OAIF2-003",
+        "OAIF2-050",
+        "OAIF2-068"
+      ],
+      "vector": "OAIF-CAN-005"
+    },
+    {
+      "normalization_rules": [
+        "object-keys-sorted-by-code-point",
+        "compact-separators-no-insignificant-whitespace",
+        "utf8-no-ascii-escaping-beyond-json-required",
+        "array-order-preserved",
+        "digest-input-has-no-trailing-newline",
+        "sha256-lowercase-hex"
+      ],
+      "outcome": "ACCEPT",
+      "profile": "oaif-canonical-json/1",
+      "statements": [
+        "OAIF2-003",
+        "OAIF2-050",
+        "OAIF2-068"
+      ],
+      "vector": "OAIF-CAN-006"
+    },
+    {
+      "normalization_rules": [
+        "object-keys-sorted-by-code-point",
+        "compact-separators-no-insignificant-whitespace",
+        "utf8-no-ascii-escaping-beyond-json-required",
+        "array-order-preserved",
+        "digest-input-has-no-trailing-newline",
+        "sha256-lowercase-hex"
+      ],
+      "outcome": "ACCEPT",
+      "profile": "oaif-canonical-json/1",
+      "statements": [
+        "OAIF2-003",
+        "OAIF2-050",
+        "OAIF2-068"
+      ],
+      "vector": "OAIF-CAN-007"
+    },
+    {
+      "normalization_rules": [
+        "object-keys-sorted-by-code-point",
+        "compact-separators-no-insignificant-whitespace",
+        "utf8-no-ascii-escaping-beyond-json-required",
+        "array-order-preserved",
+        "digest-input-has-no-trailing-newline",
+        "sha256-lowercase-hex"
+      ],
+      "outcome": "ACCEPT",
+      "profile": "oaif-canonical-json/1",
+      "statements": [
+        "OAIF2-003",
+        "OAIF2-050",
+        "OAIF2-068"
+      ],
+      "vector": "OAIF-CAN-008"
+    },
+    {
+      "normalization_rules": [
+        "object-keys-sorted-by-code-point",
+        "compact-separators-no-insignificant-whitespace",
+        "utf8-no-ascii-escaping-beyond-json-required",
+        "array-order-preserved",
+        "digest-input-has-no-trailing-newline",
+        "sha256-lowercase-hex"
+      ],
+      "outcome": "ACCEPT",
+      "profile": "oaif-canonical-json/1",
+      "statements": [
+        "OAIF2-003",
+        "OAIF2-050",
+        "OAIF2-068"
+      ],
+      "vector": "OAIF-CAN-009"
+    },
+    {
+      "normalization_rules": [
+        "object-keys-sorted-by-code-point",
+        "compact-separators-no-insignificant-whitespace",
+        "utf8-no-ascii-escaping-beyond-json-required",
+        "array-order-preserved",
+        "digest-input-has-no-trailing-newline",
+        "sha256-lowercase-hex"
+      ],
+      "outcome": "ACCEPT",
+      "profile": "oaif-canonical-json/1",
+      "statements": [
+        "OAIF2-003",
+        "OAIF2-050",
+        "OAIF2-068"
+      ],
+      "vector": "OAIF-CAN-010"
+    },
+    {
+      "normalization_rules": [
+        "object-keys-sorted-by-code-point",
+        "compact-separators-no-insignificant-whitespace",
+        "utf8-no-ascii-escaping-beyond-json-required",
+        "array-order-preserved",
+        "digest-input-has-no-trailing-newline",
+        "sha256-lowercase-hex"
+      ],
+      "outcome": "ACCEPT",
+      "profile": "oaif-canonical-json/1",
+      "statements": [
+        "OAIF2-003",
+        "OAIF2-050",
+        "OAIF2-068"
+      ],
+      "vector": "OAIF-CAN-011"
+    },
+    {
+      "normalization_rules": [
+        "object-keys-sorted-by-code-point",
+        "compact-separators-no-insignificant-whitespace",
+        "utf8-no-ascii-escaping-beyond-json-required",
+        "array-order-preserved",
+        "digest-input-has-no-trailing-newline",
+        "sha256-lowercase-hex"
+      ],
+      "outcome": "ACCEPT",
+      "profile": "oaif-canonical-json/1",
+      "statements": [
+        "OAIF2-003",
+        "OAIF2-050",
+        "OAIF2-068"
+      ],
+      "vector": "OAIF-CAN-012"
+    },
+    {
+      "normalization_rules": [
+        "object-keys-sorted-by-code-point",
+        "compact-separators-no-insignificant-whitespace",
+        "utf8-no-ascii-escaping-beyond-json-required",
+        "array-order-preserved",
+        "digest-input-has-no-trailing-newline",
+        "sha256-lowercase-hex"
+      ],
+      "outcome": "ACCEPT",
+      "profile": "oaif-canonical-json/1",
+      "statements": [
+        "OAIF2-003",
+        "OAIF2-050",
+        "OAIF2-068"
+      ],
+      "vector": "OAIF-CAN-013"
+    },
+    {
+      "normalization_rules": [
+        "object-keys-sorted-by-code-point",
+        "compact-separators-no-insignificant-whitespace",
+        "utf8-no-ascii-escaping-beyond-json-required",
+        "array-order-preserved",
+        "digest-input-has-no-trailing-newline",
+        "sha256-lowercase-hex"
+      ],
+      "outcome": "ACCEPT",
+      "profile": "oaif-canonical-json/1",
+      "statements": [
+        "OAIF2-003",
+        "OAIF2-050",
+        "OAIF2-068"
+      ],
+      "vector": "OAIF-CAN-014"
+    },
+    {
+      "normalization_rules": [
+        "object-keys-sorted-by-code-point",
+        "compact-separators-no-insignificant-whitespace",
+        "utf8-no-ascii-escaping-beyond-json-required",
+        "array-order-preserved",
+        "digest-input-has-no-trailing-newline",
+        "sha256-lowercase-hex"
+      ],
+      "outcome": "ACCEPT",
+      "profile": "oaif-canonical-json/1",
+      "statements": [
+        "OAIF2-003",
+        "OAIF2-050",
+        "OAIF2-068"
+      ],
+      "vector": "OAIF-CAN-015"
+    },
+    {
+      "normalization_rules": [
+        "object-keys-sorted-by-code-point",
+        "compact-separators-no-insignificant-whitespace",
+        "utf8-no-ascii-escaping-beyond-json-required",
+        "array-order-preserved",
+        "digest-input-has-no-trailing-newline",
+        "sha256-lowercase-hex"
+      ],
+      "outcome": "ACCEPT",
+      "profile": "oaif-canonical-json/1",
+      "statements": [
+        "OAIF2-003",
+        "OAIF2-050",
+        "OAIF2-068"
+      ],
+      "vector": "OAIF-CAN-016"
+    },
+    {
+      "normalization_rules": [
+        "object-keys-sorted-by-code-point",
+        "compact-separators-no-insignificant-whitespace",
+        "utf8-no-ascii-escaping-beyond-json-required",
+        "array-order-preserved",
+        "digest-input-has-no-trailing-newline",
+        "sha256-lowercase-hex"
+      ],
+      "outcome": "ACCEPT",
+      "profile": "oaif-canonical-json/1",
+      "statements": [
+        "OAIF2-003",
+        "OAIF2-050",
+        "OAIF2-068"
+      ],
+      "vector": "OAIF-CAN-017"
+    },
+    {
+      "normalization_rules": [
+        "object-keys-sorted-by-code-point",
+        "compact-separators-no-insignificant-whitespace",
+        "utf8-no-ascii-escaping-beyond-json-required",
+        "array-order-preserved",
+        "digest-input-has-no-trailing-newline",
+        "sha256-lowercase-hex"
+      ],
+      "outcome": "ACCEPT",
+      "profile": "oaif-canonical-json/1",
+      "statements": [
+        "OAIF2-003",
+        "OAIF2-050",
+        "OAIF2-068"
+      ],
+      "vector": "OAIF-CAN-018"
+    },
+    {
+      "normalization_rules": [
+        "object-keys-sorted-by-code-point",
+        "compact-separators-no-insignificant-whitespace",
+        "utf8-no-ascii-escaping-beyond-json-required",
+        "array-order-preserved",
+        "digest-input-has-no-trailing-newline",
+        "sha256-lowercase-hex"
+      ],
+      "outcome": "ACCEPT",
+      "profile": "oaif-canonical-json/1",
+      "statements": [
+        "OAIF2-003",
+        "OAIF2-050",
+        "OAIF2-068"
+      ],
+      "vector": "OAIF-CAN-019"
+    },
+    {
+      "normalization_rules": [
+        "object-keys-sorted-by-code-point",
+        "compact-separators-no-insignificant-whitespace",
+        "utf8-no-ascii-escaping-beyond-json-required",
+        "array-order-preserved",
+        "digest-input-has-no-trailing-newline",
+        "sha256-lowercase-hex"
+      ],
+      "outcome": "ACCEPT",
+      "profile": "oaif-canonical-json/1",
+      "statements": [
+        "OAIF2-003",
+        "OAIF2-050",
+        "OAIF2-068"
+      ],
+      "vector": "OAIF-CAN-020"
+    },
+    {
+      "normalization_rules": [
+        "object-keys-sorted-by-code-point",
+        "compact-separators-no-insignificant-whitespace",
+        "utf8-no-ascii-escaping-beyond-json-required",
+        "array-order-preserved",
+        "digest-input-has-no-trailing-newline",
+        "sha256-lowercase-hex"
+      ],
+      "outcome": "ACCEPT",
+      "profile": "oaif-canonical-json/1",
+      "statements": [
+        "OAIF2-003",
+        "OAIF2-050",
+        "OAIF2-068"
+      ],
+      "vector": "OAIF-CAN-021"
+    },
+    {
+      "normalization_rules": [
+        "object-keys-sorted-by-code-point",
+        "compact-separators-no-insignificant-whitespace",
+        "utf8-no-ascii-escaping-beyond-json-required",
+        "array-order-preserved",
+        "digest-input-has-no-trailing-newline",
+        "sha256-lowercase-hex"
+      ],
+      "outcome": "ACCEPT",
+      "profile": "oaif-canonical-json/1",
+      "statements": [
+        "OAIF2-003",
+        "OAIF2-050",
+        "OAIF2-068"
+      ],
+      "vector": "OAIF-CAN-022"
+    },
+    {
+      "normalization_rules": [
+        "object-keys-sorted-by-code-point",
+        "compact-separators-no-insignificant-whitespace",
+        "utf8-no-ascii-escaping-beyond-json-required",
+        "array-order-preserved",
+        "digest-input-has-no-trailing-newline",
+        "sha256-lowercase-hex"
+      ],
+      "outcome": "REFUSE",
+      "profile": "oaif-canonical-json/1",
+      "statements": [
+        "OAIF2-003",
+        "OAIF2-050",
+        "OAIF2-068"
+      ],
+      "vector": "OAIF-REF-001"
+    },
+    {
+      "normalization_rules": [
+        "object-keys-sorted-by-code-point",
+        "compact-separators-no-insignificant-whitespace",
+        "utf8-no-ascii-escaping-beyond-json-required",
+        "array-order-preserved",
+        "digest-input-has-no-trailing-newline",
+        "sha256-lowercase-hex"
+      ],
+      "outcome": "REFUSE",
+      "profile": "oaif-canonical-json/1",
+      "statements": [
+        "OAIF2-003",
+        "OAIF2-050",
+        "OAIF2-068"
+      ],
+      "vector": "OAIF-REF-002"
+    },
+    {
+      "normalization_rules": [
+        "object-keys-sorted-by-code-point",
+        "compact-separators-no-insignificant-whitespace",
+        "utf8-no-ascii-escaping-beyond-json-required",
+        "array-order-preserved",
+        "digest-input-has-no-trailing-newline",
+        "sha256-lowercase-hex"
+      ],
+      "outcome": "REFUSE",
+      "profile": "oaif-canonical-json/1",
+      "statements": [
+        "OAIF2-003",
+        "OAIF2-050",
+        "OAIF2-068"
+      ],
+      "vector": "OAIF-REF-003"
+    },
+    {
+      "normalization_rules": [
+        "object-keys-sorted-by-code-point",
+        "compact-separators-no-insignificant-whitespace",
+        "utf8-no-ascii-escaping-beyond-json-required",
+        "array-order-preserved",
+        "digest-input-has-no-trailing-newline",
+        "sha256-lowercase-hex"
+      ],
+      "outcome": "REFUSE",
+      "profile": "oaif-canonical-json/1",
+      "statements": [
+        "OAIF2-003",
+        "OAIF2-050",
+        "OAIF2-068"
+      ],
+      "vector": "OAIF-REF-004"
+    },
+    {
+      "normalization_rules": [
+        "object-keys-sorted-by-code-point",
+        "compact-separators-no-insignificant-whitespace",
+        "utf8-no-ascii-escaping-beyond-json-required",
+        "array-order-preserved",
+        "digest-input-has-no-trailing-newline",
+        "sha256-lowercase-hex"
+      ],
+      "outcome": "REFUSE",
+      "profile": "oaif-canonical-json/1",
+      "statements": [
+        "OAIF2-003",
+        "OAIF2-050",
+        "OAIF2-068"
+      ],
+      "vector": "OAIF-REF-005"
+    },
+    {
+      "normalization_rules": [
+        "object-keys-sorted-by-code-point",
+        "compact-separators-no-insignificant-whitespace",
+        "utf8-no-ascii-escaping-beyond-json-required",
+        "array-order-preserved",
+        "digest-input-has-no-trailing-newline",
+        "sha256-lowercase-hex"
+      ],
+      "outcome": "REFUSE",
+      "profile": "oaif-canonical-json/1",
+      "statements": [
+        "OAIF2-003",
+        "OAIF2-050",
+        "OAIF2-068"
+      ],
+      "vector": "OAIF-REF-006"
+    },
+    {
+      "normalization_rules": [
+        "object-keys-sorted-by-code-point",
+        "compact-separators-no-insignificant-whitespace",
+        "utf8-no-ascii-escaping-beyond-json-required",
+        "array-order-preserved",
+        "digest-input-has-no-trailing-newline",
+        "sha256-lowercase-hex"
+      ],
+      "outcome": "REFUSE",
+      "profile": "oaif-canonical-json/1",
+      "statements": [
+        "OAIF2-003",
+        "OAIF2-050",
+        "OAIF2-068"
+      ],
+      "vector": "OAIF-REF-007"
+    },
+    {
+      "normalization_rules": [
+        "object-keys-sorted-by-code-point",
+        "compact-separators-no-insignificant-whitespace",
+        "utf8-no-ascii-escaping-beyond-json-required",
+        "array-order-preserved",
+        "digest-input-has-no-trailing-newline",
+        "sha256-lowercase-hex"
+      ],
+      "outcome": "REFUSE",
+      "profile": "oaif-canonical-json/1",
+      "statements": [
+        "OAIF2-003",
+        "OAIF2-050",
+        "OAIF2-068"
+      ],
+      "vector": "OAIF-REF-008"
+    },
+    {
+      "normalization_rules": [
+        "object-keys-sorted-by-code-point",
+        "compact-separators-no-insignificant-whitespace",
+        "utf8-no-ascii-escaping-beyond-json-required",
+        "array-order-preserved",
+        "digest-input-has-no-trailing-newline",
+        "sha256-lowercase-hex"
+      ],
+      "outcome": "REFUSE",
+      "profile": "oaif-canonical-json/1",
+      "statements": [
+        "OAIF2-003",
+        "OAIF2-050",
+        "OAIF2-068"
+      ],
+      "vector": "OAIF-REF-009"
+    },
+    {
+      "normalization_rules": [
+        "object-keys-sorted-by-code-point",
+        "compact-separators-no-insignificant-whitespace",
+        "utf8-no-ascii-escaping-beyond-json-required",
+        "array-order-preserved",
+        "digest-input-has-no-trailing-newline",
+        "sha256-lowercase-hex"
+      ],
+      "outcome": "REFUSE",
+      "profile": "oaif-canonical-json/1",
+      "statements": [
+        "OAIF2-003",
+        "OAIF2-050",
+        "OAIF2-068"
+      ],
+      "vector": "OAIF-REF-010"
+    },
+    {
+      "normalization_rules": [
+        "object-keys-sorted-by-code-point",
+        "compact-separators-no-insignificant-whitespace",
+        "utf8-no-ascii-escaping-beyond-json-required",
+        "array-order-preserved",
+        "digest-input-has-no-trailing-newline",
+        "sha256-lowercase-hex"
+      ],
+      "outcome": "REFUSE",
+      "profile": "oaif-canonical-json/1",
+      "statements": [
+        "OAIF2-003",
+        "OAIF2-050",
+        "OAIF2-068"
+      ],
+      "vector": "OAIF-REF-011"
+    },
+    {
+      "normalization_rules": [
+        "object-keys-sorted-by-code-point",
+        "compact-separators-no-insignificant-whitespace",
+        "utf8-no-ascii-escaping-beyond-json-required",
+        "array-order-preserved",
+        "digest-input-has-no-trailing-newline",
+        "sha256-lowercase-hex"
+      ],
+      "outcome": "REFUSE",
+      "profile": "oaif-canonical-json/1",
+      "statements": [
+        "OAIF2-003",
+        "OAIF2-050",
+        "OAIF2-068"
+      ],
+      "vector": "OAIF-REF-012"
+    },
+    {
+      "normalization_rules": [
+        "object-keys-sorted-by-code-point",
+        "compact-separators-no-insignificant-whitespace",
+        "utf8-no-ascii-escaping-beyond-json-required",
+        "array-order-preserved",
+        "digest-input-has-no-trailing-newline",
+        "sha256-lowercase-hex"
+      ],
+      "outcome": "REFUSE",
+      "profile": "oaif-canonical-json/1",
+      "statements": [
+        "OAIF2-003",
+        "OAIF2-050",
+        "OAIF2-068"
+      ],
+      "vector": "OAIF-REF-013"
+    }
+  ]
+}

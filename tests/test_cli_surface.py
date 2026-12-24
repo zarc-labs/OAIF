@@ -2566,5 +2566,58 @@ class CollectionHarnessRoute(unittest.TestCase):
 
 
 
+class ReadmeAuthority(unittest.TestCase):
+    """One project README states what this revision is; the profile copy points at it.
+
+    The repository carried two project READMEs at its root and under the profile directory, titled
+    identically and declaring different maturity states for the same revision, and GitHub's
+    community-profile API resolves the readme key to the profile copy. That is not inert duplication:
+    a consumer, an auditor or a TCK implementer must get one answer to "what state is this in". These
+    legs hold the single statement and the profile copy's role as a pointer.
+    """
+
+    PROJECT_READMES = ("README.md", ".github/README.md")
+    # The phrases only the divergent copy carried: un-gated quantitative collection claims.
+    INDEPENDENT_CLAIMS = ("traced draft features", "observation/event interactions")
+
+    def status_line(self, text: str) -> str:
+        """The first bold standalone line -- the status line -- of a project README."""
+        for line in text.splitlines():
+            stripped = line.strip()
+            if stripped.startswith("**") and stripped.endswith("**"):
+                return stripped
+        return ""
+
+    def test_project_readmes_declare_one_status_line(self):
+        stated = {name: self.status_line((ROOT / name).read_text(encoding="utf-8"))
+                  for name in self.PROJECT_READMES}
+        for name, line in stated.items():
+            self.assertTrue(line, f"{name} declares no bold project status line")
+        self.assertEqual(len(set(stated.values())), 1,
+                         "the project READMEs state different maturity states for one revision: "
+                         + " vs ".join(f"{k} -> {v}" for k, v in stated.items()))
+        self.assertIn("4.0.0", stated["README.md"],
+                      "the single status line does not name the revision it describes")
+
+    def test_profile_readme_is_a_pointer_to_the_authority(self):
+        text = (ROOT / ".github" / "README.md").read_text(encoding="utf-8")
+        self.assertIn("../README.md", text,
+                      ".github/README.md no longer points at the authoritative root README")
+        for phrase in self.INDEPENDENT_CLAIMS:
+            self.assertNotIn(phrase, text,
+                             ".github/README.md carries the independent quantitative claim "
+                             f"{phrase!r}, which no gate re-derives; the root README is the surface "
+                             "tests/test_spec_claims.py checks")
+
+    def test_the_status_line_rule_reads_the_line_it_names(self):
+        """Anti-vacuity: planting the historical divergence breaks the equality the leg asserts."""
+        authority = self.status_line((ROOT / "README.md").read_text(encoding="utf-8"))
+        drifted = "**OAIF 4.0.0 · Development candidate · Not a normative or qualified release**"
+        self.assertNotEqual(authority, drifted, "the control states the authority's own line back")
+        self.assertEqual(len({authority, self.status_line(f"x\n{drifted}\n")}), 2,
+                         "status_line reads no line the first leg compares, so the leg cannot "
+                         "detect the divergence it exists to refuse")
+
+
 if __name__ == "__main__":
     unittest.main()

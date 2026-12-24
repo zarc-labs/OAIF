@@ -407,5 +407,76 @@ class Dialect4ContractCrosswalkTests(CrosswalkBase):
         self.assertIn("this_field_was_never_declared", problems[0])
 
 
+class AliasTableIsPublished(CrosswalkBase):
+    """The rename table stays reachable from the versioning policy, and stays true of both grammars.
+
+    `docs/versioning.md` is where a consumer looks for how a contract moves between grammars, and it
+    named nothing until this block. The table itself is the crosswalk record's `vocabulary`; these legs
+    refuse a pointer that was dropped, a table whose two ends no longer match the schemas it claims to
+    map, and a "no carrier" claim the dialect has since given a carrier to.
+    """
+
+    OLD_SCHEMA = ROOT / "schemas" / "interface.schema.json"
+    NEW_SCHEMA = DIALECT_DIR / "schema.json"
+    VERSIONING = ROOT / "docs" / "versioning.md"
+    NO_CARRIER = ("access", "outcomes", "profiles", "facets")
+
+    def vocabulary(self):
+        return self.record["vocabulary"]
+
+    def test_versioning_policy_names_the_committed_table(self):
+        prose = self.VERSIONING.read_text(encoding="utf-8")
+        self.assertIn("governance/relocation/dialect4-contract-crosswalk.json", prose,
+                      "docs/versioning.md no longer points a reader at the committed alias table")
+        for token in ("`vocabulary`", "top_keys", "member_keys", "`forms`"):
+            self.assertIn(token, prose, f"docs/versioning.md dropped the {token} reference")
+
+    def test_top_keys_map_the_root_fields_of_both_grammars(self):
+        old = json.loads(self.OLD_SCHEMA.read_text(encoding="utf-8"))
+        new = json.loads(self.NEW_SCHEMA.read_text(encoding="utf-8"))
+        table = self.vocabulary()["top_keys"]
+        self.assertEqual(sorted(old["required"]), ["description", "format", "id", "members", "version"])
+        self.assertEqual(sorted(new["required"]),
+                         ["format", "identity", "interactions", "purpose", "revision", "types"])
+        self.assertTrue(set(old["required"]) <= set(table),
+                        "a required 3.0.0 root field has no alias, so the table is not a migration path")
+        self.assertTrue(set(new["required"]) <= set(table.values()),
+                        "a required 4.0.0 root field is named by no alias")
+        self.assertTrue(set(table) <= set(old["properties"]),
+                        "the table maps a 3.0.0 name the grammar does not declare")
+        self.assertTrue(set(table.values()) <= set(new["properties"]),
+                        "the table maps onto a 4.0.0 name the grammar does not declare")
+        self.assertEqual([k for k, v in table.items() if v == k], ["format", "types"],
+                         "the shared-name rows moved, and the docs say only `format` is shared")
+
+    def test_the_dialect_still_has_no_carrier_for_the_three_dropped_concepts(self):
+        named = {key for alt in alternatives_of(self.NEW_SCHEMA, "interactions")
+                 for key in alt.get("properties", {})}
+        named |= {key for alt in alternatives_of(self.NEW_SCHEMA, "types")
+                  for key in alt.get("properties", {})}
+        self.assertEqual(sorted(self.NO_CARRIER), sorted(n for n in self.NO_CARRIER if n not in named),
+                         f"docs/versioning.md says the 4.0.0 dialect carries none of "
+                         f"{self.NO_CARRIER}; the dialect now declares "
+                         f"{sorted(set(self.NO_CARRIER) & named)}")
+        self.assertIn("interaction", {key for alt in alternatives_of(self.NEW_SCHEMA, "interactions")
+                                      for key in alt.get("properties", {})},
+                      "the member discriminator renamed in member_keys is no longer what the dialect "
+                      "declares, so the rename table has to move with it")
+
+    def test_the_alias_legs_notice_a_repainted_table(self):
+        """Anti-vacuity: an alias pointing at a name the 4.0.0 grammar lacks is refused."""
+        table = dict(self.vocabulary()["top_keys"])
+        table["members"] = "capabilities"
+        new = json.loads(self.NEW_SCHEMA.read_text(encoding="utf-8"))
+        self.assertNotIn("capabilities", new["properties"], "the control invented a real field")
+        self.assertFalse(set(table.values()) <= set(new["properties"]),
+                         "the root-field leg cannot notice an alias the dialect does not declare")
+
+
+def alternatives_of(schema, container):
+    node = json.loads(schema.read_text(encoding="utf-8"))["properties"][container]
+    return node["additionalProperties"]["oneOf"]
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

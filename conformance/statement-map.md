@@ -10,7 +10,7 @@ marked candidate; nothing here admits an obligation, maps a standard, or records
 | --- | --- | --- | --- |
 | Normative statements | `specification/core.md:110` (§7 register, bullets from `specification/core.md:114` to `:219`) | **106** `OAIF2-NNN` | `specification/requirements.md` rows, which cite test methods by name |
 | Specification-suite cases | `tests/*.py` | **1,106** methods (1,061 as re-measured on 2026-12-24, 949 before owner decision F-6 folded the collection's suites in), `^\s*(?:async\s+)?def\s+(test_\w+)` over the 81 `tests/test_*.py` modules -- the same pattern also matches 7 names in tests/evidence_class_samples.py, which the runner never collects -- so the census is of collected methods | 106 statements, via `tests/test_traceability.py:184` |
-| Kit activities | `governance/missions/oaif-3.0.0-global-sdv-mission.md` §18, read by `oaif/tck.py:213` | **20** `TCK-*` cases over 48 fixture files | mission bullets **only** |
+| Kit activities | `governance/missions/oaif-3.0.0-global-sdv-mission.md` §18, read by `oaif/tck.py:213` | **20** `TCK-*` cases over 48 fixture files | mission bullets **only** in `tck/`; `conformance/tck-statement-map.json` names 34 statements across the 20 activities, declared rather than measured |
 | Canonicalisation vectors | `conformance/manifest.json:1` | **35** `OAIF-CAN-NNN` | `tests/test_conformance_vectors.py`, not to any statement |
 | §12 verification areas | the owner's directive | 14 | nothing in-tree |
 
@@ -18,9 +18,24 @@ Three measured disconnects make this a gap rather than a relabelling exercise:
 
 1. `grep -rlE "OAIF2-[0-9]{3}" tck/ | wc -l` → **0**. No kit case names a normative statement, and a kit
    case *cannot*: `oaif/tck.py:97` fixes the case record to a closed 13-field set with no field for an
-   identifier, and `oaif/tck.py` refuses an unknown field.
+   identifier, and `oaif/tck.py` refuses an unknown field. Measured again 2026-12-25, still 0, and the
+   relation is now written beside the kit rather than inside a record the kit refuses to extend:
+   `conformance/tck-statement-map.json` names, per activity, the statement rows that state what that
+   activity exercises -- 20 activities reaching 34 of the 106 statements and leaving 72 with no kit
+   activity named. `tests/test_tck.py` re-derives the activity and case census from the kit's own bytes,
+   refuses a citation to an identifier no requirement row defines, refuses a basis the cited row does not
+   carry, and refuses the map when it stops matching the 20 `verification_activity` rows the register
+   carries. Naming a statement is coverage of text only: the kit's ladder records no run, so every one
+   of those 20 rows stays `qualification_status: NOT_RUN`.
 2. `grep -rn "OAIF-CAN" specification/requirements.md | wc -l` → **0**. No statement cites a vector; no
-   case file under tck/cases/ names a vector either.
+   case file under tck/cases/ names a vector either. Measured again 2026-12-25: that direction is
+   unchanged, and the other one is now written down -- `conformance/vector-statement-map.json` names, for
+   each of the 35 vectors, the statements whose rules that vector's own `normalization_rules` field
+   declares. It reaches 3 of the 106 statements (`OAIF2-003`, `OAIF2-050`, `OAIF2-068`) and leaves 103
+   naming no vector, which is the coverage figure `conformance/README.md` now states instead of a
+   sentence. The relation is derived from vector text against statement text by
+   `tests/test_conformance_vectors.py`; it is a declared trace, not an executed verdict, and it admits
+   nothing.
 3. The 14 §12 area labels are **SECONDARY_ONLY**: searching the 14 labels as written across
    specification/, governance/, conformance/, research/ and tck/ yields hits for only 2 of them
    (`value representation`, `version compatibility`). Reproduce with
