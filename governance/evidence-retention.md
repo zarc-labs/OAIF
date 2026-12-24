@@ -249,11 +249,11 @@ Moved a seventh time on 2026-12-23 by the re-pin over the extension-generator wa
 cells above read `last_settled_verdict_run` 51252273527, `last_settled_verdict_tests` 1011 and the revision
 `5a19804c0a21ad330c5efc946483e2e3e772bb08`, the green `pre-main` verdict the record-truth wave settled. The
 citation now names run 51259521928 at `03ff38262cffa96ef96c16754d59ea0b8f62a4d3`, dispatched by the push that
-carried the RC-086 and RC-087 repairs to `build_records.py` and the four gates in `tests/test_extension_generator.py`
+carried the RC-086 and RC-087 repairs to `build_records.py` and the four gates in `@identity tests/test_extension_generator.py`
 that keep them repaired. Its one job reports `Ran 1017 tests in 242.504s` then `OK`, and its retained log contains
 no `FAIL: ` line, no `ERROR: ` line, no `FAILED (` line and no `##[error]` line, read on 2026-12-23. The count moved
 1011 to 1017 in two steps, each attributed: `tests/test_temp_hygiene.py` adds two methods and
-`tests/test_extension_generator.py` adds four, and the census this tree publishes -- the derivation in
+`@identity tests/test_extension_generator.py` adds four, and the census this tree publishes -- the derivation in
 `tests/test_spec_claims.py` over the tests package's modules, which is 1,017 methods across 77 modules -- agrees with
 the number the cited run's log prints, so
 the citation covers every method the frozen tree defines. Between the two green settlements, run 51255544957 at
@@ -297,7 +297,7 @@ reports `Ran 1048 tests in 179.999s` then `OK` on CPython 3.12.16 on `ubuntu-24.
 no `ERROR: ` line, no `FAILED (` line and no `##[error]` line, each pattern counted separately with `Ran 1048 tests
 in` as the same-block positive control, and all 24 steps of that job are recorded `success` rather than skipped. The
 count moved 1017 to 1048 through four modules and nothing else, measured as a per-module `def test_` census over the
-two revisions: `tests/test_contract_crosswalk.py` 12, `tests/test_review_census.py` 11, `tests/test_normative_status.py`
+two revisions: `@identity tests/test_contract_crosswalk.py` 12, `@identity tests/test_review_census.py` 11, `tests/test_normative_status.py`
 4 and 4 more in `tests/test_artifact_classes.py`, the first three being modules `b3ee4be` did not carry; 12 + 11 + 4 +
 4 = 31, and the same census gives 1,048 methods across 80 modules at `0f60223` against 1,017 across 77 at `b3ee4be`, so
 the log's figure and the derived figure are again one number rather than two that agree. The wave also settled one red,
@@ -327,7 +327,7 @@ than an interruption; its rerun settled `success` and stands as the same tree's 
 the commits after `3ad0258` re-pin the census, this table and the manifest itself, and no hosted verdict had executed
 at the revision this record pins when the citation was taken.
 
-Moved an eleventh time on 2026-12-23 by the re-pin this CI-repair fold lands. Until that re-pin the three cells above read `last_settled_verdict_run` 51324842402 and the revision `3ad02586d0d127b2b7e91409037bda42ce0dcc2e`, which had been true of the freeze record since the promotion of the settled tip to all three refs. The cells now travel with the citation in this same commit, because `tests/test_evidence_retention.py` compares them against the record and the wave that first moved one without the other was refused by exactly that comparison. The citation names run 51399055929, dispatched by the push that landed `c2bd654a87ec7819e726f3ec07298935c7eec62a` on `main`, whose job `158813281128` reports `Ran 1048 tests in 216.404s` then `OK` over the 2,732,091-byte log with every failure pattern counted separately against a same-block positive control -- `governance/verification.md` carries that settlement, its four earlier siblings and the two red verdicts at `d24d555` as its own rows, which is where the measurement lives rather than here. It is the last settled green consolidated verdict in the lineage this fold freezes: the two runs at `521eff8` and the two at `d24d555` all concluded `failure`, so no later settlement could be cited without the gate that requires a green row refusing the record. The test count moves with the citation only in the sense that it does not: 1048 methods settled at `c2bd654` against 1056 in the tree the citation is taken over, and `verdict_at_source_revision` stays `false` with `verdict_revision_relation` `STRICT_ANCESTOR_OF_FROZEN_REVISION` because the commits between them are records the manifest digests and the manifest cannot digest its own later bytes. Nothing about the older cited runs is re-measured here, and each older value above is kept as a dated paragraph rather than rewritten.
+Moved an eleventh time on 2026-12-23 by the re-pin this CI-repair fold lands. Until that re-pin the three cells above read `last_settled_verdict_run` 51324842402 and the revision `3ad02586d0d127b2b7e91409037bda42ce0dcc2e`, which had been true of the freeze record since the promotion of the settled tip to all three refs. The cells now travel with the citation in this same commit, because `@identity tests/test_evidence_retention.py` compares them against the record and the wave that first moved one without the other was refused by exactly that comparison. The citation names run 51399055929, dispatched by the push that landed `c2bd654a87ec7819e726f3ec07298935c7eec62a` on `main`, whose job `158813281128` reports `Ran 1048 tests in 216.404s` then `OK` over the 2,732,091-byte log with every failure pattern counted separately against a same-block positive control -- `governance/verification.md` carries that settlement, its four earlier siblings and the two red verdicts at `d24d555` as its own rows, which is where the measurement lives rather than here. It is the last settled green consolidated verdict in the lineage this fold freezes: the two runs at `521eff8` and the two at `d24d555` all concluded `failure`, so no later settlement could be cited without the gate that requires a green row refusing the record. The test count moves with the citation only in the sense that it does not: 1048 methods settled at `c2bd654` against 1056 in the tree the citation is taken over, and `verdict_at_source_revision` stays `false` with `verdict_revision_relation` `STRICT_ANCESTOR_OF_FROZEN_REVISION` because the commits between them are records the manifest digests and the manifest cannot digest its own later bytes. Nothing about the older cited runs is re-measured here, and each older value above is kept as a dated paragraph rather than rewritten.
 
 ```sh
 python -c "import re,pathlib;print(sum(len(re.findall(r'^\s*def\s+(test_[A-Za-z0-9_]+)\s*\(',p.read_text(encoding='utf-8'),re.M)) for p in sorted(pathlib.Path('tests').glob('test_*.py'))))"        # 1048 at this tip
@@ -343,7 +343,7 @@ gh api --allow-escape-sequences -H "Accept: application/vnd.github.raw" repos/za
 Two earlier freeze records are no longer in the tree, and nothing outside this section records them as
 anything but gone, so they are recorded here with their reachability measured rather than asserted. Both
 are cited below in git-object form (`<revision>:<path>`) rather than as working-tree paths, because the gate
-in `tests/test_evidence_retention.py` fails this record on any backticked path whose first segment is a top-level
+in `@identity tests/test_evidence_retention.py` fails this record on any backticked path whose first segment is a top-level
 directory when the checkout does not carry that file — the object name is the form this tree can actually show,
 and the bare path is the form that would read as live. `f6dee63^:governance/baseline-3.0.0.json` was deleted by
 `f6dee63944085fa2b4e261f27b99fb52399aaa04` ("governance:
@@ -415,11 +415,11 @@ the source-controlled records, which are the durable half.
 
 - This campaign never executed `.github/workflows/verify.yml` on a hosted runner. The archive and
   publish steps are verified locally by YAML parse plus structural assertion only
-  (`tests/test_evidence_retention.py`); nothing here is a hosted observation, and the step has never
+  (`@identity tests/test_evidence_retention.py`); nothing here is a hosted observation, and the step has never
   run on a runner to this campaign's knowledge.
 - A digest binds bytes, not identity (`specification/assurance.md`): the SHA-256 rows in
   `evidence-manifest.json` and in the freeze record authenticate what was written, never that a
   verdict was correct, reviewed or approved.
 - No retention obligation of `specification/assurance.md` is discharged by this file: the
-  qualification-record retention rules live in `tests/test_assurance_retention.py` and
+  qualification-record retention rules live in `@identity tests/test_assurance_retention.py` and
   `oaif/qualification.py`, and this record is about CI evidence, not about any evidence intake.

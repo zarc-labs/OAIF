@@ -276,7 +276,7 @@ an agent can clear a gate and the board has no members; `impact` normative: stat
 ### CR-2026-12-005 — defect: an informative record contradicts the tree
 
 `class` defect; `opened` 2026-12-22; `actor` DELEGATED_AGENT; `affected_paths`
-`tests/test_evidence_classes.py`; `trigger` the comment at `tests/test_evidence_classes.py:167` states
+`@identity tests/test_evidence_classes.py`; `trigger` the comment at `tests/test_evidence_classes.py:167` states
 that `specification/semantics.md` section 11 cites a `tests/test_capability_matrix.py` "which the tree
 does not contain" and that "the matrix shape is asserted nowhere"; the file exists and holds 22 test
 methods (`grep -c "def test_" tests/test_capability_matrix.py` → `22`), and `specification/semantics.md:207`
@@ -317,7 +317,7 @@ collection/dialect4/check_contracts.py — in `specification/core.md`, the CLI h
 docs/versioning.md, which is a sentence and moves nothing. This wave took neither silently: the
 `governance/compatibility.json` amendment of 2026-12-23 records the measured split and names this row.
 `disposition` OPEN — owner decision, because (a) changes what the candidate ships and (b) changes what the
-candidate claims; `blocks_release` true under §6's first clause (`specification/` and the package are both
+candidate claims; `blocks_release` true under §6's first clause (specification/ and the package are both
 on the release surface, and the candidate's normative grammar is unvalidatable by its own CLI);
 `approver`/`approval_date` `NOT_RECORDED`.
 

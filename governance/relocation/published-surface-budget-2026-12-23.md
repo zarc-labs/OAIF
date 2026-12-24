@@ -11,8 +11,8 @@ Three separate bounds govern the candidate status surface, and only the first tw
 
 | Bound | Value | Where it is asserted |
 | --- | --- | --- |
-| Publisher refusal, files | 512 | `oaif/status.py:109` and `:252`, re-checked at `:422` |
-| Publisher refusal, bytes | 8,388,608 | `oaif/status.py:108` and `:254`, re-checked at `:424` |
+| Publisher refusal, files | 512 | `oaif/status.py:109` and `:326`, re-checked at `:517` (were `:252` and `:422`; the identity rule filed under owner decision F-11 on 2026-12-24 grew the module by 95 lines, so only the positions of these two checks moved, never their bounds or their form) |
+| Publisher refusal, bytes | 8,388,608 | `oaif/status.py:108` and `:328`, re-checked at `:519` (were `:254` and `:424`) |
 | Early-warning ceiling, files | 409 (four fifths) | `tests/test_status.py:440`, owner decision F-10 of 2026-12-22 |
 | Early-warning ceiling, bytes | 6,710,886 (four fifths) | `tests/test_status.py:455`, owner decision F-10 of 2026-12-22 |
 | Record self-limit, tree nodes | 50,000 | `oaif/contract.py:40`, enforced by `check_tree` through `canonical` on the record itself |
@@ -42,6 +42,8 @@ directory citation to a file one. This file records the pass that applied it.
 | `3150fd0` plus the crosswalk pair re-pointed at the container whose add history the probes describe, measured at this state before the row's own bytes and with the census and manifest re-pins still pending | 437 | 8,152,749 | **over by 1,441,863 B and 28 files**; still 75 files and 235,859 B inside the publisher's caps, so the build succeeds | `tests/test_status.py:440` and `:455` still fail, unchanged in kind: the surface sits past four fifths of each cap while the caps hold. The file count is the row above's because no citation was added or removed -- the two probes changed the answer they publish, not the paths they name, and the container spelling they now carry is already published by this record without backticks, so it costs nothing beyond the command strings and the note. Nothing was de-spanned, de-cited or relaxed to hold the figure down; the ceiling remains the owner decision requested in governance/relocation/owner-decision-request-F-11-surface-budget.md |
 
 | `58c3cfc` (the CI-repair fold: readers widened to both relocated roots, the crosswalk re-anchored on its new root, the five uncited controls named, the register re-derived), measured at this commit before the census and manifest re-pins that must follow it | 437 | 8,140,017 | **over by 1,429,131 B and 28 files**; still 75 files and 248,591 B inside the publisher's caps, so the build succeeds | `tests/test_status.py:440` and `:455` still fail, unchanged in kind: the surface sits past four fifths of each cap while the caps themselves hold. The file count did not move; the bytes did, and the movement is measured rather than estimated. The 15 paths this fold changed are +1,034 B of blob bytes between them -- the largest single spend is the 753 B `specification/requirements.md` took to cite the five test functions, then 501 B of dated correction in the quarantine record -- while the crosswalk pair gave 1,029 B back by dropping the `collection-4.0.0/` spelling. Closure therefore rose 7,697,168 -> 7,698,198 B, and the 7 generated entries rose 441,061 -> 441,819 B because the re-derived register (809,658 -> 809,989 B) is what those views render. Total 8,138,229 -> 8,140,017 B. No citation was removed, no span flattened and no assertion relaxed to hold the figure down; the ceiling remains an owner decision under F-11, filed in governance/relocation/owner-decision-request-F-11-surface-budget.md
+
+| `e2cf075` plus the F-11 identity rule of 2026-12-24 (the rule in `oaif/status.py`, its five tests, and eight test-module citations in this wave's acceptance matrix converted to identity references), measured at this state with the two dated entries written beside this row and before this row's own wording | 437 | 8,191,219 | **over by 1,480,333 B and 28 files**; 75 files and 197,389 B inside the publisher's caps, so the build succeeds. Closure 430 files / 7,749,399 B over 1,478 published rows with **zero** unpublished rows, plus 8 identity rows pinning the digests of the converted modules. **The rule bought zero bytes and zero files**: the eight modules are served anyway by one trailing-slash citation of the test directory at matrix line 318, which serves 92 files / 2,082,499 B, and a file-level identity marker cannot un-serve what a directory span serves. The whole +21,359 B over `e2cf075`'s measured 8,169,860 B is the growth of three paths already on the surface -- `oaif/status.py` +5,923 B, `@identity tests/test_status.py` +13,091 B, the matrix +2,345 B -- which is the self-reference class this file records rather than hides. **The de-span the ceiling's own message asks for was measured and refused:** flattening that one directory span gives 387 files / 7,261,060 B, inside the file ceiling by 22 files and still **over the byte ceiling by 550,174 B**, so it would take 50 files of test source off the surface and leave the byte limb failing regardless. No cap, ceiling or assertion moved, and the file count never changed |
 
 Reproduce the record figures from a checkout of the named revision with:
 
@@ -134,7 +136,11 @@ that is not itself the evidence a published claim rests on.
 ## What this record does not claim
 
 - No cap, ceiling or closure rule was changed, and no assertion was relaxed: `oaif/status.py:108-109`
-  and `tests/test_status.py:440-458` read as owner decision F-10 left them.
+  and `tests/test_status.py:440-458` read as owner decision F-10 left them. **Re-verified 2026-12-24** after
+  the F-11 identity rule landed: the caps are still on those two lines, and every test added by that rule was
+  inserted below line 539 precisely so that `:440`, `:449-457`, `:455` and `:527-533` kept naming the code
+  their citations name them at. Only the two enforcement sites in the table above moved, and they are
+  re-pointed there rather than re-pinned silently.
 - Nothing was deleted from the repository. All 15 research notes and both crosswalk forms remain
   tracked; the pass changed which of them the *site* serves.
 - The pass is not free of couplings. A directory span in normative prose is both a publication decision

@@ -349,7 +349,7 @@ landed on. Reproduce with
 
 The `−1 / +1` pair is G-1 and nothing else: `schemas/interface.schema.json` moved from `normative` to
 `compatibility`, and `collection/dialect4/schema.json` remains the register's only `normative`
-schema outside `schemas/`. So the 29 normative rows are 11 in `specification/`, 15 in `schemas/`
+schema outside `schemas/`. So the 29 normative rows are 11 in specification/, 15 in schemas/
 (`schemas/profiles.json` plus 14 `*.schema.json` — `interface.schema.json` is the row that left this
 population, and `schemas/README.md` remains `informative`), `LICENSE`, `NOTICE`, and the dialect 4
 schema. `git ls-files | wc -l` returns **649** at this revision with **0** rows naming an untracked path

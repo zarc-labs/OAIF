@@ -51,7 +51,7 @@ Three independent hash layers exist and the rebuild must keep all three rather t
    parent `2f2a57f` names, and those last 34 rows are exactly the 34 paths `2f2a57f` adds over it. This is the
    shape `REVIEW-2026-12-22.md` describes when it records reading 449 parent blobs and separately obtaining the
    SHA of 34 added branch files. The generator imposes one order instead (every row sorted by the UTF-8 bytes of
-   the path), so a reader can diff two revisions' censuses positionally. `tests/test_review_census.py`
+   the path), so a reader can diff two revisions' censuses positionally. `@identity tests/test_review_census.py`
    gates a published census against HEAD's tree in both directions and against HEAD's blobs; like the freeze
    manifest it excludes its own path, since a file cannot carry its own SHA-1, so the record measures the commit
    that lands the generator and is published in the commit after it. This says which mechanical scan ran over each

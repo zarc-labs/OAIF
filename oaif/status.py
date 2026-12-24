@@ -33,11 +33,11 @@ declared identity scheme:
   so the candidate specification is not served with dead references. Citations are
   read in both forms the documents use: a relative Markdown link, resolved against
   the citing document, and an inline code path, resolved against the repository
-  root. A Markdown link to a missing path or a path outside the repository is
-  listed under ``document_citations`` instead of being dropped silently; a citation
-  to a directory is served file by file at every depth, considering only paths the
-  repository tracks, and any tracked member that could not be published is recorded
-  rather than hidden;
+  root; a missing link or an escaping path is listed under ``document_citations``
+  rather than dropped, and a cited directory is served file by file at every depth
+  over tracked paths only. One form is narrower by authorship than by location: a
+  governance record may mark a test source as an identity reference, which pins its
+  digest at the built revision and serves no bytes for it -- see ``IDENTITY_MEANING``;
 * ``index.html`` is generated from that same derived state so the site has a landing
   page, and it is listed in the record like any other published artifact.
 * under ``views/`` one generated page per audience is rendered from that same state:
@@ -85,11 +85,11 @@ from . import GRAMMAR_MAJOR, __version__
 from .baseline import tracked_paths
 from .catalog import ALL_PROFILES, PROFILE_GROUPS, summary as catalog_summary
 from .contract import (InvalidContract, MAX_BYTES, canonical, fail)
-from .status_io import (GATES_FILE, OBLIGATION_ROW_PREFIX, SCHEMA_DIR, SPEC_DIR, STATUS_FILE,
-                        binding_catalog, citation_state, committed_file_names, committed_schema,
-                        conformance_corpus, directory_members, gate_record, is_publishable_file,
-                        normative_clauses, obligation_rows, provenance_files, read_published,
-                        toolchain_identity, verify_site, write_site)
+from .status_io import (GATES_FILE, GOVERNANCE_DIR, OBLIGATION_ROW_PREFIX, SCHEMA_DIR, SPEC_DIR,
+                        STATUS_FILE, binding_catalog, citation_state, committed_file_names,
+                        committed_schema, conformance_corpus, directory_members, gate_record,
+                        is_publishable_file, normative_clauses, obligation_rows, provenance_files,
+                        read_published, toolchain_identity, verify_site, write_site)
 from .status_render import (INDEX_FILE, ROLE_VIEWS, VIEWS_DIR, VIEW_LINK_RX, VIEW_NAV, landing_page,
                             role_views)
 
@@ -115,6 +115,76 @@ LINK_RX = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
 # and a shape that names no committed file is treated as prose rather than a dead link.
 CODE_RX = re.compile(r"`([^`\n]+)`")
 PATHISH_RX = re.compile(r"\A[A-Za-z0-9][A-Za-z0-9._/-]*\Z")
+
+# An identity reference is the one citation form whose *authoring* changes what it is worth, and it
+# exists because a governance record repeatedly names the test source a claim was measured against
+# without needing that source served. Owner decision F-11 of 2026-12-24 chose this shape over raising
+# `MAX_SITE_FILES`/`MAX_SITE_BYTES` or relaxing the F-10 early-warning ceiling, so no bound, no
+# margin and no assertion moved: the record gains a row and the surface loses bytes.
+#
+# The marker is a reserved word inside the code span, `@identity <path>`, and it is deliberately not
+# path-shaped: `PATHISH_RX` cannot match it, so an unmarked scan neither publishes it nor reads it as
+# a citation, and adding the marker to a span is the whole of the author's act. Everything about the
+# form is a refusal rather than a fallback -- a marked span outside `governance/`, a path outside
+# `tests/`, a directory, an absent path, a symlink and a malformed marker all fail the build -- so
+# the marker cannot narrow a citation the site is required to serve and cannot smuggle a directory
+# span past the closure. Markdown links are never identity references: a link is navigation, and the
+# standard the record states is that a published claim's governance files are served beside it.
+IDENTITY_RX = re.compile(r"\A@identity[ \t]+([^ \t`]+)[ \t]*\Z")
+TEST_SOURCE_DIR = "tests"
+IDENTITY_MEANING = (
+    "A governance record marked `@identity <tests path>` states that its claim was measured against "
+    "that test source; the row pins the source by SHA-256 of its committed bytes at the revision this "
+    "record names, and the surface serves no bytes for it. Confirm a row with "
+    "`git show <commit>:<path> | sha256sum`. An identity reference attests nothing: it does not say "
+    "the named test passed, ran, covers the claim or qualifies anything, and it records no reviewer, "
+    "date or decision. Ordinary path spans, Markdown links and every directory citation still publish "
+    "as before, and a marked span naming anything other than a plain test source file in a governance "
+    "record refuses the build."
+)
+
+
+def identity_citations(raw: bytes) -> list[str]:
+    """Paths an inline code span marks as identity references, resolved against the root.
+
+    The same span scan the ordinary citation rule uses, filtered to the reserved marker, so one
+    grammar decides what a code span says. Each token is normalised here so `identity_refusal` judges
+    the path the author meant rather than the spelling they typed; nothing is read from the tree.
+    """
+    found: list[str] = []
+    for token in CODE_RX.findall(raw.decode("utf-8", errors="replace")):
+        match = IDENTITY_RX.match(token.strip())
+        if match is None:
+            continue
+        rel = normpath(match.group(1).strip())
+        if rel not in found:
+            found.append(rel)
+    return found
+
+
+def identity_refusal(doc_rel: str, rel: str) -> str | None:
+    """Why an identity-marked citation must be refused, or ``None`` when it is a lawful identity row.
+
+    The bounds are checked in the order that costs nothing: the citing document's class and the
+    marked path's shape, then what the reading layer says the path *is*. A directory is refused by
+    both the shape test and the state test, because the rule that lets a governance record name a
+    test source without serving it must never become a way to withdraw a served tree.
+    """
+    if not doc_rel.startswith(GOVERNANCE_DIR + "/"):
+        return "NOT_A_GOVERNANCE_RECORD"
+    parts = rel.split("/")
+    if parts[0] != TEST_SOURCE_DIR or len(parts) < 2:
+        return "NOT_A_TEST_SOURCE"
+    if any(part in ("", ".", "..") for part in parts):
+        return "OUTSIDE_REPOSITORY"
+    state = citation_state(rel)
+    if state == "directory":
+        return "TARGET_IS_A_DIRECTORY"
+    if state != "file":
+        return "TARGET_NOT_IN_REPOSITORY"
+    if not is_publishable_file(rel):
+        return "TARGET_NOT_A_PLAIN_FILE"
+    return None
 
 NOT_ASSERTED = (
     "approval", "acceptance", "certification", "conformance", "independent review",
@@ -228,7 +298,7 @@ def inline_code_citations(raw: bytes) -> list[str]:
     return found
 
 
-def surface(candidate_version: str) -> tuple[list[dict[str, Any]], dict[str, bytes], dict[str, str], dict[str, list[dict[str, str]]]]:
+def surface(candidate_version: str) -> tuple[list[dict[str, Any]], dict[str, bytes], dict[str, str], dict[str, Any]]:
     """Derive the publishable manifest, its exact bytes and the declared identities.
 
     Only committed repository files enter here, and every one of them is read through
@@ -239,7 +309,11 @@ def surface(candidate_version: str) -> tuple[list[dict[str, Any]], dict[str, byt
     entries: dict[str, dict[str, Any]] = {}
     blobs: dict[str, bytes] = {}
     identities: dict[str, str] = {}
-    citations: dict[str, list[dict[str, str]]] = {"published": [], "not_published": []}
+    citations: dict[str, Any] = {"published": [], "not_published": [], "identity": [],
+                                 "identity_meaning": IDENTITY_MEANING}
+    # First-seen (document, path) pairs of the marked spans, digested after the closure settles so an
+    # identity row states the digest of the bytes the surface ends up serving, when it serves any.
+    marked: list[tuple[str, str]] = []
     total = 0
 
     def publish(site_rel: str, source_rel: str, raw: bytes, artifact_id: str | None = None) -> bool:
@@ -288,6 +362,17 @@ def surface(candidate_version: str) -> tuple[list[dict[str, Any]], dict[str, byt
         if scanned > MAX_SITE_FILES:
             fail("status", "document citation closure did not settle")
         text = blobs[doc_rel]
+        # An identity-marked span is read before anything else, and every unlawful use of it is a
+        # refusal. Nothing here publishes the marked path: the row is digested once the closure
+        # settles, so the digest it states is the digest the surface serves when it serves the file.
+        for rel in identity_citations(text):
+            refusal = identity_refusal(doc_rel, rel)
+            if refusal is not None:
+                fail("status", f"{doc_rel}: identity citation of {rel!r} is refused ({refusal}); "
+                               f"only a plain file under {TEST_SOURCE_DIR}/ cited by a record under "
+                               f"{GOVERNANCE_DIR}/ is an identity reference, and a directory never is")
+            if (doc_rel, rel) not in marked:
+                marked.append((doc_rel, rel))
         # Markdown links are document-relative and a dead one is a gap. Inline code spans name
         # repository paths from the root and a shape that matches no file is prose, not a gap.
         targets = [(rel, True) for rel in document_citations(text, doc_rel)]
@@ -341,6 +426,16 @@ def surface(candidate_version: str) -> tuple[list[dict[str, Any]], dict[str, byt
             seen_pairs.add((doc_rel, rel))
             citations["published"].append({"cited_from": doc_rel, "citation": rel,
                                            "sha256": entries[rel]["sha256"]})
+    for doc_rel, rel in marked:
+        entry = entries.get(rel)
+        raw = blobs[rel] if rel in blobs else read_published(rel)
+        digest = hashlib.sha256(raw).hexdigest()
+        if entry is not None and entry["sha256"] != digest:
+            # The surface and the identity row would pin one path to two digests. Both come from the
+            # same committed bytes, so a mismatch is the tree moving mid-build, not a spelling.
+            fail("status", f"{rel}: its identity digest is not the digest the surface serves")
+        citations["identity"].append({"cited_from": doc_rel, "citation": rel, "sha256": digest,
+                                      "served_by": "surface" if entry else "repository"})
     return [entries[path] for path in sorted(entries)], blobs, identities, citations
 
 

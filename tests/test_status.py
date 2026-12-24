@@ -537,6 +537,221 @@ class StatusRecordChecks(unittest.TestCase):
         self.assertEqual(sorted({c["citation"] for c in rows}), members)
         self.assertTrue(any(c["cited_from"] == "bindings/README.md" for c in rows))
 
+    MATRIX_DOC = "governance/relocation/release-acceptance-matrix-4.0.0.md"
+
+    def derive_with_span(self, span):
+        """Re-derive the citation closure over one governance document carrying an extra code span.
+
+        Two names are replaced, both for a stated reason, and neither is the rule under test. The
+        document's committed bytes are returned with the caller's span appended, so no file in the
+        tree is edited to obtain a case. The test directory's wildcard is answered with no members,
+        because the acceptance matrix cites ``tests/`` as a directory and that span would serve every
+        module in it regardless of what any single span does -- with it silenced, the only thing that
+        decides whether one module is published is the span this helper appends.
+        """
+        doc = self.MATRIX_DOC
+        real = status_io.read_published
+
+        def read_published(rel):
+            return real(rel) + span if rel == doc else real(rel)
+
+        def directory_members(rel):
+            return ([], []) if rel == "tests" else status_io.directory_members(rel)
+
+        with mock.patch.object(status, "read_published", side_effect=read_published), \
+                mock.patch.object(status, "directory_members", side_effect=directory_members):
+            files, _blobs, _ids, citations = status.surface(self.record["candidate_version"])
+        return {item["path"] for item in files}, citations, sum(item["bytes"] for item in files)
+
+    def test_ps_identity_reference_publishes_no_test_source(self):
+        """A marked test citation pins a digest and adds no bytes; the same span unmarked publishes.
+
+        Owner decision F-11 of 2026-12-24 answered the surface-budget pressure with a citation rule
+        rather than a raised ceiling: ``@identity <path>`` names the test source a governance claim was
+        measured against, records its digest at the revision the record builds, and serves none of its
+        bytes. Both builds below differ from one another by the marker and nothing else, so the pair
+        measures the marker -- not a mock -- as the thing that withheld the module.
+        """
+        rel = "tests/test_layer_contract.py"
+        raw = (ROOT / rel).read_bytes()
+        committed_rows = [r for r in self.record["document_citations"]["identity"]
+                          if r["citation"] == rel]
+        self.assertEqual(len(committed_rows), 1,
+                         "this wave's conversion stopped marking the module the differential measures")
+        paths_plain, citations_plain, bytes_plain = self.derive_with_span(f"\n`{rel}`\n".encode("utf-8"))
+        paths_marked, citations_marked, bytes_marked = self.derive_with_span(
+            f"\n`@identity {rel}`\n".encode("utf-8"))
+        self.assertIn(rel, paths_plain, "an ordinary code span stopped publishing the file it cites")
+        self.assertNotIn(rel, paths_marked, "an identity reference served the bytes it withholds")
+        self.assertNotIn(rel, {r["citation"] for r in citations_marked["published"]},
+                         "an identity reference was also recorded as a published citation")
+        self.assertEqual(bytes_marked, bytes_plain - len(raw) + len("@identity "),
+                         "the marker did not withhold exactly the one module it names")
+        plain_rows = [r for r in citations_plain["identity"] if r["citation"] == rel]
+        marked_rows = [r for r in citations_marked["identity"] if r["citation"] == rel]
+        self.assertEqual([{k: v for k, v in r.items() if k != "served_by"} for r in plain_rows],
+                         [{k: v for k, v in r.items() if k != "served_by"} for r in committed_rows],
+                         "an ordinary span changed the identity row's citation, digest or document")
+        # `derive_with_span` silences the test-directory wildcard, so this pair is the marker measured
+        # against nothing else: unmarked the module lands on the surface, marked it does not. The
+        # committed row reads `repository` because no other span names this module either.
+        self.assertEqual([r["served_by"] for r in plain_rows], ["surface"],
+                         "an ordinary span stopped serving the module it cites")
+        self.assertEqual([r["served_by"] for r in committed_rows], ["repository"],
+                         "the committed identity row still has the module on the surface, so the "
+                         "differential measures nothing")
+        self.assertEqual(len(marked_rows), 1, "the marked span did not deduplicate to one row")
+        self.assertEqual(marked_rows[0]["cited_from"], self.MATRIX_DOC)
+        self.assertEqual(marked_rows[0]["sha256"], hashlib.sha256(raw).hexdigest())
+        self.assertEqual(marked_rows[0]["served_by"], "repository",
+                         "a withheld test source was reported as served by the surface")
+        self.assertTrue(citations_marked["identity_meaning"],
+                        "the record carries identity rows without stating what they attest")
+        for phrase in ("sha256sum", "attests nothing", "refuses the build"):
+            self.assertIn(phrase, citations_marked["identity_meaning"],
+                          "the record states identity rows without saying how to confirm one, "
+                          "what they do not attest, or where the form is refused")
+
+    def test_ps_identity_reference_refuses_every_wider_use(self):
+        """The rule is a boundary, so every use beyond the one it names is a refusal, not a fallback."""
+        doc = self.MATRIX_DOC
+        lawful = "tests/test_layer_contract.py"
+        self.assertIsNone(status.identity_refusal(doc, lawful))
+        cases = (
+            # A nonexistent path is an error under the marker, where an ordinary span reads as prose.
+            (doc, "tests/nonexistent_zzz.py", "TARGET_NOT_IN_REPOSITORY"),
+            # A directory cannot be an identity reference: the marker must not withdraw a served tree.
+            (doc, "tests", "NOT_A_TEST_SOURCE"),
+            (doc, "tests/peers", "TARGET_IS_A_DIRECTORY"),
+            (doc, "tests/", "OUTSIDE_REPOSITORY"),
+            # Anything outside the test source tree still publishes, marked or not.
+            (doc, "oaif/status.py", "NOT_A_TEST_SOURCE"),
+            (doc, "governance/release-gates.json", "NOT_A_TEST_SOURCE"),
+            (doc, "conformance/vectors", "NOT_A_TEST_SOURCE"),
+            (doc, "../tests/test_layer_contract.py", "NOT_A_TEST_SOURCE"),
+            (doc, "tests/../oaif/status.py", "OUTSIDE_REPOSITORY"),
+            # The normative corpus may not de-publish a citation it opens.
+            ("specification/requirements.md", lawful, "NOT_A_GOVERNANCE_RECORD"),
+            ("specification/future-interoperability.md", lawful, "NOT_A_GOVERNANCE_RECORD"),
+            ("README.md", lawful, "NOT_A_GOVERNANCE_RECORD"),
+            ("governance", lawful, "NOT_A_GOVERNANCE_RECORD"),
+        )
+        for cited_from, target, reason in cases:
+            with self.subTest(citation=f"{cited_from}: {target}"):
+                self.assertEqual(status.identity_refusal(cited_from, target), reason)
+        # The derivation normalises a marked path before it judges it, so an indirect spelling cannot
+        # land on the lawful form: a "." keeps the path it means, and a ".." is read as the target it
+        # escapes to, which is outside the test tree and therefore refused.
+        self.assertEqual(status.identity_citations(b"`@identity tests/./test_layer_contract.py`"),
+                         [lawful])
+        self.assertEqual(status.identity_citations(b"`@identity tests/../oaif/status.py`"),
+                         ["oaif/status.py"])
+        self.assertEqual(status.identity_refusal(doc, "oaif/status.py"), "NOT_A_TEST_SOURCE")
+
+    def test_ps_identity_marker_refuses_the_build_and_the_unmarked_shape_does_not(self):
+        """The guard bites in the derivation, not only in the classifier.
+
+        ``tests/nonexistent_zzz.py`` is the positive control F-11's rule needs: today a Markdown link to
+        a missing path is recorded as a gap that the zero-gap assertion refuses, and a marked span to the
+        same path refuses the build outright. The unmarked span is the same text with the marker removed,
+        and it stays prose -- which is why the marker is the only thing under test in either build.
+        """
+        missing = "`@identity tests/nonexistent_zzz.py`"
+        with self.assertRaises(InvalidContract) as refused:
+            self.derive_with_span(f"\n{missing}\n".encode("utf-8"))
+        self.assertIn("identity citation of 'tests/nonexistent_zzz.py' is refused", str(refused.exception))
+        self.assertIn("TARGET_NOT_IN_REPOSITORY", str(refused.exception))
+        paths, citations, _bytes = self.derive_with_span("\n`tests/nonexistent_zzz.py`\n".encode("utf-8"))
+        self.assertNotIn("tests/nonexistent_zzz.py", paths)
+        self.assertEqual([c for c in citations["published"]
+                          if c["citation"] == "tests/nonexistent_zzz.py"], [])
+        self.assertEqual([c for c in citations["not_published"]
+                          if c["citation"] == "tests/nonexistent_zzz.py"], [])
+        for shape in ("`@identity tests`", "`@identity tests/peers`", "`@identity oaif/status.py`"):
+            with self.subTest(marker=shape):
+                with self.assertRaises(InvalidContract):
+                    self.derive_with_span(f"\n{shape}\n".encode("utf-8"))
+
+    def test_ps_identity_marker_grammar_admits_one_form_only(self):
+        """A marked span is the reserved word, whitespace and one path; any other shape is prose."""
+        spans = (b"`@identity tests/a.py`", b"`@identity\ta.py`", b"`@identity tests/a.py `",
+                 b"a `@identity tests/sub/b.py` b", b"`@identity  tests/a.py`", b"`@identity`",
+                 b"`@identitytests/a.py`", b"`@identity tests/a.py tests/b.py`",
+                 b"`@identity tests/`", b"`@IDENTITY tests/a.py`", b"`x @identity tests/a.py`")
+        self.assertEqual(status.identity_citations(spans[0]), ["tests/a.py"])
+        self.assertEqual(status.identity_citations(spans[1]), ["a.py"])
+        self.assertEqual(status.identity_citations(spans[2]), ["tests/a.py"])
+        self.assertEqual(status.identity_citations(spans[3]), ["tests/sub/b.py"])
+        self.assertEqual(status.identity_citations(spans[4]), ["tests/a.py"])
+        self.assertEqual(status.identity_citations(spans[8]), ["tests"])
+        for malformed in spans[5:8] + spans[9:]:
+            with self.subTest(span=malformed):
+                self.assertEqual(status.identity_citations(malformed), [],
+                                 "a span the identity grammar does not state was read as one")
+        # A marked span is invisible to the ordinary scan, so it can never both publish and be marked.
+        self.assertEqual(status.inline_code_citations(spans[0]), [])
+        self.assertEqual(status.inline_code_citations(b"`requirements.txt` `@identity tests/a.py`"),
+                         ["requirements.txt"])
+
+    def test_ps_identity_conversions_left_the_evidence_published(self):
+        """Every module this wave marked is either still served or withheld by exactly one span.
+
+        The rule withholds a module from the span that marks it; it does not remove a module another
+        citation serves. Two states are lawful and a third is not: ``surface`` when some other span
+        still publishes the module, ``repository`` when the mark is the only reference and the bytes
+        are withheld by design. A row whose ``served_by`` disagrees with the published set, or whose
+        digest is not the committed blob, is the failure this test exists to catch.
+        """
+        rows = self.record["document_citations"]["identity"]
+        self.assertEqual(sorted({r["citation"] for r in rows}), sorted([
+            "tests/evidence_class_samples.py", "tests/test_artifact_classes.py",
+            "tests/test_assurance_evidence.py", "tests/test_assurance_retention.py",
+            "tests/test_contract_crosswalk.py", "tests/test_evidence_classes.py",
+            "tests/test_evidence_retention.py", "tests/test_extension_generator.py",
+            "tests/test_layer_contract.py", "tests/test_packaging.py",
+            "tests/test_qualification.py", "tests/test_release_gates.py",
+            "tests/test_review_census.py", "tests/test_spec_claims.py",
+            "tests/test_status.py", "tests/test_version_authority.py"]))
+        self.assertEqual({r["cited_from"] for r in rows}, {
+            "governance/attributes/README.md", "governance/change-control.md",
+            "governance/design-freeze.md", "governance/evidence-retention.md",
+            "governance/owner-decisions-2026-12-22.md",
+            "governance/relocation/dialect4-contract-crosswalk.md",
+            "governance/relocation/owner-decision-request-F-11-surface-budget.md",
+            "governance/relocation/published-surface-budget-2026-12-23.md",
+            self.MATRIX_DOC, "governance/verification.md"})
+        withheld = []
+        for row in rows:
+            with self.subTest(identity=row["citation"], cited_from=row["cited_from"]):
+                served = row["citation"] in self.paths
+                self.assertEqual(row["served_by"], "surface" if served else "repository",
+                                 "served_by disagrees with the published set")
+                self.assertEqual(row["sha256"], hashlib.sha256(
+                    (ROOT / row["citation"]).read_bytes()).hexdigest(),
+                    "the identity digest is not the digest of the committed bytes")
+                if not served:
+                    withheld.append(row["citation"])
+        # A withheld module must be withheld by the mark alone: if any unmarked span still named it,
+        # the build would serve it, so this census is the check that no sentence lost its reference.
+        unmarked = {c["citation"] for c in self.record["document_citations"]["published"]
+                    if c["citation"].startswith("tests/")}
+        self.assertEqual(sorted(set(withheld) & unmarked), [],
+                         "a module is recorded as identity-only while a plain span still cites it")
+        self.assertEqual(len(set(withheld)), 12,
+                         "the count of withheld test sources moved; each one is bytes the surface no "
+                         "longer serves, so a change here is a change of evidence policy")
+        # Nothing the conversion was not for moved: no gap opened, and the non-test evidence a row
+        # quotes a field from is still published beside the record that quotes it.
+        self.assertEqual(self.record["document_citations"]["not_published"], [])
+        for rel in ("governance/completion-register.json", "governance/normative-status.json",
+                    "bindings/catalog.json", "tck/kit.json", "oaif/register.py", "tools/native.py"):
+            with self.subTest(evidence=rel):
+                self.assertIn(rel, self.paths, f"{rel} stopped being published")
+        again, files = status.build(COMMIT)
+        self.assertEqual(again["document_citations"]["identity"], rows,
+                         "the identity rows are not byte-stable across a rebuild")
+        self.assertEqual(files, self.files)
+
     def test_ps_cited_directory_publishes_tracked_members_at_every_depth(self):
         """A cited directory is served at every depth, and only repository content is served.
 
