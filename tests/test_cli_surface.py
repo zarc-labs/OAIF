@@ -11,12 +11,14 @@ or guide entry naming a command the parser never registered, a documented comman
 exists, and the frozen inventory check no longer running through the CLI that
 ``governance/design-freeze.md:13`` mandates.
 
-Reachability and documentation only. Nothing here qualifies a binding, approves a release or
+Reachability and documentation, plus the execution of every command
+``CliCommandExecution`` drives in process. Nothing here qualifies a binding, approves a release or
 assesses runtime conformance; ``specification/interoperability.md:11`` keeps a match an
 engineering disposition and this suite reports refusals, never permissions.
 """
 import ast
 import inspect
+import io
 import json
 import os
 import re
@@ -1887,6 +1889,328 @@ class CliSurface(unittest.TestCase):
                                  "a closed stdout was not reported as a refusal")
             finally:
                 sys.stdout = stream
+
+
+# A sentinel for a name ``sys.modules`` does not hold at all, as distinct from one bound to ``None``.
+_ABSENT = object()
+
+
+class _CapturedStdout:
+    """A process stdout stand-in holding text and raw ``.buffer`` writes in one byte string.
+
+    ``oaif/__main__.py`` prints JSON through ``print`` for most commands and writes framed octets
+    through ``sys.stdout.buffer`` for the payload pair, so a capture that only accepts text would
+    raise ``AttributeError`` inside the dispatcher and be reported as an I/O refusal.
+    """
+
+    def __init__(self):
+        self.sink = io.BytesIO()
+        self.buffer = self.sink
+
+    def write(self, text):
+        self.sink.write(text.encode("utf-8"))
+
+    def flush(self):
+        pass
+
+    def value(self):
+        return self.sink.getvalue()
+
+    def text(self):
+        return self.sink.getvalue().decode("utf-8", "replace")
+
+
+def drive_cli(argv):
+    """``(return code, stdout text, stderr text)`` for one in-process run of the dispatcher.
+
+    ``oaif/__main__.py:282`` takes the argument list precisely so the suite can drive a command
+    without rebinding the process ``sys.argv``; an in-process run also puts the dispatch branch and
+    the handler body it reaches on the same interpreter that measures them, which a subprocess does
+    not. ``argv`` is the argument list without the program name.
+    """
+    out, err = _CapturedStdout(), io.StringIO()
+    saved = sys.stdout, sys.stderr
+    sys.stdout, sys.stderr = out, err
+    try:
+        return cli.main(argv), out.text(), err.getvalue()
+    finally:
+        sys.stdout, sys.stderr = saved
+
+
+def drive_cli_raw(argv):
+    """The same run with stdout kept as the bytes the command framed onto it."""
+    out, err = _CapturedStdout(), io.StringIO()
+    saved = sys.stdout, sys.stderr
+    sys.stdout, sys.stderr = out, err
+    try:
+        return cli.main(argv), out.value(), err.getvalue()
+    finally:
+        sys.stdout, sys.stderr = saved
+
+
+class CliCommandExecution(unittest.TestCase):
+    """The documented commands the campaign named but never executed through the dispatcher.
+
+    The rest of this file is a reachability and documentation census: it proves a command has a
+    dispatch branch and a guide entry, not that running it produces the result the guide states.
+    Per-module coverage at the audit revision put ``oaif/__main__.py`` far below the package mean
+    because whole handler bodies -- the architecture pair, the completion-register trio, the OpenAPI
+    view, the native plan, the payload unpack side, and every refusal below -- were never driven.
+    Each case here executes a command at the CLI surface and asserts the result
+    ``specification/engineering-guide.md`` promises, so a command that silently stopped producing it
+    turns this file red.
+
+    Review evidence only. No case here qualifies a binding, approves a release or assesses runtime
+    conformance, and none runs a command whose job is to rewrite a committed record: ``register-build``
+    and ``baseline-build`` write the register, the dashboard and the freeze manifest, so they stay CI
+    steps and are asserted through their readers (``register-verify``, ``baseline-verify``) instead.
+    """
+
+    OBSERVATION = EX / "bindings" / "observation.yaml"
+    TEMPERATURE = EX / "temperature.yaml"
+    TEMPERATURE_VALUE = EX / "values" / "temperature.json"
+    DEPLOYMENT = EX / "architectures" / "zonal_vehicle.yaml"
+    PINNED_CONTRACTS = (EX / "embedded_speed.yaml", EX / "simulator.yaml")
+
+    def test_cli_architecture_coverage_and_review_execute(self):
+        # specification/engineering-guide.md:34: the summary reports described reach and its
+        # approval is NOT_GRANTED; the placeable count is what the checker can describe.
+        code, out, err = drive_cli(["architecture-coverage"])
+        self.assertEqual((code, err), (0, ""), f"architecture-coverage refused: {err}")
+        summary = json.loads(out)
+        self.assertEqual(summary["format"], "oaif.architecture-coverage-summary/" + CANDIDATE_VERSION)
+        self.assertEqual(summary["approval"], "NOT_GRANTED")
+        self.assertEqual(sum(summary["by_state"].values()), summary["classes"],
+                         "a class is counted outside every state, so the census cannot be reconciled")
+        self.assertEqual(summary["placeable"]["classes"], summary["classes"])
+        self.assertGreater(summary["placeable"]["placements"], summary["classes"],
+                           "no class is rebuilt on more than one substrate, so the placement count is "
+                           "the class count and the table describes nothing")
+
+        code, out, err = drive_cli(["architecture-review", str(self.DEPLOYMENT),
+                                    *[str(path) for path in self.PINNED_CONTRACTS]])
+        self.assertEqual((code, err), (0, ""), f"architecture-review refused: {err}")
+        outcome = json.loads(out)
+        self.assertEqual(outcome["approval"], "NOT_GRANTED")
+        self.assertEqual(set(outcome["stages"].values()), {"CHECKED"},
+                         "a stage passed without being read")
+        self.assertEqual(outcome["external_reach"], ["charger", "cloud_link", "roadside_unit"])
+
+        # The same deployment without its pinned contracts is a refusal, not a quieter verdict:
+        # oaif/__main__.py:273 builds the digest pool from the caller's paths only.
+        code, out, err = drive_cli(["architecture-review", str(self.DEPLOYMENT)])
+        self.assertEqual((code, out), (2, ""), "a review with a contract it cannot read returned a verdict")
+        self.assertIn("OAIF validation refused: architecture:", err)
+        self.assertIn("not given to read", err)
+        self.assertNotIn("Traceback", err)
+
+    def test_cli_register_bookkeeping_commands_execute(self):
+        # engineering-guide.md:78: the register as a work list, with --json the whole document and
+        # --all the rows the default omits. The three commands must agree on one derived record.
+        code, header, err = drive_cli(["register-summary"])
+        self.assertEqual((code, err), (0, ""), f"register-summary refused: {err}")
+        self.assertTrue(header.startswith(f"OAIF {CANDIDATE_VERSION} completion register: "), header[:80])
+        self.assertIn("rows listed", header)
+        self.assertIn("complete rows omitted; --all lists every row", header,
+                      "the default stopped saying which rows it withheld")
+        listed, total = [int(n) for n in re.findall(r"\d+", header.rsplit("rows listed", 1)[0][-40:])]
+        self.assertLess(listed, total, "the default listing already holds every row, so --all omits nothing")
+
+        code, every, err = drive_cli(["register-summary", "--all"])
+        self.assertEqual((code, err), (0, ""), f"register-summary --all refused: {err}")
+        self.assertGreater(len(every), len(header), "--all listed no more of the register than the default")
+        all_listed, all_total = [int(n) for n in
+                                 re.findall(r"\d+", every.rsplit("rows listed", 1)[0][-40:])]
+        self.assertEqual(all_total, total, "--all changed the register's own record count")
+        self.assertGreater(all_listed, listed,
+                           "--all reported the same number of rows as the default, which omits rows")
+
+        code, blob, err = drive_cli(["register-summary", "--json"])
+        self.assertEqual((code, err), (0, ""), f"register-summary --json refused: {err}")
+        record = json.loads(blob)
+        self.assertEqual(record["format"], "oaif.completion-register/" + CANDIDATE_VERSION)
+        self.assertEqual(record["counts"]["total"], all_total,
+                         "the work list and the machine-readable register count different records")
+
+        # ``register-verify`` refuses unless the committed register equals the derived one, so its exit
+        # code is a claim about this tree rather than a fixed expectation: the predicate below is
+        # computed from the register module directly, and the case asserts the CLI agrees with it.
+        # Either side being wrong turns this red, which is what a stale generated record looks like.
+        stale = (ROOT / cli.register.RECORD_DOC).read_bytes() != cli.register.serialise(
+            cli.register.build())
+        code, out, err = drive_cli(["register-verify"])
+        self.assertNotIn("Traceback", err)
+        if stale:
+            self.assertEqual((code, out), (2, ""),
+                             "register-verify agreed with a register that does not match its repository")
+            self.assertIn(f"{cli.register.RECORD_DOC} has drifted", err)
+            self.assertIn("regenerate it rather than editing", err)
+        else:
+            self.assertEqual((code, err), (0, ""), f"register-verify refused a register it derives: {err}")
+            self.assertEqual(json.loads(out), record["counts"],
+                             "the committed register and the derived one were not the same record")
+
+    def test_cli_wire_openapi_and_native_plan_execute(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            code, out, err = drive_cli(["wire-plan", str(self.OBSERVATION), "count", "http_openapi_u32"])
+            self.assertEqual((code, err), (0, ""), f"wire-plan refused: {err}")
+            openapi_plan = root / "openapi-plan.json"
+            openapi_plan.write_text(out, encoding="utf-8")
+
+            code, out, err = drive_cli(["wire-openapi", str(self.OBSERVATION), str(openapi_plan)])
+            self.assertEqual((code, err), (0, ""), f"wire-openapi refused: {err}")
+            document = json.loads(out)
+            self.assertEqual(document["openapi"], "3.1.1")
+            self.assertIn("/count", document["paths"], "the projection describes no member")
+            self.assertEqual(document["info"]["title"], "org.example.wire_observation")
+
+            # oaif/wire.py:418 refuses a plan whose profile is not the HTTP one rather than emitting
+            # an OpenAPI view of a wire slice that has no operation to describe.
+            code, plan, err = drive_cli(["wire-plan", str(self.OBSERVATION), "count", "protobuf_u32"])
+            self.assertEqual(code, 0, err)
+            wire_plan = root / "wire-plan.json"
+            wire_plan.write_text(plan, encoding="utf-8")
+            code, out, err = drive_cli(["wire-openapi", str(self.OBSERVATION), str(wire_plan)])
+            self.assertEqual((code, out), (2, ""), "an OpenAPI view was printed for a non-HTTP profile")
+            self.assertIn("requires HTTP OpenAPI profile", err)
+
+        # Owner decision G-3 keeps the quarantined lane import inside this branch; the verb still has
+        # to produce the plan engineering-guide.md:59 promises when it runs from a repository checkout.
+        code, out, err = drive_cli(["native-plan", str(self.OBSERVATION), "count", "c_abi_u32"])
+        self.assertEqual((code, err), (0, ""), f"native-plan refused: {err}")
+        plan = json.loads(out)
+        self.assertEqual(plan["format"], "oaif.native-plan/" + CANDIDATE_VERSION)
+        self.assertEqual((plan["member"], plan["profile"]), ("count", "c_abi_u32"))
+        self.assertEqual(plan["scope"], "ONE_MEMBER_NATIVE_REVIEW_ONLY")
+        self.assertEqual(plan["contract"]["id"], "org.example.wire_observation")
+
+        code, out, err = drive_cli(["native-plan", str(self.OBSERVATION), "count", "not_a_profile_u32"])
+        self.assertEqual((code, out), (2, ""), "an unknown native profile produced a plan")
+        self.assertIn("unknown native profile", err)
+        self.assertNotIn("Traceback", err)
+
+    def test_cli_native_lane_refusal_names_the_relocation(self):
+        # oaif/__main__.py:24-34: outside a repository checkout the lane import fails and the command
+        # refuses with the reason instead of silently dropping the verb. ``None`` in ``sys.modules``
+        # is what makes ``from tools import native`` raise ImportError, which is the state of a tree
+        # where tools/ is not on the path at all.
+        saved = sys.modules.get("tools", _ABSENT)
+        sys.modules["tools"] = None
+        try:
+            code, out, err = drive_cli(["native-plan", str(self.OBSERVATION), "count", "c_abi_u32"])
+        finally:
+            if saved is _ABSENT:
+                del sys.modules["tools"]
+            else:
+                sys.modules["tools"] = saved
+        self.assertEqual((code, out), (2, ""), "the native verb was dropped instead of refused")
+        self.assertIn("OAIF validation refused:", err)
+        self.assertIn("governance/relocation/relocation-register.csv", err)
+        self.assertIn("G-3", err)
+        self.assertNotIn("Traceback", err)
+
+    def test_cli_payload_unpack_round_trips_and_refuses_a_missing_input(self):
+        code, packed, err = drive_cli_raw(["payload-pack", str(self.TEMPERATURE),
+                                            str(self.TEMPERATURE_VALUE)])
+        self.assertEqual((code, err), (0, ""), f"payload-pack refused: {err}")
+        self.assertTrue(packed, "payload-pack wrote no envelope")
+        with tempfile.TemporaryDirectory() as directory:
+            envelope = Path(directory) / "value.bin"
+            envelope.write_bytes(packed)
+            code, out, err = drive_cli(["payload-unpack", str(self.TEMPERATURE), str(envelope)])
+            self.assertEqual((code, err), (0, ""), f"payload-unpack refused: {err}")
+            self.assertTrue(out.endswith("\n"), "the canonical value was written without its newline")
+            self.assertEqual(json.loads(out),
+                             {"format": f"oaif.value/{CANDIDATE_VERSION}",
+                              "member": "temperature", "value": "41a00000"},
+                             "unpacking the envelope this tool packed did not return the value")
+            code, out, err = drive_cli(["payload-unpack", str(self.TEMPERATURE),
+                                        str(Path(directory) / "absent.bin")])
+        self.assertEqual((code, out), (2, ""), "an unreadable payload was not a refusal")
+        self.assertIn("OAIF validation refused: payload unreadable", err)
+        self.assertNotIn("Traceback", err)
+
+    def test_cli_projection_and_record_refusals_state_a_reason(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            code, plan, err = drive_cli(["model-plan", str(self.OBSERVATION), "count", "vss_sensor_u32"])
+            self.assertEqual((code, err), (0, ""), f"model-plan refused: {err}")
+            plan_path = root / "model-plan.json"
+            plan_path.write_text(plan, encoding="utf-8")
+            code, exported, err = drive_cli(["model-export", str(self.OBSERVATION), str(plan_path)])
+            self.assertEqual((code, err), (0, ""), f"model-export refused: {err}")
+            artifact = root / "projection.vspec"
+            artifact.write_text(exported, encoding="utf-8")
+            code, out, err = drive_cli(["model-assess", str(self.OBSERVATION), str(plan_path), str(artifact)])
+            self.assertEqual((code, err), (0, ""), f"model-assess refused its own projection: {err}")
+            self.assertEqual(json.loads(out)["status"], "EXACT_RESTRICTED_PROJECTION")
+
+            # oaif/__main__.py:206-212 reads one byte past the bound so an over-long projection is a
+            # stated refusal, and an unreadable artifact must not reach the caller as a traceback.
+            oversized = root / "oversized.vspec"
+            oversized.write_bytes(b"x" * (cli.models.MAX_PROJECTION_BYTES + 1))
+            code, out, err = drive_cli(["model-assess", str(self.OBSERVATION), str(plan_path), str(oversized)])
+            self.assertEqual((code, out), (2, ""), "a projection past the bound was assessed as exact")
+            self.assertIn("exceeds the native projection bound", err)
+
+            code, out, err = drive_cli(["model-assess", str(self.OBSERVATION), str(plan_path),
+                                        str(root / "absent.vspec")])
+            self.assertEqual((code, out), (2, ""), "an unreadable artifact was not a refusal")
+            self.assertIn("artifact unreadable", err)
+            self.assertNotIn("Traceback", err)
+
+        # ``--artifact`` is appended, so a repeated ID is caller error: oaif/__main__.py:188-190 says
+        # which form was expected instead of letting the last one win silently.
+        code, out, err = drive_cli(["qualification-assess", str(self.TEMPERATURE),
+                                    "--artifact", "A=first", "--artifact", "A=second"])
+        self.assertEqual((code, out), (2, ""), "a duplicated artifact ID was accepted")
+        self.assertIn("qualification: expected unique artifact ID=PATH", err)
+
+        # oaif/__main__.py:116-126: the projection commands refuse a foreign document by name.
+        code, out, err = drive_cli(["digest-index-pins", str(EX / "temperature.json")])
+        self.assertEqual((code, out), (2, ""), "a foreign record was projected as if it were an index")
+        self.assertIn("digest-index: expected a record this tool emitted", err)
+        self.assertNotIn("Traceback", err)
+
+    def test_cli_digest_index_verify_reports_moved_content_as_two(self):
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / "index.json"
+            code, out, err = drive_cli(["digest-index", "--out", str(target)])
+            self.assertEqual((code, err), (0, ""), f"digest-index --out refused: {err}")
+            written = json.loads(out)
+            self.assertEqual(written["status"], "INDEX_WRITTEN")
+            record = json.loads(target.read_text(encoding="utf-8"))
+            path, entry = next(iter(record["artifacts"].items()))
+            self.assertNotEqual(entry["sha256"], "0" * 64, "the fixture is already tampered")
+            entry["sha256"] = "0" * 64
+            target.write_text(json.dumps(record), encoding="utf-8")
+
+            code, out, err = drive_cli(["digest-index-verify", str(target)])
+            self.assertEqual((code, err), (2, ""),
+                             "a digest index naming a content its freeze digest no longer matches "
+                             "reported the freeze as it stood")
+            verdict = json.loads(out)
+            self.assertNotEqual(verdict["status"], "MATCH")
+            self.assertIn(path, verdict["changed_artifact_paths"])
+            self.assertIn("freeze_agreement", verdict)
+
+    def test_cli_scope_epilog_guard_refuses_a_phantom_command(self):
+        # oaif/__main__.py:387-393: the two-surface statement is counted from the parser's own
+        # registrations, so a self-record name the parser does not register is a startup refusal.
+        saved = cli.SELF_RECORD_COMMANDS
+        cli.SELF_RECORD_COMMANDS = tuple(saved) + ("not-a-registered-command",)
+        try:
+            with self.assertRaises(SystemExit) as caught:
+                cli._scope_epilog({name: None for name in saved})
+            message = str(caught.exception)
+        finally:
+            cli.SELF_RECORD_COMMANDS = saved
+        self.assertIn("not-a-registered-command", message)
+        self.assertIn("which this parser registers not", message)
+        # The control: the real declarations pass the same guard, so the refusal above is the phantom.
+        self.assertIn("Two surfaces share this parser",
+                      cli._scope_epilog(dict(cli.build_parser()[1].choices)))
 
 
 if __name__ == "__main__":
