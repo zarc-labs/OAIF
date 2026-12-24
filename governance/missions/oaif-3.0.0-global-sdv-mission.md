@@ -1,5 +1,34 @@
 # OAIF 2.0.0 — COMPLETE GLOBAL SDV IMPLEMENTATION MISSION
 
+> **Dated 2026-12-24 — why this title reads 2.0.0 and the path reads 3.0.0.**
+> Finding O1-024 measured the mismatch: the file is named
+> `governance/missions/oaif-3.0.0-global-sdv-mission.md`, this H1 reads `OAIF 2.0.0`, and
+> §1 repeats "transform OAIF 2.0.0 from its current frozen engineering candidate", while the
+> kit record cites this path as the 3.0.0 mission (`tck/kit.json` `activity_source` reads
+> "governance/missions/oaif-3.0.0-global-sdv-mission.md section 18") and `oaif/tck.py:213`
+> derives the twenty activity bullets from §18 of it.
+>
+> Both numbers are correct and neither is a live version claim. The directive was recorded
+> 2026-12-20 by commit `1313c83` ("docs(governance): record the OAIF 3.0.0 global SDV mission
+> directive"); measured at that commit with `git show 1313c83:oaif/__init__.py`, the second line
+> reads `__version__ = "2.0.0"`, so the title and §1 name the identity the mission was issued
+> against, and the file name records the mission it set out to reach. This repository's live
+> identity at the revision this note is written is neither: `oaif/__init__.py:25` declares
+> `__version__ = "4.0.0"`.
+>
+> The H1 and §1 are therefore left byte-for-byte as recorded. `governance/authority-model.md:124`
+> states that a historical row is append-only and that a correction is a dated addition beside the
+> original rather than a rewrite, and `governance/authority-model.md:127` names the `3.0.0` in this
+> path a historical mission identifier the repository must not reshape; `docs/versioning.md:24`
+> classifies this file name as a historical record version whose rewrite "falsifies the record that
+> holds it". Renaming the file, or editing the title to agree with it, would each break one of those
+> rules, so the reconciliation lives here instead. A reader resolving this path for a conformance
+> activity's provenance is reading the 3.0.0 mission directive, issued against the 2.0.0 candidate.
+>
+> `tests/test_record_locators.py::MissionTitleVersion` holds this shape: a mission document whose H1
+> names a different major than its file name must carry a dated note naming both versions and the
+> revision that explains it, so the mismatch cannot go unremarked again.
+
 ## 1. ROLE AND MISSION
 
 Act as a world-class multidisciplinary automotive software engineering organization,

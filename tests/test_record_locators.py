@@ -142,5 +142,61 @@ class RecordLineCitations(unittest.TestCase):
         self.assertGreater(doctored[1][2], count, "the range test above would no longer be a refusal")
 
 
+MISSIONS = ("governance/missions",)
+H1_VERSION = re.compile(r"^#\s+OAIF\s+(\d+\.\d+\.\d+)\b", re.MULTILINE)
+NAME_VERSION = re.compile(r"^oaif-(\d+\.\d+\.\d+)-")
+DATED_NOTE = re.compile(r"\*\*Dated (\d{4}-\d{2}-\d{2})[^*]*\*\*")
+
+
+class MissionTitleVersion(unittest.TestCase):
+    """A mission document's title version and its file-name version must be reconciled in the record.
+
+    Finding O1-024 (PRD-147) is the mismatch itself: ``governance/missions/oaif-3.0.0-global-sdv-mission.md``
+    titles itself ``OAIF 2.0.0`` while ``tck/kit.json`` cites that path as the 3.0.0 mission. The title is
+    accurate at the revision the directive was recorded, so neither half may be rewritten -- see the dated note
+    the mission carries and ``governance/authority-model.md:124``. What this gate can require is that the
+    mismatch is *remarked*: a dated note inside the document, naming both version strings.
+    """
+
+    def test_each_mission_title_matches_its_name_or_carries_a_dated_reconciliation(self):
+        checked = 0
+        for root in MISSIONS:
+            for doc in sorted((REPO / root).glob("*.md")):
+                name = NAME_VERSION.match(doc.name)
+                with self.subTest(document=f"{root}/{doc.name}"):
+                    self.assertIsNotNone(name, "a mission file name carries no version to compare")
+                    body = doc.read_text(encoding="utf-8")
+                    heading = H1_VERSION.search(body)
+                    self.assertIsNotNone(heading, "the mission H1 names no OAIF version to compare")
+                    checked += 1
+                    if heading.group(1) == name.group(1):
+                        continue
+                    notes = DATED_NOTE.findall(body)
+                    self.assertTrue(notes,
+                                    f"H1 says OAIF {heading.group(1)} and the file name says "
+                                    f"{name.group(1)}, and nothing in the document reconciles them")
+                    block = body[max(0, body.index(f"**Dated {notes[0]}") - 4):][:2000]
+                    for version in (heading.group(1), name.group(1)):
+                        self.assertIn(version, block,
+                                      f"the dated note does not name {version}, so it cannot be read "
+                                      "against either citation")
+
+    def test_gate_fires_on_an_unremarked_mismatch(self):
+        doctored = ("# OAIF 2.0.0 — SOME MISSION\n\n## 1. ROLE\n", "oaif-3.0.0-some-mission.md")
+        heading, name = H1_VERSION.search(doctored[0]), NAME_VERSION.match(doctored[1])
+        self.assertEqual((heading.group(1), name.group(1)), ("2.0.0", "3.0.0"))
+        self.assertEqual(DATED_NOTE.findall(doctored[0]), [],
+                         "the reader would accept a mission with no reconciliation")
+        annotated = doctored[0].replace("\n## 1.", "\n> **Dated 2026-12-24 — note.** naming "
+                                       "2.0.0 and 3.0.0\n\n## 1.", 1)
+        self.assertEqual(DATED_NOTE.findall(annotated), ["2026-12-24"],
+                         "the reader no longer recognises the note shape it requires")
+
+    def test_mission_census_is_not_vacuous(self):
+        documents = [p for root in MISSIONS for p in (REPO / root).glob("*.md")]
+        self.assertGreaterEqual(len(documents), 1,
+                                "no mission document was read, so the class above proves nothing")
+
+
 if __name__ == "__main__":
     unittest.main()
