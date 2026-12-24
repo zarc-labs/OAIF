@@ -178,6 +178,17 @@ original marks. Marks follow prose; they do not survive it. The three figures ab
 merge commits, self-reference included, and before the census re-key and manifest re-pin that trail it -- the
 same disclosure section 2's rows carry.
 
+**Second correction, dated 2026-12-24 at the capability fold.** The binding in that last sentence is what makes
+the paragraph need a sibling rather than an edit. main has since taken the capability fold, whose grammar
+adjudication carries citations of its own, and a fold moves this surface by more than the bytes it edits.
+Measured over the tree this fold's content commit writes, again before the census re-key, the register and the
+manifest re-pin that trail it: **339 files / 7,577,131 B** -- inside the raised 8,388,608 B early-warning line by
+811,477 B, and OVER the original 6,710,886 B line by 866,245 B. The identity population keeps its shape: 14
+modules carry 17 rows, because rows key per citing document rather than per module, and 8 of the 14 are withheld.
+So the 6,710,886 B line section 2 measured against no longer describes this repository at any recent tip, which
+is the cost the owner priced when re-basing the bound: the bound moved rather than the prose being narrowed to
+fit an obsolete figure. Nothing above is rewritten, and each figure names the tree it measured.
+
 **The rule as implemented.** A governance record may name a test source by identity instead of publishing
 it: a code span holding the reserved word, a space and a root-relative path pins that module's SHA-256 in
 the built record's `document_citations.identity` rows and serves no bytes for it. `IDENTITY_RX` in
