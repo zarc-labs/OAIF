@@ -9,12 +9,18 @@ Both roots are scanned. Owner decision G-3 (2026-12-23) quarantined the native l
 shipped package into tools/, and while this reader walked ``oaif/`` alone it measured ZERO sites:
 the gate that exists to catch a leak was looking only where the leakers no longer live. The census
 below is pinned to the sites both roots carry so a future narrowing of the scan is a refusal.
+
+The file carries a second contract for the same reason: the properties ``.editorconfig`` states for
+the tree were measured once by hand and never asserted, so nothing refused a breach. Both contracts
+read the working syntax or the committed bytes rather than a record, so each fails when the property
+is lost rather than when a document forgets to mention it.
 """
 
 from __future__ import annotations
 
 import ast
 import pathlib
+import subprocess
 import unittest
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
@@ -129,6 +135,150 @@ class TempHygiene(unittest.TestCase):
         self.assertIn("shutil.rmtree", scenario_site,
                       f"_openscenario_exchange no longer removes its directory: {sorted(scenario_site)}")
 
+
+
+
+# ---------------------------------------------------------------------------
+# The whitespace properties .editorconfig states, measured against the tracked tree.
+#
+# ``.editorconfig`` opens by recording what the tree looks like -- "byte-order marks 0", "tab-indented
+# lines 0, in any tracked file of any type", "trailing whitespace 0 lines, with the carriage return
+# stripped before the test" -- and then says plainly that nothing enforces any of it: "pyproject.toml
+# configures no formatter and no test asserts a whitespace property". That disclaimer was the finding
+# (2026-12-24 audit row O2-018): the repository stated a style it never re-measured, and no lint or
+# format step ran on any route a push could start. This class makes the sentence in front of it true
+# by measuring it, over the census the freeze record uses -- tracked paths only, so a locally built
+# ``__pycache__`` or an editor cache directory is neither counted here nor able to reach the site.
+#
+# Nothing below invents a rule. Each assertion is one the committed ``[*]`` section already states,
+# and the last one fails the day the document and this gate stop describing each other.
+# ---------------------------------------------------------------------------
+
+CENSUS_BOUND_SECONDS = 30
+
+#: Paths a locally-run formatter or test runner may leave behind. They are probed as residue, not
+#: declared as tools: the audit found ``.ruff_cache`` and ``.pytest_cache`` in the working tree of a
+#: repository that named neither, and what the working tree holds is a claim about the derivation.
+CACHE_RESIDUE = (
+    ".ruff_cache/check.toml",
+    ".pytest_cache/v/cache/lastfailed",
+    ".mypy_cache/missing",
+    "collection/__pycache__/qualification.cpython-314.pyc",
+    "oaif/__pycache__/__init__.cpython-314.pyc",
+)
+
+_CENSUS_CACHE = {}
+
+
+def tracked_paths():
+    """Every path git tracks at this revision, repository-relative and POSIX-separated."""
+    census = subprocess.run(
+        ["git", "ls-files", "-z"], cwd=str(REPO), capture_output=True, timeout=CENSUS_BOUND_SECONDS
+    )
+    if census.returncode:
+        raise AssertionError(
+            f"git ls-files exited {census.returncode}: "
+            f"{census.stderr.decode('utf-8', 'replace')[:200]}"
+        )
+    return sorted(p for p in census.stdout.decode("utf-8", "surrogateescape").split("\0") if p)
+
+
+def style_census():
+    """Walk the tracked tree once and report every breach of the properties ``.editorconfig`` states."""
+    if "paths" not in _CENSUS_CACHE:
+        paths = tracked_paths()
+        byte_order_marks = []
+        tab_indentation = []
+        trailing_whitespace = []
+        undecodable = []
+        for rel in paths:
+            try:
+                raw = (REPO / rel).read_bytes()
+            except OSError as error:
+                raise AssertionError(f"tracked path cannot be read: {rel} ({error})") from error
+            if raw[:3] == b"\xef\xbb\xbf":
+                byte_order_marks.append(rel)
+            try:
+                text = raw.decode("utf-8")
+            except UnicodeDecodeError:
+                undecodable.append(rel)
+                continue
+            for number, line in enumerate(text.split("\n"), 1):
+                if line.endswith("\r"):
+                    line = line[:-1]
+                if line.startswith("\t"):
+                    tab_indentation.append(rel)
+                if line != line.rstrip(" \t"):
+                    trailing_whitespace.append(f"{rel}:{number}")
+                if tab_indentation and trailing_whitespace:
+                    break
+        _CENSUS_CACHE["paths"] = paths
+        _CENSUS_CACHE["byte_order_marks"] = byte_order_marks
+        _CENSUS_CACHE["tab_indentation"] = sorted(set(tab_indentation))
+        _CENSUS_CACHE["trailing_whitespace"] = trailing_whitespace
+        _CENSUS_CACHE["undecodable"] = undecodable
+    return _CENSUS_CACHE
+
+
+class TreeStyleContract(unittest.TestCase):
+    """The tree holds the four properties the committed ``.editorconfig`` declares for it."""
+
+    def census(self):
+        report = style_census()
+        self.assertGreater(
+            len(report["paths"]), 600,
+            "the tracked census read a fraction of the tree, so any property measured over it is vacuous",
+        )
+        return report
+
+    def test_st_no_tracked_file_carries_a_byte_order_mark(self):
+        """``charset = utf-8`` without a mark: the freeze record digests bytes, and a mark is bytes."""
+        self.assertEqual(self.census()["byte_order_marks"], [],
+                         "tracked files begin with a UTF-8 byte-order mark")
+
+    def test_st_no_tracked_line_is_tab_indented(self):
+        """``indent_style = space``, measured across every tracked file of every type."""
+        self.assertEqual(self.census()["tab_indentation"], [],
+                         "tracked files are indented with a tab")
+
+    def test_st_no_tracked_line_carries_trailing_whitespace(self):
+        """``trim_trailing_whitespace = true``, read the way the document states it: strip CR first."""
+        self.assertEqual(self.census()["trailing_whitespace"], [],
+                         "tracked lines carry trailing whitespace")
+
+    def test_st_every_tracked_file_decodes_as_utf_8(self):
+        """The charset rule means nothing if the committed bytes are another encoding; refuse those."""
+        self.assertEqual(self.census()["undecodable"], [],
+                         "tracked files are not UTF-8 text and cannot be reviewed as prose")
+
+    def test_st_tool_residue_cannot_join_the_frozen_inventory(self):
+        """An ignored cache stays out of ``git status``, so it cannot reach the census or the site."""
+        probe = subprocess.run(
+            ["git", "check-ignore", "--stdin"], cwd=str(REPO),
+            input="\n".join(CACHE_RESIDUE).encode("utf-8"), capture_output=True,
+            timeout=CENSUS_BOUND_SECONDS,
+        )
+        self.assertIn(probe.returncode, (0, 1),
+                      f"git check-ignore failed: {probe.stderr.decode('utf-8', 'replace')[:200]}")
+        ignored = set(probe.stdout.decode("utf-8", "replace").split("\n"))
+        self.assertEqual(sorted(set(CACHE_RESIDUE) - ignored), [],
+                         "a tool-cache path is no longer ignored, so a host-built residue would enter "
+                         "`git status`, then the tracked census, and read as candidate content")
+        tracked = set(self.census()["paths"])
+        self.assertEqual(sorted(tracked & set(CACHE_RESIDUE)), [],
+                         "a compiled or cached artifact is tracked inside the frozen inventory")
+
+    def test_st_editorconfig_names_the_gate_that_holds_its_properties(self):
+        """Document and gate are one change: the claim has to stay attached to the measurement."""
+        text = (REPO / ".editorconfig").read_text(encoding="utf-8")
+        self.assertIn("charset = utf-8", text)
+        self.assertIn("indent_style = space", text)
+        self.assertIn("trim_trailing_whitespace = true", text)
+        self.assertIn("tests/test_temp_hygiene.py", text,
+                      ".editorconfig no longer names the module asserting the properties it states, so "
+                      "the document has drifted from the gate that holds them")
+        self.assertNotIn("no test asserts a whitespace property", text,
+                         "the header still disclaims the assertion this class makes")
 
 if __name__ == "__main__":
     unittest.main()

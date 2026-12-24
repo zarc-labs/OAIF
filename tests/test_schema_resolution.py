@@ -568,5 +568,104 @@ class SchemaResolution(unittest.TestCase):
         self.assertIs(schema_registry(), idle, "an unchanged write still rebuilt the registry")
 
 
+# ---------------------------------------------------------------------------
+# The validity census beyond schemas/.
+#
+# ``test_sr_committed_schemas_are_valid_draft_2020_12_documents`` above globs ``schemas/`` only. The
+# repository publishes schema documents in three other places, and one of them is the normative
+# 4.0.0 grammar itself: ``collection/dialect4/schema.json``, beside ``grammar/contract-manifest.schema.json``,
+# the ``governance/attributes/`` attribute schemas and the ``extensions/schemas/`` record schemas. None
+# of them is read by any Draft 2020-12 checker in the suite, so an invalid commit to the grammar the
+# collection speaks passes CI (2026-12-24 audit row O1-018). The census below widens the *validity*
+# leg over the tracked inventory -- tracked paths, so a host-built ``.pyc`` or a scratch file cannot
+# join it -- while the ``$id``-addresses-itself rule stays where the dialect cannot satisfy it: the
+# normative grammar declares no ``$id`` at all, and the extension schemas use the ``oaif:artifact/``
+# form rather than a URL path. Identifying the dialect is a separate open question, not something a
+# coverage widening decides here.
+# ---------------------------------------------------------------------------
+
+DRAFT_2020_12 = "https://json-schema.org/draft/2020-12/schema"
+NORMATIVE_GRAMMAR = "collection/dialect4/schema.json"
+
+
+def published_schema_documents():
+    """Every tracked schema document the repository publishes outside ``schemas/``, sorted.
+
+    Enumerated through the freeze census rather than a filesystem walk, which is what keeps an
+    untracked scratch file or host bytecode out of a validity claim.
+    """
+    from oaif.baseline import tracked_paths
+    found = []
+    for rel in tracked_paths():
+        if rel.startswith("schemas/"):
+            continue
+        name = rel.rsplit("/", 1)[-1]
+        if rel.endswith(".schema.json") or name == "schema.json":
+            found.append(rel)
+    return sorted(found)
+
+
+class PublishedSchemaValidity(unittest.TestCase):
+    """Every published schema document, not only the ones under schemas/, is a valid Draft 2020-12 read."""
+
+    def documents(self):
+        names = published_schema_documents()
+        self.assertTrue(names, "the wider census found no schema document outside schemas/, so "
+                               "the leg measures nothing")
+        self.assertIn(NORMATIVE_GRAMMAR, names,
+                      "the census no longer reads the normative 4.0.0 grammar, which is the "
+                      "document this leg exists to cover")
+        self.assertNotIn(NORMATIVE_GRAMMAR, SCHEMA_FILES,
+                         "the normative grammar moved under schemas/, where the existing glob "
+                         "already covers it; this census would then be the second copy of a rule")
+        return names
+
+    def test_sr_published_documents_are_valid_draft_2020_12(self):
+        for rel in self.documents():
+            with self.subTest(document=rel):
+                document = json.loads((ROOT / rel).read_text(encoding="utf-8"))
+                self.assertEqual(document.get("$schema"), DRAFT_2020_12,
+                                 f"{rel} does not declare the draft its checker is chosen by")
+                Draft202012Validator.check_schema(document)
+
+    def test_sr_url_identified_documents_address_themselves(self):
+        """The $id rule the schemas/ leg carries, extended only as far as the forms actually use it."""
+        checked = 0
+        for rel in self.documents():
+            document = json.loads((ROOT / rel).read_text(encoding="utf-8"))
+            identifier = document.get("$id")
+            if identifier is None or not identifier.startswith("http"):
+                continue
+            checked += 1
+            with self.subTest(document=rel):
+                self.assertTrue(identifier.endswith("/" + rel.rsplit("/", 1)[-1]),
+                                f"{rel} declares an $id that does not address itself: {identifier}")
+        self.assertGreater(checked, 0, "no published document outside schemas/ carries a URL "
+                                       "identity, so this rule reads nothing")
+
+    def test_sr_the_wider_census_refuses_a_broken_document(self):
+        """Positive control: the checker this leg depends on can fail on a tampered grammar."""
+        for rel in (NORMATIVE_GRAMMAR, "grammar/contract-manifest.schema.json"):
+            with self.subTest(document=rel):
+                document = json.loads((ROOT / rel).read_text(encoding="utf-8"))
+                tampered = copy.deepcopy(document)
+                target = tampered
+                node = target
+                for _depth in range(4):
+                    if isinstance(node, dict) and "type" in node:
+                        node["type"] = "not-a-json-schema-type"
+                        break
+                    child = next((value for value in node.values() if isinstance(value, dict)), None)
+                    self.assertIsNotNone(child, f"{rel} has no object level to tamper with")
+                    node = child
+                else:
+                    self.fail(f"{rel} never reached a `type` keyword within four levels")
+                with self.assertRaises(Exception):
+                    Draft202012Validator.check_schema(tampered)
+                self.assertNotEqual(document, tampered,
+                                    "the tamper changed nothing, so the refusal above is vacuous")
+
+
+
 if __name__ == "__main__":
     unittest.main()

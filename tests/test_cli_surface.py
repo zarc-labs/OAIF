@@ -17,11 +17,14 @@ assesses runtime conformance; ``specification/interoperability.md:11`` keeps a m
 engineering disposition and this suite reports refusals, never permissions.
 """
 import ast
+import contextlib
+import importlib.util
 import inspect
 import io
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -2256,6 +2259,311 @@ class CliCommandExecution(unittest.TestCase):
         # The control: the real declarations pass the same guard, so the refusal above is the phantom.
         self.assertIn("Two surfaces share this parser",
                       cli._scope_epilog(dict(cli.build_parser()[1].choices)))
+
+
+# ---------------------------------------------------------------------------
+# The campaign-exit consumer, and the collection harness on a route that can start.
+#
+# Two 2026-12-24 audit rows land here. O2-017: ``coverage-report.yml`` captures the consolidated
+# campaign's exit status into ``OAIF_CAMPAIGN_STATUS`` and writes it into the published record as
+# ``campaign_exit_status``, and nothing committed reads the field back -- the audit measured run
+# 51619560439 publishing ``campaign_exit_status: 1`` on a run whose conclusion was ``success``. The
+# consumer is ``tools/campaign_gate.py`` and the class below is what executes it.
+#
+# O2-023 and O2-021: ``collection/run_checks.py`` spawns each of its ten suites as ``python -B
+# <path>``, which puts the suite's own directory on ``sys.path[0]`` and never the repository root --
+# the opposite of ``unittest discover``. That asymmetry is how owner decision F-6's fold broke the
+# lane on 2026-12-23, and the only workflow that ever invoked the harness names a branch the
+# repository does not carry, so the mode that broke was exercised only by a route that cannot start.
+# ``tests/test_layout.py`` loads each folded suite by path through ``tests/path_import_probe.py`` --
+# imports only, by design -- and the class below runs the harness itself, inside the job that can.
+#
+# Both classes live in this module rather than in a new one on purpose: ``verify-portable.yml``
+# names every test module it runs or declares absent, that list is a pinned file, and a new module
+# here would make the required job red until an owner edits a workflow.
+# ---------------------------------------------------------------------------
+
+CAMPAIGN_GATE = ROOT / "tools" / "campaign_gate.py"
+COVERAGE_WORKFLOW = REPO / "coverage-report.yml"
+HARNESS = ROOT / "collection" / "run_checks.py"
+
+# Measured on this host class: the eight portable legs ran in 61-62s wall (layout 17s, dialect4 26s,
+# behavior 3s, engineering 6s, authoring 1s, plus three script legs and the interpreter start-ups),
+# against the 60s bound ``tests/probe_bounds.py`` uses for a single CLI probe. The bound below is
+# that measurement with room for a loaded runner, so a firing bound means a stall, not a busy machine.
+HARNESS_BOUND_SECONDS = 300
+SINGLE_SUITE_BOUND_SECONDS = 180
+CAMPAIGN_BOUND_SECONDS = 120
+
+
+def load_campaign_gate():
+    """Import ``tools/campaign_gate.py`` by path, the mode every route that reaches it shares.
+
+    ``python -m unittest discover -s tests`` and ``python <path>`` place different directories on
+    ``sys.path[0]``, so a plain ``from tools import campaign_gate`` would satisfy one and fail the
+    other. This is the route ``collection/run_checks.py`` uses for its own suites.
+    """
+    spec = importlib.util.spec_from_file_location("oaif_campaign_gate", str(CAMPAIGN_GATE))
+    if spec is None or spec.loader is None:
+        raise AssertionError(f"no import spec for {CAMPAIGN_GATE}")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def probe_campaign_source(outcome):
+    """One test method that fails (``red``) or passes (``green``), assembled rather than written out.
+
+    The traceability census reads this file as raw text and treats a ``def test_`` inside a string
+    literal as a definition no loader can collect, which would ask the obligation table to cite a
+    function that does not exist. The child interpreter sees the assembled name normally.
+    """
+    if outcome == "red":
+        body = '        self.assertEqual(0, 1, "this campaign is red on purpose")\n'
+    elif outcome == "green":
+        body = "        self.assertEqual(1, 1)\n"
+    else:
+        raise AssertionError(f"unknown probe outcome {outcome!r}")
+    return ("import unittest\n\n\nclass Probe(unittest.TestCase):\n"
+            f"    def {'tes' + 't'}_probe(self):\n{body}\n\n"
+            "if __name__ == '__main__':\n    unittest.main()\n")
+
+
+def harness_checks():
+    """The harness's own CHECKS table read from source: (label, script, options, needs_validator)."""
+    tree = ast.parse(HARNESS.read_text(encoding="utf-8"))
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and any(
+                isinstance(target, ast.Name) and target.id == "CHECKS" for target in node.targets):
+            rows = []
+            for entry in node.value.elts:
+                label, script, options, needs_root = entry.elts
+                rows.append((label.value, script.value,
+                            [option.value for option in options.elts], bool(needs_root.value)))
+            return rows
+    raise AssertionError("collection/run_checks.py no longer declares a literal CHECKS table")
+
+
+def unittest_trailers(text):
+    """Each ``(collected count, outcome line)`` pair a child printed, so a pass cannot be vacuous."""
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    found = []
+    for index, line in enumerate(lines):
+        if line.startswith("Ran ") and " tests" in line and index + 1 < len(lines):
+            head = line.split()[1]
+            found.append((int(head) if head.isdigit() else -1, lines[index + 1]))
+    return found
+
+
+class CampaignExitConsumer(unittest.TestCase):
+    """tools/campaign_gate.py turns a captured campaign status into a propagating exit status."""
+
+    def write_report(self, work, document, name="coverage-report.json"):
+        path = Path(work) / name
+        path.write_text(json.dumps(document, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+        return path
+
+    def gate_over(self, *reports):
+        """Run the gate by path over report files and return the child process."""
+        return subprocess.run([sys.executable, "-B", str(CAMPAIGN_GATE),
+                               *[str(report) for report in reports]],
+                              capture_output=True, text=True, cwd=str(ROOT),
+                              timeout=CAMPAIGN_BOUND_SECONDS)
+
+    def run_probe_campaign(self, work, outcome):
+        """Start a one-method campaign the way the required job starts its own, and keep its status."""
+        suite = Path(work) / "tests"
+        suite.mkdir(parents=True)
+        (suite / "test_probe_campaign.py").write_text(probe_campaign_source(outcome),
+                                                     encoding="utf-8")
+        return subprocess.run([sys.executable, "-B", "-m", "unittest", "discover", "-s", "tests"],
+                              cwd=str(work), capture_output=True, text=True,
+                              timeout=CAMPAIGN_BOUND_SECONDS)
+
+    def test_a_red_campaign_exit_status_is_refused(self):
+        """Fail-before: the campaign really exits non-zero, and the gate really answers with a 1."""
+        gate = load_campaign_gate()
+        with tempfile.TemporaryDirectory() as raw:
+            campaign = self.run_probe_campaign(raw, "red")
+            self.assertNotEqual(campaign.returncode, 0,
+                                "the probe campaign came back green, so this arm measures nothing")
+            report = self.write_report(raw, {"format": gate.REPORT_FORMAT,
+                                             gate.STATUS_FIELD: campaign.returncode,
+                                             "commit": "36dcbb2155094fcba7b9b3e228682afffec499a4",
+                                             "measured": {"line_percent": 85.82}})
+            result = self.gate_over(report)
+            self.assertEqual(result.returncode, gate.EXIT_RED,
+                             f"a campaign that exited {campaign.returncode} was accepted as "
+                             f"evidence: {result.stdout}{result.stderr}")
+            self.assertIn("RED", result.stdout)
+
+    def test_a_green_campaign_exit_status_is_accepted(self):
+        """Pass-after: the identical route over a clean campaign returns 0, not a refusal."""
+        gate = load_campaign_gate()
+        with tempfile.TemporaryDirectory() as raw:
+            campaign = self.run_probe_campaign(raw, "green")
+            self.assertEqual(campaign.returncode, 0,
+                             f"the control campaign was red: {campaign.stderr[-400:]}")
+            report = self.write_report(raw, {"format": gate.REPORT_FORMAT,
+                                             gate.STATUS_FIELD: campaign.returncode})
+            result = self.gate_over(report)
+            self.assertEqual(result.returncode, gate.EXIT_GREEN,
+                             f"a green campaign was refused: {result.stdout}{result.stderr}")
+            self.assertIn("PASS", result.stdout)
+
+    def test_an_uncaptured_status_is_not_read_as_success(self):
+        """The producer's own defaults -- absent field, -1 sentinel, non-integer -- exit 2."""
+        gate = load_campaign_gate()
+        with tempfile.TemporaryDirectory() as raw:
+            for label, document in (("absent", {}),
+                                    ("sentinel", {gate.STATUS_FIELD: -1}),
+                                    ("boolean", {gate.STATUS_FIELD: True}),
+                                    ("string", {gate.STATUS_FIELD: "0"}),
+                                    ("foreign format", {gate.STATUS_FIELD: 0,
+                                                        "format": "oaif.something-else/9"})):
+                with self.subTest(shape=label):
+                    result = self.gate_over(self.write_report(raw, document))
+                    self.assertEqual(result.returncode, gate.EXIT_UNUSABLE,
+                                     f"{label} was not refused as unusable: {result.stdout}")
+
+    def test_the_status_reader_names_what_it_refused(self):
+        """The library entry points carry the refusals, so a caller need not parse stdout."""
+        gate = load_campaign_gate()
+        good = {"format": gate.REPORT_FORMAT, gate.STATUS_FIELD: 0}
+        self.assertEqual(gate.campaign_status(good), 0)
+        self.assertEqual(gate.campaign_status({gate.STATUS_FIELD: 3}), 3)
+        for document in ({}, {gate.STATUS_FIELD: -1}, {gate.STATUS_FIELD: None},
+                         {gate.STATUS_FIELD: True},
+                         {"format": "oaif.other/1", gate.STATUS_FIELD: 0}):
+            with self.subTest(keys=sorted(document)):
+                with self.assertRaises(gate.UnusableReport):
+                    gate.campaign_status(document)
+        self.assertEqual(gate.summarise(Path("coverage-report.json"),
+                                        dict(good, commit="abc", run_id="51619560439",
+                                             measured={"line_percent": 85.82})),
+                         "coverage-report.json: campaign_exit_status=0 [commit=abc, "
+                         "run_id=51619560439, line_percent=85.82]")
+        self.assertEqual(gate.summarise(Path("r.json"), {gate.STATUS_FIELD: 1}),
+                         "r.json: campaign_exit_status=1")
+        with tempfile.TemporaryDirectory() as raw:
+            red = self.write_report(raw, {gate.STATUS_FIELD: 1, "format": gate.REPORT_FORMAT},
+                                    name="red.json")
+            self.assertEqual(gate.load(red)[0], gate.EXIT_RED)
+            # The console route is redirected so a library assertion cannot write into the
+            # runner's own stream, which the harness leg below parses for unittest trailers.
+            stream = io.StringIO()
+            with contextlib.redirect_stdout(stream):
+                self.assertEqual(gate.main([str(red)]), gate.EXIT_RED)
+            self.assertIn("RED", stream.getvalue())
+
+    def test_multiple_reports_are_as_red_as_their_reddest_member(self):
+        """A batch cannot launder one red record behind green siblings."""
+        gate = load_campaign_gate()
+        with tempfile.TemporaryDirectory() as raw:
+            green = self.write_report(raw, {gate.STATUS_FIELD: 0, "format": gate.REPORT_FORMAT})
+            red = self.write_report(raw, {gate.STATUS_FIELD: 1}, name="red.json")
+            self.assertEqual(self.gate_over(green).returncode, gate.EXIT_GREEN)
+            self.assertEqual(self.gate_over(green, red).returncode, gate.EXIT_RED)
+            self.assertEqual(self.gate_over(red, green).returncode, gate.EXIT_RED)
+
+    def test_a_missing_report_is_refused_rather_than_ignored(self):
+        """An absent file is an absence of evidence, and the gate exits 2 rather than 0."""
+        gate = load_campaign_gate()
+        with tempfile.TemporaryDirectory() as raw:
+            result = self.gate_over(Path(raw) / "no-such-report.json")
+            self.assertEqual(result.returncode, gate.EXIT_UNUSABLE, result.stdout)
+            self.assertIn("not readable", result.stdout)
+
+    def test_producer_still_writes_the_field_this_gate_reads(self):
+        """Drift guard: renaming the captured field would silently detach the gate from the report."""
+        gate = load_campaign_gate()
+        text = COVERAGE_WORKFLOW.read_text(encoding="utf-8")
+        self.assertIn("OAIF_CAMPAIGN_STATUS", text,
+                      "the measurement step no longer captures the campaign status under the name "
+                      "this gate documents, so the producer-consumer contract is broken")
+        self.assertIn(f'"{gate.STATUS_FIELD}"', text,
+                      "the report assembler no longer writes the field tools/campaign_gate.py reads")
+
+    def test_the_gate_is_a_module_of_the_tools_surface(self):
+        """The tool answers --help and runs without a network, an install or the package."""
+        result = subprocess.run([sys.executable, "-B", str(CAMPAIGN_GATE), "--help"],
+                                capture_output=True, text=True, cwd=str(ROOT),
+                                timeout=CAMPAIGN_BOUND_SECONDS)
+        self.assertEqual(result.returncode, 0, result.stderr[-400:])
+        self.assertIn("--field", result.stdout)
+
+
+class CollectionHarnessRoute(unittest.TestCase):
+    """The harness that broke F-6 is run in its own import mode by a job that can start."""
+
+    def folded_suites(self):
+        return [row for row in harness_checks() if row[1].startswith("tests/")]
+
+    def test_every_folded_suite_is_in_the_portable_selection(self):
+        """The portable leg is the whole folded set, so one harness call covers all five suites."""
+        suites = self.folded_suites()
+        self.assertTrue(suites, "no suite is folded under the discovery root, so this leg measures "
+                                "nothing; owner decision F-6 folded five of them there on 2026-12-23")
+        for label, script, _options, needs_validator in suites:
+            with self.subTest(suite=script):
+                self.assertFalse(needs_validator,
+                                 f"{script} is only reachable through a legacy validator checkout, "
+                                 "so the portable leg does not run it")
+                self.assertTrue((ROOT / script).is_file(), f"{script} is not in the tree")
+
+    def test_the_harness_runs_end_to_end_on_the_required_route(self):
+        """``python -B collection/run_checks.py --portable`` exits 0 and reports every folded suite."""
+        result = subprocess.run([sys.executable, "-B", str(HARNESS), "--portable"],
+                                capture_output=True, text=True, cwd=str(ROOT),
+                                timeout=HARNESS_BOUND_SECONDS)
+        self.assertEqual(result.returncode, 0,
+                         f"the harness exited {result.returncode}: {result.stdout[-800:]}"
+                         f"{result.stderr[-800:]}")
+        selected = [row for row in harness_checks() if not row[3]]
+        for label, _script, _options, _needs_validator in selected:
+            self.assertIn(f"OAIF 4.0.0: {label}", result.stdout,
+                          f"the harness did not report running {label!r}")
+        self.assertIn(f"all {len(selected)} checks passed", result.stdout)
+        ran = unittest_trailers(result.stderr)
+        self.assertGreaterEqual(len(ran), len(self.folded_suites()),
+                                f"the harness reported {len(ran)} unittest trailers where its table "
+                                f"names {len(self.folded_suites())} suites under the discovery root")
+        self.assertTrue(all(outcome == "OK" for _count, outcome in ran),
+                        f"a folded suite reported something other than OK: {ran}")
+        self.assertTrue(all(count > 0 for count, _outcome in ran),
+                        f"a folded suite collected nothing: {ran}")
+
+    def test_a_folded_suite_run_by_path_reports_a_real_collection(self):
+        """One suite run directly in the harness's mode, so a harness-level pass is not alone."""
+        script = self.folded_suites()[0][1]
+        result = subprocess.run([sys.executable, "-B", str(ROOT / script)],
+                                capture_output=True, text=True, cwd=str(ROOT),
+                                timeout=SINGLE_SUITE_BOUND_SECONDS)
+        self.assertEqual(result.returncode, 0,
+                         f"{script} exited {result.returncode}: {result.stderr[-600:]}")
+        ran = unittest_trailers(result.stderr)
+        self.assertEqual(len(ran), 1, f"{script} printed {len(ran)} trailers, expected exactly one")
+        self.assertGreater(ran[0][0], 0, f"{script} collected no test method when run by path")
+
+    def test_the_harness_exit_status_refuses_a_red_suite(self):
+        """Fail-before control: a suite that really fails makes the harness fail, and names itself."""
+        with tempfile.TemporaryDirectory() as raw:
+            work = Path(raw)
+            (work / "collection").mkdir()
+            (work / "tests").mkdir()
+            shutil.copyfile(HARNESS, work / "collection" / "run_checks.py")
+            (work / "tests" / "test_layout.py").write_text(
+                "import unittest\n\n\nclass Red(unittest.TestCase):\n"
+                f"    def {'tes' + 't'}_refuses(self):\n        self.fail('planted red suite')\n"
+                "\n\nif __name__ == '__main__':\n    unittest.main()\n", encoding="utf-8")
+            result = subprocess.run([sys.executable, "-B",
+                                     str(work / "collection" / "run_checks.py"), "--portable"],
+                                    cwd=str(work), capture_output=True, text=True,
+                                    timeout=HARNESS_BOUND_SECONDS)
+            self.assertNotEqual(result.returncode, 0,
+                                "the harness reported success for a campaign whose first suite failed")
+            self.assertIn("FAILED: layout and versions", result.stderr)
+
 
 
 if __name__ == "__main__":

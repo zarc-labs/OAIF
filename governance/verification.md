@@ -102,8 +102,22 @@ disposition and SOVD attribution tranches landed, and again on 2026-12-22 when t
 gate landed: the candidate global catalog contains 120
 representative technology targets: 73 executable reference slices (15 wire, 8 restricted model,
 50 native API/ABI) and 47 planned/not-tested targets. 0 catalog entries are fully qualified and
-the completion gate stays BLOCKED. The consolidated suite in this tree is 1061 test methods
-(it stood at 1056 until 2026-12-24, when owner decision F-11's answer to the surface-budget pressure added
+the completion gate stays BLOCKED. The consolidated suite in this tree is 1082 test methods
+(it stood at 1076 until 2026-12-24, when the style contract landed six methods in
+`tests/test_temp_hygiene.py` over the record that `.editorconfig` stated a whitespace census it never
+asserted and no route ran a formatter; it stood at 1073 until 2026-12-24, when the published-document
+validity census landed three methods in `tests/test_schema_resolution.py` over the record that the
+normative grammar sat
+outside every Draft 2020-12 leg the suite runs; it stood at 1069 until 2026-12-24, when the
+collection-harness route landed four methods in
+`tests/test_cli_surface.py` (the module that now hosts it; a standalone module for it was folded there
+because any new test module needs an owner edit to the pinned portable matrix) over the record that no
+reachable workflow ran the harness whose
+import mode broke owner decision F-6; it stood at 1061 until 2026-12-24, when the campaign-exit
+consumer landed eight methods in `tests/test_cli_surface.py` over the record of a measured coverage
+run whose published ``campaign_exit_status`` was 1 -- a red campaign, a green check, and no committed
+reader of the field;
+it stood at 1056 until 2026-12-24, when owner decision F-11's answer to the surface-budget pressure added
 five methods in tests/test_status.py over the citation rule that keeps the budget honest -- one pinning the
 marker grammar to the one reserved shape, one refusing every use beyond the boundary the rule names, one
 proving the guard bites in the derivation rather than only in the classifier and that the unmarked shape

@@ -20,9 +20,19 @@
 #   final byte            493 files end with exactly one LF; 61 end with no newline;
 #                           6 end with a blank line
 #
-# Nothing here is an aspiration a formatter would enforce. pyproject.toml configures no formatter
-# and no test asserts a whitespace property, so an editor applying a rule this file does not state
-# would be introducing a change no gate asked for.
+# Re-measured 2026-12-24 at 85f69e3 over the 656 tracked files that git reports: 0 byte-order marks,
+# 0 tab-indented lines, 0 trailing-whitespace lines read with the carriage return stripped, and 0
+# files that fail to decode as UTF-8. The counts above are the values this file was written against,
+# not the values an editor can rely on now; the sentence below is what makes the difference a refusal.
+#
+# Nothing here is an aspiration a formatter would enforce. pyproject.toml configures no formatter and
+# requirements-verification.txt declares no lint or format distribution, so no external style tool
+# runs over this tree and none should be assumed. The three whitespace properties the [*] section
+# states are nevertheless asserted in-suite: tests/test_temp_hygiene.py::TreeStyleContract censuses
+# every tracked file for a byte-order mark, a tab-indented line, a trailing-whitespace line and a
+# non-UTF-8 decode, and refuses each on the consolidated verdict route. So an editor applying a rule
+# this file states cannot disagree with a gate, and one applying a rule this file does not state would
+# be introducing a change no gate asked for.
 #
 # WARNING — generated and digest-pinned content. The paths named in the generated-artifact
 # sections near the bottom MUST NOT be re-wrapped, re-indented or re-keyed by an editor. Ten of
