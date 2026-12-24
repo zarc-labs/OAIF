@@ -1,10 +1,10 @@
 {
   "format": "oaif.baseline/4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "984362cf76b587de4e05b950e60d463c6977a1ea",
-  "last_settled_verdict_run": 51612308889,
+  "source_revision": "d1adebe281bcc235718a738cb742b51f1b77d723",
+  "last_settled_verdict_run": 51633057762,
   "last_settled_verdict_tests": 1061,
-  "last_settled_verdict_revision": "7f727898c99018e766ce3d1450101391fc26b4f5",
+  "last_settled_verdict_revision": "3ee02e0c9a59d6263fa4968e4ef73e0780cd96c1",
   "verdict_at_source_revision": false,
   "verdict_revision_relation": "STRICT_ANCESTOR_OF_FROZEN_REVISION",
   "counts": {
@@ -1389,7 +1389,7 @@
     },
     {
       "path": "governance/evidence-retention.md",
-      "sha256": "d06f2d6f7d172561089d2975059c32cea77abedf143aa6bdde0f6af601b1be79",
+      "sha256": "a6b1d539f6d10464e913082ac35c25483d228ea74f4acc031deac6fc0ed3ec21",
       "size": 58617
     },
     {
@@ -1414,7 +1414,7 @@
     },
     {
       "path": "governance/normative-status.json",
-      "sha256": "a228bd0fed7725150592eaa87efe15cc50ef9934331c584959cf26f112679621",
+      "sha256": "eeb674e0b58bf451a0a0def33075d0bbd708af1a27a90d1feac8ad0fa0c753fd",
       "size": 183192
     },
     {
@@ -1578,8 +1578,8 @@
       "size": 134265
     },
     {
-      "path": "governance/relocation/review-census-5b11283.csv",
-      "sha256": "27945d693248c6e22e305b07bd67551318a442bc72528b7036b96cd46f983490",
+      "path": "governance/relocation/review-census-49b3da8.csv",
+      "sha256": "00b4c14123b37c09fe9ffb9588543e9120737c1c880507faec43c5a61bf5e6a9",
       "size": 78690
     },
     {
@@ -1599,8 +1599,8 @@
     },
     {
       "path": "governance/verification.md",
-      "sha256": "6b5771f2042a9ccb9efa188a026d8d5c0bf55cdef0459ffa840ce198c8f5ae0a",
-      "size": 310303
+      "sha256": "7f823e8def8e496f4dee5e52d3d021898e38c2972453887274d3a9322bad00ea",
+      "size": 317389
     },
     {
       "path": "grammar/DECISION.md",
@@ -1644,8 +1644,8 @@
     },
     {
       "path": "oaif/__main__.py",
-      "sha256": "a6415a9ff55bc90cc5a47ee34d2895963664079cc0c9369b937d96944dae1d26",
-      "size": 24487
+      "sha256": "509dc9d5c713bdd3095467082b932092d8eeb423c21b7793adb4b0dcac59dc9c",
+      "size": 24530
     },
     {
       "path": "oaif/architecture.py",
