@@ -302,7 +302,7 @@ governance/relocation/dialect4-contract-crosswalk.md,08caa97c2b1424183d676367f32
 governance/relocation/native-quarantine-2026-12-23.md,2549133b30046ff0dbfff9f2c99ef8a3f9e89689,22521,273,text,UTF-8 line scan,0,0
 governance/relocation/normative-status-ledger-seed.csv,6ec5805a31094833f5ebdcad7687296e4002761f,40149,550,text,UTF-8 line scan,0,0
 governance/relocation/owner-decision-request-F-11-surface-budget.md,53c73eb70299c6d9730a64c8330559f5c7a98874,21913,266,text,UTF-8 line scan,0,0
-governance/relocation/owner-decision-request-F-4-implementation.md,5d0c32b5f28089eae6dfe125505f1fec9c7d64a1,11005,150,text,UTF-8 line scan,0,0
+governance/relocation/owner-decision-request-F-4-implementation.md,7b09ad5b90c1c0d06762c45463d94b59c7682caa,13822,178,text,UTF-8 line scan,0,0
 governance/relocation/published-surface-budget-2026-12-23.md,ca45007c9fc0c32b2e1dc402a58edd1db05e0cd1,26487,185,text,UTF-8 line scan,0,0
 governance/relocation/release-acceptance-matrix-4.0.0.md,a000a5099de91fee41f5aeb48b729caf0a6cab7b,79959,550,text,UTF-8 line scan,0,0
 governance/relocation/release-artifacts.md,3beb3b2c01c82dd0427c3c9df8792295840ef530,14866,173,text,UTF-8 line scan,0,0
@@ -314,7 +314,7 @@ governance/terminology.md,cbb2bedc407456ac1eef2eba1196d0fde7c84b42,16446,199,tex
 governance/tool-qualification.md,7c320d1ec759cd166c632be27ffe95384c86bf11,12989,168,text,UTF-8 line scan,0,0
 governance/verification.md,ce7b1dd581e6322d71ba4673beaeb08715cd0838,256340,1114,text,UTF-8 line scan,0,0
 grammar/DECISION.md,a7766bbc964160b69450f95887985e70322a8512,35511,363,text,UTF-8 line scan,0,0
-grammar/capability-matrix.md,c79eef6986e0ff8c234d918377b9ff8d38b3f824,34417,269,text,UTF-8 line scan,0,0
+grammar/capability-matrix.md,f4ebf0aa09e7b1380896da03e1c2110da0e25fb4,56718,363,text,UTF-8 line scan,0,0
 grammar/contract-manifest.schema.json,51e7f82d3d4ff95ede3f2011d38c1a6d8e2d1e6a,25328,601,text,UTF-8 line scan; JSON parse,0,0
 grammar/ebnf.txt,2bc420f66475d22f305ee2ee43d44f0978d01719,35507,524,text,UTF-8 line scan,0,1
 grammar/identity-token-model.md,ae782f1373cc2d0b776586014114ca37fb0172ad,21572,292,text,UTF-8 line scan,0,0
