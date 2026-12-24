@@ -33,10 +33,62 @@
 # ``source = oaif``: the metric is "how much of the package this repository ships does the suite
 # execute". The suite's own files (``tests/*.py``, ``tests/peers/*.py``) are deliberately outside
 # it -- measuring the test code's self-coverage produces a number that cannot inform a release
-# decision -- and ``specification``, ``schemas``, ``governance``, ``bindings``, ``examples``,
-# ``conformance`` and ``research`` carry no Python at all except that test tree, so there is
-# nothing else to include. Measured over ``git ls-files "*.py"`` at the commit named below: 20
-# modules under ``oaif/``, 49 outside it, all of them tests or test peers.
+# decision -- and ``specification``, ``schemas``, ``bindings``, ``examples`` and ``conformance``
+# carry no Python at all, so there is nothing there to include.
+#
+# The sentence this paragraph replaces named six no-Python trees plus ``research`` and then
+# stopped, which read as "nothing else holds Python". That was a dated claim about a superseded
+# tree, not a rule, and it is corrected here rather than left to be inferred: owner decision G-3
+# moved the native lane to ``tools/`` on 2026-12-23, and ``research``, ``governance``,
+# ``collection``, ``sdk`` and the root each carry Python too. Re-measured over
+# ``git ls-files "*.py"`` on 2026-12-24 at 85f69e3: 168 tracked Python files -- 32 under ``oaif/``
+# (the whole instrumented scope), 86 under ``tests/``, 24 under ``tools/``, 20 under
+# ``collection/``, 2 under ``sdk``, 2 under ``research``, 1 under ``governance`` and
+# ``build_records.py`` at the root. The two figures in the paragraph below (20 modules under
+# ``oaif/``, 49 outside it, "all of them tests or test peers") are the hand measurement taken at
+# 41c7443 on 2026-12-20 and are kept as the date and revision they were taken on; at that revision
+# they held, and "all of them tests or test peers" no longer describes the 136 files outside
+# ``oaif/`` on this tree. What sits unmeasured, tree by tree, is the next block's subject.
+#
+# What this configuration does NOT measure, named tree by tree (audit finding PRD-311).
+#
+# Three trees sit outside ``source = oaif`` and no artifact this repository publishes reports a
+# percentage for any of them. They are UNMEASURED, which is a different fact from "measured at
+# zero", and the distinction is the point of writing it down instead of leaving it to be read off
+# an absent row.
+#
+# * ``tools/`` -- 24 tracked Python files, 7,893 lines, of which 22 modules and 7,248 lines are
+#   the native lane owner decision G-3 quarantined out of the package on 2026-12-23. The campaign
+#   reaches these modules through subprocess and path routes, and the instrumented process is the
+#   one started by ``python -m coverage run -m unittest discover -s tests``, so however much of the
+#   lane the consolidated verdict executes, none of it contributes a statement here. This is the
+#   largest relocated body and the only one carrying neither a figure nor a named absence -- until
+#   this block. Its execution stays evidenced by the consolidated verdict, as the NOTE 2026-12-23
+#   above records.
+# * ``sdk/`` -- 32 tracked paths across 13 language trees, exactly 2 of them Python
+#   (``sdk/PYTHON/oaif_contract.py``, ``sdk/PYTHON/oaif_roundtrip.py``). Every tree is a generated
+#   mirror written by ``oaif/sdk.py``, whose own rows ARE instrumented; a percentage over ``sdk/``
+#   would therefore measure the generator's emitted bytes, not a checker decision, and would move
+#   whenever the illustrative example moves. Uninstrumented on purpose, and now stated as such.
+# * ``tck/`` -- 70 tracked paths, and ZERO Python files among them (69 JSON fixtures plus
+#   ``tck/README.md``; ``kit.json`` is one of the 69). There is nothing in this tree for a Python
+#   tracer to instrument, so no scope change to this file could ever report a number for it. The
+#   TCK's reach is evidenced by the conformance run in the consolidated verdict, not by coverage.
+#
+# Why this file declares no second instrumented scope, which was the finding's other acceptance
+# limb ("a second instrumented scope reports a number for ``tools/``"). Coverage reads one
+# ``[run] source`` per configuration, so a second published figure needs a second invocation of the
+# tool plus its own ``combine``/``report``/``json`` triple. Every one of those commands lives in
+# ``.github/workflows/verify-coverage.yml`` (:221 the run, :312-314 combine, report and json) and
+# in ``.github/workflows/coverage-report.yml``, both among the nine paths the generated
+# ``governance/baseline-4.0.0.json`` digest-pins (measured 2026-12-24: 654 rows in ``files[]``,
+# each a ``(path, sha256, size)`` triple, 9 of them workflows). Adding a scope is therefore an
+# owner re-pin decision, not an edit this lane can make from a config file. Nor is widening
+# ``source`` here a cheaper route to the same number: folding 24 uninstrumented modules into the
+# existing scope would silently redefine the published "shipped package" figure by changing its
+# denominator, which is a change of claim rather than the addition of a measurement -- the opposite
+# of what a scope statement is for. What this lane could land without touching a pinned file is the
+# honest naming of the gap, which is this block.
 #
 # Exclusions. The complete list, each with the reason it is here:
 #
