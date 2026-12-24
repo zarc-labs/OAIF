@@ -96,7 +96,8 @@ from .catalog import ALL_PROFILES, PROFILE_GROUPS, summary as catalog_summary
 from .contract import (InvalidContract, MAX_BYTES, canonical, fail)
 from .status_io import (GATES_FILE, GOVERNANCE_DIR, OBLIGATION_ROW_PREFIX, SCHEMA_DIR, SPEC_DIR,
                         STATUS_FILE, binding_catalog, citation_state, committed_file_names,
-                        committed_schema, conformance_corpus, directory_members, gate_record,
+                        committed_schema_paths, conformance_corpus, declared_identity,
+                        directory_members, gate_record,
                         is_publishable_file, normative_clauses, obligation_rows, provenance_files,
                         read_published, toolchain_identity, verify_site, write_site)
 from .status_render import (INDEX_FILE, ROLE_VIEWS, VIEWS_DIR, VIEW_LINK_RX, VIEW_NAV, landing_page,
@@ -289,16 +290,33 @@ def site_path_for_identity(artifact_id: str, file_name: str) -> str:
 
 
 def declared_identities() -> list[tuple[str, str, str]]:
-    """(repository path, site path, identity) for every schema that declares an ``$id``."""
+    """(repository path, site path, identity) for every schema that declares an ``$id``.
+
+    The census is of every committed schema in the tree, not of one directory: widened 2026-12-24
+    [PRD-140] over `status_io.committed_schema_paths`, because `grammar/contract-manifest.schema.json`
+    moved out of `schemas/` on 2026-12-22 keeping its ``$id``, and a `schemas/`-only walk cannot see
+    an identity the site does not serve. Two identity shapes follow. An identity under the published
+    base is a Pages address and is served at exactly that path, whichever directory holds the file.
+    An identity that is an ``http(s)`` URL under some other host is refused outright: it claims to be
+    a site address this surface cannot honour. A bare artifact URN -- the `oaif:artifact/...`
+    identities under `extensions/schemas/` -- names no site path at all, so it is excluded from the
+    published set and counted by `tests/test_status.py` rather than dropped in silence.
+
+    The `schemas/` listing is taken first and for its own sake: an unreadable `schemas/` is a refusal
+    of the whole build, and that refusal must not depend on the widened census happening to reach it.
+    """
+    committed_file_names(SCHEMA_DIR)
     found = []
-    for name in committed_file_names(SCHEMA_DIR):
-        if not name.endswith(".json"):
+    for source_rel in committed_schema_paths():
+        artifact_id = declared_identity(source_rel)
+        if not artifact_id:
             continue
-        artifact_id = committed_schema(name).get("$id")
-        if not isinstance(artifact_id, str) or not artifact_id:
-            continue
-        source_rel = f"{SCHEMA_DIR}/{name}"
-        found.append((source_rel, site_path_for_identity(artifact_id, name), artifact_id))
+        if artifact_id.startswith(PAGES_BASE_URL + "/"):
+            site_rel = site_path_for_identity(artifact_id, PurePosixPath(source_rel).name)
+            found.append((source_rel, site_rel, artifact_id))
+        elif artifact_id.startswith(("http://", "https://")):
+            fail("status", f"{source_rel}: declared identity {artifact_id!r} is an http URL outside "
+                           f"the published base {PAGES_BASE_URL}; the site cannot serve it")
     return found
 
 
@@ -393,7 +411,17 @@ def surface(candidate_version: str) -> tuple[list[dict[str, Any]], dict[str, byt
         publish(rel, rel, read_published(rel))
 
     for source_rel, site_rel, artifact_id in declared_identities():
-        if publish(site_rel, source_rel, blobs[source_rel], artifact_id):
+        # A schema that declares its own repository path as its identity -- a document under
+        # `grammar/` or `governance/attributes/` -- reaches here before the citation closure has
+        # published it, so its bytes are read rather than expected in `blobs`.
+        raw = blobs[source_rel] if source_rel in blobs else read_published(source_rel)
+        if publish(site_rel, source_rel, raw, artifact_id):
+            identities[site_rel] = artifact_id
+        elif entries[site_rel].get("source") == source_rel:
+            # Already published from this very file, so this is one document with one path. The
+            # identity is still declared and still served: recording it here is what keeps a
+            # self-addressing schema out of the "declared but invisible" class PRD-140 found.
+            entries[site_rel]["canonical_id"] = artifact_id
             identities[site_rel] = artifact_id
 
     queue = sorted(path for path in entries if path.endswith(".md"))

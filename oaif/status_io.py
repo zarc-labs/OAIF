@@ -23,6 +23,7 @@ cannot account for, and leaves the judgement to the derivation layer.
 from __future__ import annotations
 
 import hashlib
+import json
 import os
 import platform
 import re
@@ -111,6 +112,45 @@ def committed_schema(name: str) -> dict[str, Any]:
     documents the checker validates against, and cannot end up reading a schema by a second path.
     """
     return read_local_schema(name)
+
+
+SCHEMA_SUFFIX = ".schema.json"
+
+
+def committed_schema_paths() -> list[str]:
+    """Every tracked document the repository shapes as a schema, wherever it lies.
+
+    Widened 2026-12-24 [PRD-140]. The identity census used to enumerate `schemas/` by name, and a
+    name-based census cannot see a move: `grammar/contract-manifest.schema.json` left that directory
+    on 2026-12-22 with its blob -- and so its declared ``$id`` -- unchanged, and no leg of the
+    publisher, the collision scan or the suite could any longer reach an identity that resolves to a
+    404. A document is a schema here when the repository says it is: the ``.schema.json`` suffix the
+    tree uses everywhere, plus the JSON documents under `schemas/` that predate the suffix
+    (`schemas/profiles.json`). Census of tracked paths, never of a working-tree walk, so an
+    uncommitted draft cannot join the published identity set.
+    """
+    return sorted(path for path in tracked_paths()
+                  if path.endswith(SCHEMA_SUFFIX)
+                  or (path.startswith(SCHEMA_DIR + "/") and path.endswith(".json")))
+
+
+def declared_identity(rel: str) -> str:
+    """The ``$id`` one committed schema declares, or an empty string when it declares none.
+
+    Read through `read_published`, the same bounded reader that publishes the bytes, so the census and
+    the surface cannot be measuring two documents. A schema whose ``$id`` is absent or is not a
+    non-empty string declares no identity and answers ``""``; a file the census names that is not
+    JSON at all is a refusal rather than a skip, because a schema nobody can parse is exactly the
+    shape an identity census must not pass over in silence.
+    """
+    try:
+        document = json.loads(read_published(rel).decode("utf-8"))
+    except (UnicodeDecodeError, ValueError) as exc:
+        fail("status", f"{rel}: declared-identity census cannot parse it as JSON ({exc})")
+    if not isinstance(document, dict):
+        return ""
+    artifact_id = document.get("$id")
+    return artifact_id if isinstance(artifact_id, str) else ""
 
 
 def is_publishable_file(rel: str) -> bool:

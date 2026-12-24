@@ -385,25 +385,44 @@ class StatusRecordChecks(unittest.TestCase):
         self.assertEqual(self.record["this_record"]["verification_verdict"], "NOT_EVALUATED_BY_THIS_RECORD")
 
     def test_declared_schema_identities_are_backed_by_published_paths(self):
+        """Every committed schema that declares a site identity is served at exactly that path.
+
+        Widened 2026-12-24 [PRD-140] from a `schemas/` listing to every committed schema in the tree.
+        The old census walked one directory, so a schema that moved out of it kept declaring the
+        identity the directory used to give it and nothing objecting: `grammar/contract-manifest.schema.json`
+        moved on 2026-12-22 with its blob unchanged and its `$id` therefore pointed at a Pages path no
+        build emitted. An identity outside the published base is not a Pages address and is not served:
+        the `oaif:artifact/...` identities under `extensions/schemas/` are counted and named below, so
+        the exclusion is a measured figure rather than a directory the census forgot to walk.
+        """
         base = status.PAGES_BASE_URL + "/"
-        declared = {}
-        for name in sorted(os.listdir(ROOT / "schemas")):
-            if not name.endswith(".json"):
+        declared, offsite = {}, {}
+        for rel in status.committed_schema_paths():
+            artifact_id = status.declared_identity(rel)
+            if not artifact_id:
                 continue
-            artifact_id = json.loads((ROOT / "schemas" / name).read_text(encoding="utf-8")).get("$id")
-            if isinstance(artifact_id, str) and artifact_id:
-                declared[name] = artifact_id
+            (declared if artifact_id.startswith(base) else offsite)[rel] = artifact_id
         self.assertTrue(declared)
-        for name, artifact_id in declared.items():
-            with self.subTest(schema=name):
-                self.assertTrue(artifact_id.startswith(base), artifact_id)
-                raw = (ROOT / "schemas" / name).read_bytes()
+        # Anti-vacuity for the widening: a census that still only saw `schemas/` would pass every
+        # assertion below while being exactly the census that missed the moved schema.
+        self.assertTrue([rel for rel in declared if not rel.startswith("schemas/")],
+                        "the widened identity census reaches no schema outside schemas/, so the "
+                        "widening is untested and a moved schema is invisible to it again")
+        self.assertTrue(offsite, "no committed schema declares an identity outside the published "
+                                 "base, so the exclusion below would be vacuous")
+        for rel, artifact_id in declared.items():
+            with self.subTest(schema=rel):
+                raw = (ROOT / rel).read_bytes()
                 item = self.paths[artifact_id[len(base):]]
-                self.assertEqual(item["source"], f"schemas/{name}")
+                self.assertEqual(item["source"], rel)
                 self.assertEqual(item["canonical_id"], artifact_id)
                 self.assertEqual(item["sha256"], hashlib.sha256(raw).hexdigest())
                 self.assertEqual(item["bytes"], len(raw))
                 self.assertIn((item["path"], raw), self.files)
+        for rel, artifact_id in sorted(offsite.items()):
+            with self.subTest(offsite_schema=rel):
+                self.assertNotIn(artifact_id, self.record["published"]["canonical_schema_ids"],
+                                 "a non-Pages identity is published as if it were a site address")
         self.assertEqual(len(declared), len(self.record["published"]["canonical_schema_ids"]))
         self.assertEqual(set(declared.values()), set(self.record["published"]["canonical_schema_ids"]))
         self.assertEqual([name for name in os.listdir(ROOT / "schemas") if (ROOT / "schemas" / name).is_dir()],
