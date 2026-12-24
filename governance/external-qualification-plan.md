@@ -238,7 +238,7 @@ stale paragraph behind.
 | `GATE-hardware_and_runtime_qualification` | NOT_RUN | NOT_RUN |
 | `GATE-independent_implementations` | NOT_RUN | NOT_RUN |
 | `GATE-independent_review` | NOT_RUN | NOT_RUN |
-| `GATE-normative_admission` | APPROVED (2026-12-24, `governance/adr/normative-admission-2026-12-24.md`) | NOT_RUN |
+| `GATE-normative_admission` | APPROVED | NOT_RUN |
 | `GATE-owner_design_direction` | RECORDED | NOT_RUN |
 | `GATE-production_qualification` | NOT_RUN | NOT_RUN |
 | `GATE-release_authorization` | NOT_GRANTED | NOT_RUN |
