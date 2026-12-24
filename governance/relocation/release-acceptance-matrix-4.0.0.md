@@ -270,8 +270,8 @@ The block above closes by carrying the citation rather than moving it, on the gr
 dispatched after them has settled to be citable". That was true of the tree `6ff9454` sat on and it stopped
 being true at 12:03Z the same day: the push that landed `0465fe1b08496d7e7fd18fd94925af04e52840eb`
 dispatched run 51580181265 on `main` and 51580183863 on `pre-main`, and both settled `success`. The sentence
-stands as the dated observation it was; this block is what replaced it, and `governance/verification.md:603`
-and `:604` carry the two rows. Every figure below was read at the cited revision in a detached worktree with
+stands as the dated observation it was; this block is what replaced it, and `governance/verification.md:611`
+and `:612` carry the two rows, having stood at `:603` and `:604` when this block was written at `e5c77bd` before the fold at `93fd556` put eight rows above them. Every figure below was read at the cited revision in a detached worktree with
 no uncommitted bytes, or from the remote -- not from the dirty tree this fold writes in.
 
 | Quantity | the fifth block, at `c7258b2` | this block, at `0465fe1` | how read |

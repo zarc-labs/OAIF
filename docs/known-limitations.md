@@ -368,7 +368,7 @@ These are recorded because a green check that cannot fail is worse than a missin
   restating a list. Measured through that function on this tree: 3 modules and 13 edges -- `__main__` 8,
   `register` 3, `vocabulary` 2. What this bullet asserted when it was filed is no longer in the tree: the
   two module-scope reads of the campaign facade are gone, because owner decision G-3 cut them and the only
-  package-side read of the lane is now the function-local import at `oaif/__main__.py:26`, while
+  package-side read of the lane is now the function-local import at `oaif/__main__.py:27`, while
   `oaif/vocabulary.py:54` reaches the native group through `oaif/catalog.py`. The campaign-reachability
   assertion moved with the file and now reads at `tests/test_layer_contract.py:342`, where the exemption is
   checked against the shipped package and the quarantined lane separately and a name in neither is refused.
@@ -381,7 +381,7 @@ These are recorded because a green check that cannot fail is worse than a missin
   `module_names()` is at `:123`, so a subpackage is no longer invisible and the non-recursive glob this
   bullet named is gone. The floor it also asked for exists, just not in that file:
   `tests/test_layer_contract.py:241` pins the package census at 32 modules -- 53 before owner decision G-3
-  moved 21 of them to `tools/` -- `:236` requires the declared layer contract to equal that census exactly,
+  moved 21 of them to tools/ -- `:236` requires the declared layer contract to equal that census exactly,
   and `tests/test_architecture_inventory.py:357` requires the inventory to name it again. An empty glob
   would fail all three, which is the failure the bullet said the suite could not produce.
 - `tests/test_version_authority.py` scans only `IDENTITY_TREES = ("oaif", "schemas", "bindings",
