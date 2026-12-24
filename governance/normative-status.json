@@ -2,12 +2,12 @@
   "actor": "DELEGATED_AGENT",
   "baseline_revision": "b3ee4be66669e742033a3a48876c42e82519b568",
   "counts": {
-    "informative": 552,
+    "informative": 555,
     "normative": 29,
     "historical": 24,
     "rationale": 49,
     "compatibility": 1,
-    "rows": 655
+    "rows": 658
   },
   "format": "oaif.normative-status/4.0.0",
   "generated_by": "governance/adr/derive-normative-status.py",
@@ -722,6 +722,11 @@
     },
     "conformance/profiles.md": {
       "basis": "R18; ledger UNLISTED/unclassified -- conformance machinery prose; it states what an implementer may claim and admits nothing (every one of these files opens with the same status line: PROPOSED / REVIEW ONLY / NON-NORMATIVE)",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "conformance/statement-index.json": {
+      "basis": "R14; ledger UNLISTED/unclassified -- portable vector or index; the clause that binds it is not yet authored",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
@@ -1585,7 +1590,7 @@
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "governance/relocation/review-census-727b2dc.csv": {
+    "governance/relocation/review-census-ba8b5b4.csv": {
       "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
       "review_status": "NOT_RECORDED",
       "status": "informative"
@@ -3095,6 +3100,11 @@
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
+    "tests/test_record_locators.py": {
+      "basis": "R13; ledger UNLISTED/unclassified -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
     "tests/test_release_gates.py": {
       "basis": "R13; ledger REGENERATE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
       "review_status": "NOT_RECORDED",
@@ -3172,6 +3182,11 @@
     },
     "tests/test_wire_interop.py": {
       "basis": "R13; ledger PRESERVE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tools/campaign_gate.py": {
+      "basis": "R12; ledger UNLISTED/unclassified -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
