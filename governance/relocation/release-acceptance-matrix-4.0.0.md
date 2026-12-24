@@ -387,10 +387,15 @@ number the seventh block stated for its own tip held.
 
 **Where the disposition quoted above actually lives, restated at this block.** The `release_eligibility` in the
 "what the run still proves" row is a key of the verifier's outcome line inside a hosted job log, not a key of
-the committed freeze record: that manifest has no such key. Its own disposition is the field `status`, at the
-value `FROZEN_REVIEW_CANDIDATE` the writer returns, and `governance/tool-qualification.md` carries the original
-correction rather than this paragraph introducing one. Nothing in this row or this register is an approval, a
-review, a qualification or a release decision.
+the committed freeze record: that manifest has no such key. Its top-level fields, read out of the record
+rather than typed into this sentence, are `format`, `status`, `source_revision`, the
+`last_settled_verdict_run` / `last_settled_verdict_tests` / `last_settled_verdict_revision` triple,
+`verdict_at_source_revision`, `verdict_revision_relation`, `counts` and `files`. Where the freeze record does
+keep a disposition it keeps it as `status`, at the value `FROZEN_REVIEW_CANDIDATE` the manifest writer returns;
+`release_eligibility` BLOCKED beside `files_verified` and `attested_scope` is what `verify()` computes and
+prints, and the verifier's output is not a field of the document it reads. `governance/tool-qualification.md`
+carries the original correction rather than this paragraph introducing one. Nothing in this row or this
+register is an approval, a review, a qualification or a release decision.
 
 **No row of the matrix changes status.** The green is a pipeline verdict over 1,056 self-tests of this
 repository's own records; every unmet limb of A01-A15 is an act this directive reserves to a human role or to an
