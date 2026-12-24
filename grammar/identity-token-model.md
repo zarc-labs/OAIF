@@ -27,7 +27,7 @@ must dispatch on `format` and must *not* read `version`; under F-c it must do th
 is the gap `grammar/ebnf.txt` §1 refuses to close on the lane's own authority.
 
 `version`/`revision` is narrower and closer to agreement: in both dialects it is the *contract's own*
-semver content revision, and the projection carries it unchanged as a value (`project.py:11` maps
+semver content revision, and the projection carries it unchanged as a value (`collection/dialect4/project.py:11` maps
 `version` → `revision`). The disagreement there is only in the lexical bound (`ebnf.txt` N2).
 
 ## 2. The disagreement is measured, and it is worse than "three generations"
@@ -99,20 +99,20 @@ list, so anything not in this table is **refused**, not dropped (§5).
 | `description` | `purpose` | identical string | 1:1 |
 | `members` | `interactions` | same key names inside; count preserved (410 → 410) | 1:1 |
 | `types` | `types` | same key names; count preserved (869 → 869) | 1:1 |
-| `format` | `format` | **not** identical: `oaif/3.0.0` → `oaif/4.0.0`, hard-coded by `project.py:10-11` | rewritten |
-| `profiles`, `facets`, `extensions`, `required_extensions` | — | no target key | refused at `project.py:9` |
+| `format` | `format` | **not** identical: `oaif/3.0.0` → `oaif/4.0.0`, hard-coded by `collection/dialect4/project.py:10-11` | rewritten |
+| `profiles`, `facets`, `extensions`, `required_extensions` | — | no target key | refused at `collection/dialect4/project.py:9` |
 
 ### 3.2 Member
 
 | Dialect 3 field | Dialect 4 field | Relation |
 | --- | --- | --- |
 | `kind` | `interaction` | renamed **and** its vocabulary is remapped (§4) |
-| `description` | `purpose` | renamed; D4 falls back to the member name when absent (`project.py:45`) -- an implicit default that `dialect4/README.md:7` claims the dialect does not have |
+| `description` | `purpose` | renamed; D4 falls back to the member name when absent (`collection/dialect4/project.py:45`) -- an implicit default that `collection/dialect4/README.md:7` claims the dialect does not have |
 | `type` | `value` | renamed, same type reference |
 | `availability` | `availability` | unchanged |
-| `access` | — | **no target key**; read as a gate at `project.py:48` and then discarded |
-| `unit`, `range` (member level) | — | **no target key, and the projection refuses rather than drops them**: `project.py:46` admits only `kind, type, access` on a property and `project.py:50` only `kind, type` on an event, so a member carrying `unit` is refused as an unknown key. D4 carries `unit`/`bounds` at the *type* level only (`project.py:22-25`) |
-| `effect`, `execution`, `outcomes`, `input`, `output`, `feedback`, `errors` (operation) | partially | `operation` maps only when `execution == "sync"` and `effect == "read_only"` (`project.py:55`), producing `calculation` with `request`/`result`/`errors` |
+| `access` | — | **no target key**; read as a gate at `collection/dialect4/project.py:48` and then discarded |
+| `unit`, `range` (member level) | — | **no target key, and the projection refuses rather than drops them**: `collection/dialect4/project.py:46` admits only `kind, type, access` on a property and `collection/dialect4/project.py:50` only `kind, type` on an event, so a member carrying `unit` is refused as an unknown key. D4 carries `unit`/`bounds` at the *type* level only (`collection/dialect4/project.py:22-25`) |
+| `effect`, `execution`, `outcomes`, `input`, `output`, `feedback`, `errors` (operation) | partially | `operation` maps only when `execution == "sync"` and `effect == "read_only"` (`collection/dialect4/project.py:55`), producing `calculation` with `request`/`result`/`errors` |
 
 ### 3.3 Type level
 
@@ -124,8 +124,8 @@ list, so anything not in this table is **refused**, not dropped (§5).
 | `items` | `element` | renamed |
 | `values` (enum codes) | `symbols` | renamed |
 | `variants` | `alternatives` | renamed |
-| `fields[].required` (boolean) | `fields[].presence` (`"required"`/`"optional"`) | boolean → enum, converted at `project.py:33-35`, which refuses a non-boolean |
-| `base` | `representation` | renamed; the **value set** narrows from 14 to 5 -- `schemas/interface.schema.json` enumerates 14 `base` values, `dialect4/schema.json` enumerates 5 `representation` values (`int32, int64, rational, uint32, uint64`), and `dialect4/model.py:15` `PRIMITIVES` holds 6 because it also carries `bool`, which `model.py:282` excludes from the admitted representations. The narrowing is enforced by the D4 checker, not by the mapping: `project.py:23` forwards `src["base"]` verbatim |
+| `fields[].required` (boolean) | `fields[].presence` (`"required"`/`"optional"`) | boolean → enum, converted at `collection/dialect4/project.py:33-35`, which refuses a non-boolean |
+| `base` | `representation` | renamed; the **value set** narrows from 14 to 5 -- `schemas/interface.schema.json` enumerates 14 `base` values, `dialect4/schema.json` enumerates 5 `representation` values (`int32, int64, rational, uint32, uint64`), and `collection/dialect4/model.py:15` `PRIMITIVES` holds 6 because it also carries `bool`, which `collection/dialect4/model.py:282` excludes from the admitted representations. The narrowing is enforced by the D4 checker, not by the mapping: `collection/dialect4/project.py:23` forwards `src["base"]` verbatim |
 | `range` | `bounds` | renamed |
 | `unit` | `unit` | unchanged name, **weaker rule** (D3 lexical UCUM-shaped vs D4 length + no edge whitespace) |
 | `array`, `map`, `nullable`, `tensor`, `external` | — | refused: `unsupported legacy type` |
@@ -168,7 +168,7 @@ value" is carried three ways and enforced once:
 
 1. In the **name**, by the `_event` suffix -- a convention no schema or checker reads.
 2. In the **`access` field**, present on the 205 properties and structurally forbidden on the 205
-   events (`$defs/member` gives the `event` branch no `access`; `project.py:51` passes only
+   events (`$defs/member` gives the `event` branch no `access`; `collection/dialect4/project.py:51` passes only
    `kind, type` for an event).
 3. In the **description prose** of every event member: "Optional change observation for *X*; no delivery
    or timing guarantee."
@@ -187,7 +187,7 @@ observable regularity of data.
   along with the only machine-readable form of the boundary; if it is kept, the grammar should put it on
   events too or state why a push needs no read-only declaration.
 - The event description is not derived from the property description; both are free prose of up to 4096
-  characters and they agree only because an author wrote them to. `project.py:45` supplies the member
+  characters and they agree only because an author wrote them to. `collection/dialect4/project.py:45` supplies the member
   name as the fallback for a missing `purpose`, which means the projection can invent a purpose string
   that the source contract never stated.
 
@@ -196,13 +196,13 @@ observable regularity of data.
 The rename is lossless on the used keyspace. It is **unprovable** on the declared-but-unused keyspace,
 and the honest version of that sentence is stronger than the prior assessment's:
 
-- Loss is *not* silent for the four unused root keys. `project.py:9` calls `keys(doc, (...six...))`,
+- Loss is *not* silent for the four unused root keys. `collection/dialect4/project.py:9` calls `keys(doc, (...six...))`,
   which requires the key set to be exactly the six, so a contract adding `facets`, `profiles`,
   `extensions` or `required_extensions` raises `unknown or missing key` and
   `generate_collection.py` fails to emit. The projection **refuses**. Corrects the prior claim, which
   said such a contract "would silently lose it in the projection, and no gate would fire".
 - Loss *is* unaddressed in the other direction and on two specific fields. (i) `access`: the projector
-  reads it and then drops it (`project.py:48`), so the D4 document is mute about writability. Any
+  reads it and then drops it (`collection/dialect4/project.py:48`), so the D4 document is mute about writability. Any
   consumer that needs the boundary must re-read the D3 source. (ii) The 12 unused D3 scalar bases and
   the 5 unused D3 type kinds: they are refused rather than misrepresented, which is the correct
   behaviour, but a refusal is only a guarantee while nothing needs the capability.
@@ -225,7 +225,7 @@ lane's statement is:
 
 1. **Contract identity comparison is exact code-point equality on the declared token, not
    normalisation-aware equality.** The grammars already make this safe by construction: D3 `id`
-   (`interface.schema.json:1458-1465`) and D4 `identity` (`model.py:26`) both restrict to
+   (`schemas/interface.schema.json:1458-1465`) and D4 `identity` (`collection/dialect4/model.py:26`) both restrict to
    `[a-z0-9_.]`, an ASCII class in which NFC, NFD, NFC-casefold and raw code-point equality coincide.
    There is therefore no character in the admitted identity alphabet for which the question has a
    second answer.

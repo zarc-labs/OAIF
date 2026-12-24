@@ -61,7 +61,7 @@ artifact, this wave or in a later proposal from this lane.** Rationale, anchored
    analysis, not the analysis."*
 2. **No text to build against.** `specification/references.md` holds the ISO 26262 row at series level
    with edition `NOT_VERIFIED`, explicitly because *"no part, edition or clause is asserted, because the
-   licensed text is not in this repository"*, and `tests/test_architecture_inventory.py:526` exists to
+   licensed text is not in this repository"*, and `tests/test_architecture_inventory.py:551` exists to
    forbid clause citations there. `NOT_OBTAINED — acquisition owner: functional-safety liaison`.
 3. **Nothing to populate it.** 0 of 410 members declare an `effect`; there are no operation, action or
    stream members; `hardware_qualified` is 0 and `independently_verified` is 0 in the completion register.

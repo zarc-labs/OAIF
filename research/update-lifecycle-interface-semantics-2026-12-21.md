@@ -64,7 +64,7 @@ git show 6724cbac:specification/references.md | grep -c 21448   -> 1
 
 The 5-hit probe quoted in gap-report AB-05 across 24089/21434/26262/21448 reproduces as 5 line
 hits in `specification/references.md`, of which `24089` appears exactly once — the series-level row
-at `references.md:51`: `| ISO 24089 | NOT_VERIFIED | Road vehicles, software update engineering.
+at `specification/references.md:51`: `| ISO 24089 | NOT_VERIFIED | Road vehicles, software update engineering.
 Not verified |`. The catalog probes are zero for all four tokens.
 
 Drift check at the branch head when this record was written (`9540a15524f90bdb5ca38d59b2279185bed06eec`):
@@ -142,7 +142,7 @@ of them.
 | **Validate** | semantic authoring checks | Validated interface metadata is the *input* an update-manifest consumer would draw on. | OAIF does not validate update packages, signatures or installations; validation here is review-time semantics only. |
 | **Bind** | `binding-catalog`, `wire-plan`, `model-plan`, `native-plan`; pin exact schema/selector/format/version/bounds (`future-interoperability.md` step 2) | Uptane's director/repository/targets delegation is a distribution-time trust chain; OAIF's Bind is a review-time record that pins exact artifacts so nothing unnamed passes silently. Both refuse unnamed artifacts — Uptane via signed delegation, OAIF via pinned review records. | Not an equivalence: Uptane operates at runtime distribution, OAIF offline at review. No Uptane edition is held (blocker). |
 | **Freeze** | `baseline-verify`, `governance/baseline-4.0.0.json` (immutable pinned revision) | The issue guidance's offline analogue of update staging: a frozen baseline is a known-good immutable state, comparable in *role* to a staged, verified update state — but it freezes a design baseline, not a rollout. | OAIF's freeze is not a deployment staging mechanism; no rollout, activation or cutover semantics are proposed. |
-| **Evolve** | `future-interoperability.md:48`; `compare`/`offer`/`requirement`/`match` | Where the update-lifecycle evidence obligations land (section 4.1). Every Evolve of an update-relevant contract repeats mapping and qualification for affected pairs, and its evidence packet carries the GSDV-45 obligations. | Evolve publishes reviewable contract change; it never authorizes deployment, release admission, certification or cutover (OAIF2-030; `release_authorization: NOT_GRANTED`). |
+| **Evolve** | `specification/future-interoperability.md:48`; `compare`/`offer`/`requirement`/`match` | Where the update-lifecycle evidence obligations land (section 4.1). Every Evolve of an update-relevant contract repeats mapping and qualification for affected pairs, and its evidence packet carries the GSDV-45 obligations. | Evolve publishes reviewable contract change; it never authorizes deployment, release admission, certification or cutover (OAIF2-030; `release_authorization: NOT_GRANTED`). |
 
 ### 4.1 The Evolve verb's evidence obligations (focus of this record)
 

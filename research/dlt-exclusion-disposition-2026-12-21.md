@@ -41,7 +41,7 @@ is a measurement and not a broken probe:
 
 - **ZARC** disables DLT explicitly rather than omitting it:
   `src/runtime/core/bindings/commonapi/commonapi.ini:6` reads `dlt=false`, and
-  `src/runtime/core/bindings/commonapi/vsomeip.json:9` reads `"dlt": "false"`. (The campaign
+  `src/runtime/core/bindings/commonapi/vsomeip.json:9` -- a ZARC path, not one in this repository reads `"dlt": "false"`. (The campaign
   register cites the second path as `bindings/commonapi/vsomeip.json`; the measured full path
   carries the `src/runtime/core/` prefix. Same file, corrected citation.)
 - **ZARC-Studio**: a text-only (`grep -I`) case-insensitive probe for `dlt`/`dlf` over the

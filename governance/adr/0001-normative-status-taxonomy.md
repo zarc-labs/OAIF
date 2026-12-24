@@ -39,7 +39,7 @@ A classification scheme was needed for the register. The options genuinely avail
   rewrite") is a statement about a *class* of document, so the class needs a name.
 * Per-file, not per-section, because the register is keyed by `git ls-files` and must be derivable by a
   command. A per-section scheme would be a hand-maintained second authority over prose, which is the
-  failure mode `oaif/vocabulary.py:1-37` was written to remove.
+  failure mode `oaif/vocabulary.py:1-44` was written to remove.
 * Every row carries `review_status: NOT_RECORDED`, all 560 of them. This is not a placeholder: a status
   assigned by an agent is a proposal, and the field exists so that no later reader can mistake it for a
   reviewed classification.

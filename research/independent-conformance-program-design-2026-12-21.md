@@ -83,7 +83,7 @@ cannot witness. This is the operational form of "organizationally independent" i
 ## 4. Independence structure required by GSDV-67
 
 GSDV-67's wanted evidence: "Two organizationally independent implementations pass applicable
-vectors and disclose exceptions" (`coverage-obligations.csv:68`). Design consequences:
+vectors and disclose exceptions" (`research/global-sdv-coverage-2026-12-18/coverage-obligations.csv:68`). Design consequences:
 
 1. **Two, not one.** One independent implementation proves cross-language reproducibility, not
    independence of agreement; two independently organized implementations that agree on the same

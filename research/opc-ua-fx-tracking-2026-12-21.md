@@ -96,8 +96,8 @@ specification contents.
   sources, FX version/edition detail is UNVERIFIED.
 - **OAIF-side status:** zero catalog coverage (probe above); the only OPC UA surface is the
   loopback uint32 client/server row; GSDV-16 (QoS vocabulary) and GSDV-21 (real-time execution)
-  remain refine-only (`dispositions.md:531,536`), and GSDV-18/-19 are deferred needing licensed
-  editions and (for TSN timing) hardware (`dispositions.md:533-534`).
+  remain refine-only (`research/global-sdv-coverage-2026-12-18/dispositions.md:531,536`), and GSDV-18/-19 are deferred needing licensed
+  editions and (for TSN timing) hardware (`research/global-sdv-coverage-2026-12-18/dispositions.md:533-534`).
 
 ## Cross-reference to the standards-body tracker (no duplication)
 

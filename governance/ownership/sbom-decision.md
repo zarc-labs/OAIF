@@ -88,7 +88,7 @@ Positive:
 
 1. No new contract identity, no new crosswalk family, no new catalog row. `bindings/catalog.json` and
    collection/ are frozen byte surfaces at this baseline and
-   `tests/test_layout.py:34-56` enforces a closed inventory with two-way set equality, so
+   `tests/test_layout.py:37-96` enforces a closed inventory with two-way set equality, so
    adding files inside the collection would break it. The exclusion costs nothing in digests.
 2. The GSDV-50 finding at `research/global-sdv-coverage-2026-12-18/dispositions.md:565` stays accurate.
    An SBOM family authored without the texts would have made that recorded statement false.

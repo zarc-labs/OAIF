@@ -27,7 +27,7 @@ qualification or approval claim is made.
 > `related_candidate_requirements` column reads `UNMAPPED`. … A reader must not infer liveness
 > support from OAIF.
 
-GSDV-46, the anchor row (`coverage-obligations.csv:47`, measured):
+GSDV-46, the anchor row (`research/global-sdv-coverage-2026-12-18/coverage-obligations.csv:47`, measured):
 
 > `"GSDV-46","supervision","P0","NEW","Health and fault supervision","Define heartbeat, health,
 > fault domain, watchdog policy metadata, degraded state and recovery reporting.","Exercise fault

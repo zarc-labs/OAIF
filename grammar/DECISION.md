@@ -36,10 +36,10 @@ schemas become documented projections of it, each with its own distinct `format`
 | --- | --- |
 | Corpus migration | All **25** normative contracts must change key names (`id`→ also `identity`, `version`→ also `revision`, `description`→ also `purpose`, `members`→ also `interactions`) or the grammar must accept two spellings of one fact permanently, which is a grammar with an unresolved synonym layer |
 | Checker migration | `oaif/contract.py` and `collection/dialect4/model.py` are two independent semantic checkers (869 types, 410 members vs. 5 primitives rules). A union grammar needs one checker to grow the other's rules or a third to be written. Both are on the critical path of wave 1's lane 1, which is editing `oaif/contract.py` **right now** |
-| Collection inventory breakage | `tests/test_layout.py:34-56` is a closed inventory with two-way set equality over 46 named paths + 25 contracts + 13 traces + 25 projections. Any new file the union needs inside collection/ breaks it (constraint C-4). Adding one outside it breaks nothing but splits the grammar's home across two trees |
+| Collection inventory breakage | `tests/test_layout.py:37-96` is a closed inventory with two-way set equality over 39 named paths + 25 contracts + 13 traces + 25 projections, the union of 102 pinned at `:91`. Any new file the union needs inside collection/ breaks it (constraint C-4). Adding one outside it breaks nothing but splits the grammar's home across two trees |
 | Freeze re-pin | 559 file digests in the freeze manifest move |
 | Capability risk | **Lowest.** No row of `capability-matrix.md` becomes `superseded-with-successor` by deletion; all 44 + 25 + 5 rows survive |
-| Conformance risk | The 918 value cases (820 + 34 + 64, asserted at `check_contracts.py:37`) all re-derive, but `generate_collection.py --check` compares byte-for-byte against the current emitter, so the union requires the emitter to be rewritten before the check can pass. That is a code change, which this wave is forbidden to make |
+| Conformance risk | The 918 value cases (820 + 34 + 64, asserted at `collection/dialect4/check_contracts.py:37`) all re-derive, but `generate_collection.py --check` compares byte-for-byte against the current emitter, so the union requires the emitter to be rewritten before the check can pass. That is a code change, which this wave is forbidden to make |
 | Semantic cost | A union of two grammars that disagree about whether an unbounded identity is legal (L-14), whether a unit is lexical or free text (L-16), and whether inventories are capped (L-12) is not a merge -- it is the conflict, hoisted. Each of those three needs its own ruling inside the union, so the union defers rather than removes F-4 |
 
 ### Option P -- pick one dialect and declare the other a projection
@@ -50,9 +50,9 @@ Two sub-branches, because "pick one" has two directions and their losses are not
 
 | Loss | Measured content |
 | --- | --- |
-| D4-only capabilities | **7 capabilities become inexpressible in the normative grammar**: the `ACTION_STATES`/`ACTION_TRANSITIONS` machine (5 states, 6 edges, `model.py:17-24`); the 26-class syntax vocabulary with 9 alphabets and its soundness/comeliness witness programme; `min_chars`/`max_chars` code-point bounds; `min_length` lower bounds; `unique` list uniqueness; the four local representations (JSON, CSV, OAIF-XML, JSON-lines, `file_formats.py`); and the 6-value `PRIMITIVES` set as an *enforced* rather than merely *enumerated* bound. None has a D3 field. Corpus instantiation today: **0 of 25 contracts** for the first five, so the loss is of declared capacity, not of written content |
+| D4-only capabilities | **7 capabilities become inexpressible in the normative grammar**: the `ACTION_STATES`/`ACTION_TRANSITIONS` machine (5 states, 6 edges, `collection/dialect4/model.py:17-24`); the 26-class syntax vocabulary with 9 alphabets and its soundness/comeliness witness programme; `min_chars`/`max_chars` code-point bounds; `min_length` lower bounds; `unique` list uniqueness; the four local representations (JSON, CSV, OAIF-XML, JSON-lines, `file_formats.py`); and the 6-value `PRIMITIVES` set as an *enforced* rather than merely *enumerated* bound. None has a D3 field. Corpus instantiation today: **0 of 25 contracts** for the first five, so the loss is of declared capacity, not of written content |
 | Executable material | The collection's 62 test methods, 3 SDK emitters and the 918-case value corpus all target D4 shapes. Redirecting them at D3 is a rewrite, not a rename |
-| Value semantics | D3 admits **no** general exact-rational *value* syntax on the wire the way D4 does: D4's `NUMBER` + `str(Fraction(v)) == v` (`model.py:49-58`) is a stronger canonical-value rule than D3's endpoint-scoped `exact()` (`contract.py:656-673`), which governs range endpoints and review values, not every numeric position |
+| Value semantics | D3 admits **no** general exact-rational *value* syntax on the wire the way D4 does: D4's `NUMBER` + `str(Fraction(v)) == v` (`collection/dialect4/model.py:49-58`) is a stronger canonical-value rule than D3's endpoint-scoped `exact()` (`oaif/contract.py:656-673`), which governs range endpoints and review values, not every numeric position |
 | Gain | `oaif/contract.py` is already wired into the reference checker, the schemas registry and `DATA_DIRS`; the 25 contracts are already D3; and the D3 grammar is the wider one on types (12 vs 10 forms) and on declared interaction kinds (5 vs 5, but with `stream` present only in D3) |
 
 #### Option P4 -- dialect 4 is authoritative; dialect 3 becomes the legacy input to a refusing projector
@@ -60,7 +60,7 @@ Two sub-branches, because "pick one" has two directions and their losses are not
 | Loss | Measured content |
 | --- | --- |
 | D3-only capabilities | **6 capability groups are destroyed**, and two of them are *used*: `kind: stream` (0 uses); member-level `unit`/`range` (used by D3's member branches, 0 of 410 instantiated); the 12-value outcome vocabulary (0 uses); the whole `facets` grammar across 6 axes (0 uses); `profiles`, 19 values (0 uses); extensions/`required_extensions` (0 uses); `external` + `$defs/artifactRef` (0 uses -- but it is the **only** construct in either grammar that can name an external artifact with a digest, which is exactly what WP-08 needs and what L-9 records); `tensor` with `layout: opaque` (0 uses); 12 of 14 scalar bases (0 uses); the 1 MiB / depth-48 / 50 000-node input census (**in use** on every read); the 1..128 inventory ceilings (**in use**) |
-| Security-relevant loss | The input census is the DoS floor. D4 `read_json` (`model.py:61-68`) checks duplicate keys and nothing else. Adopting D4 as authoritative removes the only byte, depth and node bound on untrusted input, and no gate would notice, because D4's tests do not measure it |
+| Security-relevant loss | The input census is the DoS floor. D4 `read_json` (`collection/dialect4/model.py:61-68`) checks duplicate keys and nothing else. Adopting D4 as authoritative removes the only byte, depth and node bound on untrusted input, and no gate would notice, because D4's tests do not measure it |
 | Identity widening | D4 `identity` and `revision` have no length bound (L-14, L-15), so the "authoritative" grammar becomes the *looser* one in three places: identifiers, revisions, unit labels (L-16) |
 | Consumer reality | Both known external consumers pin `oaif/2.0.0`, which neither dialect emits. Choosing D4 does not move a consumer closer to the installed pins |
 | Gain | A schema with all six root keys required (D3 requires five, so `types` is optional in D3 and mandatory in D4 -- D4 is stricter on completeness); lexical rules enforced in code rather than only in `maxLength` (ebnf N3); `purpose` required non-blank; exact rationals as the universal numeric value form |
@@ -93,7 +93,7 @@ code paths say otherwise.
    makes it one of three required keys on the property branch at `schemas/interface.schema.json:481`.
    Owner fork F-7 deleted that subscript together with the unreachable writable branch, so the
    raise-instead-of-refusing behaviour moved rather than disappeared: `oaif/models.py:119` now
-   subscripts it for the restricted model projection. `project.py:48` then reads it again and
+   subscripts it for the restricted model projection. `collection/dialect4/project.py:48` then reads it again and
    refuses the projection with `writable properties not projected` for any value other than `read`.
    So the field is the **only machine-readable form of the actuation boundary** in either grammar.
 2. Deleting it converts a checked boundary into an unchecked sentence. The contracts already carry the
@@ -110,7 +110,7 @@ narrower than it looks and is genuinely about §5's boundary, not about a field:
 - If OAIF contracts model read-observable state only -- which is what 205/205 values and the disclaimer
   prose assert -- then `access` should be **carried as a constant and narrowed to `const "read"`** in
   both dialects, and its 3-value enum in `interface.schema.json` deleted. The field then states a
-  boundary that cannot be violated, and `contract.py:1091-1092` (the writable-property branch) becomes
+  boundary that cannot be violated, and `oaif/contract.py:1091-1092` (the writable-property branch) becomes
   unreachable code that wave 3 removes. This is honest: it keeps the check and stops implying a
   capability OAIF does not claim.
 
@@ -149,7 +149,7 @@ Three notes on why this is a draft and not a closure:
   document's own honest finding is that **no removal is currently executable for conformance reasons**
   (0 contract-class register rows, 475/476 `NOT_RUN`). So the expiry is real only if WP-09's gate is
   built. Say so plainly rather than implying a working ratchet.
-- The projection already gives the strongest available answer: `project.py:9` **refuses** `facets`,
+- The projection already gives the strongest available answer: `collection/dialect4/project.py:9` **refuses** `facets`,
   `profiles`, `extensions` and `required_extensions` as unknown keys. So the surface is not silently
   droppable, contrary to the prior assessment. What remains is not a silent-loss risk but a
   **dead-capacity** question, which is a governance decision about the specification, not a projection
@@ -167,8 +167,8 @@ and are corrected here, because §5's branch prices depend on them.
 | ID | Prior claim | Measured at `b2e702d` | Effect |
 | --- | --- | --- | --- |
 | R-1 | "No document can satisfy both [schemas]" -- stated as a required-set disagreement only | Sharper: the D3 schema rejects **25/25** of its own corpus, on the `format` const alone, and passes on everything else | F-4 is not a theoretical incompatibility; the schema is currently wrong about the files it is named after. Raises the priority and lowers the ambiguity of what to fix |
-| R-2 | "A single contract adding `facets.timing` would silently lose it in the projection, and no gate would fire" | A gate does fire: `project.py:9` applies a closed six-key set and raises `unknown or missing key`; `generate_collection.py --check` compares bytes and would fail | The declared-but-unused surface is a dead-capacity problem, **not** a silent-loss problem. Changes §4's framing and removes the urgency argument for withdrawing `facets` |
-| R-3 | "option 2 [delete `access`] is the correct reading"; a constant-valued field is "documentation disguised as data" | `access` is read and enforced at `contract.py:1088-1092` and `project.py:48` | Deleting it would remove the only enforced actuation boundary. §3 drafts the opposite position |
+| R-2 | "A single contract adding `facets.timing` would silently lose it in the projection, and no gate would fire" | A gate does fire: `collection/dialect4/project.py:9` applies a closed six-key set and raises `unknown or missing key`; `generate_collection.py --check` compares bytes and would fail | The declared-but-unused surface is a dead-capacity problem, **not** a silent-loss problem. Changes §4's framing and removes the urgency argument for withdrawing `facets` |
+| R-3 | "option 2 [delete `access`] is the correct reading"; a constant-valued field is "documentation disguised as data" | `access` is read and enforced at `oaif/contract.py:1088-1092` and `collection/dialect4/project.py:48` | Deleting it would remove the only enforced actuation boundary. §3 drafts the opposite position |
 
 ## 6. Recommendation to the owner, stated as a question with a cost per answer
 

@@ -74,7 +74,7 @@ stated reservation, read against `TIMING_ORDER` derived from the schema (`oaif/a
 class than its class ceiling, unless the component states a `reservation`.
 
 Loss: **the refusal cannot fire for the normative collection.** `review()` reads obligations through
-`_facet_sets()` (`oaif/architecture.py:442`), which reads `facets` from the document and from each member —
+`_facet_sets()` (`oaif/architecture.py:443`), which reads `facets` from the document and from each member —
 and `facets` appears 0 times as a structural key in all 25 contracts. So today the HPC ceiling rule has no
 input from the normative collection; it fires only on `examples/*.yaml`, which are illustrative. Recording
 that as a limitation is the deliverable, not a workaround.

@@ -8,14 +8,14 @@ implementation may say about conformance, written against the obligations that a
 ## 1. What this clause governs
 
 A conformance claim in OAIF is a claim against the normative obligation register. That register is
-`specification/core.md:99` ("## 7. Normative obligation register"), it runs from `OAIF2-001` at
-`specification/core.md:103` to `OAIF2-105`, and it holds 105 bullets. The clause is derived from the
+`specification/core.md:110` ("## 7. Normative obligation register"), it runs from `OAIF2-001` at
+`specification/core.md:114` to `OAIF2-106` at `specification/core.md:219`, and it holds 106 bullets. The clause is derived from the
 register's own closing rule, which this document repeats rather than replaces:
 
 > A conformance claim is a claim against this register. An implementation making one MUST name the
 > identifiers it meets, the evidence for each, and the identifiers it does not; naming no exclusion is
 > itself a claim that needs evidence. This register does not make any implementation conformant, and
-> no tool in this repository evaluates a claim made against it. — `specification/core.md:209`
+> no tool in this repository evaluates a claim made against it. — `specification/core.md:221`
 
 Three consequences follow mechanically.
 
@@ -25,9 +25,9 @@ Three consequences follow mechanically.
 2. **The obligation verbs are the ones the register uses.** `specification/core.md:5` reserves MUST,
    MUST NOT, SHOULD and MAY in the RFC 2119 / RFC 8174 sense and subjects them to normative approval,
    which has not happened. Measured census, reproducible with
-   `sed -n '99,209p' specification/core.md | grep -o 'MUST NOT\|MUST\|SHOULD\|MAY' | sort | uniq -c`
-   for the register and the same pipeline over `sed -n '1,98p'` for everything before it: inside §7
-   (lines 99–209) 255 MUST, 84 MUST NOT, 4 MAY, 0 SHOULD; in §1–§6 outside it 8 MUST, 11 MUST NOT, 2
+   `sed -n '114,219p' specification/core.md | grep -o 'MUST NOT\|MUST\|SHOULD\|MAY' | sort | uniq -c`
+   for the register and the same pipeline over `sed -n '1,113p'` for everything before it: inside §7
+   (lines 114–219) 258 MUST, 84 MUST NOT, 5 MAY, 0 SHOULD; in §1–§6 outside it 8 MUST, 11 MUST NOT, 2
    SHOULD, 3 MAY. Those 24 verbs outside §7 are normative prose with no identifier and no case; they
    are tracked in `conformance/statement-map.md` and are not claimable today.
 3. **No evaluator exists.** No tool in this repository scores a claim against the register. A claim is
@@ -66,7 +66,7 @@ Permitted, with evidence attached:
 - that it passes the kit cases in tck/cases/, citing case ids and the report `rungs_reached`, with
   `oaif/tck.py:115` understood as the rule that makes a near-miss refusal for another reason a
   `FORGED_PASS` rather than a result;
-- which of the 105 identifiers it does not meet. `OAIF2-095` requires a report to state the external
+- which of the 106 identifiers it does not meet. `OAIF2-095` requires a report to state the external
   stage it defers together with what that stage requires, and to carry no approval.
 
 Not permitted:
@@ -96,7 +96,7 @@ So the distinction this clause draws is:
 
 | Act | Permitted? | Why |
 | --- | --- | --- |
-| Self-declaration naming identifiers, evidence and exclusions | YES | this is what `specification/core.md:209` describes |
+| Self-declaration naming identifiers, evidence and exclusions | YES | this is what `specification/core.md:221` describes |
 | Self-certification ("we certify ourselves OAIF-conformant") | NO | no mark, no designated body, no evaluator, no approved normative status |
 | Third-party attestation | NOT DEFINED | the role exists in `conformance/interop-programme.md` and is `VACANT` |
 | An agent asserting conformance on an implementer's behalf | NO | agent-authored work is not an independent review |
@@ -113,7 +113,7 @@ implies the other, and no combination of them is presently assertible from this 
   is NOT_OBTAINED — source document not available in this environment; acquisition owner: ROLE
   `itu-t-sdv-text-acquirer` (VACANT). `SECONDARY_ONLY` for its existence: known from the owner's
   directive text, not from the primary source.
-- The reverse also holds: an external conformance mark is not OAIF evidence. Nothing in the 105
+- The reverse also holds: an external conformance mark is not OAIF evidence. Nothing in the 106
   identifiers can be discharged by another body's certificate.
 - Claiming both, in one sentence, requires a mapping between the two identifier systems. No such
   mapping exists here, and a row of `conformance/statement-map.md` whose external side has no OAIF
@@ -152,7 +152,7 @@ this is the fail-closed rule in `governance/compatibility.json`.
 
 It does not make any implementation conformant. It does not qualify the reference checker, which is
 one implementation of the grammar and can never earn `INDEPENDENT_IMPLEMENTATION_VERIFIED` for itself.
-It does not assert that the 105 identifiers are correct, complete or approved — `specification/core.md`
+It does not assert that the 106 identifiers are correct, complete or approved — `specification/core.md`
 calls them *proposed* obligations, the register's status is candidate, and
 `specification/architecture.md:241` refuses to reconstruct a decision log that would make them look
 settled. It records no reviewer and no approval, and none can be recorded by an agent.

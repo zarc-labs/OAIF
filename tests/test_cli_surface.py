@@ -1802,7 +1802,7 @@ class CliSurface(unittest.TestCase):
 
         A template emitted for a catalog entry is a report the assessor parses, and an unfiled
         report ends at `BLOCKED` with exit 2, which is the behaviour
-        ``specification/engineering-guide.md:60`` documents. Nothing here invokes a native
+        ``specification/engineering-guide.md:62`` documents. Nothing here invokes a native
         toolchain, so the result is not qualification evidence for any technology.
         """
         catalog = json.loads((ROOT / "bindings" / "catalog.json").read_text(encoding="utf-8"))

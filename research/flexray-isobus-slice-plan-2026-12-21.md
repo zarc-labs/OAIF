@@ -61,9 +61,9 @@ asserted anywhere in this record.
 for *both* rows live in the industry survey. A case-insensitive probe for
 `ISOBUS|11783|agricultur` over `inputs/industry-sdv-stack-survey-2026-12-21.md` returns **zero
 hits** (positive control in the same probe family: `FIBEX` matches at line 86, so the probe is not
-vacuous). The ISOBUS anchors live instead in `inputs/oaif-coverage-inventory-2026-12-21.md:36`
+vacuous). The ISOBUS anchors live instead in `inputs/oaif-coverage-inventory-2026-12-21.md:36` (study input, never committed here)
 (vehicle_network family listing "ISO 11783 / ISOBUS (P)") and in the gap report's §2
-vehicle_network table (`GAP-REPORT.md:87`: "ZARC has ISOBUS virtual-verification workflows; OAIF
+vehicle_network table (`GAP-REPORT.md:87` (study output, never committed here): "ZARC has ISOBUS virtual-verification workflows; OAIF
 row unplanned-for-test"). The FIBEX half of the premise holds; the ISOBUS half is sourced from the
 coverage inventory and gap report, not the survey.
 

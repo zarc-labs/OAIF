@@ -230,7 +230,7 @@ Structural validity is decided by the schema. Semantic obligation is decided by 
 A generated file that disagrees with the declaration it restates is a defect in the generator, not
 a second authority. `oaif/vocabulary.py` implements exactly this stance for the profile blocks it
 owns: it regenerates the restatement and refuses a target whose committed bytes are not already its
-own canonical form (`oaif/vocabulary.py:212`). The same rule generalises: a disagreement between a
+own canonical form (`oaif/vocabulary.py:219`). The same rule generalises: a disagreement between a
 committed artifact and its source is resolved by regenerating the artifact or by fixing the source,
 never by letting the artifact's bytes stand as evidence of intent.
 

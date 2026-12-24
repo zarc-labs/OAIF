@@ -123,7 +123,7 @@ a tool's confidence of use rises with (a) the extent to which the tool could gen
 silently, and (b) the rigor with which the tool's own qualification is established. Both are arguments
 about OAIF's checkers that today have known answers:
 
-* *Incorrect output generated undetected* is high for this tree's core path: `oaif/vocabulary.py:212`
+* *Incorrect output generated undetected* is high for this tree's core path: `oaif/vocabulary.py:219`
   refuses to regenerate a schema that is not already in the generator's canonical form precisely because
   a generator that also rewrote layout would bury a semantic change in a whole-file diff. The concern is
   real enough that the code handles it.

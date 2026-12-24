@@ -357,20 +357,33 @@ twelve are open. See `GOVERNANCE.md`.
 
 **Shows:** `governance/release-gates.json`, `gate_state_provenance` and `gate_evidence`.
 
-## 14. Three known defects in the gates that check the gates
+## 14. Three known defects in the gates that check the gates, two of them repaired since filing
 
 These are recorded because a green check that cannot fail is worse than a missing one.
 
-- `tests/test_layer_contract.py:79-81` reads only module-scope `Import` and `ImportFrom` statements where
-  `statement.level and statement.module` is the guard, so `from . import x, y` — for which
-  `ast.ImportFrom.module` is `None` — is skipped. The sibling reader at
-  `tests/test_architecture_inventory.py:115-119` handles the case. 17 modules disagree between the two,
-  `oaif/vocabulary.py:46` and `oaif/__main__.py:13` import `native` invisibly to the layer gate, and the
-  campaign-reachability assertion at `tests/test_layer_contract.py:181` therefore passes vacuously. Its
-  positive control at `:186-188` probes the function, not the reader, so it does not catch this.
-- `tests/test_cli_surface.py:83-84` builds `module_names()` from `PKG.glob("*.py")`, which is
-  non-recursive, and the consuming test at `:699-711` sets no floor on the resulting census. A
-  subpackage under oaif/ would be invisible to it, and an empty glob would not fail.
+- Repaired, and re-measured here on 2026-12-24 rather than left as filed. The reader is
+  `tests/test_layer_contract.py:78` (`import_graph(root=None, bare_imports_visible=True)`), the bare
+  `from . import x, y` form is read at `:108-111`, and `bare_import_edges()` at `:122` reports the
+  difference between the repaired reader and the blind one so the assertion measures the repair instead of
+  restating a list. Measured through that function on this tree: 3 modules and 13 edges -- `__main__` 8,
+  `register` 3, `vocabulary` 2. What this bullet asserted when it was filed is no longer in the tree: the
+  two module-scope reads of the campaign facade are gone, because owner decision G-3 cut them and the only
+  package-side read of the lane is now the function-local import at `oaif/__main__.py:26`, while
+  `oaif/vocabulary.py:54` reaches the native group through `oaif/catalog.py`. The campaign-reachability
+  assertion moved with the file and now reads at `tests/test_layer_contract.py:342`, where the exemption is
+  checked against the shipped package and the quarantined lane separately and a name in neither is refused.
+  The 17 disagreeing modules and the two anchors this bullet first cited -- oaif/vocabulary.py line 46 and
+  oaif/__main__.py line 13, as read then -- are kept here as the measurement they were, in prose rather than
+  in the path-and-number form this register's walk reads: the first of those lines is blank on this tree, and
+  the second is now the module-scope relative import of the eight package modules, which no longer names the
+  lane, which is the whole content of the repair.
+- Repaired in both limbs. `module_paths` reads `rglob("*.py")` at `tests/test_cli_surface.py:119` and
+  `module_names()` is at `:123`, so a subpackage is no longer invisible and the non-recursive glob this
+  bullet named is gone. The floor it also asked for exists, just not in that file:
+  `tests/test_layer_contract.py:241` pins the package census at 32 modules -- 53 before owner decision G-3
+  moved 21 of them to `tools/` -- `:236` requires the declared layer contract to equal that census exactly,
+  and `tests/test_architecture_inventory.py:357` requires the inventory to name it again. An empty glob
+  would fail all three, which is the failure the bullet said the suite could not produce.
 - `tests/test_version_authority.py` scans only `IDENTITY_TREES = ("oaif", "schemas", "bindings",
   "examples", "governance")`. Root-level and `docs/` files fall outside the scan, so version-bearing
   prose added at the repository root — including `CHANGELOG.md` and this file — is ungated by that

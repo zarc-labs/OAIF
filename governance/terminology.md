@@ -17,7 +17,7 @@ twelve terms against the artifact that fixes each meaning
 
 That section stays the **definition authority**. This file does not restate its wording — a second
 copy of a definition is a second place to be wrong, which is the failure mode
-`oaif/vocabulary.py:1-37` exists to remove for profile names. What this file adds is the missing half:
+`oaif/vocabulary.py:1-44` exists to remove for profile names. What this file adds is the missing half:
 a status column, an alignment column for external vocabularies, and a lifecycle that says who may move
 a term and what an unapproved term may not be used for.
 
@@ -53,7 +53,7 @@ A term may not be approved while the tree uses it in more than one sense unless 
 artifact** (three senses, `:317`), and declares a third non-normative: **observation** ("The
 specification never defines the word; it is example vocabulary, not a normative term", `:323`). A new
 homograph is either disambiguated with a qualified name or it blocks approval. The
-`HOMOGRAPH_EXEMPTIONS` map at `oaif/vocabulary.py:138` is the executable precedent: an exemption must
+`HOMOGRAPH_EXEMPTIONS` map at `oaif/vocabulary.py:145` is the executable precedent: an exemption must
 name why it is not a restatement, and a stale exemption is caught because each is asserted to still
 address committed content.
 
@@ -138,12 +138,12 @@ module docstring, which is an `informative` artifact, so none is available to no
 | contract profile | `oaif/vocabulary.py:5`, `contract_vocabulary` at `:76` | Draft | — |
 | slice profile | `oaif/vocabulary.py:7`, `slice_vocabulary` at `:81` | Draft | — |
 | layer profile registry | `oaif/vocabulary.py:7-8` (`wire`/`models`/`native` `PROFILES`) | Draft | — |
-| derived block | `oaif/vocabulary.py:60-73` (`Block`), list at `:98` | Draft | — |
-| homograph exemption | `oaif/vocabulary.py:138` | Draft | — |
-| drift | `oaif/vocabulary.py:251` | Draft | — |
-| underived (stray) literal | `oaif/vocabulary.py:260` | Draft | — |
-| closed-world vocabulary | `oaif/vocabulary.py:33-36` | Draft | — |
-| ordering contract (byte stability) | `oaif/vocabulary.py:25-31` | Draft | — |
+| derived block | `oaif/vocabulary.py:67-80` (`Block`), list at `:105` | Draft | — |
+| homograph exemption | `oaif/vocabulary.py:145` | Draft | — |
+| drift | `oaif/vocabulary.py:258` | Draft | — |
+| underived (stray) literal | `oaif/vocabulary.py:267` | Draft | — |
+| closed-world vocabulary | `oaif/vocabulary.py:40-43` | Draft | — |
+| ordering contract (byte stability) | `oaif/vocabulary.py:32-38` | Draft | — |
 
 ### 4.5 Terms this lane introduced
 

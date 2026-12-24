@@ -42,7 +42,7 @@ The permitted mapping relation, in order:
    unit, values, variants`. Anything else — priority, deadline, reliability, durability, endianness,
    alignment, error code — is **not in the contract** and cannot be mapped from it.
 2. A deployment component states `architecture` + `substrate`, optionally `inside`, `contract` (a digest pin)
-   and `reservation`. `add_component` (`oaif/architecture.py:752`) refuses a substrate outside `SUBSTRATES`;
+   and `reservation`. `add_component` (`oaif/architecture.py:753`) refuses a substrate outside `SUBSTRATES`;
    `review()` (`:537`) refuses a substrate the class does not declare, a nesting the class declares no
    admission for, a host substrate that cannot carry the nested one, and a cycle.
 3. `review()` additionally refuses a pinned contract whose declared `timing.class` is **stricter than the

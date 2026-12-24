@@ -8,8 +8,8 @@ marked candidate; nothing here admits an obligation, maps a standard, or records
 
 | Identity system | Authority | Members | Traces to |
 | --- | --- | --- | --- |
-| Normative statements | `specification/core.md:99` (§7 register, bullets from `specification/core.md:103`) | **105** `OAIF2-NNN` | `specification/requirements.md` rows, which cite test methods by name |
-| Specification-suite cases | `tests/*.py` | **1,011** methods (949 before owner decision F-6 folded the collection's suites in), `^\s*(?:async\s+)?def\s+(test_\w+)` | 105 statements, via `tests/test_traceability.py:184` |
+| Normative statements | `specification/core.md:110` (§7 register, bullets from `specification/core.md:114` to `:219`) | **106** `OAIF2-NNN` | `specification/requirements.md` rows, which cite test methods by name |
+| Specification-suite cases | `tests/*.py` | **1,061** methods (949 before owner decision F-6 folded the collection's suites in), `^\s*(?:async\s+)?def\s+(test_\w+)` over the 80 `tests/test_*.py` modules -- the same pattern also matches 7 names in `tests/evidence_class_samples.py`, which the runner never collects -- so the census is of collected methods | 106 statements, via `tests/test_traceability.py:184` |
 | Kit activities | `governance/missions/oaif-3.0.0-global-sdv-mission.md` §18, read by `oaif/tck.py:213` | **20** `TCK-*` cases over 48 fixture files | mission bullets **only** |
 | Canonicalisation vectors | `conformance/manifest.json:1` | **35** `OAIF-CAN-NNN` | `tests/test_conformance_vectors.py`, not to any statement |
 | §12 verification areas | the owner's directive | 14 | nothing in-tree |
@@ -39,8 +39,8 @@ Three measured disconnects make this a gap rather than a relabelling exercise:
   at the frozen revision.
 - **Proposed, not adopted:** `NS-<file>-<section>-<nn>` for a normative verb that lives outside the §7
   register. Measured population: 24 verbs in `specification/core.md` §1–§6 (8 MUST, 11 MUST NOT, 2
-  SHOULD, 3 MAY — `sed -n '1,98p' specification/core.md | grep -o 'MUST NOT\|MUST\|SHOULD\|MAY' | sort | uniq -c`)
-  and 32 in `specification/semantics.md` (18 MUST, 11 MUST NOT, 3 MAY) with zero ids in that file.
+  SHOULD, 3 MAY — `sed -n '1,113p' specification/core.md | grep -o 'MUST NOT\|MUST\|SHOULD\|MAY' | sort | uniq -c`)
+  and 33 in `specification/semantics.md` (19 MUST, 11 MUST NOT, 3 MAY) with zero ids in that file.
   Every `NS-*` row is `UNADOPTED` and MUST NOT appear in an ICS claim, because `OAIF2-067` forbids
   claiming conformance to an identifier the register does not state. Adopting one is an edit to
   `specification/core.md`, which this lane does not own and which cascades per `tests/test_traceability.py:226`.
@@ -87,13 +87,13 @@ The mechanical trace that exists today, with its measured aggregates:
 | `OAIF2-094` | the kit register is re-derived from the tree it claims on | 18 `test_tck_*` names | all 20 implicitly | none | **TRACED** |
 | `OAIF2-095` | both directions execute; a mismatched refusal is a forged pass; rungs and deferral stated | 16 `test_tck_*` names (34 distinct across the two rows) | all 20 | none | **TRACED** |
 | `OAIF2-067` | no claim against an unstated identifier | 0 kit, suite only | none | none | PARTIAL — the rule exists, nothing enforces statement↔case binding |
-| `OAIF2-001` … `OAIF2-105` | — | 1,011 names over 105 rows | **2 rows cite kit methods; 103 do not** | 0 rows cite a vector | **UNBRIDGED** |
+| `OAIF2-001` … `OAIF2-106` | — | 1,061 names over 106 rows | **2 rows cite kit methods; 104 do not** | 0 rows cite a vector | **UNBRIDGED** |
 
 Reproduce with
 `python -c "import re,pathlib;t=pathlib.Path('specification/requirements.md').read_text(encoding='utf-8');r=dict((m[0],m[2]) for m in re.findall(r'(?m)^\| (OAIF2-\d{3}) \| (.+?) \| (.+?) \|$',t));print([len(set(re.findall(r'test_tck_[A-Za-z0-9_]+',r[k]))) for k in ('OAIF2-094','OAIF2-095')])"`
 → `[18, 16]`.
 
-The reading: the suite side is already bridged — every one of the 1,011 methods is cited by name from an
+The reading: the suite side is already bridged — every one of the 1,061 methods is cited by name from an
 obligation row, which is what makes lost coverage visible. The kit side is bridged at exactly two
 statements, and both of them are *about the kit* rather than about a subject. No statement about timing,
 state, resources or performance has a kit-side trace, because the kit's identifiers come from the
@@ -103,9 +103,9 @@ mission and the statements' come from the register.
 
 Columns are measured except the candidate column, which is derived by searching the register's own
 bullet text for the activity's subject word and is marked as a candidate for a human to confirm or
-reject. `Register hits` counts bullets of `specification/core.md:99`–`specification/core.md:209`
+reject. `Register hits` counts bullets of `specification/core.md:114`–`specification/core.md:219`
 containing that word; reproduce one row with
-`sed -n '99,209p' specification/core.md | grep -ciI determinis`.
+`sed -n '114,219p' specification/core.md | grep -ciI determinis`, which returns `0` -- the value the `TCK-DETERMINISTIC_RESULTS` row carries. The window this sentence named before the repair returns `1` for the same stem, and `binding`/`state` return 11 and 30 where the table reads 12 and 35, which is how the column was proved against the repaired range rather than assumed from it.
 
 | Case id | Check (`oaif/tck.py:736`) | Rungs earned here | External deferral | Portable verdict? | Register hits for its subject | Candidate statement |
 | --- | --- | --- | --- | --- | --- | --- |

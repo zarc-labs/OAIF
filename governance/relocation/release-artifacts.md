@@ -77,7 +77,7 @@ Two measured obstacles, stated plainly rather than designed away:
   count is pinned to that revision and is not self-consistent at the commit that publishes it: this
   bullet itself writes the literal once more, so a reader who re-measures gets a larger number than the
   one recorded here and should treat the command, not the figure, as the claim. Reproducibility of the
-  artifact set is currently coupled to the release number, which is why `architecture-02-target.md:102`
+  artifact set is currently coupled to the release number, which is why `architecture-02-target.md:102` (recon note, never committed here)
   de-versions it. **Correction on 2026-12-22:** this bullet read "52 places across 33 files", a figure
   carried forward from a planning note and never re-measured against the tree; the census above replaces
   it, and the planning note carries the same correction.
@@ -114,12 +114,12 @@ follow from it:
 
 Measured answer: **almost nothing generated ships today.**
 
-- The wheel carries only `oaif/*.py` + `dist-info`: `verify.yml:345` refuses members outside the package,
+- The wheel carries only `oaif/*.py` + `dist-info`: `.github/workflows/verify.yml:345` refuses members outside the package,
   `:347` refuses **any non-`.py` file inside the package**, `:348` requires the package members to equal
   the tracked set, `:358` requires `top_level == ["oaif"]`, and `:360-366` compares each shipped file
   against the **`git` blob at HEAD**, not the working tree, "so a dirty checkout cannot pass as
   commit-bound".
-- The sdist is *not* a data bundle either: `verify.yml:395` refuses DATA_DIRS members that were staged
+- The sdist is *not* a data bundle either: `.github/workflows/verify.yml:395` refuses DATA_DIRS members that were staged
   into the archive root, with the single documented exemption for tests/ — the suite is what a reviewer
   runs. Measured there: setuptools stages 68 tests/ members and no other DATA_DIRS member.
 - Consequently A1–A4 reach a consumer **only through the checkout**, i.e. from the git object at the
@@ -131,7 +131,7 @@ Measured answer: **almost nothing generated ships today.**
 Recommended posture, which is what the tree already supports:
 
 1. **Ship the bundle, not the outputs.** Publish A1–A7 as a single revision-pinned **specification bundle**
-   attached to the release, plus the wheel/sdist built at `verify.yml:345-366`. The bundle's own manifest
+   attached to the release, plus the wheel/sdist built at `.github/workflows/verify.yml:345-366`. The bundle's own manifest
    lists every member with `{octets, sha256}` and names `source_revision` and `baseline.json` digest.
 2. **Regenerate language representations at the consumer.** A4 is derived from a contract revision by a
    versioned generator with a recorded entry point, so it is reproducible and does not need to ship;
@@ -152,7 +152,7 @@ Recommended posture, which is what the tree already supports:
 | --- | --- | --- |
 | `oaif/contract.py:38 MAX_BYTES` | 1,048,576 | the per-artifact bound; imported by `oaif/artifacts.py:19`, `oaif/payload.py:4`, `oaif/digest_index.py:89` |
 | `oaif/register.py:1637 PUBLICATION_LIMIT = 1_000_000` | 1,000,000 | register is 786,373 → **213,627 B free**; `:1750` refuses on overflow. Measured 2026-12-22 after the owner decoupled the bound from `MAX_BYTES`; this row formerly read `= MAX_BYTES * 3 // 4` = 786,432 with "267 B free", a figure the register never had (it had 59 B) |
-| Tracked tree | 10,101,237 B / 560 files at `b2e702d` (`baseline-01-reference.md:37`); 630 files at `446e1dd` |
+| Tracked tree | 10,101,237 B / 560 files at `b2e702d` (`baseline-01-reference.md:37` (recon note, never committed here)); 630 files at `446e1dd` |
 
 Two consequences for WP-19 specifically: (a) the release manifest cannot grow by adding rows — it can only
 grow by replacing them, which is why `WP-21`'s path lengths matter more than its layout; (b) any new

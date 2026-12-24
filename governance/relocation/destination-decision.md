@@ -72,7 +72,7 @@ tools/ is chosen because it is the only destination that satisfies all four bind
    of it.
 4. **No new top-level directory.** `SHARED-WAVE2.md` forbids lanes from creating one. tools/ exists.
 
-One naming cost is stated rather than hidden: `architecture-02-target.md:45` describes tools/ as
+One naming cost is stated rather than hidden: `architecture-02-target.md:45` (recon note, never committed here) describes tools/ as
 "authoring + regeneration, hardware-independent". Putting the hardware-dependent lane there contradicts
 that line, so the wave-3 commit must amend that sentence in the same change, or the owner must pick a
 5- or 6-character root with more honest semantics (there is no such candidate in the current tree that is
@@ -100,8 +100,8 @@ every reference-tool gate in the repository.** Measured:
   modules; 21 of them are `native*`** and `dds_types` is the 22nd (`L7`, dependee `models`).
   `test_inventory_covers_every_module_exactly_once:342-354` asserts the row set equals `module_names()`, so the
   move deletes 21 normative rows from a specification/ file — the directory this wave may not edit.
-- Two of the six rows in the nested-import table are boundary edges (`oaif/native.py:268`,
-  `oaif/native_accelerator.py:90`), and `:381` synthesises the measured path as `f"oaif/{source}.py"`, so a
+- Two of the six rows in the nested-import table are boundary edges (`tools/native.py:268`,
+  `tools/native_accelerator.py:90`), and `:381` synthesises the measured path as `f"oaif/{source}.py"`, so a
   nested site that lands in tools/ cannot be expressed in the table at all without changing the reader.
 - Four of the fourteen `LOAD_BEARING` keys (`:61-85`) are boundary files whose pinned tokens are exactly the
   import edges the move rewrites, and `:493-494` reads them unguarded — `FileNotFoundError`, not an assertion.
@@ -151,7 +151,7 @@ quietly outside the reference-tool census". That trade is the owner's to make, n
 - Renaming collection/ → `contracts/` is nearly free of *packaging* coupling: 0 register
   occurrences, 0 Python files contain the literal path (all uses are `HERE = Path(__file__).resolve().parent`),
   and no test asserts the directory name. Its cost is a different one entirely —
-  `tests/test_layout.py:34-56` is a closed inventory of 46 named paths plus 25 contracts, 13
+  `tests/test_layout.py:37-96` is a closed inventory of 39 named paths plus 25 contracts, 13
   traces and 25 projections with two-way set equality at `:64-65`, and 3 freeze-record methods
   (`tests/test_baseline.py:75,111`, `tests/test_freeze_integrity.py:174`) need the re-pin.
 
@@ -189,6 +189,6 @@ owner must appoint. Until that runner exists, the relocation is a change of addr
 
 `AWAITING_OWNER_ACCEPTANCE`. Option A — the destination in §2, +151 B, no `DATA_DIRS` edit, no
 `requirements.md` edit, 949 methods preserved, boundary still declared unsatisfied. Option B — F-1 option
-B from `architecture-02-target.md:157`: quarantine in place, widen `CAMPAIGN_MODULES`, add the §5 check of
+B from `architecture-02-target.md:157` (recon note, never committed here): quarantine in place, widen `CAMPAIGN_MODULES`, add the §5 check of
 `relocation-plan.md`, near-zero cost, and equally honest about the boundary. Option B is cheaper and
 Option A is what the directive's wording asks for. An agent should not choose between them.

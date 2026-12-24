@@ -37,11 +37,11 @@ holds** — which for most constructs is decided before any platform is chosen.
 ## 2. What OAIF actually offers as a portability axis
 
 The portability vocabulary in the repository is **substrates**, not products.
-`oaif/architecture.py:52` `SUBSTRATES` = `bare_metal`, `rtos`, `posix`, `microkernel`, `container`,
+`oaif/architecture.py:53-54` `SUBSTRATES` = `bare_metal`, `rtos`, `posix`, `microkernel`, `container`,
 `virtual_machine`, `hypervisor_partition`, `accelerator_offload`, `external_service`, `unspecified` — ten
 tokens. Each architecture class declares which substrates a component in it may run on
-(`oaif/architecture.py:78`), `HOSTABLE` (`:59`) says which substrate can host which, and
-`review()` (`:537`) refuses a component placed on a substrate its class does not declare, or nested in a
+(`oaif/architecture.py:79`), `HOSTABLE` (`:60`) says which substrate can host which, and
+`review()` (`:538`) refuses a component placed on a substrate its class does not declare, or nested in a
 host that cannot carry it. Each class also declares a `ceiling` — the strictest timing obligation admissible
 there without a stated `reservation`.
 

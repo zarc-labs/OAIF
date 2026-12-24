@@ -118,7 +118,7 @@ matrix does.
 
 ### 4.3 Statement table skeleton
 
-One row per identifier of `specification/core.md:99`, `OAIF2-001` … `OAIF2-105`, 105 rows, expanded from
+One row per identifier of `specification/core.md:110`, `OAIF2-001` … `OAIF2-106`, 106 rows, expanded from
 `conformance/statement-map.md`. Columns: identifier, verb as written, class, implementation, case ids
 that discharge it, evidence, exclusion reason. Two facts to keep in view:
 
@@ -173,7 +173,7 @@ filer into inventing an edition — is the failure mode this whole wave is writt
 3.12 oaif-ics-recipient (VACANT) — AWAITING_OWNER_APPOINTMENT
 4.1  UNDETERMINED — no mandatory/optional classification authority exists
 4.2  35 rows, all class U, all evidence NOT_RUN
-4.3  105 rows, all class U, all implementation NOT_IMPLEMENTED, all case ids []
+4.3  106 rows, all class U, all implementation NOT_IMPLEMENTED, all case ids []
 5    9 rows, all NOT_OBTAINED or SECONDARY_ONLY, all mappings 0
 6    Declarations: 1 refusal reproduced (TCK-INVALID_INPUTS, matched token lexical_source);
      35 canonicalisation vectors reproduced; everything else unevidenced.

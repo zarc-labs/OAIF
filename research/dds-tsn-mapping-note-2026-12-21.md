@@ -83,7 +83,7 @@ content is UNVERIFIED because the licensed edition was not read.
    DDS-TSN edition is on file with a recorded rights position.
 2. **Timing-domain semantics via the existing PTP row.** Clock-domain obligations would anchor on
    the `PTP` row (`:630`) rather than duplicate it; GSDV-06 (clock domains/timestamps) is
-   `RECORDED_REFINE_EXISTING[PHYSICAL_HARDWARE_REQUIRED]` (`dispositions.md:521`) — the timing
+   `RECORDED_REFINE_EXISTING[PHYSICAL_HARDWARE_REQUIRED]` (`research/global-sdv-coverage-2026-12-18/dispositions.md:521`) — the timing
    facet has a clock id/kind but no epoch, resolution, uncertainty or holdover field. A mapping
    row inherits that ceiling.
 3. **Evidence-basis honesty.** Any admitted row starts from the repository's actual state: every
@@ -92,9 +92,9 @@ content is UNVERIFIED because the licensed edition was not read.
    its scope text; no timing, determinism or QoS performance claim rides on it.
 4. **Deferred-obligation cross-links.** GSDV-18 (bus interoperability) and GSDV-19 (TSN) are
    `RECORDED_DEFERRED_NEEDS_EVIDENCE[EXTERNAL_SPECIFICATION_REQUIRED;…]`
-   (`dispositions.md:533-534`): GSDV-19 needs licensed IEEE 802.1/802.1AS/1588 editions **and a
+   (`research/global-sdv-coverage-2026-12-18/dispositions.md:533-534`): GSDV-19 needs licensed IEEE 802.1/802.1AS/1588 editions **and a
    TSN-capable test network** (hardware-dependent; never a simulated pass). GSDV-21 (real-time
-   execution) is `RECORDED_REFINE_EXISTING[PHYSICAL_HARDWARE_REQUIRED]` (`dispositions.md:536`).
+   execution) is `RECORDED_REFINE_EXISTING[PHYSICAL_HARDWARE_REQUIRED]` (`research/global-sdv-coverage-2026-12-18/dispositions.md:536`).
    A mapping note cannot close any of these; it only names them.
 
 ## Cross-reference to the standards-body tracker (no duplication)

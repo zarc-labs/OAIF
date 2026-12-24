@@ -85,7 +85,7 @@ decision at admission; the JSON skeleton below is the draft shape.
 | Field | Type | Rule |
 | --- | --- | --- |
 | `id` | `DR-` + three digits | monotonic, unique, never reused (the repository's identifier-stability discipline) |
-| `date` | `YYYY-MM-DD` | the same regex the release-gate decision records enforce (`tests/test_release_gates.py:214`) |
+| `date` | `YYYY-MM-DD` | the same regex the release-gate decision records enforce (`tests/test_release_gates.py:362`) |
 | `subject` | string | the question the entry decides |
 | `decision` | string | what was decided, in one statement |
 | `grounds` | array of citations | measurements and `file:line` references supporting the decision, in the style of the dated research records' "Measured grounds" sections |

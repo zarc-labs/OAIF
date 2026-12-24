@@ -13,11 +13,11 @@ two documents that disagree right now.
 
 The disagreement is not hypothetical. Measured at this baseline:
 
-* `schemas/interface.schema.json:1456` and `collection-4.0.0/dialect4/schema.json:7` both declare
+* `schemas/interface.schema.json:1456` and `collection/dialect4/schema.json:7` both declare
   `const "oaif/4.0.0"`, with `required` sets `['format','id','version','description','members']` and
   `['format','identity','revision','purpose','types','interactions']`. No document satisfies both and no
   artifact declares a winner. Dialect 4 is a second complete grammar, not a schema variant:
-  `PRIMITIVES` and the five-state action lifecycle sit at `collection-4.0.0/dialect4/model.py:15-18`, and
+  `PRIMITIVES` and the five-state action lifecycle sit at `collection/dialect4/model.py:15-18`, and
   its own syntax vocabulary at `:76`.
 * `governance/capability-matrix.json` and `governance/architecture-coverage.json` are authored inputs with
   no writer in the tree (`oaif/register.py:77` reads the matrix; `tests/test_evidence_classes.py:167`
@@ -53,7 +53,7 @@ authority.**
    prose forbids is under-specified and prose governs; a schema that refuses what prose requires is a
    defect in the schema. Neither is a tie-break of the other in general, and pretending they are is how
    a validator quietly rewrites a specification.
-2. **Generated and executable artifacts never resolve anything.** They restate. `oaif/vocabulary.py:212`
+2. **Generated and executable artifacts never resolve anything.** They restate. `oaif/vocabulary.py:219`
    is the precedent this rule generalises: the generator refuses to touch a file that is not already its
    own canonical output, because a generator that also reformats turns a one-line change into an
    unreviewable diff. `specification/core.md:5` already demotes the checker — "not a substitute for the

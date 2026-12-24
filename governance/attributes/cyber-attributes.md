@@ -85,7 +85,7 @@ request, and the second corrects a premise in the wave-2 brief.
    lighting member description). `actuation` appears in 2 files / 2 occurrences. The broader disclaimers
    are `not runtime authority` in 21 files (contract-level descriptions) and `No runtime or physical
    control authority` in the 4 `vehicle_domain_*` files. The wave-1 preservation matrix states at
-   `semantics-05-preservation.md:134` that *"every member description carries a disclaimer such as…"*
+   `semantics-05-preservation.md:134` (recon note, never committed here) that *"every member description carries a disclaimer such as…"*
    — at this revision that is false as written and is reported as a contradiction rather than repeated.
 
 So the boundary is real but stated sparsely, and it is a **description-level** boundary, not a
@@ -141,7 +141,7 @@ per contract. The directive names Clause 7.4.3 for this. **That clause attributi
 the standard's text was not read in this session and no licensed copy is in-tree
 (`NOT_OBTAINED — ISO/SAE 21434:2021 text; acquisition owner: cybersecurity-engineering liaison role`).
 `specification/references.md` holds the ISO/SAE 21434 row with edition `NOT_VERIFIED` and series-level
-scope only, and `tests/test_architecture_inventory.py:526` exists precisely to stop this repository
+scope only, and `tests/test_architecture_inventory.py:551` exists precisely to stop this repository
 citing a clause it cannot locate. The register therefore records the *design intent* — a per-boundary
 agreement declaration with a cardinality field so nobody silently reuses one agreement across unrelated
 crossings — and cites no clause.

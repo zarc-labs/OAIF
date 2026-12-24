@@ -38,7 +38,7 @@ carrier is. The four classes do not share a home today, which is why one word is
 
 | Class | Where it lives now | Measured by |
 | --- | --- | --- |
-| 5-state action lifecycle | `collection-4.0.0/dialect4/model.py:18` as `ACTION_TRANSITIONS` — code | `grep -n ACTION_TRANSITIONS collection-4.0.0/dialect4/model.py` |
+| 5-state action lifecycle | `collection/dialect4/model.py:18` as `ACTION_TRANSITIONS` — code | `grep -n ACTION_TRANSITIONS collection/dialect4/model.py` |
 | primitive vocabulary | `oaif/contract.py:70` as a Python set literal — in **neither** schema | `grep -n "^PRIMITIVES" oaif/contract.py` |
 | the lexical regexes | 62 EBNF productions in `grammar/ebnf.txt`, and 8 compiled regexes in `oaif/contract.py` — the notation and the enforcement are separate artifacts that can disagree | `grep -c "::=" grammar/ebnf.txt`, `grep -c "re.compile" oaif/contract.py` |
 | syntax classes | dialect 4 root (`types`, `interactions`, `identity`, `revision`, `purpose`) versus interface `$defs` (`namedType`, `unit`, `member`, `exactEndpoint`) | `python -c "import json;print(sorted(json.load(open('collection-4.0.0/dialect4/schema.json'))['properties']))"` |

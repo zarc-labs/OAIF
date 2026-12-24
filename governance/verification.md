@@ -1127,3 +1127,193 @@ What remains open, and the external artifact each leg needs:
   `NOT_RUN` and `NOT_GRANTED`, and nothing in this section is an approval, an admission, a
   qualification, an independent review or a release decision.
 
+
+
+## Pointer liveness across the published prose, measured 2026-12-24
+
+A register this size cites itself constantly, and a citation that lands on a blank line is a defect of the
+same kind as a claim that names a red run: it sends a reader to a place that says nothing. The walk below
+was run over the tree before this movement's patch and after it, and both readings are given because the
+difference is the finding.
+
+**The walk.** `git ls-files` returns 655 tracked paths, 151 of them `.md`. Over those
+markdown files the pattern a backticked path with a source or prose extension followed by `:N` or `:N-M`
+matches **1459** references in **100** files -- densest in `governance/relocation/wp-accounting-4.0.0.md` (130), `grammar/capability-matrix.md` (118), `governance/terminology.md` (54), `docs/glossary.md` (49), `governance/relocation/relocation-plan.md` (44). Line numbers are counted as
+`splitlines` rather than as line count minus one, because 38 of the 151 markdown files this
+repository tracks -- `specification/core.md` among them -- carry no final newline, and the second reading
+reports each of those files as one line shorter than it is, which turns a citation to a real last line into a
+false out-of-range defect. Three predicates are decidable from the tree alone, and each was run against a
+positive control in the same block: whether the referenced path is tracked as
+written, whether the referenced line is blank, and whether the referenced line is past the end of the file.
+Before this movement they returned 165, 43 and 0;
+after it, 21, 12 and 0.
+
+**The rule this movement applied.** A reference whose basename matches exactly one tracked file is written
+as that path. That is a tree-decidable statement, so it was applied mechanically rather than file by file:
+162 references in 18 documents were rewritten, each one checked against the destination
+before the rewrite -- in range, and not landing on a blank line -- so the pass cannot exchange a dead
+pointer for a differently-sited dead pointer. Dated records are excluded by name:
+`governance/owner-decisions-2026-12-22.md`, `governance/owner-decisions-2026-12-23.md`, `governance/relocation/release-readiness-scaffold.md`, `governance/relocation/relocation-plan.md`, `research/asam-family-gap-draft-2026-12-21.md`, `research/open-issue-gap-assessment-2026-12-23.md` keep the paths as written, because those rows record what was true when they
+were written and a repair there would be a falsification. The walk's pattern counts only a single number or a
+single range inside the closing backtick, so it cannot see a token like `oaif/contract.py:847,856,862` -- a live
+cell of `governance/attributes/cyber-attributes.md:35`, whose three targets all resolve. A pattern that does see
+them counts 38 such references in 18 documents on the tree before this movement, 7 of them inside
+the dated records the rule excludes. Of the rest, 7 did not name a tracked path as written, and each of
+those had exactly one tracked file of that basename. In all, 9 are now written in full -- those seven,
+plus two rows of the grammar tables whose `README.md` named a tracked file that was not the one their directory
+meant -- each verified against every number it lists, in range and not blank, as the rule's other rewrites were.
+They are counted here separately rather than folded into the figures above, because they are not in them.
+
+**The same movements stale-marked the figures beside the pointers, and no predicate in this walk sees that
+class.** Two earlier movements each changed section 7 of the core specification twice over. `5759358`
+appended `OAIF2-106` to the register and to the requirements table, so every prose count of it read one low;
+the classification fold at `d5ebd25` and the admission repair at `32e1936` then pushed the section from line 99
+to line 110, so every pointer into it read eleven lines low. A geometric pass catches the second and is blind
+to the first, so 24 claims in 9 documents were repaired against this tree rather than carried from
+the previous revision: the heading and the bullet span of section 7 in `conformance/clause.md`,
+`conformance/statement-map.md`, `conformance/ics-proforma.md`, `conformance/profiles.md` and
+`governance/relocation/wp-accounting-4.0.0.md` -- `specification/core.md:110` for the heading, `:114` and
+`:219` for the first and last bullets, `:221` for the closing rule; the obligation count, 105 to 106, in those
+documents and in `docs/glossary.md`; the two verb censuses a self-assessment reproducer runs over those
+windows, 258 MUST, 84 MUST NOT, 5 MAY and 0 SHOULD inside section 7 against 8, 11, 2 and 3 before it; the
+suite census, 1,011 to 1,061 collected methods over the 80 modules matched by `tests/test_*.py`; the rows the
+test kit cites by name, 103 to 104; and four anchors that had already fallen onto a blank line --
+`tests/test_architecture_inventory.py:551`, which two attribute records cited as `:526`;
+`tests/test_release_gates.py:362`, which a draft register cited as `:214`; and `governance/authority-model.md:288`
+plus `specification/core.md:110`, which the relocation accounting cited as `:257` and `:103` -- each re-derived
+against the sentence that cites it rather than nudged by a uniform shift. Two more failed nothing:
+`conformance/clause.md` cited `specification/core.md:99` for the heading of section 7 and
+`specification/core.md:209` for its closing rule, and on the tree before this patch line 99 held a sentence from
+section 6 while line 209 held the `OAIF2-096` bullet.
+
+**One of those figures is an artifact of the counter rather than of the repository, and the repair says so.**
+The suite census is 1,061 distinct `def test_` names over the modules matching `tests/test_*.py`, and 1,068
+over `tests/*.py`; the seven extra live in `tests/evidence_class_samples.py`, a fixture module the runner never
+collects, so the figure `governance/baseline-4.0.0.json` pins is the collected one and the wider reading is not
+drift. Every number in the paragraph above is re-measured by an assert inside the patch that writes it -- the
+contiguity of the bullet span, both verb censuses, the requirements row count, the 106 `SOFTWARE_VERIFIED` rows
+of the completion register's 477, the two rows that cite kit methods -- so a wrong figure aborts the run instead
+of landing in a durable record. One gate of exactly this shape already exists, and it is why the class is not
+larger than it is: `tests/test_traceability.py:225` requires that every `OAIF2-NNN` id cited anywhere in
+markdown exists in section 7, so appending an identifier could not strand a citation -- while nothing anywhere
+checks that a document saying "105 bullets" still says something true. The fold that moved the section,
+`32e1936`, changed 21 files in one commit -- among them `governance/authority-model.md` and
+`grammar/capability-matrix.md`, both touched again here -- and no step in it re-derived the prose citing the
+list it lengthened, which is the shape of the gap: a movement that edits a numbered register has nothing that
+greps for the number.
+
+**Where the 165 unresolved references were.** 119 of them sat in four
+documents -- `grammar/capability-matrix.md`, `grammar/identity-token-model.md`,
+`grammar/representation-limits.md`, `grammar/DECISION.md` -- where a table of the dialect-4 carrier cites
+that carrier by basename: `project.py` 52 times, `model.py` 30,
+`contract.py` 19, `check_contracts.py` 5, and `schema.json`,
+`ebnf.txt`, `interface.schema.json` and `dialect4/README.md` for the rest. Each of those basenames matches
+one tracked file, so each is now written in full. Two of those four documents also held the one abbreviation
+that was wrong rather than merely short: 18 references wrote
+`README.md:N` for sentences that live in `collection/dialect4/README.md`, and the blank test caught some of
+them because the root file has blank lines at those numbers. The distinction matters, because in the same
+repository `docs/non-goals.md:22` and `docs/non-goals.md:29` write `README.md:33` and `README.md:16` for the
+root file, and both resolve. The bare name is genuinely ambiguous between two tracked files; the walk
+cannot tell them apart and neither could a gate without a convention declaring which one a directory means.
+
+**What the residual 21 are.** 9 sit in the dated records named above and are
+kept as written, including the four `oaif/native.py` and `oaif/native_accelerator.py` anchors of
+`governance/relocation/relocation-plan.md`, which is the document that moved them. 4 are
+ambiguous: `governance/ownership/sbom-decision.md` cites `ecosystem_02.json`, `emerging_02.json`, `engineering_twin_04.json`, `vehicle_semantics_03.json` by basename, and each
+of those names exists twice -- under `collection/contracts/` and under `collection/dialect4/contracts/` --
+so no tree-decidable rule can choose between them. 8 name a file the tree has never held.
+Those last are not drift and not abbreviation: `git log --all --diff-filter=A` finds no commit touching
+`GAP-REPORT.md`, `architecture-02-target.md`, `baseline-01-reference.md`, `inputs/oaif-coverage-inventory-2026-12-21.md`, `semantics-05-preservation.md`, `src/runtime/core/bindings/commonapi/vsomeip.json`, and they are the reconstruction and study notes that lived outside the
+repository during the 2026-12-23 work and were archived with it, plus one path
+(`src/runtime/core/bindings/commonapi/vsomeip.json` line 9) that is a ZARC file cited from an OAIF note
+without saying so. Each of those eight sites now carries a bracketed attribution instead of a bare line number,
+because a line number in a document no reader can check out is a measurement nobody can repeat. None of the
+21 is a claim a gate or a register row depends on, and the residual ambiguous and absent sites
+are recorded here rather than repaired silently. A related residue is named rather than swept: the old
+version-labelled directory prefix `collection-4.0.0/` still appears 42 times in 17 files outside
+the dated records, in prose and in `governance/ownership/register.json` and `governance/compatibility.json`
+whose values are read by gates; renaming those is a register re-derivation with its own CI, not a typo pass.
+
+**What the 43 blank targets were, and the 12 this movement leaves standing.**
+31 pointed at a line that had become blank -- pushed past by growth, or a row a re-key removed -- and
+each was repaired against the def or sentence it is cited for, across 20 documents. 12 remain, and
+each of them sits in a record that is either dated by its own heading or correcting itself in place:
+`governance/owner-decisions-2026-12-22.md` (3), `governance/relocation/relocation-plan.md` (3), `governance/relocation/release-acceptance-matrix-4.0.0.md` (2), `governance/owner-decisions-2026-12-23.md` (1), `governance/relocation/release-readiness-scaffold.md` (1), `research/asam-family-gap-draft-2026-12-21.md` (1) and `research/open-issue-gap-assessment-2026-12-23.md` (1). The two rows of `governance/relocation/release-acceptance-matrix-4.0.0.md` quote a superseded anchor and
+say in the same breath that the claim is corrected rather than current; the rest name line numbers as they read
+on a dated revision. Rewriting either kind to today's numbers would destroy the measurement it records. Those
+12 are left, and named, rather than silently kept off the count.
+
+**Three mechanisms, all measurable, explain most of it.** The first is a single insertion: owner decision G-3
+added a paragraph to the module docstring of `oaif/vocabulary.py` at line 18, which moved every code anchor
+below it by exactly seven lines. That is why the vocabulary table in `governance/terminology.md` read low
+across the board -- the repaired rows now name `:1-44`, `:67-80`, `:105`, `:145`, `:258`, `:267`, `:32-38`
+and `:40-43`, each verified against the definition it points at -- and why the JSON-layout anchor at
+`governance/adr/0005-register-derivation.md:45` moved from `:189-190` to `:196-197`. It is also the mechanism
+this walk cannot see: three documents cited `oaif/vocabulary.py:212` for the refusal of a target that is not in
+canonical form -- `governance/authority-model.md:233`, `governance/tool-qualification.md:126` and
+`governance/adr/0002-authority-resolution-order.md:56` -- and that line is an `except OSError` clause, tracked,
+in range and never blank, sitting seven lines above the `if raw != canonical_bytes(document)` the sentences
+describe. All three now read 219. A gate built on the three predicates of this section would have passed every
+one of those stale citations, and passes every repaired one too, which is the strongest statement in this file
+that a live pointer and a correct pointer are different measurements.
+The second is the register movement the section above documents, which changed numbers rather than geometry.
+The third is this file's own growth. Over `git show <rev>:governance/verification.md`,
+`grep -n -m1 'unmet for all eight'` returns 1079 at `91e36ce`, then 1086, 1088, 1090, 1092, 1102, 1105,
+1107, then 1115 at `b0ca836` and 1122 at `cb71ff0`, and 1124 at `93fd556` onward -- eleven readings of
+one number across twelve revisions in two days, the last of them held unchanged through the 9 commits
+since, all of them legitimate,
+none of them visible to the reader holding the old number. The command takes `-m1` because this
+section quotes the marker a second time below the clause, which is the same failure it describes. `docs/mapping-guide.md:163` and
+`governance/platforms/middleware-capability-matrix.md:119` are repaired against this tip and carry the chain
+of values rather than only the latest, which is the only form in which a moving pointer stays checkable.
+
+**One finding is about the claims the pointers carry, not their geometry.** Two of the three defects
+`docs/known-limitations.md` section 14 files against the gates that check the gates are no longer in the
+tree, and the section asserted them in the present tense: the blind spot for a bare relative import (the
+reader is now `tests/test_layer_contract.py:78` with `bare_imports_visible=True` by default, the arm at
+`:108-111`, and the differential `bare_import_edges()` at `:122`) and the non-recursive module census with no
+floor (the reader reads `rglob` at `tests/test_cli_surface.py:119`, and the census is pinned at 32 by
+`tests/test_layer_contract.py:241` and required to match the layer declaration at `:236` and the inventory at
+`tests/test_architecture_inventory.py:362` -- line 357 of that module is blank, which is the same defect this
+section reports in other documents). Measured through the gate's own differential on this tree, the
+bare-only edges the repaired reader sees are 13 of them across 3 modules -- `__main__` 8,
+`register` 3, `vocabulary` 2 -- against the 17 disagreeing modules the record named, and the drop is explained
+by owner decision G-3 rather than by any change in the reader: it cut the two module-scope lane edges the
+record claimed were invisible, which is why the campaign-reachability guard moved to `:342` and now checks
+the quarantined root as well as the package. Section 14 is dated in place, with its old readings kept as what
+was measured then -- and kept in prose rather than in the `file:line` pattern, because one of those anchors is
+blank on this tree and the other now names a different statement, so a citation in the pattern would re-enter
+the count this section reports.
+The third defect stands and was not touched: `tests/test_version_authority.py:98` still scans five trees, so
+version-bearing prose at the repository root and under `docs/` remains outside that gate.
+
+**What the walk cannot see, stated rather than implied.** A non-blank line is not the right line. Every
+number above is decidable from the tree, and none of them says a citation supports the claim attached to
+it. Spot checks on the live documents this movement touched found the two classes already named --
+`tests/test_layout.py` lines 34-56 open on a blank line and its referrers described a span that had moved to
+`:37-96` with the count inside it stale as well, since the inventory now names 39 literal paths
+at `:40-62`, adds 25 contract paths and 13 trace paths at `:77` and 25 projections at `:78`, and pins the
+union at 102 by `:91` -- and the platform guides carry several anchors onto comment lines one above the
+definition they name, which is legible to a reader and invisible to this predicate. A fifth class is invisible
+for a mechanical reason: the pattern is anchored on the closing backtick, so a reference that lost its
+delimiter in a rewrite is not a reference to the walk at all, alive or dead. Drafting this section produced
+exactly one such line; a backtick-parity audit over every changed file -- an assert at the end of the same
+patch, not a step in the walk -- is what found it, and the walk did not. Adjudicating
+1459 references against their targets is not a walk and was not attempted here.
+
+**Why there is no gate added in this movement.** The obvious next step is a test that fails when a
+backticked line reference lands on a blank line or an untracked path. Adding one is not free in this
+repository and the cost is measured, not assumed: `tests/test_traceability.py::test_all_defined_test_functions_are_cited`
+refuses any defined test function that no obligation row cites, so a new guard needs an obligation row in
+`specification/core.md` section 7, which needs a `tools/test-command-map` regeneration, which moves the suite
+count `governance/baseline-4.0.0.json` pins at 1,061 -- and a moved count moves the citation, which moves this
+file, which is the growth that broke these pointers in the first place. The gate also needs a decision this
+movement can state but not take: which root a bare basename is relative to. The grammar tables mean
+`collection/dialect4/`, `governance/attributes/` means itself, and the root `README.md` competes with
+fifteen others, since the tree tracks sixteen of that basename. That is a convention, and a convention is an
+owner decision, so the walk ships as a measurement and a repair rather than as a rule. This movement changes
+no executable file except the one docstring at `tests/test_cli_surface.py:1805` that named line 60 of
+`specification/engineering-guide.md` for a command line that now reads at line 62.
+
+Nothing in this section is a review, an approval, a qualification or a release decision, and
+`release_authorization` in `governance/release-gates.json` stays NOT_GRANTED under owner decision G-4.

@@ -42,7 +42,7 @@ all.
    classified in `governance/authority-model.md` §7 instead, and the register's `limitations` array says so.
 5. `review_status` is `NOT_RECORDED` for all 560 rows, with no exceptions. An agent classification is a
    proposal; the field exists so nobody downstream mistakes it for a reviewed determination.
-6. Output is 2-space-indented, LF-terminated, sorted-key JSON, matching `oaif/vocabulary.py:189-190`
+6. Output is 2-space-indented, LF-terminated, sorted-key JSON, matching `oaif/vocabulary.py:196-197`
    (`canonical_bytes`) so the register can later be gated by the same byte-stability approach. `--check`
    compares committed bytes against a recomputation without writing, which is how wave 3 would assert it.
 7. The script is hyphen-named (`derive-normative-status.py`) so it can never be imported by accident, and it

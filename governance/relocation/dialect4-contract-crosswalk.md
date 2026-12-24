@@ -76,7 +76,7 @@ directory, not a move. Two consequences are stated rather than glossed:
    as a rename. Git sees no recorded rename, and none is claimed here. The lineage asserted in
    this document is therefore established by two things that can be checked: exact basename
    correspondence between the two directories, and the value-exact reconstruction in section 7.
-2. `CHANGELOG.md:93-97` records the 3.0.0 tag object `1ffb4759d2ac4b617117cea832369ca5490dd888`
+2. `CHANGELOG.md:94-97` records the 3.0.0 tag object `1ffb4759d2ac4b617117cea832369ca5490dd888`
    resolving to commit `ecc5732910b31f8d948769e92dbae208250ad9d4`. Verified at `91888e7`:
 
 ```

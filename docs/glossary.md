@@ -43,7 +43,7 @@ same key is named in `required_extensions`.
 Defined normatively at `specification/interoperability.md:328-333`, in three senses the reader must
 distinguish. The register sense — a row `OAIF2-nnn` in `specification/requirements.md` labelled
 "Proposed obligation" and traced to named test evidence — is the one this glossary's remaining entries
-depend on. 105 such rows exist, measured by `tests/test_traceability.py`, and every `def test_` in the
+depend on. 106 such rows exist, measured by `tests/test_traceability.py`, and every `def test_` in the
 suite must be cited by name in one of them: re-measured 2026-12-23 at `446e1dd`, 1,011 defined, 1,011 cited, 0 uncited, 0 gaps (949 was the census before the F-6 fold and the RC-035/RC-033 gates).
 
 The word's second sense is the RFC 2119 MUST/SHOULD statement (`specification/core.md:5`), and
@@ -138,7 +138,7 @@ Each belongs to one specific vocabulary; a token does not mean the same thing in
   how many rows hold it. In `implementation_status` (`oaif/register.py:93-96`, ordered so "a later one
   claims strictly more") it is the fifth of six states, between `INTEGRATED` and
   `INDEPENDENTLY_VERIFIED`; 0 rows reach it. In `verification_status` it is the third of four, between
-  `PARTIALLY_VERIFIED` and `INDEPENDENTLY_VERIFIED`; 105 rows hold it. Reading the token without naming
+  `PARTIALLY_VERIFIED` and `INDEPENDENTLY_VERIFIED`; 106 of the 477 rows in `governance/completion-register.json` hold it, counted as `python -c "import json,collections;print(collections.Counter(r['verification_status'] for r in json.load(open('governance/completion-register.json',encoding='utf-8'))['rows'])['SOFTWARE_VERIFIED'])"`. Reading the token without naming
   the vocabulary therefore reports the wrong number. It means verified in software, on a host, by this
   repository's own tooling — never on hardware and never by someone else. `INDEPENDENTLY_VERIFIED` is
   the state above it in both vocabularies and holds 0 rows in both.
@@ -157,7 +157,7 @@ dialect", and the token is a `const` in each schema.
 Two dialects currently claim the same token, and no record is conformant to both — each schema closes
 its root with `additionalProperties: false` while requiring a member the other never declares — and no
 document names a
-winner; `oaif/architecture.py:419-422` speaks of "two dialects carry these fields in the shipped
+winner; `oaif/architecture.py:420-422` speaks of "two dialects carry these fields in the shipped
 examples", and the condition is written up in `docs/known-limitations.md` §9 and §8. A reference-dialect
 alias is resolved before facets are read (`oaif/architecture.py:443`), so the distinction is enforced in
 code as well as recorded in prose.
