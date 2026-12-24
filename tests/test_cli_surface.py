@@ -2521,7 +2521,7 @@ class CollectionHarnessRoute(unittest.TestCase):
                          f"{result.stderr[-800:]}")
         selected = [row for row in harness_checks() if not row[3]]
         for label, _script, _options, _needs_validator in selected:
-            self.assertIn(f"OAIF 4.0.0: {label}", result.stdout,
+            self.assertIn(f"OAIF {CANDIDATE_VERSION}: {label}", result.stdout,
                           f"the harness did not report running {label!r}")
         self.assertIn(f"all {len(selected)} checks passed", result.stdout)
         ran = unittest_trailers(result.stderr)

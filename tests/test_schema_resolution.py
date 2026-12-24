@@ -613,7 +613,7 @@ class PublishedSchemaValidity(unittest.TestCase):
         self.assertTrue(names, "the wider census found no schema document outside schemas/, so "
                                "the leg measures nothing")
         self.assertIn(NORMATIVE_GRAMMAR, names,
-                      "the census no longer reads the normative 4.0.0 grammar, which is the "
+                      "the census no longer reads the normative grammar document, which is the "
                       "document this leg exists to cover")
         self.assertNotIn(NORMATIVE_GRAMMAR, SCHEMA_FILES,
                          "the normative grammar moved under schemas/, where the existing glob "

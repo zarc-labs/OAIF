@@ -33,6 +33,8 @@ import pathlib
 import re
 import unittest
 
+from oaif import __version__ as CANDIDATE_VERSION
+
 REPO = pathlib.Path(__file__).resolve().parent.parent
 RECORD_ROOTS = ("governance/ownership", "governance/relocation")
 RECORD_FILES = ("CHANGELOG.md",)
@@ -56,7 +58,11 @@ MOVED_TARGETS = {
 TOKEN_HOLDINGS = {
     "oaif/sdk.py:54": "SOURCE_CONTRACT",
     "oaif/sdk.py:884": "Do not edit: manifest.json pins the digest",
-    "oaif/__init__.py:25": '__version__ = "4.0.0"',
+    "oaif/sdk.py:1066": 'path.name != "__pycache__"',
+    # CHANGELOG.md:26 says line 25 "reads __version__ = ..."; the figure is read from the packaged
+    # authority that line binds rather than restated here, so this suite holds no second place a
+    # release bump has to remember (tests/test_version_authority.py refuses such a restatement).
+    "oaif/__init__.py:25": f'__version__ = "{CANDIDATE_VERSION}"',
 }
 # The family the census below is exhaustive over. oaif/__init__.py is held to a token where a record
 # cites it, but its citations also carry dated baseline forms ("4.0.0 at the baseline", recorded as

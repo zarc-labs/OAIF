@@ -135,6 +135,14 @@ RECORDED_STATIC_MODULES = {
         "classification, not an exemption: it does start one child process, the same ``git`` read "
         "``test_identifier_stability.py`` is recorded for, and this gate does not count that as "
         "behaviour.",
+    "test_record_locators.py":
+        "added by PRD-306 with the citation gate it holds. The subject is the ``path:line`` citations"
+        " the governance records carry: each record is read as text, the citation pattern is applied to"
+        " it, and the cited target is opened and line-counted. The module runs no subprocess and invokes"
+        " no checker CLI; the one shipped-package name it reads is ``oaif.__version__``, bound so the"
+        " held-token table does not restate the release figure (tests/test_version_authority.py), and no"
+        " method calls into the package -- so under this gate's vocabulary, behavioural means reaches"
+        " ``oaif`` or runs a program, every method is static.",
     "test_review_census.py":
         "the expected values are committed objects only: the census blob read out of HEAD, the"
         " ``ls-tree`` inventory and the generator's own re-derivation. Stated plainly because this record"

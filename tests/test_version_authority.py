@@ -118,6 +118,19 @@ VERSION_PROBES = {
     # v1.0.0 so the generator's refusal to rewrite them can be observed. Deriving either from an
     # authority would make the fixture describe the candidate rather than history.
     "test_version_authority.py": 2,
+    # The retired lane directory of owner decision G-2 is literally named collection-4.0.0, and
+    # test_fbw_ignored_residue_is_named_not_passed_over builds that shape in a temporary tree so the
+    # residue census can be shown naming it. Deriving the name from an authority would make the
+    # fixture track a release bump instead of recording the lane that was retired, which is the same
+    # reason test_sync_refuses_historical_identifiers above holds its own v3.0.0. (PRD-149, 2026-12-24.)
+    "test_baseline.py": 3,
+    # test_gate_fires_on_an_unremarked_mismatch is the negative control of the mission-title gate: it
+    # holds the real recorded pair -- H1 "OAIF 2.0.0" against the file name oaif-3.0.0-... -- because
+    # PRD-147 measured that exact mismatch on governance/missions/oaif-3.0.0-global-sdv-mission.md. The
+    # pair is chosen to DISAGREE with each other and with the candidate, so neither half may be
+    # composed from an authority; the control would then describe the candidate rather than the finding.
+    # (PRD-147, 2026-12-24.)
+    "test_record_locators.py": 3,
 }
 
 
