@@ -281,7 +281,7 @@ tools/ ships in no wheel and is not an importable package of record. That is the
 quarantine — the hardware-facing code leaves the installed surface while staying present, readable and
 runnable in the source tree — and it is why no tools/__init__.py was added: one would make the directory
 a package of record, contradicting that declaration. The lane is read through the implicit namespace
-package exactly as oaif/__main__.py:26 does it.
+package exactly as oaif/__main__.py:27 does it.
 
 The readers had to be repaired before the move, and that repair is what the move actually cost. The two
 defects named above were real: the layer gate's import graph required the statement module attribute to

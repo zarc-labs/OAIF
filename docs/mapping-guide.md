@@ -34,7 +34,7 @@ They are different objects with different evidence expectations, and readers con
 `layer` and classified by `exercise_kind`. Read `bindings/README.md` for the program and
 `bindings/catalog.json` for the rows.
 
-**`sdk/` — the language-facing representation.** 13 generated trees. Read the manifests, never the emitted
+**sdk/ — the language-facing representation.** 13 generated trees. Read the manifests, never the emitted
 source as authored content.
 
 ### The 13 representation targets
