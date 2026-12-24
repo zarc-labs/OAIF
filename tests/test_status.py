@@ -475,6 +475,34 @@ class StatusRecordChecks(unittest.TestCase):
                     self.assertNotIn(layer.encode("utf-8"), raw,
                                      f"{path} attributes published bytes to {layer!r}")
 
+    # Measured over the published governance records at base 84848b9 with the same scan the block
+    # below runs: 99 occurrences naming 27 distinct test sources, beside 17 marked citations. A
+    # ratchet, not a threshold -- it may only fall, and every fall is one span converted to the
+    # marker inside `governance/`, a tree the citation-discipline lane does not own.
+    UNMARKED_TEST_SPAN_BOUND = 99
+
+    def unmarked_test_span_occurrences(self, text):
+        """``(line, path)`` for every inline code span naming a committed test source, unmarked.
+
+        Occurrences rather than paths: a path cited by four records publishes its module once, so a
+        per-path census under-reports the number of places an author chose the plain spelling, and it
+        is silent about a record whose citation duplicates a path some other citation already serves.
+        Marked spans cannot appear here -- ``PATHISH_RX`` refuses a leading ``@`` -- which is exactly
+        the property that makes the plain form an escape and this census its only counter.
+        """
+        found = []
+        for number, line in enumerate(text.splitlines(), 1):
+            for token in status.CODE_RX.findall(line):
+                token = token.strip()
+                if not status.PATHISH_RX.match(token) or "://" in token:
+                    continue
+                if not token.startswith("tests/"):
+                    continue
+                if not (ROOT / token).is_file():
+                    continue
+                found.append((number, token))
+        return found
+
     def test_every_published_document_citation_is_published_or_recorded(self):
         """Both citation forms must resolve, so no published document carries a dead reference.
 
@@ -520,6 +548,56 @@ class StatusRecordChecks(unittest.TestCase):
                                      f"{doc_rel}: prose {rel} must not be recorded as a citation gap")
                     continue
                 self.assertIn(rel, paths, f"{doc_rel}: inline code path {rel} is unpublished")
+
+        # O2-008: the same closure read from the other side. Every assertion above asks whether a
+        # citation the record *does* carry resolves. None of them can see a citation that was left
+        # unmarked, because the marked form is invisible to this path by construction: `PATHISH_RX`
+        # refuses a leading "@", so `@identity tests/x.py` never enters `inline_code_citations` and
+        # an unmarked `tests/x.py` never enters `identity_citations`. The two enumerations are
+        # disjoint, and an author escaping owner decision F-11's marker picks the plain spelling --
+        # which publishes the module's bytes instead of recording its digest. The class was already
+        # visible only through the surface arithmetic in
+        # ``test_published_surface_stays_inside_its_early_warning_margin``, i.e. reported per path
+        # and only when the whole-tree byte total crossed; this block reports it per occurrence.
+        governance_docs = [d for d in docs if d.startswith("governance/")]
+        escapes = []
+        marked = 0
+        for doc_rel in governance_docs:
+            text = (ROOT / doc_rel).read_text(encoding="utf-8")
+            marked += len(status.identity_citations(text.encode("utf-8")))
+            escapes += [(doc_rel, line, rel) for line, rel in self.unmarked_test_span_occurrences(text)
+                        if rel in paths]
+        # Both halves must be non-empty or the comparison below is vacuous in either direction: no
+        # markers means the route under test was withdrawn from the records, no findings means this
+        # enumerator lost the shape it exists to catch.
+        self.assertTrue(governance_docs, "no governance document is on the published surface")
+        self.assertTrue(marked, "no published governance record carries an `@identity` marker, so "
+                        "there is no marked form left for the plain one to bypass")
+        self.assertTrue(escapes, "the unmarked-span census reports nothing over a surface that "
+                        f"still carries {marked} marked citations: either every plain test-source "
+                        "citation was converted (then lower this block's bound to zero and say so) "
+                        "or the enumerator stopped seeing the shape")
+        self.assertLessEqual(len(escapes), self.UNMARKED_TEST_SPAN_BOUND,
+                             f"{len(escapes)} unmarked plain spans in published governance records "
+                             f"name test sources the surface serves, against the recorded bound "
+                             f"{self.UNMARKED_TEST_SPAN_BOUND}; each is a citation that could carry "
+                             f"`@identity` and pays the module's bytes because it does not. First "
+                             f"five: {escapes[:5]}")
+        # The differential the census is worthless without: a span invented here, in memory, over a
+        # path already inside the published set, must be reported -- and the same span carrying the
+        # marker must not be. The two strings differ by the marker and nothing else, so what is
+        # measured is the marker, not the fixture. No file in the tree is edited to obtain a case.
+        sample = escapes[0][2]
+        self.assertIn(sample, paths, "the differential's sample left the published set")
+        plain = f"prose `{sample}` prose\n"
+        self.assertEqual([(line, rel) for line, rel
+                          in self.unmarked_test_span_occurrences(plain) if rel in paths],
+                         [(1, sample)],
+                         "a synthetic unmarked test-source span was not reported as a finding")
+        self.assertEqual(self.unmarked_test_span_occurrences(
+            plain.replace(f"`{sample}", f"`@identity {sample}")), [],
+            "the marked form of the same span still reads as an escape, so the census measures the "
+            "path rather than the marker")
 
     def test_published_surface_stays_inside_its_early_warning_margin(self):
         """Trip while prose can still be compacted, not only when the publisher refuses.
