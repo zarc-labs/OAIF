@@ -1,10 +1,10 @@
 {
   "format": "oaif.baseline/4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "99ae8e3cefd3c4440150d14e0701056b29169f0f",
-  "last_settled_verdict_run": 51646733894,
+  "source_revision": "9b5eef5fe84ee76c3718c48a858045a1a5a19985",
+  "last_settled_verdict_run": 51650553859,
   "last_settled_verdict_tests": 1061,
-  "last_settled_verdict_revision": "c122cbe3bf7824e142b27c41cb46b3f2cd0d1c20",
+  "last_settled_verdict_revision": "61ced54a33d18c7483d540b89071a0553c194493",
   "verdict_at_source_revision": false,
   "verdict_revision_relation": "STRICT_ANCESTOR_OF_FROZEN_REVISION",
   "counts": {
@@ -24,8 +24,8 @@
     },
     {
       "path": ".editorconfig",
-      "sha256": "5670f2aa2815a79236cacb3303b9fa4b37893e748c83327961835a49294b6c1a",
-      "size": 15870
+      "sha256": "125883140a322dc4ec8229b14ea025cd7d2a5b6871b0338695c9feb005879595",
+      "size": 16059
     },
     {
       "path": ".gitattributes",
@@ -904,13 +904,13 @@
     },
     {
       "path": "docs/examples-guide.md",
-      "sha256": "877532f3f552e9b4d35788fb058a53ae4d53e100e0a8544d0709207dee5ee380",
-      "size": 10167
+      "sha256": "2d47393936ab1207d39a0362dfa824bbef5d75a387537abb96861616c9c65f21",
+      "size": 10165
     },
     {
       "path": "docs/glossary.md",
-      "sha256": "efb933304947100a202718aa7632227339aaf50ca65ea0faaf24e2222ebbb115",
-      "size": 22767
+      "sha256": "841ee3aa3d35a58aa85527635479f603606eba5f47cfb3d9dd25f163eb918378",
+      "size": 22765
     },
     {
       "path": "docs/known-limitations.md",
@@ -919,8 +919,8 @@
     },
     {
       "path": "docs/mapping-guide.md",
-      "sha256": "1431160a500872cd2803e90876217abbb114b7a1e5fab9c50a07bc70e8a8e9ac",
-      "size": 14458
+      "sha256": "f359fe0c2d5c5db68df2840968c0c88e6e01af9271930eec73e5b2fde3b77f77",
+      "size": 14689
     },
     {
       "path": "docs/non-goals.md",
@@ -1389,8 +1389,8 @@
     },
     {
       "path": "governance/evidence-retention.md",
-      "sha256": "2ab8c6e1a89092eaf77d924014c5e845b444b957309c2d38440232cfc49e5e22",
-      "size": 65013
+      "sha256": "cb379687c5152bb0472c9592b8fddb4d5fc3a4e1b04a640b4c82dfa40cd4f352",
+      "size": 66495
     },
     {
       "path": "governance/external-qualification-plan.md",
@@ -1414,7 +1414,7 @@
     },
     {
       "path": "governance/normative-status.json",
-      "sha256": "ad38cb486b335989f8b71893d1ae1c65831bdc34f5a76f1e1693355ee258cc09",
+      "sha256": "9590a7a5e9e1e8b8ba3129ef1509ce210777b97e0a179957009bd712a1d327e7",
       "size": 183192
     },
     {
@@ -1554,8 +1554,8 @@
     },
     {
       "path": "governance/relocation/release-acceptance-matrix-4.0.0.md",
-      "sha256": "7f1d1a9fd71fee579baaeba8e0e37496405cdc4b59c01297af18c75fad82ac05",
-      "size": 94626
+      "sha256": "0376c9eed1c00861b280068c55b7019ba7574bdf4b4ee3f10837aa9f75fdc9d5",
+      "size": 94950
     },
     {
       "path": "governance/relocation/release-artifacts.md",
@@ -1578,8 +1578,8 @@
       "size": 134265
     },
     {
-      "path": "governance/relocation/review-census-727b2dc.csv",
-      "sha256": "3e545c429a041987b765a58a2abe76e42d3cc672ec4319eee8dc5bd0612859c9",
+      "path": "governance/relocation/review-census-9904972.csv",
+      "sha256": "234bd966541466d73f29947b3a47871703714e22cabe325691ee2a00d713e7e9",
       "size": 78690
     },
     {
@@ -1599,8 +1599,8 @@
     },
     {
       "path": "governance/verification.md",
-      "sha256": "9e36ec0fb9c98137c12ccaab1de49b708fe8b6ae5132975acaddf6d5ed4ecfc4",
-      "size": 353908
+      "sha256": "25d3217c5e522fd8300963fc18f39020bc137b9b5cce40394d99ed0e7bb1e743",
+      "size": 368819
     },
     {
       "path": "grammar/DECISION.md",
@@ -1934,8 +1934,8 @@
     },
     {
       "path": "research/open-issue-gap-assessment-2026-12-23.md",
-      "sha256": "81c689772c2f2c31f4a5ee8ac802868fb994c37af90e3c49ef4751b6ca2fded5",
-      "size": 15659
+      "sha256": "612cfa8e1ed24cba0ef5b5183ecdea53f03423aa46fda50f62cb9bf5db6df875",
+      "size": 15657
     },
     {
       "path": "research/otx-sovd-slice-plan-2026-12-21.md",
