@@ -116,8 +116,8 @@ drop_newest, block_bounded}`, `deduplication ∈ {none, idempotent, window}` (`:
 Same ceiling as scheduling: 0/25 normative contracts declare it, and the two example contracts that do
 (`examples/fleet_events.yaml`, `examples/adaptive_provider.yaml`) are illustrative, not normative. On the
 middleware side the recorded slices never vary QoS: `bindings/README.md:79` and
-`governance/verification.md:341` state plainly that none of the seven SDK-stack profiles exercises "QoS
-variation, subscriptions, schema registries, evolution, real vehicle buses or supplier implementations".
+`governance/verification.md:403` state plainly that none of the seven SDK-stack profiles exercises "QoS
+variation, subscriptions, schema registries, evolution, real vehicle buses or supplier implementations" -- pointer re-derived on 2026-12-24, where it read `:341`, a line that has been `oaif/sdk.py` response-table prose since the register gained verdict rows above it; `git show HEAD:governance/verification.md | grep -n 'QoS variation, subscriptions'` returns `403` at the tip this lands on.
 
 ## 5. Per-construct mapping, one contract, three middlewares
 

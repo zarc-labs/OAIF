@@ -64,9 +64,9 @@ verdict are the ones committed. The freeze record `governance/baseline-4.0.0.jso
 
 | Freeze field | Value |
 | --- | --- |
-| `last_settled_verdict_run` | 51574905266 |
+| `last_settled_verdict_run` | 51580181265 |
 | `last_settled_verdict_tests` | 1056 |
-| `last_settled_verdict_revision` | c7258b27f6c2018dfa38f95a8e28171391310914 |
+| `last_settled_verdict_revision` | 0465fe1b08496d7e7fd18fd94925af04e52840eb |
 
 plus its `counts` block, and one row per tracked artifact of the frozen revision giving path, byte
 size and SHA-256 -- rows that include `.github/workflows/verify.yml` itself and this record, so the
@@ -366,6 +366,49 @@ gh api --allow-escape-sequences -H "Accept: application/vnd.github.raw" repos/za
 gh api --allow-escape-sequences -H "Accept: application/vnd.github.raw" repos/zarc-labs/OAIF/actions/jobs/159402385457/logs | grep -c 'Ran 1056 tests in 999.999s'   # 0, the same-block negative control
 gh api --allow-escape-sequences -H "Accept: application/vnd.github.raw" repos/zarc-labs/OAIF/actions/jobs/159402381300/logs | grep -c 'Ran 1056 tests in 192.239s'   # 1, the sibling trigger
 python -c "import re,pathlib;print(sum(len(re.findall(r'^\s*def\s+(test_[A-Za-z0-9_]+)\s*\(',p.read_text(encoding='utf-8'),re.M)) for p in sorted(pathlib.Path('tests').glob('test_*.py'))))"          # 1056 in this tree
+```
+
+Moved a thirteenth time on 2026-12-24, within the same hour as the twelfth move. Until that re-pin the
+three cells above read `last_settled_verdict_run` 51574905266, `last_settled_verdict_tests` 1056 and the
+revision `c7258b27f6c2018dfa38f95a8e28171391310914`, which was true of the record from the twelfth move
+until this one. The citation now names run 51580181265, dispatched by the push that landed
+`0465fe1b08496d7e7fd18fd94925af04e52840eb` on `main`, whose job `159420047644` reports `Ran 1056 tests in
+185.270s` then `OK` over the 2,728,568-byte log, with all 24 steps recorded `success` and each failure
+pattern counted separately against a same-block positive control, and whose `pre-main` sibling at the same
+revision is 51580183863 (job `159420057884`, `Ran 1056 tests in 180.017s`, also 24 of 24). `governance/verification.md`
+carries both as its own rows; that is where the measurement lives rather than here.
+
+What the move buys is currency, and the lag itself is what shows it. Reading the four manifests this
+lineage left behind, each against the tree that carried it, returns an arithmetic rather than a drift: 3,
+then 6, then 9, then the 12 this paragraph travels on -- `1a22861`, `5f22893`, `6ff9454` and `0465fe1`, every
+one of them citing run 51574905266 at `c7258b27f6c2018dfa38f95a8e28171391310914`, and every generator tail
+adding exactly three commits, so that a record left carrying an old citation drifts by a tail per fold rather
+than holding its distance. `git rev-list --count
+c7258b27f6c2018dfa38f95a8e28171391310914..0465fe1b08496d7e7fd18fd94925af04e52840eb` returns that 12, and the
+commits it counts are the status-register repair, this record's own dated correction of a green-checker claim,
+and both generator tails. A citation only lengthens: every commit a fold writes after the
+last settled verdict moves the record further from what it attests, and nothing but a verdict taken at the new
+tip shortens it again. So the number that matters is not the distance at the instant a paragraph is written but
+whether the record names the newest settled green consolidated verdict that exists, and it does now. `0465fe1`
+is the first such verdict taken at a revision this programme pushed, which is why the manifest can name it
+without inheriting a claim the run did not make: the suite at that revision ran the register that covers 654
+tracked paths -- `tests/test_normative_status.py:61` holds `test_ns_the_register_covers_every_tracked_path` and
+passed it there -- where the superseded citation named a run that settled before the census was renamed at all,
+and `derive-normative-status.py --check` refused the tree at `5f22893` for exactly that reason. After this fold
+writes its tail the distance is that tail alone: this content commit, the census re-key that re-derives the
+register beside it, and the manifest commit last -- `git rev-list --count 0465fe1b08496d7e7fd18fd94925af04e52840eb..HEAD`
+answers what that is, because a count written here would decay before the push. It cannot reach zero, and the
+reason is in the generator rather than in the schedule: `oaif/baseline.py:297` refuses to pin uncommitted bytes,
+so the manifest necessarily trails the tree it digests, and `oaif/baseline.py:304` excludes its own path from
+what it digests. `verdict_at_source_revision` stays `false` with `verdict_revision_relation`
+`STRICT_ANCESTOR_OF_FROZEN_REVISION`, describing that floor rather than a backlog. Nothing about the older cited
+runs is re-measured here, and each older value above is kept as a dated paragraph rather than rewritten.
+
+```sh
+gh api --allow-escape-sequences -H "Accept: application/vnd.github.raw" repos/zarc-labs/OAIF/actions/jobs/159420047644/logs | grep -c 'Ran 1056 tests in 185.270s'   # 1, this citation
+gh api --allow-escape-sequences -H "Accept: application/vnd.github.raw" repos/zarc-labs/OAIF/actions/jobs/159420047644/logs | grep -c 'Ran 1056 tests in 999.999s'   # 0, the same-block negative control
+gh api --allow-escape-sequences -H "Accept: application/vnd.github.raw" repos/zarc-labs/OAIF/actions/jobs/159420057884/logs | grep -c 'Ran 1056 tests in 180.017s'   # 1, the sibling trigger
+python -c "import subprocess,json;print(json.loads(subprocess.run(['git','show','HEAD:governance/baseline-4.0.0.json'],capture_output=True,text=True).stdout)['last_settled_verdict_run'])"          # 51580181265 at the tip this fold pushes, once the re-pin lands
 ```
 
 ## Prior release freeze manifests, and where their bytes are

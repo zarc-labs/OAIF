@@ -264,6 +264,58 @@ NOT_GRANTED under owner decision G-4, `v4.0.0` stays untagged, and the fifth blo
 a green hosted verdict measures what a pipeline did at a revision rather than performing a review -- is
 precisely why this fold answers a red checker by repairing the record and not by moving a bound.
 
+### Measured a sixth time, 2026-12-24, at the first cited tip whose own verdict settled
+
+The block above closes by carrying the citation rather than moving it, on the ground that "no verdict
+dispatched after them has settled to be citable". That was true of the tree `6ff9454` sat on and it stopped
+being true at 12:03Z the same day: the push that landed `0465fe1b08496d7e7fd18fd94925af04e52840eb`
+dispatched run 51580181265 on `main` and 51580183863 on `pre-main`, and both settled `success`. The sentence
+stands as the dated observation it was; this block is what replaced it, and `governance/verification.md:603`
+and `:604` carry the two rows. Every figure below was read at the cited revision in a detached worktree with
+no uncommitted bytes, or from the remote -- not from the dirty tree this fold writes in.
+
+| Quantity | the fifth block, at `c7258b2` | this block, at `0465fe1` | how read |
+|---|---|---|---|
+| consolidated verdict | `51574905266` and `51574904359`, 24 of 24 steps, `Ran 1056 tests in 193.786s` and `192.239s` | 51580181265 (job `159420047644`) and 51580183863 (job `159420057884`), 24 of 24 steps in each, `Ran 1056 tests in 185.270s` then `OK` and `Ran 1056 tests in 180.017s` then `OK`, with `FAIL: `, `ERROR: `, `FAILED (` and `##[error]` each counting 0 against `Ran 1056 tests in` as the positive control and the `999.999s` form as the negative control | each job's own downloaded log, 2,728,568 B and 2,728,307 B |
+| what that verdict ran | the last green tree before this fold's register repair -- 654 register rows over 654 tracked paths, and a census named review-census-6402fdb.csv | the repaired lineage: 654 rows over 654 tracked paths again, with the register keying the census the tree actually carries, and the suite's own `test_ns_the_register_covers_every_tracked_path` passing at that revision | `git ls-tree -r --name-only` and the committed register read at `c7258b2` and at the cited revision |
+| citation lag | set at 3 by the twelfth move | **12, and closed by this fold**: the four manifests that cited that run -- `1a22861`, `5f22893`, `6ff9454`, `0465fe1` -- measured 3, 6, 9 and 12 commits past it, one tail of three per fold, because a citation lengthens with every commit a fold writes while its own verdict is still in flight | `git rev-list --count` between each manifest commit and the revision that manifest cites |
+| published surface | 296 files / 6,811,614 B | **296 files / 6,830,889 B** -- the same file count, 19,275 B heavier, inside the 409-file line by 113 files and inside the 8,388,608 B line by 1,557,719 B | `oaif.status.build('0465fe1b08496d7e7fd18fd94925af04e52840eb')` in that clean worktree, the same public entry the assertion calls |
+| the four committed checkers | claimed rc=0 at a tip the fold had not yet reached, and one of the four read 1 | **all four rc=0 at `0465fe1`, read where nothing is uncommitted**: `tools/review_census.py --check`, `governance/adr/derive-normative-status.py --check`, `python -m oaif baseline-verify`, `python -m oaif register-verify` | run in that worktree, four separate exit statuses, this fold's dirty tree deliberately not used |
+| test methods | 1056 defined, 1056 executed | **1056 defined at `0465fe1`** by the anchored census and 1056 executed by the cited run; the records this fold adds define no method and retire none | the census in that worktree beside the cited suite line |
+| reserved limbs | `v4.0.0` absent, one GitHub Release, 71 remote tags / 66 archived, NOT_GRANTED | unchanged and re-measured on the remote the same hour: `git ls-remote --tags origin` returns 71 with 66 under `archive/` and `refs/tags/v4\.0\.0` returning 0, `gh release list` returns one entry (`v1.0.0`), and `governance/release-gates.json` still reads `release_authorization` NOT_GRANTED under owner decision G-4 | the remote and the committed gate record, not the local refs |
+| live Pages surface | replaced from `c7258b2` by 51574905108 | replaced again from the inside-margin tree at this revision: 51580181416, its derive job at 16 steps and its deploy job at 3, both `success`, beside the measured-coverage run 51580181403 and the dynamic push gate 51580178779 | that run's job list and per-step conclusions |
+
+**No row of the matrix changes status**, and a sixth block makes that harder rather than easier to argue away:
+A01 through A15 stay `PARTIAL` because each unmet limb is an act this directive reserves to a human role --
+reviewer identity and disposition, the relocation review behind `independent_review: NOT_RUN` with the approver
+role `VACANT`, rights clearance, and the release itself under `release_authorization: NOT_GRANTED` -- while A14
+cannot cite its own commit at any distance, which is what the section below argues. What this block does settle
+is the shape of the chain rather than its strength: a freeze record can now name the newest settled green
+consolidated verdict that exists instead of the newest one that happens to predate a backlog, so a fold inherits
+the length of one tail rather than the sum of several, and the distance the relation field describes is generator
+geometry rather than drift.
+
+Three things this block does not buy are named rather than left implicit. The first is the fifth block's own
+closing sentence: it said the broken tips were never pushed, and that remains true of them *as tips* -- no ref
+ever named them and no workflow ever ran at them, which `gh api .../actions/runs?head_sha=<full sha>` answers
+with 0, 0 and 0 for `67ba334`, `3c1c346` and `5f22893` against 7 for `0465fe1` as the same-block control -- but
+they are reachable from `main` now, because the repair landed downstream of them in a linear history, which is
+what "never a tip, never attested, always an ancestor" means. The second is F-11's seventh section: the
+publisher still does not refuse at the early-warning line, and the ceiling remains an assertion the suite owns
+rather than a bound `oaif/status.py` enforces. The third is reproducibility of the sdist, which the cited run
+again prints as non-reproducible at a fixed epoch (815425 bytes against 815417) while its two epoch wheels agree
+byte-for-byte at digest b40a008632f2753fd68675bbda412334. This fold also carries the dated re-derivation of
+two pointers that had drifted onto wrong lines -- `docs/mapping-guide.md:163` and
+`governance/platforms/middleware-capability-matrix.md:119`, both aimed into this register's own text -- and one
+more in `governance/relocation/wp-accounting-4.0.0.md:104`, whose target moved because this block exists.
+
+```sh
+git rev-list --count c7258b27f6c2018dfa38f95a8e28171391310914..0465fe1b08496d7e7fd18fd94925af04e52840eb   # 12, the lag this fold closes
+gh api --allow-escape-sequences -H "Accept: application/vnd.github.raw" repos/zarc-labs/OAIF/actions/jobs/159420047644/logs | grep -c 'Ran 1056 tests in 185.270s'   # 1, the cited suite line
+gh api --allow-escape-sequences -H "Accept: application/vnd.github.raw" repos/zarc-labs/OAIF/actions/jobs/159420047644/logs | grep -c 'Ran 1056 tests in 999.999s'   # 0, the same-block negative control
+git ls-remote --tags origin | grep -c 'refs/tags/v4\.0\.0$'   # 0, the reserved tag still unissued
+```
+
 ## Why A14 cannot be closed by sequencing
 
 An earlier draft of this register claimed the `--revision` flag on `oaif baseline-build` would let a wave push
