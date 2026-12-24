@@ -93,8 +93,11 @@ Actual evidence situation:
 
 Consequence, stated plainly: a lane cannot be promoted into `executable-standard` by adding fixtures.
 It requires an external party, and `oaif/register.py:155` refuses the claim until one is named. The
-acquisition roles in `governance/compatibility.json` and `conformance/interop-programme.md` are the
-place that name would arrive; all are `VACANT`.
+acquisition roles in `governance/compatibility.json` and the witness / scorer role designed at
+`research/independent-conformance-program-design-2026-12-21.md:67` §3 are the place that name would arrive;
+all are `VACANT`. The programme document this sentence cited until 2026-12-24 — `interop-programme.md`, in this
+directory — is not a tracked path and was never written: WP-13 records it PARTIAL at
+`governance/relocation/wp-accounting-4.0.0.md:157`, and no stub was created here to make the citation resolve.
 
 ## 4. Level `diagnostic` — weaker by design, and the most-abused one
 

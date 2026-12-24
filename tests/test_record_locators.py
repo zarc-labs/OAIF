@@ -198,5 +198,49 @@ class MissionTitleVersion(unittest.TestCase):
                                 "no mission document was read, so the class above proves nothing")
 
 
+NORMATIVE_ROOTS = ("conformance", "specification")
+PATH_REF = re.compile(r"(?<![\w/.-])((?:conformance|specification|governance|docs|tests|oaif|research|schemas"
+                      r"|tck|examples|collection|bindings|tools)/[A-Za-z0-9_.-]+\.(?:md|json|jsonl|csv|yml"
+                      r"|yaml|txt|html|c|py))")
+GLOB_MARKERS = ("*", "{", "}")
+
+
+class NormativeReferenceIntegrity(unittest.TestCase):
+    """Every repository path a normative-facing document names has to be in the repository.
+
+    Finding O1-025 (PRD-148): ``conformance/clause.md`` and ``conformance/profiles.md`` both sent a reader to
+    ``conformance/interop-programme.md``, a document that is not tracked here and was never written -- WP-13 is
+    recorded PARTIAL for exactly that reason. Studio ships the analogous scan; this is the OAIF side of it, and
+    it is a reference scan rather than a prose check, so it cannot be satisfied by rewording around a dead path.
+    """
+
+    def _references(self):
+        found = []
+        for root in NORMATIVE_ROOTS:
+            for doc in sorted((REPO / root).rglob("*.md")):
+                text = doc.read_text(encoding="utf-8", errors="replace")
+                for match in PATH_REF.finditer(text):
+                    path = match.group(1)
+                    if any(m in path for m in GLOB_MARKERS):
+                        continue
+                    found.append((doc.relative_to(REPO).as_posix(), path, text[:match.start()].count("\n") + 1))
+        return found
+
+    def test_named_paths_all_resolve(self):
+        references = self._references()
+        self.assertGreater(len(references), 200,
+                           f"the reader saw {len(references)} path references, so this scan proves nothing")
+        broken = [(d, p, n) for d, p, n in references if not (REPO / p).exists()]
+        self.assertEqual(broken, [], f"normative documents point at paths that are not here: {broken[:5]}")
+
+    def test_the_scan_fires_on_a_dead_programme_document(self):
+        doctored = ("see `conformance/interop-programme.md` for the programme", "conformance/clause.md")
+        hits = PATH_REF.findall(doctored[0])
+        self.assertEqual(hits, ["conformance/interop-programme.md"],
+                         "the reader no longer recognises the reference the finding was about")
+        self.assertFalse((REPO / hits[0]).exists(),
+                         "the missing document reappeared, so the probe below is no longer a refusal")
+
+
 if __name__ == "__main__":
     unittest.main()
