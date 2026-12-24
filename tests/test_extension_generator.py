@@ -17,7 +17,9 @@ from __future__ import annotations
 import ast
 import hashlib
 import json
+import shutil
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -231,6 +233,91 @@ class ExtensionGenerator(unittest.TestCase):
                          "the binding reader accepts a grammar constant as a release authority")
         self.assertEqual(_pin_version_expression(coupled), "GRAMMAR",
                          "the pin reader cannot see the version expression it is meant to bound")
+
+    # O2-015: the drift gate this module's header says is missing, landed.
+    #
+    # `governance/contract-only-scope.md` states the gap in the repository's own words -- "Placement is
+    # a root-level convenience, not a contract artifact; no drift gate currently re-runs it, unlike
+    # sdk/" -- and the consequence had already arrived by this revision. Measured at 84848b9: the
+    # clause all four records quote sits at `specification/core.md:106` while every committed record
+    # still names `:105`, and `extensions/register.json` carries the digests of those four stale
+    # records. Nothing above noticed, because each arm reads the generator's syntax tree instead of
+    # what it produces; `X.verify_all()` reads the bytes a correct run leaves behind, and this run was
+    # not re-taken.
+    #
+    # The set below is a stated defect, not a threshold: it refuses drift this gate has not been told
+    # about, and it refuses an exemption that stops diverging, so repairing the register with
+    # `python build_records.py` turns this red until the list is deleted. Both arms are needed: a list
+    # that only ever subtracts reads as a permanent allowance.
+    STALE_AT_LANDING = frozenset((
+        "extensions/records/org.example.oaif.ext.validator_delegate.json",
+        "extensions/records/org.zarc_labs.oaif.ext.derived_unit_composition.json",
+        "extensions/records/org.zarc_labs.oaif.ext.diagnostics_coding.json",
+        "extensions/records/org.zarc_labs.oaif.ext.unit_registry.json",
+        "extensions/register.json",
+    ))
+    RUN_BOUND_SECONDS = 180
+
+    def test_the_generator_republishes_what_the_tree_carries(self):
+        """Re-run the root generator in a copied tree and hold its bytes to the committed ones.
+
+        The copy is the point: ``build_records.py`` resolves ``ROOT`` from ``__file__`` and writes
+        through it, so a run whose script lives under a temporary directory re-publishes the artifacts
+        there and leaves the worktree untouched -- which is the same isolation
+        ``test_the_harness_exit_status_refuses_a_red_suite`` in ``tests/test_cli_surface.py`` uses for
+        the collection harness. Reading and writing happen inside the copy, so the comparison is
+        between two generations of the same bytes rather than between a run and a stale import cache.
+        """
+        with tempfile.TemporaryDirectory() as raw:
+            work = Path(raw)
+            # The tracked census, not a directory glob: `oaif.contract` refuses a partial tree ("the
+            # OAIF data directories are absent beside this package"), and the freeze census in
+            # `oaif/baseline.py` is the same `git ls-files` walk, so the copy the generator reads is
+            # the set the repository attests. 658 files, ~13 MB, measured on this lane's host.
+            listing = run_bounded(["git", "ls-files", "-z"], cwd=str(ROOT), capture_output=True,
+                                  text=True, bound=self.RUN_BOUND_SECONDS)
+            self.assertEqual(listing.returncode, 0, f"the tracked census failed: {listing.stderr[-300:]}")
+            names = [name for name in listing.stdout.split("\0") if name]
+            self.assertIn("build_records.py", names,
+                          "the generator is no longer a tracked path, so this gate has nothing to run")
+            for rel in names:
+                source = ROOT / rel
+                if not source.is_file():
+                    continue
+                target = work / rel
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(source, target)
+            result = run_bounded([sys.executable, "-B", str(work / "build_records.py")],
+                                 cwd=str(work), capture_output=True, text=True,
+                                 bound=self.RUN_BOUND_SECONDS)
+            self.assertEqual(result.returncode, 0,
+                             f"build_records.py exited {result.returncode} in a copied root: "
+                             f"{result.stderr[-600:]}")
+            produced = sorted(p for p in (work / "extensions").rglob("*.json"))
+            self.assertEqual(len(produced), len(list((ROOT / "extensions").rglob("*.json"))),
+                             "the re-run added or removed an artifact under extensions/, so the "
+                             "census below is comparing different trees")
+            diverged = {p.relative_to(work).as_posix() for p in produced
+                        if (ROOT / p.relative_to(work)).read_bytes() != p.read_bytes()}
+            unexpected = sorted(diverged - self.STALE_AT_LANDING)
+            self.assertEqual(unexpected, [],
+                             f"the generator re-publishes these artifacts differently from the "
+                             f"committed bytes and no gate noticed before this one: {unexpected}; "
+                             "run `python build_records.py` and land its output with the change "
+                             "that moved a quoted clause")
+            self.assertEqual(diverged, self.STALE_AT_LANDING,
+                             "these rows are listed as stale but the tree no longer diverges: the "
+                             "register was re-published, so delete the listing rather than carry an "
+                             f"allowance for bytes that agree (still diverging: {sorted(diverged)})")
+            # Control: the census reacts to a byte it was not told about, so an empty `unexpected`
+            # above is a measurement and not a comparison that cannot fail.
+            witness = work / "extensions" / "schemas" / "record.schema.json"
+            witness.write_bytes(witness.read_bytes() + b"\n")
+            after = {p.relative_to(work).as_posix() for p in produced
+                     if (ROOT / p.relative_to(work)).read_bytes() != p.read_bytes()}
+            self.assertIn("extensions/schemas/record.schema.json", after - diverged,
+                          "the byte comparison cannot see a perturbed artifact, so the drift it "
+                          "reports is not evidence")
 
 
 def _bound_release_names(source):
