@@ -160,8 +160,8 @@ Three further refusals are already recorded in the normative text and a mapping 
 what they deny:
 
 1. **A projection is not a toolchain qualification.** For the eight restricted model targets, the published
-   native schema and compiler tools are not run, and `governance/verification.md:1091-1092` -- the pointer,
-   re-derived on 2026-12-23 as `:1004-1005`, then `:1085-1086`, then `:1087-1088`, and again on 2026-12-24 after two more settled rows grew above it -- records the acceptance
+   native schema and compiler tools are not run, and `governance/verification.md:1093-1094` -- the pointer,
+   re-derived on 2026-12-23 as `:1004-1005`, then `:1085-1086`, then `:1087-1088`, then `:1091-1092`, and again on 2026-12-24 after the two green verdicts of the surface fold were ledgered above it -- records the acceptance
    clause as "unmet for all eight, and they stay restricted", because `oaif/models.py` checking its own
    projection is exactly why the register asks for an external one.
 2. **Soundness plus completeness-within-declared-caps is not language equality.** The engineering-identifier

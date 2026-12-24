@@ -196,6 +196,37 @@ budget (A15's owner list and the one failing test), `rights_clearance NOT_RECORD
 under `release_authorization: NOT_GRANTED` (A11), and A14's structural inability to cite its own commit. Per the
 directive, no percentage is stated anywhere in this file as a substitute for the table.
 
+## Measured a fifth time, 2026-12-24, at the revision the published-surface answer settles green on
+
+The fourth block measured at `bfe25451c`, where the consolidated verdict was red on one method -- the
+published-surface assertion owner decision F-10 added -- and F-11 was still `AWAITING_OWNER_DECISION`. Both are
+closed at `c7258b27f6c2018dfa38f95a8e28171391310914`, which `main` and `pre-main` both carry: re-measured with
+`git ls-remote --heads origin`, which returns that SHA for each, not inferred from the local refs that pushed it.
+F-11 is answered by `governance/owner-decisions-2026-12-24.md`, an agent act under the owner's standing delegation
+of the same date rather than an independent review; it moves one multiplier in `oaif/status.py` and nothing else, and
+§5 of that record re-affirms the two refusals the delegation did not unlock. Every figure below is stated against the
+revision that measured it, because the records that answer a wave necessarily trail the wave they answer.
+
+| Quantity | at `bfe25451c`, the fourth block | at `c7258b2`, this block | how read |
+|---|---|---|---|
+| consolidated verdict | `failure` on both branches, one failing method, and the wheel/sdist build, the reproducibility measurement and the installed-scope smoke `skipped` behind their `needs:` gate | **`success` on both branches**: `51574905266` (job `159402385457`) and `51574904359` (job `159402381300`), 24 of 24 steps recorded `success` in each, `Ran 1056 tests in 193.786s` then `OK` and `Ran 1056 tests in 192.239s` then `OK` | each job's own downloaded log, with the failure patterns counted separately against a same-block positive control |
+| artifact reproducibility | untested, not passing -- the fourth block says so of itself | **measured**: wheel 314859 B and sdist 815397 B at the `main` job (identities printed as discarded, not uploaded), census `wheel members=38 epoch-builds byte-identical=True epoch-shift changes bytes=True sdist files=124 sdist byte-identical=False` | the step that the red verdict never reached, read from its own lines |
+| published surface | 437 files, over the 409 early-warning line, byte limb unmeasured because the file assertion fires first | **296 files / 6,811,614 B**, inside both lines: the file half against 409 and the byte half against 8,388,608, the 4/5 of a `MAX_SITE_BYTES` now re-based to 10,485,760 by the F-11 answer | `python -c` over `oaif.status.build('c7258b27f6c2018dfa38f95a8e28171391310914')`, the same public entry the assertion calls |
+| Pages publication | an over-margin surface went live beside a red verdict, because the ceiling is an assertion the publisher does not enforce | **live surface replaced from an inside-margin tree**: `51574905108`, derive job `159402385097` (16 steps) and deploy job `159402573904` (3 steps), both `success` | the run's own job list and step conclusions |
+| freeze-manifest citation | run `51399055929`, 1048 tests, verdict revision `c2bd654`, `source_revision` 71 commits past the cited run | **run `51574905266`, 1056 tests, verdict revision `c7258b2`**, `verdict_at_source_revision` false, `verdict_revision_relation` `STRICT_ANCESTOR_OF_FROZEN_REVISION`, the three provenance cells of `governance/evidence-retention.md` moved in the same commit as the re-pin | `git show <tip>:governance/baseline-4.0.0.json` |
+| test methods | 1056 defined, 1056 executed | **1056 defined and 1056 executed** -- this fold lands records, ledger rows and prose, and adds or removes no method | the anchored `def test_` census beside the suite line |
+| tags and releases | 46 remote tags, 41 archived, no `v4.0.0`, one GitHub Release | **the reserved limbs unchanged**: `refs/tags/v4\.0\.0` absent, `release_authorization` NOT_GRANTED under owner decision G-4, exactly one GitHub Release (`v1.0.0`), `governance/release-gates.json` still its 15 gates with the same non-green states -- while the tag census moved without this fold: **71 remote tags, 66 under `archive/`**, read 2026-12-24, against the 46 and 41 the fourth block read on its own date | `git ls-remote --tags origin` and `gh release list`, re-measured on the remote |
+| generated records | census `review-census-6da3690.csv`, 650 rows, and a status register covering 653 paths | **re-keyed over this answer**: one committed census named for the content revision it measures, the status register re-derived, and `review_census --check`, `derive-normative-status --check`, `baseline-verify` and `register-verify` each rc=0 at the tip this fold pushes | the four committed checkers, run in the fold that lands them |
+
+**No row of the matrix changes status.** A01 through A15 remain `PARTIAL`, and the reason is the one the fourth block
+gives: every remaining limb is an act this directive reserves to a human role -- reviewer identity and disposition,
+the relocation review behind `independent_review: NOT_RUN` with the approver role `VACANT`, rights clearance, the
+release itself under `release_authorization: NOT_GRANTED`, and A14's structural inability to cite its own commit,
+which the section below this one argues rather than schedules. A green hosted verdict is what the pipeline did at a
+revision; it is not a review, an admission, a qualification or a release decision, and it does not make the publisher
+refuse at the early-warning line -- the question F-11 §7 leaves open stays open, answered as open rather than by
+silence.
+
 ## Why A14 cannot be closed by sequencing
 
 An earlier draft of this register claimed the `--revision` flag on `oaif baseline-build` would let a wave push

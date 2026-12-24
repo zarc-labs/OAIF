@@ -196,7 +196,7 @@ The byte base is settled; the surface is not free. Three things stay deliberatel
 The live Pages surface at the time this record was authored is the over-margin one — the publication job of
 51436563594 succeeded while the verdict failed, because the early-warning line is an assertion and not a
 publisher refusal, which is exactly the gap F-11 was filed to force an answer to; the answer given here
-narrows prose but does **not** make the publisher enforce the warning, and whether it should is still open.
+narrows prose but does **not** make the publisher enforce the warning, and whether it should is still open. Dated later the same day: the push that carries this record settled green on both branches, runs 51574905266 and 51574904359, the Pages publication 51574905108 deployed the inside-margin surface, and the freeze record's citation moved to that verdict in `governance/evidence-retention.md`; the publisher still does not refuse at the warning line, so the question this section leaves open is unchanged by a green run.
 The register's own publication margin (`oaif/register.py:1641 PUBLICATION_LIMIT = 1_000_000`, refusing at
 `:1754`) is untouched and is a different bound with its own record. And the pre-move spelling the quarantine
 left behind is unaffected: measured at this commit, 23 tracked files carry 339 occurrences of the oaif/native spelling,

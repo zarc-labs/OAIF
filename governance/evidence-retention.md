@@ -64,9 +64,9 @@ verdict are the ones committed. The freeze record `governance/baseline-4.0.0.jso
 
 | Freeze field | Value |
 | --- | --- |
-| `last_settled_verdict_run` | 51399055929 |
-| `last_settled_verdict_tests` | 1048 |
-| `last_settled_verdict_revision` | c2bd654a87ec7819e726f3ec07298935c7eec62a |
+| `last_settled_verdict_run` | 51574905266 |
+| `last_settled_verdict_tests` | 1056 |
+| `last_settled_verdict_revision` | c7258b27f6c2018dfa38f95a8e28171391310914 |
 
 plus its `counts` block, and one row per tracked artifact of the frozen revision giving path, byte
 size and SHA-256 -- rows that include `.github/workflows/verify.yml` itself and this record, so the
@@ -336,6 +336,36 @@ gh api --allow-escape-sequences -H "Accept: application/vnd.github.raw" repos/za
 gh api --allow-escape-sequences -H "Accept: application/vnd.github.raw" repos/zarc-labs/OAIF/actions/jobs/158532203556/logs | grep -c 'Ran 1048 tests in 179.999s'                                      # 1, the ninth citation
 gh api --allow-escape-sequences -H "Accept: application/vnd.github.raw" repos/zarc-labs/OAIF/actions/jobs/158556975871/logs | grep -c 'Ran 1048 tests in 192.451s'                                      # 1, the citation above
 gh api --allow-escape-sequences -H "Accept: application/vnd.github.raw" repos/zarc-labs/OAIF/actions/jobs/158564515884/logs | grep -c 'Ran 1048 tests in 191.928s'                                      # 1, same tree on the release lane
+```
+
+Moved a twelfth time on 2026-12-24 by the re-pin the published-surface fold lands. Until that re-pin the
+three cells above read `last_settled_verdict_run` 51399055929, `last_settled_verdict_tests` 1048 and the
+revision `c2bd654a87ec7819e726f3ec07298935c7eec62a`, which had been true of the record since the CI-repair
+fold of 2026-12-23. The cells travel with the citation in this same commit for the reason the paragraph
+above states: `tests/test_evidence_retention.py` compares them against the record, and it is that comparison
+that refused the wave which moved one without the other. The citation now names run 51574905266, dispatched
+by the push that landed `c7258b27f6c2018dfa38f95a8e28171391310914` on `main`, whose job `159402385457`
+reports `Ran 1056 tests in 193.786s` then `OK` over the 5,061,541-byte log with every failure pattern counted
+separately against a same-block positive control, and all 24 of its steps recorded `success` -- the five
+build and reproducibility steps the two red verdicts at `e2cf075` left skipped among them.
+`governance/verification.md` carries that settlement and its `pre-main` sibling 51574904359 as its own rows,
+which is where the measurement lives rather than here. What the move buys is lineage, not a stronger claim:
+the citation it replaces was taken 71 commits behind the tree it froze, and the revision now cited is seven
+past the red band that made the answer necessary -- the runs at `521eff8`, `d24d555` and `e2cf075` all
+concluded `failure` against the ceiling owner decision F-10 added, and 51574905266 is the first consolidated
+`success` since that band opened. The test count and the tree now agree rather than merely coexist: 1056 methods settled at `c7258b2`, and the definition
+census below returns 1056 for the tree the citation is taken over, where the eleventh move had 1048 against
+1056. `verdict_at_source_revision` stays `false` with `verdict_revision_relation` `STRICT_ANCESTOR_OF_FROZEN_REVISION`
+for the same structural reason as before: the census re-key, this table, the verification ledger and the
+manifest itself trail the revision the run attests, and the manifest cannot digest its own later bytes.
+Nothing about the older cited runs is re-measured here, and each older value above is kept as a dated
+paragraph rather than rewritten.
+
+```sh
+gh api --allow-escape-sequences -H "Accept: application/vnd.github.raw" repos/zarc-labs/OAIF/actions/jobs/159402385457/logs | grep -c 'Ran 1056 tests in 193.786s'   # 1, this citation
+gh api --allow-escape-sequences -H "Accept: application/vnd.github.raw" repos/zarc-labs/OAIF/actions/jobs/159402385457/logs | grep -c 'Ran 1056 tests in 999.999s'   # 0, the same-block negative control
+gh api --allow-escape-sequences -H "Accept: application/vnd.github.raw" repos/zarc-labs/OAIF/actions/jobs/159402381300/logs | grep -c 'Ran 1056 tests in 192.239s'   # 1, the sibling trigger
+python -c "import re,pathlib;print(sum(len(re.findall(r'^\s*def\s+(test_[A-Za-z0-9_]+)\s*\(',p.read_text(encoding='utf-8'),re.M)) for p in sorted(pathlib.Path('tests').glob('test_*.py'))))"          # 1056 in this tree
 ```
 
 ## Prior release freeze manifests, and where their bytes are
