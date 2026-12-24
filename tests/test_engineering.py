@@ -28,6 +28,14 @@ from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 
 from collection_lane import DIALECT_DIR, REVISION, SYNTAX_CLASSES_FORMAT
+# Both spellings are tried: discovery puts tests/ on the path, `python -m unittest tests.<mod>`
+# puts only the repository root there. The git probe below is bounded (OAIF-QA-020), and it goes
+# through the shared runner so a stall names the command instead of surfacing as a bare
+# ``TimeoutExpired`` with no attribution.
+try:
+    from probe_bounds import GIT_BOUND_SECONDS, run_bounded
+except ImportError:
+    from tests.probe_bounds import GIT_BOUND_SECONDS, run_bounded
 
 ROOT = Path(__file__).resolve().parent.parent
 DIALECT = DIALECT_DIR
@@ -347,8 +355,8 @@ class MappingTests(unittest.TestCase):
         self.assertRegex(authority["measured_at"], r"^\d{4}-\d{2}-\d{2}$",
                          f"source_authority.measured_at {authority['measured_at']!r} is not an ISO date, "
                          "so a reader cannot tell how old the identity claim is")
-        head = subprocess.run(["git", "-C", str(ROOT), "log", "-1", "--format=%cI"],
-                              capture_output=True, text=True)
+        head = run_bounded(["git", "-C", str(ROOT), "log", "-1", "--format=%cI"],
+                           bound=GIT_BOUND_SECONDS, capture_output=True, text=True)
         if head.returncode == 0 and head.stdout.strip():
             self.assertLessEqual(authority["measured_at"], head.stdout.strip()[:10],
                                  f"source_authority.measured_at {authority['measured_at']} postdates the "
