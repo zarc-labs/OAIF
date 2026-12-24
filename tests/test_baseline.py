@@ -7,6 +7,7 @@ derived by the writer from the two recorded revisions, so the relationship is st
 instead of being inferred from a field name.
 """
 import copy
+import inspect
 import json
 import pathlib
 import tempfile
@@ -16,7 +17,7 @@ from jsonschema import Draft202012Validator
 from oaif.baseline import (COUNTS, MANIFEST, RELATION_ANCESTOR, RELATION_DIVERGENT, RELATION_EQUAL,
                            RELATION_UNDETERMINED, VERDICT_RELATIONS, VERIFICATION_LEDGER, build,
                            ledger_verdict_rows, recheck_verdict_relation, refuse_unledged_verdict,
-                           verify, verdict_relation, write)
+                           unattested_residue, verify, verdict_relation, write)
 from oaif.contract import DATA_DIRS, ROOT, InvalidContract, load, read_local_schema, structural
 # Both spellings are tried: discovery puts tests/ on the path, `python -m unittest tests.<mod>`
 # puts only the repository root there. The git probes below are bounded (OAIF-QA-020).
@@ -131,6 +132,36 @@ class BaselineChecks(unittest.TestCase):
             with self.subTest(case=label):
                 with self.assertRaises(InvalidContract):
                     refuse_unledged_verdict(candidate)
+
+    def test_fbw_ignored_residue_is_named_not_passed_over(self):
+        """Finding O2-016: caches and a retired tree sat in a working tree reported as clean.
+
+        The census runs over a temporary tree with its own tracked set, so the named condition is
+        measured rather than inferred, and the real checkout is only read to prove the verdict
+        carries the field.
+        """
+        with tempfile.TemporaryDirectory() as directory:
+            root = pathlib.Path(directory)
+            cache = root / "oaif" / "__pycache__"
+            cache.mkdir(parents=True)
+            for index in range(14):
+                (cache / f"module{index}.cpython-314.pyc").write_bytes(b"x")
+            (root / "oaif" / "__init__.py").write_text("", encoding="utf-8")
+            (root / "collection").mkdir()
+            (root / "collection" / "README.md").write_text("tracked\n", encoding="utf-8")
+            (root / "collection-4.0.0").mkdir()
+            (root / "collection-4.0.0" / "lane.py").write_text("# retired\n", encoding="utf-8")
+            with mock.patch("oaif.baseline.tracked_paths",
+                            return_value=("collection/README.md", "oaif/__init__.py")):
+                census = unattested_residue(root)
+        self.assertEqual(census["compiled_count"], 15, census)
+        self.assertEqual(len(census["compiled_sample"]), census["sample_bound"],
+                         "the residue sample is unbounded or empty, so it reports nothing usable")
+        self.assertEqual(census["untracked_top_level_trees"], ["collection-4.0.0"],
+                         "a tree with no tracked path under it is not named as unattested")
+        verify_source = inspect.getsource(verify)
+        self.assertIn("unattested_residue()", verify_source,
+                      "the verdict stopped carrying the residue census it now claims to name")
 
     def test_builder_reproduces_the_recorded_inventory(self):
         report = load(ROOT / MANIFEST)

@@ -5,6 +5,9 @@ The freeze attests the tracked inventory only: the census is ``tracked_paths()``
 while an interpreter importing from a tree that carries them can still read bytes no record pins.
 ``verify`` and ``build`` therefore refuse to run while any such artifact is present, and the
 verify verdict names its scope, so the attested set and the importable set cannot differ silently.
+Ignored residue the census can neither pin nor safely refuse -- compiled caches, a directory a
+relocation left behind -- is named in the same verdict under ``unattested_residue``, so a clean
+report is a measurement rather than a silence.
 """
 import hashlib
 import json
@@ -173,6 +176,47 @@ def refuse_build_artifacts() -> None:
                            "the importable set differ silently; remove them and re-run")
 
 
+RESIDUE_SAMPLE_BOUND = 12  # named, not enumerated without limit: a cache walk can be thousands deep
+
+
+def unattested_residue(root: Path | None = None) -> dict[str, Any]:
+    """Name the working-tree bytes the tracked census cannot see, instead of passing over them.
+
+    ``tracked_paths()`` answers ``git ls-files``, so anything ``.gitignore`` hides is outside the
+    pinned set by construction: an interpreter walking ``sys.path`` can still import an old
+    ``__pycache__`` entry, and a directory a finished relocation left behind (the retired
+    ``collection-4.0.0/`` of owner decision G-2 is that shape) sits beside the tree while the
+    freeze calls the tree clean. ``refuse_build_artifacts`` above keeps refusing the three
+    installable root shapes; this census reports the residue it cannot refuse without failing on
+    bytes the reading process itself creates. Reporting is the minimum an honest scope statement
+    can do: it names what the attestation does not cover.
+    """
+    base = ROOT if root is None else Path(root)
+    residue = {"compiled_count": 0, "compiled_sample": [], "sample_bound": RESIDUE_SAMPLE_BOUND,
+               "untracked_top_level_trees": []}
+    for dirpath, dirnames, filenames in os.walk(base):
+        if ".git" in dirnames:
+            dirnames.remove(".git")
+        for name in dirnames:
+            if name == "__pycache__":
+                residue["compiled_count"] += 1
+                if len(residue["compiled_sample"]) < RESIDUE_SAMPLE_BOUND:
+                    residue["compiled_sample"].append(
+                        (Path(dirpath) / name).relative_to(base).as_posix())
+        for name in filenames:
+            if name.endswith((".pyc", ".pyo")):
+                residue["compiled_count"] += 1
+                if len(residue["compiled_sample"]) < RESIDUE_SAMPLE_BOUND:
+                    residue["compiled_sample"].append(
+                        (Path(dirpath) / name).relative_to(base).as_posix())
+    tracked = set(tracked_paths())
+    for child in sorted(p for p in base.iterdir() if p.is_dir() and p.name != ".git"):
+        prefix = child.name + "/"
+        if not any(path == child.name or path.startswith(prefix) for path in tracked):
+            residue["untracked_top_level_trees"].append(child.name)
+    return residue
+
+
 VERIFICATION_LEDGER = "governance/verification.md"
 # A ledger row is a markdown table line whose first cell links exactly one hosted Actions run.
 # That is the same shape tests/test_freeze_integrity.py reads; restated here because the freeze
@@ -273,6 +317,9 @@ def verify(report: dict[str, Any] | None = None) -> dict[str, Any]:
             # The verdict names what it attests: the tracked inventory, never the build shapes
             # .gitignore hides, so a reader cannot infer coverage the record does not carry.
             "attested_scope": "TRACKED_FILES_ONLY",
+            # The tracked census cannot see ignored bytes, so the verdict says what it found there
+            # instead of implying the residue-free case. See unattested_residue's docstring.
+            "unattested_residue": unattested_residue(),
             "verdict_revision_relation": report["verdict_revision_relation"],
             "verdict_relation_rechecked": derived["history_present"]}
 
