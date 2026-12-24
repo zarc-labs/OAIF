@@ -272,7 +272,7 @@ governance/completion-register.json,1857fd8d04a0c94b55c8dd0bb98140de4c938f42,810
 governance/contract-only-scope.md,2833433694c02a791a38b606f355b1c1821a41bf,7222,51,text,UTF-8 line scan,0,0
 governance/decision-model.md,bae6c4311efc869b2808065850d1d0d1ee10ccc5,14602,192,text,UTF-8 line scan,0,0
 governance/design-freeze.md,c6b2de2a1859d19a761c79527f973096352e55fe,11205,103,text,UTF-8 line scan,0,0
-governance/evidence-retention.md,3d43ce00e714acda3d5ea4ab6c1a81c25dc0af7c,52333,524,text,UTF-8 line scan,0,0
+governance/evidence-retention.md,c21f30875d4a71d7604ee6312083780f3e706876,55504,558,text,UTF-8 line scan,0,0
 governance/external-qualification-plan.md,4d51a9f10291a0779f04dad7362a9fbd98e03b3e,33208,289,text,UTF-8 line scan,0,0
 governance/ipr-policy.md,471c9971a8fc08c15f9a5ac914fe971220d460d7,15203,201,text,UTF-8 line scan,0,0
 governance/maturity-model.md,3bc91ebf0f5251edfa17a82b2978f899a6a696db,21937,137,text,UTF-8 line scan,0,0
@@ -301,18 +301,18 @@ governance/relocation/dialect4-contract-crosswalk.json,c1ef54d2c17cb784a073a0b12
 governance/relocation/dialect4-contract-crosswalk.md,08caa97c2b1424183d676367f32917ddfedfde27,118896,1615,text,UTF-8 line scan,0,0
 governance/relocation/native-quarantine-2026-12-23.md,2549133b30046ff0dbfff9f2c99ef8a3f9e89689,22521,273,text,UTF-8 line scan,0,0
 governance/relocation/normative-status-ledger-seed.csv,6ec5805a31094833f5ebdcad7687296e4002761f,40149,550,text,UTF-8 line scan,0,0
-governance/relocation/owner-decision-request-F-11-surface-budget.md,53c73eb70299c6d9730a64c8330559f5c7a98874,21913,266,text,UTF-8 line scan,0,0
+governance/relocation/owner-decision-request-F-11-surface-budget.md,65996957c7f2071e56c6e811f666ea0d1b9d6043,23004,277,text,UTF-8 line scan,0,0
 governance/relocation/owner-decision-request-F-4-implementation.md,7b09ad5b90c1c0d06762c45463d94b59c7682caa,13822,178,text,UTF-8 line scan,0,0
 governance/relocation/published-surface-budget-2026-12-23.md,ca45007c9fc0c32b2e1dc402a58edd1db05e0cd1,26487,185,text,UTF-8 line scan,0,0
-governance/relocation/release-acceptance-matrix-4.0.0.md,a000a5099de91fee41f5aeb48b729caf0a6cab7b,79959,550,text,UTF-8 line scan,0,0
+governance/relocation/release-acceptance-matrix-4.0.0.md,002ee8aaf051349de2c0e6fe60510d6bfdb1f3b8,87430,601,text,UTF-8 line scan,0,0
 governance/relocation/release-artifacts.md,3beb3b2c01c82dd0427c3c9df8792295840ef530,14866,173,text,UTF-8 line scan,0,0
 governance/relocation/release-readiness-scaffold.md,3d01f78452b8de45bb32f24ad9c3bbbf88b2a484,10372,114,text,UTF-8 line scan,0,0
 governance/relocation/relocation-plan.md,503902d9f3e9988232e8fdb4ce2066b17430e5e1,26286,326,text,UTF-8 line scan,0,0
 governance/relocation/relocation-register.csv,eb800c120e81c6d4410f0548cf5e157a44770300,134265,202,text,UTF-8 line scan,0,0
-governance/relocation/wp-accounting-4.0.0.md,b3372badff346cc0b8a7fa7b6ae0bbde5adb21c0,36970,208,text,UTF-8 line scan,0,0
+governance/relocation/wp-accounting-4.0.0.md,71fd8e07e92f4cf3c05d1162935f3d137349cb16,37358,208,text,UTF-8 line scan,0,0
 governance/terminology.md,cbb2bedc407456ac1eef2eba1196d0fde7c84b42,16446,199,text,UTF-8 line scan,0,0
 governance/tool-qualification.md,7c320d1ec759cd166c632be27ffe95384c86bf11,12989,168,text,UTF-8 line scan,0,0
-governance/verification.md,2e264c690c1570d63255ddb696f00b5f2ab066b1,256979,1120,text,UTF-8 line scan,0,0
+governance/verification.md,fa56382a556efabe6ae2fcadb417a7e47857b7fc,268399,1127,text,UTF-8 line scan,0,0
 grammar/DECISION.md,a7766bbc964160b69450f95887985e70322a8512,35511,363,text,UTF-8 line scan,0,0
 grammar/capability-matrix.md,f4ebf0aa09e7b1380896da03e1c2110da0e25fb4,56718,363,text,UTF-8 line scan,0,0
 grammar/contract-manifest.schema.json,51e7f82d3d4ff95ede3f2011d38c1a6d8e2d1e6a,25328,601,text,UTF-8 line scan; JSON parse,0,0
