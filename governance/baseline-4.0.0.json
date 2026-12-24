@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "11ae010a81eb0f24f77a3b96f9f6b2f7a5a0418a",
+  "source_revision": "abdc53c8192cb8639344cd7c1e20d31d5428c2a6",
   "last_settled_verdict_run": 51574905266,
   "last_settled_verdict_tests": 1056,
   "last_settled_verdict_revision": "c7258b27f6c2018dfa38f95a8e28171391310914",
@@ -1409,7 +1409,7 @@
     },
     {
       "path": "governance/normative-status.json",
-      "sha256": "5feff547323e49e062d73535ec9857b1e161aa7f33836f13ae61ea5d902f0ff6",
+      "sha256": "7172618083be27dc491fe53d0b128770b1feab1f08eca3813e896dbfd90ba193",
       "size": 182541
     },
     {
@@ -1424,7 +1424,7 @@
     },
     {
       "path": "governance/owner-decisions-2026-12-24.md",
-      "sha256": "23bb37e1a3c5451e48523eba79a155cc1c7923dba4afcb968ea151f96bc07550",
+      "sha256": "0927c6000f4b1c6af7ebd547673b9f8668492c6e3021c94e3b8925a236167cd8",
       "size": 18203
     },
     {
@@ -1549,8 +1549,8 @@
     },
     {
       "path": "governance/relocation/release-acceptance-matrix-4.0.0.md",
-      "sha256": "50c72f5439af06fa7de628afea1ef216b457158b825a6556fab44bc5fedfbbc0",
-      "size": 56877
+      "sha256": "3badbb2d3858722c58c69f6417ed40fa17747cfd4aa89d3a8a5bcf783bdb33ea",
+      "size": 59999
     },
     {
       "path": "governance/relocation/release-artifacts.md",
@@ -1573,14 +1573,14 @@
       "size": 134265
     },
     {
-      "path": "governance/relocation/review-census-386e492.csv",
-      "sha256": "4a308c8890c1bfc6a265a9707dc4dcb1ccd00404934076afe0623c011116d566",
+      "path": "governance/relocation/review-census-d2d001a.csv",
+      "sha256": "104154c882563a0149c077b409ac604287b31654003116804e1d23df2acbd286",
       "size": 78566
     },
     {
       "path": "governance/relocation/wp-accounting-4.0.0.md",
-      "sha256": "ef29beb560c7e255da077b41e56d1fca9e9ef7012f9df7eb178b57cb5d56c56c",
-      "size": 36459
+      "sha256": "41a10431697e4b3245e39ba886dd0b58e84409b7416a643224f5a541ebd9d160",
+      "size": 36780
     },
     {
       "path": "governance/terminology.md",
