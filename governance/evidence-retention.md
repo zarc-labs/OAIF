@@ -501,6 +501,17 @@ gh api --allow-escape-sequences -H "Accept: application/vnd.github.raw" repos/za
 git rev-list --count 03167fa945e227411d4afa687521196cede7f597..HEAD   # the legs this record enumerates; read at the tip, not asserted here
 ```
 
+Moved a seventeenth time on 2026-12-24 by the fold that ledgered the pair at `3ee02e0`, and the cells arrived before their own paragraph. Until that fold the three cells above read 51612308889, 1061 and `7f727898c99018e766ce3d1450101391fc26b4f5`, which is what the sixteenth move's successor left there; that fold's re-pin set them to 51633057762, 1061 and `3ee02e0c9a59d6263fa4968e4ef73e0780cd96c1`, ledgered the pair whose one job `159596891867` reports `Ran 1061 tests in 194.826s` then a single `OK`, and moved the present-tense citation onto it, which is the ordering this record's own tail states. What did not arrive with it was a paragraph: the file's chain of dated movements ended at the sixteenth while the cells had travelled one further, which is the same asymmetry the sixteenth paragraph accuses its predecessor of, in the same file, two paragraphs above. Nothing about that pair is re-measured here; the row that carries it is `governance/verification.md:632` and it was written at that revision.
+
+The fold carrying this paragraph moves the cells **no further**, and says so rather than leaving the silence to be read as a move. Its two ledger rows record a red pair at `85f69e347769d68cc75bb1107ce298fc5e672c0a`, and a red verdict is not a settled verdict for citation purposes: the last green settlement in this lineage remains 51633057762 at `3ee02e0`, so `last_settled_verdict_run`, `last_settled_verdict_tests` and `last_settled_verdict_revision` stay as the seventeenth move put them and the manifest is re-pinned over the same triple. What this fold does move is a test's LOAD_BEARING key, two citations in specification/architecture.md, two in governance/tool-qualification.md, one in docs/known-limitations.md, one pointer in docs/mapping-guide.md, one pointer in governance/relocation/release-acceptance-matrix-4.0.0.md, one directory span's backticks, one colour word, one bare basename citation, and this paragraph -- written in prose rather than in spans, because naming a document as an inline-code path is a publication instruction here, and this sentence only means to say which files were edited.
+
+```sh
+gh run view 51635991780 --job 159606691058 --log | grep -c '^.*FAIL: test_cited_paths_and_lines_resolve'  # 2, subTest plus the header
+gh run view 51635991780 --job 159606691058 --log | grep -c 'Ran 1061 tests in 224.828s'   # 1, this row's suite line
+gh run view 51635991780 --job 159606691058 --log | grep -c 'Ran 1062 tests in 224.828s'   # 0, the same-block negative control
+gh api repos/zarc-labs/OAIF/actions/runs/51635991780/artifacts --jq '.artifacts[].id'     # 17787304319
+```
+
 ## Prior release freeze manifests, and where their bytes are
 
 Two earlier freeze records are no longer in the tree, and nothing outside this section records them as

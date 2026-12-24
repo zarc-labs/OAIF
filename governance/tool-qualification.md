@@ -73,8 +73,8 @@ Three consequences, each tied to a number above:
    with `"approval": "NOT_ASSESSED", "release_eligibility": "BLOCKED"` (`:688`). The intake's
    self-description in `specification/assurance.md` is blunt: "no output of this tool is an approval,
    certification, independent review or release authorization."
-3. **The gate's nonzero exit is a deliberate refusal, not a pass.** `oaif/__main__.py:67` declares the
-   `--require-complete` flag on `binding-catalog`, and `:306` returns 2 when `completion != "COMPLETE"`.
+3. **The gate's nonzero exit is a deliberate refusal, not a pass.** `oaif/__main__.py:86` declares the
+   `--require-complete` flag on `binding-catalog`, and `:325` returns 2 when `completion != "COMPLETE"`.
    Measured: `python -m oaif binding-catalog --require-complete >/dev/null 2>&1; echo $?` → `2`, while the
    same command without the flag exits 0. The tool exits 0 on a catalog whose completion is `BLOCKED`
    because it is reporting, not approving. Any pipeline that treats "exit 0" as "accepted" is reading a
