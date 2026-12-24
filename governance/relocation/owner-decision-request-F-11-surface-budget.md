@@ -167,8 +167,8 @@ to keep the re-based bound and take the citation rule for what it verifies rathe
 The two paragraphs above stay as what was transcribed on 2026-12-24; this is the dated state of the tree.
 
 What that choice changed in the rule's own measurements, all re-run over the merged tree: the surface is
-**288 files / 6,671,218 B**, inside the raised line by 1,717,390 B and -- because three further governance
-citations of test modules were converted -- inside the original 6,710,886 B line by 39,668 B. Fourteen modules
+**288 files / 6,671,820 B**, inside the raised line by 1,716,788 B and -- because three further governance
+citations of test modules were converted -- inside the original 6,710,886 B line by 39,066 B. Fourteen modules
 carry identity rows and **eight** are withheld, where section 6 above recorded twelve. The
 differential moved off tests/test_layer_contract.py, which the merged tree no longer marks, onto
 tests/evidence_class_samples.py; `python -m unittest tests.test_status` reports `Ran 37 tests`, `OK`. The

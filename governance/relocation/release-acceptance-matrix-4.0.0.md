@@ -385,6 +385,13 @@ number the seventh block stated for its own tip held.
 | live Pages surface | replaced from `fe1b888` by 51583862350 **while its own verdict stayed red** | replaced from `b4380ef35212963072b6472d92da90629e7e2854` by 51587103009, both jobs `success`, this time behind a green verdict rather than around one | the Pages run's two jobs, read on the remote |
 | this register's own wording | two dated corrections | one, below: the sentence that said the next green verdict "has to be dispatched and settled before anything downstream can cite it" is now a dated observation, and the tail did not shrink -- the fold that carries this citation writes content, a census re-key and this manifest, in that order | `git rev-list --count b4380ef35212963072b6472d92da90629e7e2854..HEAD` at the tip |
 
+**Where the disposition quoted above actually lives, restated at this block.** The `release_eligibility` in the
+"what the run still proves" row is a key of the verifier's outcome line inside a hosted job log, not a key of
+the committed freeze record: that manifest has no such key. Its own disposition is the field `status`, at the
+value `FROZEN_REVIEW_CANDIDATE` the writer returns, and `governance/tool-qualification.md` carries the original
+correction rather than this paragraph introducing one. Nothing in this row or this register is an approval, a
+review, a qualification or a release decision.
+
 **No row of the matrix changes status.** The green is a pipeline verdict over 1,056 self-tests of this
 repository's own records; every unmet limb of A01-A15 is an act this directive reserves to a human role or to an
 external artifact -- an owner signature, a qualification on reference implementations, a hardware or toolchain
