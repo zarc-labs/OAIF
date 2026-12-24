@@ -251,7 +251,7 @@ governance/adr/0003-approver-names.md,39c9bc82d3f4ae6fd2c71bcf23f65a7c2d9800a7,4
 governance/adr/0004-maturity-ladder-thresholds.md,d6fc2b8800002de81f0a1f63c4880b841ad4f059,7151,88,text,UTF-8 line scan,0,0
 governance/adr/0005-register-derivation.md,f4188191b0664baba40931cb180d076fafe1246c,12821,156,text,UTF-8 line scan,0,0
 governance/adr/derive-normative-status.py,ed879823c368bd8b79c8aedf07cc2b9ed6faf540,21554,373,text,UTF-8 line scan; Python AST,0,0
-governance/adr/normative-admission-2026-12-24.md,2770cf82947de7b189f7cc5d68c2396f11037795,7530,106,text,UTF-8 line scan,0,0
+governance/adr/normative-admission-2026-12-24.md,aa25a46efd440000a42bd580020a9b912a1a7103,7532,106,text,UTF-8 line scan,0,0
 governance/architecture-coverage.json,f9fe5289652d54b365ddba0b97ddde9d6aef69c7,19228,488,text,UTF-8 line scan; JSON parse,0,0
 governance/attributes/README.md,01877c2256c83abfc3b638450e37add2eb4b79c4,7790,97,text,UTF-8 line scan,0,0
 governance/attributes/ai-act-attributes.md,f95861ab721973c3fc1a233cf319c56b2421b98c,13228,143,text,UTF-8 line scan,0,0
