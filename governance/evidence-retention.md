@@ -64,9 +64,9 @@ verdict are the ones committed. The freeze record `governance/baseline-4.0.0.jso
 
 | Freeze field | Value |
 | --- | --- |
-| `last_settled_verdict_run` | 51612308889 |
+| `last_settled_verdict_run` | 51633057762 |
 | `last_settled_verdict_tests` | 1061 |
-| `last_settled_verdict_revision` | 7f727898c99018e766ce3d1450101391fc26b4f5 |
+| `last_settled_verdict_revision` | 3ee02e0c9a59d6263fa4968e4ef73e0780cd96c1 |
 
 plus its `counts` block, and one row per tracked artifact of the frozen revision giving path, byte
 size and SHA-256 -- rows that include `.github/workflows/verify.yml` itself and this record, so the
