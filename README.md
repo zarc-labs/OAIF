@@ -29,6 +29,8 @@ members:
     range: ["-40", "85"]
 ```
 
+**Which grammar that token belongs to.** The example above declares `format: oaif/4.0.0`, and that identity is carried by the normative dialect record `collection/dialect4/schema.json` (title *OAIF 4.0.0 offline authoring dialect*, `properties.format.const = oaif/4.0.0`); the published `schemas/interface.schema.json` no longer claims it — owner decisions G-1 and G-2 in [governance/owner-decisions-2026-12-23.md](governance/owner-decisions-2026-12-23.md) split the tokens, so that file now validates the same `format` path against `oaif/3.0.0` and labels itself `x-oaif-normative-status: COMPATIBILITY` with `x-oaif-successor: collection/dialect4/schema.json`, which is the grammar its own 25-record corpus already declared. This is a split of *standing*, not of bytes: no record in the 3.0 corpus was rewritten to 4.0.0, and nothing was deleted. Stated limit — the dialect record has no `$id`, so no URI resolves to `oaif/4.0.0` yet; completing that is the unexecuted limb of G-2 and remains an owner decision, not something this README closes.
+
 A single semantic model; controlled YAML for humans; normalized JSON for machines;
 optional standards-based bindings; no mandatory runtime, middleware, OS, programming language, cloud, AI, or commercial tool. Specialized requirements are additive profiles, not new languages. Existing or future data formats can be pinned explicitly; unfamiliar mandatory semantics never pass silently. Compose independent contracts rather than creating one monolithic interface.
 
