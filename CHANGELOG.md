@@ -23,7 +23,7 @@ in `docs/known-limitations.md`.
 ## [Unreleased] — the 4.0.0 review candidate
 
 The OAIF 4.0.0 identity exists in committed records and in the package version, **not** in a tag or
-a GitHub Release. `oaif/__init__.py:22` reads `__version__ = "4.0.0"`; `git tag -l '*4*'` returns no
+a GitHub Release. `oaif/__init__.py:25` reads `__version__ = "4.0.0"`; `git tag -l '*4*'` returns no
 release-shaped reference. `governance/release-gates.json:6-7` marks the gate states in that file
 `self_attested: true` / `external_pinned_record: false`, and its `status` field reads
 `FROZEN_REVIEW_CANDIDATE`. Nothing below was published.
