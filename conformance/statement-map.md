@@ -9,7 +9,7 @@ marked candidate; nothing here admits an obligation, maps a standard, or records
 | Identity system | Authority | Members | Traces to |
 | --- | --- | --- | --- |
 | Normative statements | `specification/core.md:110` (§7 register, bullets from `specification/core.md:114` to `:219`) | **106** `OAIF2-NNN` | `specification/requirements.md` rows, which cite test methods by name |
-| Specification-suite cases | `tests/*.py` | **1,061** methods (949 before owner decision F-6 folded the collection's suites in), `^\s*(?:async\s+)?def\s+(test_\w+)` over the 80 `tests/test_*.py` modules -- the same pattern also matches 7 names in `tests/evidence_class_samples.py`, which the runner never collects -- so the census is of collected methods | 106 statements, via `tests/test_traceability.py:184` |
+| Specification-suite cases | `tests/*.py` | **1,061** methods (949 before owner decision F-6 folded the collection's suites in), `^\s*(?:async\s+)?def\s+(test_\w+)` over the 80 `tests/test_*.py` modules -- the same pattern also matches 7 names in tests/evidence_class_samples.py, which the runner never collects -- so the census is of collected methods | 106 statements, via `tests/test_traceability.py:184` |
 | Kit activities | `governance/missions/oaif-3.0.0-global-sdv-mission.md` §18, read by `oaif/tck.py:213` | **20** `TCK-*` cases over 48 fixture files | mission bullets **only** |
 | Canonicalisation vectors | `conformance/manifest.json:1` | **35** `OAIF-CAN-NNN` | `tests/test_conformance_vectors.py`, not to any statement |
 | §12 verification areas | the owner's directive | 14 | nothing in-tree |
