@@ -4,6 +4,14 @@
 `pre-main` / `main` at `b3ee4be` plus this wave. **Status:** `AWAITING_OWNER_DECISION`.
 **Review status:** `NOT_RECORDED` — this file names no reviewer, no approver and no review date, and
 an agent-authored request is not a decision (`governance/decision-model.md` §4).
+**Answered 2026-12-24.** The four questions of section 4 are answered, with the measurements that forced
+them, in `governance/owner-decisions-2026-12-24.md`. The status above is the state as filed and is kept rather
+than rewritten. Two rows of section 1's table are superseded by that answer and are named here so a reader of
+this file alone is not misled: the publisher's byte refusal is now 10,485,760 (`oaif/status.py:108`,
+`MAX_SITE_BYTES = 10 * MAX_BYTES`), so the four-fifths early-warning line it feeds is now 8,388,608 B instead
+of 6,710,886 B. The file bound of 512, the four-fifths ratio, the closure rule and the assertion at
+`tests/test_status.py:449-457` are unchanged, and section 3's three refusals stand as refusals: no figure in
+this file was improved by deleting evidence.
 
 ## 1. What is in force, unchanged
 

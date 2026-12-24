@@ -40,6 +40,15 @@ owner, and the answers are recorded against the measurement rather than against 
 | **G-3** | F-1's quarantine plan proposes `tools/native.py` for the 21 `oaif/native*.py` modules and is `AWAITING_OWNER_ACCEPTANCE`, blocked on whether `oaif/__main__.py:13` and `oaif/vocabulary.py:46` may import the campaign facade at module scope. Directive section 1 puts "executable product integrations and physical/virtual laboratory realization" outside the normative contract scope. | **Accept tools/, and fix the readers first.** | The layer-reader defect is repaired before the move, so the boundary test measures the graph instead of an empty one; the two module-scope edges that the repaired reader exposes in `__main__` and `vocabulary` are removed as a precondition, not exempted after the fact. The command-line entry point and the vocabulary generator may not reach a hardware-facing module at load time. `governance/relocation/destination-decision.md`'s register-headroom arithmetic is re-measured at the revision the move lands on rather than inherited, and the sentence in `architecture-02-target.md`/`specification/architecture.md` that describes the tools/ lane as hardware-independent is amended in the same commit that puts the hardware-facing lane there. |
 | **G-4** | What is the end state of this wave: `main == pre-main == 4.0.0 == 06a2948` with tags `v1.0.0` and `v3.0.0`, exactly one GitHub Release (`v1.0.0`), no `v4.0.0` tag, and `release_authorization: NOT_GRANTED`. | **Advance the candidate; no tag, no release.** | Every criterion is re-measured and republished against the final revision of this wave, and the wave hands back the tag. `release_authorization`, `normative_admission`, `rights_clearance` and `consumer_cutover` keep the states `governance/release-gates.json` puts them in, and no artifact in this wave records a reviewer, an approver, a sign-off or a review date. |
 
+Dated 2026-12-24, at the revision this wave lands on: one code span in this file was turned into plain text,
+and the words inside it are untouched. It sat in row G-3's decision cell, where the answer was transcribed as
+**Accept tools/, and fix the readers first.** The span went because a backticked tools/ on a published page is a directory citation, and a directory citation puts every
+tracked file under that root on the site -- 24 paths in tools/ at the revision the move landed on, measured
+through the publisher's own entry point -- which is the cost owner decision F-11 of 2026-12-24 was filed to
+make visible. `governance/owner-decisions-2026-12-24.md` §2 records the narrowing pass this is one line of, and
+`governance/relocation/native-quarantine-2026-12-23.md` carries the destination's contents. No owner answer in
+this table was re-worded, re-ordered or re-interpreted to produce a measurement.
+
 ## 3. What these decisions do not authorise
 
 They authorise none of the following, and no wording here should be read as supplying them: creating,

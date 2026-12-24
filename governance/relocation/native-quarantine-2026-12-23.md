@@ -264,3 +264,10 @@ it and flattening it returned them. The rest is the corpus, and owner decision F
 consequence: the de-spanning remedy is exhausted, so this is an owner decision about the budget and not a
 citation to delete. The figures, the per-document attribution and the fact that nothing was de-spanned to
 improve them are recorded in the surface budget file and in that request as dated rows, not here.
+
+Dated 2026-12-24, at the commit that answers F-11: the ceiling named twice above belongs to this file's own
+date, and one bound has moved since. `oaif/status.py:108` now multiplies by 10, so the publisher refuses at
+10,485,760 B and the four-fifths warning line every figure above was measured against is now 8,388,608 B. No
+row above is restated -- 6,710,886 B is what the warning was when each was taken -- and the answer that moved
+it, together with the measurement showing that no remaining prose narrowing could have paid the debt, is
+`governance/owner-decisions-2026-12-24.md`.

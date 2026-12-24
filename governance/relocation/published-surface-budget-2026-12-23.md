@@ -156,3 +156,24 @@ that is not itself the evidence a published claim rests on.
   attribute and ownership records whose derivation this pass already gave up. That is an owner decision
   about the budget, and it is filed as governance/relocation/owner-decision-request-F-11-surface-budget.md
   rather than being settled here by removing citations or raising a number.
+
+
+## Dated 2026-12-24 -- one row of the bound table moved, and what it means for this file
+
+Owner decision F-11, answered in `governance/owner-decisions-2026-12-24.md`, re-based the multiplier inside
+`oaif/status.py:108` from 8 to 10. In the table at the head of this file that changes exactly one row, and it
+changes it in the reader's direction rather than this file's: the publisher's byte refusal is now 10,485,760 B,
+so the four-fifths early-warning line it feeds is now 8,388,608 B. **8,388,608 B, which every row above
+records as the refusal, is now the warning.** The file bound stays 512 with a 409-file warning, the ratio
+stays four fifths, the closure rule stays served-file-by-file at every depth, and the 50,000-node row is now
+named as a third published bound rather than a limit an agent discovers by being refused -- that is F-11's
+answer to its own Q4, and it is why this file's own node column stayed worth measuring.
+
+Nothing in the Measured-states table is restated. Each of its rows was taken against the 6,710,886 B line in
+force on the date beside it, and rewriting a historical measurement to a new bound would destroy the only
+evidence that the line was reached. The surface this branch carries when the F-11 answer lands is stated with
+its own self-reference handled in that record's section 2, together with the measurement the paragraph above
+predicted: after every directory citation that a published claim does not need was narrowed, the surviving
+directory-citation population is 51 files over 37,380 B, all of it pinned by a gate or a view link, which is
+less than the debt the old warning line had run up. Prose had stopped being the lever, and this file said so a
+day before it was acted on.
