@@ -102,8 +102,14 @@ disposition and SOVD attribution tranches landed, and again on 2026-12-22 when t
 gate landed: the candidate global catalog contains 120
 representative technology targets: 73 executable reference slices (15 wire, 8 restricted model,
 50 native API/ABI) and 47 planned/not-tested targets. 0 catalog entries are fully qualified and
-the completion gate stays BLOCKED. The consolidated suite in this tree is 1056 test methods
-(it stood at 1055 until the register's import graph was widened across the quarantine boundary, when
+the completion gate stays BLOCKED. The consolidated suite in this tree is 1061 test methods
+(it stood at 1056 until 2026-12-24, when owner decision F-11's answer to the surface-budget pressure added
+five methods in tests/test_status.py over the citation rule that keeps the budget honest -- one pinning the
+marker grammar to the one reserved shape, one refusing every use beyond the boundary the rule names, one
+proving the guard bites in the derivation rather than only in the classifier and that the unmarked shape
+still publishes, one that a marked span pins a digest while adding no bytes where the same span unmarked
+publishes the source, and one holding that marking a module never withdraws a module another citation serves;
+it stood at 1055 until the register's import graph was widened across the quarantine boundary, when
 `@identity tests/test_completion_register.py` gained the one method that refuses a graph able to see only the
 package; the figure stood at 1050 until 2026-12-23, when owner decision G-3's native quarantine and the ONNX series
 pin added five methods -- three in tests/test_layer_contract.py over the repointed readers, the recursive

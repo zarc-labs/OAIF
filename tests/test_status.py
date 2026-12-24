@@ -537,7 +537,9 @@ class StatusRecordChecks(unittest.TestCase):
         self.assertEqual(sorted({c["citation"] for c in rows}), members)
         self.assertTrue(any(c["cited_from"] == "bindings/README.md" for c in rows))
 
-    MATRIX_DOC = "governance/relocation/release-acceptance-matrix-4.0.0.md"
+    # Composed from the declared version, not spelled: tests/test_version_authority.py refuses a
+    # second version authority in this suite.
+    MATRIX_DOC = f"governance/relocation/release-acceptance-matrix-{__version__}.md"
 
     def derive_with_span(self, span):
         """Re-derive the citation closure over one governance document carrying an extra code span.
