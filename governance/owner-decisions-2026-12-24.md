@@ -40,10 +40,10 @@ measures that condition rather than asserting it.
 | --- | --- | --- | --- | --- |
 | `e2cf075`, the candidate both red runs attest | 437 | 8,169,553 | over the 6,710,886 B line then in force by 1,458,667 B | inside 512 / 8,388,608 by 75 files and 219,055 B |
 | this wave's tree at `18b62ba`, after the narrowing pass and before this record | 294 | 6,766,967 | **still over that same 6,710,886 B line, by 56,081 B** | inside 512 / 10,485,760 by 218 files and 3,718,793 B |
-| the same tree as this wave commits it, which adds this record and one document its notes cite | 296 | 6,811,114 | over that same line by 100,228 B | inside the caps by 216 files and 3,674,646 B |
+| the same tree as this wave commits it, which adds this record and one document its notes cite, and re-publishes the census and the freeze manifest that trail it | 296 | 6,811,614 | over that same line by 100,728 B | inside the caps by 216 files and 3,674,146 B |
 
 The pass between those rows is the whole remedy F-10 allowed, applied to exhaustion: **141 files and
-1,358,439 B of citation closure removed without deleting a claim**, of which this record's own 17,719 B is a
+1,357,939 B of citation closure removed without deleting a claim**, of which this record's own 17,786 B is a
 return, not a cost. The two arrivals between those rows are this file and
 `governance/relocation/native-quarantine-2026-12-23.md`, which the dated note added to
 `governance/owner-decisions-2026-12-23.md` now cites; what is left of the gap after their own bytes is prose
@@ -57,7 +57,7 @@ in isolation, in the publisher's own entry and exit around that single span; the
 | `governance/relocation/release-acceptance-matrix-4.0.0.md` cites `tests/**/*.py` instead of tests/ | **48 files / 904,311 B** | the publisher's own entry/exit around that one span, at this commit's parent |
 | bare sdk/ spans replaced by prose in seven documents (13 sites) | included in the aggregate only | the class is still published where a claim cites it: 2 files / 11,228 B |
 | the bare tools/ span in `governance/verification.md`, and the tck/fixtures/, tests/peers spans in `governance/relocation/destination-decision.md` and `governance/relocation/relocation-plan.md`, plus the tools/ span in `governance/owner-decisions-2026-12-23.md` | included in the aggregate only | tools/ is still published where cited: 11 files / 222,779 B |
-| everything this wave changed | −141 files / −1,358,439 B | the two rows above, at the same builder |
+| everything this wave changed | −141 files / −1,357,939 B | the two rows above, at the same builder |
 
 After the pass, the directory-citation population left on the surface is small and every member of it is
 load-bearing. Measured as arrivals that exist *only* because a directory span pulls them:
@@ -71,7 +71,7 @@ load-bearing. Measured as arrivals that exist *only* because a directory span pu
 
 So the arithmetic that makes this an owner question rather than an edit is one line: dropping every one of
 those 51 files — which breaks two gates and a published view, and is therefore not available at any price —
-would leave the surface at 6,773,734 B, **still 62,848 B over the 6,710,886 B line.** That measurement was taken
+would leave the surface at 6,774,234 B, **still 63,348 B over the 6,710,886 B line.** That measurement was taken
 at the pre-record tree, where the same arithmetic gave 6,729,587 B and 18,701 B; this record's own bytes ride
 on top of both sides. The prose lever was
 exhausted before this file was written, which is the finding F-11 §2 asked to be believed.
@@ -136,7 +136,7 @@ measures the same pressure.
 One number moved: the multiplier inside `MAX_SITE_BYTES`. Its effect is precise and worth stating without
 softening, because this is the act F-11 §3.1 called "the weakest form of manufacturing a pass" *when an
 agent reaches for it while the remedy still exists*. The remedy no longer exists: §2 measures the maximum
-remaining prose yield at 37,380 B against 56,081 B owed at `18b62ba` (100,228 B owed once this record lands),
+remaining prose yield at 37,380 B against 56,081 B owed at `18b62ba` (100,728 B owed once this record lands),
 and the total elimination of the directory-citation population still leaves the surface over that line. What did not change is what made the request necessary in the first
 place — the early-warning line is still four fifths of the refusal, the assertion still fails the suite at
 either side of it, and the publisher still refuses rather than truncates.
@@ -144,7 +144,7 @@ either side of it, and the publisher still refuses rather than truncates.
 The re-base was chosen so that the byte figure already printed across the governance records keeps its
 meaning while its role changes: 8,388,608 B was the refusal, and is now the warning line. The warning is
 therefore never looser than the bound the owner had already fixed. The operative measure remains bytes, not
-files: at this commit's measured average of 23,011 B per published file, the 8,388,608 B line is reached
+files: at this commit's measured average of 23,012 B per published file, the 8,388,608 B line is reached
 near 365 files, inside the 409-file line.
 
 F-10 of 2026-12-22 said "the caps stay … neither weakened", and its `MAX_SITE_BYTES` clause is superseded in
