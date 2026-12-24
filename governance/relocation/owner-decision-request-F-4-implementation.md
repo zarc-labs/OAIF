@@ -57,6 +57,34 @@ checker, `grammar/ebnf.txt`'s D4-tagged productions), and what is still owed is 
 capabilities the interface grammar expresses and dialect 4 does not, each of which must get a declared
 carrier or a documented successor in `grammar/capability-matrix.md`. That is where the work now stands.
 
+**Recorded against, 2026-12-24 (owner direction "carry what exists", on the residual above).** The owner
+directed that each residual row get a dialect 4 carrier where a dialect 4 construct actually exists, and that
+where none exists the row be documented explicitly as a non-goal of the grammar or as a capability owned by a
+named artifact — no silent gap and no invented carrier. Measuring the residual before writing anything changed
+its size: the figure the paragraph above records, 7, is the number of *capability groups* §7 of
+`grammar/capability-matrix.md` draws, and those seven groups span **13 rows** of §1 — D3-11, D3-14, D3-16,
+D3-18, D3-19 to D3-23, D3-24, D3-25, D3-28, D3-29 — while the `not-yet-migrated` plus `externally-owned`
+population that the obligation actually describes is a different 13, which drops D3-19 (already
+`superseded-with-successor`) and adds D3-39, the read-path census that §7 explicitly excludes from its own
+count. The residual worked against was therefore 13 rows, not 7, and the correction is recorded in
+`grammar/capability-matrix.md` §8 rather than by rewriting the 2026-12-23 text above or the dated owner-decision
+row it answers. Outcome of the adjudication, against the key enumeration of `collection/dialect4/schema.json`
+(53 key names, none of them `stream`, `outcome`, `effect`, `timing`, `distribution`, `adaptation`, `compute`,
+`state`, `profile`, `extension`, `external`, `tensor`, `shape`, `layout` or a digest): **0 of the 13 rows gained
+a dialect 4 carrier**, because none exists; **5 rows are recorded as intentional non-goals of the grammar** with
+the disclaiming clause cited (D3-11, D3-14, D3-18, D3-20, D3-29); **4 rows are recorded as owned outside the
+grammar by an artifact verified to hold them** (D3-22, D3-23, D3-24, D3-25); **4 rows stay
+`not-yet-migrated` and are not closed** (D3-16, D3-21, D3-28, D3-39), which are the only capability gaps left
+open by this direction. The §1 class census moves from 19 preserved / 6 narrowed / 6 superseded / 10 unmigrated /
+3 externally-owned to 19 / 11 / 6 / 4 / 4, summing to 44 either way. Q1's own question remains dissolved as the
+paragraph above records — this discharges the residual obligation behind it, not the union grammar. Nothing here
+admits, approves or reviews anything: `governance/release-gates.json:13` still holds `normative_admission` at
+`NOT_APPROVED`, and a row recorded as `externally-owned` states where a capability lives, not that anyone
+accepted it. One path note, since the table in Q1 above is quoted unchanged: `collection-4.0.0/dialect4/` is not
+a path in this tree at this revision — owner decision G-2 of 2026-12-23 relocated the dialect to
+`collection/dialect4/`, which is the path every 2026-12-24 citation here and in `grammar/capability-matrix.md`
+§8 uses.
+
 ### Q2 — What shape is the union?
 
 Three shapes are consistent with "union grammar" and they are not interchangeable:
