@@ -41,9 +41,10 @@ measures that condition rather than asserting it.
 | `e2cf075`, the candidate both red runs attest | 437 | 8,169,553 | over the 6,710,886 B line then in force by 1,458,667 B | inside 512 / 8,388,608 by 75 files and 219,055 B |
 | this wave's tree at `18b62ba`, after the narrowing pass and before this record | 294 | 6,766,967 | **still over that same 6,710,886 B line, by 56,081 B** | inside 512 / 10,485,760 by 218 files and 3,718,793 B |
 | the same tree as this wave commits it, which adds this record and one document its notes cite, and re-publishes the census and the freeze manifest that trail it; carried again the same day past the citation fold and past the fold that repairs it | 296 | 6,864,419 | over that same line by 153,533 B | inside the caps by 216 files and 3,621,341 B |
+| the same tree as the citation-carry fold writes, which adds the two green rows this row's verdict dispatched and dates the sentences that fold overtook | 296 | 6,878,841 | over that same line by 167,955 B | inside the caps by 216 files and 3,606,919 B |
 
 The pass between those rows is the whole remedy F-10 allowed, applied to exhaustion: **141 files and
-1,318,469 B of citation closure removed without deleting a claim**, of which this record's own 18,289 B is a
+1,318,469 B of citation closure removed without deleting a claim**, of which this record's own 18,645 B is a
 return, not a cost. The two arrivals between those rows are this file and
 `governance/relocation/native-quarantine-2026-12-23.md`, which the dated note added to
 `governance/owner-decisions-2026-12-23.md` now cites; what is left of the gap after their own bytes is prose
@@ -72,8 +73,8 @@ load-bearing. Measured as arrivals that exist *only* because a directory span pu
 So the arithmetic that makes this an owner question rather than an edit is one line: dropping every one of
 those 51 files — which breaks two gates and a published view, and is therefore not available at any price —
 would leave the surface at 6,813,704 B, **still 102,818 B over the 6,710,886 B line.** That measurement was taken
-at the pre-record tree, where the same arithmetic gave 6,729,587 B and 18,701 B; this record's own bytes ride
-on top of both sides. The prose lever was
+at the pre-record tree, where the same arithmetic gave 6,729,587 B and 18,701 B -- that second figure is this file's
+own first byte size, not its living one, which section 2's last row states; those bytes ride on top of both sides. The prose lever was
 exhausted before this file was written, which is the finding F-11 §2 asked to be believed.
 
 ## 3. The four answers

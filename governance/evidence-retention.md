@@ -64,9 +64,9 @@ verdict are the ones committed. The freeze record `governance/baseline-4.0.0.jso
 
 | Freeze field | Value |
 | --- | --- |
-| `last_settled_verdict_run` | 51580181265 |
+| `last_settled_verdict_run` | 51587102929 |
 | `last_settled_verdict_tests` | 1056 |
-| `last_settled_verdict_revision` | 0465fe1b08496d7e7fd18fd94925af04e52840eb |
+| `last_settled_verdict_revision` | b4380ef35212963072b6472d92da90629e7e2854 |
 
 plus its `counts` block, and one row per tracked artifact of the frozen revision giving path, byte
 size and SHA-256 -- rows that include `.github/workflows/verify.yml` itself and this record, so the
@@ -410,17 +410,31 @@ states two sections below. Its two consolidated runs -- 51583862266 on `main` (j
 and this gate disagree about the colon: the surface treats `path:297` as prose, which is why the published
 file count did not move when those tokens were added, while the gate resolves the literal as a path claim and
 does not strip the suffix. So the three are restated as "line 297 of `oaif/baseline.py`", which keeps the
-citation, and the record's checked-path population is 53 tokens after the rewrite against the floor of
-three that same method asserts. Nothing else in the three cells moved: the citation stays run 51580181265 at
+citation, and the record's checked-path population was 53 tokens in the tree that fold wrote against the floor of
+three that same method asserts. Nothing else in the three cells moved as that fold wrote it: the citation stayed run 51580181265 at
 `0465fe1b08496d7e7fd18fd94925af04e52840eb`, because a verdict that settled `failure` is not citable --
 `test_fi_cited_verdict_records_a_green_conclusion_in_its_ledger_row` is the assertion that refuses it -- and
 the two red runs are ledgered as rows in `governance/verification.md`, where the measurement lives.
+
+Moved a fourteenth time on 2026-12-24, by the fold that ledgered the pair the repair produced. The three
+cells above read 51580181265 at `0465fe1b08496d7e7fd18fd94925af04e52840eb` from the thirteenth move until
+this one, and that is what the paragraph above is: a fold whose own tip was refused by a prose gate can only
+cite backwards, so the citation held on the older green while the tree moved past it. What this move cites is
+run 51587102929 at `b4380ef35212963072b6472d92da90629e7e2854`, dispatched by the push that landed that revision on `main`, whose job
+`159443117918` reports `Ran 1056 tests in 188.206s` then `OK` over the 2,728,361-byte log with all 24 steps
+recorded `success`, and whose `pre-main` sibling at the same revision is 51587108048 (job `159443134416`,
+`Ran 1056 tests in 162.837s`, also 24 of 24). `governance/verification.md` carries both as rows and holds the
+measurements; nothing is re-derived here. This record's own checked-path population after those citations is
+54 tokens, re-measured by the same method as above, and the gate that walks it passes on this tree before
+the push rather than after the verdict. The tail arithmetic of the section above is untouched by this move:
+the citation still sits one generator tail behind its own tree, because the fold writing it commits content,
+then the census re-key that re-derives the register, then this manifest last.
 
 ```sh
 gh api --allow-escape-sequences -H "Accept: application/vnd.github.raw" repos/zarc-labs/OAIF/actions/jobs/159420047644/logs | grep -c 'Ran 1056 tests in 185.270s'   # 1, this citation
 gh api --allow-escape-sequences -H "Accept: application/vnd.github.raw" repos/zarc-labs/OAIF/actions/jobs/159420047644/logs | grep -c 'Ran 1056 tests in 999.999s'   # 0, the same-block negative control
 gh api --allow-escape-sequences -H "Accept: application/vnd.github.raw" repos/zarc-labs/OAIF/actions/jobs/159420057884/logs | grep -c 'Ran 1056 tests in 180.017s'   # 1, the sibling trigger
-python -c "import subprocess,json;print(json.loads(subprocess.run(['git','show','HEAD:governance/baseline-4.0.0.json'],capture_output=True,text=True).stdout)['last_settled_verdict_run'])"          # 51580181265 at the tip this fold pushes, once the re-pin lands
+python -c "import subprocess,json;print(json.loads(subprocess.run(['git','show','b4380ef35212963072b6472d92da90629e7e2854:governance/baseline-4.0.0.json'],capture_output=True,text=True).stdout)['last_settled_verdict_run'])"  # 51580181265, which is what the manifest frozen at that revision carries, read from the object rather than from HEAD so the answer cannot move with the next fold
 ```
 
 ## Prior release freeze manifests, and where their bytes are

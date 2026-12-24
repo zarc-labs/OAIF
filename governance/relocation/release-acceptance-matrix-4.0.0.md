@@ -347,8 +347,10 @@ be refused by the prose it writes, so a green tip is a measurement the next fold
 assurance this fold holds. The repair lands beside these rows, in the same record that states the rule it
 broke, and the surface figures move with it.
 
-Three things this block does not buy. It does not make `fe1b8885e28f7715576fccbccf5856d6e0958c17` citable: the record still names 51580181265 at
-`0465fe1b08496d7e7fd18fd94925af04e52840eb`, and the next green verdict has to be dispatched and settled before anything downstream can cite it.
+Three things this block does not buy. It does not make `fe1b8885e28f7715576fccbccf5856d6e0958c17` citable, and as this block was written the
+record still named 51580181265 at
+`0465fe1b08496d7e7fd18fd94925af04e52840eb`: the next green verdict had to be dispatched and settled
+before anything downstream could cite it, and the eighth block below is that verdict read after it landed.
 It does not retire the sixth block, which stays as the dated measurement it was. And it does not touch the
 reserved limbs: `v4.0.0` stays untagged, `release_authorization` stays NOT_GRANTED under owner decision G-4,
 no reviewer, approver or relocation-review disposition is recorded anywhere in this fold, and the Pages
@@ -358,6 +360,50 @@ surface that now renders a red-verdict revision carries no more authority than t
 gh api --allow-escape-sequences -H "Accept: application/vnd.github.raw" repos/zarc-labs/OAIF/actions/jobs/159432293782/logs | grep -c 'FAILED (failures=3)'   # 1, the red on main
 gh api --allow-escape-sequences -H "Accept: application/vnd.github.raw" repos/zarc-labs/OAIF/actions/jobs/159432310316/logs | grep -c 'ERROR: '              # 0, so the three are failures and not errors
 git rev-list --count 0465fe1b08496d7e7fd18fd94925af04e52840eb..fe1b8885e28f7715576fccbccf5856d6e0958c17   # 3, the generator tail this fold's citation sits behind
+```
+
+### Measured an eighth time, 2026-12-24, at the tip the repair fold pushed -- and it was green
+
+The seventh block was written against a verdict that had just come back red, and it closed by saying that a
+green tip is "a measurement the next fold inherits rather than an assurance this fold holds". The push that
+landed `b4380ef35212963072b6472d92da90629e7e2854` on `main` dispatched 51587102929 and 51587108048, and both settled `success` within four minutes of
+each other at 12:45Z, so this block is that inherited measurement. Every figure below came from the two jobs'
+own logs, from the remote run, artifact and Pages endpoints, or from a clean detached worktree at the cited
+revision; none of it came from the tree this fold writes in, which is why the surface column can say that the
+number the seventh block stated for its own tip held.
+
+| Quantity | the seventh block, at `fe1b888` | this block, at `b4380ef` | how read |
+|---|---|---|---|
+| consolidated verdict | **both `failure`**, 18 of 24 steps each, one failing step and five skipped | 51587102929 (job `159443117918`) and 51587108048 (job `159443134416`), both `success`, 24 of 24 steps in each, `Ran 1056 tests in 188.206s` then `OK` and `Ran 1056 tests in 162.837s` then `OK` | each job's own downloaded log, 2,728,361 B and 2,728,389 B |
+| what the refusal had been | 3 subTests of `test_record_names_only_paths_and_urls_the_tree_can_show`, on three `path:line` tokens in one record | that gate is one of the 1056 and passed; the `FAIL: `, `ERROR: `, `FAILED (` and `##[error]` patterns each count 0 in both downloads, against `Ran 1056 tests in` counting 1 as the positive control and `Ran 999.999 tests` counting 0 as the negative control | counted per pattern in each log, in the same block as its control |
+| what the suite walked | 1056, with three subTests refused | the identical set: 1,056 test ids recovered from each download, and the symmetric difference between the two triggers and against the red tip is empty -- the repair moved three outcomes, not the population | name sets diffed across the three downloads |
+| what the red could not measure | no wheel, no sdist, no reproducibility line, no installed smoke | all of it again, and one cross-trigger datum the earlier folds never had: the wheel is 314,859 B at sha256 `b40a008632f2753fd68675bbda412334` on both epoch builds of both triggers, while each sdist pair keeps equal payloads in unequal archives (815,364 B and 815,355 B on `main`, 815,437 B and 815,433 B on `pre-main`, 124 members each) | the steps 15-17 that the red skipped, read inside each log |
+| what the run still proves | 653 files verified, STRICT_ANCESTOR_OF_FROZEN_REVISION | the same verifier block at this tip: `files_verified` 653, `release_eligibility` BLOCKED, `attested_scope` TRACKED_FILES_ONLY, counts 120 / 73 / 15 / 8 / 50 / 47 / 0 | the outcome JSON line inside each log |
+| evidence retained | 199,684-byte bundle from the always-run archive limb, no build artifacts beside it | artifact `17769165503` at 199,319 B and `17768168239` at 199,288 B, both unexpired, both carrying the digest index `864fda73b1f3321f` over 29 artifacts -- unchanged from the red and from `0465fe1`, because no fold in this lineage touches the indexed artifact groups | the run's artifact list and the index line in each log |
+| citation | held at 51580181265 at `0465fe1`, deliberately, because a red is not citable | moved to 51587102929 at `b4380ef35212963072b6472d92da90629e7e2854`, which is the same act the seventh fold performed a verdict earlier rather than a new authority: the manifest cites the newest settled green consolidated verdict that exists | `test_fi_cited_verdict_records_a_green_conclusion_in_its_ledger_row` |
+| published surface | 296 files / 6,851,084 B at the pushed tip, and 6,864,419 B claimed for the tip that fold would write | 296 files / 6,864,419 B read in a clean detached worktree at `b4380ef35212963072b6472d92da90629e7e2854` -- the seventh block's stated figure, confirmed at its own tip rather than trusted -- and 6,878,841 B at the tip this fold writes | the same public builder `oaif/status.py` exposes, read in a clean tree for the former |
+| live Pages surface | replaced from `fe1b888` by 51583862350 **while its own verdict stayed red** | replaced from `b4380ef35212963072b6472d92da90629e7e2854` by 51587103009, both jobs `success`, this time behind a green verdict rather than around one | the Pages run's two jobs, read on the remote |
+| this register's own wording | two dated corrections | one, below: the sentence that said the next green verdict "has to be dispatched and settled before anything downstream can cite it" is now a dated observation, and the tail did not shrink -- the fold that carries this citation writes content, a census re-key and this manifest, in that order | `git rev-list --count b4380ef35212963072b6472d92da90629e7e2854..HEAD` at the tip |
+
+**No row of the matrix changes status.** The green is a pipeline verdict over 1,056 self-tests of this
+repository's own records; every unmet limb of A01-A15 is an act this directive reserves to a human role or to an
+external artifact -- an owner signature, a qualification on reference implementations, a hardware or toolchain
+run -- and none of those came into existence because two runs concluded `success`. `v4.0.0` stays untagged,
+`release_authorization` stays NOT_GRANTED under owner decision G-4, no reviewer, approver or relocation-review
+disposition is recorded anywhere in this fold, and the Pages surface keeps no authority beyond the assertion the
+suite owns.
+
+What this block does buy is currency and one new datum. The freeze record now cites a revision that carries the
+prose the record states about it, so the citation and the tree agree for the first time in this lineage rather
+than merely descending from one another; and the wheel's identity across both triggers at one revision is a
+reproducibility claim that no earlier fold could make, because the earlier red runs never built. What it does
+not buy is a shorter tail: the cited verdict stays one generator tail behind the manifest that names it, for the
+reason the section below states as arithmetic rather than as a backlog.
+
+```sh
+gh api --allow-escape-sequences -H "Accept: application/vnd.github.raw" repos/zarc-labs/OAIF/actions/jobs/159443117918/logs | grep -c 'Ran 1056 tests in 188.206s'   # 1, the green on main
+gh api --allow-escape-sequences -H "Accept: application/vnd.github.raw" repos/zarc-labs/OAIF/actions/jobs/159443134416/logs | grep -c '##[error]'                     # 0, with the line above as its control
+git rev-list --count b4380ef35212963072b6472d92da90629e7e2854..HEAD   # 1 read at this content commit, 3 once the re-key and the re-pin land: the tail, measured at whatever tip carries this line
 ```
 
 ## Why A14 cannot be closed by sequencing
