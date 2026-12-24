@@ -11,10 +11,10 @@ Three separate bounds govern the candidate status surface, and only the first tw
 
 | Bound | Value | Where it is asserted |
 | --- | --- | --- |
-| Publisher refusal, files | 512 | `oaif/status.py:109` and `:326`, re-checked at `:517` (were `:252` and `:422`; the identity rule filed under owner decision F-11 on 2026-12-24 grew the module by 95 lines, so only the positions of these two checks moved, never their bounds or their form) |
-| Publisher refusal, bytes | 8,388,608 | `oaif/status.py:108` and `:328`, re-checked at `:519` (were `:254` and `:424`) |
-| Early-warning ceiling, files | 409 (four fifths) | `tests/test_status.py:440`, owner decision F-10 of 2026-12-22 |
-| Early-warning ceiling, bytes | 6,710,886 (four fifths) | `tests/test_status.py:455`, owner decision F-10 of 2026-12-22 |
+| Publisher refusal, files | 512 (unchanged since F-10; re-measured at `a5b52b3` as `status.MAX_SITE_FILES`) | `oaif/status.py:118` and `:369`, re-checked at `:567` (this row wrote `:109`, `:326` and `:517`; the pre-F-11 record wrote `:252` and `:422`; the identity rule filed under owner decision F-11 on 2026-12-24 grew the module, so only the positions of these checks moved — never this bound, which is the bound F-10 declined to weaken; the byte bound below is the one F-11 did move) |
+| Publisher refusal, bytes | 10,485,760 = `10 * MAX_BYTES` (`oaif/status.py:117` at `a5b52b3`; this row published 8,388,608 while the multiplier stood at 8, and 8,388,608 is now the *warning* line below, not the refusal) | `oaif/status.py:117` and `:371`, re-checked at `:569` (this row wrote `:108`, `:328` and `:519`; the pre-F-11 record wrote `:254` and `:424`) |
+| Early-warning ceiling, files | 409 (four fifths; re-measured at `a5b52b3` as `status.MAX_SITE_FILES * 4 // 5`) | `tests/test_status.py:505`, owner decision F-10 of 2026-12-22 |
+| Early-warning ceiling, bytes | 8,388,608 (four fifths of 10,485,760; re-measured at `a5b52b3` as `status.MAX_SITE_BYTES * 4 // 5` — this row published 6,710,886, four fifths of the superseded `8 *` cap) | `tests/test_status.py:520`, owner decision F-10 of 2026-12-22 for the four-fifths ratio, applied to the cap owner decision F-11 of 2026-12-24 re-based |
 | Record self-limit, tree nodes | 50,000 | `oaif/contract.py:40`, enforced by `check_tree` through `canonical` on the record itself |
 
 F-10 keeps the closure rule and both caps untouched and adds the early-warning ceiling instead, so
@@ -135,12 +135,16 @@ that is not itself the evidence a published claim rests on.
 
 ## What this record does not claim
 
-- No cap, ceiling or closure rule was changed, and no assertion was relaxed: `oaif/status.py:108-109`
-  and `tests/test_status.py:440-458` read as owner decision F-10 left them. **Re-verified 2026-12-24** after
-  the F-11 identity rule landed: the caps are still on those two lines, and every test added by that rule was
-  inserted below line 539 precisely so that `:440`, `:449-457`, `:455` and `:527-533` kept naming the code
-  their citations name them at. Only the two enforcement sites in the table above moved, and they are
-  re-pointed there rather than re-pinned silently.
+- No cap, ceiling or closure rule was changed by this record's pass, and no assertion was relaxed. Two anchors
+  are named here because the pass re-aimed them, not because they agree: the constant pair at `oaif/status.py:117-118`
+  (this row wrote `:108-109`) and the ceiling test at `tests/test_status.py:505-523` (it wrote `:440-458`) do **not**
+  all carry the bounds owner decision F-10 set. `:118` `MAX_SITE_FILES = 512` does, and so does the four-fifths ratio
+  the ceiling test asserts; `:117` reads `MAX_SITE_BYTES = 10 * MAX_BYTES`, the multiplier owner decision F-11 of
+  2026-12-24 re-based from 8 (`governance/owner-decisions-2026-12-24.md:129` and its :151-153, which supersede F-10's
+  "the caps stay" clause for the byte limb alone). **Re-aimed 2026-12-24, not relaxed:** the F-11 insertions below
+  line 539 held `:440`, `:449-457`, `:455` and `:527-533` when this was written, a later fold then put 65 lines above
+  that test so `:505`, `:514-522`, `:520` and `:592-598` name the same code, and the bound table's enforcement sites
+  have since moved twice more; every value and anchor in that table now names the revision it was measured at.
 - Nothing was deleted from the repository. All 15 research notes and both crosswalk forms remain
   tracked; the pass changed which of them the *site* serves.
 - The pass is not free of couplings. A directory span in normative prose is both a publication decision
@@ -164,10 +168,11 @@ that is not itself the evidence a published claim rests on.
   rather than being settled here by removing citations or raising a number.
 
 
-## Dated 2026-12-24 -- one row of the bound table moved, and what it means for this file
+## Dated 2026-12-24 -- the bound table's two byte rows moved, and what it means for this file
 
 Owner decision F-11, answered in `governance/owner-decisions-2026-12-24.md`, re-based the multiplier inside
-`oaif/status.py:108` from 8 to 10. In the table at the head of this file that changes exactly one row, and it
+`oaif/status.py:117` (this section wrote `:108`; later folds moved it) from 8 to 10. In the table at the head of this
+file that moves two rows, not one -- the refusal and the four-fifths line derived from it -- and it
 changes it in the reader's direction rather than this file's: the publisher's byte refusal is now 10,485,760 B,
 so the four-fifths early-warning line it feeds is now 8,388,608 B. **8,388,608 B, which every row above
 records as the refusal, is now the warning.** The file bound stays 512 with a 409-file warning, the ratio
