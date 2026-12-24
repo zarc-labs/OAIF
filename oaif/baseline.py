@@ -5,6 +5,9 @@ The freeze attests the tracked inventory only: the census is ``tracked_paths()``
 while an interpreter importing from a tree that carries them can still read bytes no record pins.
 ``verify`` and ``build`` therefore refuse to run while any such artifact is present, and the
 verify verdict names its scope, so the attested set and the importable set cannot differ silently.
+Ignored residue the census can neither pin nor safely refuse -- compiled caches, a directory a
+relocation left behind -- is named in the same verdict under ``unattested_residue``, so a clean
+report is a measurement rather than a silence.
 """
 import hashlib
 import json
@@ -173,12 +176,107 @@ def refuse_build_artifacts() -> None:
                            "the importable set differ silently; remove them and re-run")
 
 
+RESIDUE_SAMPLE_BOUND = 12  # named, not enumerated without limit: a cache walk can be thousands deep
+
+
+def unattested_residue(root: Path | None = None) -> dict[str, Any]:
+    """Name the working-tree bytes the tracked census cannot see, instead of passing over them.
+
+    ``tracked_paths()`` answers ``git ls-files``, so anything ``.gitignore`` hides is outside the
+    pinned set by construction: an interpreter walking ``sys.path`` can still import an old
+    ``__pycache__`` entry, and a directory a finished relocation left behind (the retired
+    ``collection-4.0.0/`` of owner decision G-2 is that shape) sits beside the tree while the
+    freeze calls the tree clean. ``refuse_build_artifacts`` above keeps refusing the three
+    installable root shapes; this census reports the residue it cannot refuse without failing on
+    bytes the reading process itself creates. Reporting is the minimum an honest scope statement
+    can do: it names what the attestation does not cover.
+    """
+    base = ROOT if root is None else Path(root)
+    residue = {"compiled_count": 0, "compiled_sample": [], "sample_bound": RESIDUE_SAMPLE_BOUND,
+               "untracked_top_level_trees": []}
+    for dirpath, dirnames, filenames in os.walk(base):
+        if ".git" in dirnames:
+            dirnames.remove(".git")
+        for name in dirnames:
+            if name == "__pycache__":
+                residue["compiled_count"] += 1
+                if len(residue["compiled_sample"]) < RESIDUE_SAMPLE_BOUND:
+                    residue["compiled_sample"].append(
+                        (Path(dirpath) / name).relative_to(base).as_posix())
+        for name in filenames:
+            if name.endswith((".pyc", ".pyo")):
+                residue["compiled_count"] += 1
+                if len(residue["compiled_sample"]) < RESIDUE_SAMPLE_BOUND:
+                    residue["compiled_sample"].append(
+                        (Path(dirpath) / name).relative_to(base).as_posix())
+    tracked = set(tracked_paths())
+    for child in sorted(p for p in base.iterdir() if p.is_dir() and p.name != ".git"):
+        prefix = child.name + "/"
+        if not any(path == child.name or path.startswith(prefix) for path in tracked):
+            residue["untracked_top_level_trees"].append(child.name)
+    return residue
+
+
+VERIFICATION_LEDGER = "governance/verification.md"
+# A ledger row is a markdown table line whose first cell links exactly one hosted Actions run.
+# That is the same shape tests/test_freeze_integrity.py reads; restated here because the freeze
+# module may not import the test package. The binding matters: a pointer move and its ledger row
+# were landed apart at 36dcbb215, and that single omission accounted for three suite failures.
+_LEDGER_ROW = re.compile(r"^\|\s*\[[0-9]+\]\((?:https://[^)]*?/)?actions/runs/(?P<run>[0-9]+)\)\s*\|")
+
+
+def ledger_verdict_rows() -> list[tuple[int, str]]:
+    """``(run, revision)`` for every hosted-run row the verification ledger carries.
+
+    A row whose revision cell names no 40-hex commit yields an empty string, so an unrecorded
+    revision reads as a mismatch rather than as a silently absent row.
+    """
+    path = data_path(*PurePosixPath(VERIFICATION_LEDGER).parts)
+    if not path.is_file():
+        fail("baseline", f"{VERIFICATION_LEDGER} is absent, so the settled verdict this record "
+                         "cites has no ledger to be cross-checked against")
+    rows: list[tuple[int, str]] = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        match = _LEDGER_ROW.match(line)
+        if not match:
+            continue
+        cells = [cell.strip() for cell in line.split("|")][2:]
+        revision = _HEX40.search(cells[0]).group(0) if cells and _HEX40.search(cells[0]) else ""
+        rows.append((int(match.group("run")), revision))
+    return rows
+
+
+def refuse_unledged_verdict(report: dict[str, Any]) -> None:
+    """Refuse a record whose cited verdict run the ledger does not carry, revision and all.
+
+    ``build`` is necessarily a hand invocation with measured values, and ``write`` calls ``verify``
+    before a single byte lands, so this is the one step that can bind the two files: a re-pin that
+    moves ``last_settled_verdict_run`` without its ledger row is refused here rather than surfacing
+    as test failures three commits later.
+    """
+    cited = report.get("last_settled_verdict_run", report.get("prior_ci_run"))
+    if cited is None:
+        fail("baseline", "the freeze record cites no settled verdict run, so nothing binds it to "
+                         "the ledger")
+    rows = ledger_verdict_rows()
+    named = [revision for run, revision in rows if run == cited]
+    if len(named) != 1:
+        fail("baseline", f"the cited run {cited} is recorded in {len(named)} rows of "
+                         f"{VERIFICATION_LEDGER}, not exactly one: the pointer moved without its "
+                         "ledger row, so no step states what that run measured")
+    recorded = report.get("last_settled_verdict_revision")
+    if recorded is not None and named[0] != recorded:
+        fail("baseline", f"the ledger row for run {cited} records revision {named[0]!r} while the "
+                         f"record cites {recorded!r}; the citation and its row have drifted apart")
+
+
 def verify(report: dict[str, Any] | None = None) -> dict[str, Any]:
     refuse_build_artifacts()
     if report is None:
         report = load(data_path(MANIFEST))
     structural(report, "baseline.schema.json")
     derived = recheck_verdict_relation(report)
+    refuse_unledged_verdict(report)
     paths = [entry["path"] for entry in report["files"]]
     if paths != sorted(set(paths)) or MANIFEST in paths:
         fail("baseline", "duplicate, unsorted or self-referential artifact inventory")
@@ -219,6 +317,9 @@ def verify(report: dict[str, Any] | None = None) -> dict[str, Any]:
             # The verdict names what it attests: the tracked inventory, never the build shapes
             # .gitignore hides, so a reader cannot infer coverage the record does not carry.
             "attested_scope": "TRACKED_FILES_ONLY",
+            # The tracked census cannot see ignored bytes, so the verdict says what it found there
+            # instead of implying the residue-free case. See unattested_residue's docstring.
+            "unattested_residue": unattested_residue(),
             "verdict_revision_relation": report["verdict_revision_relation"],
             "verdict_relation_rechecked": derived["history_present"]}
 

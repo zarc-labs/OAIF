@@ -39,6 +39,21 @@ EX = ROOT / "examples"
 VERIFY = ROOT / ".github" / "workflows" / "verify.yml"
 REPO = ROOT / ".github" / "workflows"
 DEPENDABOT = ROOT / ".github" / "dependabot.yml"
+ISSUE_TEMPLATES = ROOT / ".github" / "ISSUE_TEMPLATE"
+# The repository's issue-label set, read 2026-12-24 from the tracker itself with
+#   curl -s "https://api.github.com/repos/zarc-labs/OAIF/labels?per_page=100"
+# A template may pre-apply a label that does not exist: GitHub discards it silently instead of
+# refusing the form, so the queue the template exists to fill stays empty (finding G1-004). This is
+# the measured set, not an aspiration; creating further labels is a hosted-setting act of the owner.
+REPOSITORY_LABELS = frozenset({
+    "accessibility", "agent-doable", "bug", "dependencies", "documentation", "duplicate",
+    "enhancement", "epic", "external-blocked", "gap-study", "github_actions", "good first issue",
+    "help wanted", "invalid", "owner-gated", "python", "question", "story", "task", "wontfix"})
+# The two names two templates pre-applied while the tracker carried neither, measured as HTTP 404
+# against the label endpoint on 2026-12-24 while `bug` resolved. They are the shape the subset check
+# below refuses; if the owner creates either label, move the templates back to it in the same change
+# and re-measure the set above.
+ABSENT_TEMPLATE_LABELS = frozenset({"conformance", "specification"})
 WRAPPER = REPO / "shared-free-quality-review.yml"
 # The organisation-side advisory review this repository delegates to, measured 2026-12-19 as the
 # same target and revision carried by the ZARC and ZARC-Studio copies of the wrapper.
@@ -1410,6 +1425,36 @@ class CliSurface(unittest.TestCase):
                          "control anchor: the trigger line this arm perturbs is not the one shipped")
         self.assertNotEqual(pr_bases(narrowed), pr_bases(VERIFY.read_text(encoding="utf-8")),
                             "control: the parity arm above would not notice the omission it exists to catch")
+
+    def test_cli_issue_templates_pre_apply_only_existing_labels(self):
+        """Finding G1-004: an intake whose label the tracker discards is an unlabelled intake.
+
+        ``conformance-claim.yml`` and ``specification-question.yml`` pre-applied ``conformance`` and
+        ``specification`` while neither label existed, and GitHub drops an unknown template label
+        without refusing the form -- no error, no queue. The forms still work; this binds the labels
+        they pre-apply to the set the tracker actually carries, and refuses the two retired names so
+        the silent drop cannot come back wearing the same words.
+        """
+        templates = sorted(ISSUE_TEMPLATES.glob("*.yml"))
+        self.assertEqual([path.name for path in templates],
+                         ["bug-report.yml", "conformance-claim.yml", "specification-question.yml"],
+                         "the intake set moved, so this census covers something else")
+        # The premise, held to the measured set rather than remembered: these two names are outside
+        # the labels the tracker carries, which is why pre-applying them filed an unlabelled issue.
+        self.assertEqual(sorted(ABSENT_TEMPLATE_LABELS - REPOSITORY_LABELS),
+                         sorted(ABSENT_TEMPLATE_LABELS),
+                         "the label endpoint now carries a name this test assumes absent; re-read it")
+        for path in templates:
+            config = yaml.safe_load(path.read_text(encoding="utf-8"))
+            labels = config.get("labels")
+            with self.subTest(template=path.name):
+                self.assertIsInstance(labels, list, "a template pre-applying no label at all")
+                self.assertTrue(labels, "an empty label list leaves the intake untriaged")
+                self.assertEqual(sorted(set(labels) - REPOSITORY_LABELS), [],
+                                 f"{path.name} pre-applies a label the tracker does not carry, which "
+                                 "GitHub discards instead of refusing the form")
+                for label in labels:
+                    self.assertTrue(label.strip(), "a blank label is dropped by the platform")
 
     def test_cli_dependabot_groups_updates_and_names_the_regeneration(self):
         """Dependabot proposals must arrive bounded, and only with keys the schema documents.

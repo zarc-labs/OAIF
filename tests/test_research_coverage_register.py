@@ -46,6 +46,10 @@ NO_RIGHTS_KEY = "oaif:inventory:rights-status"
 TERMS_DESIGNATED = "DESIGNATION-RECORDED"
 # Which CycloneDX scope each install path earns, and the file that earns it.
 SCOPES = {"requirements.txt": "required", "requirements-verification.txt": "excluded"}
+# The file the published CLI installs from. Its rows are gated harder than the test-time set.
+SHIPPED_PIN_FILE = "requirements.txt"
+# The three spellings this tree and CycloneDX use for "no identifier was recorded".
+UNRECORDED_IDENTIFIERS = ("NOASSERTION", NO_RIGHTS, "")
 
 
 def _rows():
@@ -98,6 +102,20 @@ def _declared_pins():
 
 def _properties(component: dict) -> dict[str, str]:
     return {item["name"]: item["value"] for item in component.get("properties", [])}
+
+
+def _designation(component: dict) -> str | None:
+    """The license identifier one inventory row names, or ``None`` when it names none.
+
+    CycloneDX writes an unknown either as the ``NOASSERTION`` expression or as a licence name, and
+    this repository's own rows use ``NOT_RECORDED`` for the same state; all three read as no
+    identifier, so a row cannot pass the shipped-CLI gate by spelling its gap differently.
+    """
+    for entry in component.get("licenses") or []:
+        value = entry.get("expression") or (entry.get("license") or {}).get("name")
+        if value and value not in UNRECORDED_IDENTIFIERS:
+            return value
+    return None
 
 
 def _readme_figures():
@@ -298,6 +316,56 @@ class ResearchCoverageRegister(unittest.TestCase):
                       "the README no longer says a recorded disposition is not a normative admission")
         self.assertIn("re-derived by topical correspondence", readme,
                       "the README no longer says how the cited IDs were linked")
+
+    def test_shipped_cli_rows_carry_a_license_identifier(self):
+        """Finding X2-020: what the shipped CLI installs must name a license, and a gate must hold it.
+
+        The inventory records a designation for every ``requirements.txt`` pin, but nothing
+        mechanically refused losing one: the coverage walk above tolerates a row reading
+        ``NOT_RECORDED`` because a test-time dependency may honestly have no quotable terms. A
+        dependency the published CLI installs has that excuse and this one does not, so the shipped
+        set is gated apart from the test-time set here, from committed bytes only.
+        """
+        bom = json.loads(INVENTORY.read_text(encoding="utf-8"))
+        cli_pins = _declared_pins()[0][SHIPPED_PIN_FILE]
+        self.assertEqual(len(cli_pins), 6,
+                         f"{SHIPPED_PIN_FILE} declares {len(cli_pins)} pins, not the six rows the "
+                         "CLI installs; the gate below would be checking something else")
+        by_name = {_properties(c)["oaif:pin:normalized-name"]: c for c in bom["components"]}
+
+        def missing(component):
+            """Why this row fails the shipped-set gate, or ``None`` when it names a designation."""
+            if component is None:
+                return "declared by the shipped CLI and absent from the inventory"
+            if _properties(component)["oaif:pin:source"] != SHIPPED_PIN_FILE:
+                return "scoped to a pin file the shipped CLI does not read"
+            if _designation(component) is None:
+                return "carries no license identifier"
+            return None
+
+        for (name, version), line in sorted(cli_pins.items(), key=lambda item: item[0][0]):
+            with self.subTest(component=f"{name}=={version}"):
+                self.assertIsNone(missing(by_name.get(name)),
+                                  f"{SHIPPED_PIN_FILE}:{line} {name}=={version} "
+                                  f"{missing(by_name.get(name))}")
+        # The refusal is shown refusing. Each shape below is what a drifted row looks like, and a
+        # gate that accepted them would report this repository's install set as cleared by silence.
+        for label, component in (
+            ("NOASSERTION", {"name": "example", "version": "1", "scope": "required",
+                             "licenses": [{"license": {"name": "NOASSERTION"}}],
+                             "properties": [{"name": "oaif:pin:source", "value": SHIPPED_PIN_FILE}]}),
+            ("NOT_RECORDED", {"name": "example", "version": "1", "scope": "required",
+                              "licenses": [{"license": {"name": NO_RIGHTS}}],
+                              "properties": [{"name": "oaif:pin:source", "value": SHIPPED_PIN_FILE}]}),
+            ("absent", None),
+            ("wrong file", {"name": "example", "version": "1", "scope": "excluded",
+                           "licenses": [{"expression": "MIT"}],
+                           "properties": [{"name": "oaif:pin:source",
+                                           "value": PIN_FILES[1]}]}),
+        ):
+            with self.subTest(refusal=label):
+                self.assertIsNotNone(missing(component),
+                                     f"a shipped row that {label} passed the gate")
 
 
 if __name__ == "__main__":

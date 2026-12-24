@@ -7,6 +7,7 @@ derived by the writer from the two recorded revisions, so the relationship is st
 instead of being inferred from a field name.
 """
 import copy
+import inspect
 import json
 import pathlib
 import tempfile
@@ -14,8 +15,9 @@ import unittest
 from unittest import mock
 from jsonschema import Draft202012Validator
 from oaif.baseline import (COUNTS, MANIFEST, RELATION_ANCESTOR, RELATION_DIVERGENT, RELATION_EQUAL,
-                           RELATION_UNDETERMINED, VERDICT_RELATIONS, build, recheck_verdict_relation,
-                           verify, verdict_relation, write)
+                           RELATION_UNDETERMINED, VERDICT_RELATIONS, VERIFICATION_LEDGER, build,
+                           ledger_verdict_rows, recheck_verdict_relation, refuse_unledged_verdict,
+                           unattested_residue, verify, verdict_relation, write)
 from oaif.contract import DATA_DIRS, ROOT, InvalidContract, load, read_local_schema, structural
 # Both spellings are tried: discovery puts tests/ on the path, `python -m unittest tests.<mod>`
 # puts only the repository root there. The git probes below are bounded (OAIF-QA-020).
@@ -104,6 +106,62 @@ class BaselineChecks(unittest.TestCase):
                 with self.assertRaisesRegex(InvalidContract,
                                             "freeze inventory is not the tracked inventory"):
                     verify(candidate)
+
+    def test_fbw_pointer_move_without_its_ledger_row_is_refused(self):
+        """The step that lands a cited verdict also requires the row that states what it measured.
+
+        36dcbb215 moved ``last_settled_verdict_run`` and wrote no ledger row; three suite failures
+        came from that one omission. These cases exercise the refusal directly, on a record read
+        from this tree, so no frozen digest has to move for the gate to be measured.
+        """
+        report = load(ROOT / MANIFEST)
+        rows = ledger_verdict_rows()
+        self.assertGreater(len(rows), 1, f"{VERIFICATION_LEDGER} parsed to no ledger rows")
+        self.assertEqual(len([1 for run, _ in rows if run == report["last_settled_verdict_run"]]), 1,
+                         "the shipped record's own cited row is not exactly one, so the cases "
+                         "below could refuse for the wrong reason")
+        with mock.patch("oaif.baseline.ledger_verdict_rows", return_value=rows):
+            refuse_unledged_verdict(report)
+        for label, mutate in (
+            ("no row for the cited run", lambda r: r.update(last_settled_verdict_run=99999999999)),
+            ("row records another revision",
+             lambda r: r.update(last_settled_verdict_revision="f" * 40)),
+        ):
+            candidate = copy.deepcopy(report)
+            mutate(candidate)
+            with self.subTest(case=label):
+                with self.assertRaises(InvalidContract):
+                    refuse_unledged_verdict(candidate)
+
+    def test_fbw_ignored_residue_is_named_not_passed_over(self):
+        """Finding O2-016: caches and a retired tree sat in a working tree reported as clean.
+
+        The census runs over a temporary tree with its own tracked set, so the named condition is
+        measured rather than inferred, and the real checkout is only read to prove the verdict
+        carries the field.
+        """
+        with tempfile.TemporaryDirectory() as directory:
+            root = pathlib.Path(directory)
+            cache = root / "oaif" / "__pycache__"
+            cache.mkdir(parents=True)
+            for index in range(14):
+                (cache / f"module{index}.cpython-314.pyc").write_bytes(b"x")
+            (root / "oaif" / "__init__.py").write_text("", encoding="utf-8")
+            (root / "collection").mkdir()
+            (root / "collection" / "README.md").write_text("tracked\n", encoding="utf-8")
+            (root / "collection-4.0.0").mkdir()
+            (root / "collection-4.0.0" / "lane.py").write_text("# retired\n", encoding="utf-8")
+            with mock.patch("oaif.baseline.tracked_paths",
+                            return_value=("collection/README.md", "oaif/__init__.py")):
+                census = unattested_residue(root)
+        self.assertEqual(census["compiled_count"], 15, census)
+        self.assertEqual(len(census["compiled_sample"]), census["sample_bound"],
+                         "the residue sample is unbounded or empty, so it reports nothing usable")
+        self.assertEqual(census["untracked_top_level_trees"], ["collection-4.0.0"],
+                         "a tree with no tracked path under it is not named as unattested")
+        verify_source = inspect.getsource(verify)
+        self.assertIn("unattested_residue()", verify_source,
+                      "the verdict stopped carrying the residue census it now claims to name")
 
     def test_builder_reproduces_the_recorded_inventory(self):
         report = load(ROOT / MANIFEST)
