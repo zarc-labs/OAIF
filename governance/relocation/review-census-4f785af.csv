@@ -178,8 +178,8 @@ conformance/vectors/OAIF-REF-012.json,a095759a78ffec512782332d657f9f16be0fbcec,6
 conformance/vectors/OAIF-REF-013.json,cd98b1ff0276a846240ea97abe61dde12b828819,1334,1,text,UTF-8 line scan; JSON parse,0,0
 docs/examples-guide.md,b573a77710b0dfe5fd89e9624aa4395e56e065d1,10167,145,text,UTF-8 line scan,0,0
 docs/glossary.md,5029d470acb9a039dd5dd85f4a1730a60a607f01,22767,327,text,UTF-8 line scan,0,0
-docs/known-limitations.md,2a887f8776d4b2f0943a40bb4152fad120d67898,31534,464,text,UTF-8 line scan,0,0
-docs/mapping-guide.md,561cc39b490940957aa07ee2c27adeebfe3f4f3f,13531,215,text,UTF-8 line scan,0,0
+docs/known-limitations.md,0907568dfe76275677efad72c38c34370b11d4c7,31532,464,text,UTF-8 line scan,0,0
+docs/mapping-guide.md,eb2dc807416e011b312912625b0be4b13a4af055,13830,215,text,UTF-8 line scan,0,0
 docs/non-goals.md,4d382f53fca19bf4c254436e8bf15a9f5d8f400a,10178,123,text,UTF-8 line scan,0,0
 docs/release-notes.md,8dce6828e8aac643f6d372d321d5994338c3de82,11296,175,text,UTF-8 line scan,0,0
 docs/versioning.md,5ab091097d1686198aa677bc84879a9f0826c47a,8313,106,text,UTF-8 line scan,0,0
@@ -273,7 +273,7 @@ governance/completion-register.json,70dc4ae2313b9f9f4cf06afb403e6c49e6211c26,810
 governance/contract-only-scope.md,c633a33dee5ce209b4a9b693823541bf1d44f786,7510,51,text,UTF-8 line scan,0,0
 governance/decision-model.md,bae6c4311efc869b2808065850d1d0d1ee10ccc5,14602,192,text,UTF-8 line scan,0,0
 governance/design-freeze.md,c6b2de2a1859d19a761c79527f973096352e55fe,11205,103,text,UTF-8 line scan,0,0
-governance/evidence-retention.md,98fef4bccb45014224e8222ec995c5e308c61b70,58617,588,text,UTF-8 line scan,0,0
+governance/evidence-retention.md,891387a6d96edcbf07b2947276115c3954b0c0c6,61242,599,text,UTF-8 line scan,0,0
 governance/external-qualification-plan.md,bbd3a599e0068cd1f87f8f7f8872478475e280ed,33204,289,text,UTF-8 line scan,0,0
 governance/ipr-policy.md,471c9971a8fc08c15f9a5ac914fe971220d460d7,15203,201,text,UTF-8 line scan,0,0
 governance/maturity-model.md,64afe2e0c333a30f57833d380b36b80eac8eee3a,22442,137,text,UTF-8 line scan,0,0
@@ -305,15 +305,15 @@ governance/relocation/normative-status-ledger-seed.csv,6ec5805a31094833f5ebdcad7
 governance/relocation/owner-decision-request-F-11-surface-budget.md,65996957c7f2071e56c6e811f666ea0d1b9d6043,23004,277,text,UTF-8 line scan,0,0
 governance/relocation/owner-decision-request-F-4-implementation.md,997865658435a3113d74528bc24d036019822588,14850,188,text,UTF-8 line scan,0,0
 governance/relocation/published-surface-budget-2026-12-23.md,ca45007c9fc0c32b2e1dc402a58edd1db05e0cd1,26487,185,text,UTF-8 line scan,0,0
-governance/relocation/release-acceptance-matrix-4.0.0.md,9051e911477b540179f133d78b3d958c7de7ba77,94495,645,text,UTF-8 line scan,0,0
+governance/relocation/release-acceptance-matrix-4.0.0.md,88ae79b49f81e20fa7189bbfd022186c3c8ff7d4,94626,645,text,UTF-8 line scan,0,0
 governance/relocation/release-artifacts.md,d1388e3814ac26f51448b93bd1476d8b2b811245,14990,173,text,UTF-8 line scan,0,0
 governance/relocation/release-readiness-scaffold.md,98d63f13fe46be94723cf1b645b52a91fc96526f,10441,114,text,UTF-8 line scan,0,0
 governance/relocation/relocation-plan.md,503902d9f3e9988232e8fdb4ce2066b17430e5e1,26286,326,text,UTF-8 line scan,0,0
 governance/relocation/relocation-register.csv,eb800c120e81c6d4410f0548cf5e157a44770300,134265,202,text,UTF-8 line scan,0,0
 governance/relocation/wp-accounting-4.0.0.md,d024962d2949616016fef7f3e9bc5c05d963eddb,37395,208,text,UTF-8 line scan,0,0
 governance/terminology.md,088cbbd2e02ec8090f2b23cc5a248a7f6bc75bd6,16447,199,text,UTF-8 line scan,0,0
-governance/tool-qualification.md,66aa0272804c05f3caf4c624852eeb2e2cf21241,12989,168,text,UTF-8 line scan,0,0
-governance/verification.md,b291b3c56e6b9631b8e247ecd1d831e9eab4f7c0,317389,1330,text,UTF-8 line scan,0,0
+governance/tool-qualification.md,c8d559037cbe31efc03d7154eccd9bbc75b003f6,12989,168,text,UTF-8 line scan,0,0
+governance/verification.md,a84b3ebd5cef197bf2dd904fd3a1e731823ec010,330350,1403,text,UTF-8 line scan,0,0
 grammar/DECISION.md,36ffbe6ceaffc3894f2b436272a719b52d866086,35880,365,text,UTF-8 line scan,0,0
 grammar/capability-matrix.md,5d62406b70bc3d8575774cab3a6390758b207670,58367,364,text,UTF-8 line scan,0,0
 grammar/contract-manifest.schema.json,51e7f82d3d4ff95ede3f2011d38c1a6d8e2d1e6a,25328,601,text,UTF-8 line scan; JSON parse,0,0
@@ -453,7 +453,7 @@ sdk/WEBASSEMBLY/manifest.json,303f6cae9fd92dee7eabe9f9c1645a3b9a7833bd,5121,1,te
 sdk/WEBASSEMBLY/oaif_contract.wat,988506999a7e6e7d4c295e8ce7be7631868efe9d,3318,62,text,UTF-8 line scan,0,0
 sdk/WIT_WASI/manifest.json,06f20b083d7be9fc4a000117bf19faf9e0f99b60,5380,1,text,UTF-8 line scan; JSON parse,0,0
 sdk/WIT_WASI/oaif_contract.wit,9aad9c67194b4c311a1ae2f263b852169cf6c8f2,2949,74,text,UTF-8 line scan,0,0
-specification/architecture.md,a2c969400875b8575e572adec0ac2015f5803c4e,33023,284,text,UTF-8 line scan,0,0
+specification/architecture.md,aa4672a7aa517513948a025f9a9b3f928eaa7b0f,33308,284,text,UTF-8 line scan,0,0
 specification/assurance.md,e68b5f1bf1704c5a8fe9c322002a635b1feb106a,12313,105,text,UTF-8 line scan,0,0
 specification/core.md,b47139609f9406aaadc3a669eda40c75c988e429,56839,221,text,UTF-8 line scan,0,0
 specification/engineering-guide.md,e7020b58e72fb52309c3b98acf651c9ae855a2f5,23877,191,text,UTF-8 line scan,0,0
@@ -548,7 +548,7 @@ tests/peers/observation.mjs,b2506e53e36facbd99b98d44f63fd3b60dbabe83,9442,200,te
 tests/peers/onnx_observation.c,94cf1c2a264fdf39dbd1eca99be5d6bfd16f572f,6276,137,text,UTF-8 line scan,0,0
 tests/probe_bounds.py,e665412825d86636f5434120cacb1d43abb7a358,6902,148,text,UTF-8 line scan; Python AST,0,0
 tests/test_architecture.py,94c48fb1c14a5e48213e8325e7a2f60671ebec2d,28119,469,text,UTF-8 line scan; Python AST,0,0
-tests/test_architecture_inventory.py,bbe8acf4f16ad42c12b3b6e9c12010e4016b8099,33666,598,text,UTF-8 line scan; Python AST,0,0
+tests/test_architecture_inventory.py,f96879458b23b085816e187554d45217e3a59328,33666,598,text,UTF-8 line scan; Python AST,0,0
 tests/test_artifact_classes.py,8ad36e188448cf2dbfe4dff81f80e7a5dd5f02ac,57017,942,text,UTF-8 line scan; Python AST,0,0
 tests/test_assurance_evidence.py,abf89f7e3fc04aa989b7d3a2695d39a38b960229,32432,578,text,UTF-8 line scan; Python AST,0,0
 tests/test_assurance_retention.py,9aa0094bc03726a903dbca20ead256d09d073f00,12626,227,text,UTF-8 line scan; Python AST,0,0
