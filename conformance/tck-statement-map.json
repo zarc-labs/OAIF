@@ -1,0 +1,480 @@
+{
+  "activities": [
+    {
+      "activity": "Schema conformance",
+      "basis": [
+        {
+          "basis": "One implementation-independent contract model",
+          "statement": "OAIF2-001"
+        },
+        {
+          "basis": "Closed core type system",
+          "statement": "OAIF2-006"
+        }
+      ],
+      "case_id": "TCK-SCHEMA_CONFORMANCE",
+      "case_path": "cases/TCK-SCHEMA_CONFORMANCE.json",
+      "statements": [
+        "OAIF2-001",
+        "OAIF2-006"
+      ]
+    },
+    {
+      "activity": "Semantic validation",
+      "basis": [
+        {
+          "basis": "normative clause",
+          "statement": "OAIF2-067"
+        },
+        {
+          "basis": "Keep the semantic core independent of every runtime surface",
+          "statement": "OAIF2-075"
+        }
+      ],
+      "case_id": "TCK-SEMANTIC_VALIDATION",
+      "case_path": "cases/TCK-SEMANTIC_VALIDATION.json",
+      "statements": [
+        "OAIF2-067",
+        "OAIF2-075"
+      ]
+    },
+    {
+      "activity": "Binding conformance",
+      "basis": [
+        {
+          "basis": "Optional binding with exact source reference and declared loss",
+          "statement": "OAIF2-025"
+        },
+        {
+          "basis": "Block complete binding admission",
+          "statement": "OAIF2-040"
+        }
+      ],
+      "case_id": "TCK-BINDING_CONFORMANCE",
+      "case_path": "cases/TCK-BINDING_CONFORMANCE.json",
+      "statements": [
+        "OAIF2-025",
+        "OAIF2-040"
+      ]
+    },
+    {
+      "activity": "Native technology integration",
+      "basis": [
+        {
+          "basis": "Exercise exact native C ABI",
+          "statement": "OAIF2-043"
+        },
+        {
+          "basis": "Exercise bounded CAN FD/XL",
+          "statement": "OAIF2-045"
+        }
+      ],
+      "case_id": "TCK-NATIVE_TECHNOLOGY_INTEGRATION",
+      "case_path": "cases/TCK-NATIVE_TECHNOLOGY_INTEGRATION.json",
+      "statements": [
+        "OAIF2-043",
+        "OAIF2-045"
+      ]
+    },
+    {
+      "activity": "Cross-language interchange",
+      "basis": [
+        {
+          "basis": "one deterministic tree per mission language",
+          "statement": "OAIF2-098"
+        },
+        {
+          "basis": "Execute each round-trip program",
+          "statement": "OAIF2-099"
+        }
+      ],
+      "case_id": "TCK-CROSS_LANGUAGE_INTERCHANGE",
+      "case_path": "cases/TCK-CROSS_LANGUAGE_INTERCHANGE.json",
+      "statements": [
+        "OAIF2-098",
+        "OAIF2-099"
+      ]
+    },
+    {
+      "activity": "Cross-implementation interoperability",
+      "basis": [
+        {
+          "basis": "same-member cross-binding data projections",
+          "statement": "OAIF2-039"
+        },
+        {
+          "basis": "Distinguish wire, model and native exercise evidence",
+          "statement": "OAIF2-044"
+        }
+      ],
+      "case_id": "TCK-CROSS_IMPLEMENTATION_INTEROPERABILITY",
+      "case_path": "cases/TCK-CROSS_IMPLEMENTATION_INTEROPERABILITY.json",
+      "statements": [
+        "OAIF2-039",
+        "OAIF2-044"
+      ]
+    },
+    {
+      "activity": "Round-trip preservation",
+      "basis": [
+        {
+          "basis": "Exact typed offline review payload",
+          "statement": "OAIF2-046"
+        },
+        {
+          "basis": "compare its printed bytes with the canonical review value",
+          "statement": "OAIF2-099"
+        }
+      ],
+      "case_id": "TCK-ROUND_TRIP_PRESERVATION",
+      "case_path": "cases/TCK-ROUND_TRIP_PRESERVATION.json",
+      "statements": [
+        "OAIF2-046",
+        "OAIF2-099"
+      ]
+    },
+    {
+      "activity": "Boundary conditions",
+      "basis": [
+        {
+          "basis": "Bounded structures",
+          "statement": "OAIF2-007"
+        },
+        {
+          "basis": "Exact numeric limits",
+          "statement": "OAIF2-008"
+        },
+        {
+          "basis": "Refuse every review value",
+          "statement": "OAIF2-100"
+        }
+      ],
+      "case_id": "TCK-BOUNDARY_CONDITIONS",
+      "case_path": "cases/TCK-BOUNDARY_CONDITIONS.json",
+      "statements": [
+        "OAIF2-007",
+        "OAIF2-008",
+        "OAIF2-100"
+      ]
+    },
+    {
+      "activity": "Invalid inputs",
+      "basis": [
+        {
+          "basis": "Reject ambiguous, duplicate, malformed and oversized inputs",
+          "statement": "OAIF2-004"
+        },
+        {
+          "basis": "Refuse the shapes that turn a description of semantics into an instruction",
+          "statement": "OAIF2-093"
+        }
+      ],
+      "case_id": "TCK-INVALID_INPUTS",
+      "case_path": "cases/TCK-INVALID_INPUTS.json",
+      "statements": [
+        "OAIF2-004",
+        "OAIF2-093"
+      ]
+    },
+    {
+      "activity": "Version evolution",
+      "basis": [
+        {
+          "basis": "Stable domain identity",
+          "statement": "OAIF2-005"
+        },
+        {
+          "basis": "Explicit conservative change classification",
+          "statement": "OAIF2-026"
+        },
+        {
+          "basis": "Classify the difference between two pinned declarations",
+          "statement": "OAIF2-084"
+        }
+      ],
+      "case_id": "TCK-VERSION_EVOLUTION",
+      "case_path": "cases/TCK-VERSION_EVOLUTION.json",
+      "statements": [
+        "OAIF2-005",
+        "OAIF2-026",
+        "OAIF2-084"
+      ]
+    },
+    {
+      "activity": "State transitions",
+      "basis": [
+        {
+          "basis": "Explicit caller-visible state and recovery",
+          "statement": "OAIF2-014"
+        },
+        {
+          "basis": "keep a member's error symbols",
+          "statement": "OAIF2-082"
+        },
+        {
+          "basis": "Bind a declared state discipline",
+          "statement": "OAIF2-096"
+        }
+      ],
+      "case_id": "TCK-STATE_TRANSITIONS",
+      "case_path": "cases/TCK-STATE_TRANSITIONS.json",
+      "statements": [
+        "OAIF2-014",
+        "OAIF2-082",
+        "OAIF2-096"
+      ]
+    },
+    {
+      "activity": "Time domains",
+      "basis": [
+        {
+          "basis": "Real-time timing and clock domains declared separately",
+          "statement": "OAIF2-013"
+        },
+        {
+          "basis": "one UTC timestamp profile",
+          "statement": "OAIF2-079"
+        }
+      ],
+      "case_id": "TCK-TIME_DOMAINS",
+      "case_path": "cases/TCK-TIME_DOMAINS.json",
+      "statements": [
+        "OAIF2-013",
+        "OAIF2-079"
+      ]
+    },
+    {
+      "activity": "Resource constraints",
+      "basis": [
+        {
+          "basis": "Finite resource requirements for embedded and high-volume data",
+          "statement": "OAIF2-012"
+        },
+        {
+          "basis": "Device-aware tensor, buffer ownership",
+          "statement": "OAIF2-021"
+        }
+      ],
+      "case_id": "TCK-RESOURCE_CONSTRAINTS",
+      "case_path": "cases/TCK-RESOURCE_CONSTRAINTS.json",
+      "statements": [
+        "OAIF2-012",
+        "OAIF2-021"
+      ]
+    },
+    {
+      "activity": "Interrupted interactions",
+      "basis": [
+        {
+          "basis": "Async delivery, lifecycle and cancellation semantics",
+          "statement": "OAIF2-010"
+        },
+        {
+          "basis": "Declare distributed discovery and partition behavior",
+          "statement": "OAIF2-017"
+        }
+      ],
+      "case_id": "TCK-INTERRUPTED_INTERACTIONS",
+      "case_path": "cases/TCK-INTERRUPTED_INTERACTIONS.json",
+      "statements": [
+        "OAIF2-010",
+        "OAIF2-017"
+      ]
+    },
+    {
+      "activity": "Recovery behavior",
+      "basis": [
+        {
+          "basis": "Explicit caller-visible state and recovery",
+          "statement": "OAIF2-014"
+        }
+      ],
+      "case_id": "TCK-RECOVERY_BEHAVIOR",
+      "case_path": "cases/TCK-RECOVERY_BEHAVIOR.json",
+      "statements": [
+        "OAIF2-014"
+      ]
+    },
+    {
+      "activity": "Concurrency",
+      "basis": [
+        {
+          "basis": "Rule backpressure, continuity, persistence and dependency order",
+          "statement": "OAIF2-083"
+        }
+      ],
+      "case_id": "TCK-CONCURRENCY",
+      "case_path": "cases/TCK-CONCURRENCY.json",
+      "statements": [
+        "OAIF2-083"
+      ]
+    },
+    {
+      "activity": "Precision preservation",
+      "basis": [
+        {
+          "basis": "no silent precision loss",
+          "statement": "OAIF2-008"
+        },
+        {
+          "basis": "precision-sensitive values",
+          "statement": "OAIF2-046"
+        },
+        {
+          "basis": "exact rationals",
+          "statement": "OAIF2-078"
+        }
+      ],
+      "case_id": "TCK-PRECISION_PRESERVATION",
+      "case_path": "cases/TCK-PRECISION_PRESERVATION.json",
+      "statements": [
+        "OAIF2-008",
+        "OAIF2-046",
+        "OAIF2-078"
+      ]
+    },
+    {
+      "activity": "Deterministic results",
+      "basis": [
+        {
+          "basis": "Deterministic canonical JSON and digest",
+          "statement": "OAIF2-003"
+        },
+        {
+          "basis": "one deterministic tree per mission language",
+          "statement": "OAIF2-098"
+        }
+      ],
+      "case_id": "TCK-DETERMINISTIC_RESULTS",
+      "case_path": "cases/TCK-DETERMINISTIC_RESULTS.json",
+      "statements": [
+        "OAIF2-003",
+        "OAIF2-098"
+      ]
+    },
+    {
+      "activity": "Defensive authorization behavior",
+      "basis": [
+        {
+          "basis": "Explicit trust and permission requirements",
+          "statement": "OAIF2-015"
+        },
+        {
+          "basis": "a grant",
+          "statement": "OAIF2-093"
+        }
+      ],
+      "case_id": "TCK-DEFENSIVE_AUTHORIZATION_BEHAVIOR",
+      "case_path": "cases/TCK-DEFENSIVE_AUTHORIZATION_BEHAVIOR.json",
+      "statements": [
+        "OAIF2-015",
+        "OAIF2-093"
+      ]
+    },
+    {
+      "activity": "Performance measurement",
+      "basis": [
+        {
+          "basis": "Finite resource requirements",
+          "statement": "OAIF2-012"
+        },
+        {
+          "basis": "Real-time timing",
+          "statement": "OAIF2-013"
+        }
+      ],
+      "case_id": "TCK-PERFORMANCE_MEASUREMENT",
+      "case_path": "cases/TCK-PERFORMANCE_MEASUREMENT.json",
+      "statements": [
+        "OAIF2-012",
+        "OAIF2-013"
+      ]
+    }
+  ],
+  "counts": {
+    "activities": 20,
+    "cases": 20,
+    "statements_in_the_specification": 106,
+    "statements_named_by_at_least_one_activity": 34,
+    "statements_with_no_activity": 72,
+    "verification_activity_register_rows": 20
+  },
+  "derived_from": {
+    "activities": "tck/kit.json activities, in the order the kit lists them",
+    "cases": "tck/kit.json cases, matched to activities by the kit's own TCK-<UPPER_SNAKE> id rule",
+    "register_rows": "governance/completion-register.json rows whose record_class is verification_activity",
+    "statements": "specification/requirements.md, one row per OAIF2 identifier"
+  },
+  "format": "oaif.conformance.tck-statement-map/1",
+  "non_claims": [
+    "Every entry is an author-declared relation from an activity name to the statement rows that state what the activity exercises; the gate refuses a citation whose basis text is not in the row it names, but no machine verifies the relation.",
+    "Naming a statement is not coverage by measurement: the kit's ladder still records no run, so `governance/completion-register.json` reports qualification_status NOT_RUN for all 20 activities and `governance/release-gates.json` records the kit's release gates as NOT_RUN.",
+    "Nothing here admits an obligation, maps a standard, or records a reviewer, an approval or a certification."
+  ],
+  "purpose": "Which normative statements each Technology Compatibility Kit activity exercises. The kit derives its 20 activities from governance/missions/oaif-3.0.0-global-sdv-mission.md section 18 and pins each case's bytes, and nothing under tck/ cited an OAIF2 statement: `grep -rlE \"OAIF2-[0-9]{3}\" tck/ | wc -l` measures 0, so a kit result named no statement it proved. This sidecar states the activity-to-statement relation beside the kit without changing the kit's closed record shape. It declares coverage of text, not an executed verdict, not conformance and not qualification.",
+  "recipes": {
+    "activities": "python -c \"import json;print(len(json.load(open('tck/kit.json',encoding='utf-8'))['activities']))\"",
+    "statements": "python -c \"import json;print(len(json.load(open('conformance/tck-statement-map.json',encoding='utf-8'))['statements_named_by_at_least_one_activity']))\"",
+    "tck_citations_under_the_kit": "grep -rlE 'OAIF2-[0-9]{3}' tck/ | wc -l"
+  },
+  "recorded_on": "2026-12-25",
+  "register_rows_named": [
+    "TCK-BINDING_CONFORMANCE",
+    "TCK-BOUNDARY_CONDITIONS",
+    "TCK-CONCURRENCY",
+    "TCK-CROSS_IMPLEMENTATION_INTEROPERABILITY",
+    "TCK-CROSS_LANGUAGE_INTERCHANGE",
+    "TCK-DEFENSIVE_AUTHORIZATION_BEHAVIOR",
+    "TCK-DETERMINISTIC_RESULTS",
+    "TCK-INTERRUPTED_INTERACTIONS",
+    "TCK-INVALID_INPUTS",
+    "TCK-NATIVE_TECHNOLOGY_INTEGRATION",
+    "TCK-PERFORMANCE_MEASUREMENT",
+    "TCK-PRECISION_PRESERVATION",
+    "TCK-RECOVERY_BEHAVIOR",
+    "TCK-RESOURCE_CONSTRAINTS",
+    "TCK-ROUND_TRIP_PRESERVATION",
+    "TCK-SCHEMA_CONFORMANCE",
+    "TCK-SEMANTIC_VALIDATION",
+    "TCK-STATE_TRANSITIONS",
+    "TCK-TIME_DOMAINS",
+    "TCK-VERSION_EVOLUTION"
+  ],
+  "statements_named_by_at_least_one_activity": [
+    "OAIF2-001",
+    "OAIF2-003",
+    "OAIF2-004",
+    "OAIF2-005",
+    "OAIF2-006",
+    "OAIF2-007",
+    "OAIF2-008",
+    "OAIF2-010",
+    "OAIF2-012",
+    "OAIF2-013",
+    "OAIF2-014",
+    "OAIF2-015",
+    "OAIF2-017",
+    "OAIF2-021",
+    "OAIF2-025",
+    "OAIF2-026",
+    "OAIF2-039",
+    "OAIF2-040",
+    "OAIF2-043",
+    "OAIF2-044",
+    "OAIF2-045",
+    "OAIF2-046",
+    "OAIF2-067",
+    "OAIF2-075",
+    "OAIF2-078",
+    "OAIF2-079",
+    "OAIF2-082",
+    "OAIF2-083",
+    "OAIF2-084",
+    "OAIF2-093",
+    "OAIF2-096",
+    "OAIF2-098",
+    "OAIF2-099",
+    "OAIF2-100"
+  ],
+  "status": "PROPOSED / REVIEW ONLY / NON-NORMATIVE"
+}
