@@ -425,7 +425,7 @@
       "interface_identity": "SHARED — contract_format oaif/2.0.0 at OAIF revision 932cdee7d47ff94adbf844ca27daca90bb932a30.",
       "migration_status": "PINNED_AT_CONSUMER",
       "outstanding_semantic_gaps": [
-        "ZARC's pin authorises nothing: normative_admission NOT_APPROVED, release_authorization NOT_GRANTED, consumer_cutover NOT_AUTHORIZED, rights_clearance NOT_RECORDED, carried verbatim from OAIF's own governance/release-gates.json at 932cdee.",
+        "ZARC's pin authorises nothing: as this entry was written normative_admission read NOT_APPROVED (it is APPROVED by the owner decision of 2026-12-24, which reaches this repository's specification text and no pin in another repository), release_authorization NOT_GRANTED, consumer_cutover NOT_AUTHORIZED, rights_clearance NOT_RECORDED, carried verbatim from OAIF's own governance/release-gates.json at 932cdee.",
         "The pin's upstream_counts (catalog_entries 103, native_slices 25, wire_slices 15, model_slices 8, executable_slices 48, planned_not_tested 55) describe the 2.0.0 tree and are not this repository's numbers; the baseline measures 120 catalog rows and 50 native slices. Any cross-repo inventory that mixes the two is wrong.",
         "Two ZARC-side pin records for one candidate, and two ZARC-side governance docs at HEAD naming the same candidate, remain unreconciled in the estate."
       ],

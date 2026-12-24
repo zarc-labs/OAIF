@@ -16,7 +16,9 @@ pending.
 The measured state argues the other way. `governance/completion-register.json` has 477 rows at the tip
 this record lands on (476 at `b3ee4be`), of which 476
 read `qualification_status: NOT_RUN` and 396 have an empty `disposition`; `governance/release-gates.json`
-records `normative_admission: NOT_APPROVED`, `independent_review: NOT_RUN`,
+recorded `normative_admission: NOT_APPROVED` at the measurement below -- a value the owner moved to
+`APPROVED` on 2026-12-24 by `governance/adr/normative-admission-2026-12-24.md`, which changes this record's C3 reading and none of its arithmetic --
+`independent_review: NOT_RUN`,
 `independent_implementations: NOT_RUN`, `rights_clearance: NOT_RECORDED`, `supply_chain_integrity: NOT_RUN`,
 `release_authorization: NOT_GRANTED`; `python -m oaif binding-catalog` reports `fully_qualified: 0`,
 `device_exercised_slices: 0`, `completion: BLOCKED`; and `git tag | grep -i "4\.0\.0"` returns nothing among
@@ -75,3 +77,12 @@ Two further decisions are baked into the ladder:
   list of external prerequisites.
 * `CHECK_NOT_IMPLEMENTED` for wave 3: that a stated level is reproducible from the recorded gate values, and
   that the word `candidate` in any artifact is qualified by which axis it names.
+
+## Addendum, 2026-12-24
+
+One gate value this record enumerated as measured has since moved: `normative_admission` reads `APPROVED`
+by the owner decision recorded at `governance/adr/normative-admission-2026-12-24.md`. The decision reaches
+the specification set and carries the `decisions` entry the gate register's own `planned_method` field
+prescribes, so `governance/maturity-model.md` criterion C3 is met as a recorded decision and its text names
+a role token rather than a natural person. Nothing in this addendum changes the counts, thresholds or
+arithmetic above, all of which were read from the artifacts named in them and stand.

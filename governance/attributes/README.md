@@ -7,8 +7,10 @@ cybersecurity (WP-14), regulatory mapping (WP-15), digital-twin verifiability (W
 
 Nothing in this directory is normative, admitted, reviewed or approved. No gate reads these files and
 no file in this directory is cited by `governance/completion-register.json`. `normative_admission` is
-`NOT_APPROVED` at the gate register (`governance/release-gates.json:13`, vocabulary declared at
-`:34`), so RFC 2119 obligation language appears nowhere here. The actor
+`APPROVED` at the gate register (`governance/release-gates.json:13`, vocabulary declared at `:34`),
+moved by the owner decision of 2026-12-24 recorded at `governance/adr/normative-admission-2026-12-24.md`. That decision admits the specification set
+the derivation register classifies as normative and reaches nothing in this directory, so RFC 2119
+obligation language still appears nowhere here. The actor
 for every drafting decision recorded in these registers is `DELEGATED_AGENT`; person slots are
 `VACANT` or `NOT_RECORDED`, and no reviewer, approver or sign-off is implied.
 

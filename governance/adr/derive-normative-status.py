@@ -197,7 +197,8 @@ def classify(path: str, ledger: dict[str, str]) -> tuple[str, str]:
         return "normative", f"R1; {tag} -- the obligation register the traceability gate reads"
     if path.startswith("specification/"):
         return "normative", f"R3; {tag} -- candidate normative prose; normative_admission is " \
-                            "NOT_APPROVED in governance/release-gates.json, so it is proposed, not admitted"
+                            "APPROVED in governance/release-gates.json by the owner decision of " \
+                            "2026-12-24, which admits this revision's bytes and not later edits"
     if path.startswith("schemas/") and path.endswith(".schema.json"):
         return "normative", f"R4; {tag} -- structural authority for the shape it declares"
     if path == "schemas/profiles.json":

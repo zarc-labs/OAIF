@@ -76,7 +76,8 @@ Reasoning, each limb anchored:
 5. **A prior in-tree draft already stopped at the same line.** research/safety-attribute-vocabulary-draft-2026-12-21.md
    proposes *locators only* and states that the facet key set is closed, that no safety or AI classification
    may be assigned by interface, and that adding a normative attribute is an owner act
-   (`governance/release-gates.json`: `normative_admission: NOT_APPROVED`).
+   (`governance/release-gates.json`: `normative_admission: APPROVED` by the owner decision of
+   2026-12-24 at `governance/adr/normative-admission-2026-12-24.md`, an act on the specification set that makes no attribute in this file normative).
 
 What is **not** excluded: the interface's legitimate role is to be *traceable to* the AI-system evidence.
 A consumer who must show that a perception interface was the boundary an oversight hook acted through

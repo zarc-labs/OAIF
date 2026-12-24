@@ -94,9 +94,10 @@ and against which identifiers, `conformance/ics-proforma.md` is the form an impl
 `conformance/profiles.md` defines the three profiles a claim must name exactly one of, and
 `conformance/errata.md` is where an erratum against this specification would be recorded. Naming them is a
 pointer, not an admission: the first two carry the status `PROPOSED / REVIEW ONLY / NON-NORMATIVE`,
-`governance/release-gates.json` records `normative_admission: NOT_APPROVED` and
-`independent_review: NOT_RUN`, and the errata register holds zero rows, so no claim below or above this
-paragraph is approved, filed, published or consumed anywhere.
+`governance/release-gates.json` records `normative_admission: APPROVED` -- moved by the owner decision of
+2026-12-24 at `governance/adr/normative-admission-2026-12-24.md`, which admits this file's obligations as they stood in the frozen candidate and says a
+later edit inherits nothing -- and `independent_review: NOT_RUN`, and the errata register holds zero rows,
+so no claim below or above this paragraph is reviewed, certified, qualified or released.
 
 ## 6. Future semantic extensions
 
@@ -108,7 +109,7 @@ New interactions that cannot be modeled by the five core kinds require a separat
 
 ## 7. Normative obligation register
 
-Each row of [candidate requirements and verification trace](requirements.md) is an obligation identifier with evidence. This section is the same identifier stated as an obligation, and it is the join that makes the identifier testable: the evidence column records what a reference implementation checked, this register states what an implementation has to do. An identifier appearing here and nowhere in the trace, or a trace row with no clause here, is a defect; `tests/test_traceability.py` fails on either. Meeting a clause is not established by this repository's exit code, and nothing below is an admission, a qualification, a certification or an approval — those remain separate gate records that read `NOT_RUN`, `NOT_APPROVED` or `BLOCKED`.
+Each row of [candidate requirements and verification trace](requirements.md) is an obligation identifier with evidence. This section is the same identifier stated as an obligation, and it is the join that makes the identifier testable: the evidence column records what a reference implementation checked, this register states what an implementation has to do. An identifier appearing here and nowhere in the trace, or a trace row with no clause here, is a defect; `tests/test_traceability.py` fails on either. Meeting a clause is not established by this repository's exit code, and nothing below is an admission, a qualification, a certification or an approval — those remain separate gate records. One admission act exists: `normative_admission` reads `APPROVED` by the owner decision of 2026-12-24 at `governance/adr/normative-admission-2026-12-24.md`, which admits the candidate's specification text and establishes no qualification, certification, approval of any clause below, or release.
 
 - OAIF2-001 — An implementation MUST express an interface as one contract model independent of any carrying technology, and MUST NOT let a contract's meaning depend on the binding that transports it.
 - OAIF2-002 — A consumer MUST accept both the controlled YAML subset and RFC 8259 JSON for one contract, and MUST treat the two as denoting the same contract only when their decoded structures are equal.

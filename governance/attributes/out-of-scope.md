@@ -10,8 +10,9 @@ deliverable, not a caveat: an omission here would read as coverage.
 
 **Standing sentence, applicable to every row:** OAIF is a contract-only specification surface. It
 discharges no regulatory obligation, holds no certificate, performs no assessment, and qualifies no
-hardware. `governance/release-gates.json` records `normative_admission: NOT_APPROVED`,
-`rights_clearance: NOT_RECORDED`, `independent_review: NOT_RUN`, `independent_implementations: NOT_RUN`
+hardware. `governance/release-gates.json` records `normative_admission: APPROVED` since the owner
+decision of 2026-12-24 at `governance/adr/normative-admission-2026-12-24.md`, which admits the specification set and no attribute directory,
+alongside `rights_clearance: NOT_RECORDED`, `independent_review: NOT_RUN`, `independent_implementations: NOT_RUN`
 and `release_authorization: NOT_GRANTED`. `README.md:141` states publication, normative admission,
 external licensing clearance, independent review, interoperability qualification, product acceptance,
 **safety certification** and production readiness are *not established*.

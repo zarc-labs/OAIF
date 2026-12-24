@@ -356,7 +356,9 @@ is the one the freeze manifest republishes; it is not carried here, because a nu
 rots the next time the file legitimately moves.
 
 **What G-1 does not do.** It changes no release gate. `release_authorization` stays `NOT_GRANTED`,
-`normative_admission` stays `NOT_APPROVED`, `independent_review` stays `NOT_RUN`, `rights_clearance` stays
+`normative_admission` was `NOT_APPROVED` when this record was written and moved to `APPROVED` on 2026-12-24
+by a separate owner decision at `governance/adr/normative-admission-2026-12-24.md`, not by G-1,
+`independent_review` stays `NOT_RUN`, `rights_clearance` stays
 `NOT_RECORDED`, and row G-4 of the same record keeps this wave from tagging or releasing. It qualifies no
 binding, raises no evidence level, and asserts nothing about the content of any external standard. That a
 schema is *authoritative* here means this repository's own contracts are scored against it; it is not a

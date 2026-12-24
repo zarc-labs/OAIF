@@ -5,8 +5,9 @@ section 1.3.
 **Recorded:** 2026-12-22, actor `DELEGATED_AGENT`, baseline `b2e702d79866ad94709fb7c55e52c2c57d22b25c`.
 **Review status:** `NOT_RECORDED`. No human reviewer, approver or sign-off exists for any statement
 here, and an agent-authored classification is not an independent review. Nothing in this file
-admits anything: `governance/release-gates.json` records `normative_admission: NOT_APPROVED` and
-`independent_review: NOT_RUN`, and this document changes neither value.
+admits anything. `governance/release-gates.json` records `normative_admission: APPROVED` by the owner
+decision of 2026-12-24 at `governance/adr/normative-admission-2026-12-24.md` and `independent_review: NOT_RUN`. That decision reaches the specification
+set, not this document, and this document changes neither value.
 
 ## 1. Why this file exists
 
@@ -85,8 +86,13 @@ own status; depending on a term that `governance/terminology.md` records as unap
 states the rule); stating a MUST whose only support is a generated or executable artifact — see
 section 4.
 
-A `normative` row is **proposed normative** until `normative_admission` moves. Today every one of
-the 30 `normative` rows in `governance/normative-status.json` is proposed.
+A `normative` row is **proposed normative** until `normative_admission` moves. It moved on 2026-12-24,
+by the owner decision at `governance/adr/normative-admission-2026-12-24.md`, which admits the rows as they stood in the frozen candidate's bytes; an
+edit to any of those paths after that revision inherits nothing. The register itself still reads each row
+as `normative` with `review_status` `NOT_RECORDED`, because that file records classification and
+derivation, not the admission act. Measured at this tip: 29 rows classified `normative`, not the 30 an
+earlier reading of this document carried
+(`python -c "import json,collections;print(collections.Counter(v['status'] for v in json.load(open('governance/normative-status.json'))['rows'].values()).most_common())`).
 
 ### 2.2 `informative`
 

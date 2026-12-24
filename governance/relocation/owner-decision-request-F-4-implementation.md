@@ -47,8 +47,8 @@ Visible options: a production of the union grammar; a node (`$defs` entry, `enum
 pointer from it to an implementation symbol. The third keeps the checker authoritative over its own
 vocabulary, which `specification/core.md:5` ("the reference checker is not a substitute for the
 specification") argues against; the first two move facts that today live in code into normative prose,
-which makes them subject to the admission gate in `governance/release-gates.json` that reads
-`NOT_APPROVED`.
+which makes them subject to the admission gate in `governance/release-gates.json` -- `APPROVED` for the
+frozen candidate's existing text since 2026-12-24, and an un-admitted change for prose this request would add.
 
 **Recorded against, 2026-12-23 (G-1).** There is no union grammar for a carrier to live in, so the
 question is dissolved rather than answered — but the obligation behind it survives in a different shape:
@@ -78,8 +78,8 @@ grammar by an artifact verified to hold them** (D3-22, D3-23, D3-24, D3-25); **4
 open by this direction. The §1 class census moves from 19 preserved / 6 narrowed / 6 superseded / 10 unmigrated /
 3 externally-owned to 19 / 11 / 6 / 4 / 4, summing to 44 either way. Q1's own question remains dissolved as the
 paragraph above records — this discharges the residual obligation behind it, not the union grammar. Nothing here
-admits, approves or reviews anything: `governance/release-gates.json:13` still holds `normative_admission` at
-`NOT_APPROVED`, and a row recorded as `externally-owned` states where a capability lives, not that anyone
+admits, approves or reviews anything: `governance/release-gates.json:13` held `normative_admission` at
+`NOT_APPROVED` when this request was written -- it reads `APPROVED` now, moved by the owner's separate decision of 2026-12-24 recorded at `governance/adr/normative-admission-2026-12-24.md`, not by anything this file did -- and a row recorded as `externally-owned` states where a capability lives, not that anyone
 accepted it. One path note, since the table in Q1 above is quoted unchanged: `collection-4.0.0/dialect4/` is not
 a path in this tree at this revision — owner decision G-2 of 2026-12-23 relocated the dialect to
 `collection/dialect4/`, which is the path every 2026-12-24 citation here and in `grammar/capability-matrix.md`
@@ -162,7 +162,8 @@ Answering Q1–Q4 does not by itself discharge F-4. Still outstanding after the 
 * the acceptance evidence F-4's own consequence paragraph says does not exist, and which this request
   does not manufacture;
 * re-admission of any capability that moves from `oaif/contract.py` into normative prose, which is an
-  owner act under `governance/release-gates.json` (`normative_admission: NOT_APPROVED`).
+  owner act under `governance/release-gates.json` (`normative_admission`, `NOT_APPROVED` when this text
+  was written and `APPROVED` by the owner decision of 2026-12-24).
 
 ## 4. What this file does not do
 
@@ -176,3 +177,12 @@ weaken `governance/maturity-model.md` criterion D1 or move any gate: D1 remains 
 revision this file lands on, and the four new gates in `tests/test_artifact_classes.py` are what keep
 that reading measured rather than asserted. Answering Q1–Q4 is the owner's act; implementing the answer is
 engineering that this lane can then finish.
+
+## Addendum, 2026-12-24
+
+The owner answered the admission question this request raised on a different track, on 2026-12-24: the
+decision is recorded at `governance/adr/normative-admission-2026-12-24.md` and carried in
+`governance/release-gates.json` as `normative_admission: APPROVED` with its `decisions` entry. That closes
+the gate limb above and leaves this file's own subject untouched: the F-4 implementation questions Q1-Q4 are
+still unanswered, `governance/maturity-model.md` criterion D1 is still **not met** at the revision this file
+lands on, and no part of the admission discharges, approves or reviews the relocation work described above.

@@ -19,7 +19,7 @@ The contract-only lane is the materialized independent 4.0.0 declarations, schem
 
 | Area | Disposition |
 | --- | --- |
-| schemas/, specification/, examples/, conformance/, tck/ | Candidate contract/reference material; reconcile dialect authorities before normative admission |
+| schemas/, specification/, examples/, conformance/, tck/ | Candidate contract/reference material. Normative admission was recorded 2026-12-24 by `governance/adr/normative-admission-2026-12-24.md` as the owner's act on the frozen candidate; the dialect-authority reconciliation this row has always required remains a standing expectation of this lane and no in-tree record settles it -- `git grep -in "dialect authorit"` returns this row alone |
 | bindings/ | Declarative mapping inventory; retain without implying implementation qualification |
 | collection/contracts/ and `trace/` | Preserved source declarations and trace evidence; not the independent 4.0.0 dialect |
 | collection/study/ | Preserved source-dialect declaration and synthetic example only |

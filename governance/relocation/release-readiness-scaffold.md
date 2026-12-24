@@ -75,7 +75,7 @@ From `governance/external-qualification-plan.md:249-268`, cross-checked against
 ### 3.2 Fifteen release gates, none externally pinned
 
 `governance/release-gates.json`, `status: FROZEN_REVIEW_CANDIDATE`, `candidate_version: 4.0.0`. Recorded
-values: `owner_design_direction RECORDED`, `normative_admission NOT_APPROVED`, `rights_clearance NOT_RECORDED`,
+values: `owner_design_direction RECORDED`, `normative_admission APPROVED` (moved 2026-12-24 by `governance/adr/normative-admission-2026-12-24.md`), `rights_clearance NOT_RECORDED`,
 `independent_review NOT_RUN`, `independent_implementations NOT_RUN`, `external_binding_qualification NOT_RUN`,
 `hardware_and_runtime_qualification NOT_RUN`, `production_qualification NOT_RUN`,
 `security_and_trust_qualification NOT_RUN`, `supply_chain_integrity NOT_RUN`,

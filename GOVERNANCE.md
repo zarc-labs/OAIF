@@ -36,7 +36,7 @@ fixed engineering reference point, "**not an approved normative standard or prod
 | Gate | State |
 | --- | --- |
 | `owner_design_direction` | `RECORDED` |
-| `normative_admission` | `NOT_APPROVED` |
+| `normative_admission` | `APPROVED` (owner decision 2026-12-24, `governance/adr/normative-admission-2026-12-24.md`) |
 | `rights_clearance` | `NOT_RECORDED` |
 | `independent_review` | `NOT_RUN` |
 | `independent_implementations` | `NOT_RUN` |

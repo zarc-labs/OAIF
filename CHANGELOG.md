@@ -86,10 +86,12 @@ records were moved to the measured position rather than the assertion being kept
 - No register row is qualification-complete. 475 of 476 read `NOT_RUN` at `b3ee4be`, and 476 of 477 at
   the tip this entry lands on, the remaining row reads
   `BLOCKED_EXTERNAL`, and `QUALIFIED` counts 0.
-- No normative admission, rights clearance, independent review or release authorization is recorded.
-  `governance/release-gates.json` reads `normative_admission: NOT_APPROVED`,
-  `rights_clearance: NOT_RECORDED`, `independent_review: NOT_RUN`,
-  `release_authorization: NOT_GRANTED`.
+- No rights clearance, independent review or release authorization is recorded.
+  `governance/release-gates.json` reads `rights_clearance: NOT_RECORDED`,
+  `independent_review: NOT_RUN`, `release_authorization: NOT_GRANTED`.
+- One gate moved on 2026-12-24: `normative_admission` reads `APPROVED`, by the owner decision recorded at
+  `governance/adr/normative-admission-2026-12-24.md` with the `decisions` entry that gate's `planned_method` field prescribes. It admits the
+  candidate's specification set and authorises no release.
 
 ## [3.0.0] — tagged, never published
 

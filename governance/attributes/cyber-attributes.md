@@ -177,7 +177,9 @@ Rationale, each limb anchored in a committed fact:
    enumeration"* as deliberately uncovered. This register supersedes nothing there; it reuses its
    locator discipline and keeps its exclusions.
 5. **Admission is owner-only.** `governance/release-gates.json` records `normative_admission`
-   `NOT_APPROVED`, and the R155 mapping note routes every admission act to the maintainers role.
+   `APPROVED`, the owner decision of 2026-12-24 at `governance/adr/normative-admission-2026-12-24.md` being the act this route reserves to that role,
+   and the R155 mapping note routes every admission act to the maintainers role. Nothing in this file
+   was admitted by it.
 
 What survives the exclusion is the minimal, population-able residue: §5.1–§5.3 plus instantiation of
 `facets.trust` for contracts that genuinely cross an organizational boundary.

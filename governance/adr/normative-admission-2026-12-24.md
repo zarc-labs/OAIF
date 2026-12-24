@@ -94,3 +94,13 @@ appointee or an endorser.
   test_granted_gates_require_decision_records in tests/test_release_gates.py.
 * Nothing here asserts affiliation with, endorsement by, liaison with, or participation of any standards
   body, regulator or third party; no patent position is stated or implied; no certification is claimed.
+
+## Addendum, 2026-12-24, at the fold that published this decision
+
+This record admits the specification set **as the frozen candidate carried it**. The fold that published it
+edits two paths the derivation register classifies as normative -- `specification/core.md` and the
+`R3` basis in `governance/adr/derive-normative-status.py` -- and by the rule above those edits inherit the
+admission for nothing: they restate a citation of a gate value, they are not new obligation text, and the
+admitted bytes remain the frozen revision's. `governance/normative-status.json` and
+`governance/completion-register.json` are regenerated over this record by their own generators, which is why
+their `normative_admission` rows move in this fold rather than in the commit that decided it.
