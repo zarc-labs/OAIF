@@ -513,14 +513,20 @@ class StatusRecordChecks(unittest.TestCase):
         built = self.record["published"]
         file_ceiling = status.MAX_SITE_FILES * 4 // 5
         byte_ceiling = status.MAX_SITE_BYTES * 4 // 5
-        self.assertLessEqual(built["file_count"], file_ceiling,
-                             f"the published surface is {built['file_count']} files against the "
-                             f"{status.MAX_SITE_FILES} cap, past the {file_ceiling} early-warning "
-                             "ceiling; a directory citation was added rather than a file one")
-        self.assertLessEqual(built["total_bytes"], byte_ceiling,
-                             f"the published surface is {built['total_bytes']} bytes against the "
-                             f"{status.MAX_SITE_BYTES} cap, past the {byte_ceiling} early-warning "
-                             "ceiling; a cited directory dragged whole trees onto the surface")
+        # One run reports every bound the surface busted, not just the first. A sequential pair of
+        # asserts let a surface that overshot both -- which is what happened at the red run, where
+        # 9,288,502 bytes stood past an 8,388,608-byte ceiling -- arrive as a single file-count
+        # failure and understate the breach.
+        for bound, measured, ceiling, cap, advice in (
+            ("file_count", built["file_count"], file_ceiling, status.MAX_SITE_FILES,
+             "a directory citation was added rather than a file one"),
+            ("total_bytes", built["total_bytes"], byte_ceiling, status.MAX_SITE_BYTES,
+             "a cited directory dragged whole trees onto the surface"),
+        ):
+            with self.subTest(bound=bound):
+                self.assertLessEqual(measured, ceiling,
+                                     f"the published surface is {measured} {bound} against the "
+                                     f"{cap} cap, past the {ceiling} early-warning ceiling; {advice}")
 
     def test_record_shape_and_serialisation_are_stable(self):
         self.assertEqual(tuple(sorted(self.record)), RECORD_SHAPE)
@@ -802,14 +808,18 @@ class StatusRecordChecks(unittest.TestCase):
         # the build would serve it, so this census is the check that no sentence lost its reference.
         unmarked = {c["citation"] for c in self.record["document_citations"]["published"]
                     if c["citation"].startswith("tests/")}
-        self.assertEqual(sorted(set(withheld) & unmarked), [],
-                         "a module is recorded as identity-only while a plain span still cites it")
+        with self.subTest(bound="no_plain_span_of_a_withheld_module"):
+            self.assertEqual(sorted(set(withheld) & unmarked), [],
+                             "a module is recorded as identity-only while a plain span still cites it")
         self.assertEqual(len(set(withheld)), 8,
                          "the count of withheld test sources moved; each one is bytes the surface no "
                          "longer serves, so a change here is a change of evidence policy")
         # Nothing the conversion was not for moved: no gap opened, and the non-test evidence a row
-        # quotes a field from is still published beside the record that quotes it.
-        self.assertEqual(self.record["document_citations"]["not_published"], [])
+        # quotes a field from is still published beside the record that quotes it. Held in its own
+        # subTest because the census above failing must not hide the gaps beside it (O2-027): a red
+        # run at 85f69e347 reported one identity failure where two conditions were measured.
+        with self.subTest(bound="citation_gaps_stayed_closed"):
+            self.assertEqual(self.record["document_citations"]["not_published"], [])
         for rel in ("governance/completion-register.json", "governance/normative-status.json",
                     "bindings/catalog.json", "tck/kit.json", "oaif/register.py", "tools/native.py"):
             with self.subTest(evidence=rel):
