@@ -144,9 +144,14 @@ the declared bounds it can carry and leaves the rest to the checker."
 generator's rule recorded beside them: "the generator states no build fact: a build claim needs the toolchain to
 have run".
 
-**`round_trip`** — the carrier (`canonical oaif/4.0.0 review value bytes`), its octet count and SHA-256, and
+**`round_trip`** — the carrier (`canonical oaif/3.0.0 review value bytes` in all 13 committed manifests,
+because `oaif/sdk.py:49` builds the string from `INTERFACE_GRAMMAR_IDENTITY` and `oaif/__init__.py:54`
+sets that constant to `3.0.0`), its octet count and SHA-256, and
 `examples/values/structured.json` as the source. This is the strongest claim any tree makes, and note what it is
-a claim about: one 209-byte payload, on this host, in the generator's own terms.
+a claim about: one 209-byte payload of canonical review-value bytes, on this host, in the generator's own terms.
+It is evidence about the `oaif/3.0.0` interface grammar, not about `oaif/4.0.0`; a green
+`.github/workflows/verify-sdk-compile.yml` run therefore does not show 4.0.0 conformance, and the wording of
+that workflow's header is recorded as an open correction rather than as a second authority here.
 
 ## Equivalence: what may and may not be said
 

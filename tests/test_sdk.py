@@ -532,5 +532,38 @@ class SdkRefusals(unittest.TestCase):
             build_tree("COBOL", self.doc, self.value)
 
 
+class SdkCarrierClaim(unittest.TestCase):
+    """The published prose names the grammar the manifests actually pin.
+
+    ``docs/mapping-guide.md`` stated the round-trip carrier as the ``oaif/4.0.0`` string while every
+    committed manifest records the string ``oaif/sdk.py`` builds from ``INTERFACE_GRAMMAR_IDENTITY``,
+    which is ``3.0.0``; the SDK compile workflow repeats the 4.0.0 wording in its header and its
+    assertion step. A green compile run is evidence about the grammar the carrier names, so the prose
+    that ships the claim has to name the same grammar the bytes do. These legs read the generator's own
+    constant rather than a copy of it.
+    """
+
+    GUIDE = ROOT / "docs" / "mapping-guide.md"
+
+    def test_every_committed_manifest_pins_the_constant_carrier(self):
+        trees = committed_trees()
+        self.assertEqual(len(trees), 13, "the SDK census is not reading the thirteen language trees")
+        disagreeing = {slug: record["round_trip"]["carrier"]
+                       for slug, (_, record) in trees.items()
+                       if record["round_trip"]["carrier"] != ROUND_TRIP_CARRIER}
+        self.assertEqual(disagreeing, {},
+                         "committed manifests carry a carrier the generator does not build: "
+                         + json.dumps(disagreeing, sort_keys=True))
+
+    def test_mapping_guide_states_the_carrier_the_generator_builds(self):
+        text = self.GUIDE.read_text(encoding="utf-8")
+        self.assertIn(f"`{ROUND_TRIP_CARRIER}`", text,
+                      f"docs/mapping-guide.md does not publish the carrier the constant spells "
+                      f"({ROUND_TRIP_CARRIER!r}), so a reader cites a grammar no manifest pins")
+        self.assertNotIn("canonical oaif/4.0.0 review value bytes", text,
+                         "the guide restates the carrier as a 4.0.0 claim; the 13 manifests and the "
+                         "constant both say 3.0.0, so a green SDK compile run is not 4.0.0 evidence")
+
+
 if __name__ == "__main__":
     unittest.main()
