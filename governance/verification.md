@@ -1274,9 +1274,12 @@ that a live pointer and a correct pointer are different measurements.
 The second is the register movement the section above documents, which changed numbers rather than geometry.
 The third is this file's own growth. Over `git show <rev>:governance/verification.md`,
 `grep -n -m1 'unmet for all eight'` returns 1079 at `91e36ce`, then 1086, 1088, 1090, 1092, 1102, 1105,
-1107, then 1115 at `b0ca836` and 1122 at `cb71ff0`, and 1124 at `93fd556` onward -- eleven readings of
-one number across twelve revisions in two days, the last of them held unchanged through the 9 commits
-since, all of them legitimate,
+1107, 1109, then 1115 at `b0ca836`, 1122 at `cb71ff0` and `03167fa`, 1124 from `93fd556`, 1132 at
+`5b11283`, 1134 from `49b3da8` through `85f69e3`, 1136 from `56aeb9b` through `7c46b9b` and 1138 at
+`834543d`, which is the reading this tip holds -- sixteen values of one number across sixteen revisions
+in three days, counted as values rather than readings because a revision that inherits a number is not
+a fresh reading of it, the last four moves each caused by verdict rows landing above the marker,
+all of them legitimate,
 none of them visible to the reader holding the old number. The command takes `-m1` because this
 section quotes the marker a second time below the clause, which is the same failure it describes. `docs/mapping-guide.md:163` and
 `governance/platforms/middleware-capability-matrix.md:119` are repaired against this tip and carry the chain
@@ -1431,3 +1434,12 @@ leg records that as provenance rather than as progress.
 
 Nothing in this section is a review, an approval, a qualification or a release decision, and
 `release_authorization` in `governance/release-gates.json` stays NOT_GRANTED under owner decision G-4.
+
+**Correction, 2026-12-24, to one figure pair in the two rows for the red pair at `7c46b9b` and to nothing else in them.** Those rows state their downloads as 4,903,632 and 4,903,849 bytes over 23,641 and 23,642 lines. The line counts reproduce; the byte counts do not. Measured twice on 2026-12-24 through the job-log endpoint, the `main` job `159622986655` is 2,656,364 bytes over 23,641 lines and the `pre-main` job `159622986225` is 2,656,472 bytes over 23,642 lines, and the whole-run log archive of 51640879513 carries that job's stream at the same 2,656,364 bytes with step 14 alone at 2,503,090 bytes, so the smaller figure is not an artifact of one reader. Each stated figure is about 1.85 times the stream, which is the shape of a download whose control sequences were rendered as escapes rather than a count of the bytes the endpoint returns; the difference is one of instrument, not of a log that changed under the citation, and no line count or conclusion moves with it. Everything the two rows derive from those downloads stands, because each census was taken on line-initially anchored text: one `FAIL: `, zero `ERROR: `, one `FAILED (` and one `##[error]`, `Ran 1061 tests in 173.997s` on `main` and `Ran 1061 tests in 278.310s` on `pre-main`, 24 steps recorded 18 success / 1 failure / 5 skipped on both, artifacts `17790506746` at 216,530 B and `17790387235` at 216,617 B with `missing` empty, `files` naming seven records and `authority` NO_APPROVAL_RECORDED, and the digest index `b35622012618002513bc90311c41ed325bdfa1581628dd03dcfb620f17f2c6b5` over 29 artifacts on both runners -- the index the fold that edited `specification/architecture.md` put in place, and unchanged here because this fold touches no indexed path. The citation does not move onto either row: a settlement that reads `failure` is not citable, so `last_settled_verdict_run`, `last_settled_verdict_tests` and `last_settled_verdict_revision` stay 51633057762, 1061 and `3ee02e0c9a59d6263fa4968e4ef73e0780cd96c1`, which is what the manifest re-pinned over this fold carries. Two things this band does not do. It does not repair the instrument asymmetry: a reader holding the rows alone can still reproduce the smaller figure with the commands below and needs nothing else from the register to do it. And it is written here, below the acceptance clause this section's pointers name, rather than beside the rows it corrects, because a band inserted above that clause moves the number every one of those pointers carries -- which is the failure this section exists to document, and a fold that repairs three pointers should not manufacture a fourth.
+
+```sh
+gh api --allow-escape-sequences -H 'Accept: application/vnd.github.raw' repos/zarc-labs/OAIF/actions/jobs/159622986655/logs | wc -c   # 2656364, this correction
+gh api --allow-escape-sequences -H 'Accept: application/vnd.github.raw' repos/zarc-labs/OAIF/actions/jobs/159622986655/logs | wc -l   # 23641, the figure the row above also states
+gh api --allow-escape-sequences -H 'Accept: application/vnd.github.raw' repos/zarc-labs/OAIF/actions/jobs/159622986225/logs | wc -c   # 2656472, the sibling trigger
+gh api --allow-escape-sequences -H 'Accept: application/vnd.github.raw' repos/zarc-labs/OAIF/actions/jobs/159622986655/logs | grep -c '^Ran 1062 tests in'   # 0, the same-block negative control
+```
