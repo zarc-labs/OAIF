@@ -102,8 +102,11 @@ disposition and SOVD attribution tranches landed, and again on 2026-12-22 when t
 gate landed: the candidate global catalog contains 120
 representative technology targets: 73 executable reference slices (15 wire, 8 restricted model,
 50 native API/ABI) and 47 planned/not-tested targets. 0 catalog entries are fully qualified and
-the completion gate stays BLOCKED. The consolidated suite in this tree is 1061 test methods
-(it stood at 1056 until 2026-12-24, when owner decision F-11's answer to the surface-budget pressure added
+the completion gate stays BLOCKED. The consolidated suite in this tree is 1069 test methods
+(it stood at 1061 until 2026-12-24, when the campaign-exit consumer landed eight methods in
+`tests/test_campaign_gate.py` over the record of a measured coverage run whose published
+``campaign_exit_status`` was 1 -- a red campaign, a green check, and no committed reader of the field;
+it stood at 1056 until 2026-12-24, when owner decision F-11's answer to the surface-budget pressure added
 five methods in tests/test_status.py over the citation rule that keeps the budget honest -- one pinning the
 marker grammar to the one reserved shape, one refusing every use beyond the boundary the rule names, one
 proving the guard bites in the derivation rather than only in the classifier and that the unmarked shape
