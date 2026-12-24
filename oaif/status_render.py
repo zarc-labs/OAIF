@@ -11,8 +11,9 @@ here as well: a record cannot advertise a page the renderer does not make.
 
 Every number and string on a page is measured from the arguments, escaped, and emitted without a
 timestamp, host or branch value, so a second generation at the same revision on the same interpreter
-is byte-identical. The pages carry the record's own limits verbatim and assert no approval: this
-module renders the refusal of a decision, it grants none.
+is byte-identical. The pages carry the record's own limits verbatim and assert no approval of their own:
+this module renders what the gate record states, including a decision the record evidences, and it grants
+none.
 """
 from __future__ import annotations
 
@@ -59,10 +60,12 @@ def landing_page(record: dict[str, Any], provenance: tuple[str, ...]) -> bytes:
 
     Every number on the page is measured from the record it is generated from: nothing here is a
     hand-written count, and no timestamp, host or branch value is emitted, so a second generation
-    at the same revision on the same interpreter is byte-identical. The page carries the same
-    unresolved gate values as ``status.json`` and states its own limits; it asserts no approval.
-    The two provenance paths are handed in rather than derived here, because naming the file a
-    verbatim claim rests on is a read of the repository, not a rendering.
+    at the same revision on the same interpreter is byte-identical. The page carries the same gate values
+    as ``status.json``, unresolved or recorded, and states its own limits; it confers no approval.
+    The provenance paths are handed in rather than derived here, because naming the file a verbatim
+    claim rests on is a read of the repository, not a rendering. The first two are the gate record and
+    the freeze manifest; any further path is a decision record the gate record names, served so the
+    page can link the document that settles a settled gate instead of asserting the settlement.
     """
     published = record["published"]
     derived = [item for item in published["files"] if item["path"] != INDEX_FILE]
@@ -83,7 +86,7 @@ def landing_page(record: dict[str, Any], provenance: tuple[str, ...]) -> bytes:
     binding_rows = "".join(f"<tr><td><code>{esc(str(k))}</code></td><td>{esc(str(v))}</td></tr>"
                            for k, v in sorted(record["bindings"].items()))
     statement_items = "".join(f"<li>{esc(str(s))}</li>" for s in record["statements"])
-    gate_file, baseline_file = provenance
+    gate_file, baseline_file = provenance[0], provenance[1]
     head = ("<!DOCTYPE html>\n<html lang='en'>\n<head>\n<meta charset='utf-8'>\n"
             "<meta name='viewport' content='width=device-width,initial-scale=1'>\n"
             f"<title>OAIF {esc(str(record['candidate_version']))} candidate surface</title>\n"
@@ -100,10 +103,24 @@ def landing_page(record: dict[str, Any], provenance: tuple[str, ...]) -> bytes:
              f"<code>{esc(str(this['generated_by']))}</code> with Python "
              f"<code>{esc(this['toolchain']['python_version_banner'])}</code>. Machine-readable "
              "form: <a href='/status.json'><code>status.json</code></a>.</p>\n")
-    note = ("<div class='note'><p>This surface records no approval. It names no reviewer, approver "
-            f"or decision date (<code>human_decision: {esc(str(this['human_decision']))}</code>) and "
-            "does not evaluate the verification verdict "
-            f"(<code>{esc(str(this['verification_verdict']))}</code>).</p></div>\n")
+    decision = this.get("normative_admission_decision")
+    decision_line = ""
+    if isinstance(decision, dict):
+        decision_line = (
+            f"<p>One settled value is carried from the gate record rather than conferred here: the "
+            f"<code>normative_admission</code> gate is recorded "
+            f"{esc(str(record['gates']['normative_admission']))} by "
+            f"<a href='/{esc(str(decision['record']))}'><code>{esc(str(decision['record']))}</code></a>, "
+            f"dated <code>{esc(str(decision['date']))}</code>, actor "
+            f"<code>{esc(str(decision['actor']))}</code>. That decision admits the normative "
+            "specification set of this candidate only: it authorises no release, no rights clearance, "
+            "no independent review, no production or hardware qualification and no consumer cutover."
+            "</p>\n")
+    note = ("<div class='note'><p>This surface confers no approval of its own. It names no reviewer, "
+            "approver or signature; the only decision it carries is the one its gate record evidences "
+            f"(<code>human_decision: {esc(str(this['human_decision']))}</code>), and it does "
+            "not evaluate the verification verdict "
+            f"(<code>{esc(str(this['verification_verdict']))}</code>).</p>{decision_line}</div>\n")
     gates = (f"<h2>Gate record ({counts['gates']} gates, copied verbatim)</h2>\n<p>Values are copied "
              f"unchanged from <a href='/{esc(gate_file)}'><code>{esc(gate_file)}</code></a> at the "
              "published revision. The freeze manifest is served at "
@@ -159,8 +176,9 @@ def view_shell(title: str, audience: str, body: str, record: dict[str, Any]) -> 
         f"<strong>{esc(str(record['candidate_state']))}</strong>; derived from published revision "
         f"<code>{esc(str(record['commit']))}</code> by "
         f"<code>{esc(str(this['generated_by']))}</code>.</p>\n"
-        "<div class='note'><p>This view records no approval. It names no reviewer, approver or "
-        f"decision date (<code>human_decision: {esc(str(this['human_decision']))}</code>) and does "
+        "<div class='note'><p>This view confers no approval of its own. It names no reviewer, approver "
+        "or signature; the only decision the surface carries is the one its gate record evidences "
+        f"(<code>human_decision: {esc(str(this['human_decision']))}</code>) and it does "
         "not evaluate the verification verdict "
         f"(<code>{esc(str(this['verification_verdict']))}</code>).</p></div>\n"
         f"{body}"
@@ -225,10 +243,14 @@ def managers_view(record: dict[str, Any], counts: dict[str, int]) -> bytes:
         "<table><thead><tr><th>recorded value</th><th>gates carrying it</th></tr></thead>"
         f"<tbody>{distribution}</tbody></table>"
         "<h2>What a reader should take from this</h2>"
-        "<p>Nothing in this repository admits, certifies or authorizes a release. Admission "
-        "requires the documented gates and a decision record made outside this repository. A green "
+        "<p>Nothing in this repository certifies or authorizes a release, and a recorded gate value is "
+        "not a qualification. Dated 2026-12-24: the earlier sentence here said admission requires a "
+        "decision record made outside this repository; the owner decision of that date is recorded "
+        "inside it, in the gate record's decisions entry and the admission record it names, and it "
+        "admits the normative specification set of this candidate only. Release authorization, rights "
+        "clearance, independent review and every qualification gate stay as tabled above. A green "
         "consolidated verification run records only that the repository tests passed on one "
-        "revision; it is not independent review, normative admission, production qualification or "
+        "revision; it is not independent review, production qualification or "
         "release authorization.</p>"
         "<p>Catalog and profile counts are on the <a href='/index.html'>surface page</a>. To read "
         "what the obligations require, start at "
@@ -400,10 +422,13 @@ def suggest_view(record: dict[str, Any], baseline_file: str) -> bytes:
         "evidence offered: what you can measure, and on what target\n"
         "impact: which published files, schemas or gates this would touch</pre>"
         "<h2>What happens to a suggestion</h2>"
-        "<p>It enters the governance queue. Admission requires the documented gates and a decision "
-        "record made outside this repository; an obligation is not admitted because it was "
-        "proposed, and a page on this site is not a route to admission.</p>"
-        "<p>Nothing submitted here is reviewed, approved or adopted by submitting it.</p>")
+        "<p>It enters the governance queue. A suggestion changes no gate: an obligation is not admitted "
+        "because it was proposed, a page on this site is not a route to admission, and nothing here is "
+        "reviewed, approved or adopted by being submitted. Dated 2026-12-24: the earlier sentence asked "
+        "for a decision record made outside this repository, and the owner's admission decision for this "
+        "candidate is recorded inside it, in the gate record's decisions entry and the admission record it "
+        "names; a later suggestion still needs its own owner decision, and release, rights, review and "
+        "qualification remain open on the gate table.</p>")
     return view_shell("Proposing a change",
                       "For every reader: one lane for suggestions, whatever the role.",
                       body, record)

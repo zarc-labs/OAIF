@@ -13,9 +13,14 @@ name: Publish OAIF candidate Pages surface
 # status.json, whose gate values are copied verbatim from governance/release-gates.json and
 # which names the interpreter that generated it.
 #
-# Nothing here asserts approval of anything. The record publishes NOT_APPROVED,
-# NOT_GRANTED, NOT_RUN, NOT_RECORDED, NOT_AUTHORIZED and BLOCKED unchanged, records no
-# reviewer or decision date, and states that it confers nothing. The consolidated
+# Nothing here confers approval of anything. The record publishes NOT_GRANTED, NOT_RUN, NOT_RECORDED,
+# NOT_AUTHORIZED and BLOCKED unchanged. Dated 2026-12-24, it also publishes one settled value: the
+# owner decision that admitted this candidate's normative specification set moves
+# governance/release-gates.json gates.normative_admission to APPROVED, and the surface carries that
+# value verbatim beside the decisions entry that evidences it -- an in-tree record path, which this job
+# requires the surface to serve, plus a non-agent actor token and a YYYY-MM-DD date. It records no
+# reviewer, approver or signature, and release_authorization stays NOT_GRANTED under owner decision G-4.
+# The consolidated
 # verification verdict ("Required consolidated verification verdict" in
 # .github/workflows/verify.yml) is NOT evaluated by this workflow and a green verdict
 # would not admit anything normative either; that limitation is published in status.json.
@@ -30,10 +35,13 @@ name: Publish OAIF candidate Pages surface
 # banner would still produce a self-consistent, digest-correct surface.
 #
 # The boundary is one-directional on purpose. This job publishes a *candidate* surface only, so it
-# refuses to run at all once the committed gate record reports an approved or granted state: a
-# normative release needs its own separate, explicitly authorised publication path rather than
-# falling out of the same push-to-main trigger. Refusing here records no decision about any gate and
-# approves nothing; it just keeps the two publication kinds from sharing one unguarded route.
+# refuses to run at all once the committed gate record reports an approved or granted state for any of
+# release authorization, production qualification, consumer cutover, independent review or rights
+# clearance: a normative release needs its own separate, explicitly authorised publication path rather
+# than falling out of the same push-to-main trigger. The single exception is the gate the owner admitted
+# on 2026-12-24, and it is admitted only on evidence this repository can check -- the committed decisions
+# entry, the record file it names, and that file being served. Refusing here records no decision about any
+# gate and approves nothing; it just keeps the two publication kinds from sharing one unguarded route.
 #
 # Residual gap, stated rather than hidden: this workflow is not itself a required check,
 # so a direct push to main publishes whatever main carries at that revision, and any
@@ -158,10 +166,20 @@ jobs:
           committed = json.loads(pathlib.Path("governance/release-gates.json").read_text(encoding="utf-8"))
           served = json.loads((site / "governance" / "release-gates.json").read_text(encoding="utf-8"))
           unresolved = re.compile(r"\ANOT_\w+\Z")
+          date_rx = re.compile(r"\A\d{4}-\d{2}-\d{2}\Z")
           # A decision this candidate surface may never present as settled. An affirmative value here
           # belongs to a separate, explicitly authorised normative release, not to this route.
-          separation = ("normative_admission", "release_authorization", "production_qualification",
+          # Dated 2026-12-24: normative_admission left this tuple under the owner decision recorded in
+          # governance/release-gates.json, and it is admitted below only on that record's evidence. The
+          # five gates that remain are refused on exactly the condition that refused them before, so an
+          # affirmative value in any of them still stops the publication.
+          separation = ("release_authorization", "production_qualification",
                         "consumer_cutover", "independent_review", "rights_clearance")
+          # The one gate this route can publish as settled, and only together with the committed
+          # decisions entry that names a record path, an actor and a date.
+          ADMISSIBLE = ("normative_admission",)
+          # The token the generator derives from that entry; anything else is refused below.
+          HUMAN_DECISION = "NORMATIVE_ADMISSION_RECORDED"
           affirmative = ("APPROVED", "APPROVE", "GRANTED", "GRANT", "ACCEPTED", "ACCEPT", "CERTIFIED",
                          "AUTHORIZED", "AUTHORISED", "ADMITTED", "ADOPTED", "RELEASED", "SHIPPED",
                          "QUALIFIED", "REVIEWED", "CONFORMANT", "COMPLIANT", "PASSED", "SUCCESSFUL")
@@ -179,6 +197,36 @@ jobs:
           def refuse(detail):
               print(f"OAIF publication boundary refused: {detail}", file=sys.stderr)
               raise SystemExit(2)
+
+          def decision_entry(name):
+              """(entry, gap) for one gate's committed decisions record: gap is None when it is evidenced.
+
+              Each condition below is a refusal this step can actually reach, so the block is not a
+              rubber stamp. Injected red cases, one per clause: delete the decisions object (no entry);
+              point "record" at a path absent from the checkout or from the built surface; empty "actor",
+              spell it with the substring "agent" in any case; or write a date such as 2026-12-24T00:00
+              or 24-12-2026, which is not a bare YYYY-MM-DD string.
+              """
+              entry = (committed.get("decisions") or {}).get(name)
+              if not isinstance(entry, dict):
+                  return None, f"the committed gate record carries no decisions.{name} object"
+              rel = entry.get("record")
+              if not isinstance(rel, str) or not rel or rel.startswith("/") or ".." in rel.split("/"):
+                  return None, f"decisions.{name}.record {rel!r} is not an in-tree repository path"
+              if not pathlib.Path(rel).is_file():
+                  return None, f"decision record {rel} is not a file in this checkout"
+              if not (site / rel).is_file():
+                  return None, f"decision record {rel} is not served on the built surface"
+              actor = entry.get("actor")
+              if not isinstance(actor, str) or not actor.strip():
+                  return None, f"decisions.{name}.actor is missing or empty"
+              if "agent" in actor.lower():
+                  return None, (f"decisions.{name}.actor {actor!r} names an agent; an agent-authored "
+                                "text is not a human decision")
+              date = entry.get("date")
+              if not isinstance(date, str) or not date_rx.match(date):
+                  return None, f"decisions.{name}.date {date!r} is not a YYYY-MM-DD string"
+              return entry, None
 
           if not re.fullmatch(r"[0-9a-f]{40}", revision or ""):
               refuse(f"resolved revision {revision!r} is not a 40-hex object id")
@@ -199,12 +247,35 @@ jobs:
               if not (unresolved.match(value or "") or value == "BLOCKED"):
                   refuse(f"gate {name} is {value!r}, so this is no longer a candidate surface; "
                          "publish an approved release through a separate normative path")
+          evidenced = {}
+          for name in ADMISSIBLE:
+              value = committed["gates"].get(name)
+              if unresolved.match(value or ""):
+                  continue
+              if value != "APPROVED":
+                  refuse(f"gate {name} is {value!r}, which is neither an unresolved state nor the "
+                         "admitted one this route can evidence")
+              entry, gap = decision_entry(name)
+              if gap:
+                  refuse(f"gate {name} is APPROVED without its decision record: {gap}")
+              evidenced[name] = {"record": entry["record"], "date": entry["date"],
+                                 "actor": entry["actor"]}
           this = record["this_record"]
-          if this["human_decision"] != "NONE_RECORDED":
-              refuse(f"the record states a human decision: {this['human_decision']!r}")
+          # Dated 2026-12-24, and the pair changed together because the owner decision changed what is
+          # true: a record still saying NONE_RECORDED would now hide a recorded decision, so the token is
+          # demanded from the committed evidence instead of being hard-wired to the old constant. Red
+          # cases both ways: an evidenced APPROVED gate whose surface still says NONE_RECORDED, and a
+          # RECORDED token with no decision entry behind it.
+          wanted = HUMAN_DECISION if evidenced else "NONE_RECORDED"
+          if this["human_decision"] != wanted:
+              refuse(f"the record states {this['human_decision']!r}, not the {wanted!r} the gate record "
+                     "supports")
+          if this.get("normative_admission_decision") != evidenced.get("normative_admission",
+                                                                       "NOT_RECORDED"):
+              refuse("the record does not copy the committed decisions entry verbatim")
           if this["verification_verdict"] != "NOT_EVALUATED_BY_THIS_RECORD":
               refuse(f"the record evaluates the hosted verdict: {this['verification_verdict']!r}")
-          for omitted in ("normative admission", "production qualification", "release authorization"):
+          for omitted in ("production qualification", "release authorization"):
               if omitted not in this["records_no"]:
                   refuse(f"the record no longer disclaims {omitted!r}")
 
@@ -213,7 +284,10 @@ jobs:
               refuse("the built surface has no landing page to carry the candidate state")
           index = (site / "index.html").read_text(encoding="utf-8")
           for name, value in sorted(committed["gates"].items()):
-              if unresolved.match(value) or value == "BLOCKED":
+              # Dated 2026-12-24: the admitted value is rendered on the same terms as an unresolved one.
+              # A page that dropped or softened the row now fails here, which is the check that carries
+              # the weight once APPROVED joins `derived` and the word scan below stops seeing it.
+              if unresolved.match(value) or value in ("BLOCKED", "APPROVED"):
                   if f"<td><code>{name}</code></td><td>{value}</td>" not in index:
                       refuse(f"gate {name}={value} is not rendered on the landing page")
           # Visibility is per page, not per surface: a reader who lands on one audience page must
@@ -231,6 +305,10 @@ jobs:
                   refuse(f"{rel} never says it is a candidate")
               for word in affirmative:
                   if word in derived:
+                      # Stated consequence of the 2026-12-24 admission: APPROVED is now a value this
+                      # repository publishes, so it joins `derived` and this scan stops refusing it. The
+                      # verbatim-row check above is what keeps the rendering honest; every word the
+                      # committed record does not carry is still refused on every page.
                       continue
                   if f">{word}<" in raw or f'"{word}"' in raw:
                       refuse(f"{rel} presents {word} as a decision value")

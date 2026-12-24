@@ -9,11 +9,16 @@ directory is enumerated through the repository's tracked-file census
 (``oaif.baseline.tracked_paths``), so host-created bytes such as a compiled cache are
 not repository content and never reach the surface. Every
 governance value is a verbatim copy of a committed gate string, so a recorded
-``NOT_APPROVED``, ``NOT_GRANTED``, ``NOT_RUN``, ``NOT_RECORDED``,
-``NOT_AUTHORIZED`` or ``BLOCKED`` reaches the published site unchanged.
+``NOT_GRANTED``, ``NOT_RUN``, ``NOT_RECORDED``, ``NOT_APPROVED``, ``NOT_AUTHORIZED`` or ``BLOCKED``
+reaches the published site unchanged, and so does an admitted one. Dated 2026-12-24: the committed
+gate record carries ``normative_admission: APPROVED`` together with a ``decisions`` entry naming an
+in-tree record path, an actor token and a date, and those three fields reach this record verbatim by
+the same rule -- nothing here decides them, and the record still disclaims every outcome the gate
+record leaves open.
 
-This module grants nothing and proves nothing about approval. It records no
-reviewer, approver or decision date, and it does not read the verification
+This module grants nothing and proves nothing about approval. It records no reviewer, approver or
+signature, it copies a decision only from the committed gate record that holds it, and it does not read
+the verification
 verdict; a green CI run means the consolidated tests passed on one revision, which
 admits nothing normative. Those limits are stated inside the emitted record.
 
@@ -28,7 +33,9 @@ declared identity scheme:
 * the governance records the published claim rests on are served beside it: the
   candidate gate record named by ``statements`` and the freeze manifest for the
   candidate version. A reader can therefore compare the published gate values with
-  the file the record says they were copied verbatim from;
+  the file the record says they were copied verbatim from. Where the gate record
+  evidences a decision, the decision record its ``decisions`` entry names is listed
+  in ``this_record.derived_from``, which the published surface has to serve;
 * every repository file that an already-published document cites is published too,
   so the candidate specification is not served with dead references. Citations are
   read in both forms the documents use: a relative Markdown link, resolved against
@@ -51,7 +58,9 @@ declared identity scheme:
   ``generated`` instead of a repository ``source``.
 
 For a given commit and interpreter the output is deterministic and byte-identical
-across runs: no timestamp, host or path value is included. The one value not read
+across runs: no timestamp, host or path value is included. A decision date the record
+copies is a committed field of the gate record, read the same way as a gate value, not
+a clock reading taken at build time. The one value not read
 from a committed file is the interpreter version named by the publishing workflow,
 recorded so the publisher of the surface is identifiable.
 
@@ -186,11 +195,45 @@ def identity_refusal(doc_rel: str, rel: str) -> str | None:
         return "TARGET_NOT_A_PLAIN_FILE"
     return None
 
+# What the published record refuses to assert. Dated 2026-12-24: "normative admission" left this tuple,
+# because the owner decision of that date is recorded in the gate record this surface copies, and a
+# disclaimer of it would be the false statement. Every entry that remains is still undecided in
+# governance/release-gates.json -- production_qualification and release_authorization are NOT_RUN and
+# NOT_GRANTED, independent review is NOT_RUN -- and the record must keep disclaiming them. This says
+# nothing about who decided, and it is not a reviewer, approver or signature.
 NOT_ASSERTED = (
     "approval", "acceptance", "certification", "conformance", "independent review",
-    "normative admission", "production qualification", "release authorization",
+    "production qualification", "release authorization",
     "signing or provenance",
 )
+# The two lawful values of this_record.human_decision, chosen by what the committed gate record holds.
+# The recorded token names the decision, not a person: no name, reviewer, approver or signature exists.
+HUMAN_DECISION_NONE = "NONE_RECORDED"
+HUMAN_DECISION_ADMISSION = "NORMATIVE_ADMISSION_RECORDED"
+DECISION_FIELDS = ("record", "date", "actor")
+ADMITTED = "APPROVED"
+
+
+def admission_decision(document: dict[str, Any]) -> dict[str, str] | str:
+    """The gate record's decision entry for the admitted gate, copied verbatim, or NOT_RECORDED.
+
+    The pair is read together and never assembled from one half: an ``APPROVED`` value with no
+    ``decisions`` object, or a decisions object beside an unresolved gate, publishes no decision field and
+    leaves ``human_decision`` at its not-recorded token. That is the state the publication boundary in the
+    Pages publish workflow refuses to serve, so the generator cannot present an unsupported admission as a
+    recorded one; it copies, it does not decide.
+    """
+    gates = document["gates"]
+    decisions = document.get("decisions")
+    entry = decisions.get("normative_admission") if isinstance(decisions, dict) else None
+    if gates.get("normative_admission") != ADMITTED or not isinstance(entry, dict):
+        return "NOT_RECORDED"
+    return {key: entry[key] for key in DECISION_FIELDS if key in entry}
+
+
+def human_decision(document: dict[str, Any], decision: Any) -> str:
+    """The decision token the committed gate record supports for the surface it publishes."""
+    return HUMAN_DECISION_ADMISSION if isinstance(decision, dict) else HUMAN_DECISION_NONE
 
 
 def require_commit(commit: str) -> str:
@@ -443,6 +486,8 @@ def build(commit: str) -> tuple[dict[str, Any], list[tuple[str, bytes]]]:
     """Return (status record, [(published path, exact bytes)]) for one revision."""
     require_commit(commit)
     gates = gate_record()
+    decision = admission_decision(gates)
+    decision_record = decision["record"] if isinstance(decision, dict) else None
     provenance = provenance_files(gates["candidate_version"])
     files, blobs, identities, citations = surface(gates["candidate_version"])
     record = {
@@ -467,9 +512,11 @@ def build(commit: str) -> tuple[dict[str, Any], list[tuple[str, bytes]]]:
         "this_record": {
             "derived_from": ["oaif/__init__.py", GATES_FILE,
                              provenance[1], "oaif/catalog.py",
-                             "bindings/catalog.json", "schemas/", "specification/"],
+                             "bindings/catalog.json", "schemas/", "specification/"]
+                            + ([decision_record] if decision_record else []),
             "generated_by": "oaif/status.py from committed repository state at build time",
-            "human_decision": "NONE_RECORDED",
+            "human_decision": human_decision(gates, decision),
+            "normative_admission_decision": decision,
             "records_no": list(NOT_ASSERTED),
             "revision_source": "commit supplied by the publishing workflow",
             "toolchain": toolchain_identity(),
@@ -480,11 +527,14 @@ def build(commit: str) -> tuple[dict[str, Any], list[tuple[str, bytes]]]:
             f"verbatim from {GATES_FILE} at commit {commit} and are not restated, softened or "
             "reinterpreted here.",
             "A passing consolidated verification verdict records only that the repository tests "
-            "ran green on one revision. It is not independent review, normative admission, "
-            "production qualification or release authorization.",
+            "ran green on one revision. It is not independent review, production qualification or "
+            "release authorization, and it is not what admitted the normative specification set: the "
+            f"decisions entry of {GATES_FILE} is.",
             "Dependency and SDK versions named by this repository are exact-pinned test inputs, "
             "not a supply-chain qualification of any package.",
-            "No artifact published here is signed, and nothing published here is an approval.",
+            "No artifact published here is signed, and nothing published here confers an approval: "
+            "a settled gate value in this record is the owner's decision copied verbatim from the "
+            "gate record, not this surface's act.",
         ],
     }
     # The landing page is generated rather than committed, so it carries no repository source.

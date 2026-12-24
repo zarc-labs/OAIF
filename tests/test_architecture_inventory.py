@@ -82,14 +82,19 @@ LOAD_BEARING = {
     "tools/native.py:323": "def _matter_import",
     "schemas/interface.schema.json:757": "monotonic",
     ".github/workflows/verify.yml:32": "timeout-minutes",
-    ".github/workflows/publish.yml:62": "timeout-minutes",
-    ".github/workflows/publish.yml:267": "timeout-minutes",
-    "oaif/status_render.py:35": "ROLE_VIEWS",
-    "oaif/status_render.py:38": "VIEW_NAV",
+    # Re-aimed 2026-12-24, not relaxed: the tokens are the ones architecture.md's sentences name, and
+    # only the line numbers moved, because the normative-admission boundary added lines above each job's
+    # timeout. architecture.md's citations moved with them, so the pin still refuses a shifted line.
+    ".github/workflows/publish.yml:70": "timeout-minutes",
+    ".github/workflows/publish.yml:345": "timeout-minutes",
+    # The three status_render anchors moved by one line on 2026-12-24 for the same reason: the layer
+    # docstring above them grew. Each token is unchanged.
+    "oaif/status_render.py:36": "ROLE_VIEWS",
+    "oaif/status_render.py:39": "VIEW_NAV",
     # architecture.md's "a new audience is a new path" correspondence cites the comment that
     # states the rule, not the manifest constant itself. Bounds-checked only, like the entry
     # above, so the line that carries the rule is pinned here too.
-    "oaif/status_render.py:33": "new audience is a new path",
+    "oaif/status_render.py:34": "new audience is a new path",
 }
 
 

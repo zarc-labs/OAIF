@@ -165,8 +165,25 @@ def directory_members(rel: str) -> tuple[list[str], list[dict[str, str]]]:
 
 
 def provenance_files(candidate_version: str) -> tuple[str, ...]:
-    """Repository files a reader needs in order to check the published claims verbatim."""
-    return (GATES_FILE, f"{GOVERNANCE_DIR}/{BASELINE_NAME.format(version=candidate_version)}")
+    """Repository files a reader needs in order to check the published claims verbatim.
+
+    The pair is the gate record and this candidate's freeze manifest: the record states its gate
+    values are copied from the first and the candidate state is set by the second. A third kind joins
+    when the gate record carries a ``decisions`` entry, as it has since 2026-12-24: the decision
+    record that entry names. A surface that publishes a settled gate value must publish the document
+    that settles it, or the reader can check the copy but not the claim. The path is taken verbatim
+    from the committed entry and only served when the repository has it as a plain file, so a
+    malformed or absent record is a record the surface cannot cite rather than a file it invents.
+    """
+    files = [GATES_FILE, f"{GOVERNANCE_DIR}/{BASELINE_NAME.format(version=candidate_version)}"]
+    decisions = gate_record().get("decisions")
+    if isinstance(decisions, dict):
+        for name in sorted(decisions):
+            entry = decisions[name]
+            rel = entry.get("record") if isinstance(entry, dict) else None
+            if isinstance(rel, str) and rel and citation_state(rel) == "file" and rel not in files:
+                files.append(rel)
+    return tuple(files)
 
 
 def gate_record() -> dict[str, Any]:
