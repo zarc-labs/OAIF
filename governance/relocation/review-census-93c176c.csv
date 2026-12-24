@@ -268,7 +268,7 @@ governance/capability-matrix.json,a2e48d4f0da75f273dc9e1182d72f8148fb5b105,29310
 governance/change-control.md,05034a71df2bfdc14aacfe683d50ce32ef0fa208,26540,352,text,UTF-8 line scan,0,0
 governance/compatibility.json,2524b9fc348873586bc60e00c7440cbd54e38cf7,32201,520,text,UTF-8 line scan; JSON parse,0,0
 governance/completion-dashboard.md,f4a7fb544f7497eec432479b09fa2dc086af82fb,4749,115,text,UTF-8 line scan,0,0
-governance/completion-register.json,53732fcc1878d5e0441e0cffbca30eba1621e2a9,809989,1,text,UTF-8 line scan; JSON parse,0,0
+governance/completion-register.json,1857fd8d04a0c94b55c8dd0bb98140de4c938f42,810286,1,text,UTF-8 line scan; JSON parse,0,0
 governance/contract-only-scope.md,2833433694c02a791a38b606f355b1c1821a41bf,7222,51,text,UTF-8 line scan,0,0
 governance/decision-model.md,bae6c4311efc869b2808065850d1d0d1ee10ccc5,14602,192,text,UTF-8 line scan,0,0
 governance/design-freeze.md,c6b2de2a1859d19a761c79527f973096352e55fe,11205,103,text,UTF-8 line scan,0,0
@@ -312,7 +312,7 @@ governance/relocation/relocation-register.csv,eb800c120e81c6d4410f0548cf5e157a44
 governance/relocation/wp-accounting-4.0.0.md,b3372badff346cc0b8a7fa7b6ae0bbde5adb21c0,36970,208,text,UTF-8 line scan,0,0
 governance/terminology.md,cbb2bedc407456ac1eef2eba1196d0fde7c84b42,16446,199,text,UTF-8 line scan,0,0
 governance/tool-qualification.md,7c320d1ec759cd166c632be27ffe95384c86bf11,12989,168,text,UTF-8 line scan,0,0
-governance/verification.md,ce7b1dd581e6322d71ba4673beaeb08715cd0838,256340,1114,text,UTF-8 line scan,0,0
+governance/verification.md,2e264c690c1570d63255ddb696f00b5f2ab066b1,256979,1120,text,UTF-8 line scan,0,0
 grammar/DECISION.md,a7766bbc964160b69450f95887985e70322a8512,35511,363,text,UTF-8 line scan,0,0
 grammar/capability-matrix.md,f4ebf0aa09e7b1380896da03e1c2110da0e25fb4,56718,363,text,UTF-8 line scan,0,0
 grammar/contract-manifest.schema.json,51e7f82d3d4ff95ede3f2011d38c1a6d8e2d1e6a,25328,601,text,UTF-8 line scan; JSON parse,0,0
@@ -461,7 +461,7 @@ specification/future-interoperability.md,da31fb18fa5ae463a2df5151ed1638b18d6081c
 specification/interoperability.md,bbb112b52608c31c7bc96a7e4812290c95007022,32535,353,text,UTF-8 line scan,0,0
 specification/profiles.md,ed73fe8fe0f6f78f52aa7a4c8ff13d3b44949be7,12827,62,text,UTF-8 line scan,0,0
 specification/references.md,f1e112ebe31f5994f95e3bb825dc000f3d871f2d,11123,80,text,UTF-8 line scan,0,0
-specification/requirements.md,20e6ba17ef28b2cf159e26a0373dddb1d26bcf1a,108534,116,text,UTF-8 line scan,0,0
+specification/requirements.md,98ff6171ff7792a32cc04f869aac1ba88bb87027,109095,116,text,UTF-8 line scan,0,0
 specification/review-values.md,3db829078e1aa0d05a2c298603b33901493abe53,8471,40,text,UTF-8 line scan,0,0
 specification/semantics.md,4099e42d0af3710299bda61635071abf2640b643,14099,214,text,UTF-8 line scan,0,0
 tck/README.md,84a4badd92be1d8f239f27c78d757162930a4738,3967,57,text,UTF-8 line scan,0,0
@@ -617,7 +617,7 @@ tests/test_schema_resolution.py,e23b375ca0fb7913fe23050693a10344482074f5,32830,5
 tests/test_sdk.py,1f4dd3b4aa602649e71642db0ed26f04438ee94b,30930,536,text,UTF-8 line scan; Python AST,0,0
 tests/test_semantics.py,ba4465cf8064c3b7eb49df2b59cc93349629c2a6,29145,517,text,UTF-8 line scan; Python AST,0,0
 tests/test_spec_claims.py,c70f19e0aa141a4e35901b46c59c959caabdc326,59433,975,text,UTF-8 line scan; Python AST,0,0
-tests/test_status.py,88ccb557d84f711b670558d4c4744211180baad7,88358,1371,text,UTF-8 line scan; Python AST,0,0
+tests/test_status.py,2cd152aea7e1c6a3208accd748cb96214706a59f,88510,1373,text,UTF-8 line scan; Python AST,0,0
 tests/test_tck.py,55c5fd17eddb343aa47f91fc848a30bbd2b3ea44,81645,1365,text,UTF-8 line scan; Python AST,0,0
 tests/test_temp_hygiene.py,b46b12f1141934e4941917839b738b13dffe5db9,7364,134,text,UTF-8 line scan; Python AST,0,0
 tests/test_traceability.py,2eb4cf12528e67bc72671224bb83c840df7347a9,15647,302,text,UTF-8 line scan; Python AST,0,0
