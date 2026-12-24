@@ -464,6 +464,48 @@ gh api --allow-escape-sequences -H "Accept: application/vnd.github.raw" repos/za
 git rev-list --count 6fe1a3f125e2f5660cda755f07a350963e9c1842..HEAD                                     # 5 at the manifest commit, and whatever the tip has accumulated since
 ```
 
+### Measured a tenth time, 2026-12-24, at the tip the citation fold itself published
+
+The ninth block cited `6fe1a3f12` because that was the newest settled green consolidated verdict when it was
+written. That citation has now travelled once, and this time it moved because the runs it would otherwise have
+been asked to name came back green rather than red: the citation fold's own publication 03167fa94 dispatched
+51602253978 on `main` and 51602263351 on `pre-main`, and both settled `success` with 24 of 24 steps. Every
+figure below is read from a hosted job log at that job's own id -- `159493633677` and `159493665192` for the
+two verdict legs, `159493633265` for the published-surface derive -- so the surface row states a hosted census
+rather than a worktree reading.
+
+| Quantity | the ninth block, at `6fe1a3f12` | this block, at `03167fa94` | how read |
+|---|---|---|---|
+| consolidated verdict | 51597221355 and 51597229297 both `success`, 24 of 24 steps each | **51602253978 and 51602263351 both `success`, 24 of 24 steps each**, `Ran 1061 tests in 194.479s` and `Ran 1061 tests in 175.379s`, each followed by `OK` | each job's own downloaded log, 2,729,972 B and 2,729,796 B |
+| test methods | 1061 defined, 1061 executed, symmetric difference empty | **the same 1061** -- this fold adds no test module, so the population is unchanged and the agreement claim from the ninth block carries forward rather than being re-earned | the suite line against the census at the cited revision |
+| digest index | `e5210ffbeccaa539`, the first move in this band | **`e5210ffbeccaa539875ff592578a28b41280d4213c4fff748eb38a6facbc4a6f`, unmoved**, over the same 29 artifacts and 8,885 B -- a fold that edits governance prose and the census key touches no indexed binding, schema or specification file | the digest-index line each verdict job prints |
+| build legs | wheel 316,680 B identical across triggers, sdist differing | **wheel 316,680 B at `307dcadf7fc0defc6750ea48817ad4cb` on both epoch arms and `ff4f42058759b44cdd72a20e731ac14a` shifted, identical on both triggers again**, sdist 821,316 / 821,344 B beside 821,289 / 821,275 B | the reproducibility step's own lines |
+| freeze-manifest citation | moved to 51597221355 at `6fe1a3f125e2f5660cda755f07a350963e9c1842`, the fifteenth move | **moved to 51602253978 at `03167fa945e227411d4afa687521196cede7f597`, the sixteenth move**, with `verdict_at_source_revision` still false beside `verdict_revision_relation` STRICT_ANCESTOR_OF_FROZEN_REVISION | `git show <tip>:governance/baseline-4.0.0.json` |
+| published surface | 339 files over 7,575,512 B | **340 files built, 340 verified against the record, two builds agreeing, served census 339 files over 7,599,053 B** -- 23,541 B more, which is the size of the prose this fold wrote | the derive leg's own output lines in job `159493633265` |
+| what Pages holds | replaced from `6fe1a3f12` by 51597221310 | **replaced from `03167fa94` by 51602253924, both jobs `success`, artifact `17774099510` at 211,178 B for the evidence archive and the declaration scan still reporting candidate state FROZEN_REVIEW_CANDIDATE across 8 published files with no affirmative decision found** | the Pages run's jobs and its declaration step |
+
+**No row of the matrix changes status in either fold this block covers.** At `03167fa94` the fold added ledger
+rows and moved provenance cells. The fold carrying this block records the owner's normative admission, and the
+one matrix row that touches it, A15, keeps its `PARTIAL` status: its residual-action cell now names normative
+admission as discharged and reviewer identity, rights clearance, release authorization and any tag as still
+outstanding. The green is a pipeline verdict over this repository's own records;
+every unmet limb of A01-A15 remains an act this directive reserves to a human role or to an external artifact,
+`v4.0.0` stays untagged, `release_authorization` stays NOT_GRANTED under owner decision G-4, and no reviewer,
+review date, approver or relocation-review disposition is recorded anywhere in this fold. What the sixteenth
+move buys is only that the record names the newest settled green verdict in its own lineage -- and the tail
+does not shorten. The distance from the cited revision to the manifest that names it is the ordering this file
+states, and this fold carries more content legs than the two governance restatements the fifteenth move named:
+the admission record and its gate value, the surface that publishes it, the citation move itself, and the
+register, census and manifest legs that follow them, so the count below is larger than five at any tip that
+carries this block and is read by its own line rather than asserted here.
+
+```sh
+gh api --allow-escape-sequences -H "Accept: application/vnd.github.raw" repos/zarc-labs/OAIF/actions/jobs/159493633677/logs | grep -c 'Ran 1061 tests in 194.479s'   # 1, the cited suite line
+gh api --allow-escape-sequences -H "Accept: application/vnd.github.raw" repos/zarc-labs/OAIF/actions/jobs/159493633677/logs | grep -c 'Ran 1061 tests in 999.999s'   # 0, the same-block negative control
+gh api --allow-escape-sequences -H "Accept: application/vnd.github.raw" repos/zarc-labs/OAIF/actions/jobs/159493633265/logs | grep -c 'files 339 bytes 7599053'      # 1, the hosted surface census
+git rev-list --count 03167fa945e227411d4afa687521196cede7f597..HEAD                                     # read, not asserted: the legs enumerated above
+```
+
 ## Why A14 cannot be closed by sequencing
 
 An earlier draft of this register claimed the `--revision` flag on `oaif baseline-build` would let a wave push

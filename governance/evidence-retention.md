@@ -64,9 +64,9 @@ verdict are the ones committed. The freeze record `governance/baseline-4.0.0.jso
 
 | Freeze field | Value |
 | --- | --- |
-| `last_settled_verdict_run` | 51597221355 |
+| `last_settled_verdict_run` | 51602253978 |
 | `last_settled_verdict_tests` | 1061 |
-| `last_settled_verdict_revision` | 6fe1a3f125e2f5660cda755f07a350963e9c1842 |
+| `last_settled_verdict_revision` | 03167fa945e227411d4afa687521196cede7f597 |
 
 plus its `counts` block, and one row per tracked artifact of the frozen revision giving path, byte
 size and SHA-256 -- rows that include `.github/workflows/verify.yml` itself and this record, so the
@@ -469,6 +469,36 @@ gh api --allow-escape-sequences -H "Accept: application/vnd.github.raw" repos/za
 gh api --allow-escape-sequences -H "Accept: application/vnd.github.raw" repos/zarc-labs/OAIF/actions/jobs/159476837559/logs | grep -c 'Ran 1061 tests in 999.999s'   # 0, the same-block negative control
 gh api --allow-escape-sequences -H "Accept: application/vnd.github.raw" repos/zarc-labs/OAIF/actions/jobs/159476862415/logs | grep -c 'Ran 1061 tests in 189.311s'   # 1, the sibling trigger
 git rev-list --count 6fe1a3f125e2f5660cda755f07a350963e9c1842..HEAD   # 5 at the manifest commit: two governance restatements, content, re-key, manifest -- register-verify exited 0, so this fold writes no register commit
+```
+
+Moved a sixteenth time on 2026-12-24 by the re-pin over the citation fold's own published tip. Until that
+re-pin the three cells above read `last_settled_verdict_run` 51597221355, `last_settled_verdict_tests` 1061
+and the revision `6fe1a3f125e2f5660cda755f07a350963e9c1842`, which is what the fifteenth move put there. The
+citation now names run 51602253978 at `03167fa945e227411d4afa687521196cede7f597`, dispatched by the push that
+landed that revision on `main`, whose one job `159493633677` reports `Ran 1061 tests in 194.479s` then `OK`
+over the 2,729,972-byte log with all 24 steps `success`, and whose `pre-main` sibling at the same revision is
+51602263351 (job `159493665192`, `Ran 1061 tests in 175.379s`, also 24 of 24). Two things distinguish this move
+from the ones above it. The digest index did not travel: `e5210ffbeccaa539` still covers 29 artifacts over
+8,885 B, because a fold that moves governance prose and the census key edits no binding, schema or
+specification file -- so the index is again a statement about the frozen contract surface rather than about
+this band's prose. And the suite population is unchanged at 1061, so the claim that the count of methods the
+cited tree defines equals the count the cited log executed is carried forward from the fifteenth move rather
+than re-earned here; it is stated that way deliberately, because a carried claim and a re-measured claim are
+not the same kind of record. `verdict_at_source_revision` stays `false` and `verdict_revision_relation` stays
+`STRICT_ANCESTOR_OF_FROZEN_REVISION` for the arithmetic this file states: the manifest is written last, after
+the content legs it certifies, so no commit cites its own writing. Two things this paragraph does not claim. It
+does not predict which legs the fold will carry: the register, census and manifest legs each commit only where
+their own verification refuses the tree, and `git rev-list --count` on the tip this lands on is the reading.
+And the unmoved index above belongs to the fold at `03167fa94`, which edited governance prose and the census key
+alone; the fold carrying this paragraph edits `specification/core.md`, an indexed path, so its own index move is
+expected and is a statement about the next row, not about this one. Nothing about the older cited runs is
+re-measured here, and each older value above is kept as a dated paragraph rather than rewritten.
+
+```sh
+gh api --allow-escape-sequences -H "Accept: application/vnd.github.raw" repos/zarc-labs/OAIF/actions/jobs/159493633677/logs | grep -c 'Ran 1061 tests in 194.479s'   # 1, this citation
+gh api --allow-escape-sequences -H "Accept: application/vnd.github.raw" repos/zarc-labs/OAIF/actions/jobs/159493633677/logs | grep -c 'Ran 1061 tests in 999.999s'   # 0, the same-block negative control
+gh api --allow-escape-sequences -H "Accept: application/vnd.github.raw" repos/zarc-labs/OAIF/actions/jobs/159493665192/logs | grep -c 'Ran 1061 tests in 175.379s'   # 1, the sibling trigger
+git rev-list --count 03167fa945e227411d4afa687521196cede7f597..HEAD   # the legs this record enumerates; read at the tip, not asserted here
 ```
 
 ## Prior release freeze manifests, and where their bytes are
