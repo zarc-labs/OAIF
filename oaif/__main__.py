@@ -3,6 +3,7 @@ import argparse
 from typing import Any
 import json
 import sys
+from types import ModuleType
 from .contract import InvalidContract, canonical, compare, digest, inspect, load, validate, validate_binding
 from .value import validate_value
 from .architecture import coverage as architecture_coverage
@@ -20,7 +21,7 @@ from . import __version__
 # source-tree command; it refuses with the reason instead of silently dropping the verb.
 
 
-def _native_lane():
+def _native_lane() -> ModuleType:
     """The quarantined native lane, or a refusal naming where it went."""
     try:
         from tools import native as lane
