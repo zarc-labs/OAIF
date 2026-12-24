@@ -1156,7 +1156,7 @@ What remains open, and the external artifact each leg needs:
   is exactly why the register asks for an external one.
 - The acceptance clause "each admitted model has external tool and fixture evidence; otherwise remains
   restricted" is therefore unmet for all eight, and they stay restricted. `release_eligibility` stays
-  `BLOCKED` in the freeze verifier's own outcome (`oaif/baseline.py:218`), the release gates
+  `BLOCKED` in the freeze verifier's own outcome (`oaif/baseline.py:316`), the release gates
   `external_binding_qualification` and `release_authorization` in `governance/release-gates.json` stay
   `NOT_RUN` and `NOT_GRANTED`, and nothing in this section is an approval, an admission, a
   qualification, an independent review or a release decision.
