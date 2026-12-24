@@ -20,7 +20,14 @@ Three measured disconnects make this a gap rather than a relabelling exercise:
    case *cannot*: `oaif/tck.py:97` fixes the case record to a closed 13-field set with no field for an
    identifier, and `oaif/tck.py` refuses an unknown field.
 2. `grep -rn "OAIF-CAN" specification/requirements.md | wc -l` → **0**. No statement cites a vector; no
-   case file under tck/cases/ names a vector either.
+   case file under tck/cases/ names a vector either. Measured again 2026-12-25: that direction is
+   unchanged, and the other one is now written down -- `conformance/vector-statement-map.json` names, for
+   each of the 35 vectors, the statements whose rules that vector's own `normalization_rules` field
+   declares. It reaches 3 of the 106 statements (`OAIF2-003`, `OAIF2-050`, `OAIF2-068`) and leaves 103
+   naming no vector, which is the coverage figure `conformance/README.md` now states instead of a
+   sentence. The relation is derived from vector text against statement text by
+   `tests/test_conformance_vectors.py`; it is a declared trace, not an executed verdict, and it admits
+   nothing.
 3. The 14 §12 area labels are **SECONDARY_ONLY**: searching the 14 labels as written across
    specification/, governance/, conformance/, research/ and tck/ yields hits for only 2 of them
    (`value representation`, `version compatibility`). Reproduce with

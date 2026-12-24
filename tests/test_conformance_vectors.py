@@ -483,5 +483,101 @@ print(checked)
         self.assertEqual(result.stdout.strip(), str(_read(MANIFEST)["counts"]["total"]))
 
 
+class VectorStatementMap(unittest.TestCase):
+    """Each canonicalisation vector names the normative statements it exercises.
+
+    The corpus shipped 35 vectors and the specification shipped 106 statements that never mentioned
+    them: ``grep -rn OAIF-CAN specification/requirements.md`` measured 0, and
+    ``conformance/statement-index.json`` published ``rows_citing_a_vector: 0``, so an external lab
+    could not select vectors for the statements it must evidence. ``conformance/vector-statement-map.json``
+    states the relation from the rule set each vector file already carries. These legs recompute it from
+    the vector bytes, refuse a citation to a statement the specification does not define, and refuse a
+    README figure the map does not derive. Naming a statement is coverage of the text, not evidence that
+    an implementation was tested against it.
+    """
+
+    MAP = CORPUS / "vector-statement-map.json"
+    MAP_FORMAT = "oaif.conformance.vector-statement-map/1"
+    STATEMENT_ROW = re.compile(r"^\|\s*(OAIF2-\d{3})\s*\|", re.M)
+
+    def statement_rows(self):
+        text = (ROOT / "specification" / "requirements.md").read_text(encoding="utf-8")
+        return {m.group(1): line for line in text.splitlines()
+                for m in [self.STATEMENT_ROW.match(line)] if m}
+
+    def derived_map(self, recorded):
+        """Recompute every entry from the manifest, the vector files and the rule table."""
+        vectors = []
+        for entry in _read(MANIFEST)["vectors"]:
+            vector = _read(CORPUS / entry["path"])
+            statements = sorted({c["statement"] for rule in vector["normalization_rules"]
+                                 for c in recorded["rule_statements"][rule]})
+            vectors.append({"vector": vector["vector"], "outcome": vector["outcome"],
+                            "profile": vector["profile"],
+                            "normalization_rules": vector["normalization_rules"],
+                            "statements": statements})
+        return vectors
+
+    def test_map_covers_the_manifest_and_the_vectors_exactly(self):
+        recorded = _read(self.MAP)
+        self.assertEqual(recorded["format"], self.MAP_FORMAT)
+        self.assertEqual([v["vector"] for v in recorded["vectors"]],
+                         [e["vector"] for e in _read(MANIFEST)["vectors"]],
+                         "the map and the manifest list different vectors in different order")
+        self.assertEqual(recorded["vectors"], self.derived_map(recorded),
+                         "the committed map disagrees with the rule set its vectors state")
+        self.assertTrue(all(v["statements"] for v in recorded["vectors"]),
+                        "a vector names no statement, so the map does not close the trace it exists for")
+
+    def test_map_refuses_a_statement_the_specification_does_not_define(self):
+        rows = self.statement_rows()
+        cited = {c["statement"] for entry in _read(self.MAP)["rule_statements"].values() for c in entry}
+        cited |= {s for v in _read(self.MAP)["vectors"] for s in v["statements"]}
+        self.assertEqual(sorted(cited - set(rows)), [],
+                         "the map cites an OAIF2 identifier with no row behind it")
+        self.assertGreaterEqual(len(rows), 100, "the requirement census is not reading the register")
+
+    def test_every_rule_citation_quotes_text_the_statement_actually_carries(self):
+        rows = self.statement_rows()
+        for rule, entries in _read(self.MAP)["rule_statements"].items():
+            self.assertTrue(entries, f"rule {rule} is exercised by no statement")
+            for entry in entries:
+                self.assertIn(entry["basis"], rows[entry["statement"]],
+                              f"{entry['statement']} does not carry the basis the map quotes for {rule}, "
+                              "so the rule was pointed at a row rather than at the text that states it")
+
+    def test_readme_completeness_line_states_the_measured_coverage(self):
+        recorded = _read(self.MAP)
+        counts = recorded["counts"]
+        self.assertEqual(counts["vectors"], _read(MANIFEST)["counts"]["total"])
+        self.assertEqual(counts["statements_in_the_specification"], len(self.statement_rows()))
+        self.assertEqual(counts["statements_named_by_at_least_one_vector"],
+                         len({s for v in recorded["vectors"] for s in v["statements"]}))
+        self.assertEqual(counts["statements_with_no_vector"],
+                         counts["statements_in_the_specification"]
+                         - counts["statements_named_by_at_least_one_vector"])
+        prose = (CORPUS / "README.md").read_text(encoding="utf-8")
+        claim = (f"{counts['vectors']} vectors exercise the {counts['normalization_rules']} stated "
+                 f"rules, and {counts['statements_named_by_at_least_one_vector']} of the "
+                 f"{counts['statements_in_the_specification']} statements")
+        self.assertIn(claim, prose,
+                      "the corpus README still states its completeness as an unmeasured sentence; "
+                      f"the derived figures are {json.dumps(counts, sort_keys=True)}")
+
+    def test_the_map_legs_fire_on_a_planted_drift(self):
+        """Anti-vacuity: a repointed rule and a dropped vector both change what the legs compare."""
+        recorded = _read(self.MAP)
+        moved = json.loads(json.dumps(recorded))
+        moved["rule_statements"]["sha256-lowercase-hex"] = [
+            {"statement": "OAIF2-001", "basis": "One implementation-independent contract model"}]
+        self.assertNotEqual(self.derived_map(moved), recorded["vectors"],
+                            "deriving statements from the rule table reproduces the committed map even "
+                            "after the table is repointed at an unrelated statement")
+        dropped = [v for v in recorded["vectors"] if v["vector"] != "OAIF-CAN-001"]
+        self.assertNotEqual([v["vector"] for v in dropped],
+                            [e["vector"] for e in _read(MANIFEST)["vectors"]],
+                            "the coverage census cannot notice a vector the map stopped naming")
+
+
 if __name__ == "__main__":
     unittest.main()
