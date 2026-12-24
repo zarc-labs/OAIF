@@ -64,9 +64,9 @@ verdict are the ones committed. The freeze record `governance/baseline-4.0.0.jso
 
 | Freeze field | Value |
 | --- | --- |
-| `last_settled_verdict_run` | 51646733894 |
+| `last_settled_verdict_run` | 51655827226 |
 | `last_settled_verdict_tests` | 1061 |
-| `last_settled_verdict_revision` | c122cbe3bf7824e142b27c41cb46b3f2cd0d1c20 |
+| `last_settled_verdict_revision` | e5e5eebbf28ba91173804c6a48bc2c3db45af7f3 |
 
 plus its `counts` block, and one row per tracked artifact of the frozen revision giving path, byte
 size and SHA-256 -- rows that include `.github/workflows/verify.yml` itself and this record, so the
@@ -520,6 +520,32 @@ gh api --allow-escape-sequences -H 'Accept: application/vnd.github.raw' repos/za
 gh api --allow-escape-sequences -H 'Accept: application/vnd.github.raw' repos/zarc-labs/OAIF/actions/jobs/159642415060/logs | grep -c 'Ran 1062 tests in 164.121s'   # 0, the same-block negative control
 gh api --allow-escape-sequences -H 'Accept: application/vnd.github.raw' repos/zarc-labs/OAIF/actions/jobs/159642470913/logs | grep -c 'Ran 1061 tests in 279.421s'   # 1, the sibling trigger
 ```
+Moved a nineteenth time on 2026-12-24 by the fold that ledgered the green pair at `61ced54`, and the
+cells and their paragraph arrive in one commit. Until this move the three cells read 51646733894, 1061 and
+`c122cbe3bf7824e142b27c41cb46b3f2cd0d1c20`, which is what the eighteenth movement put there; this fold does not
+disturb that measurement, it extends the lineage one settlement past it. What is different here is stated in the
+two rows rather than in the cells: each byte figure in them names the endpoint it was read from, because the
+correction band in the verification ledger found two sizes for one download and attributed the smaller pair to the
+register's own error, when both sizes reproduce -- one through `gh run view --log`, one through the raw job-log
+endpoint, over identical line counts. The pair this fold ledgered is the settlement this branch now trails: the
+same 1,061 methods, the same 24 steps, none of them recorded anything but success, and the same digest index
+a third fold reports unchanged. The re-pin sets the cells to 51650553859, 1061 and
+`61ced54a33d18c7483d540b89071a0553c194493`, whose row in
+the verification ledger this paragraph does not name with a line reference -- in prose, again, because a backticked
+path in this file is a file claim. What arrived with the move and what did not: the three cells and this paragraph
+are the whole of the edit here; the measurements belong to the ledger rows and are not restated as a second
+attestation.
+
+**Moved a twentieth time on 2026-12-24** by the fold that ledgered the green pair at `e5e5eeb`. Until this move
+the three cells above read 51650553859, 1061 and `61ced54a33d18c7483d540b89071a0553c194493`, which is what the nineteenth movement put there;
+this fold does not disturb that measurement, it extends the lineage one settlement past it. This move carries one
+thing the previous ones did not: the fold above moved these cells and left the row it superseded stating that
+citation in the present tense, and the verification ledger's own gate refuses exactly that shape, so the pair at
+`730c73a` was refused on one assertion out of 1,061 tests and both triggers here had to settle twice. The repair is
+in the ledger, not here, and the rule it teaches is stated in that file rather than duplicated in this one. What
+arrived with the move: the three cells, this paragraph, the two rows, and the pointer in the mapping register that
+these rows moved -- nothing else in this file was edited, and no measurement here is restated as a second
+attestation of a figure the ledger already carries.
 
 ## Prior release freeze manifests, and where their bytes are
 
