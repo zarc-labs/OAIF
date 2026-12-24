@@ -1329,11 +1329,11 @@ no executable file except the one docstring at `tests/test_cli_surface.py:1805` 
 `specification/engineering-guide.md` for a command line that now reads at line 62.
 **The fix landed as a code annotation, and the fold that followed it turned `main` red.** `fcfb390` added
 `from types import ModuleType` to `oaif/__main__.py` and annotated one accessor, which is what the typed-boundary
-job asks for: `verify-typing.yml` triggers on `pull_request` alone, so no push verdict could see the missing
-annotation and three settled pushes passed with the boundary untyped. The cost was one line of geometry, and this
+job asks for: `verify-typing.yml` triggers on `pull_request` alone, so a push verdict cannot see a missing
+annotation at all, and the green push at `3ee02e0` therefore says nothing about the typed boundary. The cost was one line of geometry, and this
 repository counts line geometry as evidence. Two gates refused it -- `test_cited_paths_and_lines_resolve` at
-`tests/test_architecture_inventory.py:521`, whose `LOAD_BEARING` map names the statement rather than a line
-number, and `test_declared_nested_import_sites_are_the_only_nested_edges` at
+`tests/test_architecture_inventory.py:521`, whose `LOAD_BEARING` map pairs a line citation with the token it must
+hold, and `test_declared_nested_import_sites_are_the_only_nested_edges` at
 `tests/test_architecture_inventory.py:400`, whose documented tuple still carried the old line -- and both reds are
 one shifted line, not two defects. A third casualty was invisible to every gate here: the same insertion moved the
 module-scope `contract` import from line 6 to line 7, and the citation that named `oaif/__main__.py:6` now names a
@@ -1363,11 +1363,11 @@ F-10 set the four-fifths rule, and owner decision F-11 on 2026-12-24 re-based th
 red push printed the same figures independently, `files 363 bytes 8285536`, so the ceiling is not being read from
 one place twice. One span in `docs/known-limitations.md:384` -- backticks around the four characters tools/ --
 publishes thirteen files and 313,956 bytes of the quarantined native lane as site content; this fold writes those characters in prose, which
-withdraws them. After this fold the surface reads **350 files and 7,985,063 bytes** -- 59 files and 403,545 bytes inside those
-same lines -- and the delta is exactly the thirteen withdrawals less 13,483 bytes of prose this fold adds to served
+withdraws them. After this fold the surface reads **350 files and 7,985,098 bytes** -- 59 files and 403,510 bytes inside those
+same lines -- and the delta is exactly the thirteen withdrawals less 13,518 bytes of prose this fold adds to served
 documents: no path
 entered that was not already served, withheld test sources stay at 8 where the pin asserts 8, not-published entries
-stay 0, and `oaif/status.py` is unchanged because F-10 set those lines precisely so that a wave de-spans instead of
+stay 0, and `oaif/status.py` is unchanged because the four-fifths rule exists so that a wave de-spans rather than
 widening a budget. The red tip's own surface is 7,129 bytes larger than the revision the freeze record cites, and
 the site carries it -- which is the limb of owner decision F-11 the surface record leaves unenforced: nothing tells
 a writer at authoring time that a backticked directory is a bulk publication instruction, and the consolidated run
@@ -1391,7 +1391,7 @@ reading **21, 12 and 0**: the blank population is back to the twelve this sectio
 thirteenth was that stale pointer, and the unresolved count is back to the twenty-one above, because this fold also
 rewrites the one bare-basename citation a landed row introduced -- line 622 of this file as `36dcbb2` held it, now
 written in prose rather than as a reference no tree resolves. Nothing here was predicted rather than measured. The
-ledger holds 182 rows, every run id distinct, and a census of this workflow at `85f69e3` returns 101 runs on
+ledger holds 182 rows, every run id distinct, and a census of this workflow read at `85f69e3` returns 101 runs on
 `main` and 130 on `pre-main`, so the ledger remains the settled verdicts the citation trails plus the two red
 settlements that explain this fold, and not a mirror of the hosted API. The citation itself does not move: the last
 green settlement in this lineage is 51633057762 at `3ee02e0`, and the two runs at the revision this fold lands on
