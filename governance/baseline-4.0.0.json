@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "638bf78897a00c263914187a0a73dae189a91681",
+  "source_revision": "8ab375e98ca091fb68653ac6ca6e7cf34f2660dd",
   "last_settled_verdict_run": 51633057762,
   "last_settled_verdict_tests": 1061,
   "last_settled_verdict_revision": "3ee02e0c9a59d6263fa4968e4ef73e0780cd96c1",
@@ -919,8 +919,8 @@
     },
     {
       "path": "docs/mapping-guide.md",
-      "sha256": "81ce484cc4b8597ed90bbc75f41fe92ea95b4fbe68f0ec23a1c69ce1f3398150",
-      "size": 13830
+      "sha256": "2197c35178ae1f0476f364317b9c71be846b6393f7037c90dcf73b63fc9a455b",
+      "size": 13954
     },
     {
       "path": "docs/non-goals.md",
@@ -1389,8 +1389,8 @@
     },
     {
       "path": "governance/evidence-retention.md",
-      "sha256": "a01536daed65bc1fdc6aeb8768bc810f9c9b3ecfa787d7b451b98c4979fd2cd2",
-      "size": 61242
+      "sha256": "2c0981f4e3b97babce1b7094e47fef36a3163fe4ff657594cf04365aeb3b2eb9",
+      "size": 61386
     },
     {
       "path": "governance/external-qualification-plan.md",
@@ -1414,7 +1414,7 @@
     },
     {
       "path": "governance/normative-status.json",
-      "sha256": "79986c1e74075faef2bfe966ab3d433795ca8ae9392b9fda5c2ec159a8f8047b",
+      "sha256": "ad934a9372869f3eaac049ada87afb15b119a026c9d59747ed381d41de7e531e",
       "size": 183192
     },
     {
@@ -1569,7 +1569,7 @@
     },
     {
       "path": "governance/relocation/relocation-plan.md",
-      "sha256": "fe6226c75260d758862367906e04328dc25ab39be3c4b92aa19bbed0f5f45f55",
+      "sha256": "a7c3181169ebe905073d7ae04aea98b7704b3e3c9c310adb81d494f4242a0f5c",
       "size": 26286
     },
     {
@@ -1578,8 +1578,8 @@
       "size": 134265
     },
     {
-      "path": "governance/relocation/review-census-6fa3d5c.csv",
-      "sha256": "cf6437fe3f02f1ce02d7fb969a9cf021e1b288d3f79998b87fdecd0f88eda24f",
+      "path": "governance/relocation/review-census-834543d.csv",
+      "sha256": "9b6b4af1ab3e54447b8adb6fbd434483018feda8bfe1bc8f6719c445d2daedea",
       "size": 78690
     },
     {
@@ -1599,8 +1599,8 @@
     },
     {
       "path": "governance/verification.md",
-      "sha256": "6e55cd1e5d9098da88334b780f48519f644ab090c3b01cc51c342492bff801da",
-      "size": 330385
+      "sha256": "e92829bff51f0fa2e46221a09e2e41ca38acd9c635e66117c608eb3adfc155e0",
+      "size": 337714
     },
     {
       "path": "grammar/DECISION.md",
