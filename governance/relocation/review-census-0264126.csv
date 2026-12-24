@@ -1,6 +1,6 @@
 path,git_blob_sha1,bytes,lines,format,method,trailing_whitespace_lines,marker_candidates
 .coveragerc,7806a526a5732d0a200588684d8d5a20dab32f34,8840,118,text,UTF-8 line scan,0,0
-.editorconfig,855eea421b8c4ba0ef62234e25360f6feb251996,15693,323,text,UTF-8 line scan,0,0
+.editorconfig,37ba95628e48d8a2e603657cc00d71d102f109f8,15870,323,text,UTF-8 line scan,0,0
 .gitattributes,91aebb8ae3b8d827d553da22c2f2ce25efea249c,252,4,text,UTF-8 line scan,0,0
 .github/ISSUE_TEMPLATE/bug-report.yml,ebe4bfa0ecc7c99e092bea0711b605f2e2ad59e9,2803,73,text,UTF-8 line scan,0,0
 .github/ISSUE_TEMPLATE/conformance-claim.yml,b422ac417e8e94b5361d6887ed7cc142ffb8a9ad,2533,62,text,UTF-8 line scan,0,0
@@ -179,7 +179,7 @@ conformance/vectors/OAIF-REF-013.json,cd98b1ff0276a846240ea97abe61dde12b828819,1
 docs/examples-guide.md,b573a77710b0dfe5fd89e9624aa4395e56e065d1,10167,145,text,UTF-8 line scan,0,0
 docs/glossary.md,5029d470acb9a039dd5dd85f4a1730a60a607f01,22767,327,text,UTF-8 line scan,0,0
 docs/known-limitations.md,0907568dfe76275677efad72c38c34370b11d4c7,31532,464,text,UTF-8 line scan,0,0
-docs/mapping-guide.md,ef73370f760004b8572e780de8a610be3e7376a6,13954,215,text,UTF-8 line scan,0,0
+docs/mapping-guide.md,7cf1c6e696834e5c074423f606d962522de6470d,14297,215,text,UTF-8 line scan,0,0
 docs/non-goals.md,4d382f53fca19bf4c254436e8bf15a9f5d8f400a,10178,123,text,UTF-8 line scan,0,0
 docs/release-notes.md,8dce6828e8aac643f6d372d321d5994338c3de82,11296,175,text,UTF-8 line scan,0,0
 docs/versioning.md,5ab091097d1686198aa677bc84879a9f0826c47a,8313,106,text,UTF-8 line scan,0,0
@@ -313,7 +313,7 @@ governance/relocation/relocation-register.csv,eb800c120e81c6d4410f0548cf5e157a44
 governance/relocation/wp-accounting-4.0.0.md,d024962d2949616016fef7f3e9bc5c05d963eddb,37395,208,text,UTF-8 line scan,0,0
 governance/terminology.md,088cbbd2e02ec8090f2b23cc5a248a7f6bc75bd6,16447,199,text,UTF-8 line scan,0,0
 governance/tool-qualification.md,c8d559037cbe31efc03d7154eccd9bbc75b003f6,12989,168,text,UTF-8 line scan,0,0
-governance/verification.md,e6672bfa4f64bf2cf814cdd8d3bc0f9a1027d8b4,337714,1433,text,UTF-8 line scan,0,0
+governance/verification.md,a42eb43bba7690c5e186fef8211715dd9bf2c158,341352,1445,text,UTF-8 line scan,0,0
 grammar/DECISION.md,36ffbe6ceaffc3894f2b436272a719b52d866086,35880,365,text,UTF-8 line scan,0,0
 grammar/capability-matrix.md,5d62406b70bc3d8575774cab3a6390758b207670,58367,364,text,UTF-8 line scan,0,0
 grammar/contract-manifest.schema.json,51e7f82d3d4ff95ede3f2011d38c1a6d8e2d1e6a,25328,601,text,UTF-8 line scan; JSON parse,0,0
