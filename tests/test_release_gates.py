@@ -132,6 +132,12 @@ MEASURED_PACKAGE_CENSUS = (
     "oaif/vocabulary.py", "oaif/wire.py",
 )
 MEASURED_LANE_CENSUS = (
+    # tools/campaign_gate.py joined this root on 2026-12-24 (finding O2-017): it reads the published
+    # coverage record and refuses a report whose campaign exited non-zero. Its module-scope imports are
+    # argparse, json, sys, pathlib and typing, so it adds no host need -- the census pin grows because
+    # the scan sees one more module, not because an exemption widened; the host-import census below is
+    # what carries the second claim, and it does not name the file.
+    "tools/campaign_gate.py",
     "tools/native.py", "tools/native_abi.py", "tools/native_accelerator.py", "tools/native_bus.py",
     "tools/native_ceremony.py", "tools/native_column.py", "tools/native_description.py",
     "tools/native_device.py", "tools/native_diagnostics.py", "tools/native_evidence.py",
