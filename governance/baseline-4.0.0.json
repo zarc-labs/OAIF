@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "9883bd38c30c741f0508c80cf56ac9f95c5a8cd8",
+  "source_revision": "984362cf76b587de4e05b950e60d463c6977a1ea",
   "last_settled_verdict_run": 51612308889,
   "last_settled_verdict_tests": 1061,
   "last_settled_verdict_revision": "7f727898c99018e766ce3d1450101391fc26b4f5",
@@ -724,8 +724,8 @@
     },
     {
       "path": "conformance/statement-map.md",
-      "sha256": "49905cc4969f736b9c74f918bb1d483a21e627ad0b72de54004b2a7a79589cfd",
-      "size": 25884
+      "sha256": "e53535bd49e0b8469a62bbc9d0081fce4a830549cb4e47c7471d6ee7ed9c97ac",
+      "size": 25882
     },
     {
       "path": "conformance/vectors/OAIF-CAN-001.json",
@@ -1389,7 +1389,7 @@
     },
     {
       "path": "governance/evidence-retention.md",
-      "sha256": "9f84f20377d6f11ca6347dd604e243b505e73f9e4f8481194f2593c07fbe36a3",
+      "sha256": "d06f2d6f7d172561089d2975059c32cea77abedf143aa6bdde0f6af601b1be79",
       "size": 58617
     },
     {
@@ -1414,7 +1414,7 @@
     },
     {
       "path": "governance/normative-status.json",
-      "sha256": "d2446880baf5c8abc011ad902b756c0c376d3a91c3c8c3691ccf048dc786bc33",
+      "sha256": "a228bd0fed7725150592eaa87efe15cc50ef9934331c584959cf26f112679621",
       "size": 183192
     },
     {
@@ -1578,8 +1578,8 @@
       "size": 134265
     },
     {
-      "path": "governance/relocation/review-census-dac6a51.csv",
-      "sha256": "96bf1f48ac373ae3602ce1b7d2c8764f788df26aae07bb0353b6e32710986b96",
+      "path": "governance/relocation/review-census-5b11283.csv",
+      "sha256": "27945d693248c6e22e305b07bd67551318a442bc72528b7036b96cd46f983490",
       "size": 78690
     },
     {
@@ -1599,8 +1599,8 @@
     },
     {
       "path": "governance/verification.md",
-      "sha256": "5215e78a5ced021ed015264001fa13392db84616095f3984807fd64dc15b1e5b",
-      "size": 291913
+      "sha256": "6b5771f2042a9ccb9efa188a026d8d5c0bf55cdef0459ffa840ce198c8f5ae0a",
+      "size": 310303
     },
     {
       "path": "grammar/DECISION.md",
