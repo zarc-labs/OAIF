@@ -79,7 +79,7 @@ recorded.
 | **A1** | specification/ normative prose and schemas/ — the grammar and its value rules | the only content OAIF declares normative; `governance/completion-register.json` ties every obligation row to it |
 | **A2** | The 25 contracts in collection/contracts/ (`format: oaif/3.0.0`, `version: 4.0.0`) | the normative declaration set; 410 members, 869 types, 410 interactions |
 | **A3** | The binding register `bindings/catalog.json` + `oaif/catalog.py` evidence vocabulary | declarative mappings, each scoped by its own `scope` text; `qualification_state` `NOT_ASSESSED_BY_REFERENCE_TOOL` × 120 |
-| **A4** | `sdk/` generated trees and their manifests | informative; `GENERATED_NOT_COMPILED` × 13 |
+| **A4** | sdk/ generated trees and their manifests | informative; `GENERATED_NOT_COMPILED` × 13 |
 | **A5** | An external executable standard's **published specification**, at a pinned edition with a recorded rights position | binds OAIF only once A5's edition is on file — which for CAPI, S-CORE and SOAFEE it is not |
 | **A6** | An external standard's **reference implementation / generated code** | evidence of one implementation's choices, never authority over A1–A3 |
 | **A7** | An OEM, supplier or lab observation not covered by A5 | input to a qualification row |
@@ -123,14 +123,14 @@ grep -rl "zarc_labs.oaif.collection" sdk/ | wc -l
 ```
 
 Measured: `oaif/sdk.py:54` `SOURCE_CONTRACT = "examples/structured_data.yaml"`; **0 of 13** manifests
-reference the collection; **0** files under `sdk/` name a collection contract id; all **32** tracked files
-under `sdk/` (19 language sources, 13 manifests) name the demo contract `structured_data` and none names the
+reference the collection; **0** files under sdk/ name a collection contract id; all **32** tracked files
+under sdk/ (19 language sources, 13 manifests) name the demo contract `structured_data` and none names the
 collection. `specification/engineering-guide.md:111-112` states the same from the other direction —
 `python -m oaif.sdk build` regenerates "every `sdk/<slug>/` tree **from the pinned example contract and review
 value**". And the 25 collection contracts have **zero** language representations: none of their 410 members
 appears in any generated tree.
 
-Therefore, stated plainly: **today's `sdk/` trees are a single-contract demonstration, not a projection of the
+Therefore, stated plainly: **today's sdk/ trees are a single-contract demonstration, not a projection of the
 normative collection.** `sdk/PYTHON/manifest.json` and its 12 siblings carry `declared_constructs: 13` against
 `examples/structured_data.yaml`, not against anything in collection/contracts/. This is fork **F-2** in
 `architecture-02-target.md`, and option B ("honest relabel of `SOURCE_CONTRACT`") is what the evidence supports;

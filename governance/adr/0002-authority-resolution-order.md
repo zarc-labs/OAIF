@@ -23,7 +23,7 @@ The disagreement is not hypothetical. Measured at this baseline:
   no writer in the tree (`oaif/register.py:77` reads the matrix; `tests/test_evidence_classes.py:167`
   admits the class of problem). Authored records that look generated are a distinct hazard: a reader
   assumes a pipeline keeps them honest, and nothing does.
-* The repository also has generated artifacts that must not be authorities: `sdk/` (32 rows, all
+* The repository also has generated artifacts that must not be authorities: sdk/ (32 rows, all
   `REGENERATE`), `governance/completion-register.json` and `governance/completion-dashboard.md`.
 * And it cites external executable standards nobody has opened. `specification/references.md` records the
   consequence itself: nearly every relevant row reads `NOT_VERIFIED`, "No licensed standard's text was read

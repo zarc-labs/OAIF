@@ -83,7 +83,7 @@ builds bytes without opening a socket, and `tests/peers/automotive_abi.c:16` ass
 peer that includes an OS- and hardware-specific header. The other six peers are portability or
 cross-language probes.
 
-**`sdk/` is a representation example, not a shipped library obligation.**
+**sdk/ is a representation example, not a shipped library obligation.**
 `governance/contract-only-scope.md:27` classifies it as "Representation examples and language-specific
 evidence, not required for contract authoring". All thirteen trees are generated from one illustrative
 contract and none of their manifests claims a build

@@ -105,7 +105,7 @@ PAGES_BASE_URL = "https://zarc-labs.github.io/OAIF"
 # published it: the same surface serves on a patch release without changing its address.
 SITE_FORMAT = "oaif.site-status/" + GRAMMAR_MAJOR
 
-MAX_SITE_BYTES = 8 * MAX_BYTES
+MAX_SITE_BYTES = 10 * MAX_BYTES  # F-11 of 2026-12-24 re-bases 8 to 10; the 4/5 line is now 8,388,608
 MAX_SITE_FILES = 512
 COMMIT_RX = re.compile(r"\A[0-9a-f]{40}\Z")
 LINK_RX = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")

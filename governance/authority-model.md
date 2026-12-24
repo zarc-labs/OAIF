@@ -197,7 +197,7 @@ is circular.
 | Normative prose (`specification/*.md`, 11 rows) | 1 | it is the only place obligations are written |
 | JSON Schema (`schemas/*.schema.json`, `schemas/profiles.json`, 16 rows) | 1 for structure, 2 for meaning | `specification/core.md:5` names it the authoritative *candidate structure* |
 | Authored governance record | 3 | reports state; `status: null` in the capability matrix is the model behaviour |
-| Generated artifact (`sdk/`, `governance/completion-register.json`, `governance/completion-dashboard.md`, projections) | 4 | restates a declaration; it can be wrong and cannot be right about meaning |
+| Generated artifact (sdk/, `governance/completion-register.json`, `governance/completion-dashboard.md`, projections) | 4 | restates a declaration; it can be wrong and cannot be right about meaning |
 | Executable/reference checker (oaif/) and tests (tests/) | 5 | `specification/core.md:5`, `governance/README.md` |
 | Example fixtures (examples/, collection/test_fixtures/) | 6 | labelled non-normative at `collection/README.md:14` |
 | Rationale, research, historical | no rank | never resolve anything |

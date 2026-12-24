@@ -314,8 +314,8 @@ and it is the census `tests/test_spec_claims.py` publishes. A plainer `grep` for
 80 modules returns 1,061 at ff74a03 (1,054 at `31e88e3`, 1,023 at `03ff3826`), and the six extras are prose that
 quotes the pattern rather than methods discovery collects -- `tests/test_capability_matrix.py:20` and `:56`,
 `tests/test_evidence_classes.py:34`, `tests/test_spec_claims.py:235`, and `tests/test_traceability.py:25` and
-`:198`; all six still quote it at this tip, which is the point of naming them. Widen that glob to every `*.py` in
-`tests/` and the same grep returns 1,069, the further eight being a fixture module that defines methods no loader
+`:198`; all six still quote it at this tip, which is the point of naming them. Widen that glob to every Python module,
+`tests/**/*.py`, and the same grep returns 1,069, the further eight being a fixture module that defines methods no loader
 collects -- `tests/evidence_class_samples.py` -- so the glob belongs in the command as much as the figure does. The
 gate's anchored form, which requires `def`, a `test_` name and an open parenthesis in one line, is the figure this
 register states.

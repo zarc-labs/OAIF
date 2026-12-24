@@ -204,7 +204,7 @@ Execute as one commit per step; steps 3–7 must not be split.
    quotes (`oaif/artifacts.py:45,77`, `oaif/payload.py:38,45`, `oaif/digest_index.py:356`).
 10. `python -m oaif baseline-build` re-pin — orchestrator only, last commit of the wave
     (`oaif/baseline.py:297` refuses a dirty tree).
-11. Re-run the whole gate set on the destination branch and record that `tests/peers` compile coverage
+11. Re-run the whole gate set on the destination branch and record that tests/peers compile coverage
     and the 90-method native suite now run **only out of tree**. Until an out-of-tree runner exists for
     the archived lane, `governance/contract-only-scope.md:41` ("not yet satisfied") stays true and the
     relocation is a change of address, not a closure of the boundary.

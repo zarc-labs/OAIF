@@ -96,10 +96,10 @@ states "No row implies production certification."
 ## 5. All thirteen language representations come from one illustrative example
 
 `oaif/sdk.py:54` sets `SOURCE_CONTRACT = "examples/structured_data.yaml"`. Every one of the 13 trees
-under `sdk/` — C, C++, C#, Go, Java, JavaScript, Kotlin, Python, Rust, Swift, TypeScript, WebAssembly,
+under sdk/ — C, C++, C#, Go, Java, JavaScript, Kotlin, Python, Rust, Swift, TypeScript, WebAssembly,
 WIT/WASI — names `org.example.structured_data` as its contract in its manifest. **0 of 13 manifests
 reference the contract collection.** The reverse holds too: the string collection-4.0.0 appears 0
-times anywhere under `sdk/`.
+times anywhere under sdk/.
 
 Each manifest carries `declared_constructs: 13`. Across the 13 trees there are 160 mapping rows:
 105 `EXACT` and 55 `LOSSY`, plus 55 separate loss disclosures. Every tree names four limbs of the
@@ -111,7 +111,7 @@ No manifest claims its code was built. Every one of the 13 has
 `toolchain.status = "GENERATED_NOT_COMPILED"` and `measured_on_this_host = false`, with the generator's
 own reason: "a build claim needs the toolchain to have run".
 
-The consequence is that `sdk/` demonstrates that the contract's declaration surface is *projectable*
+The consequence is that sdk/ demonstrates that the contract's declaration surface is *projectable*
 into thirteen syntaxes. It does not demonstrate that the interface collection is projectable, and the
 breadth figure should never be read as coverage of the 25 contracts in the collection.
 

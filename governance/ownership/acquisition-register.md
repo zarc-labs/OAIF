@@ -48,7 +48,7 @@ obligation, not a mere reference**, so structural transcription is blocked pendi
   notes only that the estate already has a refusal precedent for exactly this class of artifact:
   `bindings/catalog.json:1761` records that Korean TTA ITS evidence "could not be obtained by any route"
   and declines to author from it.
-- **Anything already `OBTAINED` locally.** The ZARC pin, the Studio pin, Studio's `sdk/` manifest, the
+- **Anything already `OBTAINED` locally.** The ZARC pin, the Studio pin, Studio's sdk/ manifest, the
   25 contracts, the 13 traces, the crosswalk and the catalog needed no acquisition; they were read from
   committed objects in zarc-labs/ZARC (branch `pre-main`, commit `aaae1b10`) and zarc-labs/ZARC-Studio
   (branch `main`, commit `2c2f0e13`) with read-only commands. No sibling repository was written to.
