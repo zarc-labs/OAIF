@@ -71,6 +71,7 @@ The manifest also carries the counts and the size and SHA-256 of each frozen tra
 (other than itself). The run ledger in `governance/verification.md` records settled verdicts
 with their tested revisions and outcomes. A settled ancestor verdict is never evidence that
 later changes passed. Current values must be read from the manifest, not from copied numbers.
+The active provenance and publication gate is `tests/test_evidence_retention.py`.
 
 The [historical re-pin narrative](https://github.com/zarc-labs/OAIF/blob/06ed12f9ae10484b0d16552fcd9044c7ce4f4658/governance/evidence-retention.md) remains in source
 history; it is not an additional live baseline or a replacement for durable evidence storage.
