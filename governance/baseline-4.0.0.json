@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "11068a8e054ca3da4a5eb18c277194d6f8f16af5",
+  "source_revision": "39bcc2db3bdab2fee90f57f7e08885509c1faf04",
   "last_settled_verdict_run": 51735029645,
   "last_settled_verdict_tests": 1133,
   "last_settled_verdict_revision": "4fb9b6b05e95464c8542912b6ef2899359b55d00",
@@ -49,8 +49,8 @@
     },
     {
       "path": ".github/README.md",
-      "sha256": "a083071cf34902af429d02519282323a54c7c06a324fef7320d75323a89d0409",
-      "size": 2367
+      "sha256": "3cc95c9aac5b5094ac7d2f125021805de9e73077e378e03678574c70c050c039",
+      "size": 2404
     },
     {
       "path": ".github/dependabot.yml",
@@ -719,13 +719,13 @@
     },
     {
       "path": "conformance/statement-index.json",
-      "sha256": "b0cc2dea5eceaab1325ffaa9f8f1fc3c476fc3441e7fe7b12f5d2417f0a006c3",
-      "size": 73718
+      "sha256": "3dac89f41dbed2b3eba74f4c173c7818bb737b4c8952308862a727d631730331",
+      "size": 74026
     },
     {
       "path": "conformance/statement-map.md",
-      "sha256": "799078a121aeefe8dec2dfb0d24aa0476733d0661752b597548f05c0505c702c",
-      "size": 32040
+      "sha256": "aff7e1defcbcd24bc0ee6aa3d368c409befdd882476689fd848061998284c241",
+      "size": 32047
     },
     {
       "path": "conformance/tck-statement-map.json",
@@ -924,8 +924,8 @@
     },
     {
       "path": "docs/known-limitations.md",
-      "sha256": "7c53d299a18e0eef7fbfec004726f44c741cccf9c1f8e679eb8a41c173052072",
-      "size": 31532
+      "sha256": "c312079d17216e0caf77d8f3a7c6a1efd950b4597a5ebfd49b9e35bc78073bac",
+      "size": 10113
     },
     {
       "path": "docs/mapping-guide.md",
@@ -1379,13 +1379,13 @@
     },
     {
       "path": "governance/completion-register.json",
-      "sha256": "58d301423dede344486c390de3613748522e253335e7a6a878b8b257b251921e",
-      "size": 818378
+      "sha256": "850160d765406ff8f07aa617a242044f40e5208354c66767980a1c7d6cad6ade",
+      "size": 819805
     },
     {
       "path": "governance/contract-only-scope.md",
-      "sha256": "1b7c9ccb64996b56148718376cd4c721f85594e0caa1802940785f213d21e8a7",
-      "size": 9049
+      "sha256": "6f237a5cfe766c511e4c65a4abb2443a3c1945f8f87c4fbb5ba8afa8683bdad4",
+      "size": 9125
     },
     {
       "path": "governance/decision-model.md",
@@ -1424,7 +1424,7 @@
     },
     {
       "path": "governance/normative-status.json",
-      "sha256": "dae8361be0934b7fba659a832236c80ef3dba86e66e21b4f3733d65ec8117502",
+      "sha256": "7c32aea7e53a3c9f4bd7a4850dafd016fd89bc5f71614c11c48c5641b2858504",
       "size": 184223
     },
     {
@@ -1588,9 +1588,9 @@
       "size": 134265
     },
     {
-      "path": "governance/relocation/review-census-c9eb872.csv",
-      "sha256": "a1f873700e69a09620d0dd9e083d4cc8de151950c657f1e83909772fee32ae98",
-      "size": 79294
+      "path": "governance/relocation/review-census-9539ec0.csv",
+      "sha256": "3312e8722c41cac67761672f708bc577bd4ce90430086d1a8428bf50bc16eda6",
+      "size": 79183
     },
     {
       "path": "governance/relocation/wp-accounting-4.0.0.md",
@@ -1609,8 +1609,8 @@
     },
     {
       "path": "governance/verification.md",
-      "sha256": "6abf54dd19b5e587c7786a3a0daef3b10314a51c34a4739508d13c4270d2ae77",
-      "size": 432626
+      "sha256": "193338f3e2ed13f973fed0842b9cb85c1b548b28928294b4426670930c7958ae",
+      "size": 432745
     },
     {
       "path": "grammar/DECISION.md",
@@ -1629,8 +1629,8 @@
     },
     {
       "path": "grammar/ebnf.txt",
-      "sha256": "48a41b45b050ff4b0ae379935a09878c36e54e29345c2f222fb0c3f82cd83a0e",
-      "size": 35507
+      "sha256": "90180111daefd191c372fbacad66bfcd00e4906be7cd08cd3b1a9e307452bb6a",
+      "size": 35532
     },
     {
       "path": "grammar/identity-token-model.md",
@@ -1704,8 +1704,8 @@
     },
     {
       "path": "oaif/dds_types.py",
-      "sha256": "660d38984c1b91bafa9630d8de5aeb014532c1fa93fcb0926e6a5b21f5a7bc52",
-      "size": 1678
+      "sha256": "b114cb0ac8113457ec4e4bbfe6512151ee10fa3170e58fd388c810630d9fd71d",
+      "size": 1708
     },
     {
       "path": "oaif/digest_index.py",
@@ -2354,8 +2354,8 @@
     },
     {
       "path": "specification/requirements.md",
-      "sha256": "aa1944cccf0914e60f4aa9d494bc63fe624ec181b3719632eccfa136dd74b3d9",
-      "size": 117253
+      "sha256": "b44bdc9aff2d66957b4b698a7aa2adcbac4afbbd795caa60234c8a2ec4e46ed1",
+      "size": 117555
     },
     {
       "path": "specification/review-values.md",
@@ -2839,8 +2839,8 @@
     },
     {
       "path": "tests/test_cli_surface.py",
-      "sha256": "34ea658b3a79eb623d01ae128b19f8ef202437cf3df570fbd4773d5541d3518e",
-      "size": 179991
+      "sha256": "b091f07b6fec3f45f2ea00cb112b5d0411f4a75ae8dd35b1e949ee104be6cb7e",
+      "size": 180411
     },
     {
       "path": "tests/test_completion_register.py",
@@ -2974,8 +2974,8 @@
     },
     {
       "path": "tests/test_layout.py",
-      "sha256": "a01353c603af73627920c23969ff7d399acf1ae3c5bdc2563bb799adbcb4e4bb",
-      "size": 11306
+      "sha256": "189998710aa1fc761c00103bef480aab845412c54d94ee198457b13017f83ff6",
+      "size": 11621
     },
     {
       "path": "tests/test_model_bindings.py",
@@ -3209,8 +3209,8 @@
     },
     {
       "path": "tools/native_ceremony.py",
-      "sha256": "5a8677ede5babcc1fe7c22cdb2218bf037657a3199fce09a13dd4c470b35dbbb",
-      "size": 18763
+      "sha256": "bfcc9ca44d89fdeff095714d8d1fbd7257a2f09e0c29a6909055c75c3850381b",
+      "size": 18738
     },
     {
       "path": "tools/native_column.py",
