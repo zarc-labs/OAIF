@@ -56,7 +56,7 @@
     {
       "kind": "CLAUSE",
       "note": "The obligation this illustration is built to show firing.",
-      "pointer": "specification/core.md:105",
+      "pointer": "specification/core.md:106",
       "quote": "Source content cannot register or download executable validators."
     },
     {

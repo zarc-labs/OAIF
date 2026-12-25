@@ -249,13 +249,16 @@ class ExtensionGenerator(unittest.TestCase):
     # about, and it refuses an exemption that stops diverging, so repairing the register with
     # `python build_records.py` turns this red until the list is deleted. Both arms are needed: a list
     # that only ever subtracts reads as a permanent allowance.
-    STALE_AT_LANDING = frozenset((
-        "extensions/records/org.example.oaif.ext.validator_delegate.json",
-        "extensions/records/org.zarc_labs.oaif.ext.derived_unit_composition.json",
-        "extensions/records/org.zarc_labs.oaif.ext.diagnostics_coding.json",
-        "extensions/records/org.zarc_labs.oaif.ext.unit_registry.json",
-        "extensions/register.json",
-    ))
+    #
+    # Emptied on 2026-12-25 by the derived-record lane, in the same commit as the re-publication it
+    # describes: `python build_records.py` moved all four records from the stale
+    # `specification/core.md:105` to `:106`, where the clause each one quotes actually sits, and
+    # `extensions/register.json` re-derived its digests from those bytes. The tree therefore agrees on
+    # every listed path, which is the condition this constant exists to refuse carrying. Both arms of
+    # the gate survive the deletion -- a drifted path that is not listed is still an unexpected one,
+    # and the witness perturbation below still fires -- so an empty set is a measurement, not a
+    # relaxed threshold: it fails again the moment any of these five artifacts diverges.
+    STALE_AT_LANDING = frozenset()
     RUN_BOUND_SECONDS = 180
 
     def test_the_generator_republishes_what_the_tree_carries(self):

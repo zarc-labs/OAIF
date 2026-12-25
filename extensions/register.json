@@ -128,43 +128,43 @@
   "description": "The census of every extension identity this framework has considered, the namespaces that own them, the policy each namespace is admitted under, the classes of extension this framework declines to admit, and the handling of a document that names something unadmitted. Nothing here is an approval, a qualification, an authorization or a review: the checker re-derives every row from the pinned record bytes on each run, so this file states what the rules decide about semantics and nothing else.",
   "extensions": [
     {
-      "canonical_sha256": "693bab2981aee05e94cb83dabab9a8ca962b6706419f7f6ee269b02e6edf5aae",
+      "canonical_sha256": "543c4e428a9fdc3871f5e2a24c66d9d732bae6762d97e4c021c39d85426a8797",
       "id": "org.example.oaif.ext.validator_delegate",
       "path": "extensions/records/org.example.oaif.ext.validator_delegate.json",
       "refusals": [
         "EXECUTABLE_REFERENCE"
       ],
-      "sha256": "5803480e13ab251931fda7dea3101a984612b115a6ce36872534fc5f40d6e218",
+      "sha256": "14bb99cafae1d899ace9127cfbd97d6aef445fdc745e84c34cbb38571115f0a2",
       "state": "REJECTED",
       "uri": "oaif:artifact/extensions/records/org.example.oaif.ext.validator_delegate.json",
       "version": "1.0.0"
     },
     {
-      "canonical_sha256": "f350bd27eb2071cddc85a36fa8400b61716e7926dab0b269c9aa52bdfb602a37",
+      "canonical_sha256": "cdd00c882675eb1934aeba62ed7426421aec43c4b4762491b6cf43e873f9b08e",
       "id": "org.zarc_labs.oaif.ext.derived_unit_composition",
       "path": "extensions/records/org.zarc_labs.oaif.ext.derived_unit_composition.json",
       "refusals": [],
-      "sha256": "a5632f3768fc3828c7bb23343df6f5b3e58941da2a744dfeefc6c3f812e77cba",
+      "sha256": "5d410c30624001eb350017c83078a1141016d3cb35dd9b678d4a34c7c0fa1ebb",
       "state": "PROVISIONAL",
       "uri": "oaif:artifact/extensions/records/org.zarc_labs.oaif.ext.derived_unit_composition.json",
       "version": "1.0.0"
     },
     {
-      "canonical_sha256": "2274a8f9c06ea3436556a11af0e197f23ffd7355a58cd4c8573f2444379d3e6d",
+      "canonical_sha256": "379cc482eb56f262e2cd5eb866c02249ce67dbfebd3d29d927b8b175813441ed",
       "id": "org.zarc_labs.oaif.ext.diagnostics_coding",
       "path": "extensions/records/org.zarc_labs.oaif.ext.diagnostics_coding.json",
       "refusals": [],
-      "sha256": "295689dc949e8fa87b6b6efcf774853818dfd541ecbda6f537169407ae49282d",
+      "sha256": "ec5742d30d3133278618870d190a11a6fd9c4eaf98c08e645d85cb0cbdc35c7c",
       "state": "PROVISIONAL",
       "uri": "oaif:artifact/extensions/records/org.zarc_labs.oaif.ext.diagnostics_coding.json",
       "version": "1.0.0"
     },
     {
-      "canonical_sha256": "45a29033f35528b2616ea719a31aef043303dd34ca9678e95dbf84e5100d27a2",
+      "canonical_sha256": "02dfdfeaab3131da0ba235cf39b16f51a79ebec925e7564486472526e5865b84",
       "id": "org.zarc_labs.oaif.ext.unit_registry",
       "path": "extensions/records/org.zarc_labs.oaif.ext.unit_registry.json",
       "refusals": [],
-      "sha256": "00e0658bc4ef3cc647c6c9a3e0b68146180fd1d0682b8b508157dcc13621a868",
+      "sha256": "5c2782eb8302d519fb2ff54c56a1dcad008b5f3cfe4f9daec1199f1b062ce0f0",
       "state": "PROVISIONAL",
       "uri": "oaif:artifact/extensions/records/org.zarc_labs.oaif.ext.unit_registry.json",
       "version": "1.0.0"

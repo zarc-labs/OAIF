@@ -62,7 +62,7 @@
     {
       "kind": "CLAUSE",
       "note": "The parts of the registration obligation this record carries and the one it does not.",
-      "pointer": "specification/core.md:105",
+      "pointer": "specification/core.md:106",
       "quote": "deterministic interpretation, compatibility policy, rights and provenance, negative and boundary tests, and an independent approval path"
     },
     {

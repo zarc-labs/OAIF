@@ -63,7 +63,7 @@
     {
       "kind": "CLAUSE",
       "note": "The obligations this record meets and the rights limb it does not.",
-      "pointer": "specification/core.md:105",
+      "pointer": "specification/core.md:106",
       "quote": "machine-readable schema, validation rules, deterministic interpretation, compatibility policy, rights and provenance, negative and boundary tests"
     },
     {
