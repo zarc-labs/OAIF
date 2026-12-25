@@ -1,6 +1,8 @@
 """The published status record and Pages surface must be derived state asserting no approval."""
 import ast
+import contextlib
 import hashlib
+import io
 import json
 import os
 import platform
@@ -606,10 +608,19 @@ class StatusRecordChecks(unittest.TestCase):
         the prose is committed and the build fails. Owner decision F-10 of 2026-12-22 keeps the closure
         rule untouched and adds this bound instead: reaching four fifths of either cap is a failure here
         while there is still room to de-span a token or narrow a citation.
+
+        Dated 2026-12-25, when the same margin became a publisher refusal too: the sentence above about
+        learning only at the cap describes the state F-10 left, not the state this file now pins. Both
+        readings of the bound are kept on purpose -- this assertion enumerates every bound a surface
+        busted and says what caused it, while ``test_publication_refuses_past_the_early_warning_margin``
+        below stops the site from being written at all. A wave therefore learns twice, in different
+        detail, and cannot publish between the two.
         """
         built = self.record["published"]
-        file_ceiling = status.MAX_SITE_FILES * 4 // 5
-        byte_ceiling = status.MAX_SITE_BYTES * 4 // 5
+        # One derivation, shared with the publisher: the refusal at ``--site`` and this assertion can no
+        # longer drift apart, because both read the same two constants.
+        file_ceiling = status.EARLY_WARNING_FILES
+        byte_ceiling = status.EARLY_WARNING_BYTES
         # One run reports every bound the surface busted, not just the first. A sequential pair of
         # asserts let a surface that overshot both -- which is what happened at the red run, where
         # 9,288,502 bytes stood past an 8,388,608-byte ceiling -- arrive as a single file-count
@@ -1631,6 +1642,46 @@ class StatusCliChecks(unittest.TestCase):
             self.assertTrue(refused.stderr.startswith("OAIF status generation refused:"),
                             refused.stderr)
             self.assertNotIn("Traceback", refused.stderr)
+
+    def test_publication_refuses_past_the_early_warning_margin(self):
+        """The margin is a publisher refusal, not only an assertion (F-11 §7, closed 2026-12-25).
+
+        Owner decision F-10 of 2026-12-22 added the four-fifths margin as a test and left the publisher
+        refusing only at the caps, so the Pages job of run 51436563594 deployed a surface that the same
+        commit's verdict job had already failed: publication happened before any assertion looked at the
+        numbers. The bound is enforced at ``--site`` now. The margin is lowered here rather than the
+        surface grown, because a test that wrote 8.4 MB of governance prose to trip it would itself move
+        the figure it measures.
+        """
+        published = status.build(COMMIT)[0]["published"]
+        self.assertLessEqual(published["total_bytes"], status.EARLY_WARNING_BYTES,
+                             "precondition broken: the surface is already past the margin this test lowers")
+        # The two tiers must stay two tiers; a margin re-based onto the cap would make this guard the
+        # only bound and quietly retire the cap's own refusal.
+        self.assertLess(status.EARLY_WARNING_BYTES, status.MAX_SITE_BYTES)
+        self.assertLess(status.EARLY_WARNING_FILES, status.MAX_SITE_FILES)
+        for field, measured in (("EARLY_WARNING_BYTES", published["total_bytes"]),
+                                ("EARLY_WARNING_FILES", published["file_count"])):
+            with self.subTest(bound=field), tempfile.TemporaryDirectory() as tmp:
+                site = Path(tmp) / "site"
+                err = io.StringIO()
+                with mock.patch.object(status, field, measured - 1):
+                    with contextlib.redirect_stderr(err):
+                        rc = status.main(["--commit", COMMIT, "--site", str(site)])
+                self.assertEqual(rc, 2, err.getvalue())
+                self.assertIn("early-warning margin", err.getvalue(), err.getvalue())
+                self.assertIn("owner-decisions-2026-12-24.md", err.getvalue(),
+                              "a refusal that does not name the rule it enforces is not actionable")
+                self.assertFalse(site.exists(), "a refused publication wrote a site anyway")
+        # Positive control: unpatched, the same call publishes. Without it every assertion above could
+        # be satisfied by a path that never writes anything.
+        with tempfile.TemporaryDirectory() as tmp:
+            site = Path(tmp) / "site"
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                self.assertEqual(status.main(["--commit", COMMIT, "--site", str(site)]), 0)
+            self.assertIn("OAIF surface built", out.getvalue())
+            self.assertTrue((site / "status.json").is_file())
 
 
 class PublishWorkflowChecks(unittest.TestCase):

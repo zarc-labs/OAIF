@@ -206,6 +206,24 @@ concentrated in the dated rows of `governance/relocation/relocation-register.csv
 roots — `tests/test_temp_hygiene.py:111` and `tests/test_completion_register.py:729` — not a broken import.
 Reproduce with `git ls-files -z | xargs -0 grep -c "oaif/native"`.
 
+## 8. Dated addendum, 2026-12-25 -- the open limb of section 7 was closed
+
+Section 7 records three things this answer left unimproved, and the first is a publisher question rather
+than a measurement: the early-warning margin was an assertion, so a site could deploy past it while the
+verdict that would have caught it was already red. The owner directed on 2026-12-25 that every recommended
+decision be taken on their behalf under the standing delegation. That limb is therefore closed, by code and
+by test rather than by wording: `oaif/status.py` derives `EARLY_WARNING_FILES` and `EARLY_WARNING_BYTES`
+from the caps it already carried and refuses to write a site past either, and `tests/test_status.py` proves
+the refusal bites by lowering the margin under an in-bounds surface -- growing prose to trip it would move
+the figure the test measures -- asserts that nothing is written when it refuses, and keeps an unpatched
+publish as the positive control. `build()` and `--check-site` still run past the margin on purpose: a
+surface that overshot must remain describable, and the refusal must not be the only thing a reader can see.
+
+What this addendum does not change in the record above it: no cap, no margin, no gate value and no
+`PRESERVED` entry moved -- 512 files and 10,485,760 bytes remain the caps, 409 and 8,388,608 the margin --
+section 6's transcription of the owner's 2026-12-24 answer stands as it was written, and no reviewer,
+approver or review date is named here. Sections 5 and 7 keep their own dates.
+
 ## Related
 
 - `governance/relocation/owner-decision-request-F-11-surface-budget.md` — the request this answers, whose

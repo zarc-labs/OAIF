@@ -119,6 +119,17 @@ SITE_FORMAT = "oaif.site-status/" + GRAMMAR_MAJOR
 
 MAX_SITE_BYTES = 10 * MAX_BYTES  # F-11 of 2026-12-24 re-bases 8 to 10; the 4/5 line is now 8,388,608
 MAX_SITE_FILES = 512
+# Owner decision of 2026-12-25, taken on the standing delegation, closes the limb that F-11 §7 left
+# open: the four-fifths margin F-10 added on 2026-12-22 was an assertion in ``tests/test_status.py``
+# and nothing more, which is exactly how the Pages job of run 51436563594 deployed a surface that its
+# own verdict job had already failed -- publication ran before any test looked at the numbers. The
+# margin is therefore also a refusal now, enforced at the one path that writes a site (``--site``).
+# ``build()`` deliberately still computes past it: a surface that overshot must remain describable, or
+# the mechanism that reports the overshoot is the thing that breaks, and a reader is left with no
+# record to read. Caps stay caps (``MAX_SITE_*`` refuse inside ``build``); this adds no bound and
+# relaxes none, it makes an existing bound stick at publication.
+EARLY_WARNING_FILES = MAX_SITE_FILES * 4 // 5
+EARLY_WARNING_BYTES = MAX_SITE_BYTES * 4 // 5
 COMMIT_RX = re.compile(r"\A[0-9a-f]{40}\Z")
 LINK_RX = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
 # A document also names repository files in inline code spans, e.g. `requirements.txt`.
@@ -633,6 +644,19 @@ def main(argv: list[str] | None = None) -> int:
     try:
         record, files = build(args.commit)
         if args.site:
+            # Refuse publication, not description: the same totals above are written into the record
+            # whatever this does, so a reader can still see an overshot surface. The message names the
+            # margin rather than the cap because that is the bound being crossed, and points at the
+            # remedy owner decision F-11 chose -- narrow the prose or mark one citation ``@identity``.
+            published = record["published"]
+            for bound, measured, ceiling in (("file", published["file_count"], EARLY_WARNING_FILES),
+                                             ("byte", published["total_bytes"], EARLY_WARNING_BYTES)):
+                if measured > ceiling:
+                    fail("status", f"refusing to publish a surface past its early-warning margin: "
+                                   f"{measured:,} {bound}s against the {ceiling:,} {bound} margin "
+                                   f"(the cap is {MAX_SITE_FILES if bound == 'file' else MAX_SITE_BYTES:,}); "
+                                   f"narrow the prose or convert one citation to an @identity reference "
+                                   f"-- see governance/owner-decisions-2026-12-24.md")
             write_site(args.site, files)
             print(f"OAIF surface built for {args.commit}: {len(files)} files under {args.site}")
         elif args.check_site:
