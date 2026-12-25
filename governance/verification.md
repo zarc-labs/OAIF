@@ -1713,8 +1713,8 @@ is why neither is wrong: prose grew between those tips while the citation rule o
 withheld source bytes it had previously served. Attributing each of those 17 paths to the fold that de-spanned
 it is the citation-currency work's scope, and this fold does not claim it. What this fold does prove about its
 own edits: re-run at a clean checkout of the tip these three commits carry, the same instrument returns 333
-files and 8,185,951 bytes with the served path set identical both ways -- no path added, none removed -- so the
-4,499 bytes these corrections cost are prose inside files the site already served, and the warning line and cap
+files and 8,187,742 bytes with the served path set identical both ways -- no path added, none removed -- so the
+6,290 bytes these corrections cost are prose inside files the site already served, and the warning line and cap
 owner decision F-11 sets are still the ones this repository enforces. A method note belongs here because it bit
 this fold: `oaif.status.build` takes a revision but reads the publisher from the checkout it runs in, so a
 surface figure compared across two tips is only comparable when each build ran in a worktree at its own
