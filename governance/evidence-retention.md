@@ -64,9 +64,9 @@ verdict are the ones committed. The freeze record `governance/baseline-4.0.0.jso
 
 | Freeze field | Value |
 | --- | --- |
-| `last_settled_verdict_run` | 51655827226 |
-| `last_settled_verdict_tests` | 1061 |
-| `last_settled_verdict_revision` | e5e5eebbf28ba91173804c6a48bc2c3db45af7f3 |
+| `last_settled_verdict_run` | 51712434076 |
+| `last_settled_verdict_tests` | 1127 |
+| `last_settled_verdict_revision` | 9cc979659c377c3f7d3b54cdcd5ba513a334c81a |
 
 plus its `counts` block, and one row per tracked artifact of the frozen revision giving path, byte
 size and SHA-256 -- rows that include `.github/workflows/verify.yml` itself and this record, so the
@@ -546,6 +546,28 @@ in the ledger, not here, and the rule it teaches is stated in that file rather t
 arrived with the move: the three cells, this paragraph, the two rows, and the pointer in the mapping register that
 these rows moved -- nothing else in this file was edited, and no measurement here is restated as a second
 attestation of a figure the ledger already carries.
+
+**Moved a twenty-first time on 2026-12-25** by the fold that ledgered the green pair at `9cc97965`. Until this
+move the three cells above read 51655827226, 1061 and e5e5eebbf28ba91173804c6a48bc2c3db45af7f3, which is what the
+twentieth movement put there; this fold does not disturb that measurement either, it extends the lineage two
+settled triggers past it, and the row those cells leave behind is dated in the same commit that supersedes it --
+the shape the nineteenth movement's paragraph in `governance/verification.md` says the ledger's own gate
+refuses, adopted here rather than rediscovered. What this movement has to say about the numbers themselves,
+because two of them are easy to read as something they are not. The tests cell reads 1127 as the count of the
+revision the record names, not of the revision the record freezes: the tree carrying these words defines six
+methods more by the ledger's own suite-population instrument, and the six are the merged wave's, not this fold's,
+so the cell and the freeze would disagree if either figure were carried as a property of the other. And the cell
+moves onto a revision that is not the newest one the branch has, because the newest settled consolidated verdict
+in this lineage concluded failure; the ledger's twenty-first-movement band names that run, attributes its
+twenty-five refusal rows to five causes, and records that all five are green at the tip that cites the earlier
+green. That band also corrects a claim this file has repeated in three of its paragraphs, that the digest index
+the rows report is unchanged: read per revision with the index builder's own summary, the value the paragraphs
+above carry reproduces at e5e5eebb, and does not reproduce from c2e6a638 forward, because the specification's
+requirements file is one of the artifacts the index covers and the merge wrote it. The measurement, the three
+values and the one entry that moved are all in that band, and are not restated here as a second attestation.
+What arrived with this move: the three cells, this paragraph, two ledger rows and the band that reads them, the
+two pointer re-aims those rows forced, and the register, census and freeze rebuild that follow the prose in the
+order the generators refuse -- nothing else in this file was edited.
 
 ## Prior release freeze manifests, and where their bytes are
 
