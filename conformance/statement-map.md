@@ -9,7 +9,7 @@ marked candidate; nothing here admits an obligation, maps a standard, or records
 | Identity system | Authority | Members | Traces to |
 | --- | --- | --- | --- |
 | Normative statements | `specification/core.md:110` (§7 register, bullets from `specification/core.md:114` to `:219`) | **106** `OAIF2-NNN` | `specification/requirements.md` rows, which cite test methods by name |
-| Specification-suite cases | `tests/*.py` | **1,106** methods (1,061 as re-measured on 2026-12-24, 949 before owner decision F-6 folded the collection's suites in), `^\s*(?:async\s+)?def\s+(test_\w+)` over the 81 `tests/test_*.py` modules -- the same pattern also matches 7 names in tests/evidence_class_samples.py, which the runner never collects -- so the census is of collected methods | 106 statements, via `tests/test_traceability.py:184` |
+| Specification-suite cases | `tests/*.py` | **1,127** methods (1,106 as re-measured earlier on 2026-12-25, 1,061 as re-measured on 2026-12-24, 949 before owner decision F-6 folded the collection's suites in), `^\s*(?:async\s+)?def\s+(test_\w+)` over the 81 `tests/test_*.py` modules -- the same pattern also matches 7 names in tests/evidence_class_samples.py, which the runner never collects -- so the census is of collected methods | 106 statements, via `tests/test_traceability.py:184` |
 | Kit activities | `governance/missions/oaif-3.0.0-global-sdv-mission.md` §18, read by `oaif/tck.py:213` | **20** `TCK-*` cases over 48 fixture files | mission bullets **only** in the `tck` kit; `conformance/tck-statement-map.json` names 34 statements across the 20 activities, declared rather than measured |
 | Canonicalisation vectors | `conformance/manifest.json:1` | **35** `OAIF-CAN-NNN` | `tests/test_conformance_vectors.py`, not to any statement |
 | §12 verification areas | the owner's directive | 14 | nothing in-tree |
@@ -66,7 +66,7 @@ Three measured disconnects make this a gap rather than a relabelling exercise:
 | --- | --- | --- |
 | `TCK-*` | a kit case, one per mission §18 activity | name is `TCK-` + slug of the bullet; derived at `oaif/tck.py:213`, so it arrives with the bullet or not at all |
 | `OAIF-CAN-NNN` | a canonicalisation vector | pinned in `conformance/manifest.json` with its own `sha256` |
-| `test_*` | a suite method acting as a case | already bound by `tests/test_traceability.py:184`; re-measured 2026-12-25: 1,106 unique names over 1,137 citation instances, so 21 names serve more than one statement (15 twice, 3 thrice, 2 four times, 1 five times). This row said 1,011 over 1,042 when it was written, 1,048 over 1,079 on 2026-12-23 and 1,061 over 1,092 on 2026-12-24, against the same 21 multi-use names and the same multiplicity distribution each time -- the counts move with the suite, the shape of the sharing does not, and section 9 now refuses a row that stops saying so. Both halves are read from the obligation rows in `specification/requirements.md`, which `tests/test_traceability.py:136` parses: the tokens are its `TOKEN` matches per row, counted over the match list rather than a set, so a double assignment stays visible |
+| `test_*` | a suite method acting as a case | already bound by `tests/test_traceability.py:184`; re-measured 2026-12-25: 1,127 unique names over 1,158 citation instances, so 21 names serve more than one statement (15 twice, 3 thrice, 2 four times, 1 five times). This row said 1,011 over 1,042 when it was written, 1,048 over 1,079 on 2026-12-23, 1,061 over 1,092 on 2026-12-24 and 1,106 over 1,137 the same day, against the same 21 multi-use names and the same multiplicity distribution each time -- the counts move with the suite, the shape of the sharing does not, and section 9 now refuses a row that stops saying so. Both halves are read from the obligation rows in `specification/requirements.md`, which `tests/test_traceability.py:136` parses: the tokens are its `TOKEN` matches per row, counted over the match list rather than a set, so a double assignment stays visible |
 | `OAIF-E-N` | an erratum | see `conformance/errata.md` |
 | `GAP-<NNN>` | a declared gap in this file | allocated here only, monotonic, never reused |
 
@@ -102,13 +102,13 @@ The mechanical trace that exists today, with its measured aggregates:
 | `OAIF2-094` | the kit register is re-derived from the tree it claims on | 18 `test_tck_*` names | all 20 implicitly | none | **TRACED** |
 | `OAIF2-095` | both directions execute; a mismatched refusal is a forged pass; rungs and deferral stated | 16 `test_tck_*` names (34 distinct across the two rows) | all 20 | none | **TRACED** |
 | `OAIF2-067` | no claim against an unstated identifier | 0 kit, suite only | none | none | PARTIAL — the rule exists, nothing enforces statement↔case binding |
-| `OAIF2-001` … `OAIF2-106` | — | 1,106 names over 106 rows | **2 rows cite kit methods; 104 do not** | 0 rows cite a vector | **UNBRIDGED** |
+| `OAIF2-001` … `OAIF2-106` | — | 1,127 names over 106 rows | **2 rows cite kit methods; 104 do not** | 0 rows cite a vector | **UNBRIDGED** |
 
 Reproduce with
 `python -c "import re,pathlib;t=pathlib.Path('specification/requirements.md').read_text(encoding='utf-8');r=dict((m[0],m[2]) for m in re.findall(r'(?m)^\| (OAIF2-\d{3}) \| (.+?) \| (.+?) \|$',t));print([len(set(re.findall(r'test_tck_[A-Za-z0-9_]+',r[k]))) for k in ('OAIF2-094','OAIF2-095')])"`
 → `[18, 16]`.
 
-The reading: the suite side is already bridged — every one of the 1,061 methods is cited by name from an
+The reading: the suite side is already bridged — every one of the 1,127 methods is cited by name from an
 obligation row, which is what makes lost coverage visible. The kit side is bridged at exactly two
 statements, and both of them are *about the kit* rather than about a subject. No statement about timing,
 state, resources or performance has a kit-side trace, because the kit's identifiers come from the
@@ -288,10 +288,18 @@ area count is left unprobed: it is `SECONDARY_ONLY`, so a test comparing a writt
 would report an assurance this tree cannot give. What is asserted instead is that both files still say the
 figure traces to nothing in-tree, so no reader can mistake it for a measurement.
 
-Nothing above moves a figure. Re-measured at this revision the section 1 census reads 106 statements, 1,106 methods over 81 modules,
-20 activities over 48 fixtures and 35 vectors. The method and module counts moved because the fix wave
-landed `tests/test_record_locators.py` and added legs inside existing suites, not because this record
-re-derived anything, and the earlier readings are kept above as the dated measurements they were.
+This change does move figures, and it moves them only where a re-derivation says so. Re-measured at this
+revision the section 1 census reads 106 statements, 1,127 methods over 81 modules,
+20 activities over 48 fixtures and 35 vectors. The statement count, the module count, the kit census and
+the vector census are unmoved; the method count and both citation figures moved because the traceability
+repair of 2026-12-25 cited the 21 fix-wave legs that no obligation row named, and because the vector-map
+method that collided by name with the kit-map method in `tests/test_tck.py` was renamed, so one name the
+census had to double-count became two distinct ones. Nothing here re-derives a claim from prose: the
+figures come from `tests/test_conformance_vectors.py::_derive_index`, which is the same function the
+refusing gate runs. Reproduce the reading with
+`python -c "import sys;sys.path.insert(0,'.');from tests import test_conformance_vectors as T;print(T._derive_index()[1])"`
+and the machine-readable projection with `conformance/statement-index.json`, which is written from that
+function rather than hand-edited. The earlier readings are kept above as the dated measurements they were.
 The two section 2.2 citation figures had drifted from this suite and are corrected in the row above,
 with each superseded pair kept visible as the day's reading it was taken on.
 
