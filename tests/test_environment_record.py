@@ -134,7 +134,11 @@ CITATION_CLAIMS = {
     ("oaif/models.py", 274, 276): (PROJECTION_TOKEN, CONFORMANCE_KEY, NOT_ASSESSED),
     ("oaif/models.py", 143, 143): (SCOPE_TOKEN,),
     ("oaif/dds_types.py", 41, 41): (CONFORMANCE_KEY, NOT_ASSESSED),
-    ("oaif/baseline.py", 316, 316): ("release_eligibility", '"BLOCKED"'),
+    # Moved 316 -> 325 on 2026-12-25 with the wave-6 freeze-verifier edit that inserted nine lines
+    # above it; measured rather than offset, because the claim is a single line and the gate reads the
+    # window at this revision: `git show 9cc97965:oaif/baseline.py | sed -n '316p'` and
+    # `sed -n '325p'` of the committed file both land on the `release_eligibility: "BLOCKED"` row.
+    ("oaif/baseline.py", 325, 325): ("release_eligibility", '"BLOCKED"'),
 }
 # The model table is checked against the registry instead of against a fixed phrase, below.
 MODEL_TABLE_CITATION = ("bindings/README.md", 47, 56)

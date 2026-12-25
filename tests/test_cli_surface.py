@@ -1462,7 +1462,12 @@ class CliSurface(unittest.TestCase):
         self.assertIn("workflow_dispatch", triggers_of(text), "without a dispatch trigger an operator "
                       "cannot request a sweep outside a pull request, the only other way the header says "
                       "a run can be produced")
-        invented = text.replace("branches: [pre-main, main]", "branches: [pre-main, main, 4.0.0]")
+        # Composed from the declared authority rather than spelled: this file already binds
+        # `CANDIDATE_VERSION = oaif.__version__`, and `tests/test_version_authority.py` refuses a test
+        # module that restates the release in a quoted string, because a second spelling of the version
+        # is a second version authority. The invented branch is still the version-named ref the dead
+        # trigger line used, whatever that version reads.
+        invented = text.replace("branches: [pre-main, main]", f"branches: [pre-main, main, {CANDIDATE_VERSION}]")
         self.assertEqual(text.count("branches: [pre-main, main]"), 1,
                          "control anchor: the trigger line this arm perturbs is not the one shipped")
         self.assertNotEqual(pr_bases(invented), pr_bases(VERIFY.read_text(encoding="utf-8")),
@@ -2423,6 +2428,37 @@ def harness_cross_repo_checks():
     raise AssertionError("collection/run_checks.py no longer declares a literal CROSS_REPO_CHECKS table")
 
 
+def harness_run_header():
+    """The prefix the harness prints before each leg label, read from the harness's own source.
+
+    The negative-path arms below refuse a run header for a leg that did not execute, so they have to
+    name the header the shipped harness actually emits. Spelling it here would put a second copy of
+    the release identity inside the test suite -- which is what
+    ``test_the_suite_carries_no_second_version_authority`` refuses -- and a copy is also the wrong
+    answer after a release bump, because the assertion would then chase a string the harness no longer
+    prints and pass vacuously. Read from source, it tracks the harness and the shape control below
+    proves the reader is not inert.
+    """
+    prefixes = set()
+    for node in ast.walk(ast.parse(HARNESS.read_text(encoding="utf-8"))):
+        if not (isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
+                and node.func.id == "print" and node.args
+                and isinstance(node.args[0], ast.JoinedStr)):
+            continue
+        first = node.args[0].values[0]
+        if isinstance(first, ast.Constant) and isinstance(first.value, str) \
+                and re.fullmatch(r"OAIF [0-9][0-9.]*: ", first.value):
+            prefixes.add(first.value)
+    if not prefixes:
+        raise AssertionError("collection/run_checks.py no longer prints an `OAIF <version>: ` run "
+                             "header, so the arms that refuse a header for a leg it did not run are "
+                             "measuring nothing")
+    if len(prefixes) > 1:
+        raise AssertionError(f"the harness prints {len(prefixes)} different run headers "
+                             f"{sorted(prefixes)}; one leg label cannot be matched against all of them")
+    return prefixes.pop()
+
+
 def unittest_trailers(text):
     """Each ``(collected count, outcome line)`` pair a child printed, so a pass cannot be vacuous."""
     lines = [line.strip() for line in text.splitlines() if line.strip()]
@@ -2701,7 +2737,9 @@ class CollectionHarnessRoute(unittest.TestCase):
         self.assertIn("not run 1", reported.stdout,
                       "the summary does not count the skipped leg, so a reader of the log cannot tell "
                       "a de-scoped run from a measured one")
-        self.assertNotIn(f"OAIF 4.0.0: {label}\n", reported.stdout,
+        # The header is read from the harness rather than restated here, for the reason `harness_run_header`
+        # gives: a copy would both be a second version authority and go quiet after a release bump.
+        self.assertNotIn(f"{harness_run_header()}{label}\n", reported.stdout,
                          "the harness printed a run header for a leg whose checkout is absent")
         required = subprocess.run([*argv, "--require-cross-repo"], capture_output=True, text=True,
                                   cwd=str(ROOT), env=quiet, timeout=SINGLE_SUITE_BOUND_SECONDS)

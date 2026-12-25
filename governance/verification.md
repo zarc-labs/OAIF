@@ -102,10 +102,16 @@ disposition and SOVD attribution tranches landed, and again on 2026-12-22 when t
 gate landed: the candidate global catalog contains 120
 representative technology targets: 73 executable reference slices (15 wire, 8 restricted model,
 50 native API/ABI) and 47 planned/not-tested targets. 0 catalog entries are fully qualified and
-the completion gate stays BLOCKED. The consolidated suite in this tree is 1127 test methods
-(re-measured 2026-12-25 at `3523638` with `grep -c -E "^[[:space:]]*def test_[A-Za-z0-9_]+[[:space:]]*\("
+the completion gate stays BLOCKED. The consolidated suite in this tree is 1133 test methods
+(re-measured 2026-12-25 at `c2e6a63`, the merged wave-6 tree, and again at the tree carrying this
+sentence, which adds no test method and only re-points records, with
+`grep -c -E "^[[:space:]]*def test_[A-Za-z0-9_]+[[:space:]]*\("
 tests/test_*.py` summed over the 81 tracked modules, the same rule `tests/test_spec_claims.py` gates
-this sentence with; it stood at 1106 until 2026-12-25, when the records4 wave landed 21 methods over
+this sentence with; it stood at 1127 until 2026-12-25, when the wave-6 OAIF lanes landed 6 methods over
+the cross-repo-leg wiring, working-tree-invariance, root-authority and mapping-drift gates their rows
+name -- three in tests/test_cli_surface.py and one each in tests/test_engineering.py,
+tests/test_status.py and tests/test_version_authority.py, measured as the per-module delta between
+`3523638`, the commit that wrote the 1127 figure, and this tree; it stood at 1106 until 2026-12-25, when the records4 wave landed 21 methods over
 the citation and statement census its rows name -- six in tests/test_tck.py, five in
 tests/test_conformance_vectors.py, four in tests/test_contract_crosswalk.py, three in
 tests/test_cli_surface.py, two in tests/test_sdk.py and one in tests/test_extension_generator.py,
@@ -1171,7 +1177,7 @@ What remains open, and the external artifact each leg needs:
   is exactly why the register asks for an external one.
 - The acceptance clause "each admitted model has external tool and fixture evidence; otherwise remains
   restricted" is therefore unmet for all eight, and they stay restricted. `release_eligibility` stays
-  `BLOCKED` in the freeze verifier's own outcome (`oaif/baseline.py:316`), the release gates
+  `BLOCKED` in the freeze verifier's own outcome (`oaif/baseline.py:325`), the release gates
   `external_binding_qualification` and `release_authorization` in `governance/release-gates.json` stay
   `NOT_RUN` and `NOT_GRANTED`, and nothing in this section is an approval, an admission, a
   qualification, an independent review or a release decision.
