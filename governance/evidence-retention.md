@@ -64,9 +64,9 @@ verdict are the ones committed. The freeze record `governance/baseline-4.0.0.jso
 
 | Freeze field | Value |
 | --- | --- |
-| `last_settled_verdict_run` | 51712434076 |
-| `last_settled_verdict_tests` | 1127 |
-| `last_settled_verdict_revision` | 9cc979659c377c3f7d3b54cdcd5ba513a334c81a |
+| `last_settled_verdict_run` | 51735029645 |
+| `last_settled_verdict_tests` | 1133 |
+| `last_settled_verdict_revision` | 4fb9b6b05e95464c8542912b6ef2899359b55d00 |
 
 plus its `counts` block, and one row per tracked artifact of the frozen revision giving path, byte
 size and SHA-256 -- rows that include `.github/workflows/verify.yml` itself and this record, so the
@@ -568,6 +568,61 @@ values and the one entry that moved are all in that band, and are not restated h
 What arrived with this move: the three cells, this paragraph, two ledger rows and the band that reads them, the
 two pointer re-aims those rows forced, and the register, census and freeze rebuild that follow the prose in the
 order the generators refuse -- nothing else in this file was edited.
+
+**Moved a twenty-second time on 2026-12-25** by the fold that promotes the citation onto the pair the
+preceding promotion itself dispatched. Until this move the three cells above read 51712434076, 1127 and
+`9cc979659c377c3f7d3b54cdcd5ba513a334c81a`, which is what the twenty-first movement put there; that row is
+kept as the dated sibling this paragraph displaces rather than rewritten, per the rule this file's own chain
+states. The cells now read 51735029645, 1133 and `4fb9b6b05e95464c8542912b6ef2899359b55d00`, and both halves
+of that pair were re-measured on the day of the move rather than carried: `gh run view --json jobs` on the
+run reports one suite job, `159932586148`, printing `Ran 1133 tests in 208.907s` then `OK` with zero jobs
+concluding `failure`, and `git ls-remote --heads origin main pre-main` reads that revision on both refs. The
+direction of this move is the point that needs saying, because the twenty-first band had to argue the
+opposite one: it moved backwards onto an older green because the newest settled consolidated verdict in the
+lineage had concluded `failure`, and a verdict that settled red is not citable. Here the red sits behind the
+revision being cited rather than ahead of it, so the citation goes forwards for the first time in this chain
+without a reader having to reconstruct which green was last.
+
+**For the first time in this chain the tests cell equals the count the frozen tree itself derives.** The
+instrument is the ledger's standing one, `grep -c -E "^[[:space:]]*def test_[A-Za-z0-9_]+[[:space:]]*\("
+tests/test_*.py` summed over the 81 tracked modules, and at the tree carrying these cells it returns 1133 --
+the figure the cited job printed, so the cell and the freeze no longer disagree in that respect and the
+six-method gap the twenty-first paragraph had to keep apart is closed by the merge that caused it rather than
+by a different number being written. That agreement does not make the verdict local: `verdict_at_source_revision`
+stays `false` and `verdict_revision_relation` stays `STRICT_ANCESTOR_OF_FROZEN_REVISION`, for the arithmetic
+the eighteenth paragraph states and no fold escapes -- the frozen revision is going to carry this file's later
+bytes and the manifest cannot digest its own following writing.
+
+**The cited revision is not a green commit, and a citation that names only the verdict must not be read as
+saying it is.** Two sibling workflows concluded `failure` at `4fb9b6b05e95`: OAIF typed-boundary check
+`51735029642`, whose ceiling literal had never been true of the command beside it, and Publish OAIF candidate
+Pages surface `51735029633`, whose own PRD-160 gate read a verdict that the same push had started minutes
+earlier and refused it as unsettled. The attributions, the three annotations, the ceiling that falls and the
+four executed arms of the corrected gate are in the ledger's twenty-second band, which is where measurement
+lives; this record names them so that the phrase "the last settled green consolidated verdict" cannot be
+read as "this commit is green", and it measures nothing about either run and re-derives nothing from them.
+
+**What did not travel, stated because the paragraph above would otherwise be the only place a reader looks.**
+The digest index is the same bytes at this tip and at the cited revision:
+`22c5adc67de7eff64249c8a92cd1d2610020a2ff0b2e03640a3c5480447ff2bc` over 29 artifacts at 8,885 B, taken from
+two clean worktrees with `python -m oaif digest-index --out <file>` and hashed, because that record prints
+`revision: NOT_RECORDED` by its own rule and a value of it is only ever a worktree measurement against a
+named revision. It is unchanged for the reason the earlier paragraphs give when they claim it: this fold writes
+governance prose, two workflow files and three source annotations, and the index covers only the bindings,
+schemas and specification groups -- which is a statement about what this fold touches, not a renewal of
+the standing claim, since the twenty-first band showed that claim going false on a fold that did write an
+indexed path. Nothing in the retention terms moves: no artifact is dropped, no window changes, and no run is
+retrieved that the record did not already retain.
+
+**What this fold leaves open, and what arrived with it.** The verdict for the tree carrying these cells is
+dispatched by the push that lands it and is not measured here, so it is named as dispatched and claimed as
+nothing further; `release_authorization` stays NOT_GRANTED under owner decision G-4 whatever that run prints,
+and neither this file nor the gate in `publish.yml` records an approval, a reviewer or a normative admission.
+What arrived with this move is the three cells, these paragraphs, the ledger's twenty-second band and the two
+fixes it attests, followed by the register, census and freeze rebuild in the order the generators refuse --
+the freeze manifest last, because it censuses the tree the other two write. Nothing else in this file was
+edited.
+
 
 ## Prior release freeze manifests, and where their bytes are
 
