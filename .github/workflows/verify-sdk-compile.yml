@@ -11,8 +11,9 @@ name: OAIF SDK round-trip compile
 # claims a host measurement the generator does not make. This workflow does not change that posture.
 # It supplies the measurement the posture defers to: it installs a real native toolchain on a runner,
 # compiles the C, C++ and Rust round-trip programs with the exact ``toolchain.compile_commands`` each
-# manifest pins, runs the resulting binaries, and checks that each program prints the canonical
-# ``oaif/4.0.0`` review-value bytes its manifest pins. The dated measurement of a green run of this
+# manifest pins, runs the resulting binaries, and checks the printed bytes against the canonical
+# review-value pin each manifest records -- whose ``round_trip.carrier`` names the ``oaif/3.0.0``
+# interface grammar. The dated measurement of a green run of this
 # file is the record; the manifests keep saying ``GENERATED_NOT_COMPILED`` because at the moment they
 # are generated, no compilation has happened on the host that generated them.
 #
@@ -155,11 +156,56 @@ jobs:
         # against the canonical review value. It refuses a manifest claiming a host-measured
         # toolchain, which is the gate this workflow deliberately does not weaken.
         run: python -m oaif.sdk verify
+      - name: Bind this file's grammar claim to the constant the manifests pin
+        # The prose above once claimed the canonical ``oaif/<GRAMMAR_IDENTITY>`` review-value bytes.
+        # That was false, and false silently: the digest comparison below passes whatever grammar the
+        # text names, because ``oaif/sdk.py:49`` composes ``ROUND_TRIP_CARRIER`` from
+        # ``INTERFACE_GRAMMAR_IDENTITY`` (``oaif/__init__.py:54``), which owner decision G-1 split off
+        # from ``GRAMMAR_IDENTITY``. A wording fix alone would drift again, so this step reads the
+        # live constant, the thirteen committed carriers, and this file's own bytes, and refuses any
+        # grammar token in this file that is not the one the manifests carry. Vacuity is refused too:
+        # a file that stops naming a grammar at all has nothing left to check, so it fails here.
+        run: |
+          python - <<'PY'
+          import json, pathlib, re, sys
+          from oaif import GRAMMAR_IDENTITY, INTERFACE_GRAMMAR_IDENTITY
+          from oaif.sdk import ROUND_TRIP_CARRIER
+
+          text = pathlib.Path(".github/workflows/verify-sdk-compile.yml").read_text(encoding="utf-8")
+          manifests = sorted(pathlib.Path("sdk").glob("*/manifest.json"))
+          carriers = {json.loads(leaf.read_text(encoding="utf-8"))["round_trip"]["carrier"]
+                      for leaf in manifests}
+          claimed = sorted(set(re.findall(r"oaif/(\d+\.\d+\.\d+)", text)))
+          print(f"sdk trees carrying a manifest: {len(manifests)}")
+          print(f"oaif.GRAMMAR_IDENTITY          = {GRAMMAR_IDENTITY}")
+          print(f"oaif.INTERFACE_GRAMMAR_IDENTITY = {INTERFACE_GRAMMAR_IDENTITY}")
+          print(f"oaif.sdk.ROUND_TRIP_CARRIER     = {ROUND_TRIP_CARRIER}")
+          print(f"manifest round_trip carriers    = {sorted(carriers)}")
+          print(f"grammar tokens this file names  = {claimed}")
+          refusals = []
+          if len(manifests) != 13:
+              refusals.append(f"{len(manifests)} sdk trees carry a manifest, expected thirteen")
+          if carriers != {ROUND_TRIP_CARRIER}:
+              refusals.append("a committed manifest carrier is not oaif.sdk.ROUND_TRIP_CARRIER")
+          if ROUND_TRIP_CARRIER != f"canonical oaif/{INTERFACE_GRAMMAR_IDENTITY} review value bytes":
+              refusals.append("ROUND_TRIP_CARRIER no longer interpolates INTERFACE_GRAMMAR_IDENTITY")
+          if not claimed:
+              refusals.append("this file names no grammar version, so the claim has nothing to bind")
+          for version in claimed:
+              if version != INTERFACE_GRAMMAR_IDENTITY:
+                  refusals.append(f"this file names oaif/{version} anywhere, file-wide, while every "
+                                  f"manifest round_trip carrier pins oaif/{INTERFACE_GRAMMAR_IDENTITY}")
+          for refusal in refusals:
+              print(f"::error title=round-trip claim drift::{refusal}")
+          if refusals:
+              sys.exit(1)
+          print("OAIFSDK grammar claim bound: the prose names the grammar the manifests pin")
+          PY
       - name: Compile and run the C, C++ and Rust round-trip programs
         # Each tree is compiled with the exact ``toolchain.compile_commands`` its manifest pins (the
         # ``$OUT`` placeholder substituted with a temporary binary path), the binary is executed, and
-        # its ``OAIFSDK <language> <hex> <octets>`` line is checked against the canonical
-        # ``oaif/4.0.0`` review value and the manifest's own ``round_trip`` pin. Any missing
+        # its ``OAIFSDK <language> <hex> <octets>`` line is checked against the canonical review
+        # value and the manifest's own ``round_trip`` pin (carrier names ``oaif/3.0.0``). Any missing
         # toolchain, non-zero compile or run exit, malformed line, language mismatch, or digest
         # mismatch fails the job. The measurement table is written into the run summary before the
         # exit, so a red run still records what was and was not measured.
@@ -268,6 +314,10 @@ jobs:
         # reader needs in order to read a result -- green or red -- correctly.
         if: always()
         run: |
+          # The carrier the manifests pin is read live rather than restated here, so the published
+          # boundary statement cannot name a grammar the committed pins do not carry.
+          carrier="$(python -c 'from oaif.sdk import ROUND_TRIP_CARRIER; print(ROUND_TRIP_CARRIER)' \
+            2>/dev/null || echo NOT_READ_ON_THIS_RUNNER)"
           {
             echo "### What a pass on this job does not establish"
             echo
@@ -279,4 +329,6 @@ jobs:
             echo "authorization. The required consolidated verdict is the single job of that name in"
             echo "\`.github/workflows/verify.yml\`; the ten SDK trees this job does not compile stay at"
             echo "their manifest posture. No \`\`governance\`\` record may cite this run as a settled verdict."
+            echo
+            echo "Round-trip carrier the pinned bytes declare: \`$carrier\`."
           } >> "$GITHUB_STEP_SUMMARY"
