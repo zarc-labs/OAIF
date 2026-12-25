@@ -272,7 +272,7 @@ governance/capability-matrix.json,a2e48d4f0da75f273dc9e1182d72f8148fb5b105,29310
 governance/change-control.md,d482e812c0ae84f520183116d1f210332d6d55f6,26534,352,text,UTF-8 line scan,0,0
 governance/compatibility.json,2524b9fc348873586bc60e00c7440cbd54e38cf7,32201,520,text,UTF-8 line scan; JSON parse,0,0
 governance/completion-dashboard.md,f4a7fb544f7497eec432479b09fa2dc086af82fb,4749,115,text,UTF-8 line scan,0,0
-governance/completion-register.json,ff8906132e009cd2923d9723cff1a09f4cea5905,814787,1,text,UTF-8 line scan; JSON parse,0,0
+governance/completion-register.json,d81cdea7004a06d75cf0db41ee07985e45b24028,816001,1,text,UTF-8 line scan; JSON parse,0,0
 governance/contract-only-scope.md,c633a33dee5ce209b4a9b693823541bf1d44f786,7510,51,text,UTF-8 line scan,0,0
 governance/decision-model.md,bae6c4311efc869b2808065850d1d0d1ee10ccc5,14602,192,text,UTF-8 line scan,0,0
 governance/design-freeze.md,c6b2de2a1859d19a761c79527f973096352e55fe,11205,103,text,UTF-8 line scan,0,0
