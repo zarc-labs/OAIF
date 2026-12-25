@@ -370,11 +370,11 @@ class LayerContract(unittest.TestCase):
         self.assertTrue(edges, "the lane's edges back into the package are unread, so the "
                                 "boundary above is not being measured")
         # The package side of the boundary is a declaration too: the quarantined lane may reach the
-        # refusal primitive, the wire vocabulary and the profile registry, and nothing else. A new
+        # refusal primitive, the declarative catalogue plan, the wire vocabulary and the profile registry. A new
         # lane-to-package dependency widens what the shipped package must keep stable for a lane it
         # no longer ships, so it is refused here rather than discovered by an import error.
         self.assertEqual(sorted({target for _, target, _ in edges}),
-                         ["contract", "profile_registry", "wire"],
+                         ["catalog", "contract", "profile_registry", "wire"],
                          "the quarantined lane reached a new package module; the boundary it may "
                          "depend on is declared here")
         # Positive control: the reachability reader reports a campaign module through an

@@ -74,7 +74,7 @@ LOAD_BEARING = {
     # those citations load-bearing instead of decorative.
     "tools/native.py:268": "from oaif.dds_types import",
     "tools/native_accelerator.py:90": "from oaif.wire import",
-    "oaif/__main__.py:177": "from .contract import",
+    "oaif/__main__.py:161": "from .contract import",
     "tools/native.py:326": "importlib.import_module",
     # specification/architecture.md's stated-limitation paragraph names this function as the
     # run-time edge the static reader cannot see. The document loop above bounds-checks citations

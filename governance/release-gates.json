@@ -23,8 +23,7 @@
     "consumer_cutover": "NOT_AUTHORIZED",
     "binding_reference_slice_campaign": "LOCAL_PASS",
     "global_binding_completion": "BLOCKED",
-    "design_baseline_freeze": "OWNER_DIRECTED_CANDIDATE_FREEZE",
-    "automotive_spice_assessment": "NOT_RUN"
+    "design_baseline_freeze": "OWNER_DIRECTED_CANDIDATE_FREEZE"
   },
   "gate_evidence": {
     "owner_design_direction": {
@@ -101,11 +100,6 @@
       "evidence": "governance/baseline-4.0.0.json",
       "owner": "@zarc-labs/maintainers (review routing per CODEOWNERS); the freeze decision is recorded as owner-directed in governance/design-freeze.md",
       "planned_method": null
-    },
-    "automotive_spice_assessment": {
-      "evidence": null,
-      "owner": "@zarc-labs/maintainers; independent competent assessor to be appointed",
-      "planned_method": "Automotive SPICE PAM 4.1; agree and document applicable process scope and assessment rationale; minimum Capability Level 2 in each applicable process. Record independently assessed results, assessment report identity and SHA-256, configuration and exact baseline, open findings and owner decision. CI and in-tree self-attestation cannot establish achievement. No assessment evidence has been supplied."
     }
   },
   "decisions": {

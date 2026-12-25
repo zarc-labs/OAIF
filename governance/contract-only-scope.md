@@ -42,7 +42,7 @@ The strict whole-repository boundary is **not yet satisfied**: retained integrat
 
 ## CI execution and scope
 
-The required consolidated verification verdict runs the provider-free normative contract check and generated-artifact drift checks before provisioning native dependencies, retaining the existing native test and evidence steps until their independently qualified external replacements are admitted. The standalone collection workflow remains available to exercise the provider-free route without a native SDK. Its legacy-source and external mapping jobs remain distinct from that route. Both push and pull-request coverage reports now share `coverage-report.yml` and one instrument version, with event-specific jobs, preserved report formats and a manual selector. Advisory failures remain visible; artifacts are retained before a red campaign is propagated. Neither coverage nor CI results confer Automotive SPICE capability ratings or release authorization.
+The required consolidated verification verdict runs the provider-free normative contract check and generated-artifact drift checks before provisioning native dependencies, retaining the existing native test and evidence steps until their independently qualified external replacements are admitted. The standalone collection workflow remains available to exercise the provider-free route without a native SDK. Its legacy-source and external mapping jobs remain distinct from that route. Both push and pull-request coverage reports now share `coverage-report.yml` and one instrument version, with event-specific jobs, preserved report formats and a manual selector. Advisory failures remain visible; artifacts are retained before a red campaign is propagated. Neither coverage nor CI results confer independent qualification or release authorization. No process-assessment gate is imposed on the contract specification.
 
 ## Portable contract verification
 
@@ -53,3 +53,10 @@ python collection/dialect4/check_contracts.py
 ```
 
 This verifies the materialized collection index, independent 4.0.0 schema, declarations and accept/reject value cases. Physical qualification and external virtual-lab execution remain separate from this check. No real-time, physical behavior or runtime integration claim follows from a pass.
+
+
+## External reference-verification destination
+
+Owner-directed destination: [zarc-labs/OAIF-verification](https://github.com/zarc-labs/OAIF-verification), private companion repository. Its initial [locked source transfer](https://github.com/zarc-labs/OAIF-verification/commit/a7875e0d5d83ea4e969ead43b83bc3bdeb0086e2) preserves 48 source artifacts, including the native verification code, test peers and pinned environment, and locks all 50 historical native reference profiles to predecessor revision `375c31866d393bcd2ff56307db25efa4daa2400f`. The transferred tree was byte-verified, not independently qualified. The companion first exercises that exact predecessor; OAIF must not claim a later candidate was verified by that campaign. Retain the in-tree executable lane during migration until the companion runs against the replacement contract-only tree with complete traceability and no discarded obligations.
+
+The initial companion campaign and its retry were blocked before execution. No source test result or current-candidate qualification was produced by either attempt. Hosted execution must be restored before the successor lane can be validated.

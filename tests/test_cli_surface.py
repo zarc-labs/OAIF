@@ -2195,25 +2195,24 @@ class CliCommandExecution(unittest.TestCase):
         self.assertIn("unknown native profile", err)
         self.assertNotIn("Traceback", err)
 
-    def test_cli_native_lane_refusal_names_the_relocation(self):
-        # oaif/__main__.py:24-34: outside a repository checkout the lane import fails and the command
-        # refuses with the reason instead of silently dropping the verb. ``None`` in ``sys.modules``
-        # is what makes ``from tools import native`` raise ImportError, which is the state of a tree
-        # where tools/ is not on the path at all.
+    def test_cli_native_plan_does_not_depend_on_verification_lane(self):
+        # The contract command must emit the same declaration even when the external
+        # verification lane cannot be imported. This is a contract check, not an exercise.
+        expected = drive_cli(["native-plan", str(self.OBSERVATION), "count", "c_abi_u32"])
+        self.assertEqual((expected[0], expected[2]), (0, ""))
         saved = sys.modules.get("tools", _ABSENT)
         sys.modules["tools"] = None
         try:
-            code, out, err = drive_cli(["native-plan", str(self.OBSERVATION), "count", "c_abi_u32"])
+            actual = drive_cli(["native-plan", str(self.OBSERVATION), "count", "c_abi_u32"])
+            refused = drive_cli(["native-plan", str(self.OBSERVATION), "count", "unknown"])
         finally:
             if saved is _ABSENT:
                 del sys.modules["tools"]
             else:
                 sys.modules["tools"] = saved
-        self.assertEqual((code, out), (2, ""), "the native verb was dropped instead of refused")
-        self.assertIn("OAIF validation refused:", err)
-        self.assertIn("governance/relocation/relocation-register.csv", err)
-        self.assertIn("G-3", err)
-        self.assertNotIn("Traceback", err)
+        self.assertEqual(actual, expected)
+        self.assertEqual((refused[0], refused[1]), (2, ""))
+        self.assertIn("unknown native profile", refused[2])
 
     def test_cli_payload_unpack_round_trips_and_refuses_a_missing_input(self):
         code, packed, err = drive_cli_raw(["payload-pack", str(self.TEMPERATURE),

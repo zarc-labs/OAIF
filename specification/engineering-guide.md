@@ -56,7 +56,7 @@ make which of those imposed the condition attributable. `selection` stays `NOT_P
 - `python -m oaif model-plan CONTRACT MEMBER PROFILE`: exact restricted native-syntax model plan.
 - `python -m oaif model-export CONTRACT PLAN`: emits the projection the plan pins; unrepresentable semantics are refused, never dropped.
 - `python -m oaif model-assess CONTRACT PLAN ARTIFACT`: proves an artifact carries exactly the projection the plan pins. For the native text families that comparison is byte-for-byte; for the structured YAML and JSON families the artifact is re-parsed and compared by canonical content, so a reordered document still matches while non-JSON input, unsupported fields and added content are refused. `model-export` serialises a structured projection with sorted keys, a stated indent, no non-ASCII escaping beyond JSON's own and one final LF, so a checked-in artifact is reproducible without depending on the order the checker happened to build it in.
-- `python -m oaif native-plan CONTRACT MEMBER PROFILE`: exact native review-slice plan; exercise adapters through the test campaign.
+- `python -m oaif native-plan CONTRACT MEMBER PROFILE`: provider-free native review-slice declaration (no adapter import or execution); exercise adapters through the test campaign.
 
 ### Exchange a review value offline
 - `python -m oaif payload-pack CONTRACT VALUE`: canonical `oaif.review-payload/4.0.0` envelope bytes carrying a review value; optional exchange, no mandatory wire encoding.

@@ -18,6 +18,7 @@ from oaif.wire import PROFILE_VERSION, checked_value
 from tools.native_pins import ONNXRUNTIME_SDK_INPUT
 from tools.native_evidence import blocked, observation
 from oaif.profile_registry import NATIVE_PROFILES
+from oaif.catalog import native_plan
 
 # One row per folded native profile: the pinned library's own exchange it dispatches to. It is
 # declared empty here and filled by ``tools/native.py``, where the slice entry points and the profile
@@ -59,19 +60,8 @@ def _loader_observation(profile,names):
     return "the platform loader resolves "+(", ".join(visible) if visible else "none of "+" ".join(names))
 
 def plan(contract,member,profile):
-    validate(contract)
-    if not isinstance(profile,str) or profile not in PROFILES:
-        fail("profile","unknown native profile")
-    if not isinstance(member,str) or member not in contract["members"]:
-        fail("member","unknown member")
-    m=contract["members"][member]
-    if m["kind"]!="property" or m.get("type")!="uint32" or m.get("access")!="read":
-        fail("member","native slice requires read-only uint32 property")
-    if contract.get("profiles") or contract.get("facets") or contract.get("required_extensions"):
-        fail("contract","specialized semantics require separate admission")
-    return {"format":f"oaif.native-plan/{PROFILE_VERSION}","profile":profile,"profile_version":PROFILE_VERSION,
-            "contract":{"id":contract["id"],"version":contract["version"],"sha256":digest(contract)},
-            "member":member,"technology":PROFILES[profile],"scope":"ONE_MEMBER_NATIVE_REVIEW_ONLY"}
+    """Use the contract repository's provider-free declaration as the sole plan authority."""
+    return native_plan(contract,member,profile)
 
 def check_plan(contract,p,profile):
     if not isinstance(p,dict):fail("plan","invalid native plan")
