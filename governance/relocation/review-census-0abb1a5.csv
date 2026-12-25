@@ -283,7 +283,7 @@ governance/maturity-model.md,34147dc9820fd67157f570a39f820a88cfa1c8d1,23651,137,
 governance/missions/oaif-3.0.0-global-sdv-mission.md,27905ffed2bb94f8ccf658335dd56206e81dffb6,27864,1041,text,UTF-8 line scan,0,0
 governance/owner-decisions-2026-12-22.md,dce75f563fa39e485a7055b9b101422f6f2a562e,20283,113,text,UTF-8 line scan,0,0
 governance/owner-decisions-2026-12-23.md,ee9f345111d5c4d58dd2fcc37e444ad447263ee7,13774,131,text,UTF-8 line scan,0,0
-governance/owner-decisions-2026-12-24.md,2b1cfcce5065b0c9324576b8a47416f545a3233c,18645,217,text,UTF-8 line scan,0,0
+governance/owner-decisions-2026-12-24.md,d123e8d7bbd5d5183f4213fadb14331045ab76eb,20166,235,text,UTF-8 line scan,0,0
 governance/ownership/acquisition-register.md,d69d8ea6aae9164656bd6d870b64dc06d7f030e2,17669,66,text,UTF-8 line scan,0,0
 governance/ownership/classification.md,5f146c124047f942a3b892279579a75282b965d6,17027,222,text,UTF-8 line scan,0,0
 governance/ownership/itu-t-alignment.md,10a58db1b5b45c898c69ab0390f5daedcd5ba693,13608,153,text,UTF-8 line scan,0,0
@@ -305,7 +305,7 @@ governance/relocation/dialect4-contract-crosswalk.json,c1ef54d2c17cb784a073a0b12
 governance/relocation/dialect4-contract-crosswalk.md,1c61a4b544492f193a010985c0313e7e3fb1ce95,118896,1615,text,UTF-8 line scan,0,0
 governance/relocation/native-quarantine-2026-12-23.md,2549133b30046ff0dbfff9f2c99ef8a3f9e89689,22521,273,text,UTF-8 line scan,0,0
 governance/relocation/normative-status-ledger-seed.csv,6ec5805a31094833f5ebdcad7687296e4002761f,40149,550,text,UTF-8 line scan,0,0
-governance/relocation/owner-decision-request-F-11-surface-budget.md,43b6cb8b8cbb1882c954f23ce9fe048758cce307,24365,292,text,UTF-8 line scan,0,0
+governance/relocation/owner-decision-request-F-11-surface-budget.md,aee0edee2fabc965e9ab1784c9920d6227ee80de,25837,308,text,UTF-8 line scan,0,0
 governance/relocation/owner-decision-request-F-4-implementation.md,973f9afd8c9356a0f77968ba8d809002e38555fb,14848,188,text,UTF-8 line scan,0,0
 governance/relocation/published-surface-budget-2026-12-23.md,065835769d7fb052f721ad37a4824fe79ce08c66,33606,255,text,UTF-8 line scan,0,0
 governance/relocation/release-acceptance-matrix-4.0.0.md,f6bed1af728383db1768870460d0f28ef8eca40b,94970,645,text,UTF-8 line scan,0,0
@@ -349,7 +349,7 @@ oaif/sdk.py,c647c26888ccc7f8f92c0d0d6c7e0e9aaa32cb76,69705,1146,text,UTF-8 line 
 oaif/sdk_emitters.py,801de7edc2501e694abd9e83d1efc01aee8e99e9,39984,668,text,UTF-8 line scan; Python AST,0,0
 oaif/sdk_static.py,0a7b6a2dae5f3a9e2f0361c00e9a50c5b47f8769,28055,434,text,UTF-8 line scan; Python AST,0,0
 oaif/semantics.py,89aa1538379e948ac4a4dced1cb49c24cedb7ff0,47370,913,text,UTF-8 line scan; Python AST,0,0
-oaif/status.py,d81f70c9016d693e34af38206f2c0597e1c7e1d4,38767,665,text,UTF-8 line scan; Python AST,0,0
+oaif/status.py,a4fb3ee869e586472574eca070f56c2f82c3c02f,40924,689,text,UTF-8 line scan; Python AST,0,0
 oaif/status_io.py,870588bf7449a3961b019cd84e934b231a058246,24724,464,text,UTF-8 line scan; Python AST,0,0
 oaif/status_render.py,ccb8bdfd353f67bc6b1bf0ed385364836241dd30,30573,465,text,UTF-8 line scan; Python AST,0,0
 oaif/tck.py,c618a890e76e3a4984da07bfaac8d2815416be53,60440,1071,text,UTF-8 line scan; Python AST,0,0
@@ -622,7 +622,7 @@ tests/test_schema_resolution.py,980c8b32739bdc9ddf5230145dc40a1ec2583368,38300,6
 tests/test_sdk.py,839f78f248f04ac9e8672ff2aadce857d4054f58,33041,570,text,UTF-8 line scan; Python AST,0,0
 tests/test_semantics.py,ba4465cf8064c3b7eb49df2b59cc93349629c2a6,29145,517,text,UTF-8 line scan; Python AST,0,0
 tests/test_spec_claims.py,3fea32a4a457f15a82a5c3b23e8b5d694ab6d619,64793,1055,text,UTF-8 line scan; Python AST,0,0
-tests/test_status.py,a1abd2e60a487e897507d5cba3816c362015bb2e,117279,1772,text,UTF-8 line scan; Python AST,0,0
+tests/test_status.py,ab9fcead329a647d8b6f71fb841527e834a24fbc,120845,1823,text,UTF-8 line scan; Python AST,0,0
 tests/test_tck.py,f85b5aa696a1c3980376264061b76bcd9e9b5fb0,87773,1461,text,UTF-8 line scan; Python AST,0,0
 tests/test_temp_hygiene.py,cf52cd3b4d17326e6b1e42b764919d965bfd36ea,15144,284,text,UTF-8 line scan; Python AST,0,0
 tests/test_traceability.py,2eb4cf12528e67bc72671224bb83c840df7347a9,15647,302,text,UTF-8 line scan; Python AST,0,0
