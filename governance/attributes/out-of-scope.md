@@ -13,7 +13,7 @@ discharges no regulatory obligation, holds no certificate, performs no assessmen
 hardware. `governance/release-gates.json` records `normative_admission: APPROVED` since the owner
 decision of 2026-12-24 at `governance/adr/normative-admission-2026-12-24.md`, which admits the specification set and no attribute directory,
 alongside `rights_clearance: NOT_RECORDED`, `independent_review: NOT_RUN`, `independent_implementations: NOT_RUN`
-and `release_authorization: NOT_GRANTED`. `README.md:141` states publication, normative admission,
+and `release_authorization: NOT_GRANTED`. `README.md:163` states publication, normative admission,
 external licensing clearance, independent review, interoperability qualification, product acceptance,
 **safety certification** and production readiness are *not established*.
 

@@ -4,10 +4,10 @@ from __future__ import annotations
 import copy
 import json
 
-from model import (Contract, ModelError, canonical, syntax_alphabet, syntax_outside_alphabet,
+from model import (Contract, ModelError, canonical, record_format, syntax_alphabet, syntax_outside_alphabet,
                    syntax_sample, syntax_vocabulary)
 
-CORPUS_FORMAT = "oaif.conformance-corpus/4.0.0"
+CORPUS_FORMAT = record_format("conformance-corpus")
 
 
 def _base_encode(index, alphabet, length):

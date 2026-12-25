@@ -2,13 +2,13 @@
 
 Unsupported interactions/facets are refused rather than silently removed.
 """
-from model import Contract, ModelError, require, keys
+from model import Contract, FORMAT, ModelError, require, keys
 
 
 def project(doc):
     keys(doc, ("format","id","version","description","types","members"))
     require(doc["format"] == "oaif/3.0.0", "not legacy declaration")
-    result = {"format":"oaif/4.0.0", "identity":doc["id"], "revision":doc["version"],
+    result = {"format":FORMAT, "identity":doc["id"], "revision":doc["version"],
               "purpose":doc["description"], "types":{}, "interactions":{}}
     for t, src in doc["types"].items():
         kind = src["kind"]

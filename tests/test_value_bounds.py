@@ -9,6 +9,7 @@ import copy
 import json
 import re
 import unittest
+from unittest.mock import patch
 from fractions import Fraction
 
 from jsonschema import Draft202012Validator
@@ -591,6 +592,13 @@ class StructuralBounds(unittest.TestCase):
                 # length. The location is pinned; the reason clause is per-kind.
                 refuse(lambda: validate_value(self.structured, select(kind, past)),
                        where="$.value")
+        # A payload outside the declared byte bound must be refused before lexical scanning.
+        with patch("oaif.value._lowercase_hex", side_effect=AssertionError("oversized octets were scanned")):
+            refuse(lambda: validate_value(self.structured, select("Blob", "ab" * 129)),
+                   where="$.value: expected bounded lowercase hexadecimal octets")
+        for invalid in ("AB", "0g", "０a", "a"):
+            refuse(lambda: validate_value(self.structured, select("Blob", invalid)),
+                   where="$.value: expected bounded lowercase hexadecimal octets")
         # UTF-8 byte length, not code-point count, bounds text and map keys.
         emoji = "\U0001f600"
         self.assertIsNone(validate_value(self.structured, select("Label", emoji * 16)))

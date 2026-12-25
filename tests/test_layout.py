@@ -35,6 +35,19 @@ def read(relative: str):
 
 class LayoutTests(unittest.TestCase):
     def test_inventory(self):
+        # The independent normative CI route must not check out any external repository,
+        # install the verification SDK set, or execute an external provider campaign.
+        import yaml
+        workflow = yaml.safe_load((ROOT / ".github/workflows/verify-collection-4.yml").read_text(encoding="utf-8"))
+        steps = workflow["jobs"]["contract-only"]["steps"]
+        checkouts = [step for step in steps if str(step.get("uses", "")).startswith("actions/checkout@")]
+        self.assertEqual(len(checkouts), 1)
+        self.assertNotIn("repository", checkouts[0].get("with", {}))
+        self.assertEqual([step["run"] for step in steps if "run" in step], [
+            "python -m pip install -r requirements.txt",
+            "python -B collection/dialect4/check_contracts.py",
+            "python -B -m unittest discover -s tests -p test_dialect4.py -k test_collection_projection_and_schema",
+        ])
         manifest = read("manifest.json")
         index = read("dialect4/collection-index.json")
         declared = {

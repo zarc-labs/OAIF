@@ -3,12 +3,14 @@ from fractions import Fraction
 from functools import lru_cache
 import math, re
 from typing import Any
-from .contract import (PRIMITIVES, NUMERIC, INT_RX, DEC_RX, MAX_TOKEN, exact, check_range,
+from .contract import (PRIMITIVES, NUMERIC, MAX_TOKEN, exact, check_range,
                        check_tree, fail, structural, validate)
 from .semantics import (PIN_FIELDS, PIN_ID, PIN_SHA, PIN_VERSION, check_boolean, check_pin,
                         check_unit, refuse_exceptional)
 
-HEX = re.compile(r"[0-9a-f]*\Z")
+def _lowercase_hex(token: str) -> bool:
+    """Linear, ASCII-only hexadecimal check; callers impose their width or size bound first."""
+    return all(char in "0123456789abcdef" for char in token)
 # Every float domain this profile admits, as (exponent bits, significand bits). The pair fixes
 # both the width of the stored bit pattern and, with the implicit-bias rule below, the exact
 # set of rational numbers the domain can name.
@@ -137,7 +139,7 @@ def numeric_value(t: str, v: object, where: str) -> Fraction:
         fail(where, "numeric review values must be quoted strings")
     if t in FLOATS:
         e, m = FLOATS[t]
-        if len(v) * 4 != e + m + 1 or not HEX.fullmatch(v):
+        if len(v) * 4 != e + m + 1 or not _lowercase_hex(v):
             fail(where, f"{t} needs {((e+m+1)//4)} lowercase hexadecimal digits")
         bits=int(v,16)
         sign=bits >> (e+m)
@@ -151,13 +153,13 @@ def numeric_value(t: str, v: object, where: str) -> Fraction:
     if len(v)>MAX_TOKEN:
         fail(where, "numeric value string too long")
     f=exact(v,where)
-    if t == "decimal" and not DEC_RX.fullmatch(v):
+    if t == "decimal" and "/" in v:
         fail(where, "decimal requires canonical decimal string")
     if t == "rational" and "." in v:
         fail(where, "rational requires canonical integer or reduced fraction")
     match=re.fullmatch(r"(u?)int(8|16|32|64)", t)
     if match:
-        if not INT_RX.fullmatch(v):
+        if "/" in v or "." in v:
             fail(where,"integer requires canonical integer string")
         check_range([v,v],t,where)
     return f
@@ -202,7 +204,7 @@ def validate_value(contract: dict, document: dict) -> None:
             if not isinstance(v,str) or len(v.encode("utf-8"))>d["max_bytes"]:
                 fail(loc,"text exceeds UTF-8 byte limit or is not text")
         elif k=="bytes":
-            if not isinstance(v,str) or len(v)%2 or not HEX.fullmatch(v) or len(v)//2>d["max_bytes"]:
+            if not isinstance(v,str) or len(v)%2 or len(v)//2>d["max_bytes"] or not _lowercase_hex(v):
                 fail(loc,"expected bounded lowercase hexadecimal octets")
         elif k=="record":
             if not isinstance(v,dict):fail(loc,"record requires object")

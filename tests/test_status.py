@@ -405,6 +405,10 @@ class StatusRecordChecks(unittest.TestCase):
                 continue
             (declared if artifact_id.startswith(base) else offsite)[rel] = artifact_id
         self.assertTrue(declared)
+        grammar_path = "collection/dialect4/schema.json"
+        self.assertIn(grammar_path, declared, "normative grammar has no published canonical identity")
+        self.assertNotEqual(declared[grammar_path], declared["schemas/interface.schema.json"],
+                            "normative and compatibility schemas share one identity")
         # Anti-vacuity for the widening: a census that still only saw `schemas/` would pass every
         # assertion below while being exactly the census that missed the moved schema.
         self.assertTrue([rel for rel in declared if not rel.startswith("schemas/")],

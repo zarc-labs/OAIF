@@ -15,23 +15,43 @@ OAIF is an automotive-first, open semantic interface framework for intelligent c
 
 Each verb maps to a command or record that exists in this tree: `validate` and `normalize` (semantic authoring checks), `binding-catalog`, `wire-plan`, `model-plan` and `native-plan` (binding review records), `baseline-verify` (the freeze manifest), and `compare`, `offer`, `requirement` and `match` (evolution review). The tool deliberately does not advertise discovery or connection: the candidate defines binding review records, not a discovery wire protocol or automatic runtime deployment tool (see [Interoperability](specification/interoperability.md)). Its own output states the same boundary: `card` prints `Review only. Runtime qualification not assessed.`, and `binding-catalog` reports `qualification: NOT_ASSESSED_BY_REFERENCE_TOOL` with `completion: BLOCKED`.
 
-```yaml
-format: oaif/4.0.0
-id: org.example.cabin_temperature
-version: "1.0.0"
-description: Reports the current cabin temperature.
-members:
-  temperature:
-    kind: property
-    type: float32
-    access: read
-    unit: Cel
-    range: ["-40", "85"]
+```json
+{
+  "format": "oaif/4.0.0",
+  "identity": "org.example.cabin_temperature",
+  "revision": "1.0.0",
+  "purpose": "Reports the current cabin temperature.",
+  "types": {
+    "Temperature": {
+      "form": "number",
+      "representation": "rational",
+      "bounds": [
+        "-40",
+        "85"
+      ],
+      "unit": "Cel"
+    }
+  },
+  "interactions": {
+    "temperature": {
+      "interaction": "observation",
+      "availability": "required",
+      "purpose": "Current cabin temperature.",
+      "value": "Temperature"
+    }
+  }
+}
 ```
 
-**Which grammar that token belongs to.** The example above declares `format: oaif/4.0.0`, and that identity is carried by the normative dialect record `collection/dialect4/schema.json` (title *OAIF 4.0.0 offline authoring dialect*, `properties.format.const = oaif/4.0.0`); the published `schemas/interface.schema.json` no longer claims it — owner decisions G-1 and G-2 in [governance/owner-decisions-2026-12-23.md](governance/owner-decisions-2026-12-23.md) split the tokens, so that file now validates the same `format` path against `oaif/3.0.0` and labels itself `x-oaif-normative-status: COMPATIBILITY` with `x-oaif-successor: collection/dialect4/schema.json`, which is the grammar its own 25-record corpus already declared. This is a split of *standing*, not of bytes: no record in the 3.0 corpus was rewritten to 4.0.0, and nothing was deleted. Stated limit — the dialect record has no `$id`, so no URI resolves to `oaif/4.0.0` yet; completing that is the unexecuted limb of G-2 and remains an owner decision, not something this README closes.
+Save this declaration as `cabin-temperature.json` and validate it with the independent normative checker:
 
-A single semantic model; controlled YAML for humans; normalized JSON for machines;
+```sh
+python collection/dialect4/cli.py validate cabin-temperature.json
+```
+
+The normative record grammar and its canonical schema identity are defined in [the 4.0 authoring schema](collection/dialect4/schema.json). `schemas/interface.schema.json` remains the compatibility grammar at its previously published identity; it declares the distinct `oaif/3.0.0` token. The normative schema has its own new identity, so neither the legacy schema URI nor its bytes are silently reassigned. The root `python -m oaif validate` route still serves the compatibility checker until the migration is complete; its examples must not be presented as normative 4.0 contracts.
+
+The normative authoring dialect uses JSON. The separate compatibility checker supports controlled YAML; reconciling its authoring surface is an outstanding migration task. The goal is a single semantic model;
 optional standards-based bindings; no mandatory runtime, middleware, OS, programming language, cloud, AI, or commercial tool. Specialized requirements are additive profiles, not new languages. Existing or future data formats can be pinned explicitly; unfamiliar mandatory semantics never pass silently. Compose independent contracts rather than creating one monolithic interface.
 
 ## Start here
@@ -140,6 +160,6 @@ reference slices, not complete native protocol conformance, and 0 entries are fu
 120 targets remain in the qualification backlog. See the [global catalog](bindings/catalog.json)
 and the derived current snapshot in the [verification boundary](governance/verification.md).
 
-This is a proposed OAIF 4.0.0 baseline developed as a fresh design. It does not provide historical API support, migration shims or old release artifacts. Past tags and Git history are not rewritten. No existing product pin is changed. Publication, external licensing clearance, independent review, interoperability qualification, product acceptance, safety certification and production readiness are **not established**. Normative admission of the candidate's specification set is the one governance decision that has been recorded, by owner decision on 2026-12-24 at `governance/adr/normative-admission-2026-12-24.md`; it admits text, not a release. See [release gates](governance/release-gates.json).
+This is a proposed OAIF 4.0.0 baseline developed as a fresh design. It does not provide historical API support, migration shims or old release artifacts. Past tags remain intact until the mandatory release and Automotive SPICE assessment gates pass and historical refs and release assets have been backed up. The owner intends one stable release tag, with no history rewrite or silent product pin change. Publication, external licensing clearance, independent review, interoperability qualification, product acceptance, safety certification and production readiness are **not established**. Normative admission of the candidate's specification set is the one governance decision that has been recorded, by owner decision on 2026-12-24 at `governance/adr/normative-admission-2026-12-24.md`; it admits text, not a release. See [release gates](governance/release-gates.json).
 
 Eligible original new material is proposed under Apache-2.0; see [LICENSE](LICENSE). External material is referenced, not incorporated by implication.

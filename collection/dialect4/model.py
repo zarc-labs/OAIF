@@ -11,7 +11,14 @@ from fractions import Fraction
 from pathlib import Path
 from typing import Any
 
-FORMAT = "oaif/4.0.0"
+SCHEMA_PATH = Path(__file__).resolve().with_name("schema.json")
+FORMAT = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))["properties"]["format"]["const"]
+DIALECT_IDENTITY = FORMAT.removeprefix("oaif/")
+
+
+def record_format(kind: str) -> str:
+    """Compose a record's format token from the normative grammar, not the release number."""
+    return f"oaif.{kind}/{DIALECT_IDENTITY}"
 PRIMITIVES = {"uint32", "uint64", "int32", "int64", "bool", "rational"}
 
 ACTION_STATES = ("idle", "running", "succeeded", "failed", "cancelled")
@@ -65,7 +72,10 @@ def read_json(path: Path):
             require(k not in result, "duplicate JSON member")
             result[k] = v
         return result
-    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=pairs)
+    def reject_constant(token):
+        raise ModelError(f"non-JSON constant: {token}")
+    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=pairs,
+                      parse_constant=reject_constant)
 
 
 def canonical(value):
@@ -73,7 +83,7 @@ def canonical(value):
 
 
 SYNTAX_NAME = re.compile(r"[a-z][a-z0-9_]*\Z")
-SYNTAX_FORMAT = "oaif.syntax-classes/4.0.0"
+SYNTAX_FORMAT = record_format("syntax-classes")
 SYNTAX_VOCABULARY = Path(__file__).resolve().parent / "syntax-classes.json"
 
 _vocabulary = None

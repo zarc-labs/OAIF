@@ -28,6 +28,22 @@ on:
 permissions:
   contents: read
 jobs:
+  contract-only:
+    name: Portable normative contract verification
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12.16'
+      - run: python -m pip install -r requirements.txt
+      - name: Validate normative declarations, schema and portable conformance cases
+        run: python -B collection/dialect4/check_contracts.py
+      - name: Validate the published example through the normative CLI
+        run: python -B -m unittest discover -s tests -p test_dialect4.py -k test_collection_projection_and_schema
   collection:
     runs-on: ubuntu-24.04
     timeout-minutes: 20

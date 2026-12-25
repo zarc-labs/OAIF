@@ -19,8 +19,8 @@ that this register reads and cannot write.
   13 rows -- see each row's own `acceptance_gate` field.
 - `PHYSICAL_HARDWARE_REQUIRED`: 7 row(s)
   `GSDV-06`, `GSDV-19`, `GSDV-21`, `GSDV-24`, `GSDV-28`, `GSDV-57`, `GSDV-66`
-- `INDEPENDENT_ASSESSMENT_REQUIRED`: 14 row(s)
-  14 rows -- see each row's own `acceptance_gate` field.
+- `INDEPENDENT_ASSESSMENT_REQUIRED`: 15 row(s)
+  15 rows -- see each row's own `acceptance_gate` field.
 - `OEM_OR_SUPPLIER_ACCESS_REQUIRED`: 3 row(s)
   `GSDV-32`, `GSDV-69`, `GSDV-71`
 
@@ -230,6 +230,7 @@ stale paragraph behind.
 
 | Gate | Recorded value | Qualification state |
 | --- | --- | --- |
+| `GATE-automotive_spice_assessment` | NOT_RUN | NOT_RUN |
 | `GATE-binding_reference_slice_campaign` | LOCAL_PASS | NOT_RUN |
 | `GATE-consumer_cutover` | NOT_AUTHORIZED | NOT_RUN |
 | `GATE-design_baseline_freeze` | OWNER_DIRECTED_CANDIDATE_FREEZE | NOT_RUN |
@@ -260,10 +261,10 @@ stale paragraph behind.
   23 rows -- see each row's own `acceptance_gate` field.
 - `dependencies_and_rights_documented`: 193 not satisfied, 0 not assessed
   193 rows -- see each row's own `acceptance_gate` field.
-- `documentation_matches_implementation`: 0 not satisfied, 477 not assessed
-  477 rows -- see each row's own `acceptance_gate` field.
+- `documentation_matches_implementation`: 0 not satisfied, 478 not assessed
+  478 rows -- see each row's own `acceptance_gate` field.
 
-159 rows state no implementation yet, so the criteria about behaviour are not
+160 rows state no implementation yet, so the criteria about behaviour are not
 applicable to them and their gate reads as a work item rather than a pass.
 
 `documentation_matches_implementation` is the criterion no checker in this repository can
@@ -282,7 +283,7 @@ assessed for every row, and no row is reported ready.
 | NATIVE_TARGET_INTEROPERABILITY_VERIFIED | 0 |
 | PHYSICAL_HARDWARE_QUALIFIED | 0 |
 | INDEPENDENTLY_APPROVED | 0 |
-| UNDECLARED | 298 |
+| UNDECLARED | 299 |
 
 0 rows reach the rung an independent implementation provides and 0
 reach a native-target interchange. Both rungs belong to parties outside this repository,

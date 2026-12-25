@@ -12,6 +12,7 @@ import builtins
 import copy
 import json
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -27,7 +28,7 @@ _PATH_BEFORE = list(sys.path)
 sys.path[:0] = [str(FIXTURE_DIR), str(DIALECT)]
 
 from jsonschema import Draft202012Validator
-from model import Contract, ModelError, read_json
+from model import Contract, FORMAT, ModelError, read_json
 from project import project
 from bindings import encode_json, decode_json, encode_table, decode_table
 from sdk import python_sdk, javascript_sdk
@@ -88,6 +89,28 @@ class DialectTests(unittest.TestCase):
         cls.study = Contract(read_json(HERE/"study-contract.json"))
 
     def test_collection_projection_and_schema(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        _before, fence, snippet = readme.partition("```json\n")
+        self.assertTrue(fence, "README has no normative JSON example")
+        raw, end, _after = snippet.partition("\n```")
+        self.assertTrue(end, "README's normative JSON example has no closing fence")
+        example = json.loads(raw)
+        self.assertEqual(example["format"], FORMAT)
+        self.assertEqual(FORMAT, self.schema.schema["properties"]["format"]["const"])
+        self.schema.validate(example)
+        contract = Contract(example)
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "readme-contract.json"
+            path.write_text(raw, encoding="utf-8")
+            result = subprocess.run([sys.executable, str(HERE / "cli.py"), "validate", str(path)],
+                                    capture_output=True, text=True, timeout=30)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(json.loads(result.stdout), contract.declaration())
+            for malformed in ('{"value": NaN}', '{"value": Infinity}', '{"value": -Infinity}',
+                              '{"value": 0, "value": 1}'):
+                path.write_text(malformed, encoding="utf-8")
+                with self.assertRaises(ModelError):
+                    read_json(path)
         self.assertEqual(len(self.contracts),25)
         count=0
         for c in self.contracts:

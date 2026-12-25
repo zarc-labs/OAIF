@@ -37,6 +37,17 @@
           "The owner's decision recorded in governance/release-gates.json: this register reports the value it finds there and holds no authority to set it."
         ],
         "verification_status": "NOT_RUN"
+      },
+      "GATE-automotive_spice_assessment": {
+        "known_limitations": "No independent Automotive SPICE assessment is recorded. In-tree policy, automated traceability and an owner decision cannot establish a process capability rating.",
+        "next_action": "Agree the PAM 4.1 assessment scope with the responsible assessor, assess each applicable process and record the actual report identity, SHA-256, assessed baseline, process capability ratings and findings before release authorization.",
+        "remaining_dependencies": [
+          "Independent competent assessor and formally agreed scope.",
+          "Objective assessment evidence and externally pinned assessment report demonstrating the target in each applicable process."
+        ],
+        "external_blockers": [
+          "INDEPENDENT_ASSESSMENT_REQUIRED"
+        ]
       }
     },
     "requirement": {

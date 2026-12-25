@@ -31,6 +31,7 @@ EXPECTED_GATES = {
     "external_binding_qualification": {"COMPLETE", "NOT_RUN"},
     "hardware_and_runtime_qualification": {"COMPLETE", "NOT_RUN"},
     "production_qualification": {"COMPLETE", "NOT_RUN"},
+    "automotive_spice_assessment": {"COMPLETE", "NOT_RUN"},
     "security_and_trust_qualification": {"COMPLETE", "NOT_RUN"},
     "supply_chain_integrity": {"COMPLETE", "NOT_RUN"},
     "release_authorization": {"GRANTED", "NOT_GRANTED"},
@@ -49,6 +50,7 @@ ADMISSION_POSITIVE = {
     "external_binding_qualification": "COMPLETE",
     "hardware_and_runtime_qualification": "COMPLETE",
     "production_qualification": "COMPLETE",
+    "automotive_spice_assessment": "COMPLETE",
     "security_and_trust_qualification": "COMPLETE",
     "supply_chain_integrity": "COMPLETE",
     "release_authorization": "GRANTED",
@@ -72,6 +74,7 @@ PRESERVED = {
     "external_binding_qualification": "NOT_RUN",
     "hardware_and_runtime_qualification": "NOT_RUN",
     "production_qualification": "NOT_RUN",
+    "automotive_spice_assessment": "NOT_RUN",
     "security_and_trust_qualification": "NOT_RUN",
     "supply_chain_integrity": "NOT_RUN",
     "release_authorization": "NOT_GRANTED",
@@ -283,6 +286,9 @@ class ReleaseGates(unittest.TestCase):
         self.assertRegex(doc["candidate_version"], r"^\d+\.\d+\.\d+$")
         gates = doc["gates"]
         self.assertEqual(set(gates), set(EXPECTED_GATES), "gate key set drifted from the recorded gates")
+        self.assertEqual(gates["automotive_spice_assessment"], "NOT_RUN")
+        self.assertIsNone(doc["gate_evidence"]["automotive_spice_assessment"]["evidence"])
+        self.assertEqual(gates["release_authorization"], "NOT_GRANTED")
         for name, value in gates.items():
             with self.subTest(gate=name):
                 self.assertIsInstance(value, str)
