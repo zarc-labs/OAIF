@@ -33,11 +33,16 @@ if str(ROOT / "tests") not in sys.path:
     sys.path.insert(0, str(ROOT / "tests"))
 
 from probe_bounds import GIT_BOUND_SECONDS, run_bounded
-from collection_lane import COMPAT_FORMAT, DIALECT_DIR, DIALECT_FORMAT
-# The two grammar categories are read from the packaged authorities rather than spelled in the
-# assertion messages below: tests/test_version_authority.py refuses a second place a release has
-# to remember, and the messages are value positions in that census.
-from oaif import GRAMMAR_IDENTITY as DIALECT_VERSION, INTERFACE_GRAMMAR_IDENTITY as COMPAT_VERSION
+# The two grammar identities are read from an authority rather than spelled in the assertion messages
+# below: tests/test_version_authority.py refuses a second place a release has to remember, and those
+# messages are value positions in that census. They come through the lane fixture -- which composes
+# each from ``oaif.GRAMMAR_IDENTITY`` / ``oaif.INTERFACE_GRAMMAR_IDENTITY`` at
+# ``tests/collection_lane.py:61-63`` -- and not from a direct ``import oaif``, because this module is
+# recorded wholly-static in tests/test_evidence_classes.py on the stated ground that it neither imports
+# the checker nor starts a program other than git. Importing the package here would make that recorded
+# reason false rather than merely stale, and the crosswalk's subject is two committed trees.
+from collection_lane import (COMPAT_FORMAT, DIALECT_DIR, DIALECT_FORMAT,
+                             GRAMMAR as DIALECT_VERSION, INTERFACE as COMPAT_VERSION)
 
 RECORD_PATH = ROOT / "governance" / "relocation" / "dialect4-contract-crosswalk.json"
 PROSE_PATH = ROOT / "governance" / "relocation" / "dialect4-contract-crosswalk.md"
