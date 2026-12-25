@@ -316,7 +316,7 @@ governance/relocation/relocation-register.csv,eb800c120e81c6d4410f0548cf5e157a44
 governance/relocation/wp-accounting-4.0.0.md,d024962d2949616016fef7f3e9bc5c05d963eddb,37395,208,text,UTF-8 line scan,0,0
 governance/terminology.md,088cbbd2e02ec8090f2b23cc5a248a7f6bc75bd6,16447,199,text,UTF-8 line scan,0,0
 governance/tool-qualification.md,c8d559037cbe31efc03d7154eccd9bbc75b003f6,12989,168,text,UTF-8 line scan,0,0
-governance/verification.md,2b360cc427ffdd5e4d18c1993a8411b6dabd84a9,423329,1673,text,UTF-8 line scan,0,0
+governance/verification.md,1bf86e979a189b13723063e9ee3d11e7963a20c4,428083,1682,text,UTF-8 line scan,0,0
 grammar/DECISION.md,36ffbe6ceaffc3894f2b436272a719b52d866086,35880,365,text,UTF-8 line scan,0,0
 grammar/capability-matrix.md,46a1e8c94029662460ecd4654610ec0670fe1c0c,58687,364,text,UTF-8 line scan,0,0
 grammar/contract-manifest.schema.json,51e7f82d3d4ff95ede3f2011d38c1a6d8e2d1e6a,25328,601,text,UTF-8 line scan; JSON parse,0,0
@@ -456,7 +456,7 @@ sdk/WEBASSEMBLY/manifest.json,303f6cae9fd92dee7eabe9f9c1645a3b9a7833bd,5121,1,te
 sdk/WEBASSEMBLY/oaif_contract.wat,988506999a7e6e7d4c295e8ce7be7631868efe9d,3318,62,text,UTF-8 line scan,0,0
 sdk/WIT_WASI/manifest.json,06f20b083d7be9fc4a000117bf19faf9e0f99b60,5380,1,text,UTF-8 line scan; JSON parse,0,0
 sdk/WIT_WASI/oaif_contract.wit,9aad9c67194b4c311a1ae2f263b852169cf6c8f2,2949,74,text,UTF-8 line scan,0,0
-specification/architecture.md,aa4672a7aa517513948a025f9a9b3f928eaa7b0f,33308,284,text,UTF-8 line scan,0,0
+specification/architecture.md,43db14fd66b2031f005d22808fd25efe2b135e74,33595,284,text,UTF-8 line scan,0,0
 specification/assurance.md,e68b5f1bf1704c5a8fe9c322002a635b1feb106a,12313,105,text,UTF-8 line scan,0,0
 specification/core.md,b47139609f9406aaadc3a669eda40c75c988e429,56839,221,text,UTF-8 line scan,0,0
 specification/engineering-guide.md,e7020b58e72fb52309c3b98acf651c9ae855a2f5,23877,191,text,UTF-8 line scan,0,0
@@ -551,7 +551,7 @@ tests/peers/observation.mjs,b2506e53e36facbd99b98d44f63fd3b60dbabe83,9442,200,te
 tests/peers/onnx_observation.c,94cf1c2a264fdf39dbd1eca99be5d6bfd16f572f,6276,137,text,UTF-8 line scan,0,0
 tests/probe_bounds.py,e665412825d86636f5434120cacb1d43abb7a358,6902,148,text,UTF-8 line scan; Python AST,0,0
 tests/test_architecture.py,94c48fb1c14a5e48213e8325e7a2f60671ebec2d,28119,469,text,UTF-8 line scan; Python AST,0,0
-tests/test_architecture_inventory.py,f96879458b23b085816e187554d45217e3a59328,33666,598,text,UTF-8 line scan; Python AST,0,0
+tests/test_architecture_inventory.py,c28ef5b4214cb012269ce21b5cce3e4f4c5b974f,33660,598,text,UTF-8 line scan; Python AST,0,0
 tests/test_artifact_classes.py,8ad36e188448cf2dbfe4dff81f80e7a5dd5f02ac,57017,942,text,UTF-8 line scan; Python AST,0,0
 tests/test_assurance_evidence.py,abf89f7e3fc04aa989b7d3a2695d39a38b960229,32432,578,text,UTF-8 line scan; Python AST,0,0
 tests/test_assurance_retention.py,9aa0094bc03726a903dbca20ead256d09d073f00,12626,227,text,UTF-8 line scan; Python AST,0,0
