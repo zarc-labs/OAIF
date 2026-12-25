@@ -944,6 +944,72 @@ class StatusRecordChecks(unittest.TestCase):
                          "host-built bytecode counted as repository content")
         self.assertEqual(members, sorted(members), "the citation census is not deterministic")
 
+    def test_ps_surface_is_invariant_to_untracked_working_tree_residue(self):
+        """The same revision derives the same surface whether or not the tree has been worked in.
+
+        Two routes build this site: a hosted runner that checks out a clean tree, and a contributor
+        or a campaign lane that has run the suite in place. The second leaves bytes the first never
+        sees -- compiled caches, an installed or generated file inside a cited tree, a directory a
+        finished relocation left standing at the retired name. None of it is tracked, so none of it
+        is repository content, and a derivation that reads it publishes rows and digests no freeze
+        record pins. Measured before the guard landed: one stray file inside `schemas/` moved the
+        surface from 319 to 320 published files, and one stray directory resolved as a cited
+        directory with no tracked member and added two recorded gaps, changing `status.json`.
+
+        So the residue is seeded here rather than argued: caches under two cited trees, a plain file
+        and a bare directory inside the schema tree, and a file whose name the census would sort
+        among the schemas. Both the primitive and the whole build are then re-read, and the build
+        must answer with the record it made before the seeding, byte for byte.
+        """
+        before, before_files = status.build(COMMIT)
+        created_files = []
+        created_dirs = []
+        residue = ("schemas/__residue_probe__.json", "schemas/zz-residue-probe.json",
+                   "tests/__pycache__/residue-probe.cpython-000.pyc",
+                   "oaif/__pycache__/residue-probe.cpython-000.pyc")
+        stray_dir = "schemas/__residue_probe__"
+        try:
+            for rel in residue:
+                path = ROOT / rel
+                if not path.parent.is_dir():
+                    path.parent.mkdir(parents=True)
+                    created_dirs.append(path.parent)
+                path.write_bytes(b"{}" if rel.endswith(".json") else b"residue-probe")
+                created_files.append(path)
+            (ROOT / stray_dir).mkdir()
+            created_dirs.append(ROOT / stray_dir)
+            listing = status_io.committed_file_names("schemas")
+            expected = {path.split("/", 1)[1] for path in baseline.tracked_paths()
+                        if path.startswith("schemas/")}
+            self.assertEqual(set(listing), expected,
+                             "the publication census of a cited tree is not its tracked content")
+            for name in ("__residue_probe__.json", "zz-residue-probe.json", "__residue_probe__"):
+                self.assertNotIn(name, listing,
+                                 f"an untracked {name} entered the publication census")
+            for rel in ("schemas/__residue_probe__.json", stray_dir, "tests/__pycache__"):
+                self.assertEqual(status_io.citation_state(rel), "absent",
+                                 f"host residue at {rel} resolved as repository content")
+            members, skipped = status_io.directory_members("schemas")
+            self.assertEqual(skipped, [], "an untracked entry under a cited tree was recorded as a "
+                                          "skipped member rather than left out of the census")
+            self.assertEqual(set(members) - set(baseline.tracked_paths()), set(),
+                             "the citation census accepted bytes the repository does not track")
+            after, after_files = status.build(COMMIT)
+        finally:
+            for path in created_files:
+                path.unlink(missing_ok=True)
+            for directory in sorted(created_dirs, key=lambda item: -len(item.parts)):
+                try:
+                    directory.rmdir()
+                except OSError:
+                    pass
+        self.assertEqual(after["document_citations"], before["document_citations"],
+                         "untracked bytes changed the citation rows the published record carries")
+        self.assertEqual([path for path, _ in after_files], [path for path, _ in before_files],
+                         "untracked bytes changed which files the surface publishes")
+        self.assertEqual(dict(after_files), dict(before_files),
+                         "untracked bytes changed the published bytes of a file the surface serves")
+
     def test_ps_landing_page_is_generated_from_derived_state(self):
         """The site has one entry point, and every number on it is measured, never written by hand."""
         entry = self.paths["index.html"]

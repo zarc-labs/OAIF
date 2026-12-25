@@ -86,15 +86,49 @@ def read_published(rel: str) -> bytes:
     return raw
 
 
+_CENSUS: dict[str, frozenset[str]] = {}
+
+
+def repository_census() -> frozenset[str]:
+    """The tracked inventory as a set, read once per resolved root and held for the process.
+
+    ``baseline.tracked_paths`` is the repository's one census of its own content, and the surface
+    asks it the same question hundreds of times per build -- is this cited path repository content,
+    is this directory entry ours -- so the answer is memoised rather than re-shelled. The memo is
+    sound because ``git ls-files`` reads the *index*: bytes a run creates under the root, including
+    every ``__pycache__`` entry and every installed or generated file, are absent from it whether or
+    not the cache is warm, which is precisely the property the published surface has to have. What
+    would stale it is a process that mutates the index between two builds; no route here does that,
+    and the publishing workflow runs one build per process. The key is the resolved root rather than
+    a revision so a copy of the tree answers for its own content, not the copy it was made from.
+    """
+    key = str(repo_root())
+    census = _CENSUS.get(key)
+    if census is None:
+        census = frozenset(tracked_paths())
+        _CENSUS[key] = census
+    return census
+
+
 def committed_file_names(directory: str) -> list[str]:
-    """Sorted entry names of a repository directory, as the publication census lists them.
+    """Sorted names of the repository files in a directory, as the publication census lists them.
 
     A census of names rather than paths, because what a name means is the derivation's decision --
     a schema whose ``$id`` must be served, a document whose citations must resolve -- and that
     decision should not require reaching into the tree.
+
+    The listing is intersected with the census for the same reason ``directory_members`` walks
+    tracked paths instead of the filesystem: a directory listing is a claim about the working tree,
+    and a working tree is whatever a host build left beside the content. A file the repository does
+    not track -- an installed schema, a locally generated document -- would otherwise be published
+    with a digest no freeze record pins, and the site built from a worked tree would name files the
+    site built from a clean checkout does not.
     """
+    prefix = directory.rstrip("/") + "/"
+    tracked = repository_census()
     try:
-        return sorted(os.listdir(data_path(directory)))
+        return sorted(name for name in os.listdir(data_path(directory))
+                      if prefix + name in tracked)
     except OSError as exc:
         # The module's own convention for an unreadable path: a recorded refusal naming the
         # directory and the operating-system reason, never an escaping traceback. Both census
@@ -165,19 +199,32 @@ def is_publishable_file(rel: str) -> bool:
 
 
 def citation_state(rel: str) -> str:
-    """How a cited path resolves: ``directory``, ``file`` or ``absent``.
+    """How a cited path resolves *as repository content*: ``directory``, ``file`` or ``absent``.
 
     A path outside the root and a path that is present but unreadable both answer ``absent``
     because the citation closure treats them identically: a Markdown link records a gap and an
     inline code span is prose. Naming the state instead of returning a path keeps the filesystem
     out of the derivation that decides what a citation is worth.
+
+    "Keeps the filesystem out" is a promise this function had not yet honoured. Reading the state
+    off the directory entry alone made the derivation answer to whatever stood beside the tracked
+    content: a directory a finished relocation left behind (the retired ``collection-4.0.0/`` of
+    owner decision G-2 is that shape) resolved as a cited directory with no tracked member, so the
+    build published nothing for it and recorded a ``DIRECTORY_NOT_PUBLISHED`` row a clean checkout
+    never yields; a file an installer left under a cited tree resolved as a citable file and
+    entered the surface with a digest no freeze record pins. Both are host state, so both now answer
+    ``absent``: a directory counts only when the census holds a file beneath it, a file only when the
+    census names it. The operating system is still consulted, but only to confirm that tracked
+    content is present and of the expected kind -- never to decide that untracked bytes are ours.
     """
     source = repository_file(rel)
     if source is None:
         return "absent"
+    tracked = repository_census()
     if source.is_dir():
-        return "directory"
-    return "file" if os.path.isfile(source) else "absent"
+        prefix = rel.rstrip("/") + "/"
+        return "directory" if any(path.startswith(prefix) for path in tracked) else "absent"
+    return "file" if rel in tracked and os.path.isfile(source) else "absent"
 
 
 def directory_members(rel: str) -> tuple[list[str], list[dict[str, str]]]:
@@ -193,7 +240,7 @@ def directory_members(rel: str) -> tuple[list[str], list[dict[str, str]]]:
     prefix = rel.rstrip("/") + "/"
     files: list[str] = []
     skipped: list[dict[str, str]] = []
-    for child in (p for p in tracked_paths() if p.startswith(prefix)):
+    for child in sorted(p for p in repository_census() if p.startswith(prefix)):
         source = repository_file(child)
         if source is None or source.is_symlink():  # git reports relative paths; None is unreachable
             skipped.append({"citation": child, "reason": "SYMLINK_NOT_PUBLISHED"})
