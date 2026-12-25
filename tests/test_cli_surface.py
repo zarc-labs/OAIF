@@ -1145,8 +1145,9 @@ class CliSurface(unittest.TestCase):
     def test_cli_typing_scope_holds_no_suppression_the_annotation_retired(self):
         """The typed boundary must not keep suppressions whose cause this tree fixed.
 
-        ``oaif/contract.py`` is outside ``TYPING_SCOPE`` -- two signature gaps, four absent stub
-        packages and one ``jsonschema.Registry`` ``call-arg`` remain there -- so no hosted run reads
+        ``oaif/contract.py`` is outside ``TYPING_SCOPE`` -- 14 errors there under these flags at
+        PRD-167, re-measured with the command this job's debt step runs (the sentence this row replaced
+        counted seven, and its causes were recorded at an older revision) -- so no hosted run reads
         ``fail``'s return annotation and refuses if it moves back to ``-> None``. That mattered in the
         files that *are* in scope: twelve of their thirteen ``type: ignore`` directives existed only
         because a call to ``fail`` proved nothing to the checker, so the guarded value stayed in its
@@ -1177,14 +1178,29 @@ class CliSurface(unittest.TestCase):
 
         workflow = yaml.safe_load(TYPING.read_text(encoding="utf-8"))
         scope = workflow["jobs"]["typing"]["env"]["TYPING_SCOPE"].split()
-        self.assertEqual(len(scope), 10, "the typed boundary is ten modules; the census below is "
-                                         "written against that list, so it moves with it")
+        # PRD-167. This arm used to pin the scope to exactly ten names and to a ten-key suppression
+        # dict copied here -- the same "list copied here" the docstring above condemns, which meant a
+        # wider scope could only be landed by editing this file, and a narrower one could not be
+        # noticed at all. It now reads the scope from the workflow, refuses any entry that is not a
+        # package module or governs no definition (so the list cannot be padded to look wider), and
+        # ratchets the count upward: ``>= 13`` may only rise, and the census is written against the
+        # declared list rather than a remembered one.
+        self.assertGreaterEqual(len(scope), 13,
+                                "the typed boundary narrowed below the thirteen modules measured at "
+                                "PRD-167; a scope may only grow, so this needs an owner decision")
+        package = {f"oaif/{path.name}" for path in PKG.glob("*.py")}
+        for name in scope:
+            with self.subTest(scope_entry=name):
+                self.assertIn(name, package,
+                              f"{name} is declared in TYPING_SCOPE but is not a module in {PKG}, so the "
+                              "gate is checking a path that no longer exists")
+                tree = ast.parse((PKG / Path(name).name).read_text(encoding="utf-8"))
+                defs = [n for n in ast.walk(tree)
+                        if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))]
+                self.assertTrue(defs, f"{name} declares no definition, so admitting it would inflate "
+                                      "the governed-definition arithmetic without widening the boundary")
         census = {name: ignore_directives(ROOT / name) for name in scope}
-        self.assertEqual(census, {"oaif/value.py": [], "oaif/qualification.py": [],
-                                  "oaif/payload.py": [], "oaif/vocabulary.py": [],
-                                  "oaif/artifacts.py": [], "oaif/baseline.py": [],
-                                  "oaif/__main__.py": [], "oaif/digest_index.py": [],
-                                  "oaif/interop.py": [], "oaif/status_io.py": []},
+        self.assertEqual(census, {name: [] for name in scope},
                          "no typed module carries a suppression: the range operand in value.py that "
                          "this pin recorded was retired together with the directive that suppressed it, "
                          "and the census now refuses one appearing anywhere in the scope. A new "
@@ -2386,6 +2402,27 @@ def harness_checks():
     raise AssertionError("collection/run_checks.py no longer declares a literal CHECKS table")
 
 
+def harness_cross_repo_checks():
+    """The harness's conditional table read from source: (label, script, options).
+
+    PRD-032 added ``CROSS_REPO_CHECKS`` beside ``CHECKS``: legs that re-measure an upstream checkout
+    the repository does not ship. It is a separate literal table on purpose, because
+    ``--portable`` selection and ``tests/test_layout.py`` read ``CHECKS`` and assert every row there
+    runs; a leg that can only run with a second repository must not be able to inflate that count.
+    """
+    tree = ast.parse(HARNESS.read_text(encoding="utf-8"))
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and any(
+                isinstance(target, ast.Name) and target.id == "CROSS_REPO_CHECKS"
+                for target in node.targets):
+            rows = []
+            for entry in node.value.elts:
+                label, script, options = entry.elts
+                rows.append((label.value, script.value, [option.value for option in options.elts]))
+            return rows
+    raise AssertionError("collection/run_checks.py no longer declares a literal CROSS_REPO_CHECKS table")
+
+
 def unittest_trailers(text):
     """Each ``(collected count, outcome line)`` pair a child printed, so a pass cannot be vacuous."""
     lines = [line.strip() for line in text.splitlines() if line.strip()]
@@ -2605,6 +2642,112 @@ class CollectionHarnessRoute(unittest.TestCase):
             self.assertNotEqual(result.returncode, 0,
                                 "the harness reported success for a campaign whose first suite failed")
             self.assertIn("FAILED: layout and versions", result.stderr)
+
+    def scrubbed_env(self, **extra):
+        """This process's environment with every ``OAIF_*`` name removed.
+
+        The cross-repo legs fall back to ``$OAIF_ZARC_ROOT`` / ``$OAIF_STUDIO_ROOT``, so an assertion
+        about a missing checkout would otherwise measure whatever a developer happens to export.
+        """
+        env = {key: value for key, value in os.environ.items() if not key.startswith("OAIF_")}
+        env.update(extra)
+        return env
+
+    def test_the_cross_repo_leg_targets_a_real_check_mode(self):
+        """PRD-032: the leg is wired to the generator's own ``--check``, not to a name that no longer exists.
+
+        Before this row the generator's drift mode existed and nothing invoked it, so a keyword-absence
+        grep proved nothing about whether the check could fail. Both ends are asserted here from the
+        bytes they ship as: the harness table names the script with the ``--check`` option, the script is
+        in the tree, its parser registers that flag, and its comparison branch is a byte comparison that
+        raises ``mapping drift:``. A leg aimed at a mode someone deleted would pass vacuously; this does
+        not.
+        """
+        rows = harness_cross_repo_checks()
+        self.assertEqual(len(rows), 1, f"expected one conditional leg, found {len(rows)}")
+        label, script, options = rows[0]
+        self.assertEqual(script, "collection/generate_engineering.py")
+        self.assertIn("--check", options,
+                      f"{script} is invoked by the harness with {options}, which does not include the "
+                      "drift mode -- so the leg measures nothing")
+        self.assertTrue((ROOT / script).is_file(), f"{ROOT / script} is not in the tree")
+        source = (ROOT / script).read_text(encoding="utf-8")
+        self.assertIn('add_argument("--check", action="store_true")', source,
+                      "the generator no longer accepts --check, so the harness leg cannot run")
+        self.assertIn("path.read_bytes() != payload", source,
+                      "the --check branch no longer compares bytes, so committed LF/CRLF drift would "
+                      "pass the leg this harness runs")
+        self.assertIn('raise SystemExit("mapping drift: "', source,
+                      "the --check branch no longer refuses with a named artifact, so a failure would "
+                      "be indistinguishable from a crash")
+
+    def test_absent_upstream_checkouts_report_not_run_and_are_refused_on_demand(self):
+        """A leg that did not execute is reported as NOT RUN, and ``--require-cross-repo`` makes it red.
+
+        This is the property the register's row turns on: the mirror check used to be absent from every
+        route, which is indistinguishable from a passing mirror. An explicit NOT RUN plus an opt-in
+        refusal keeps the two apart, and the refusal is exercised here rather than asserted in prose.
+        """
+        argv = [sys.executable, "-B", str(HARNESS), "--cross-repo-only"]
+        label = harness_cross_repo_checks()[0][0]
+        quiet = self.scrubbed_env()
+        reported = subprocess.run(argv, capture_output=True, text=True, cwd=str(ROOT), env=quiet,
+                                  timeout=SINGLE_SUITE_BOUND_SECONDS)
+        self.assertEqual(reported.returncode, 0,
+                          f"a plain development run should not be held hostage to an absent checkout: "
+                          f"{reported.stdout[-400:]}{reported.stderr[-400:]}")
+        self.assertIn(f"{label} NOT RUN", reported.stdout,
+                      f"the harness did not name the leg it skipped: {reported.stdout[-600:]}")
+        self.assertIn("not run 1", reported.stdout,
+                      "the summary does not count the skipped leg, so a reader of the log cannot tell "
+                      "a de-scoped run from a measured one")
+        self.assertNotIn(f"OAIF 4.0.0: {label}\n", reported.stdout,
+                         "the harness printed a run header for a leg whose checkout is absent")
+        required = subprocess.run([*argv, "--require-cross-repo"], capture_output=True, text=True,
+                                  cwd=str(ROOT), env=quiet, timeout=SINGLE_SUITE_BOUND_SECONDS)
+        self.assertEqual(required.returncode, 1,
+                          f"--require-cross-repo accepted a run in which nothing was re-measured: "
+                          f"{required.stdout[-400:]}{required.stderr[-400:]}")
+        self.assertIn("REFUSED", required.stderr)
+
+    def test_a_refused_cross_repo_leg_fails_the_harness(self):
+        """Fail-before for the wiring: a generator that reports drift makes the harness exit non-zero.
+
+        The real drift condition needs the two upstream trees, which this repository does not ship and
+        a required job may not depend on. What is testable everywhere is the wiring, and the wiring is
+        what was missing, so a stand-in generator that reproduces the exact refusal shape of
+        ``collection/generate_engineering.py`` (stderr, exit 1) is planted in a temporary tree. If the
+        harness swallowed it, the leg would be decoration.
+        """
+        rows = harness_cross_repo_checks()
+        with tempfile.TemporaryDirectory() as raw:
+            work = Path(raw)
+            (work / "collection").mkdir()
+            shutil.copyfile(HARNESS, work / "collection" / "run_checks.py")
+            (work / "collection" / "generate_engineering.py").write_text(
+                "import sys\n"
+                "print('planted drift in the mirrored artifact', file=sys.stderr)\n"
+                "raise SystemExit(1)\n", encoding="utf-8")
+            (work / "upstream-zarc").mkdir()
+            (work / "upstream-studio").mkdir()
+            result = subprocess.run(
+                [sys.executable, "-B", str(work / "collection" / "run_checks.py"), "--cross-repo-only",
+                 "--zarc-root", str(work / "upstream-zarc"),
+                 "--studio-root", str(work / "upstream-studio")],
+                capture_output=True, text=True, cwd=str(work), env=self.scrubbed_env(),
+                timeout=SINGLE_SUITE_BOUND_SECONDS)
+            self.assertNotEqual(result.returncode, 0,
+                                "the harness reported success for a cross-repo leg that refused: "
+                                f"{result.stdout[-400:]}{result.stderr[-400:]}")
+            self.assertIn(f"FAILED: {rows[0][0]}", result.stderr)
+            self.assertIn("planted drift", result.stderr)
+            required = subprocess.run(
+                [sys.executable, "-B", str(work / "collection" / "run_checks.py"), "--cross-repo-only",
+                 "--require-cross-repo"],
+                capture_output=True, text=True, cwd=str(work), env=self.scrubbed_env(),
+                timeout=SINGLE_SUITE_BOUND_SECONDS)
+            self.assertEqual(required.returncode, 1,
+                             "--require-cross-repo passed a run with no checkout at all")
 
 
 

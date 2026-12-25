@@ -192,8 +192,13 @@ def unattested_residue(root: Path | None = None) -> dict[str, Any]:
     can do: it names what the attestation does not cover.
     """
     base = ROOT if root is None else Path(root)
-    residue = {"compiled_count": 0, "compiled_sample": [], "sample_bound": RESIDUE_SAMPLE_BOUND,
-               "untracked_top_level_trees": []}
+    # Values are deliberately heterogeneous -- one int, one sample-bound int, two lists -- so the
+    # literal's inferred type was ``dict[str, object]`` and every mutation of a member
+    # (``+= 1``, ``len(...)``, ``.append(...)``) was an error under the gate's own flags. The published
+    # shape is unchanged; this states it.
+    residue: dict[str, Any] = {"compiled_count": 0, "compiled_sample": [],
+                               "sample_bound": RESIDUE_SAMPLE_BOUND,
+                               "untracked_top_level_trees": []}
     for dirpath, dirnames, filenames in os.walk(base):
         if ".git" in dirnames:
             dirnames.remove(".git")
@@ -241,7 +246,11 @@ def ledger_verdict_rows() -> list[tuple[int, str]]:
         if not match:
             continue
         cells = [cell.strip() for cell in line.split("|")][2:]
-        revision = _HEX40.search(cells[0]).group(0) if cells and _HEX40.search(cells[0]) else ""
+        # The guard and the dereference were two separate searches, so the checker could not see that
+        # the second one cannot return None and reported a union-attr error on ``.group``. One binding
+        # says what the code means: no cells or no match both produce the empty revision.
+        hit = _HEX40.search(cells[0]) if cells else None
+        revision = hit.group(0) if hit is not None else ""
         rows.append((int(match.group("run")), revision))
     return rows
 
