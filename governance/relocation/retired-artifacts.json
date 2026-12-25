@@ -1,5 +1,5 @@
 {
-  "format": "oaif.retired-artifacts/1",
+  "format": "oaif.retired-artifacts",
   "source_revision": "06ed12f9ae10484b0d16552fcd9044c7ce4f4658",
   "source_tree": "7ce356fba536bff32af481924e82c062c714db6a",
   "source_archive_sha256": "c17957e127abbe5a1a7af4364fc99e2d5259a73813c923de97b4e977bca336e4",

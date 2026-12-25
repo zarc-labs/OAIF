@@ -201,6 +201,7 @@ class ReviewCensusTests(unittest.TestCase):
                          f"{name}: header drifted from the instrument it extends, so the two records "
                          "can no longer be read as one")
         retired = json.loads((REPO / "governance/relocation/retired-artifacts.json").read_text())
+        self.assertEqual(retired["format"], "oaif.retired-artifacts")
         record = next(row for row in retired["artifacts"] if row["path"] == BASELINE_CENSUS)
         payload = git("cat-file", "blob", f"{retired['source_tree']}:{BASELINE_CENSUS}")
         self.assertEqual(git("rev-parse", f"{retired['source_tree']}:{BASELINE_CENSUS}").decode().strip(),
@@ -245,6 +246,7 @@ class ReviewCensusTests(unittest.TestCase):
         self.assertNotIn(BASELINE_CENSUS, listed, "the archived census re-entered the live inventory")
         self.assertIn("governance/relocation/retired-artifacts.json", listed)
         retired = json.loads((REPO / "governance/relocation/retired-artifacts.json").read_text())
+        self.assertEqual(retired["format"], "oaif.retired-artifacts")
         paths = [row["path"] for row in retired["artifacts"]]
         self.assertEqual(paths, sorted(set(paths)))
         self.assertTrue(paths)
