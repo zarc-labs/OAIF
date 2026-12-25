@@ -163,7 +163,7 @@ NATIVE_PROFILES={
 # Insertion order is load-bearing, not cosmetic: oaif/vocabulary.py projects ``list(ALL_PROFILES)``
 # and the per-group name lists into published schema blocks, so these are built by the same
 # expressions catalog.py used, over the same group order, and yield the same sequences.
-PROFILE_GROUPS={"WIRE":WIRE_PROFILES,"MODEL":MODEL_PROFILES,"NATIVE":NATIVE_PROFILES}
+PROFILE_GROUPS: dict[str, dict[str, str] | dict[str, tuple[str, str]]] = {"WIRE":WIRE_PROFILES,"MODEL":MODEL_PROFILES,"NATIVE":NATIVE_PROFILES}
 ALL_PROFILES={name:kind for kind,group in PROFILE_GROUPS.items() for name in group}
 GROUP_SIZES={kind:len(group) for kind,group in PROFILE_GROUPS.items()}
 

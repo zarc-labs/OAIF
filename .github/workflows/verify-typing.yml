@@ -115,6 +115,10 @@ name: OAIF typed-boundary check
 # at ``9cc979659`` with the identical command: **248 errors across 18 files** over 32 modules. The list
 # below is kept as the dated census it is, and the ``Measure the deferred typing debt`` step now prints
 # the live figure and refuses an increase over its ceiling, so a paragraph is no longer the record.
+# RE-CORRECTED 2026-12-25 (lane E): that 248 does not reproduce at ``9cc979659``, at PRD-167's own
+# commit, or at ``4fb9b6b0``; the combined command measures 252 errors across 18 files (checked 19)
+# on all three, and after the annotation repairs named at the ceiling the tree measures 244. See the
+# ceiling comment for the full attribution.
 # The list below was the QA-013B census, whose dominant cause -- ``fail`` declared ``-> None`` -- is
 # closed there, so every
 # figure resting on that cause moved: ``digest_index.py`` 7 to 0, ``status_io.py`` 9 to 0,
@@ -269,7 +273,22 @@ jobs:
       # ceiling. It is a RATCHET and it may only fall: a run that measures fewer errors than the ceiling
       # is green but says so, because the ceiling is then a stale claim about the tree. This is the only
       # reduction schedule this repository can state without an owner's date, and it is not a date.
-      DEFERRED_ERROR_CEILING: '248'
+      # CORRECTED 2026-12-25 (lane E): the sentence "re-measured at this revision ... 248 errors across
+      # 18 files" does not reproduce. The combined command this step runs measures 252 errors across
+      # 18 files (checked 19) on each of ``9cc97965``, ``215547b4`` and ``4fb9b6b0``, with the pinned
+      # mypy 2.5.0 -- the 248 was below what the step's own command had ever measured, and run
+      # 51735029642 at ``4fb9b6b0`` (252, red) was the first execution of this step in CI history.
+      # Four annotation edits then took the tree to 244: the ``PROFILE_GROUPS`` union at
+      # ``oaif/profile_registry.py:166`` (root of five errors: profile_registry 167/168, catalog 37
+      # twice, status 258), the dead ``key`` rebinding in ``oaif/tck.py`` ``check_case`` (306/316),
+      # and ``category: object`` at ``oaif/outcome.py:89`` -- the file's own convention for a
+      # validated-untrusted input, matching the in-scope ``safe_text(v: object)``,
+      # ``_commit_exists(revision: object)`` and ``numeric_value(t: str, v: object, ...)``; the body
+      # refuses anything outside ``CATEGORIES`` before any ``str`` method runs. The lead measured the
+      # stricter ``str | None`` against this same command as an identical census, so the choice is
+      # idiom rather than a hole. No behavior changed and no error was added. The ceiling now carries
+      # the measured figure, 244.
+      DEFERRED_ERROR_CEILING: '244'
       # The scope is one list, read by every step that needs it, so the printed boundary and the
       # checked boundary cannot drift apart. It is also the sole source of the ``expected`` count in
       # the vacuous-pass guard, which is why an entry is never added here without a signature census.

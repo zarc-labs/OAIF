@@ -303,17 +303,17 @@ def check_case(document: Any, authority: list[str], where: str) -> list[str]:
         except InvalidContract as exc:
             problems.append(f"{where}: {exc}")
             continue
-        key = (input_["side"], input_["role"])
+        input_key = (input_["side"], input_["role"])
         if input_["side"] not in SIDES:
             problems.append(f"{where}: input side {input_['side']!r} is not pass or refusal")
         if input_["encoding"] not in ENCODINGS:
             problems.append(f"{where}: input encoding {input_['encoding']!r} is not declared")
         if not HEX64.fullmatch(str(input_["sha256"])):
             problems.append(f"{where}: input {input_['path']!r} pins no lowercase SHA-256")
-        if key in seen:
+        if input_key in seen:
             problems.append(f"{where}: role {input_['role']!r} is declared twice on side "
                             f"{input_['side']!r}")
-        seen.add(key)
+        seen.add(input_key)
     return problems
 
 

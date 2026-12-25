@@ -86,7 +86,7 @@ def member_kinds() -> tuple[str, ...]:
 
 OUTCOME_KINDS = member_kinds()
 
-def check(category, where: str) -> str:
+def check(category: object, where: str) -> str:
     """Return one outcome category, refusing a missing or unlisted one."""
     if category is None or category == "":
         fail(where, "an outcome category is required; the common set is "+", ".join(CATEGORIES))
