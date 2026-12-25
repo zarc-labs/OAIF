@@ -56,7 +56,7 @@ class LayoutTests(unittest.TestCase):
         manifest = read("manifest.json")
         index = read("dialect4/collection-index.json")
         declared = {
-            "README.md", "REVIEW-2026-12-22.md", "review-census-2f2a57f.csv",
+            "README.md",
             "manifest.json", "standards-crosswalk.json", "authoring.py",
             "validate.py", "run_checks.py",
             "generate_engineering.py",
@@ -106,7 +106,7 @@ class LayoutTests(unittest.TestCase):
         # is declared-against-actual, so a tree that emptied and a set of expectations that emptied agree
         # silently. These three numbers are read off the tree, not from the expectations, and they fail if
         # the census loses the lane it exists to measure.
-        self.assertEqual(len(actual), 102, "the collection tree holds 102 files; a relocation that "
+        self.assertEqual(len(actual), 100, "the active collection tree holds 100 files; a relocation that "
                          "re-points HERE without re-pointing this census measures an empty lane")
         self.assertEqual(len(manifest["contract_paths"]), 25,
                          "the manifest no longer indexes the 25 compatibility contract records")

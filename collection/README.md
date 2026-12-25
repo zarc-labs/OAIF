@@ -15,7 +15,7 @@
 | `authoring.py`, `validate.py` | Catalogue and source collection verification |
 | `generate_engineering.py` | Non-portable authoring of the identifier-syntax vocabulary and document mapping from the pinned source schemas |
 | `run_checks.py` | Unified verification entry point; the five unittest suites moved into the discovery root on 2026-12-23 under owner decision F-6, so the required consolidated job runs them |
-| `REVIEW-2026-12-22.md`, `review-census-2f2a57f.csv` | Dated source-tree review evidence, retained as historical records |
+| [Historical review disposition](../governance/relocation/retired-artifacts.json) | Earlier review reports are archived by immutable source revision and digest; the current census is maintained under governance. |
 
 The repository root now declares version 4.0.0, while this collection retains the exact 3.0.0 source declarations and independent 4.0.0 projection. The legacy source validator is the pinned main revision, not the current root parser. The root integration exercises are retained as development evidence outside the portable contract-only lane. See the [contract-only boundary](../governance/contract-only-scope.md). No existing evidence is rewritten to claim a 4.0.0 release.
 

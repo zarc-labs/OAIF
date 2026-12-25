@@ -13,7 +13,7 @@ it is an approval, and no person is named as its author or approver. Person slot
 - **Executable standard** — a specification whose conformance artifact is runnable code: a generated binding,
   a runtime library, an IPC contract module, a container or platform image.
 - **Generated artifact** — a file this repository emits from a contract. Today that means the 20 source files
-  under `sdk/<SLUG>/` produced by `python -m oaif.sdk build`, and the projection documents from
+  in an external output directory produced by `python -m oaif.sdk build --out PATH`, and the projection documents from
   `oaif/models.py` (VSS, IDL, AsyncAPI, IFEX, WoT, DBC, YANG, WIT).
 - **Normative** — a statement whose violation makes an implementation non-conformant to OAIF.
 - **Informative** — a statement that aids implementation and carries no conformance consequence.
@@ -44,11 +44,11 @@ content "must be hardware-, operating-system-, middleware-, language- and vendor
 drivers and execution engines carry "No implementation dependency".
 
 **P-2 — Generated artifacts are informative by default, and their status is stated per file, not per tree.**
-Today every `sdk/*/manifest.json` records `toolchain.status = "GENERATED_NOT_COMPILED"` and
-`toolchain.measured_on_this_host = false` — 13 of 13, re-derivable:
+Every exported demonstration manifest records `toolchain.status = "GENERATED_NOT_COMPILED"` and
+`toolchain.measured_on_this_host = false` — 13 of 13, re-derivable after exporting to a fresh external directory and setting OAIF_SDK_OUT to that directory:
 
 ```sh
-python -c "import json,glob,os;print([(os.path.dirname(m).replace(os.sep,'/').split('/')[-1],json.load(open(m,encoding='utf-8'))['toolchain']['status'],json.load(open(m,encoding='utf-8'))['toolchain']['measured_on_this_host']) for m in sorted(glob.glob('sdk/*/manifest.json'))])"
+python -c "import json,glob,os;print([(os.path.dirname(m).replace(os.sep,'/').split('/')[-1],json.load(open(m,encoding='utf-8'))['toolchain']['status'],json.load(open(m,encoding='utf-8'))['toolchain']['measured_on_this_host']) for m in sorted(glob.glob(os.path.join(os.environ['OAIF_SDK_OUT'],'*/manifest.json')))])"
 ```
 
 A tree that has never been compiled by the repository that emitted it cannot be normative. The rule is not a
@@ -118,7 +118,7 @@ G5  CANDIDATE_NORMATIVE     needs: an owner admission act; recorded, dated, role
 
 ```sh
 grep -n "^SOURCE_CONTRACT" oaif/sdk.py
-python -c "import json,glob;print(sum(1 for f in glob.glob('sdk/*/manifest.json') if 'collection' in json.load(open(f,encoding='utf-8'))['contract']['source']),'of 13 reference the collection')"
+python -c "import json,glob,os;print(sum(1 for f in glob.glob(os.path.join(os.environ['OAIF_SDK_OUT'],'*/manifest.json')) if 'collection' in json.load(open(f,encoding='utf-8'))['contract']['source']),'of 13 reference the collection')"
 grep -rl "zarc_labs.oaif.collection" sdk/ | wc -l
 ```
 

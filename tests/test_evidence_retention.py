@@ -175,9 +175,14 @@ class EvidenceRetention(unittest.TestCase):
                       "last_settled_verdict_revision"):
             with self.subTest(field=field):
                 self.assertIn(field, fields, f"the record stopped citing {field}")
-                self.assertEqual(fields[field], str(frozen[field]),
-                                 f"the record states {field}={fields[field]!r}, the freeze record "
-                                 f"carries {frozen[field]!r}")
+                self.assertEqual(fields[field], "See freeze manifest",
+                                 f"the record duplicated {field} instead of deferring to its authority")
+                self.assertIn(field, frozen)
+                if field.endswith("revision"):
+                    self.assertRegex(frozen[field], r"^[0-9a-f]{40}$")
+                else:
+                    self.assertIs(type(frozen[field]), int)
+                    self.assertGreater(frozen[field], 0)
         self.assertEqual(set(fields), {"last_settled_verdict_run", "last_settled_verdict_tests",
                                        "last_settled_verdict_revision"},
                          "the record claims a freeze field it does not quote from the record")

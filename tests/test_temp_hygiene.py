@@ -225,10 +225,9 @@ class TreeStyleContract(unittest.TestCase):
 
     def census(self):
         report = style_census()
-        self.assertGreater(
-            len(report["paths"]), 600,
-            "the tracked census read a fraction of the tree, so any property measured over it is vacuous",
-        )
+        self.assertEqual(report["paths"], tracked_paths())
+        self.assertGreater(len(report["paths"]), 100,
+                           "the tracked census must describe a nontrivial contract repository")
         return report
 
     def test_st_no_tracked_file_carries_a_byte_order_mark(self):

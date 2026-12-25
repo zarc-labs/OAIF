@@ -34,7 +34,7 @@ SUITE_DIR = "tests"
 # drift apart. The tuple stays literal on purpose: that gate reads it with ast.literal_eval, which
 # resolves no names.
 DATA_DIRS = ("bindings", "conformance", "examples", "extensions", "governance", "research",
-             "schemas", "sdk", "specification", "tck", "tests")
+             "schemas", "specification", "tck", "tests")
 MAX_BYTES = 1_048_576
 MAX_DEPTH = 48
 MAX_NODES = 50_000

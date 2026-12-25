@@ -249,14 +249,14 @@ stale paragraph behind.
 
 ## Acceptance criteria still open
 
-- `semantics_specified`: 179 not satisfied, 0 not assessed
-  179 rows -- see each row's own `acceptance_gate` field.
+- `semantics_specified`: 166 not satisfied, 0 not assessed
+  166 rows -- see each row's own `acceptance_gate` field.
 - `implementation_exists`: 20 not satisfied, 0 not assessed
   20 rows -- see each row's own `acceptance_gate` field.
-- `integration_established`: 35 not satisfied, 0 not assessed
-  35 rows -- see each row's own `acceptance_gate` field.
-- `normal_behavior_verified`: 33 not satisfied, 0 not assessed
-  33 rows -- see each row's own `acceptance_gate` field.
+- `integration_established`: 22 not satisfied, 0 not assessed
+  22 rows -- see each row's own `acceptance_gate` field.
+- `normal_behavior_verified`: 20 not satisfied, 0 not assessed
+  20 rows -- see each row's own `acceptance_gate` field.
 - `refusal_behavior_verified`: 23 not satisfied, 0 not assessed
   23 rows -- see each row's own `acceptance_gate` field.
 - `dependencies_and_rights_documented`: 193 not satisfied, 0 not assessed
@@ -264,7 +264,7 @@ stale paragraph behind.
 - `documentation_matches_implementation`: 0 not satisfied, 478 not assessed
   478 rows -- see each row's own `acceptance_gate` field.
 
-160 rows state no implementation yet, so the criteria about behaviour are not
+173 rows state no implementation yet, so the criteria about behaviour are not
 applicable to them and their gate reads as a work item rather than a pass.
 
 `documentation_matches_implementation` is the criterion no checker in this repository can

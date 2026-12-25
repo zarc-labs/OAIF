@@ -108,9 +108,9 @@ accepts is a registered extension with verified provenance, not an approved one:
 is a decision this tool reports as outstanding and can never make for itself, and an unadmitted
 required extension is refused rather than ignored.
 
-The language SDK generator has its own module entry point, `python -m oaif.sdk` (`build` to
-regenerate every `sdk/<slug>/` tree from the pinned example contract and review value, `verify` to
-re-read the committed trees against their manifests and refuse drift). It emits source only: every
+The language SDK generator has its own module entry point, `python -m oaif.sdk` (`build --out PATH` to
+export every language demonstration to a fresh directory outside the repository from the pinned example contract and review value, `verify --out PATH` to
+re-read the exported trees against their manifests and refuse drift). It emits source only: every
 tree states its toolchain as `GENERATED_NOT_COMPILED`, the generator runs no toolchain, and the
 completion register cites no publication or reproduction digest for a tree. Its two helper modules
 carry the same spelling -- `python -m oaif.sdk_emitters` prints the dialect table it emits from and

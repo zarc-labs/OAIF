@@ -12,7 +12,7 @@ realization of any mapping.
 | | Present | Absent |
 | --- | --- | --- |
 | A declarative record that a target can represent a contract | `bindings/catalog.json` (120 entries), `schemas/binding.schema.json`, examples/bindings/ | — |
-| Machine-generated type definitions in 13 syntaxes | `sdk/<TARGET>/` | a build run for any of them |
+| Machine-generated type definitions in 13 syntaxes | External demonstration export from `oaif/sdk.py` | a tracked or published SDK |
 | A narrow executable exercise on this host | 73 entries in state `EXECUTABLE_SLICE` | — |
 | An implementation of the target technology | — | none; `oaif/wire.py` builds bytes with no socket |
 | A native integration, transport or driver | — | none; every CAN probe connects `interface="virtual"` |
@@ -34,12 +34,13 @@ They are different objects with different evidence expectations, and readers con
 `layer` and classified by `exercise_kind`. Read `bindings/README.md` for the program and
 `bindings/catalog.json` for the rows.
 
-**sdk/ — the language-facing representation.** 13 generated trees. Read the manifests, never the emitted
-source as authored content.
+**Language-facing representation demonstrations.** Generate 13 external trees with
+`python -m oaif.sdk build --out PATH`, where PATH is a fresh directory outside this checkout.
+Read the exported manifests, never the emitted source as authored content.
 
 ### The 13 representation targets
 
-Derived from the `slug` and `language` fields of `sdk/*/manifest.json`:
+Derived from the `slug` and `language` fields of the demonstration manifests:
 
 | Slug | Language | Mapping rows | `EXACT` | `LOSSY` | Refusals |
 | --- | --- | --- | --- | --- | --- |
@@ -114,7 +115,7 @@ declares itself "open-ended, not exhaustive".
 
 ## Reading a generated representation
 
-Each `sdk/<TARGET>/manifest.json` has the same structure, and four fields do the honesty work.
+Each exported `<TARGET>/manifest.json` has the same structure, and four fields do the honesty work.
 
 **`contract`** — the format token, source path, id and SHA-256 of what was projected. One illustrative example,
 not the collection.
@@ -194,10 +195,11 @@ print('kind', collections.Counter(x.get('exercise_kind') for x in e))
 print('basis', collections.Counter(x['evidence_basis'] for x in e))
 print('qstate', collections.Counter(x['qualification_state'] for x in e))
 PY
+# Set OAIF_SDK_OUT to your fresh external export directory first.
 python - <<'PY'
-import json, glob, collections
+import json, glob, os, collections
 tot = collections.Counter(); n = 0
-for p in sorted(glob.glob('sdk/*/manifest.json')):
+for p in sorted(glob.glob(os.path.join(os.environ['OAIF_SDK_OUT'], '*/manifest.json'))):
     d = json.load(open(p, encoding='utf-8')); n += 1
     for m in d['mappings']: tot[m['disposition']] += 1
     print(d['slug'], d['language'], len(d['mappings']),
