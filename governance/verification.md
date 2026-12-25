@@ -1704,3 +1704,20 @@ the value fourteen and the 190 rows as readings of the tree that band carried, n
 correction does not do: it moves no freeze citation, re-pins no verdict, adds no ledger row, records no
 reviewer, approver or review date, and changes nothing outside this file and the two governance records whose
 counts decayed beside these.
+The same correction measured one thing beside the pointer: the published surface this fold lands into is
+**333 files over 8,181,452 bytes**, built in a clean detached checkout of `2f8ad627` with
+`python -c "from oaif.status import build as B;p=B('<the 40-hex you checked out>')[0]['published'];print(p['file_count'],p['total_bytes'])"`,
+against the 350 files and 8,041,329 bytes the surface band above recorded at its own tip and the Pages runner
+confirmed there. The two readings differ by 17 served paths and 140,123 bytes, and the direction of the two
+is why neither is wrong: prose grew between those tips while the citation rule owner decision F-11 chose
+withheld source bytes it had previously served. Attributing each of those 17 paths to the fold that de-spanned
+it is the citation-currency work's scope, and this fold does not claim it. What this fold does prove about its
+own edits: re-run at a clean checkout of the tip these three commits carry, the same instrument returns 333
+files and 8,185,951 bytes with the served path set identical both ways -- no path added, none removed -- so the
+4,499 bytes these corrections cost are prose inside files the site already served, and the warning line and cap
+owner decision F-11 sets are still the ones this repository enforces. A method note belongs here because it bit
+this fold: `oaif.status.build` takes a revision but reads the publisher from the checkout it runs in, so a
+surface figure compared across two tips is only comparable when each build ran in a worktree at its own
+revision. The figure this correction first read was taken from a stale publisher and reported as live, which is
+how a 350-file number survived twelve folds of drift; the instrument above is stated so the next reader does not
+have to trust this sentence.
