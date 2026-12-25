@@ -1,10 +1,10 @@
 {
   "format": "oaif.baseline/4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "74b093dede9134c63c7da065b985adc34d04ff95",
-  "last_settled_verdict_run": 51712434076,
-  "last_settled_verdict_tests": 1127,
-  "last_settled_verdict_revision": "9cc979659c377c3f7d3b54cdcd5ba513a334c81a",
+  "source_revision": "1d21b6b39fece90aff4b148852eb0f610943eb22",
+  "last_settled_verdict_run": 51735029645,
+  "last_settled_verdict_tests": 1133,
+  "last_settled_verdict_revision": "4fb9b6b05e95464c8542912b6ef2899359b55d00",
   "verdict_at_source_revision": false,
   "verdict_revision_relation": "STRICT_ANCESTOR_OF_FROZEN_REVISION",
   "counts": {
@@ -69,8 +69,8 @@
     },
     {
       "path": ".github/workflows/publish.yml",
-      "sha256": "6cb802fb7406766d84b85fcabf9d1c980e33507840de8feeaba3b3060a05f9c6",
-      "size": 28075
+      "sha256": "d6aab5c65ee7d998c4a754149118a0402c5a23bc6d0f63b469a8f2539be0192c",
+      "size": 31852
     },
     {
       "path": ".github/workflows/shared-free-quality-review.yml",
@@ -99,8 +99,8 @@
     },
     {
       "path": ".github/workflows/verify-typing.yml",
-      "sha256": "9c7d7962e027d25eecb30d2e96733cb78a0e4c59d12f3d3dc3a67f2ac9cf0e1b",
-      "size": 33572
+      "sha256": "95d80a69eac82536539cfda7ff1e3f7d2f03fddfb5744ba1b8fbf80970e575aa",
+      "size": 35321
     },
     {
       "path": ".github/workflows/verify.yml",
@@ -934,8 +934,8 @@
     },
     {
       "path": "docs/mapping-guide.md",
-      "sha256": "de7188a9427c85c4c9f17290e292599ce39645cd63b0e0bbf9066e95ec0795c4",
-      "size": 16260
+      "sha256": "813daf338ae3455eb362084cb35ecad8ccd53cc276f27b79c0cd2acdac0bbd83",
+      "size": 17090
     },
     {
       "path": "docs/non-goals.md",
@@ -1404,8 +1404,8 @@
     },
     {
       "path": "governance/evidence-retention.md",
-      "sha256": "3a121f35ada7b1f5aa87775cc9edcad9c3c7701da7541051a5f2e1e1978f8744",
-      "size": 69871
+      "sha256": "4ff99a3cb2f5a3a93c8352477fbeca6f34afa17a5f6bdbd3f0dee8a7b1758809",
+      "size": 74863
     },
     {
       "path": "governance/external-qualification-plan.md",
@@ -1429,7 +1429,7 @@
     },
     {
       "path": "governance/normative-status.json",
-      "sha256": "1f399aa4a401115e756713f13967b61fb63ce4447824fa6309b2cc1a5eda8656",
+      "sha256": "0e2d2ce662309132f2b3b5d013cbae9e214a93e8d1f7de3f97255943bc96cefd",
       "size": 184467
     },
     {
@@ -1593,8 +1593,8 @@
       "size": 134265
     },
     {
-      "path": "governance/relocation/review-census-76b6993.csv",
-      "sha256": "2b4c5a98acc6b5303795631114d803c9c255b750528d3b30a6233c26062377c7",
+      "path": "governance/relocation/review-census-e24218a.csv",
+      "sha256": "253c88688cdad4e36586735122ee54c18cbfb647de273653d98affb33dcb45b4",
       "size": 79293
     },
     {
@@ -1614,8 +1614,8 @@
     },
     {
       "path": "governance/verification.md",
-      "sha256": "0d1dd981c7f4fa9a5aa5d693bc4bd675c69f29a1ed2cd0502e21d5e25f4f33a6",
-      "size": 403854
+      "sha256": "7bfff197d645fe207191d2bed8ea1b39b86a69ed85d6f18f1949fb840b6085d3",
+      "size": 423329
     },
     {
       "path": "grammar/DECISION.md",
@@ -1734,8 +1734,8 @@
     },
     {
       "path": "oaif/outcome.py",
-      "sha256": "a86ce5f5ec2a83799c8eddb20654141de926768de9fd1032a8652121a33af1ed",
-      "size": 8518
+      "sha256": "282b6dc345e0d5984c8aa5aceaff1e04a7fd326b87c737d1d3694d1e9c1097d6",
+      "size": 8526
     },
     {
       "path": "oaif/payload.py",
@@ -1744,8 +1744,8 @@
     },
     {
       "path": "oaif/profile_registry.py",
-      "sha256": "6d6fa525113087488334ff4f17b872b1b2ef67e3019a1a323f6a896cf8d50279",
-      "size": 17280
+      "sha256": "8e8c82d5927ba3faed8f6478938d3bf2b03857175761e4579ec683220c417342",
+      "size": 17338
     },
     {
       "path": "oaif/qualification.py",
@@ -1794,8 +1794,8 @@
     },
     {
       "path": "oaif/tck.py",
-      "sha256": "59a790feefa12c72fe276c746b249ffb42e52cef51d087bdd0f9eb85cec4ccb1",
-      "size": 60422
+      "sha256": "b32b359ac59933e78cb93d9745d4a857c04bc9cb006763c556b99a30486f637e",
+      "size": 60440
     },
     {
       "path": "oaif/value.py",
