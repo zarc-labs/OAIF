@@ -213,7 +213,7 @@ than a measurement: the early-warning margin was an assertion, so a site could d
 verdict that would have caught it was already red. The owner directed on 2026-12-25 that every recommended
 decision be taken on their behalf under the standing delegation. That limb is therefore closed, by code and
 by test rather than by wording: `oaif/status.py` derives `EARLY_WARNING_FILES` and `EARLY_WARNING_BYTES`
-from the caps it already carried and refuses to write a site past either, and `tests/test_status.py` proves
+from the caps it already carried and refuses to write a site past either, and `@identity tests/test_status.py` proves
 the refusal bites by lowering the margin under an in-bounds surface -- growing prose to trip it would move
 the figure the test measures -- asserts that nothing is written when it refuses, and keeps an unpatched
 publish as the positive control. `build()` and `--check-site` still run past the margin on purpose: a

@@ -102,12 +102,12 @@ disposition and SOVD attribution tranches landed, and again on 2026-12-22 when t
 gate landed: the candidate global catalog contains 120
 representative technology targets: 73 executable reference slices (15 wire, 8 restricted model,
 50 native API/ABI) and 47 planned/not-tested targets. 0 catalog entries are fully qualified and
-the completion gate stays BLOCKED. The consolidated suite in this tree is 1136 test methods
+the completion gate stays BLOCKED. The consolidated suite in this tree is 1138 test methods
 (re-measured 2026-12-25 at `c2e6a63`, the merged wave-6 tree, again at the tree that carried the
 previous band, and again at the tree carrying this sentence, with
 `grep -c -E "^[[:space:]]*def test_[A-Za-z0-9_]+[[:space:]]*\("
 tests/test_*.py` summed over the 81 tracked modules, the same rule `tests/test_spec_claims.py` gates
-this sentence with; it stood at 1133 until 2026-12-25, when the ledger-reader fold landed 3 methods in
+this sentence with; it stood at 1136 until 2026-12-25, when the publisher-enforcement fold landed 2 methods -- the early-warning margin refusal in tests/test_status.py and the pin-reproducibility guard in tests/test_baseline.py, whose obligation rows now cite them -- measured as the per-module delta between `e0248890`, the commit that wrote the 1136 figure, and this tree; it stood at 1133 until 2026-12-25, when the ledger-reader fold landed 3 methods in
 the new LedgerReaderRefusals class of tests/test_spec_claims.py over the strict ledger-row parsing its
 rows name -- all three in that one module, measured as the per-module delta between `4ea4688d`, the
 commit that wrote the 1133 figure, and this tree, the module named in prose rather than as a citation

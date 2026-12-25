@@ -299,7 +299,7 @@ nothing asked the writer. The owner directed on 2026-12-25 that all recommended 
 their behalf under the standing delegation, and this is that decision taken. `oaif/status.py` now derives
 `EARLY_WARNING_FILES` and `EARLY_WARNING_BYTES` from the same caps, and `--site` refuses to write a
 surface past either one while `build()` still computes the record, so an overshot surface stays
-describable at the moment it becomes unpublishable. `tests/test_status.py` pins both halves: the refusal
+describable at the moment it becomes unpublishable. `@identity tests/test_status.py` pins both halves: the refusal
 names the margin, the cap and the rule it enforces, and writes nothing; an unpatched call publishes; and
 the two tests now read one derivation rather than restating four-fifths twice. What did not move: no cap,
 margin or `EXPECTED_GATES`/`PRESERVED` value was edited -- 512 files and 10,485,760 bytes are still the
