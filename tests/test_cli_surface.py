@@ -1129,8 +1129,9 @@ class CliSurface(unittest.TestCase):
     def test_cli_typing_scope_holds_no_suppression_the_annotation_retired(self):
         """The typed boundary must not keep suppressions whose cause this tree fixed.
 
-        ``oaif/contract.py`` is outside ``TYPING_SCOPE`` -- two signature gaps, four absent stub
-        packages and one ``jsonschema.Registry`` ``call-arg`` remain there -- so no hosted run reads
+        ``oaif/contract.py`` is outside ``TYPING_SCOPE`` -- 14 errors there under these flags at
+        PRD-167, re-measured with the command this job's debt step runs (the sentence this row replaced
+        counted seven, and its causes were recorded at an older revision) -- so no hosted run reads
         ``fail``'s return annotation and refuses if it moves back to ``-> None``. That mattered in the
         files that *are* in scope: twelve of their thirteen ``type: ignore`` directives existed only
         because a call to ``fail`` proved nothing to the checker, so the guarded value stayed in its
@@ -1161,14 +1162,29 @@ class CliSurface(unittest.TestCase):
 
         workflow = yaml.safe_load(TYPING.read_text(encoding="utf-8"))
         scope = workflow["jobs"]["typing"]["env"]["TYPING_SCOPE"].split()
-        self.assertEqual(len(scope), 10, "the typed boundary is ten modules; the census below is "
-                                         "written against that list, so it moves with it")
+        # PRD-167. This arm used to pin the scope to exactly ten names and to a ten-key suppression
+        # dict copied here -- the same "list copied here" the docstring above condemns, which meant a
+        # wider scope could only be landed by editing this file, and a narrower one could not be
+        # noticed at all. It now reads the scope from the workflow, refuses any entry that is not a
+        # package module or governs no definition (so the list cannot be padded to look wider), and
+        # ratchets the count upward: ``>= 13`` may only rise, and the census is written against the
+        # declared list rather than a remembered one.
+        self.assertGreaterEqual(len(scope), 13,
+                                "the typed boundary narrowed below the thirteen modules measured at "
+                                "PRD-167; a scope may only grow, so this needs an owner decision")
+        package = {f"oaif/{path.name}" for path in PKG.glob("*.py")}
+        for name in scope:
+            with self.subTest(scope_entry=name):
+                self.assertIn(name, package,
+                              f"{name} is declared in TYPING_SCOPE but is not a module in {PKG}, so the "
+                              "gate is checking a path that no longer exists")
+                tree = ast.parse((PKG / Path(name).name).read_text(encoding="utf-8"))
+                defs = [n for n in ast.walk(tree)
+                        if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))]
+                self.assertTrue(defs, f"{name} declares no definition, so admitting it would inflate "
+                                      "the governed-definition arithmetic without widening the boundary")
         census = {name: ignore_directives(ROOT / name) for name in scope}
-        self.assertEqual(census, {"oaif/value.py": [], "oaif/qualification.py": [],
-                                  "oaif/payload.py": [], "oaif/vocabulary.py": [],
-                                  "oaif/artifacts.py": [], "oaif/baseline.py": [],
-                                  "oaif/__main__.py": [], "oaif/digest_index.py": [],
-                                  "oaif/interop.py": [], "oaif/status_io.py": []},
+        self.assertEqual(census, {name: [] for name in scope},
                          "no typed module carries a suppression: the range operand in value.py that "
                          "this pin recorded was retired together with the directive that suppressed it, "
                          "and the census now refuses one appearing anywhere in the scope. A new "
