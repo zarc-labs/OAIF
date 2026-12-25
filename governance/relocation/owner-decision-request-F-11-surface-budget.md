@@ -273,5 +273,5 @@ of median size, so the pressure this file describes is unchanged in kind and the
 way or files again. Q2, Q3 and Q4 stay unanswered: no twin policy was set, the node ceiling is still
 undocumented as a bound, and the seven derivation paths this pass withheld were not restored. Not done here:
 no push, no tag, no release, no hosted run and no CI result claimed -- `python -m unittest tests.test_status`
-was run locally and reports `Ran 37 tests in 26.062s`, `OK`, and `tests/test_status.py` is the only module
+was run locally and reports `Ran 37 tests in 26.062s`, `OK`, and `@identity tests/test_status.py` is the only module
 that measures this rule. Nothing outside this worktree was touched.

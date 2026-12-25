@@ -10,7 +10,7 @@ marked candidate; nothing here admits an obligation, maps a standard, or records
 | --- | --- | --- | --- |
 | Normative statements | `specification/core.md:110` (§7 register, bullets from `specification/core.md:114` to `:219`) | **106** `OAIF2-NNN` | `specification/requirements.md` rows, which cite test methods by name |
 | Specification-suite cases | `tests/*.py` | **1,106** methods (1,061 as re-measured on 2026-12-24, 949 before owner decision F-6 folded the collection's suites in), `^\s*(?:async\s+)?def\s+(test_\w+)` over the 81 `tests/test_*.py` modules -- the same pattern also matches 7 names in tests/evidence_class_samples.py, which the runner never collects -- so the census is of collected methods | 106 statements, via `tests/test_traceability.py:184` |
-| Kit activities | `governance/missions/oaif-3.0.0-global-sdv-mission.md` §18, read by `oaif/tck.py:213` | **20** `TCK-*` cases over 48 fixture files | mission bullets **only** in `tck/`; `conformance/tck-statement-map.json` names 34 statements across the 20 activities, declared rather than measured |
+| Kit activities | `governance/missions/oaif-3.0.0-global-sdv-mission.md` §18, read by `oaif/tck.py:213` | **20** `TCK-*` cases over 48 fixture files | mission bullets **only** in the `tck` kit; `conformance/tck-statement-map.json` names 34 statements across the 20 activities, declared rather than measured |
 | Canonicalisation vectors | `conformance/manifest.json:1` | **35** `OAIF-CAN-NNN` | `tests/test_conformance_vectors.py`, not to any statement |
 | §12 verification areas | the owner's directive | 14 | nothing in-tree |
 
@@ -255,7 +255,7 @@ every one with `conformance: NOT_ASSESSED` and `rights: NOT_RECORDED`.
 5. `grep -c` counts quoted in `conformance/*.md` still equal the values a re-run produces, the same shape
    of gate `tests/test_spec_claims.py` already applies to prose numbers. **Landed 2026-12-24 for this file**
    — see section 9 — over the section 1 and section 2.2 figures; items 1 to 4 above stay unwritten, and they
-   are the ones blocked on an `oaif/` edit rather than on authoring.
+   are the ones blocked on an edit to the `oaif` package rather than on authoring.
 
 ## 9. Re-derivation, landed 2026-12-24
 
@@ -270,10 +270,15 @@ machine-readable index those counts describe is committed beside this file.
   `specification/requirements.md` remain the thing being read, and a disagreement between the two is the
   index's fault, never the register's.
 - `tests/test_conformance_vectors.py::test_corpus_manifest_digests_are_self_consistent` re-derives that whole
-  index from `specification/`, `tests/`, `tck/` and `conformance/manifest.json`, refuses any row or aggregate
-  that disagrees with the bytes, then reads the section 1 and section 2.2 figures out of this file's prose and
+  index from the `specification` tree, the `tests` suite, the `tck` kit and `conformance/manifest.json`, and
+  refuses any row or aggregate that disagrees with the bytes, then reads the section 1 and section 2.2 figures
+  out of this file's prose and
   refuses any count the tree no longer produces. A probe-control inside the same gate shows the reader sees a
   statement figure moved by one, so the comparison cannot be satisfied by a pattern that matches nothing.
+  Three of those four roots are named without a trailing slash on purpose: a directory-shaped code span is a
+  citation the publisher honours by serving every tracked file under it, so naming the suite root that way
+  would have put the whole suite's bytes on the Pages surface. Owner decision F-11 measures that surface in
+  `governance/relocation/owner-decision-request-F-11-surface-budget.md`.
 
 Two properties of that gate are deliberate. The checks joined an existing test instead of a new module
 because `tests/test_traceability.py:184` requires every defined test function to be cited by an obligation
