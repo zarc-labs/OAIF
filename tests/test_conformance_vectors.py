@@ -529,7 +529,7 @@ class VectorStatementMap(unittest.TestCase):
         self.assertTrue(all(v["statements"] for v in recorded["vectors"]),
                         "a vector names no statement, so the map does not close the trace it exists for")
 
-    def test_map_refuses_a_statement_the_specification_does_not_define(self):
+    def test_vector_map_refuses_a_statement_the_specification_does_not_define(self):
         rows = self.statement_rows()
         cited = {c["statement"] for entry in _read(self.MAP)["rule_statements"].values() for c in entry}
         cited |= {s for v in _read(self.MAP)["vectors"] for s in v["statements"]}
