@@ -1684,3 +1684,40 @@ re-aims are sequenced after the wave rather than run beside it.
 **Two failures are an order this fold broke inside its own last commit, and the count did not catch it.** `governance/normative-status.json` at `857f4ed1` holds a row keyed `governance/relocation/review-census-82efefc.csv`, a path this fold deleted, and no row for `governance/relocation/review-census-e24218a.csv`, the path that replaced it -- so `test_ns_the_register_covers_every_tracked_path` reports one tracked path unclassified and `test_ns_the_register_rebuilds_from_tracked_inputs` reports one row that the rule table cannot produce from tracked inputs. Both are the same act: `governance/adr/derive-normative-status.py` derives its key set from `git ls-files`, the live index, and it was run in `1d21b6b3` before the census rename was staged, so it classified the tree as it stood a moment earlier. The commit body for `1d21b6b3` states that the register grew by one row "which is the new census path arriving in the tracked set", and that sentence was written from the census, which did carry the new path, rather than from the register, which did not. It would not have been caught by a count either way: a rename keeps the tracked set the same size, so 660 rows over 660 tracked paths was true of the broken record exactly as it was true of the correct one, and only the two set differences this gate computes distinguish them. The repair re-derives the register with the rename in the index and re-keys the census and the freeze manifest behind it in the order their refusals force; the instrument for the corrected state is `PYTHONPATH=tests python -m unittest tests.test_normative_status`, which returns two failures over the tree before it and four tests and `OK` after, and `git ls-files | wc -l` reading 660 on both sides -- the equality is the trap, not the proof.
 
 **What this band does not claim, in the same order as the last one.** The freeze citation does not move on account of any of this: the record still reads run `51735029645`, 1133 tests, `4fb9b6b05e95464c8542912b6ef2899359b55d00`, `STRICT_ANCESTOR_OF_FROZEN_REVISION`, and the repairs below sit after the attested revision as siblings rather than as evidence. The tree carrying them has no hosted verdict at the time of writing, so this band names that push dispatched and claims no conclusion for it either -- the second time this chain has had to end on that sentence about a fold that was itself written to end a red. `release_authorization` stays NOT_GRANTED under owner decision G-4, no approval, reviewer or normative admission is recorded here, and no published tag, ref or history is touched.
+
+**Dated correction to the surface fold's own band, 2026-12-25, and it is about this file.** The band that
+ledgered the green pair at `e5e5eeb` made two present-tense statements about line positions, and twelve
+folds later both are false at the tip this correction is written against while neither was false when
+written. It said the acceptance marker, read with `grep -n -m1 'unmet for all eight'`, "returns **1144**
+here", and that the mapping-guide pointer "takes `:1143-1144` as its value number 14". Measured now, in the
+tree at `2f8ad627`: the same command returns **1187**, the guide's pointer reads `:1186-1187`, and the
+enumeration on that bullet carries seventeen values rather than fourteen. The ledger the same band counted
+as holding 190 rows holds **194**. Nothing was mis-measured at the time — every one of those four figures
+was reproducible in the tree the band shipped, and the instruments are quoted with them precisely so a later
+reader can re-run them rather than trust them. What moved is the ground under them: the record-truth fold at
+`4ea4688d` put six prose lines above the clause, the folds ledgering the green pairs at `9cc97965` and
+`4fb9b6b0` put verdict rows above it, and the strict ledger reader landed four more prose lines on
+2026-12-25. This is the drift class the citation-currency tracker counts, and the honest form for a band that
+states a position is to date the position rather than to edit the number in place, so the original wording
+stands above this paragraph unchanged and this paragraph is the correction: read the 1144, the `:1143-1144`,
+the value fourteen and the 190 rows as readings of the tree that band carried, not of this one. What this
+correction does not do: it moves no freeze citation, re-pins no verdict, adds no ledger row, records no
+reviewer, approver or review date, and changes nothing outside this file and the two governance records whose
+counts decayed beside these.
+The same correction measured one thing beside the pointer: the published surface this fold lands into is
+**333 files over 8,181,452 bytes**, built in a clean detached checkout of `2f8ad627` with
+`python -c "from oaif.status import build as B;p=B('<the 40-hex you checked out>')[0]['published'];print(p['file_count'],p['total_bytes'])"`,
+against the 350 files and 8,041,329 bytes the surface band above recorded at its own tip and the Pages runner
+confirmed there. The two readings differ by 17 served paths and 140,123 bytes, and the direction of the two
+is why neither is wrong: prose grew between those tips while the citation rule owner decision F-11 chose
+withheld source bytes it had previously served. Attributing each of those 17 paths to the fold that de-spanned
+it is the citation-currency work's scope, and this fold does not claim it. What this fold does prove about its
+own edits: re-run at a clean checkout of the tip these three commits carry, the same instrument returns 333
+files and 8,187,742 bytes with the served path set identical both ways -- no path added, none removed -- so the
+6,290 bytes these corrections cost are prose inside files the site already served, and the warning line and cap
+owner decision F-11 sets are still the ones this repository enforces. A method note belongs here because it bit
+this fold: `oaif.status.build` takes a revision but reads the publisher from the checkout it runs in, so a
+surface figure compared across two tips is only comparable when each build ran in a worktree at its own
+revision. The figure this correction first read was taken from a stale publisher and reported as live, which is
+how a 350-file number survived twelve folds of drift; the instrument above is stated so the next reader does not
+have to trust this sentence.

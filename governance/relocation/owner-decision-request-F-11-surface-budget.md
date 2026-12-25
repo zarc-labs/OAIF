@@ -81,6 +81,21 @@ No cap, ceiling or assertion was changed to produce any figure above, nothing wa
 better number, and no decision recorded here is made: the status stays AWAITING_OWNER_DECISION and this
 file still names no reviewer, approver or decision date.
 
+**Dated correction, 2026-12-25.** The sentence immediately above was true when this request was filed on
+2026-12-23 and it is kept verbatim rather than rewritten, because it is the as-filed state of a request
+that has since been answered. It is no longer true in the present tense: the owner answered on
+2026-12-24, chose the citation-rule option, and that decision is recorded in section 6 and carried in this
+file's own header, which now reads `DECIDED 2026-12-24`. So this file carried a present-tense
+`AWAITING_OWNER_DECISION` below a `DECIDED` header from the moment that header was re-pinned until this
+correction landed, which is the self-contradiction class the OAIF citation-currency tracker exists to catch,
+and it was this file's own defect rather than a reader's misreading. What the correction does *not* touch:
+the no-reviewer clause still holds, measured at the revision this fold carries — rights_clearance stays
+`NOT_RECORDED` in governance/release-gates.json, the
+gate table there still carries exactly one decision record (`normative_admission`, actor `PROJECT_OWNER`),
+`release_authorization` stays `NOT_GRANTED`, and no reviewer, approver or review date is named by any
+sentence added here. Enforcing the answered rule in the publisher is a separate open limb, recorded as such
+in section 6 and not claimed by this correction.
+
 ## 3. Why this is a decision and not an edit
 
 Three moves are available to an agent and each is refused here for a stated reason:

@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "842057de1a38e2ef9814ca5f4d70597d079ee339",
+  "source_revision": "0ca65387e2043e0d1aeda98eaebf4517929f3f78",
   "last_settled_verdict_run": 51735029645,
   "last_settled_verdict_tests": 1133,
   "last_settled_verdict_revision": "4fb9b6b05e95464c8542912b6ef2899359b55d00",
@@ -1419,8 +1419,8 @@
     },
     {
       "path": "governance/maturity-model.md",
-      "sha256": "9e9f81d1394dba7dbe7cda2a28f7c2803ce8745cc5c8cfb5dfd8e3bacc962b55",
-      "size": 22442
+      "sha256": "23b5cc47fd9ca48502f080d69e9a64a6b8d41e40e28771ba2073f10eba40a706",
+      "size": 23651
     },
     {
       "path": "governance/missions/oaif-3.0.0-global-sdv-mission.md",
@@ -1429,7 +1429,7 @@
     },
     {
       "path": "governance/normative-status.json",
-      "sha256": "06be313a6594a76a2a8ce290bbb7862a0ee46fd7bf0961feb5d2b62eff1ba7d8",
+      "sha256": "53a0de2439925fcc371b3c0e9c515aacb8451b601e11f46ddbca14470a01f4c4",
       "size": 184467
     },
     {
@@ -1554,8 +1554,8 @@
     },
     {
       "path": "governance/relocation/owner-decision-request-F-11-surface-budget.md",
-      "sha256": "830a4d246eb72289a0e843e0284fad7b11152d32d412014d726c6aa16a702ca4",
-      "size": 23014
+      "sha256": "ac25dfa0bbd18bc5ed26852af2a56f36aa672a84ef747cbcb6a311126555abcb",
+      "size": 24365
     },
     {
       "path": "governance/relocation/owner-decision-request-F-4-implementation.md",
@@ -1593,8 +1593,8 @@
       "size": 134265
     },
     {
-      "path": "governance/relocation/review-census-1c5681a.csv",
-      "sha256": "e8b4e3e296a352998af7756852feeeadbaf73debfb7b9f0ca83e0205c6312d0a",
+      "path": "governance/relocation/review-census-f96a52b.csv",
+      "sha256": "1afcd4d92a228028ed3b5ce5c58462389a7770847f6693c32640b5b5a9a419b4",
       "size": 79294
     },
     {
@@ -1614,8 +1614,8 @@
     },
     {
       "path": "governance/verification.md",
-      "sha256": "a55a88f8ba4eb92440e0ca3bf1740e90ad47aba4b5908f2c0e3efdc844de3791",
-      "size": 428541
+      "sha256": "44bf0286e022f28b4f369b9917e068eb8baf7912d14e19920583bc5764ee8d0d",
+      "size": 432271
     },
     {
       "path": "grammar/DECISION.md",
