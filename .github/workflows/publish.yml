@@ -342,7 +342,11 @@ jobs:
     if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    # Raised from 10 to 75 because the gate step now waits for the verdict its own push started
+    # (measured: verify.yml run 51735029645 at 4fb9b6b0 settled after the deploy job had already
+    # refused). The timeout is deliberately above the bounded wait of 3300 s so the gate's own
+    # deadline is what refuses an unsettled verdict, and the runner never decides the outcome.
+    timeout-minutes: 75
     permissions:
       contents: read
       pages: write
@@ -369,41 +373,86 @@ jobs:
         # Residual limit, stated: the newest run at the revision is taken as its verdict, so a green
         # re-run after a red reads as green. That is how the Checks API itself reports a commit, and
         # branch protection on verify.yml's required job remains the owner's setting, not this file's.
+        #
+        # CORRECTED 2026-12-25 (race in the gate itself, measured): this step ran at ``4fb9b6b0`` as
+        # job 159932741474 of run 51735029633 and refused with "the verdict at this revision is
+        # in_progress", while the verdict it read -- verify.yml run 51735029645 -- settled
+        # ``success`` minutes later. Both workflows are triggered by the same push, and the deploy job
+        # reaches this step in a couple of minutes, so on a push event the refusal was the DEFAULT
+        # outcome rather than the exceptional one: the gate could only ever pass on a manual re-run,
+        # which is why main carried a red Pages run over a green verdict. Treating an unsettled
+        # verdict as a refusal was right; treating it as final was the defect. The step now polls the
+        # same revision-bound read until the verdict settles, and the fail-closed directions are
+        # unchanged and now measured against a deadline: no run ever, an unsettled run at the
+        # deadline, and any settled conclusion other than ``success`` all still exit 2, and a request
+        # that errors is never read as an empty list.
         env:
           OAIF_TOKEN: ${{ github.token }}
           OAIF_API: ${{ github.api_url }}
           OAIF_REPO: ${{ github.repository }}
           OAIF_REV: ${{ github.sha }}
+          # The wait is bounded below the job's own timeout so the deadline is what refuses, never the
+          # runner. 3300 s covers this repository's measured verify.yml wall clock with room; a verdict
+          # that outlives the wait is a refusal, not a licence to publish.
+          OAIF_VERDICT_WAIT_SECONDS: '3300'
+          OAIF_VERDICT_POLL_SECONDS: '30'
         run: |
           python - <<'PY'
-          import json, os, sys, urllib.request
+          import json, os, sys, time, urllib.error, urllib.request
 
           api, repo, rev = os.environ["OAIF_API"], os.environ["OAIF_REPO"], os.environ["OAIF_REV"]
           if not rev or len(rev) != 40 or any(c not in "0123456789abcdef" for c in rev.lower()):
               print(f"OAIF publication gate refused: revision {rev!r} is not a 40-hex object id",
                     file=sys.stderr)
               raise SystemExit(2)
+          wait = float(os.environ.get("OAIF_VERDICT_WAIT_SECONDS", "3300"))
+          poll = float(os.environ.get("OAIF_VERDICT_POLL_SECONDS", "30"))
           url = (f"{api}/repos/{repo}/actions/workflows/verify.yml/runs"
                  f"?head_sha={rev}&per_page=100")
           request = urllib.request.Request(url, headers={
               "Authorization": f"Bearer {os.environ['OAIF_TOKEN']}",
               "Accept": "application/vnd.github+json", "User-Agent": "oaif-publish-verdict-gate"})
-          with urllib.request.urlopen(request, timeout=60) as response:
-              payload = json.load(response)
-          runs = [run for run in payload.get("workflow_runs", []) if run.get("head_sha") == rev]
-          print(f"verify.yml runs recorded at {rev}: {len(runs)}")
-          if not runs:
-              print("OAIF publication gate refused: no consolidated verdict run exists at this "
-                    "revision, so its state is unknown rather than green", file=sys.stderr)
+          started = time.monotonic()
+          newest = None
+          attempts = 0
+          while True:
+              attempts += 1
+              try:
+                  with urllib.request.urlopen(request, timeout=60) as response:
+                      payload = json.load(response)
+              except (urllib.error.URLError, OSError, TimeoutError) as exc:
+                  # An unusable response is not an empty one: a transport error must never be read as
+                  # "no verdict exists", so it is reported and retried until the deadline refuses.
+                  print(f"verdict read failed on attempt {attempts}: {exc}", file=sys.stderr)
+                  runs = None
+              else:
+                  runs = [run for run in payload.get("workflow_runs", []) if run.get("head_sha") == rev]
+                  print(f"attempt {attempts}: verify.yml runs recorded at {rev}: {len(runs)}")
+                  if runs:
+                      newest = max(runs,
+                                   key=lambda run: (run.get("run_number") or 0, run.get("id") or 0))
+                      status = newest.get("status")
+                      conclusion = newest.get("conclusion")
+                      print(f"verdict run {newest.get('id')} attempt {newest.get('run_number')} "
+                            f"status={status} conclusion={conclusion} {newest.get('html_url')}")
+                      if status == "completed":
+                          break
+              elapsed = time.monotonic() - started
+              if elapsed + poll >= wait:
+                  break
+              time.sleep(poll)
+          elapsed = int(time.monotonic() - started)
+          if newest is None:
+              print(f"OAIF publication gate refused: after {elapsed}s and {attempts} reads no "
+                    "consolidated verdict run exists at this revision, so its state is unknown rather "
+                    "than green (an unsettled or unusable read never publishes)", file=sys.stderr)
               raise SystemExit(2)
-          newest = max(runs, key=lambda run: (run.get("run_number") or 0, run.get("id") or 0))
           status = newest.get("status")
           conclusion = newest.get("conclusion")
-          print(f"verdict run {newest.get('id')} attempt {newest.get('run_number')} "
-                f"status={status} conclusion={conclusion} {newest.get('html_url')}")
           if status != "completed":
-              print(f"OAIF publication gate refused: the verdict at this revision is {status}, not "
-                    "settled; publishing ahead of it is the defect PRD-160 records", file=sys.stderr)
+              print(f"OAIF publication gate refused: after waiting {elapsed}s across {attempts} reads "
+                    f"the verdict at this revision is still {status}, not settled; publishing ahead of "
+                    "it is the defect PRD-160 records", file=sys.stderr)
               raise SystemExit(2)
           if conclusion != "success":
               print(f"OAIF publication gate refused: the verdict at this revision concluded "
@@ -415,10 +464,11 @@ jobs:
                   handle.write("## Deploy gated on the consolidated verdict\n\n"
                                f"- revision: `{rev}`\n"
                                f"- verify.yml run: `{newest.get('id')}` concluded `{conclusion}`\n"
-                               f"- link: {newest.get('html_url')}\n\n"
+                               f"- link: {newest.get('html_url')}\n"
+                               f"- settled verdict read after {elapsed}s across {attempts} reads\n\n"
                                "This reads a hosted run's settled conclusion. It records no approval "
                                "and admits nothing normative.\n")
-          print(f"OAIF publication gate: verdict green at {rev}")
+          print(f"OAIF publication gate: verdict green at {rev} after {elapsed}s of waiting")
           PY
       - name: Deploy to GitHub Pages
         id: deployment
