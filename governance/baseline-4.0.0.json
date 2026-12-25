@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "972687d1b4292d7e19e2222f273e794c12ae6ab7",
+  "source_revision": "842057de1a38e2ef9814ca5f4d70597d079ee339",
   "last_settled_verdict_run": 51735029645,
   "last_settled_verdict_tests": 1133,
   "last_settled_verdict_revision": "4fb9b6b05e95464c8542912b6ef2899359b55d00",
@@ -724,13 +724,13 @@
     },
     {
       "path": "conformance/statement-index.json",
-      "sha256": "51fa5ec8a093606ae4327d4cec19dbbc07a3d6f78bd5422eebad1e77834d4886",
-      "size": 73428
+      "sha256": "af217afc7ca55cd900eb45683fb54e288d2ef1054b21ddd4dd8518a6eb45daaf",
+      "size": 73601
     },
     {
       "path": "conformance/statement-map.md",
-      "sha256": "045948696c68c2bf8a2c04ad9ee2b17aa6b508dcc06c9c1da789206664040e68",
-      "size": 31962
+      "sha256": "8b844e6b2d599e1939f5e9768f11e79b6d910019fbb9659413d8922a517a3fda",
+      "size": 32009
     },
     {
       "path": "conformance/tck-statement-map.json",
@@ -934,8 +934,8 @@
     },
     {
       "path": "docs/mapping-guide.md",
-      "sha256": "813daf338ae3455eb362084cb35ecad8ccd53cc276f27b79c0cd2acdac0bbd83",
-      "size": 17090
+      "sha256": "f95765512a1b4f4d8f02bbdac799cab59a325eba8ae04080390574134ef94fe3",
+      "size": 17234
     },
     {
       "path": "docs/non-goals.md",
@@ -1384,8 +1384,8 @@
     },
     {
       "path": "governance/completion-register.json",
-      "sha256": "cc72ba6552bb37c417fa7c902bb2dde166b5f5bee0697c7d57bfdf9982dcfc18",
-      "size": 816366
+      "sha256": "0525f4d6ba7ab0e6153d5d5342700fd9b063ea2f26c2b350f4eae2f830045be5",
+      "size": 816539
     },
     {
       "path": "governance/contract-only-scope.md",
@@ -1429,7 +1429,7 @@
     },
     {
       "path": "governance/normative-status.json",
-      "sha256": "12de618387c9d8fc47de757ad9334cdbb12929d4804529520777505edc93e97c",
+      "sha256": "06be313a6594a76a2a8ce290bbb7862a0ee46fd7bf0961feb5d2b62eff1ba7d8",
       "size": 184467
     },
     {
@@ -1593,9 +1593,9 @@
       "size": 134265
     },
     {
-      "path": "governance/relocation/review-census-efee13b.csv",
-      "sha256": "953baef549946f1adc7bcb752ca8de753a67acf3a20df8dc483060d443af9468",
-      "size": 79293
+      "path": "governance/relocation/review-census-1c5681a.csv",
+      "sha256": "e8b4e3e296a352998af7756852feeeadbaf73debfb7b9f0ca83e0205c6312d0a",
+      "size": 79294
     },
     {
       "path": "governance/relocation/wp-accounting-4.0.0.md",
@@ -1614,8 +1614,8 @@
     },
     {
       "path": "governance/verification.md",
-      "sha256": "b1ca1bd6afe7a595d31ce052882dc0ebc2d2192869dde346afbbff26f49c6cab",
-      "size": 428083
+      "sha256": "a55a88f8ba4eb92440e0ca3bf1740e90ad47aba4b5908f2c0e3efdc844de3791",
+      "size": 428541
     },
     {
       "path": "grammar/DECISION.md",
@@ -2359,8 +2359,8 @@
     },
     {
       "path": "specification/requirements.md",
-      "sha256": "f9345ae7025b681db4d64fd6ca02ca0cc6838da5917a4539559e73b3494ce068",
-      "size": 116737
+      "sha256": "24399ca2831e88fc95da09420296d87f97725cd241eb5abf04c1812f05c99c31",
+      "size": 117187
     },
     {
       "path": "specification/review-values.md",
@@ -3139,8 +3139,8 @@
     },
     {
       "path": "tests/test_spec_claims.py",
-      "sha256": "019f678759c2eaf46e728dfa8f5c1981f3622d87411803edb45d33184ac1c297",
-      "size": 59433
+      "sha256": "c1d5cbe14e9e8262db99cc6fdc6e21469bacb76fb738be6a24c8849ffcfdcdcd",
+      "size": 64793
     },
     {
       "path": "tests/test_status.py",
