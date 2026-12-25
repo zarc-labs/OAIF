@@ -140,8 +140,8 @@ conformance/errata.md,4191cbf7cf0603a3db208d051e3f154ea61f640f,6896,101,text,UTF
 conformance/ics-proforma.md,0ed70e9a5d9dca7bfe3e0b8138f5363fb0216e89,14059,229,text,UTF-8 line scan,0,0
 conformance/manifest.json,c8d09e8f9424a82172c8624fecbaae024d522470,7622,1,text,UTF-8 line scan; JSON parse,0,0
 conformance/profiles.md,d1a653238300d0d67c46da2fb07c9082e1fe169a,9846,145,text,UTF-8 line scan,0,0
-conformance/statement-index.json,d9ff07a298adad2c72fd65dc190591462a38497c,73601,1,text,UTF-8 line scan; JSON parse,0,0
-conformance/statement-map.md,0d59ac16dbe02fe36e9625742bb823492b33e5a3,32009,305,text,UTF-8 line scan,0,0
+conformance/statement-index.json,f2c09a1ef997e23bdfdc1cce3a3df68f2d29e4f0,73718,1,text,UTF-8 line scan; JSON parse,0,0
+conformance/statement-map.md,543e67081d8d8d89ec28bd55ac432b9358b321b1,32040,305,text,UTF-8 line scan,0,0
 conformance/tck-statement-map.json,7bca3dfaf2bc5923b4164eb9d749ac081749676d,13855,480,text,UTF-8 line scan; JSON parse,0,0
 conformance/vector-statement-map.json,80aa5f3dd939401a0b6e32af0025f54b3b8c3b8a,21793,726,text,UTF-8 line scan; JSON parse,0,0
 conformance/vectors/OAIF-CAN-001.json,1edc902f70597e1e720249eda73e45799aee7bd7,588,1,text,UTF-8 line scan; JSON parse,0,0
@@ -272,7 +272,7 @@ governance/capability-matrix.json,a2e48d4f0da75f273dc9e1182d72f8148fb5b105,29310
 governance/change-control.md,d482e812c0ae84f520183116d1f210332d6d55f6,26534,352,text,UTF-8 line scan,0,0
 governance/compatibility.json,2524b9fc348873586bc60e00c7440cbd54e38cf7,32201,520,text,UTF-8 line scan; JSON parse,0,0
 governance/completion-dashboard.md,f4a7fb544f7497eec432479b09fa2dc086af82fb,4749,115,text,UTF-8 line scan,0,0
-governance/completion-register.json,3629324b85ef561bb534fe9f5f1dc13546b0c274,816539,1,text,UTF-8 line scan; JSON parse,0,0
+governance/completion-register.json,78b779d549a91294e8a6ef66b9eeade06fb24aa4,816656,1,text,UTF-8 line scan; JSON parse,0,0
 governance/contract-only-scope.md,e61bd22d4b4fa10deff980d6f0e860e6622f5a5e,8162,51,text,UTF-8 line scan,0,0
 governance/decision-model.md,bae6c4311efc869b2808065850d1d0d1ee10ccc5,14602,192,text,UTF-8 line scan,0,0
 governance/design-freeze.md,c6b2de2a1859d19a761c79527f973096352e55fe,11205,103,text,UTF-8 line scan,0,0
@@ -283,7 +283,7 @@ governance/maturity-model.md,34147dc9820fd67157f570a39f820a88cfa1c8d1,23651,137,
 governance/missions/oaif-3.0.0-global-sdv-mission.md,27905ffed2bb94f8ccf658335dd56206e81dffb6,27864,1041,text,UTF-8 line scan,0,0
 governance/owner-decisions-2026-12-22.md,dce75f563fa39e485a7055b9b101422f6f2a562e,20283,113,text,UTF-8 line scan,0,0
 governance/owner-decisions-2026-12-23.md,ee9f345111d5c4d58dd2fcc37e444ad447263ee7,13774,131,text,UTF-8 line scan,0,0
-governance/owner-decisions-2026-12-24.md,d123e8d7bbd5d5183f4213fadb14331045ab76eb,20166,235,text,UTF-8 line scan,0,0
+governance/owner-decisions-2026-12-24.md,a2c68d4492c9f41465c7301ac04b7fc9a9e7759f,20176,235,text,UTF-8 line scan,0,0
 governance/ownership/acquisition-register.md,d69d8ea6aae9164656bd6d870b64dc06d7f030e2,17669,66,text,UTF-8 line scan,0,0
 governance/ownership/classification.md,5f146c124047f942a3b892279579a75282b965d6,17027,222,text,UTF-8 line scan,0,0
 governance/ownership/itu-t-alignment.md,10a58db1b5b45c898c69ab0390f5daedcd5ba693,13608,153,text,UTF-8 line scan,0,0
@@ -305,7 +305,7 @@ governance/relocation/dialect4-contract-crosswalk.json,c1ef54d2c17cb784a073a0b12
 governance/relocation/dialect4-contract-crosswalk.md,1c61a4b544492f193a010985c0313e7e3fb1ce95,118896,1615,text,UTF-8 line scan,0,0
 governance/relocation/native-quarantine-2026-12-23.md,2549133b30046ff0dbfff9f2c99ef8a3f9e89689,22521,273,text,UTF-8 line scan,0,0
 governance/relocation/normative-status-ledger-seed.csv,6ec5805a31094833f5ebdcad7687296e4002761f,40149,550,text,UTF-8 line scan,0,0
-governance/relocation/owner-decision-request-F-11-surface-budget.md,aee0edee2fabc965e9ab1784c9920d6227ee80de,25837,308,text,UTF-8 line scan,0,0
+governance/relocation/owner-decision-request-F-11-surface-budget.md,11ed8a180b2ee6e9182e73377ca47acc79cdc508,25847,308,text,UTF-8 line scan,0,0
 governance/relocation/owner-decision-request-F-4-implementation.md,973f9afd8c9356a0f77968ba8d809002e38555fb,14848,188,text,UTF-8 line scan,0,0
 governance/relocation/published-surface-budget-2026-12-23.md,065835769d7fb052f721ad37a4824fe79ce08c66,33606,255,text,UTF-8 line scan,0,0
 governance/relocation/release-acceptance-matrix-4.0.0.md,f6bed1af728383db1768870460d0f28ef8eca40b,94970,645,text,UTF-8 line scan,0,0
@@ -316,7 +316,7 @@ governance/relocation/relocation-register.csv,eb800c120e81c6d4410f0548cf5e157a44
 governance/relocation/wp-accounting-4.0.0.md,d024962d2949616016fef7f3e9bc5c05d963eddb,37395,208,text,UTF-8 line scan,0,0
 governance/terminology.md,088cbbd2e02ec8090f2b23cc5a248a7f6bc75bd6,16447,199,text,UTF-8 line scan,0,0
 governance/tool-qualification.md,c8d559037cbe31efc03d7154eccd9bbc75b003f6,12989,168,text,UTF-8 line scan,0,0
-governance/verification.md,f3677b9cfd49fd8c31906aa471462fd691209983,432271,1723,text,UTF-8 line scan,0,0
+governance/verification.md,4e54b6b984463a0bc8c3235954d8bf33179f67c7,432626,1723,text,UTF-8 line scan,0,0
 grammar/DECISION.md,36ffbe6ceaffc3894f2b436272a719b52d866086,35880,365,text,UTF-8 line scan,0,0
 grammar/capability-matrix.md,46a1e8c94029662460ecd4654610ec0670fe1c0c,58687,364,text,UTF-8 line scan,0,0
 grammar/contract-manifest.schema.json,51e7f82d3d4ff95ede3f2011d38c1a6d8e2d1e6a,25328,601,text,UTF-8 line scan; JSON parse,0,0
@@ -465,7 +465,7 @@ specification/future-interoperability.md,da31fb18fa5ae463a2df5151ed1638b18d6081c
 specification/interoperability.md,bbb112b52608c31c7bc96a7e4812290c95007022,32535,353,text,UTF-8 line scan,0,0
 specification/profiles.md,ed73fe8fe0f6f78f52aa7a4c8ff13d3b44949be7,12827,62,text,UTF-8 line scan,0,0
 specification/references.md,f1e112ebe31f5994f95e3bb825dc000f3d871f2d,11123,80,text,UTF-8 line scan,0,0
-specification/requirements.md,38e826635aecea7e587bd17dacc688b1bbfb99ac,117187,116,text,UTF-8 line scan,0,0
+specification/requirements.md,c7af2e45bd3a6540fa8510705881cf225cb25a7e,117302,116,text,UTF-8 line scan,0,0
 specification/review-values.md,3db829078e1aa0d05a2c298603b33901493abe53,8471,40,text,UTF-8 line scan,0,0
 specification/semantics.md,4099e42d0af3710299bda61635071abf2640b643,14099,214,text,UTF-8 line scan,0,0
 tck/README.md,84a4badd92be1d8f239f27c78d757162930a4738,3967,57,text,UTF-8 line scan,0,0
