@@ -333,9 +333,9 @@ def verify(report: dict[str, Any] | None = None) -> dict[str, Any]:
             "verdict_relation_rechecked": derived["history_present"]}
 
 
-def _git(*args: str) -> bytes:
+def _git(*args: str, stdin: bytes | None = None) -> bytes:
     try:
-        return subprocess.run(["git", *args], cwd=repo_root(), check=True,
+        return subprocess.run(["git", *args], cwd=repo_root(), check=True, input=stdin,
                               capture_output=True, timeout=GIT_PROBE_SECONDS).stdout
     except FileNotFoundError:
         fail("baseline", "git is required: the freeze inventory is the tracked inventory this "
@@ -385,6 +385,68 @@ def tracked_paths() -> tuple[str, ...]:
     return paths
 
 
+def _refuse_host_rewritten_bytes(files: list[dict[str, Any]]) -> None:
+    """Refuse to mint a pin that a compliant checkout cannot reproduce.
+
+    The walk above digests the bytes on disk, and ``.gitattributes`` declares
+    ``text=auto eol=lf``, so the freeze is only attested if the two readings are the
+    same bytes. Neither check ahead of this one establishes that. Staging runs the clean
+    filter, so a working copy carrying CRLF is filed as LF and the two shapes then read as
+    equal to one another from that commit on, and the status refusal consults the index
+    stat cache before it re-hashes a path. Measured that way at run 51770569839: a review
+    candidate pinned one governance document at 20,401 bytes -- its CRLF working copy --
+    while the object the repository holds, and therefore every hosted checkout, carries
+    20,166. The manifest verified clean on the host that minted it, and the freeze step of
+    the verdict job refused it everywhere else.
+
+    ``git hash-object --no-filters --stdin-paths`` hashes the raw bytes of each path and
+    ``git ls-files -s`` reports the object the index would check out, both in one call,
+    so the two agree exactly when the disk bytes are already what a checkout produces.
+    A disagreement is refused at the mint rather than left to be discovered as a red
+    gate, and an unreadable census is refused too -- a probe that returned nothing is a
+    measurement failure, not a clean verdict.
+    """
+    paths = [entry["path"] for entry in files]
+    if not paths:
+        # ``tracked_paths`` refuses an empty census, and this walk excludes only the manifest it
+        # writes, so an empty list arrives only from a census stubbed to one path. Nothing is
+        # asserted about a tree this function was not given, and ``verify`` holds the pin set open.
+        return
+    listed = _git("ls-files", "-s", "-z").decode("utf-8", "replace").split("\0")
+    indexed: dict[str, str] = {}
+    for record in listed:
+        if not record or "\t" not in record:
+            continue
+        meta, _, path = record.partition("\t")
+        fields = meta.split()
+        if len(fields) >= 2:
+            indexed[path] = fields[1]
+    if any(not _HEX40.fullmatch(oid) for oid in indexed.values()):
+        fail("baseline", "git ls-files -s reported a malformed blob id, so the pin census could "
+                         "not be checked against the index")
+    missing = [p for p in paths if p not in indexed]
+    if missing:
+        fail("baseline", f"the freeze walk pinned paths the index does not carry: {missing[:3]}")
+    if any("\n" in p for p in paths):
+        fail("baseline", "a tracked path containing a newline cannot be censused line-by-line by "
+                         "git hash-object --stdin-paths; the comparison is refused rather than "
+                         "skipped")
+    digested = _git("hash-object", "--no-filters", "--stdin-paths",
+                    stdin=("\n".join(paths) + "\n").encode("utf-8")).decode("utf-8").split("\n")
+    digested = [line.strip() for line in digested if line.strip()]
+    if len(digested) != len(paths):
+        fail("baseline", f"git hash-object answered for {len(digested)} of {len(paths)} pinned "
+                         "paths: an incomplete byte census cannot attest that the pins are "
+                         "reproducible")
+    drift = [paths[i] for i, oid in enumerate(digested)
+             if not _HEX40.fullmatch(oid) or oid != indexed[paths[i]]]
+    if drift:
+        fail("baseline", f"{len(drift)} pinned file(s) differ on disk from the object the index "
+                         f"would check out: {drift[:3]}. Their digests would bind host-local bytes "
+                         "rather than frozen content; restore them from git (the attribute file "
+                         "declares eol=lf) and build again")
+
+
 def build(verdict_run: int, verdict_tests: int, verdict_revision: str,
           revision: str | None = None) -> dict[str, Any]:
     """Rebuild the freeze manifest for the checked-out bytes.
@@ -417,6 +479,7 @@ def build(verdict_run: int, verdict_tests: int, verdict_revision: str,
         identity = file_identity(data_path(*PurePosixPath(entry).parts), None, "baseline")
         files.append({"path": entry, "sha256": identity["sha256"],
                       "size": identity["size"]})
+    _refuse_host_rewritten_bytes(files)
     counts = summary()
     # The two version categories meet here. MANIFEST above carries the release the freeze attests, so
     # a re-pin is addressed to a candidate; this ``format`` token carries the interface grammar the

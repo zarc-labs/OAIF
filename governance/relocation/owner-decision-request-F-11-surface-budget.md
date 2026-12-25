@@ -290,3 +290,19 @@ undocumented as a bound, and the seven derivation paths this pass withheld were 
 no push, no tag, no release, no hosted run and no CI result claimed -- `python -m unittest tests.test_status`
 was run locally and reports `Ran 37 tests in 26.062s`, `OK`, and `@identity tests/test_status.py` is the only module
 that measures this rule. Nothing outside this worktree was touched.
+
+**Third dated correction, 2026-12-25: the enforcement limb closed.** Section 2's correction above left
+one thing open -- that enforcing the answered rule in the publisher was a separate decision -- and
+`governance/owner-decisions-2026-12-24.md` section 7 records why that mattered: the publication job of
+run 51436563594 succeeded while the verdict failed, because the four-fifths margin was an assertion and
+nothing asked the writer. The owner directed on 2026-12-25 that all recommended decisions be taken on
+their behalf under the standing delegation, and this is that decision taken. `oaif/status.py` now derives
+`EARLY_WARNING_FILES` and `EARLY_WARNING_BYTES` from the same caps, and `--site` refuses to write a
+surface past either one while `build()` still computes the record, so an overshot surface stays
+describable at the moment it becomes unpublishable. `@identity tests/test_status.py` pins both halves: the refusal
+names the margin, the cap and the rule it enforces, and writes nothing; an unpatched call publishes; and
+the two tests now read one derivation rather than restating four-fifths twice. What did not move: no cap,
+margin or `EXPECTED_GATES`/`PRESERVED` value was edited -- 512 files and 10,485,760 bytes are still the
+caps and 409 and 8,388,608 the margin -- no gate changed state, no reviewer, approver or review date is
+recorded, and the file-level rule from F-11 above still asks a citation to withhold source bytes rather
+than asking the site to grow.

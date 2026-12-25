@@ -15,6 +15,7 @@ import tempfile
 import unittest
 from unittest import mock
 from jsonschema import Draft202012Validator
+from oaif import baseline
 from oaif.baseline import (COUNTS, MANIFEST, RELATION_ANCESTOR, RELATION_DIVERGENT, RELATION_EQUAL,
                            RELATION_UNDETERMINED, VERDICT_RELATIONS, VERIFICATION_LEDGER, build,
                            ledger_verdict_rows, recheck_verdict_relation, refuse_unledged_verdict,
@@ -250,6 +251,67 @@ class BaselineChecks(unittest.TestCase):
                              "a CRLF carve-out returned while the census is zero")
             self.assertNotIn("end_of_line = unset", live,
                              "an end_of_line carve-out returned while the census is zero")
+
+    def test_builder_refuses_bytes_a_checkout_would_not_reproduce(self):
+        """A freeze pin binds the object git holds, not the bytes one editor happened to write.
+
+        The walk digests the working copy, and the attribute file declares ``eol=lf``, so the two
+        readings describe the same content only while the bytes on disk equal the staged object.
+        Nothing else in the build establishes that: staging files a CRLF working copy as LF, after
+        which the two shapes read as equal to each other, and the uncommitted-bytes refusal leans on
+        the index stat cache. Measured at run 51770569839, where one governance document was pinned
+        at 20,401 bytes -- its CRLF working copy -- against the 20,166 bytes the stored object and
+        every CI checkout carry, and the freeze step refused the tree it was meant to attest.
+        """
+        report = load(ROOT / MANIFEST)
+        pinned = [entry for entry in report["files"] if entry["path"] != MANIFEST]
+        self.assertGreater(len(pinned), 100,
+                           f"the shipped census names {len(pinned)} paths, too few to attest a freeze")
+        fed: list[str] = []
+        real = baseline._git
+
+        def spying(*args, stdin=None):
+            if args[0] == "hash-object":
+                fed.extend(p for p in (stdin or b"").decode("utf-8").split("\n") if p)
+            return real(*args, stdin=stdin)
+
+        with mock.patch("oaif.baseline._git", side_effect=spying):
+            baseline._refuse_host_rewritten_bytes(pinned)
+        self.assertEqual(fed, [entry["path"] for entry in pinned],
+                         "the guard compared a set of paths other than the one the manifest pins")
+
+        a, b = "a" * 40, "b" * 40
+        listing = f"100644 {a} 0\tsrc/one.md\x00100644 {b} 0\tsrc/two.md\x00".encode("utf-8")
+        pairs = [{"path": "src/one.md"}, {"path": "src/two.md"}]
+
+        def lying(hashes):
+            def run(*args, stdin=None):
+                if args[0] == "ls-files":
+                    return listing
+                if args[0] == "hash-object":
+                    return hashes
+                return real(*args, stdin=stdin)
+            return run
+
+        # Control: the honest census passes, so the refusals below are about the divergence.
+        with mock.patch("oaif.baseline._git", side_effect=lying(f"{a}\n{b}\n".encode())):
+            baseline._refuse_host_rewritten_bytes(pairs)
+        with mock.patch("oaif.baseline._git", side_effect=lying(f"{a}\n{'c' * 40}\n".encode())):
+            with self.assertRaises(InvalidContract) as caught:
+                baseline._refuse_host_rewritten_bytes(pairs)
+            self.assertIn("src/two.md", str(caught.exception),
+                          "the refusal does not name the path a checkout would not reproduce")
+        # An incomplete byte census is a measurement failure, never a silence that reads as a pass.
+        with mock.patch("oaif.baseline._git", side_effect=lying(f"{a}\n".encode())):
+            with self.assertRaises(InvalidContract):
+                baseline._refuse_host_rewritten_bytes(pairs)
+        # A pinned path the index does not carry cannot be attested from disk alone either.
+        with mock.patch("oaif.baseline._git", side_effect=lying(f"{a}\n".encode())):
+            with self.assertRaises(InvalidContract):
+                baseline._refuse_host_rewritten_bytes([{"path": "src/one.md"},
+                                                       {"path": "src/ghost.md"}])
+        self.assertIn("_refuse_host_rewritten_bytes(files)", inspect.getsource(build),
+                      "the builder stopped checking the bytes it is about to pin")
 
     def test_builder_refuses_unmeasured_ci_facts(self):
         for prior_run, prior_tests in ((0, 83), (None, 83), (50424937942, 0),
