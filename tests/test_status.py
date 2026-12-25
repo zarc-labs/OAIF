@@ -1030,7 +1030,7 @@ class StatusRecordChecks(unittest.TestCase):
         self.assertEqual({r["cited_from"] for r in rows}, {
             "governance/attributes/README.md", "governance/change-control.md",
             "governance/design-freeze.md", "governance/evidence-retention.md",
-            "governance/owner-decisions-2026-12-22.md",
+            "governance/owner-decisions-2026-12-22.md", "governance/owner-decisions-2026-12-24.md",
             "governance/relocation/dialect4-contract-crosswalk.md",
             "governance/relocation/owner-decision-request-F-11-surface-budget.md",
             "governance/relocation/published-surface-budget-2026-12-23.md",
