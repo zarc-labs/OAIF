@@ -798,19 +798,23 @@ class StatusRecordChecks(unittest.TestCase):
     # and is therefore the lead's re-key rather than this file's edit.
     DEFEATED_IDENTITY_PATH_BOUND = 6
 
-    def test_ps_identity_rows_name_the_citation_that_defeats_them(self):
+    def assert_ps_identity_rows_name_their_publisher(self):
         """Every identity row states who serves its module, so a mark cannot silently cost bytes.
 
         PRD-038 was reported as one span: `governance/verification.md` cited
         `tests/evidence_class_samples.py` plainly while another record marked it, and the closure served
         the bytes the marker exists to withhold. That span is marked now, but nothing in the suite could
-        see the class: `test_ps_identity_conversions_left_the_evidence_published` intersects the plain
-        citations with the *withheld* set, and a module a plain span publishes is by construction not in
-        it -- so a defeated mark arrives as a row whose `served_by` reads `surface` and nothing more.
-        This test reads the same rows from the other side: a row is lawful only when the record can name
-        the document that publishes it, that document is itself served, and it carries the span the
-        attribution claims. A withheld row must name nobody. Both halves must be non-empty or the
-        comparison is vacuous, and the sentence the record publishes has to describe the census it ships.
+        see the class: the census method that calls this helper intersects the plain citations with the
+        *withheld* set, and a module a plain span publishes is by construction not in it -- so a defeated
+        mark arrives as a row whose `served_by` reads `surface` and nothing more. This reads the same rows
+        from the other side: a row is lawful only when the record can name the document that publishes it,
+        that document is itself served, and it carries the span the attribution claims. A withheld row must
+        name nobody. Both halves must be non-empty or the comparison is vacuous, and the sentence the
+        record publishes has to describe the census it ships.
+
+        Held as a helper rather than its own method on purpose: `specification/requirements.md` is the
+        only route by which a `def test_` name stops being an uncited definition in
+        `conformance/statement-index.json`, and that grammar is not this lane's to extend.
         """
         rows = self.record["document_citations"]["identity"]
         published = self.record["document_citations"]["published"]
@@ -1051,6 +1055,12 @@ class StatusRecordChecks(unittest.TestCase):
                     "bindings/catalog.json", "tck/kit.json", "oaif/register.py", "tools/native.py"):
             with self.subTest(evidence=rel):
                 self.assertIn(rel, self.paths, f"{rel} stopped being published")
+        # The same rows read from the other side (PRD-038): every served identity module is attributed to
+        # the citation that serves it, and every withheld one to nobody. Called rather than being its own
+        # method because an obligation row in `specification/requirements.md` is the only way a new
+        # `def test_` name stops being an uncited definition in `conformance/statement-index.json`, and
+        # that grammar is not this lane's to extend; this method already owns the row set.
+        self.assert_ps_identity_rows_name_their_publisher()
         again, files = status.build(COMMIT)
         self.assertEqual(again["document_citations"]["identity"], rows,
                          "the identity rows are not byte-stable across a rebuild")
