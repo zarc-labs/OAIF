@@ -32,26 +32,37 @@ name: OAIF SDK round-trip compile
 #   that the OAIF contract is implemented, that the tree builds on another platform or toolchain
 #   version, or that anything is approved for release. No ``governance`` record may cite a run of this
 #   file as evidence of a settled verdict, and ``qualification_state`` is not touched here.
-# * It compiles three of the thirteen trees. C (gcc), C++ (g++) and Rust (rustc) are the trees whose
-#   toolchains this job installs. The other ten trees (Python, Java, Kotlin, C#, JavaScript,
-#   TypeScript, Go, Swift, WebAssembly, Wit/WASI) are generated and manifest-verified like the rest,
-#   but their compilers and runtimes are not installed here and their outcome is unknown, not
-#   negative. ``python -m oaif.sdk verify`` below checks all thirteen trees' committed bytes against
-#   their manifests; only the three named trees are compiled and executed.
+# * It executes six of the thirteen trees. C (gcc), C++ (g++) and Rust (rustc) are compiled with the
+#   toolchains this job installs; Python, JavaScript and TypeScript are executed by their interpreters,
+#   and TypeScript runs under node stripping types rather than under its declared ``tsc`` toolchain,
+#   which nothing in this repository provisions. The remaining seven trees (Java, Kotlin, C#, Go,
+#   Swift, WebAssembly, Wit/WASI) are measured as not executable here rather than left unknown:
+#   measured at 9cc979659, each of those directories ships only ``oaif_contract.*`` and commits no
+#   ``oaif_roundtrip.*`` program at all, so there is nothing in the tree to run until the generator
+#   emits one. ``python -m oaif.sdk verify`` below checks all thirteen trees' committed bytes against
+#   their manifests; every run prints a per-tree state for all thirteen into its own summary.
 # * It uses the manifest's pinned compiler command verbatim, including the Rust limb's ``rustc``
 #   (not ``cargo``): the manifests declare ``rustc --edition 2021 -D warnings``, and substituting a
 #   different driver would measure something the repository does not declare.
 
 on:
   pull_request:
-    # The same base branches the portable matrix reads (``verify-portable.yml``), because a compile
-    # gate that skips the release lane while its comment claims parity measures nothing.
-    # ``pull_request.branches`` filters on the BASE branch, so this runs for every pull request
-    # proposing a change to ``4.0.0``, ``pre-main`` or ``main``.
+    # The same base branches the consolidated verdict and the portable matrix read, because a compile
+    # gate whose list parts from theirs measures a branch set nobody runs. ``pull_request.branches``
+    # filters on the BASE branch. The ``4.0.0`` entry removed here under PRD-317 named a branch the
+    # repository does not carry: ``git ls-remote --heads origin`` measured nine refs at 9cc979659 and
+    # none of them is it, so that filter started no run for anyone.
     # Deliberately no ``push`` trigger: this is an advisory measurement, not a gate, and a push to a
     # long-lived branch with no reviewer would spend a native-toolchain queue to inform nobody.
     # ``workflow_dispatch`` covers an operator asking for a compile sweep against current images.
-    branches: [4.0.0, pre-main, main]
+    branches: [pre-main, main]
+  schedule:
+    # PRD-143: pull_request plus workflow_dispatch left main unmeasured between pull requests, so a
+    # regression in the generated trees could sit there with no signal. A daily sweep, not a per-merge
+    # one: the cost the no-``push`` paragraph above records stays bounded, and GitHub runs schedules
+    # only from the default branch, which is exactly the ref whose state this is asking about.
+    # Minutes are off the hour so the sweep does not land on the top-of-hour runner congestion.
+    - cron: '17 4 * * *'
   workflow_dispatch:
 
 permissions:
@@ -72,7 +83,7 @@ concurrency:
 
 jobs:
   sdk-compile:
-    name: Compile and run the C, C++ and Rust round-trip trees
+    name: Compile and run the six SDK trees that ship a round-trip program
     # The consolidated verdict and the portable matrix both run ubuntu-24.04, so that image is the
     # control: the same platform the required verdict measures, with the native toolchains this job
     # adds. A named runner image rather than ``-latest``, so moving the platform is a reviewable edit.
@@ -104,6 +115,15 @@ jobs:
           # that file alone, so a change to it rebuilds the cache.
           cache: 'pip'
           cache-dependency-path: requirements.txt
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        # PRD-143: the JavaScript and TypeScript round-trip programs need a node runtime, and the
+        # Ubuntu image's preinstalled Node is a floating version that would make a green run name no
+        # measurable toolchain. This is the same pinned action revision and the same point release
+        # ``verify.yml:59`` and ``:61`` already declare, so the job adds no new action identity and no
+        # second Node authority to the tree -- the values are copied from the required verdict, not
+        # invented here.
+        with:
+          node-version: '22.23.5'
       - name: Install native toolchains (Ubuntu package repository)
         # build-essential supplies gcc and g++; rustc supplies the Rust driver. The install is not
         # allowed to pass silently: if the package manager cannot provision a toolchain, this step
@@ -119,7 +139,7 @@ jobs:
         # rather than letting a later step fail with a less specific error. The versions are recorded
         # into the run summary so every green run states which compiler measured it.
         run: |
-          for tool in gcc g++ rustc; do
+          for tool in gcc g++ rustc node; do
             command -v "$tool" >/dev/null 2>&1 || {
               echo "::error title=missing toolchain::required toolchain '$tool' is not available on this runner"
               exit 1
@@ -132,6 +152,7 @@ jobs:
             echo "- C: \`$(gcc --version | sed -n '1p')\`"
             echo "- C++: \`$(g++ --version | sed -n '1p')\`"
             echo "- Rust: \`$(rustc --version)\`"
+            echo "- Node (JavaScript and TypeScript limbs): \`$(node --version)\`"
             echo "- Runner: ubuntu-24.04"
           } >> "$GITHUB_STEP_SUMMARY"
       - run: python -m pip install -r requirements.txt
@@ -201,10 +222,11 @@ jobs:
               sys.exit(1)
           print("OAIFSDK grammar claim bound: the prose names the grammar the manifests pin")
           PY
-      - name: Compile and run the C, C++ and Rust round-trip programs
-        # Each tree is compiled with the exact ``toolchain.compile_commands`` its manifest pins (the
-        # ``$OUT`` placeholder substituted with a temporary binary path), the binary is executed, and
-        # its ``OAIFSDK <language> <hex> <octets>`` line is checked against the canonical review
+      - name: Compile and run the six trees that ship a round-trip program
+        # A compiled tree uses the exact ``toolchain.compile_commands`` its manifest pins (the ``$OUT``
+        # placeholder substituted with a temporary binary path); a tree whose manifest declares no
+        # compile command is run under its interpreter from its own directory. Either way the program's
+        # ``OAIFSDK <language> <hex> <octets>`` line is checked against the canonical review
         # value and the manifest's own ``round_trip`` pin (carrier names ``oaif/3.0.0``). Any missing
         # toolchain, non-zero compile or run exit, malformed line, language mismatch, or digest
         # mismatch fails the job. The measurement table is written into the run summary before the
@@ -229,72 +251,119 @@ jobs:
           expected_octets = len(expected)
 
           LINE = re.compile(r"\AOAIFSDK (?P<lang>\S+) (?P<hex>[0-9a-f]+) (?P<octets>\d+)\Z")
-          TREES = (("C", "C"), ("C_PLUS", "C++"), ("RUST", "Rust"))
+          # (slug, language label, run argv; None means run the compiled binary). C, C++ and Rust are
+          # compiled with the manifest's own command. PYTHON and JAVASCRIPT declare no compile_commands
+          # at all, and TYPESCRIPT is executed by node stripping types -- the invocation
+          # tests/test_sdk.py uses for the same three trees, and whose manifest records
+          # runtime.kind TYPE_ERASURE_NOT_TYPECHECK, so that limb is a run and never a typecheck.
+          TREES = (("C", "C", None), ("C_PLUS", "C++", None), ("RUST", "Rust", None),
+                   ("PYTHON", "Python", ("python", "oaif_roundtrip.py")),
+                   ("JAVASCRIPT", "JavaScript", ("node", "oaif_roundtrip.mjs")),
+                   ("TYPESCRIPT", "TypeScript", ("node", "oaif_roundtrip.ts")))
           failures = []
           measured = []
+          states = {}
 
-          for slug, language in TREES:
+          for slug, language, run_argv in TREES:
               tree = ROOT / "sdk" / slug
               manifest = json.loads((tree / "manifest.json").read_text(encoding="utf-8"))
               command_template = manifest["toolchain"]["compile_commands"]
-              tool = command_template[0]
-              if shutil.which(tool) is None:
-                  failures.append(f"{slug}: toolchain '{tool}' is not on PATH")
-                  continue
               with tempfile.TemporaryDirectory() as work:
-                  out = os.path.join(work, "oaif_roundtrip_bin")
-                  command = [out if part == "$OUT" else part for part in command_template]
-                  compile_result = subprocess.run(command, cwd=tree, capture_output=True, text=True)
-                  if compile_result.returncode != 0:
-                      failures.append(
-                          f"{slug}: '{' '.join(command)}' exited {compile_result.returncode}\n"
-                          f"{compile_result.stderr.strip()}")
-                      continue
-                  run_result = subprocess.run([out], capture_output=True, text=True)
+                  if run_argv is None:
+                      tool = command_template[0]
+                      if shutil.which(tool) is None:
+                          failures.append(f"{slug}: toolchain '{tool}' is not on PATH")
+                          states[slug] = f"NOT_MEASURED (toolchain '{tool}' absent)"
+                          continue
+                      out = os.path.join(work, "oaif_roundtrip_bin")
+                      command = [out if part == "$OUT" else part for part in command_template]
+                      compile_result = subprocess.run(command, cwd=tree, capture_output=True, text=True)
+                      if compile_result.returncode != 0:
+                          failures.append(
+                              f"{slug}: '{' '.join(command)}' exited {compile_result.returncode}\n"
+                              f"{compile_result.stderr.strip()}")
+                          states[slug] = f"COMPILE_FAILED ({tool})"
+                          continue
+                      argv, cwd, kind = [out], None, f"compiled with {tool}, then run"
+                  else:
+                      runtime = run_argv[0]
+                      if shutil.which(runtime) is None:
+                          failures.append(f"{slug}: runtime '{runtime}' is not on PATH")
+                          states[slug] = f"NOT_MEASURED (runtime '{runtime}' absent)"
+                          continue
+                      argv, cwd = list(run_argv), tree
+                      kind = ("run; the manifest declares no compile command" if not command_template
+                              else "run under node type erasure; declared tsc toolchain is not installed")
+                  run_result = subprocess.run(argv, cwd=cwd, capture_output=True, text=True)
                   if run_result.returncode != 0:
                       failures.append(
-                          f"{slug}: binary exited {run_result.returncode}\n"
+                          f"{slug}: '{' '.join(argv)}' exited {run_result.returncode}\n"
                           f"{run_result.stderr.strip()}")
+                      states[slug] = "RUN_FAILED"
                       continue
                   match = LINE.search(run_result.stdout.strip())
                   if match is None:
                       failures.append(f"{slug}: no OAIFSDK line on stdout: {run_result.stdout!r}")
+                      states[slug] = "NO_OUTPUT_LINE"
                       continue
                   if match.group("lang") != language:
                       failures.append(
                           f"{slug}: language label {match.group('lang')!r} is not {language!r}")
+                      states[slug] = "LANGUAGE_LABEL_MISMATCH"
                       continue
                   try:
                       printed = bytes.fromhex(match.group("hex"))
                   except ValueError:
                       failures.append(f"{slug}: the printed hex is not valid hexadecimal")
+                      states[slug] = "MALFORMED_HEX"
                       continue
                   octets = int(match.group("octets"))
                   if len(printed) != octets:
                       failures.append(
                           f"{slug}: printed {octets} octets but {len(printed)} bytes decode from its hex")
+                      states[slug] = "OCTET_COUNT_DISAGREES_WITH_HEX"
                       continue
                   if printed != expected:
                       failures.append(
                           f"{slug}: the printed bytes are not the canonical review value "
                           f"({expected_octets} octets)")
+                      states[slug] = "NOT_CANONICAL_REVIEW_VALUE"
                       continue
                   if octets != expected_octets or octets != manifest["round_trip"]["octets"]:
                       failures.append(f"{slug}: printed octets {octets} != canonical {expected_octets}")
+                      states[slug] = "OCTETS_DISAGREE_WITH_MANIFEST"
                       continue
                   digest = hashlib.sha256(printed).hexdigest()
                   if digest != manifest["round_trip"]["sha256"]:
                       failures.append(
                           f"{slug}: the printed bytes are not the manifest round_trip pin "
                           f"({manifest['round_trip']['sha256']})")
+                      states[slug] = "DIGEST_DISAGREES_WITH_MANIFEST"
                       continue
-                  measured.append((language, tool, octets, digest))
+                  states[slug] = f"EXECUTED ({kind})"
+                  measured.append((language, kind, octets, digest))
+
+          # PRD-143: the header used to say the other ten trees' "outcome is unknown, not negative",
+          # which left a reader with nothing recorded. Every tree with a manifest now appears below
+          # with the state this job actually reached, including the seven that commit no
+          # oaif_roundtrip program and therefore cannot be executed by any job.
+          census = {}
+          for leaf in sorted((ROOT / "sdk").iterdir()):
+              if not (leaf / "manifest.json").is_file():
+                  continue
+              programs = sorted(item.name for item in leaf.glob("oaif_roundtrip.*"))
+              census[leaf.name] = (states.get(leaf.name, "NOT_ATTEMPTED_BY_THIS_JOB"), programs)
 
           lines = ["## SDK round-trip compile measurement", ""]
           if measured:
-              lines.append("- Compiled and executed:")
-              for language, tool, octets, digest in measured:
-                  lines.append(f"  - {language} ({tool}): {octets} octets, digest {digest}")
+              lines.append("- Executed against the canonical review value:")
+              for language, kind, octets, digest in measured:
+                  lines.append(f"  - {language} ({kind}): {octets} octets, digest {digest}")
+          lines.append(f"- Per-tree state across all {len(census)} trees with a committed manifest:")
+          for slug, (state, programs) in sorted(census.items()):
+              lines.append(f"  - {slug}: {state}; "
+                           + (f"programs {', '.join(programs)}" if programs
+                              else "no oaif_roundtrip program committed, so nothing is executable"))
           if failures:
               lines.append("- FAILURES:")
               for failure in failures:
@@ -321,14 +390,17 @@ jobs:
           {
             echo "### What a pass on this job does not establish"
             echo
-            echo "A green run records that the C, C++ and Rust round-trip programs compiled with the"
-            echo "manifest-pinned toolchains on this ubuntu-24.04 runner at this date and printed the"
-            echo "canonical review-value bytes their manifests pin. That is buildability and round-trip"
-            echo "integrity of the generated programs. It is not conformance, not portability to any"
-            echo "other platform or toolchain version, not a qualification, and not a release"
+            echo "A green run records that the six SDK trees carrying a committed round-trip program ran"
+            echo "on this ubuntu-24.04 runner at this date and printed the canonical review-value bytes"
+            echo "their manifests pin: C, C++ and Rust after compiling with their manifest-pinned"
+            echo "toolchains; Python and JavaScript, whose manifests declare no compile command, under"
+            echo "their interpreters; and TypeScript under node type erasure, not its declared tsc"
+            echo "toolchain. That is round-trip integrity of the generated programs. It is not"
+            echo "conformance, not portability to any other platform or toolchain version, not a"
             echo "authorization. The required consolidated verdict is the single job of that name in"
-            echo "\`.github/workflows/verify.yml\`; the ten SDK trees this job does not compile stay at"
-            echo "their manifest posture. No \`\`governance\`\` record may cite this run as a settled verdict."
+            echo "\`.github/workflows/verify.yml\`; the seven SDK trees that commit no round-trip"
+            echo "program are recorded as such in the measurement table above and stay at their"
+            echo "manifest posture. No \`\`governance\`\` record may cite this run as a settled verdict."
             echo
             echo "Round-trip carrier the pinned bytes declare: \`$carrier\`."
           } >> "$GITHUB_STEP_SUMMARY"
