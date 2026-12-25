@@ -1,11 +1,15 @@
 """The extension register generator is a script, and the register it writes is its own last word.
 
 ``build_records.py`` is the authoring-side generator for ``extensions/records/*.json`` and
-``extensions/register.json``. No drift gate re-runs it -- ``governance/contract-only-scope.md`` says so in
-its own row -- so a suite that only reads the artifacts it produced cannot see the generator itself
-breaking. Two shapes were measured on 2026-12-23 and are pinned here: the module used to write on import,
-and its refusal-repair branch used to write the whole register document over the record file it had just
-patched. Both are invisible to ``verify_all``, which reads the bytes a correct run leaves behind.
+``extensions/register.json``. Nothing else re-runs a root script, so this module is the drift gate: the
+class at the foot of the file copies the tracked inventory into a temporary root, runs the generator
+there and compares every artifact against the committed bytes (O2-015). Before that landed the header
+said plainly that no gate re-ran it, and ``governance/contract-only-scope.md`` repeated the same claim;
+both were corrected 2026-12-25 because a suite that only reads the artifacts a generator produced cannot
+see the generator itself breaking. Two shapes were measured on 2026-12-23 and are pinned here: the module
+used to write on import, and its refusal-repair branch used to write the whole register document over the
+record file it had just patched. Both are invisible to ``verify_all``, which reads the bytes a correct run
+leaves behind.
 
 The gates read the generator's syntax tree rather than its output, so deleting either behaviour turns this
 red. Each arm states the control that shows its reader is live, because a census that returns nothing for
@@ -234,9 +238,9 @@ class ExtensionGenerator(unittest.TestCase):
         self.assertEqual(_pin_version_expression(coupled), "GRAMMAR",
                          "the pin reader cannot see the version expression it is meant to bound")
 
-    # O2-015: the drift gate this module's header says is missing, landed.
+    # O2-015: the drift gate this module's header once said was missing, landed.
     #
-    # `governance/contract-only-scope.md` states the gap in the repository's own words -- "Placement is
+    # `governance/contract-only-scope.md` stated the gap in the repository's own words -- "Placement is
     # a root-level convenience, not a contract artifact; no drift gate currently re-runs it, unlike
     # sdk/" -- and the consequence had already arrived by this revision. Measured at 84848b9: the
     # clause all four records quote sits at `specification/core.md:106` while every committed record

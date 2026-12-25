@@ -753,6 +753,54 @@ class VersionAuthority(unittest.TestCase):
                          [("X", "oaif.collection/{AUTHORITY}", ["AUTHORITY"])],
                          "a name no module binds is reported, not skipped")
 
+    def test_root_scripts_read_the_release_authority(self):
+        """A tracked script at the repository root owes the same single authority as the package.
+
+        Every census above reads ``oaif/``, ``tools/`` or ``tests/``, so the one tracked file at the
+        root sat outside all three while docs/versioning.md promises that "the version-authority suite
+        counts the declaration sites and refuses a second one". The audit row this closes pointed at
+        that script's ``VERSION = "1.0.0"`` as a second release literal; measured here, it is not one:
+        ``VERSION_LITERAL`` spells the release, the normative grammar and the compatibility figures,
+        and the root script holds none of them in a value position. The constant stamps the extension
+        version of a generated record -- the category ``oaif/extensions.py`` validates a record's
+        ``version`` under -- while the same record's specification pin stamps ``RELEASE_VERSION``.
+
+        So what is refused here is the shape that genuinely rots on a bump: a root script that carries
+        a release figure it did not read from the package, that re-declares an authority name of its
+        own, or that binds no authority at all and so keeps a stale figure silently.
+        """
+        from oaif.baseline import tracked_paths
+        tracked = set(tracked_paths())
+        scripts = [path for path in sorted(ROOT.glob("*.py")) if path.name in tracked]
+        # Positive controls, both halves: an empty census and an inert literal reader both report a
+        # clean root, so the absence below is only evidence once each has been shown to fire.
+        self.assertTrue(scripts, "no tracked script sits at the repository root, so this census reads "
+                                 "nothing; retire it in the same change that moves or removes the file")
+        control = 'VERSION = "%s"\n' % AUTHORITY
+        self.assertEqual(len([node for node in ast.walk(ast.parse(control))
+                              if isinstance(node, ast.Constant) and isinstance(node.value, str)
+                              and VERSION_LITERAL.search(node.value)]), 1,
+                         "the release-literal reader finds no spelling, so the census below is vacuous")
+        self.assertEqual(authority_bound_names(control), set(),
+                         "a typed release figure would be accepted as a binding to the authority")
+        for path in scripts:
+            source = path.read_text(encoding="utf-8")
+            with self.subTest(script=path.name):
+                spelled = version_literals(path)
+                self.assertEqual(spelled, [],
+                                 f"{path.name} restates a release, grammar or compatibility figure in a "
+                                 "value position instead of reading it from oaif/__init__.py: "
+                                 f"{sorted(set(spelled))}")
+                redeclared = set(module_bindings(source)) & {"__version__", "GRAMMAR_IDENTITY",
+                                                             "GRAMMAR_MAJOR",
+                                                             "INTERFACE_GRAMMAR_IDENTITY"}
+                self.assertEqual(redeclared, set(),
+                                 f"{path.name} declares a second copy of a package authority name: "
+                                 f"{sorted(redeclared)}")
+                self.assertTrue(authority_bound_names(source),
+                                f"{path.name} binds no name from a declared version authority, so a "
+                                "bump leaves whatever figures it writes silently behind it")
+
     def test_legacy_refusal_probe_is_still_present(self):
         """The contract suite must keep refusing a legacy format; do not let it be dropped."""
         text = (ROOT / "tests" / "test_contract.py").read_text(encoding="utf-8")
