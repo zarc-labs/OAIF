@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "0ca65387e2043e0d1aeda98eaebf4517929f3f78",
+  "source_revision": "333992d891564100b8bc4af4492b2d3300674daa",
   "last_settled_verdict_run": 51735029645,
   "last_settled_verdict_tests": 1133,
   "last_settled_verdict_revision": "4fb9b6b05e95464c8542912b6ef2899359b55d00",
@@ -1429,7 +1429,7 @@
     },
     {
       "path": "governance/normative-status.json",
-      "sha256": "53a0de2439925fcc371b3c0e9c515aacb8451b601e11f46ddbca14470a01f4c4",
+      "sha256": "5e57b9abb4ec80e1053cf2b9a64e3929d5f3c28c2ca004bc2dd19be9f2a1b52d",
       "size": 184467
     },
     {
@@ -1444,8 +1444,8 @@
     },
     {
       "path": "governance/owner-decisions-2026-12-24.md",
-      "sha256": "aa01e584d1f788d56286a8986bd0047407080daa8026db87361c96edc2e7b4eb",
-      "size": 18645
+      "sha256": "f5c344b8e85fa13df53e7c437dd835a8376974f44003dbfd5524319c984f9ed1",
+      "size": 20401
     },
     {
       "path": "governance/ownership/acquisition-register.md",
@@ -1554,8 +1554,8 @@
     },
     {
       "path": "governance/relocation/owner-decision-request-F-11-surface-budget.md",
-      "sha256": "ac25dfa0bbd18bc5ed26852af2a56f36aa672a84ef747cbcb6a311126555abcb",
-      "size": 24365
+      "sha256": "57c47d861b97a821475e6cfa02b64829004c0e72dfc41c3e9f6c1aaf2cd5bf59",
+      "size": 25837
     },
     {
       "path": "governance/relocation/owner-decision-request-F-4-implementation.md",
@@ -1593,8 +1593,8 @@
       "size": 134265
     },
     {
-      "path": "governance/relocation/review-census-f96a52b.csv",
-      "sha256": "1afcd4d92a228028ed3b5ce5c58462389a7770847f6693c32640b5b5a9a419b4",
+      "path": "governance/relocation/review-census-0abb1a5.csv",
+      "sha256": "f9376784cd02f6e2fc344485811ea55dadbcb0c120075decac00018528eb31d8",
       "size": 79294
     },
     {
@@ -1779,8 +1779,8 @@
     },
     {
       "path": "oaif/status.py",
-      "sha256": "c6f7e0bb41e096424c54cc6daceb5bfed8aa1a5862ba046726d9d8a40abf3044",
-      "size": 38767
+      "sha256": "540c164b63dad4e9c744817108137be3df89e56c49e206ded05ceb79bd586e86",
+      "size": 40924
     },
     {
       "path": "oaif/status_io.py",
@@ -3144,8 +3144,8 @@
     },
     {
       "path": "tests/test_status.py",
-      "sha256": "2cd08871b9a6e971a1cd47a70d6c4b83f225e95639135b4397198e848be96cf5",
-      "size": 117279
+      "sha256": "0b5d0bc1a0daf3f254543b34207d4c6b3f4a70e8fd59293e49c7d15ccc9231b7",
+      "size": 120845
     },
     {
       "path": "tests/test_tck.py",
