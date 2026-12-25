@@ -352,21 +352,21 @@ def verification_ledger():
 
     The ledger is the per-run record; the freeze summary compresses it. Reading it back as rows
     rather than as prose is what lets one be compared with the other.
+
+    A table row that names a hosted run is now read or refused, never skipped. Until 2026-12-25
+    this reader ``continue``d past any row that did not parse to four cells, so one literal pipe
+    inside a quoted tool line turned a ledger row into an absence: the run it records read as
+    unrecorded, which is the direction a fail-closed pointer rule must never fall in. The shape
+    is ordinary rather than exotic -- it is what any paste of a pipe-delimited command output
+    into an outcome cell produces, and this fold met it while writing the row for run 51735029645
+    and for its sibling. The row was there, the reader had simply decided not to see it.
+    ``oaif/baseline.py`` reads the same table with a different split and still found the
+    revision, so the two readers disagreed about whether a run was recorded at all, and only the
+    strict one said so. ``parse_ledger_rows`` holds the refusal; it is defined at the foot of
+    this module so that the line numbers the dated records cite below keep naming this function.
     """
-    rows = {}
-    for number, line in enumerate(VERIFICATION.read_text(encoding="utf-8").splitlines(), 1):
-        if not line.startswith("| ["):
-            continue
-        run = RUN_LINK.search(line)
-        cells = [c.strip() for c in line.strip().strip("|").split("|")]
-        if not run or len(cells) != 4:
-            continue
-        run_id = int(run.group(1))
-        invariant(run_id not in rows, f"the ledger records run {run_id} twice")
-        rows[run_id] = {"line": number, "revision": cells[1].strip("`"), "trigger": cells[2],
-                        "outcome": cells[3]}
-    invariant(len(rows) > 1, "the verification ledger has no rows to read")
-    return rows
+    return parse_ledger_rows(VERIFICATION.read_text(encoding="utf-8"),
+                             "governance/verification.md")
 
 
 def ledger_test_count(row):
@@ -970,6 +970,86 @@ class DocumentationTrace(ProseGates):
             f"onnxruntime=={pinned_version}; the CI job that compiles the slice installs a release "
             "the package description does not name")
 
+
+
+def parse_ledger_rows(text, where):
+    """Read a recorded-runs table into rows, refusing a row that names a run and will not parse.
+
+    A line that opens a table row and contains no hosted run link is simply another table -- the
+    ledger shares ``governance/verification.md`` with plenty of those, and they stay ignored. A line
+    that opens a table row AND names a run is a ledger row, and one that does not parse to four
+    cells is malformed rather than absent: it is the row a quoted tool line with a literal pipe in
+    its outcome produces, which is how the fold of 2026-12-25 wrote a row that its own gates then
+    reported as never recorded. Dropping it made the fail-closed rule fail open, in the direction of
+    silence, against the input most likely to arrive by paste.
+    """
+    rows = {}
+    for number, line in enumerate(text.splitlines(), 1):
+        if not line.startswith("| ["):
+            continue
+        run = RUN_LINK.search(line)
+        if not run:
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        invariant(len(cells) == 4,
+                  f"{where}:{number}: a ledger row for run {run.group(1)} parses to {len(cells)} "
+                  "cells, not 4, so this reader would drop it and the run would read as unrecorded; "
+                  "a literal pipe inside a quoted command splits a cell -- write the separator in "
+                  "words, as the rows of this table already do")
+        run_id = int(run.group(1))
+        invariant(run_id not in rows, f"the ledger records run {run_id} twice")
+        rows[run_id] = {"line": number, "revision": cells[1].strip("`"), "trigger": cells[2],
+                        "outcome": cells[3]}
+    invariant(len(rows) > 1, "the verification ledger has no rows to read")
+    return rows
+
+
+class LedgerReaderRefusals(ProseGates):
+    """The parser of the per-run ledger is itself under test, because every pointer gate trusts it.
+
+    Each case here is executed rather than reasoned about, and the malformed row is planted in a
+    string rather than in the ledger: the committed table parses to four cells on every row today,
+    so the strictness below cannot be demonstrated by editing a record and must not be demonstrated
+    by asserting that nothing raised.
+    """
+
+    GOOD = ("| [51735029645](https://github.com/zarc-labs/OAIF/actions/runs/51735029645) | `4fb9b6b0`"
+            " | push to `main` | Ran 1133 tests, OK |\n"
+            "| [51734191017](https://github.com/zarc-labs/OAIF/actions/runs/51734191017) | `4fb9b6b0`"
+            " | push to `pre-main` | Ran 1133 tests, OK |\n")
+
+    def test_a_well_formed_pair_is_read_and_attributed(self):
+        """The positive control: the strict reader still reads the rows the loose one read."""
+        rows = parse_ledger_rows(self.GOOD, "probe")
+        self.assertEqual(sorted(rows), [51734191017, 51735029645],
+                         "the reader does not key rows by the hosted run it was asked to find")
+        self.assertEqual(rows[51735029645]["line"], 1,
+                         "a row without its line number cannot be attributed, only counted")
+        self.assertEqual(rows[51735029645]["trigger"], "push to `main`")
+
+    def test_a_run_row_with_a_literal_pipe_refuses_instead_of_vanishing(self):
+        """The defect this fold met: one unescaped pipe made a recorded run read as unrecorded."""
+        split = self.GOOD.replace("| Ran 1133 tests, OK |",
+                                  '| "252 errors across 18 files | ceiling 248" |')
+        self.assertEqual(len(parse_ledger_rows(self.GOOD, "probe")), 2,
+                         "the control above must be the text the refusal below differs from by one cell")
+        with self.assertRaises(AssertionError) as caught:
+            parse_ledger_rows(split, "probe")
+        message = str(caught.exception)
+        self.assertIn("51735029645", message,
+                      "a refusal that does not name the run leaves the reader hunting the table")
+        self.assertIn("parses to 5 cells, not 4", message,
+                      "the refusal must state the arity it wanted, not just that it disliked the row")
+        self.assertIn("probe:1", message,
+                      "a refusal without a line number cannot be acted on in a 1,600-line document")
+
+    def test_a_table_row_without_a_run_link_stays_another_table(self):
+        """The strictness is scoped to rows that name a run, or it would refuse the whole file."""
+        mixed = ("| [native-quarantine-2026-12-23.md](relocation/native-quarantine-2026-12-23.md) | a | b"
+                 " | c | d | e |\n") + self.GOOD
+        rows = parse_ledger_rows(mixed, "probe")
+        self.assertEqual(sorted(rows), [51734191017, 51735029645],
+                         "a six-cell table row that names no run must not be read as a ledger row")
 
 if __name__ == "__main__":
     unittest.main()
