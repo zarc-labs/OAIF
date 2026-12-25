@@ -180,7 +180,7 @@ conformance/vectors/OAIF-REF-012.json,a095759a78ffec512782332d657f9f16be0fbcec,6
 conformance/vectors/OAIF-REF-013.json,cd98b1ff0276a846240ea97abe61dde12b828819,1334,1,text,UTF-8 line scan; JSON parse,0,0
 docs/examples-guide.md,372c06a414971b9b8d4e54487a017aa485623e5b,10165,145,text,UTF-8 line scan,0,0
 docs/glossary.md,d5e1b0260a86b5d0542db99edf1441cbec9b332b,22765,327,text,UTF-8 line scan,0,0
-docs/known-limitations.md,2d56cf413ca69c7a89633594e3e43d696eacd846,10113,79,text,UTF-8 line scan,0,0
+docs/known-limitations.md,c7069a80e9e327512b8ded48c5a8f4a6b262d55c,10104,79,text,UTF-8 line scan,0,0
 docs/mapping-guide.md,08c861c52ae0a4c9df30e648aef84e3f47a25332,17234,220,text,UTF-8 line scan,0,0
 docs/non-goals.md,05ca1178789e09d0b96984a1d88457951ddfb135,10184,123,text,UTF-8 line scan,0,0
 docs/release-notes.md,8dce6828e8aac643f6d372d321d5994338c3de82,11296,175,text,UTF-8 line scan,0,0
