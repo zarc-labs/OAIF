@@ -1124,7 +1124,12 @@ class CliSurface(unittest.TestCase):
         self.assertTrue(any("unittest discover -s tests" in run for run in runs),
                         "the consolidated test campaign left the required job")
         portable = [i for i, run in enumerate(runs) if "collection/dialect4/check_contracts.py" in run]
-        native = [i for i, run in enumerate(runs) if "sudo apt-get" in run]
+        native = [i for i, step in enumerate(job["steps"])
+                  if step.get("uses") == "./.github/actions/native-verification"]
+        native_action = yaml.safe_load((ROOT / ".github/actions/native-verification/action.yml").read_text())
+        self.assertTrue(any("sudo apt-get" in step.get("run", "") for step in native_action["runs"]["steps"]),
+                        "the shared action must provision native tools")
+        self.assertEqual(len(native), 1, "the native verification action must run exactly once")
         self.assertEqual(len(portable), 1, "the provider-free contract verification must belong to the required job")
         self.assertTrue(native and portable[0] < min(native), "verify normative contracts before installing native tools")
         self.assertIsInstance(job["timeout-minutes"], int)

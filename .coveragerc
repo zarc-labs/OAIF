@@ -1,170 +1,22 @@
 # SPDX-License-Identifier: Apache-2.0
-# Test-metrics configuration for the OAIF candidate (audit finding OAIF-QA-022).
-#
-# What this file is.
-#
-# The scope and exclusion declarations behind the coverage report that
-# ``.github/workflows/verify-coverage.yml`` produces. Before this file existed, the repository
-# published exactly one statement about what its suite exercises -- "the consolidated suite in this
-# tree is 572 test methods" (``governance/verification.md``) -- which counts test definitions and
-# says nothing about which lines, branches or modules of the shipped package any of them reach.
-# ``verify.yml`` runs ``python -m unittest discover -s tests`` with no instrumentation of any kind,
-# so "is the checker's own code measured?" was unanswerable from any artifact the repository
-# produced. This file makes that answerable as a measurement rather than as an argument.
-#
-# What this file deliberately is NOT.
-#
-# * It is not a gate. Nothing here carries a minimum percentage, and no number measured through
-#   this configuration can pass or fail a job: ``verify-coverage.yml`` runs its report job with
-#   ``continue-on-error``, so the report is advisory evidence and the required verdict remains the
-#   single job of ``verify.yml``. A threshold is an owner decision (the finding's own wording is
-#   "agreed scoped gates"), and an agent choosing one would be inventing the very approval the
-#   finding asks to measure against. The measured figures below are a BASELINE, not a floor.
-# * It is not mutation testing, and it is not a negative-path assessment. Both are named as
-#   remaining work in the workflow header; this file bounds what a line/branch run can claim.
-# * It is not a claim about the native campaign. See the environment delta recorded in the workflow
-#   and in the report header: this job does not reproduce ``verify.yml``'s apt toolchain, its
-#   ONNX Runtime / Arrow / FMI header intake or its Node peer, so every module those steps feed is
-#   measured less than the consolidated verdict measures it. A low row here is a scope statement,
-#   never a finding about the suite.
-#
-# Scope, and why it is drawn there.
-#
-# ``source = oaif``: the metric is "how much of the package this repository ships does the suite
-# execute". The suite's own files (``tests/*.py``, ``tests/peers/*.py``) are deliberately outside
-# it -- measuring the test code's self-coverage produces a number that cannot inform a release
-# decision -- and ``specification``, ``schemas``, ``bindings``, ``examples`` and ``conformance``
-# carry no Python at all, so there is nothing there to include.
-#
-# The sentence this paragraph replaces named six no-Python trees plus ``research`` and then
-# stopped, which read as "nothing else holds Python". That was a dated claim about a superseded
-# tree, not a rule, and it is corrected here rather than left to be inferred: owner decision G-3
-# moved the native lane to ``tools/`` on 2026-12-23, and ``research``, ``governance``,
-# ``collection``, ``sdk`` and the root each carry Python too. Re-measured over
-# ``git ls-files "*.py"`` on 2026-12-24 at 85f69e3: 168 tracked Python files -- 32 under ``oaif/``
-# (the whole instrumented scope), 86 under ``tests/``, 24 under ``tools/``, 20 under
-# ``collection/``, 2 under ``sdk``, 2 under ``research``, 1 under ``governance`` and
-# ``build_records.py`` at the root. The two figures in the paragraph below (20 modules under
-# ``oaif/``, 49 outside it, "all of them tests or test peers") are the hand measurement taken at
-# 41c7443 on 2026-12-20 and are kept as the date and revision they were taken on; at that revision
-# they held, and "all of them tests or test peers" no longer describes the 136 files outside
-# ``oaif/`` on this tree. What sits unmeasured, tree by tree, is the next block's subject.
-#
-# What this configuration does NOT measure, named tree by tree (audit finding PRD-311).
-#
-# Three trees sit outside ``source = oaif`` and no artifact this repository publishes reports a
-# percentage for any of them. They are UNMEASURED, which is a different fact from "measured at
-# zero", and the distinction is the point of writing it down instead of leaving it to be read off
-# an absent row.
-#
-# * ``tools/`` -- 24 tracked Python files, 7,893 lines, of which 22 modules and 7,248 lines are
-#   the native lane owner decision G-3 quarantined out of the package on 2026-12-23. The campaign
-#   reaches these modules through subprocess and path routes, and the instrumented process is the
-#   one started by ``python -m coverage run -m unittest discover -s tests``, so however much of the
-#   lane the consolidated verdict executes, none of it contributes a statement here. This is the
-#   largest relocated body and the only one carrying neither a figure nor a named absence -- until
-#   this block. Its execution stays evidenced by the consolidated verdict, as the NOTE 2026-12-23
-#   above records.
-# * ``sdk/`` -- 32 tracked paths across 13 language trees, exactly 2 of them Python
-#   (``sdk/PYTHON/oaif_contract.py``, ``sdk/PYTHON/oaif_roundtrip.py``). Every tree is a generated
-#   mirror written by ``oaif/sdk.py``, whose own rows ARE instrumented; a percentage over ``sdk/``
-#   would therefore measure the generator's emitted bytes, not a checker decision, and would move
-#   whenever the illustrative example moves. Uninstrumented on purpose, and now stated as such.
-# * ``tck/`` -- 70 tracked paths, and ZERO Python files among them (69 JSON fixtures plus
-#   ``tck/README.md``; ``kit.json`` is one of the 69). There is nothing in this tree for a Python
-#   tracer to instrument, so no scope change to this file could ever report a number for it. The
-#   TCK's reach is evidenced by the conformance run in the consolidated verdict, not by coverage.
-#
-# Why this file declares no second instrumented scope, which was the finding's other acceptance
-# limb ("a second instrumented scope reports a number for ``tools/``"). Coverage reads one
-# ``[run] source`` per configuration, so a second published figure needs a second invocation of the
-# tool plus its own ``combine``/``report``/``json`` triple. Every one of those commands lives in
-# ``.github/workflows/verify-coverage.yml`` (:221 the run, :312-314 combine, report and json) and
-# in ``.github/workflows/coverage-report.yml``, both among the nine paths the generated
-# ``governance/baseline-4.0.0.json`` digest-pins (measured 2026-12-24: 654 rows in ``files[]``,
-# each a ``(path, sha256, size)`` triple, 9 of them workflows). Adding a scope is therefore an
-# owner re-pin decision, not an edit this lane can make from a config file. Nor is widening
-# ``source`` here a cheaper route to the same number: folding 24 uninstrumented modules into the
-# existing scope would silently redefine the published "shipped package" figure by changing its
-# denominator, which is a change of claim rather than the addition of a measurement -- the opposite
-# of what a scope statement is for. What this lane could land without touching a pinned file is the
-# honest naming of the gap, which is this block.
-#
-# Exclusions. The complete list, each with the reason it is here:
-#
-# * ``[report] omit`` is not present, and ``[run] omit`` is not present. No module under ``source``
-#   is dropped from the metric, so the percentage cannot be raised by editing this file. The
-#   report step in the workflow asserts that every ``oaif/*.py`` appears in the output, so an
-#   ``omit`` added later without a stated reason turns the report step red rather than quietly
-#   shrinking the denominator.
-# * Line exclusions: none are declared. Coverage's inherited default list (the in-source
-#   ``# pragma: no cover`` marker, an Ellipsis body, ``if TYPE_CHECKING:``) is the only thing that
-#   can drop a line, and it is left untouched rather than copied here -- see the note in
-#   ``[report]`` for why setting ``exclude_lines`` would weaken it. Measured over ``oaif/*.py`` at
-#   the commit named below: all three patterns match zero lines, so the effective line-exclusion
-#   set is empty and the reported percentage is the whole package.
-# * Three ``if __name__ == "__main__":`` guards (``oaif/__main__.py``, ``oaif/status.py``,
-#   ``oaif/vocabulary.py``) and their ``raise SystemExit(main())`` bodies are NOT excluded, even
-#   though the campaign drives those entry points through ``oaif/__main__.py``'s dispatcher and so
-#   never executes the other two guards. Excluding them would raise the reported figure by hiding
-#   a real unexercised path; the honest treatment is to leave them visible in the per-module rows.
-#
-# Measured baseline. Every number in this block is a MEASUREMENT OF THIS HOST AT THIS COMMIT,
-# taken by hand, not an agreed policy and not a CI figure. The CI job runs ubuntu-24.04 with
-# CPython 3.12.16 and installs ``requirements-verification.txt``; this host is Windows with
-# CPython 3.14.10 and installs only ``requirements.txt``, so no vendor SDK is importable here and
-# the native campaign fails rather than runs. Measured on 2026-12-20 at commit
-# 41c7443442b4b2d46f43edd6d37d7fcafea7e112 with coverage 7.18.0, one instrumented campaign
-# (`python -m coverage run -m unittest discover -s tests -v`, subprocess startup hook active so
-# the CLI-dispatched paths are counted): totals 3603/7940 statements = 45.4% lines; 1530/3846
-# branch arcs = 39.8% with 214 partial branches and 2316 missed arcs; the tool's blended figure
-# 43.6%; 0 excluded lines, which is the exclusions claim above measured through the tool rather
-# than asserted here. Campaign trailer `FAILED (failures=9, errors=124)` over 559 collected tests;
-# on this host every one of those 133 blocks is an environment delta, not a suite defect: the
-# vendor-SDK native cases (so `oaif/native.py` reads 6.5% of its 4435 statements here, most of it
-# NOTE 2026-12-23: the sentence above is a dated measurement of that path at the revision it names.
-# Owner decision G-3 quarantined the native lane out of the package into tools/ on that date, so the
-# figure is no longer reproducible from that path, and the lane is not instrumented at all by
-# this configuration, which keeps source = oaif: the metric is the shipped package. The 4435
-# statements are now 22 modules totalling 7,248 lines under tools/; their execution is evidenced by
-# the native campaign in the consolidated verdict job, not by a percentage measured here.
-# the slice bodies the SDKs drive), the assurance/qualification cases whose secure artifact intake
-# requires platform no-follow support this OS refuses, and one loader error for the verification-
-# only `websockets` pin that is not installed here. The checker-integrity modules, reading the
-# `coverage report` cover column (the tool's own blended figure): __main__ 83.2%, baseline 91.4%,
-# contract 94.8%, digest_index 92.1%, catalog 85.5%, qualification 71.2%, status 83.1%,
-# native_pins 100.0%. These figures are a baseline to review against, not a floor to enforce.
+# Coverage scope: the shipped oaif Python reference package, not tests, portable
+# contract documents, native tools, or generated SDK examples. Both coverage
+# jobs provision the same native reference-test environment as the required verdict.
+# Report line and branch figures separately, using combined process data.
+# An incomplete campaign or report is red; no numerical floor is owner-approved.
 
 [run]
 branch = True
 source = oaif
-# One data file per process, combined afterwards, so a campaign that runs several interpreter
-# processes can be attributed to one run. The workflow needs this: this suite spawns the checker as
-# a subprocess (`tests/test_cli_surface.py` runs `python -m oaif ...`), and without the
-# `coverage.process_startup()` hook those subprocesses contribute nothing. The hook is installed by
-# the workflow's own inline step rather than by a pin here, because adding `coverage` to
-# `requirements-verification.txt` would change the published pin figure that a gate in another lane
-# recomputes against both requirement files (6 + 70 = 76 CycloneDX components).
 parallel = True
-# Store repo-relative paths in the data file. Absolute paths recorded by a subprocess started from a
-# temporary working directory cannot be combined with paths recorded from the repository root, and a
-# failed combine silently loses that measurement.
 relative_files = True
 
 [report]
 precision = 1
 show_missing = True
-# A file at 0% and a file at 100% are both information; suppressing either would make the table
-# unreadable as a scope statement.
 skip_covered = False
 skip_empty = False
-# `exclude_lines` is deliberately NOT set here, and that is a measured decision, not an omission.
-# Coverage's own default exclusion list holds three patterns -- the in-source pragma marker, an
-# Ellipsis (`...`) body, and `if TYPE_CHECKING:` -- and setting `exclude_lines` REPLACES that list
-# rather than adding to it. Measured against coverage 7.18.0 with `CoverageConfig.from_file` on an
-# earlier draft of this file: a one-line `exclude_lines` block whose entries both begin with `#`
-# (which INI reads as a comment) resolved to an EMPTY list, silently dropping all three defaults,
-# including the pragma marker itself. Restating a copy of a tool constant in two files is a second
-# source of truth for it, so this configuration inherits the tool's list. What it excludes is then
-# fixed and small: measured over `oaif/*.py` at the commit named above, all three default patterns
-# match ZERO lines, so no line of the package is excluded from the metric today.
+# Inherit the tool's default exclusion recognizers. The CI report rejects any
+# excluded source line; do not hide untested code with omit or pragma markers.
+# The historical measurements belong to the immutable prior source/run records,
+# not the current runtime configuration.

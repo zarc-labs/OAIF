@@ -2,12 +2,12 @@
   "actor": "DELEGATED_AGENT",
   "baseline_revision": "b3ee4be66669e742033a3a48876c42e82519b568",
   "counts": {
-    "informative": 556,
+    "informative": 557,
     "normative": 29,
     "historical": 24,
     "rationale": 49,
     "compatibility": 1,
-    "rows": 659
+    "rows": 660
   },
   "format": "oaif.normative-status/4.0.0",
   "generated_by": "governance/adr/derive-normative-status.py",
@@ -52,6 +52,11 @@
     },
     ".github/README.md": {
       "basis": "R15; ledger MIGRATE/ci-template -- CI process artifact; it enforces, it does not oblige an implementer",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    ".github/actions/native-verification/action.yml": {
+      "basis": "R15; ledger UNLISTED/unclassified -- CI process artifact; it enforces, it does not oblige an implementer",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
