@@ -174,8 +174,9 @@ name: OAIF typed-boundary check
 
 on:
   pull_request:
-    # ``4.0.0`` is named so this job governs the same base set as ``verify.yml``, which is where this
-    # campaign's lanes integrate. The no-``push`` reasoning stands: this is not a required context, so a
+    # ``pre-main`` and ``main`` are the whole base set, which is what makes this job govern the same
+    # bases as ``verify.yml``; the ``4.0.0`` entry removed under PRD-317 named a branch the repository
+    # does not carry. The no-``push`` reasoning stands: this is not a required context, so a
     # push to a long-lived branch would spend runner queues to inform no reviewer.
     #
     # Recorded rather than assumed, because it bounds what any run of this file can claim: GitHub
@@ -184,8 +185,8 @@ on:
     # /actions/workflows/verify-typing.yml/runs`` returned HTTP 404 (unregistered), ``gh workflow run``
     # returned HTTP 404 for the same reason, and the file is absent from the repository's workflow
     # listing -- while ``verify.yml`` opened a ``pull_request`` run within seconds. Trigger lists
-    # therefore do not create this job's first run; a promotion of ``4.0.0`` to ``main`` does.
-    branches: [4.0.0, pre-main, main]
+    # therefore do not create this job's first run; landing the file on the default branch does.
+    branches: [pre-main, main]
   workflow_dispatch:
 
 permissions:

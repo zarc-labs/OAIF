@@ -2,13 +2,13 @@
 name: OAIF candidate verification
 on:
   pull_request:
-    # `4.0.0` is the release lane the candidate is being carried along, so a change proposing a
-    # fix there needs the same verdict as one proposing it on `pre-main`. Without it listed here,
-    # `pull_request.branches` filters on the base branch and a `4.0.0`-based pull request starts
-    # no run at all: it merges with no consolidated verdict behind it.
-    branches: [4.0.0, pre-main, main]
+    # Measured 2026-12-25 at 9cc979659 with `git ls-remote --heads origin`: the repository carries
+    # nine refs and none of them is `4.0.0`, the release-lane entry this list named until PRD-317.
+    # `pull_request.branches` filters on the BASE branch, so an entry for a ref nobody holds matched
+    # no event: inert configuration, not a wider gate. Removal, not comment, is the repair.
+    branches: [pre-main, main]
   push:
-    branches: [4.0.0, pre-main, main]
+    branches: [pre-main, main]
   workflow_dispatch:
 permissions:
   contents: read

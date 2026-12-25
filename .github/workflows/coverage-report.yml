@@ -15,11 +15,11 @@
 name: OAIF measured coverage report
 on:
   push:
-    # `verify.yml:9` reads [4.0.0, pre-main, main], and the release lane is where this candidate lives,
-    # so a list without it measured every merge except the ones that matter. `coverage-report.yml` binds
-    # its figure to the commit it ran on; on this branch the commits worth binding are the release-lane
-    # merges.
-    branches: [4.0.0, pre-main, main]
+    # This read [4.0.0, pre-main, main] until PRD-317. `git ls-remote --heads origin` at 9cc979659
+    # returns nine refs and no 4.0.0, so the entry named a branch that does not exist and matched no
+    # event; it was dead configuration, not reach. The branches this repository does carry are where
+    # the merges worth binding a measured figure to land, and they are what the list now names.
+    branches: [pre-main, main]
   workflow_dispatch:
 permissions:
   contents: read

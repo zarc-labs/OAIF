@@ -93,16 +93,16 @@ name: OAIF candidate coverage report
 
 on:
   pull_request:
-    # The same base branches the consolidated verdict reads -- `verify.yml:9` lists
-    # [4.0.0, pre-main, main], and this list has to carry all three. `pull_request.branches` filters on
-    # the BASE branch, so naming two of the three made every pull request against the release lane start
-    # no coverage report at all, which is where every lane of the current campaign lands. No push trigger
-    # on purpose: this job is advisory, it gates nothing, and a push to a long-lived branch would spend
-    # runner minutes to inform no reviewer. `workflow_dispatch` covers an operator who wants the report
-    # against current images without opening a pull request. No run-on-completion trigger and no
-    # reusable-workflow call: `tests/test_cli_surface.py` refuses the former in every workflow in this
-    # directory, and a dispatch-only advisory wrapper must stay uncalled here.
-    branches: [4.0.0, pre-main, main]
+    # Parity with the consolidated verdict, because this list must read the bases it claims to:
+    # `verify.yml` names [pre-main, main] now. Measured 2026-12-25 with `git ls-remote --heads origin`,
+    # the repository carries nine refs and no 4.0.0, so the entry PRD-317 removed named a branch that
+    # does not exist. `pull_request.branches` filters on the BASE branch, so an unmatched entry starts
+    # no run: inert configuration, not wider scope. No push trigger on purpose -- this job is
+    # advisory, it gates nothing, and a push to a long-lived branch would spend runner minutes to
+    # inform no reviewer. `workflow_dispatch` covers an operator who wants the report against current
+    # images without opening a pull request. No run-on-completion trigger and no reusable-workflow
+    # call: `tests/test_cli_surface.py` refuses the former, and a dispatch-only wrapper stays uncalled.
+    branches: [pre-main, main]
   workflow_dispatch:
 
 permissions:

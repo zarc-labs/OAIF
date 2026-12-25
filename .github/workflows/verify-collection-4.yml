@@ -1,10 +1,29 @@
 # SPDX-License-Identifier: Apache-2.0
 name: OAIF 4.0 collection draft verification
+# PRD-039. Both branch filters below read '4.0.0', and this repository carries no such branch:
+# `git ls-remote --heads origin` at 9cc979659 returns main, pre-main, one dependabot ref and six
+# archive/** refs. `push.branches` and `pull_request.branches` (which filters on the BASE branch)
+# therefore matched nothing, and the newest of this workflow's 38 recorded runs settled 2026-12-23 at
+# d24d55585 -- before the 2026-12-24 pushes that ran every other main-triggered workflow. The file was
+# reachable only by hand, while its stored green history read as live coverage of the collection lane.
+#
+# It is corrected rather than removed, because the gate is not dead weight: two of its ten legs --
+# "source collection" (collection/validate.py) and the "source study reference fixture" -- are the
+# only route in this repository that runs the collection against the pinned 3.0.0 source validator at
+# ecc5732910, which no other workflow checks out, and owner decision G-2 keeps the collection tree.
+# Measured at this base, the workflow's own command passes end to end: the 3.0.0 ref was fetched with
+# `git fetch --depth 1 origin ecc5732910b31f8d948769e92dbae208250ad9d4`, exported, and
+# `python collection/run_checks.py --oaif-root oaif-3-source-validator` printed
+# "OAIF 4.0.0: all 10 checks passed; no release qualification implied." with exit status 0.
+#
+# This stays an advisory lane and not the required context: branch protection reads the single job
+# "Required consolidated verification verdict" in verify.yml. Naming the branches that exist is what
+# makes the collection gate execute for the changes that touch it.
 on:
   push:
-    branches: ['4.0.0']
+    branches: [pre-main, main]
   pull_request:
-    branches: ['4.0.0']
+    branches: [pre-main, main]
   workflow_dispatch:
 permissions:
   contents: read
