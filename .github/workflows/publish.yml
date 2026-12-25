@@ -433,7 +433,10 @@ jobs:
                                    key=lambda run: (run.get("run_number") or 0, run.get("id") or 0))
                       status = newest.get("status")
                       conclusion = newest.get("conclusion")
-                      print(f"verdict run {newest.get('id')} attempt {newest.get('run_number')} "
+                      # Name the field, not "attempt": the red this gate replaces printed `attempt 616`
+                      # for what was the verdict run's number, two senses of one word apart from the
+                      # poll counter printed a few lines above.
+                      print(f"verdict run {newest.get('id')} run_number {newest.get('run_number')} "
                             f"status={status} conclusion={conclusion} {newest.get('html_url')}")
                       if status == "completed":
                           break
