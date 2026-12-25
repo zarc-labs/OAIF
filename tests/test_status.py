@@ -758,9 +758,19 @@ class StatusRecordChecks(unittest.TestCase):
                          "the marker did not withhold exactly the one module it names")
         plain_rows = [r for r in citations_plain["identity"] if r["citation"] == rel]
         marked_rows = [r for r in citations_marked["identity"] if r["citation"] == rel]
-        self.assertEqual([{k: v for k, v in r.items() if k != "served_by"} for r in plain_rows],
-                         [{k: v for k, v in r.items() if k != "served_by"} for r in committed_rows],
+        # `served_by` and `published_by` are the two fields the differential is *supposed* to move: the
+        # synthetic span both serves the module and is the document that serves it. Everything else in
+        # the row -- citation, digest, citing document -- must be untouched by the plain form.
+        stable = ("served_by", "published_by")
+        self.assertEqual([{k: v for k, v in r.items() if k not in stable} for r in plain_rows],
+                         [{k: v for k, v in r.items() if k not in stable} for r in committed_rows],
                          "an ordinary span changed the identity row's citation, digest or document")
+        self.assertEqual([r["published_by"] for r in committed_rows], [[]],
+                         "a withheld module's identity row names a publishing document, so the "
+                         "differential below measures that document and not the marker")
+        self.assertEqual([r["published_by"] for r in plain_rows], [[self.MATRIX_DOC]],
+                         "the plain span's own record is not reported as the publisher, so the row "
+                         "states a defeat it cannot be traced to")
         # `derive_with_span` silences the test-directory wildcard, so this pair is the marker measured
         # against nothing else: unmarked the module lands on the surface, marked it does not. The
         # committed row reads `repository` because no other span names this module either.
@@ -780,6 +790,126 @@ class StatusRecordChecks(unittest.TestCase):
             self.assertIn(phrase, citations_marked["identity_meaning"],
                           "the record states identity rows without saying how to confirm one, "
                           "what they do not attest, or where the form is refused")
+
+    # Measured over the committed tree at 9cc9796: the identity rows resolve to 14 distinct test
+    # sources, 8 withheld by the mark alone and 6 still published because another governance record
+    # cites the same module in a plain span. Ratchet, not threshold -- it may only fall, and every fall
+    # is one plain span converted to the marker, which also moves the owner-pinned withheld census below
+    # and is therefore the lead's re-key rather than this file's edit.
+    DEFEATED_IDENTITY_PATH_BOUND = 6
+
+    def test_ps_identity_rows_name_the_citation_that_defeats_them(self):
+        """Every identity row states who serves its module, so a mark cannot silently cost bytes.
+
+        PRD-038 was reported as one span: `governance/verification.md` cited
+        `tests/evidence_class_samples.py` plainly while another record marked it, and the closure served
+        the bytes the marker exists to withhold. That span is marked now, but nothing in the suite could
+        see the class: `test_ps_identity_conversions_left_the_evidence_published` intersects the plain
+        citations with the *withheld* set, and a module a plain span publishes is by construction not in
+        it -- so a defeated mark arrives as a row whose `served_by` reads `surface` and nothing more.
+        This test reads the same rows from the other side: a row is lawful only when the record can name
+        the document that publishes it, that document is itself served, and it carries the span the
+        attribution claims. A withheld row must name nobody. Both halves must be non-empty or the
+        comparison is vacuous, and the sentence the record publishes has to describe the census it ships.
+        """
+        rows = self.record["document_citations"]["identity"]
+        published = self.record["document_citations"]["published"]
+        meaning = self.record["document_citations"]["identity_meaning"]
+        defeated = set()
+        withheld = set()
+        # One scan per publishing document, not one per row: `verification.md` is cited by four of the
+        # defeated paths and a fresh token walk of it per row costs more than the build under test.
+        span_cache: dict[str, set[str]] = {}
+        for row in rows:
+            rel = row["citation"]
+            with self.subTest(identity=rel, cited_from=row["cited_from"]):
+                self.assertIn("published_by", row,
+                              "an identity row reports whether it is served without reporting by what")
+                publishers = row["published_by"]
+                self.assertEqual(publishers, sorted(set(publishers)),
+                                 "published_by is neither sorted nor deduplicated")
+                served = rel in self.paths
+                self.assertEqual(row["served_by"], "surface" if served else "repository",
+                                 "served_by disagrees with the derived site file set")
+                if not served:
+                    withheld.add(rel)
+                    self.assertEqual(publishers, [],
+                                     f"{rel} is recorded as withheld while {publishers} is attributed "
+                                     "as its publisher: the mark declares bytes the surface serves")
+                    continue
+                defeated.add(rel)
+                self.assertTrue(publishers,
+                                f"{rel} is on the published surface and no citation is attributed for "
+                                "it, so a reader cannot tell a defeated mark from an unmarked module")
+                for doc in publishers:
+                    with self.subTest(publisher=doc):
+                        self.assertIn(doc, self.paths,
+                                      f"{doc} is credited with publishing {rel} but is not on the surface")
+                        if doc not in span_cache:
+                            text = (ROOT / doc).read_text(encoding="utf-8")
+                            span_cache[doc] = {hit for _, hit in self.unmarked_test_span_occurrences(text)}
+                        directories = [c["via_directory"] for c in published
+                                       if c["citation"] == rel and c["cited_from"] == doc
+                                       and c.get("via_directory")]
+                        self.assertTrue(rel in span_cache[doc] or directories,
+                                        f"{doc} is attributed as the publisher of {rel} yet carries "
+                                        "neither an unmarked span of it nor a directory citation that "
+                                        "contains it, so the attribution is invented")
+        with self.subTest(bound="both_classes_are_exercised"):
+            self.assertTrue(withheld, "no identity row withholds its module, so the marker this suite "
+                            "exists to police has been withdrawn from the records")
+            self.assertTrue(defeated or self.DEFEATED_IDENTITY_PATH_BOUND == 0,
+                            "no identity row is served by another citation; if every plain span was "
+                            "converted, lower DEFEATED_IDENTITY_PATH_BOUND to 0 in the same change and "
+                            "say so, because this test's defeat half is then vacuous")
+        self.assertLessEqual(len(defeated), self.DEFEATED_IDENTITY_PATH_BOUND,
+                             f"{len(defeated)} identity-cited test sources are on the published surface "
+                             f"against the recorded bound {self.DEFEATED_IDENTITY_PATH_BOUND}; each is a "
+                             "mark the closure could not honour, i.e. bytes the surface serves after a "
+                             f"record declared them withheld. First four: {sorted(defeated)[:4]}")
+        # The register's own escape, replayed without editing a tracked file: PRD-038 was a plain span in
+        # `governance/verification.md` naming a module another record marks. Inject exactly that over the
+        # committed bytes -- the same two mocks `derive_with_span` uses, for the same reasons -- and check
+        # this test's attribution reports it instead of the arithmetic in a surface test doing so later.
+        rel = "tests/evidence_class_samples.py"
+        victim = "governance/verification.md"
+        self.assertNotIn(rel, self.paths, "PRD-038's module is no longer withheld, so the replay below "
+                         "would measure the tree rather than the injected span")
+        self.assertTrue(any(r["citation"] == rel and r["cited_from"] != victim for r in rows),
+                        "no record marks PRD-038's module any more, so there is no mark to defeat")
+        span = f"\nProse names `{rel}` as the source it measured.\n".encode("utf-8")
+        real = status_io.read_published
+
+        def read_published(target):
+            return real(target) + span if target == victim else real(target)
+
+        def directory_members(target):
+            return ([], []) if target == "tests" else status_io.directory_members(target)
+
+        with mock.patch.object(status, "read_published", side_effect=read_published), \
+                mock.patch.object(status, "directory_members", side_effect=directory_members):
+            escaped_files, _blobs, _ids, escaped = status.surface(self.record["candidate_version"])
+        with self.subTest(bound="prd_038_replay_is_attributed"):
+            self.assertIn(rel, {item["path"] for item in escaped_files},
+                          "the injected plain span did not put the withheld module back on the surface, "
+                          "so the replay measures nothing")
+            replay = [r for r in escaped["identity"] if r["citation"] == rel]
+            self.assertTrue(replay, "the replay lost the marked identity row entirely")
+            self.assertEqual({r["served_by"] for r in replay}, {"surface"},
+                             "a defeated mark still reads as withheld, so `served_by` reports the "
+                             "marker's intent instead of the surface's state")
+            self.assertEqual({tuple(r["published_by"]) for r in replay}, {(victim,)},
+                             "the record does not name the document whose span defeated the mark, which "
+                             "is the blindness PRD-038 reported")
+        # The claim and the census move together or the record publishes a sentence its own rows refute.
+        if defeated:
+            for token in ("served_by", "published_by"):
+                self.assertIn(token, meaning,
+                              f"{len(defeated)} identity rows are served, so the published meaning has "
+                              f"to explain {token} rather than assert withholding outright")
+            self.assertNotIn("the surface serves no bytes for it", meaning,
+                             "the record states a blanket the identity census refutes for "
+                             f"{sorted(defeated)}")
 
     def test_ps_identity_reference_refuses_every_wider_use(self):
         """The rule is a boundary, so every use beyond the one it names is a refusal, not a fallback."""
