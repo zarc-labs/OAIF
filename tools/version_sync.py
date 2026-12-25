@@ -40,6 +40,7 @@ This is authoring-side bookkeeping. It records no approval and verifies nothing 
 is what ``python -m oaif baseline-verify``, the release-gate record and the suite are for.
 """
 import argparse
+import json
 import re
 import sys
 from pathlib import Path
@@ -49,6 +50,7 @@ ROOT = Path(__file__).resolve().parents[1]
 # The release category's own file, and the single packaged line this tool may write.
 VERSION_FILE = "VERSION"
 AUTHORITY_SITE = "oaif/__init__.py"
+GATE_RECORD = "governance/release-gates.json"
 
 # Accepts exactly the shape ``tests/test_version_authority.py`` gates the packaged authority on, so a
 # string this tool will write is never one the suite then refuses. A pre-release or build suffix is a
@@ -180,6 +182,16 @@ def sync(root: Path, check: bool = False) -> int:
     """Bring the packaged release literal to ``VERSION``, or report that it is not there yet."""
     release = read_release(root)
     outgoing = declared_release(root)
+    gate = root / GATE_RECORD
+    if check and gate.is_file():
+        try:
+            record = json.loads(gate.read_text(encoding="utf-8"))
+        except (ValueError, OSError) as exc:
+            raise Refused(f"{GATE_RECORD} cannot be read as a gate record") from exc
+        if not isinstance(record, dict) or record.get("candidate_version") != release:
+            print(f"drift: {GATE_RECORD} does not name release {release!r} from {VERSION_FILE}; "
+                  "prepare new controlled gate evidence, never carry prior approvals forward")
+            return 1
     if release == outgoing:
         print(f"agreement: {AUTHORITY_SITE} already binds __version__ = {release!r} "
               f"from {VERSION_FILE}; nothing written")
@@ -210,7 +222,7 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(
         description="Regenerate the packaged release literal from the root VERSION file.")
     parser.add_argument("--check", action="store_true",
-                        help="report disagreement between VERSION and the packaged authority without "
+                        help="report disagreement between VERSION, the packaged authority and the current gate record without "
                              "writing anything (exit 1 when they differ)")
     parser.add_argument("--root", default=str(ROOT),
                         help="repository root to operate on (default: this checkout)")

@@ -40,6 +40,10 @@ The independent 4.0 study behavior suite now shares only pure synthetic arithmet
 
 The strict whole-repository boundary is **not yet satisfied**: retained integration code and platform-specific expanded verification still share the branch, and the independent dialect and repository-root format are not yet a unified normative grammar. Do not equate portable contract success with whole-repository purification. Do not remove historical or trace evidence merely to make a qualification claim. A release must have one authoritative contract grammar, a portable mandatory authoring/conformance lane, and a separate external implementation/qualification programme.
 
+## CI execution and scope
+
+The required consolidated verification verdict runs the provider-free normative contract check and generated-artifact drift checks before provisioning native dependencies, retaining the existing native test and evidence steps until their independently qualified external replacements are admitted. The standalone collection workflow remains available to exercise the provider-free route without a native SDK. Its legacy-source and external mapping jobs remain distinct from that route. Both push and pull-request coverage reports now share `coverage-report.yml` and one instrument version, with event-specific jobs, preserved report formats and a manual selector. Advisory failures remain visible; artifacts are retained before a red campaign is propagated. Neither coverage nor CI results confer Automotive SPICE capability ratings or release authorization.
+
 ## Portable contract verification
 
 From a repository checkout with Python and the declared authoring dependencies:

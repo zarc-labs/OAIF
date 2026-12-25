@@ -2,12 +2,12 @@
   "actor": "DELEGATED_AGENT",
   "baseline_revision": "b3ee4be66669e742033a3a48876c42e82519b568",
   "counts": {
-    "informative": 557,
+    "informative": 556,
     "normative": 29,
     "historical": 24,
     "rationale": 49,
     "compatibility": 1,
-    "rows": 660
+    "rows": 659
   },
   "format": "oaif.normative-status/4.0.0",
   "generated_by": "governance/adr/derive-normative-status.py",
@@ -81,11 +81,6 @@
       "status": "informative"
     },
     ".github/workflows/verify-collection-4.yml": {
-      "basis": "R15; ledger MIGRATE/ci-workflow -- CI process artifact; it enforces, it does not oblige an implementer",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
-    ".github/workflows/verify-coverage.yml": {
       "basis": "R15; ledger MIGRATE/ci-workflow -- CI process artifact; it enforces, it does not oblige an implementer",
       "review_status": "NOT_RECORDED",
       "status": "informative"
@@ -526,7 +521,7 @@
       "status": "informative"
     },
     "collection/dialect4/schema.json": {
-      "basis": "R4-EXCEPTION; ledger MIGRATE/authoring-tool-module -- the normative record grammar and the sole claimant to the bare \"oaif/4.0.0\" token since owner decision G-1 of 2026-12-23: declares const \"oaif/4.0.0\" at :7 with required ['format', 'identity', 'revision', 'purpose', 'types', 'interactions'], which shares only the token field with schemas/interface.schema.json:1459 at \"oaif/3.0.0\" while requiring ['identity', 'interactions', 'purpose', 'revision'], which that document does not declare, so no record conforms to both and the two tokens are what keep the two languages apart -- governance/authority-model.md section 5",
+      "basis": "R4-EXCEPTION; ledger MIGRATE/authoring-tool-module -- the normative record grammar and the sole claimant to the bare \"oaif/4.0.0\" token since owner decision G-1 of 2026-12-23: declares const \"oaif/4.0.0\" at :8 with required ['format', 'identity', 'revision', 'purpose', 'types', 'interactions'], which shares only the token field with schemas/interface.schema.json:1459 at \"oaif/3.0.0\" while requiring ['identity', 'interactions', 'purpose', 'revision'], which that document does not declare, so no record conforms to both and the two tokens are what keep the two languages apart -- governance/authority-model.md section 5",
       "review_status": "NOT_RECORDED",
       "status": "normative"
     },
@@ -2111,7 +2106,7 @@
       "status": "normative"
     },
     "schemas/interface.schema.json": {
-      "basis": "R4-EXCEPTION; the interface document grammar, re-labelled a compatibility representation by owner decision G-1 of 2026-12-23 rather than a normative one: :1459 declares const \"oaif/3.0.0\" with required ['format', 'id', 'version', 'description', 'members'], the identity the 25 declarations under collection/contracts/ already carried, and the normative record grammar is collection/dialect4/schema.json:7 at \"oaif/4.0.0\". The two languages remain disjoint -- this document requires ['description', 'id', 'members', 'version'], none of which the normative schema declares -- so the supported mapping between them is the limited field projection in governance/relocation/dialect4-contract-crosswalk.md, never a semantic equivalence; seven capabilities carried here and not by the normative grammar are enumerated with a declared carrier or a documented successor in grammar/capability-matrix.md",
+      "basis": "R4-EXCEPTION; the interface document grammar, re-labelled a compatibility representation by owner decision G-1 of 2026-12-23 rather than a normative one: :1459 declares const \"oaif/3.0.0\" with required ['format', 'id', 'version', 'description', 'members'], the identity the 25 declarations under collection/contracts/ already carried, and the normative record grammar is collection/dialect4/schema.json:8 at \"oaif/4.0.0\". The two languages remain disjoint -- this document requires ['description', 'id', 'members', 'version'], none of which the normative schema declares -- so the supported mapping between them is the limited field projection in governance/relocation/dialect4-contract-crosswalk.md, never a semantic equivalence; seven capabilities carried here and not by the normative grammar are enumerated with a declared carrier or a documented successor in grammar/capability-matrix.md",
       "review_status": "NOT_RECORDED",
       "status": "compatibility"
     },

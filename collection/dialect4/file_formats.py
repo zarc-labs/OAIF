@@ -5,8 +5,9 @@ format equivalence or transport binding is asserted.
 """
 from __future__ import annotations
 
+import json
 import xml.etree.ElementTree as ET
-from model import require, canonical
+from model import ModelError, require, canonical
 from bindings import parse
 
 
@@ -19,7 +20,9 @@ def _node(value):
     elif type(value) is str:
         # Encode text as JSON so XML newline normalization cannot change it.
         node=ET.Element("text")
-        node.text=canonical(value)
+        # XML 1.0 cannot carry every Unicode scalar as literal character data. JSON
+        # ASCII escaping preserves even those scalars and prevents newline normalization.
+        node.text=json.dumps(value, ensure_ascii=True)
     elif type(value) is list:
         node=ET.Element("sequence")
         for item in value:
@@ -27,7 +30,7 @@ def _node(value):
     elif type(value) is dict:
         node=ET.Element("record")
         for key in sorted(value):
-            field=ET.SubElement(node,"field",{"name":canonical(key)})
+            field=ET.SubElement(node,"field",{"name":json.dumps(key, ensure_ascii=True)})
             field.append(_node(value[key]))
     else:
         raise ValueError("unsupported representation value")
@@ -67,8 +70,17 @@ def encode_xml(contract, type_name, value):
     return ET.tostring(_node(value),encoding="unicode",short_empty_elements=True)
 
 
+class _NoDoctypeTreeBuilder(ET.TreeBuilder):
+    def doctype(self, name, pubid, system):
+        raise ModelError("DTD and entity declarations are not part of the local XML representation")
+
+
 def decode_xml(contract, type_name, text):
-    return contract.value(type_name,_value(ET.fromstring(text)))
+    try:
+        root = ET.fromstring(text, parser=ET.XMLParser(target=_NoDoctypeTreeBuilder()))
+    except ET.ParseError as error:
+        raise ModelError("malformed local XML representation") from error
+    return contract.value(type_name, _value(root))
 
 
 def encode_json_lines(contract, type_name, values):

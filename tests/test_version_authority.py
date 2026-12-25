@@ -27,6 +27,7 @@ import ast
 import contextlib
 import importlib.util
 import io
+import json
 import re
 import sys
 import tempfile
@@ -828,6 +829,24 @@ class VersionAuthority(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(tool.main(["--root", str(ROOT), "--check"]), 0,
                              "the generator reports drift that the agreement assertion above did not")
+
+    def test_version_sync_refuses_to_reuse_prior_candidate_gate_evidence(self):
+        tool = sync_module()
+        bumped = next_patch(AUTHORITY)
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "oaif").mkdir()
+            (root / "governance").mkdir()
+            (root / "VERSION").write_text(bumped + "\n", encoding="utf-8")
+            package = root / "oaif" / "__init__.py"
+            package.write_text(f'__version__ = "{bumped}"\n', encoding="utf-8")
+            gate = root / "governance" / "release-gates.json"
+            original = json.dumps({"candidate_version": AUTHORITY, "gates": {"release_authorization": "GRANTED"}})
+            gate.write_text(original, encoding="utf-8")
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(tool.main(["--root", str(root), "--check"]), 1)
+            self.assertEqual(gate.read_text(encoding="utf-8"), original)
+            self.assertIn(bumped, package.read_text(encoding="utf-8"))
 
     def test_a_release_bump_keeps_grammar_identity(self):
         """A patch release moves the release literal and nothing else, which is the whole point of the split.

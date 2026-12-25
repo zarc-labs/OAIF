@@ -5,6 +5,7 @@ No legacy parser, runtime discovery, hardware or transport dependency.
 from __future__ import annotations
 
 import json
+import math
 import re
 import string
 from fractions import Fraction
@@ -33,6 +34,8 @@ NAME = re.compile(r"[A-Za-z][A-Za-z0-9_]{0,79}\Z")
 IDENT = re.compile(r"[a-z][a-z0-9_]*(?:\.[a-z][a-z0-9_]*)+\Z")
 VERSION = re.compile(r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\Z")
 NUMBER = re.compile(r"(?:0|-?[1-9][0-9]*)(?:/[1-9][0-9]*)?\Z")
+# JSON numbers in this portable declaration subset must be exactly representable.
+MAX_ENUM_CODE = (1 << 53) - 1
 
 
 class ModelError(ValueError):
@@ -65,7 +68,17 @@ def number(value, primitive="rational"):
     return result
 
 
-def read_json(path: Path):
+def utf8_size(value, limit):
+    """Count scalar UTF-8 bytes; refuse over-limit input before allocating encoded bytes."""
+    require(type(value) is str and len(value) <= limit, "bounded UTF-8 text required")
+    try:
+        return len(value.encode("utf-8", errors="strict"))
+    except UnicodeEncodeError as error:
+        raise ModelError("text contains an unpaired Unicode surrogate") from error
+
+
+def parse_json(text):
+    """One strict JSON reader for contracts, local codecs and corpus records."""
     def pairs(items):
         result = {}
         for k, v in items:
@@ -74,12 +87,46 @@ def read_json(path: Path):
         return result
     def reject_constant(token):
         raise ModelError(f"non-JSON constant: {token}")
-    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=pairs,
-                      parse_constant=reject_constant)
+    def finite_float(token):
+        value = float(token)
+        require(math.isfinite(value), "non-finite JSON number")
+        return value
+    try:
+        value = json.loads(text, object_pairs_hook=pairs,
+                           parse_constant=reject_constant, parse_float=finite_float)
+        # JSON escapes can encode lone surrogate code units even in UTF-8 source bytes.
+        # Reject them in keys as well as values rather than silently replacing them.
+        pending = [value]
+        while pending:
+            item = pending.pop()
+            if isinstance(item, str):
+                utf8_size(item, len(item))
+            elif isinstance(item, list):
+                pending.extend(item)
+            elif isinstance(item, dict):
+                pending.extend(item.keys())
+                pending.extend(item.values())
+        return value
+    except (ValueError, RecursionError) as error:
+        if isinstance(error, ModelError):
+            raise
+        raise ModelError("malformed or excessively deep JSON") from error
+
+
+def read_json(path: Path):
+    try:
+        return parse_json(path.read_text(encoding="utf-8", errors="strict"))
+    except UnicodeDecodeError as error:
+        raise ModelError("JSON input is not UTF-8") from error
 
 
 def canonical(value):
-    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
+    try:
+        result = json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
+        result.encode("utf-8", errors="strict")
+        return result
+    except (ValueError, TypeError, RecursionError) as error:
+        raise ModelError("value is not canonical Unicode JSON") from error
 
 
 SYNTAX_NAME = re.compile(r"[a-z][a-z0-9_]*\Z")
@@ -284,7 +331,9 @@ class Contract:
             elif form == "enum":
                 keys(d, ("form", "symbols"))
                 symbols = d["symbols"]
-                require(type(symbols) is dict and bool(symbols) and all(name(k) and type(v) is int for k,v in symbols.items()), "invalid enum")
+                require(type(symbols) is dict and bool(symbols)
+                        and all(name(k) and type(v) is int and -MAX_ENUM_CODE <= v <= MAX_ENUM_CODE
+                                for k, v in symbols.items()), "invalid or inexact enum code")
                 require(len(set(symbols.values())) == len(symbols), "duplicate enum code")
             elif form == "number":
                 keys(d, ("form","representation","bounds"), ("unit",))
@@ -395,12 +444,15 @@ class Contract:
                 low, high = (number(z, d["representation"]) for z in d["bounds"])
                 require(low <= x <= high, "number outside bounds")
             elif form == "text":
-                require(type(v) is str and d.get("min_length", 0) <= len(v.encode("utf-8")) <= d["limit"], "bounded UTF-8 text required")
+                require(d.get("min_length", 0) <= utf8_size(v, d["limit"]) <= d["limit"],
+                        "bounded UTF-8 text required")
                 require(d.get("min_chars", 0) <= len(v) <= d.get("max_chars", d["limit"]), "text character bound")
                 if "syntax" in d:
                     require(syntax_matches(d["syntax"], v), "identifier syntax violated")
             elif form == "octets":
-                require(type(v) is str and len(v) % 2 == 0 and bool(re.fullmatch(r"[a-f0-9]*", v)) and len(v)//2 <= d["limit"], "bounded lowercase octets required")
+                require(type(v) is str and len(v) % 2 == 0 and len(v) // 2 <= d["limit"],
+                        "bounded lowercase octets required")
+                require(all(c in "0123456789abcdef" for c in v), "bounded lowercase octets required")
             elif form == "enum":
                 require(type(v) is str and v in d["symbols"], "unknown enum symbol")
             elif form == "list":
@@ -422,7 +474,7 @@ class Contract:
             elif form == "map":
                 require(type(v) is dict and len(v) <= d["limit"], "map bound exceeded")
                 for k, item in v.items():
-                    require(type(k) is str and 0 < len(k.encode("utf-8")) <= d["key_limit"], "map key bound")
+                    require(0 < utf8_size(k, d["key_limit"]) <= d["key_limit"], "map key bound")
                     self._validate(d["element"], item)
             elif form == "struct":
                 fields = d["fields"]

@@ -31,7 +31,8 @@ from jsonschema import Draft202012Validator
 from model import Contract, FORMAT, ModelError, read_json
 from project import project
 from bindings import encode_json, decode_json, encode_table, decode_table
-from sdk import python_sdk, javascript_sdk
+from sdk import python_sdk, javascript_sdk, rust_sdk
+from file_formats import encode_xml, decode_xml
 from study_provider import Provider
 from conformance import corpus, verify
 
@@ -143,6 +144,119 @@ class DialectTests(unittest.TestCase):
             with self.assertRaises(ModelError):
                 verify(contract, json.dumps(first) + "\n")
         self.assertEqual(count, 820)
+
+    def test_unicode_scalar_and_portable_json_boundaries(self):
+        doc = {"format": FORMAT, "identity": "org.example.portability", "revision": REVISION,
+               "purpose": "portable value probes",
+               "types": {"Text": {"form": "text", "limit": 8},
+                         "Items": {"form": "list", "element": "Text", "limit": 3},
+                         "Pair": {"form": "array", "element": "Text", "length": 2},
+                         "Mapping": {"form": "map", "element": "Text", "limit": 2, "key_limit": 16},
+                         "Bytes": {"form": "octets", "limit": 2}},
+               "interactions": {"value": {"interaction": "observation", "value": "Text",
+                                          "availability": "required", "purpose": "portable probe"}}}
+        c = Contract(doc)
+        for value in ("", "é", "😀😀", "\ufffe", "\uffff", "\u2028", "\x00", "\r\n"):
+            self.assertEqual(c.value("Text", value), value)
+            self.assertEqual(decode_xml(c, "Text", encode_xml(c, "Text", value)), value)
+            self.assertEqual(decode_json(c, "Text", encode_json(c, "Text", value)), value)
+        for bad in ("\ud800", "\udfff", "😀😀x"):
+            with self.assertRaises(ModelError):
+                c.value("Text", bad)
+        with self.assertRaises(ModelError):
+            c.value("Mapping", {"\ud800": "valid"})
+        for bad in ('"\\ud800"', '"\\udfff"', 'NaN', 'Infinity', '-Infinity', '1e9999'):
+            with self.assertRaises(ModelError):
+                decode_json(c, "Text", bad)
+        with self.assertRaises(ModelError):
+            decode_xml(c, "Text", '<!DOCTYPE text [<!ENTITY x "safe">]><text>"&x;"</text>')
+        with self.assertRaises(ModelError):
+            Contract({**doc, "purpose": "\ud800"})
+        for bad in ("000000", "AA", "٠٠", "ab\n"):
+            with self.assertRaises(ModelError):
+                c.value("Bytes", bad)
+        node = shutil.which("node")
+        self.assertIsNotNone(node, "Node is required for ECMAScript differential evidence")
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp)
+            (path / "contract.mjs").write_text(javascript_sdk(c), encoding="utf-8")
+            (path / "test.mjs").write_text(r'''import {validateValue} from './contract.mjs';
+const good=[['Text',''],['Text','\u00e9'],['Text','\u{1f600}\u{1f600}'],['Text','\ufffe'],
+ ['Items',['a','b']],['Pair',['a','b']],['Mapping',JSON.parse('{"__proto__":"a"}')],['Bytes','00ab']];
+const bad=[['Text','\ud800'],['Text','\udfff'],['Text','\u{1f600}\u{1f600}x'],['Mapping',{'\ud800':'a'}],
+ ['Items',Array(1)],['Pair',Array(2)],['Mapping',new Date()],['Mapping',new Map()],
+ ['Mapping',{get a(){return 'a'}}],['Items',Object.assign(['a'],{extra:'x'})],
+ ['Items',new (class extends Array {})(1)],['Bytes','000000'],['Bytes','AA'],['Bytes','ab\n']];
+for(const [kind,value] of good) validateValue(kind,value);
+for(const [kind,value] of bad){let rejected=false;try{validateValue(kind,value)}catch{rejected=true}
+ if(!rejected) throw Error('non-JSON or invalid value admitted: '+kind);}
+''', encoding="utf-8")
+            done = run_bounded([node, str(path / "test.mjs")], capture_output=True, text=True)
+            self.assertEqual(done.returncode, 0, done.stderr)
+
+    def test_portable_enum_codes_and_generator_name_collision(self):
+        doc = {"format": FORMAT, "identity": "org.example.enum_code", "revision": REVISION,
+               "purpose": "portable enum codes", "types": {"Code": {"form": "enum", "symbols": {"A": -(2**53-1), "B": 2**53-1}}},
+               "interactions": {"value": {"interaction": "observation", "value": "Code",
+                                          "availability": "required", "purpose": "code probe"}}}
+        c = Contract(doc)
+        self.schema.validate(doc)
+        self.assertIn('9007199254740991', javascript_sdk(c))
+        for value in (2**53, -(2**53), 2**53+1):
+            invalid = copy.deepcopy(doc)
+            invalid["types"]["Code"]["symbols"]["B"] = value
+            self.assertFalse(self.schema.is_valid(invalid))
+            with self.assertRaises(ModelError):
+                Contract(invalid)
+        python_collision = copy.deepcopy(doc)
+        python_collision["types"]["INTERACTIONS"] = {"form": "text", "limit": 1}
+        with self.assertRaises(ModelError):
+            python_sdk(Contract(python_collision))
+        for name in ("String", "Vec", "Option", "BTreeMap"):
+            invalid = copy.deepcopy(doc)
+            invalid["types"][name] = {"form": "text", "limit": 1}
+            with self.assertRaises(ModelError):
+                rust_sdk(Contract(invalid))
+        rust_collision = copy.deepcopy(doc)
+        rust_collision["types"]["Choice"] = {"form": "choice", "alternatives": {"match": "Code"}}
+        with self.assertRaises(ModelError):
+            rust_sdk(Contract(rust_collision))
+
+    def test_corpus_fails_closed_on_omission_duplication_and_wrong_contract(self):
+        contract = self.study
+        source = corpus(contract)
+        self.assertEqual(verify(contract, source), 34)
+        rows = source.splitlines()
+        for perturbed in (rows[:-1], [rows[0]] + rows, [rows[0]], []):
+            with self.assertRaises(ModelError):
+                verify(contract, "\n".join(perturbed) + "\n")
+        first = json.loads(rows[0])
+        for key, value in (("revision", "9.9.9"), ("declaration_sha256", "0" * 64), ("unexpected", True)):
+            with self.assertRaises(ModelError):
+                verify(contract, "\n".join([json.dumps({**first, key: value})] + rows[1:]) + "\n")
+        with self.assertRaises(ModelError):
+            verify(contract, source.rstrip("\n"))
+        different_contract = Contract({**contract.declaration(), "purpose": "Different but same ID and revision"})
+        with self.assertRaises(ModelError):
+            verify(different_contract, source)
+        # JSON's U+2028 line separator is legal inside a string, not a JSON-lines record break.
+        text_contract = Contract({"format": FORMAT, "identity": "org.example.text_corpus", "revision": REVISION,
+                                  "purpose": "line separator", "types": {"Text": {"form": "text", "limit": 8}},
+                                  "interactions": {"value": {"interaction": "observation", "value": "Text", "availability": "required", "purpose": "text"}}})
+        records = [json.loads(row) for row in corpus(text_contract).splitlines()]
+        records[0]["value"] = "\u2028"
+        self.assertEqual(verify(text_contract, "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in records)), 2)
+
+    def test_corpus_handles_nullable_map_and_single_item_unique_list(self):
+        doc = {"format": FORMAT, "identity": "org.example.nullable", "revision": REVISION,
+               "purpose": "nullable mapping and bounded uniqueness", "types": {
+                   "Mapping": {"form": "map", "element": "bool", "limit": 2, "key_limit": 32},
+                   "NullableMapping": {"form": "nullable", "element": "Mapping"},
+                   "Single": {"form": "list", "element": "bool", "limit": 1, "unique": True}},
+               "interactions": {"mapValue": {"interaction": "observation", "value": "NullableMapping", "availability": "required", "purpose": "map"},
+                                "single": {"interaction": "observation", "value": "Single", "availability": "required", "purpose": "single"}}}
+        contract = Contract(doc)
+        self.assertEqual(verify(contract, corpus(contract)), 4)
 
     def test_bad_declarations(self):
         original=self.contracts[0].declaration()

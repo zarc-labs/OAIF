@@ -10,8 +10,34 @@ function numeric(v,t) {
   return [n,d];
 }
 function leq(a,b) { return a[0]*b[1] <= b[0]*a[1]; }
-function object(v) { return v !== null && typeof v === "object" && !Array.isArray(v); }
 function owns(v,k) { return Object.hasOwn(v,k); }
+function object(v) {
+  if (v === null || typeof v !== "object" || Array.isArray(v)) return false;
+  const proto = Object.getPrototypeOf(v);
+  if (proto !== Object.prototype && proto !== null) return false;
+  return Reflect.ownKeys(v).every(k => typeof k === "string" &&
+    Object.getOwnPropertyDescriptor(v,k).enumerable && owns(Object.getOwnPropertyDescriptor(v,k),"value"));
+}
+function denseArray(v,low,high) {
+  if (!Array.isArray(v) || Object.getPrototypeOf(v) !== Array.prototype || v.length < low || v.length > high || Reflect.ownKeys(v).length !== v.length + 1) return false;
+  for (let i=0; i<v.length; i++) {
+    const descriptor=Object.getOwnPropertyDescriptor(v,String(i));
+    if (!descriptor || !descriptor.enumerable || !owns(descriptor,"value")) return false;
+  }
+  return true;
+}
+function scalarText(v,limit) {
+  need(typeof v === "string" && v.length <= limit, "bounded UTF-8 text required");
+  let bytes=0, chars=0;
+  for (const char of v) {
+    const cp=char.codePointAt(0);
+    need(cp < 0xd800 || cp > 0xdfff, "text contains an unpaired Unicode surrogate");
+    bytes += cp <= 0x7f ? 1 : cp <= 0x7ff ? 2 : cp <= 0xffff ? 3 : 4;
+    chars++;
+    need(bytes <= limit, "bounded UTF-8 text required");
+  }
+  return [bytes,chars];
+}
 function canonicalValue(v) {
   if (v === null || typeof v === "string" || typeof v === "boolean") return JSON.stringify(v);
   if (Array.isArray(v)) return "[" + v.map(canonicalValue).join(",") + "]";
@@ -67,23 +93,22 @@ export function validateValue(t,v) {
     need(owns(declaration.types,t),"unresolved type"); const d=declaration.types[t];
     switch (d.form) {
       case "text": {
-        need(typeof v==="string", "text required");
-        const bytes=new TextEncoder().encode(v).length, chars=[...v].length;
+        const [bytes,chars]=scalarText(v,d.limit);
         need(bytes>=(d.min_length??0) && bytes<=d.limit, "text bound");
         need(chars>=(d.min_chars??0) && chars<=(d.max_chars??d.limit), "text character bound");
         if (d.syntax !== undefined) need(syntaxMatches(d.syntax, v), "identifier syntax violated");
         break;
       }
-      case "octets": need(typeof v==="string" && v.length%2===0 && /^[a-f0-9]*$(?![\s\S])/.test(v) && v.length/2<=d.limit,"octet bound"); break;
+      case "octets": need(typeof v==="string" && v.length%2===0 && v.length/2<=d.limit && /^[a-f0-9]*$(?![\s\S])/.test(v),"octet bound"); break;
       case "enum": need(typeof v==="string" && owns(d.symbols,v),"enum"); break;
       case "number": { const x=numeric(v,d.representation); need(leq(numeric(d.bounds[0],d.representation),x)&&leq(x,numeric(d.bounds[1],d.representation)),"range"); break; }
-      case "list": { need(Array.isArray(v)&&v.length>=(d.min_length??0)&&v.length<=d.limit,"list bound");
+      case "list": { need(denseArray(v,d.min_length??0,d.limit),"list bound");
         const seen = d.unique ? new Set() : null;
-        v.forEach(x=>{ validateValue(d.element,x); if (seen) { const k=canonicalValue(x); need(!seen.has(k),"duplicate list element"); seen.add(k); } });
+        for (const x of v) { validateValue(d.element,x); if (seen) { const k=canonicalValue(x); need(!seen.has(k),"duplicate list element"); seen.add(k); } }
         break; }
-      case "array": need(Array.isArray(v)&&v.length===d.length,"array length"); v.forEach(x=>validateValue(d.element,x)); break;
+      case "array": need(denseArray(v,d.length,d.length),"array length"); for (const x of v) validateValue(d.element,x); break;
       case "nullable": if(v!==null) validateValue(d.element,v);break;
-      case "map": need(object(v)&&Object.keys(v).length<=d.limit,"map bound"); for(const [k,x] of Object.entries(v)) { const length=new TextEncoder().encode(k).length; need(length>0&&length<=d.key_limit,"map key bound"); validateValue(d.element,x); } break;
+      case "map": need(object(v)&&Object.keys(v).length<=d.limit,"map bound"); for(const [k,x] of Object.entries(v)) { const [length]=scalarText(k,d.key_limit); need(length>0&&length<=d.key_limit,"map key bound"); validateValue(d.element,x); } break;
       case "struct": need(object(v),"record required"); for(const k of Object.keys(v)) { need(owns(d.fields,k),"unknown field");validateValue(d.fields[k].type,v[k]); } for(const [k,f] of Object.entries(d.fields)) need(f.presence!=="required"||owns(v,k),"missing field"); break;
       case "choice": need(object(v)&&Object.keys(v).length===2&&owns(v,"tag")&&owns(v,"value")&&typeof v.tag==="string"&&owns(d.alternatives,v.tag),"choice");validateValue(d.alternatives[v.tag],v.value);break;
       default: throw new Error("unknown form");

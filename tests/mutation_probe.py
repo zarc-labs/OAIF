@@ -1,6 +1,6 @@
 """Targeted source-mutation probe: does the suite notice a changed decision (OAIF-QA-022).
 
-Dev-only entry point in spirit, CI-invoked in fact: ``.github/workflows/verify-coverage.yml`` runs
+Dev-only entry point in spirit, CI-invoked in fact: ``.github/workflows/coverage-report.yml`` runs
 this file and refuses on the invariants below. It ships no dependency -- mutating text, compiling
 it and running ``unittest`` is all standard library -- which is the reason the earlier note here
 claiming mutation testing "needs a mutation tool installed, which means a new pin" was wrong: it

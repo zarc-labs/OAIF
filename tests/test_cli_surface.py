@@ -1123,6 +1123,10 @@ class CliSurface(unittest.TestCase):
                         "the frozen inventory is not verified through the CLI in CI")
         self.assertTrue(any("unittest discover -s tests" in run for run in runs),
                         "the consolidated test campaign left the required job")
+        portable = [i for i, run in enumerate(runs) if "collection/dialect4/check_contracts.py" in run]
+        native = [i for i, run in enumerate(runs) if "sudo apt-get" in run]
+        self.assertEqual(len(portable), 1, "the provider-free contract verification must belong to the required job")
+        self.assertTrue(native and portable[0] < min(native), "verify normative contracts before installing native tools")
         self.assertIsInstance(job["timeout-minutes"], int)
         # The consolidated run is the only verdict this repository has, so a second push to the same
         # head must queue behind it rather than cancel it. The write scope is the one this job spends
@@ -1733,38 +1737,13 @@ class CliSurface(unittest.TestCase):
                              "averaged, because the later one is the tree the suite actually sees")
 
     def test_cli_ci_inline_installs_resolve_to_one_authority_per_distribution(self):
-        """Every version a workflow installs for itself must be readable, single, and not a second pin.
+        """Resolve each version from one authority; refuse drift and undisclosed copies.
 
-        Audit item OAIF-QA-022's coverage work left a shape behind that no gate could see. Measured on this
-        tree: `.github/workflows/coverage-report.yml:90` and `.github/workflows/verify-coverage.yml:187`
-        both run ``python -m pip install coverage==7.18.0``, in two files that neither mention each other
-        nor the fact that the same instrument version is declared twice. The two copies agree today because
-        a person remembered to move them together. Nothing in the suite notices the day one moves alone,
-        and then the push report and the pull-request report measure with two different instruments while
-        both say they measured coverage -- which is the same class of defect this directory has now caught
-        twice from the other direction (`job_env_rejections`, where a workflow that could not parse made 11
-        runs look alive, and `suite_job_checkouts`, where a shallow fetch let a job publish a figure it
-        could not have produced).
-
-        The rule is deliberately not "one copy". Deleting ``coverage-report.yml`` would break
-        ``test_cli_surface.py``'s own census of jobs that run the suite, and folding the pin into a new
-        ``requirements-tooling.txt`` would move it outside the two files the published dependency inventory
-        derives from -- ``test_research_coverage_register.py:107`` reads the component count as
-        "N from `requirements.txt`, M from `requirements-verification.txt`", so an instrument pinned in a
-        third file would be a dependency the record does not enumerate. What is refused instead, at the
-        install sites as they stand:
-
-        * a version the reading cannot resolve -- an install whose revision comes from a variable no
-          ``env`` mapping or assignment in that file declares;
-        * a range (``>=``, ``<=``, ``~=`) instead of an exact pin, which would let the runner pick a
-          revision the report never names;
-        * one distribution resolving to two different versions anywhere in the directory;
-        * an inline install of a distribution a committed requirement file already pins, which makes two
-          authorities for one instrument and the later install wins;
-        * a copy written twice that cannot be seen from either file.
-
-        The census is structural (parsed steps, comment lines skipped), and each refusal below is shown
-        live by perturbing the real file text and re-running the same function.
+        The consolidated coverage workflow has two event-routed report jobs and one
+        workflow-level COVERAGE_VERSION. No report is deleted, and the required
+        consolidated verification verdict remains a separate unchanged context.
+        Perturb one job's install or add a new duplicate workflow to prove the
+        structural census still rejects the original drift classes.
         """
         pinned = requirement_names(RUNTIME_PINS) | requirement_names(VERIFICATION_PINS)
         real = {path.name: path.read_text(encoding="utf-8") for path in REPO.glob("*.yml")}
@@ -1802,18 +1781,27 @@ class CliSurface(unittest.TestCase):
         self.assertEqual(counts(specs), {"coverage"}, "control: the census does not read the coverage "
                          "install this lane is about, so nothing above can be believed")
 
+        source = real["coverage-report.yml"]
+        workflow = yaml.safe_load(source)
+        self.assertNotIn("verify-coverage.yml", real, "superseded duplicate workflow remains active")
+        self.assertEqual(set(workflow["jobs"]), {"coverage", "candidate-coverage"})
+        self.assertEqual(source.count("COVERAGE_VERSION: '7.18.0'"), 1)
+        install = 'python -m pip install "coverage==${COVERAGE_VERSION}"'
+        self.assertEqual(source.count(install), 2)
+        coverage_specs = [r for r in specs if r["dist"] == "coverage"]
+        self.assertEqual({r["job"] for r in coverage_specs}, {"coverage", "candidate-coverage"})
+        self.assertTrue(all(r["kind"] == "from-env" for r in coverage_specs))
+        self.assertIn("github.event_name == 'push'", workflow["jobs"]["coverage"]["if"])
+        self.assertIn("github.event_name == 'pull_request'", workflow["jobs"]["candidate-coverage"]["if"])
+        self.assertNotIn("continue-on-error", workflow["jobs"]["candidate-coverage"])
         diverging = dict(real)
-        source = diverging["coverage-report.yml"]
-        diverging["coverage-report.yml"] = source.replace("python -m pip install coverage==7.18.0",
-                                                         "python -m pip install coverage==7.17.0")
-        self.assertEqual(source.count("python -m pip install coverage==7.18.0"), 1,
-                         "control anchor: the install line this arm perturbs is not the one shipped")
+        diverging["coverage-report.yml"] = source.replace(install, "python -m pip install coverage==7.17.0", 1)
         moved_specs, _ = inline_installs(diverging, pinned)
         moved_versions = {}
         for row in moved_specs:
             moved_versions.setdefault(row["dist"], set()).add(row["version"])
         self.assertEqual(moved_versions.get("coverage"), {"7.18.0", "7.17.0"},
-                         "control: one copy moving alone must read as two versions of one instrument")
+                         "control: a job overriding the shared pin must be visible as drift")
 
         unresolvable = dict(real)
         typing_text = unresolvable["verify-typing.yml"]
@@ -1826,8 +1814,7 @@ class CliSurface(unittest.TestCase):
                       "control: an indirection the file no longer resolves must not read as a pin")
 
         widened = dict(real)
-        widened["verify-coverage.yml"] = real["verify-coverage.yml"].replace(
-            "python -m pip install coverage==7.18.0", "python -m pip install 'coverage>=7.18.0'")
+        widened["coverage-report.yml"] = source.replace(install, "python -m pip install 'coverage>=7.18.0'", 1)
         loose, _ = inline_installs(widened, pinned)
         self.assertIn("coverage", [row["dist"] for row in loose if row["loose"]],
                       "control: a range where an exact revision used to sit must be refused")
@@ -1840,10 +1827,11 @@ class CliSurface(unittest.TestCase):
                       "move the published dependency inventory the docstring declines to disturb)")
 
         blinded = dict(real)
-        blinded["coverage-report.yml"] = source.replace("verify-coverage.yml", "sibling-workflow.yml")
-        self.assertEqual(unnamed_duplicates(inline_installs(blinded, pinned)[0]),
-                         [("coverage", "coverage-report.yml", ["verify-coverage.yml"])],
-                         "control: a copy that stops naming the file it duplicates must be refused")
+        blinded["sibling-workflow.yml"] = "jobs:\n  probe:\n    steps:\n      - run: python -m pip install coverage==7.18.0\n"
+        copies = unnamed_duplicates(inline_installs(blinded, pinned)[0])
+        self.assertIn(("coverage", "coverage-report.yml", ["sibling-workflow.yml"]), copies)
+        self.assertIn(("coverage", "sibling-workflow.yml", ["coverage-report.yml"]), copies,
+                      "control: a second workflow copying the pin must be detected")
 
     def test_cli_no_probe_reaches_a_child_process_unbounded(self):
         """Every child process this tree starts, in the suite and in the shipped code, is bounded.
@@ -2598,6 +2586,13 @@ class CampaignExitConsumer(unittest.TestCase):
                       "this gate documents, so the producer-consumer contract is broken")
         self.assertIn(f'"{gate.STATUS_FIELD}"', text,
                       "the report assembler no longer writes the field tools/campaign_gate.py reads")
+        workflow = yaml.safe_load(text)
+        steps = workflow["jobs"]["coverage"]["steps"]
+        upload = [i for i, step in enumerate(steps) if str(step.get("uses", "")).startswith("actions/upload-artifact@")]
+        consumer = [i for i, step in enumerate(steps) if "tools/campaign_gate.py" in step.get("run", "")]
+        self.assertEqual(len(consumer), 1, "the recorded campaign status must reach the workflow conclusion")
+        self.assertTrue(upload and consumer[0] > max(upload), "retain the evidence before propagating red status")
+        self.assertEqual(steps[consumer[0]]["if"], "always()")
 
     def test_the_gate_is_a_module_of_the_tools_surface(self):
         """The tool answers --help and runs without a network, an install or the package."""
