@@ -20,7 +20,7 @@ No catalog entry is device-qualified. Each target has a declared support/disposi
 
 ## 5. Language representation and SDK evidence is scoped
 
-The language-specific trees under `sdk/` are reference representation examples for one illustrative source contract. Compilation and local round trips are not proof of arbitrary-language binding equivalence, ABI safety, production readiness or runtime qualification. The normative contract checker has no required SDK, middleware or vendor runtime. The SDK and native integration campaign remain pending separate relocation.
+The language-specific SDK example trees are reference representation examples for one illustrative source contract. Compilation and local round trips are not proof of arbitrary-language binding equivalence, ABI safety, production readiness or runtime qualification. The normative contract checker has no required SDK, middleware or vendor runtime. The SDK and native integration campaign remain pending separate relocation.
 
 ## 6. CI evidence retention and provenance
 
@@ -28,7 +28,7 @@ Hosted artifacts have finite retention. Evidence must be exported to controlled,
 
 ## 7. Dependency and rights clearance
 
-The third-party inventory is a declared-pin BOM. It does not reproduce the external snapshot, authenticate wheel bytes, establish a complete resolved dependency graph, resolve rights or substitute for vulnerability assessment. The production release requires reproducible, authenticated supply-chain inputs and real rights clearance. See [inventory methodology](../research/third-party-inventory-2026-12-20/README.md), [NOTICE](../NOTICE), and the release gates.
+The third-party inventory is a declared-pin BOM. It does not reproduce the external snapshot, authenticate wheel bytes, establish a complete resolved dependency graph, resolve rights or substitute for vulnerability assessment. The production release requires reproducible, authenticated supply-chain inputs and real rights clearance. See the repository’s dated third-party inventory methodology and notice, and the release gates.
 
 ## 8. Normative grammar and informative notation
 
@@ -40,7 +40,7 @@ The compatibility schema and normative schema have distinct format tokens, canon
 
 ## 10. Decision evidence is not retroactively invented
 
-Current recorded decisions reside in [governance ADRs](../governance/adr/) and dated governance records. Decisions predating the trace and gate machinery cannot be retroactively fabricated. A reviewed record must identify its actual actor, baseline, rationale and date, with independently pinned evidence where required.
+Current recorded decisions reside in [governance authority model](../governance/authority-model.md) and dated governance records. Decisions predating the trace and gate machinery cannot be retroactively fabricated. A reviewed record must identify its actual actor, baseline, rationale and date, with independently pinned evidence where required.
 
 ## 11. Conformance kit requires external execution
 
@@ -58,7 +58,7 @@ The release record is self-attested. Independent signatures, pinned approval evi
 
 ## 14. Gate and version consistency limitations
 
-The source of the package release version is [VERSION](../VERSION); grammar/profile/contract and external technology identities are separate categories. Gate records retain a release identity to bind evidence, not to become another authoring authority. The version check refuses a stale gate record rather than transferring an approval. A complete future-release regeneration and publication exercise is still required. [Versioning policy](versioning.md) distinguishes these identifiers.
+The source of the package release version is [VERSION](../VERSION); grammar/profile/contract and external technology identities are separate categories. Gate records retain a release identity to bind evidence, not to become another authoring authority. The version check refuses a stale gate record rather than transferring an approval. A complete future-release regeneration and publication exercise is still required. The repository versioning policy distinguishes these identifiers.
 
 The required GitHub verdict retains its exact protection context and runs portable checks before native dependencies. Coverage evidence uses a common instrument pin and both event-specific report types; it reports failed measurements honestly. Coverage thresholds require an actual owner-approved scope and policy. Security scans and the complete hosted verdict are required at the exact candidate revision.
 
