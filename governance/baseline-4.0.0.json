@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "d60cc1fe55a33e954ece3b4a3c331ad77a921667",
+  "source_revision": "95ff960dbc312147dec2e9cd25d3d77d7a3c72c1",
   "last_settled_verdict_run": 51735029645,
   "last_settled_verdict_tests": 1133,
   "last_settled_verdict_revision": "4fb9b6b05e95464c8542912b6ef2899359b55d00",
@@ -724,13 +724,13 @@
     },
     {
       "path": "conformance/statement-index.json",
-      "sha256": "af217afc7ca55cd900eb45683fb54e288d2ef1054b21ddd4dd8518a6eb45daaf",
-      "size": 73601
+      "sha256": "b0cc2dea5eceaab1325ffaa9f8f1fc3c476fc3441e7fe7b12f5d2417f0a006c3",
+      "size": 73718
     },
     {
       "path": "conformance/statement-map.md",
-      "sha256": "8b844e6b2d599e1939f5e9768f11e79b6d910019fbb9659413d8922a517a3fda",
-      "size": 32009
+      "sha256": "799078a121aeefe8dec2dfb0d24aa0476733d0661752b597548f05c0505c702c",
+      "size": 32040
     },
     {
       "path": "conformance/tck-statement-map.json",
@@ -1384,8 +1384,8 @@
     },
     {
       "path": "governance/completion-register.json",
-      "sha256": "0525f4d6ba7ab0e6153d5d5342700fd9b063ea2f26c2b350f4eae2f830045be5",
-      "size": 816539
+      "sha256": "ad51be56a868b6416873ced806d1cf3b4049d77a20ebd2dd787cfa8d6e8b061f",
+      "size": 816656
     },
     {
       "path": "governance/contract-only-scope.md",
@@ -1429,7 +1429,7 @@
     },
     {
       "path": "governance/normative-status.json",
-      "sha256": "401059b072843d7a0b0bc0b8b80c952937019659cdbe70424efaf686f32c143a",
+      "sha256": "28592966c015a4ce0551228103d9263bbd18536c936bd4d5804c97bc87764298",
       "size": 184467
     },
     {
@@ -1444,8 +1444,8 @@
     },
     {
       "path": "governance/owner-decisions-2026-12-24.md",
-      "sha256": "dcd8e72b8cdd6615ed32c4e6b4f97e3448f7a5ff93c4df44ecae9e0077998582",
-      "size": 20166
+      "sha256": "10d6489a51654448fc9ed63b9bbc33b7105e2c0e4785167140339365cf211c0e",
+      "size": 20176
     },
     {
       "path": "governance/ownership/acquisition-register.md",
@@ -1554,8 +1554,8 @@
     },
     {
       "path": "governance/relocation/owner-decision-request-F-11-surface-budget.md",
-      "sha256": "57c47d861b97a821475e6cfa02b64829004c0e72dfc41c3e9f6c1aaf2cd5bf59",
-      "size": 25837
+      "sha256": "446190c009488909612e5bf6a4076b21744134d17e0321b5e501dbd373761ad1",
+      "size": 25847
     },
     {
       "path": "governance/relocation/owner-decision-request-F-4-implementation.md",
@@ -1593,8 +1593,8 @@
       "size": 134265
     },
     {
-      "path": "governance/relocation/review-census-9044864.csv",
-      "sha256": "7854cf2657f029e0db6fd9e3f6e393138d4ed0d92db24a277942749193fac8df",
+      "path": "governance/relocation/review-census-e396d59.csv",
+      "sha256": "73f7172bf92aa2aa485582d9e8ad535de7f418195130ad1d2c3852c2b13b09f3",
       "size": 79294
     },
     {
@@ -1614,8 +1614,8 @@
     },
     {
       "path": "governance/verification.md",
-      "sha256": "44bf0286e022f28b4f369b9917e068eb8baf7912d14e19920583bc5764ee8d0d",
-      "size": 432271
+      "sha256": "6abf54dd19b5e587c7786a3a0daef3b10314a51c34a4739508d13c4270d2ae77",
+      "size": 432626
     },
     {
       "path": "grammar/DECISION.md",
@@ -2359,8 +2359,8 @@
     },
     {
       "path": "specification/requirements.md",
-      "sha256": "24399ca2831e88fc95da09420296d87f97725cd241eb5abf04c1812f05c99c31",
-      "size": 117187
+      "sha256": "df66ff0ba9c55b888733c7aae6e45d29ccbe637092cc10537d9eeab94d68a535",
+      "size": 117302
     },
     {
       "path": "specification/review-values.md",
