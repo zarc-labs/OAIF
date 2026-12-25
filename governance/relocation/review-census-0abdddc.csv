@@ -138,7 +138,7 @@ conformance/errata.md,4191cbf7cf0603a3db208d051e3f154ea61f640f,6896,101,text,UTF
 conformance/ics-proforma.md,0ed70e9a5d9dca7bfe3e0b8138f5363fb0216e89,14059,229,text,UTF-8 line scan,0,0
 conformance/manifest.json,c8d09e8f9424a82172c8624fecbaae024d522470,7622,1,text,UTF-8 line scan; JSON parse,0,0
 conformance/profiles.md,d1a653238300d0d67c46da2fb07c9082e1fe169a,9846,145,text,UTF-8 line scan,0,0
-conformance/statement-index.json,473f90614acf8c4c6315ba2cb96c86891e66b22c,74026,1,text,UTF-8 line scan; JSON parse,0,0
+conformance/statement-index.json,07812a80b136cd18bcd8b8e1c04956815f2d9eb2,74034,1,text,UTF-8 line scan; JSON parse,0,0
 conformance/statement-map.md,e31cba0d623d5a4ccdd6b962034b64f098e79782,32047,305,text,UTF-8 line scan,0,0
 conformance/tck-statement-map.json,7bca3dfaf2bc5923b4164eb9d749ac081749676d,13855,480,text,UTF-8 line scan; JSON parse,0,0
 conformance/vector-statement-map.json,80aa5f3dd939401a0b6e32af0025f54b3b8c3b8a,21793,726,text,UTF-8 line scan; JSON parse,0,0
@@ -245,7 +245,7 @@ extensions/vectors/org.example.oaif.ext.validator_delegate.json,9768f2c973c4b0ba
 extensions/vectors/org.zarc_labs.oaif.ext.derived_unit_composition.json,57dbb78322f3349445ef2cf53d06d9abacda46c2,3659,84,text,UTF-8 line scan; JSON parse,0,0
 extensions/vectors/org.zarc_labs.oaif.ext.diagnostics_coding.json,80090b61f3143713ec0ec26174a51b6126d4432f,3858,81,text,UTF-8 line scan; JSON parse,0,0
 extensions/vectors/org.zarc_labs.oaif.ext.unit_registry.json,b7eef933a47295e6e1fc8628b15443bed1bc088a,5149,93,text,UTF-8 line scan; JSON parse,0,0
-governance/README.md,1bba42ccdf9650cb2d8df99d2920edbe04506ab4,5778,20,text,UTF-8 line scan,0,0
+governance/README.md,682c7436c337c2051beafd4eeeacb70239b44577,4790,18,text,UTF-8 line scan,0,0
 governance/adr/0001-normative-status-taxonomy.md,c9af0bf47038c11cb7a63a4f5ba857ab23a85a7a,6179,85,text,UTF-8 line scan,0,0
 governance/adr/0002-authority-resolution-order.md,d9ed41f0c9519157ad5eadf96d557412243944ae,8606,117,text,UTF-8 line scan,0,0
 governance/adr/0003-approver-names.md,39c9bc82d3f4ae6fd2c71bcf23f65a7c2d9800a7,4838,69,text,UTF-8 line scan,0,0
@@ -269,13 +269,13 @@ governance/authority-model.md,e70f566d26b57d3977e62e76a102becc8521e6cf,39033,550
 governance/capability-matrix.json,a2e48d4f0da75f273dc9e1182d72f8148fb5b105,29310,1,text,UTF-8 line scan; JSON parse,0,0
 governance/change-control.md,d482e812c0ae84f520183116d1f210332d6d55f6,26534,352,text,UTF-8 line scan,0,0
 governance/compatibility.json,2524b9fc348873586bc60e00c7440cbd54e38cf7,32201,520,text,UTF-8 line scan; JSON parse,0,0
-governance/completion-dashboard.md,9f63100c7d6b66673e890669fc1046e7c6af57db,4749,115,text,UTF-8 line scan,0,0
-governance/completion-register.json,bed598d9910eac9c849c82c08bace8aff75d9364,814523,1,text,UTF-8 line scan; JSON parse,0,0
-governance/contract-only-scope.md,ed3da8a935a5ae0a291d6c7b3030cbef5b4badfb,9415,55,text,UTF-8 line scan,0,0
+governance/completion-dashboard.md,e22722a4dc6414b5c52e6b578dc20bd9f4aca9f2,4749,115,text,UTF-8 line scan,0,0
+governance/completion-register.json,cfd4234fbd7a86ee61536258b6dfee304297253e,812489,1,text,UTF-8 line scan; JSON parse,0,0
+governance/contract-only-scope.md,dcd02b26e7c5632b02911f94108aa1b9275cf038,10635,62,text,UTF-8 line scan,0,0
 governance/decision-model.md,bae6c4311efc869b2808065850d1d0d1ee10ccc5,14602,192,text,UTF-8 line scan,0,0
 governance/design-freeze.md,c6b2de2a1859d19a761c79527f973096352e55fe,11205,103,text,UTF-8 line scan,0,0
 governance/evidence-retention.md,7934824b7c099c88ff3bcc5f703ca3df3775c4d9,13019,163,text,UTF-8 line scan,0,0
-governance/external-qualification-plan.md,e5b73cb3d39e37f34983edfe98b042f06ae1fd70,33263,290,text,UTF-8 line scan,0,0
+governance/external-qualification-plan.md,19c4da5f21397d744a6a215f29dc1dbcfc6a3dba,33204,289,text,UTF-8 line scan,0,0
 governance/ipr-policy.md,67d12017d726b9cdc70692c4d4b5636b3b8b560e,15668,201,text,UTF-8 line scan,0,0
 governance/maturity-model.md,34147dc9820fd67157f570a39f820a88cfa1c8d1,23651,137,text,UTF-8 line scan,0,0
 governance/missions/oaif-3.0.0-global-sdv-mission.md,27905ffed2bb94f8ccf658335dd56206e81dffb6,27864,1041,text,UTF-8 line scan,0,0
@@ -295,8 +295,8 @@ governance/platforms/middleware-capability-matrix.md,0b1c3b0effb177e3f11d2390978
 governance/platforms/platform-capability-matrix.md,d5ea5dc6ff01b008db0a569f323e7adb2a396ba9,14943,136,text,UTF-8 line scan,0,0
 governance/platforms/source-acquisition-list.md,771b0223edc843d76680af606b264b5493a89ce1,16860,105,text,UTF-8 line scan,0,0
 governance/platforms/zonal-mapping-guide.md,e4211d95d4a74f5ab1e97424b2ef4bce22c3002a,13882,190,text,UTF-8 line scan,0,0
-governance/register-overlay.json,7919f9d51371f931a5ea2f02abe48abd160eeb69,28708,356,text,UTF-8 line scan; JSON parse,0,0
-governance/release-gates.json,c8230d9f0dd7980da5161f41cf2b6f9a46f9e93d,7388,118,text,UTF-8 line scan; JSON parse,0,0
+governance/register-overlay.json,ec61c756750719ac8656b35bc8f66122fb4dc64a,27862,345,text,UTF-8 line scan; JSON parse,0,0
+governance/release-gates.json,214fa0057bfce6498eef507b5599c4076ee6bd45,6757,112,text,UTF-8 line scan; JSON parse,0,0
 governance/relocation/collection-relocation-2026-12-23.md,1d09dfe82ca851be086b05cd8b7a796295c68770,13698,174,text,UTF-8 line scan,0,0
 governance/relocation/destination-decision.md,67e7c5fca18a8756e39bf3a1eea27174088cf66a,15926,194,text,UTF-8 line scan,0,0
 governance/relocation/dialect4-contract-crosswalk.json,c1ef54d2c17cb784a073a0b123d1782952a83cf0,202243,6528,text,UTF-8 line scan; JSON parse,0,0
@@ -315,7 +315,7 @@ governance/relocation/retired-artifacts.json,a6fc2ea868f9fabada42add52c206a6c53f
 governance/relocation/wp-accounting-4.0.0.md,d024962d2949616016fef7f3e9bc5c05d963eddb,37395,208,text,UTF-8 line scan,0,0
 governance/terminology.md,088cbbd2e02ec8090f2b23cc5a248a7f6bc75bd6,16447,199,text,UTF-8 line scan,0,0
 governance/tool-qualification.md,c8d559037cbe31efc03d7154eccd9bbc75b003f6,12989,168,text,UTF-8 line scan,0,0
-governance/verification.md,251902575530233a27b789fced483080fdd14f20,433579,1724,text,UTF-8 line scan,0,0
+governance/verification.md,10e861192f6e6c710d61b9c33ccf0ddc26fa83ae,434434,1725,text,UTF-8 line scan,0,0
 grammar/DECISION.md,36ffbe6ceaffc3894f2b436272a719b52d866086,35880,365,text,UTF-8 line scan,0,0
 grammar/capability-matrix.md,46a1e8c94029662460ecd4654610ec0670fe1c0c,58687,364,text,UTF-8 line scan,0,0
 grammar/contract-manifest.schema.json,51e7f82d3d4ff95ede3f2011d38c1a6d8e2d1e6a,25328,601,text,UTF-8 line scan; JSON parse,0,0
@@ -324,11 +324,11 @@ grammar/identity-token-model.md,536f52ac58005407b4a01c8c86b593ff3cd00847,21942,2
 grammar/lifecycle.md,27288005ceb0f0f48f2338f76984768f6c37a697,15803,185,text,UTF-8 line scan,0,0
 grammar/representation-limits.md,9e50570e50d3011602e46d1826beac782ddd6859,16369,101,text,UTF-8 line scan,0,0
 oaif/__init__.py,7a886cc1db9724bdaacdd224683c7672f85bf4a7,4107,54,text,UTF-8 line scan; Python AST,0,0
-oaif/__main__.py,d78ae58225f9f53ae37a66c35d8e9c32c0e2cb78,24530,410,text,UTF-8 line scan; Python AST,0,0
+oaif/__main__.py,e3134654ebe46342370452248075b3ccf10d58ca,23714,394,text,UTF-8 line scan; Python AST,0,0
 oaif/architecture.py,af70201e23f5d77e8e7074bb67842bc3c3d1fb25,40583,770,text,UTF-8 line scan; Python AST,0,0
 oaif/artifacts.py,0680ed475c1c621af8c74c94081cc208afdb6b12,5047,96,text,UTF-8 line scan; Python AST,0,0
 oaif/baseline.py,93ec9721e89690d381347171c021eea86c1d5682,32060,529,text,UTF-8 line scan; Python AST,0,0
-oaif/catalog.py,2073c965fdc21acb4474d2ec18e0deaf1ba18210,8803,133,text,UTF-8 line scan; Python AST,0,0
+oaif/catalog.py,9db0e5cf0ffef387d6b96d3b07f4fd4576d5b1ef,9916,150,text,UTF-8 line scan; Python AST,0,0
 oaif/composition.py,722ccb4f8f128d150f72b0e77a4ae630db27c9d9,61141,1001,text,UTF-8 line scan; Python AST,0,0
 oaif/composition_dimensions.py,57acea8bf23d5f04a94097761a71f3c0de0ce3dc,25184,414,text,UTF-8 line scan; Python AST,0,0
 oaif/composition_flows.py,ddff918b4718720c59cd8527f00b5b8d26951d02,30946,522,text,UTF-8 line scan; Python AST,0,0
@@ -394,16 +394,16 @@ schemas/qualification.schema.json,63e03ce4b440c597226d935864bc59d58b75d262,26103
 schemas/review-payload.schema.json,4fcca1e7cdad3f5901143c04c1c034a14d8727ee,1731,50,text,UTF-8 line scan; JSON parse,0,0
 schemas/value.schema.json,88b0335cc428536f7e2cd5de13fd90cf19860efd,2871,83,text,UTF-8 line scan; JSON parse,0,0
 schemas/wire-plan.schema.json,1bfd4043176038e0cbf277d3acdf2f18a5c93454,7004,202,text,UTF-8 line scan; JSON parse,0,0
-specification/architecture.md,43db14fd66b2031f005d22808fd25efe2b135e74,33595,284,text,UTF-8 line scan,0,0
+specification/architecture.md,2f5068b213eb852d5c6db1cb334da265513351b9,33595,284,text,UTF-8 line scan,0,0
 specification/assurance.md,e68b5f1bf1704c5a8fe9c322002a635b1feb106a,12313,105,text,UTF-8 line scan,0,0
 specification/core.md,b47139609f9406aaadc3a669eda40c75c988e429,56839,221,text,UTF-8 line scan,0,0
-specification/engineering-guide.md,f46a87d824bcf18de15ee0a4793a7c1193cffd0a,23942,191,text,UTF-8 line scan,0,0
+specification/engineering-guide.md,a1dbdfc4d73605eb2e516b70d9c5cbfbff4e828a,23990,191,text,UTF-8 line scan,0,0
 specification/extensions.md,184318e812ae9e76199c3d92b547472d86678db5,26968,342,text,UTF-8 line scan,0,0
 specification/future-interoperability.md,da31fb18fa5ae463a2df5151ed1638b18d6081c8,10974,58,text,UTF-8 line scan,0,0
 specification/interoperability.md,bbb112b52608c31c7bc96a7e4812290c95007022,32535,353,text,UTF-8 line scan,0,0
 specification/profiles.md,ed73fe8fe0f6f78f52aa7a4c8ff13d3b44949be7,12827,62,text,UTF-8 line scan,0,0
 specification/references.md,f1e112ebe31f5994f95e3bb825dc000f3d871f2d,11123,80,text,UTF-8 line scan,0,0
-specification/requirements.md,05bf2d387cb3721bad705b81ad670aa288018a2e,117555,116,text,UTF-8 line scan,0,0
+specification/requirements.md,4dd694a0a42427f5ca55e88a07c5a4fb4959d90c,117563,116,text,UTF-8 line scan,0,0
 specification/review-values.md,3db829078e1aa0d05a2c298603b33901493abe53,8471,40,text,UTF-8 line scan,0,0
 specification/semantics.md,4099e42d0af3710299bda61635071abf2640b643,14099,214,text,UTF-8 line scan,0,0
 tck/README.md,84a4badd92be1d8f239f27c78d757162930a4738,3967,57,text,UTF-8 line scan,0,0
@@ -489,7 +489,7 @@ tests/peers/observation.mjs,b2506e53e36facbd99b98d44f63fd3b60dbabe83,9442,200,te
 tests/peers/onnx_observation.c,94cf1c2a264fdf39dbd1eca99be5d6bfd16f572f,6276,137,text,UTF-8 line scan,0,0
 tests/probe_bounds.py,e665412825d86636f5434120cacb1d43abb7a358,6902,148,text,UTF-8 line scan; Python AST,0,0
 tests/test_architecture.py,94c48fb1c14a5e48213e8325e7a2f60671ebec2d,28119,469,text,UTF-8 line scan; Python AST,0,0
-tests/test_architecture_inventory.py,c28ef5b4214cb012269ce21b5cce3e4f4c5b974f,33660,598,text,UTF-8 line scan; Python AST,0,0
+tests/test_architecture_inventory.py,5e3615f1fdb16c184298935bd09197146b840cce,33660,598,text,UTF-8 line scan; Python AST,0,0
 tests/test_artifact_classes.py,8ad36e188448cf2dbfe4dff81f80e7a5dd5f02ac,57017,942,text,UTF-8 line scan; Python AST,0,0
 tests/test_assurance_evidence.py,abf89f7e3fc04aa989b7d3a2695d39a38b960229,32432,578,text,UTF-8 line scan; Python AST,0,0
 tests/test_assurance_retention.py,9aa0094bc03726a903dbca20ead256d09d073f00,12626,227,text,UTF-8 line scan; Python AST,0,0
@@ -500,7 +500,7 @@ tests/test_binding_catalog.py,a2ca4ed273df7c9951486a97ccbe2dd930cfe8f5,37523,612
 tests/test_canonicalisation_differential.py,82a18738cda9cc4c4da2b552a5ad1199beb0131d,47554,881,text,UTF-8 line scan; Python AST,0,0
 tests/test_capability_matrix.py,7b0ff3359c9cb36276fac01a59bf8b94130c355d,10856,241,text,UTF-8 line scan; Python AST,0,0
 tests/test_catalog_dispositions.py,c76deb21cc0d5988e61a1ecfc5f62325c2390ba0,11556,200,text,UTF-8 line scan; Python AST,0,0
-tests/test_cli_surface.py,c4c5fe26945c6a2c5a1e1f30c7bd0e2059eae336,180867,2851,text,UTF-8 line scan; Python AST,0,0
+tests/test_cli_surface.py,3e6a0e2bc4d8c937343636462f6c2a4d6a7a6345,180792,2850,text,UTF-8 line scan; Python AST,0,0
 tests/test_completion_register.py,9450604e2fcd6b11e60dc65e7e9b088775af764d,60794,949,text,UTF-8 line scan; Python AST,0,0
 tests/test_composition_dimensions.py,6027f57d14295922e3b046c05c266b169097df21,34603,539,text,UTF-8 line scan; Python AST,0,0
 tests/test_composition_flows.py,e6d254ca76d80a985ee2477bf7228e4ef6853bc0,35911,601,text,UTF-8 line scan; Python AST,0,0
@@ -526,7 +526,7 @@ tests/test_future_interoperability.py,2e29f28f62acb35ed4806971c5507ffbba846be4,6
 tests/test_identifier_stability.py,13a6c3ff61dd7d634da6071da5879ee7b8358174,10032,190,text,UTF-8 line scan; Python AST,0,0
 tests/test_interop_matching_semantics.py,5ff8e372a57d4aaeefc38ab7b1310df5c792c48e,37547,604,text,UTF-8 line scan; Python AST,0,0
 tests/test_interop_records.py,b134ec82987c7c4bbece4b4d945dd3bcd6265226,35172,546,text,UTF-8 line scan; Python AST,0,0
-tests/test_layer_contract.py,8aacc3a273ed2995a6b1d0a9c5a7b183e328b979,22958,398,text,UTF-8 line scan; Python AST,0,0
+tests/test_layer_contract.py,4275df10257c9f7162d691b67767a442842be19b,22983,398,text,UTF-8 line scan; Python AST,0,0
 tests/test_layout.py,414704e86e18765cfe105d0aebf25e8ca3b3388f,11575,198,text,UTF-8 line scan; Python AST,0,0
 tests/test_model_bindings.py,610003d1e1ba257b3aedba3ebcb90729c078e656,3838,66,text,UTF-8 line scan; Python AST,0,0
 tests/test_model_projection.py,172eb8bd6ad571a30d07fae8b08003fb9f9a3216,18971,314,text,UTF-8 line scan; Python AST,0,0
@@ -553,7 +553,7 @@ tests/test_profile_vocabulary.py,5aeb2413616dfb04a58fd4a61935e5cdfffb5427,3701,7
 tests/test_qualification.py,7e5e08d16ca648a6f8079c695fbbc4da2f305636,22833,402,text,UTF-8 line scan; Python AST,0,0
 tests/test_record_key_claims.py,fea4873ff4a3b49afb979b8ba3beeeacc29ed3f3,18130,334,text,UTF-8 line scan; Python AST,0,0
 tests/test_record_locators.py,0e390558fc4ccd574f845db4d9736bcc4a0f9f17,14522,252,text,UTF-8 line scan; Python AST,0,0
-tests/test_release_gates.py,f78405d20fffd0baba76c8344e2f7994a3af7ce0,33628,540,text,UTF-8 line scan; Python AST,0,0
+tests/test_release_gates.py,b8503792cf3ca60f4a4f53fbd075b8b199d9eb94,33544,538,text,UTF-8 line scan; Python AST,0,0
 tests/test_research_coverage_register.py,3f113ae62ca43591f623a9f5ad470741fd961da6,21681,372,text,UTF-8 line scan; Python AST,0,0
 tests/test_review_census.py,c4a8ae945f79d94d113510f75a76e23ebfba4931,23217,405,text,UTF-8 line scan; Python AST,0,0
 tests/test_schema_resolution.py,d665fe9961af4f664e3754d9bd5bc00fa3c76977,38431,673,text,UTF-8 line scan; Python AST,0,0
@@ -574,7 +574,7 @@ tools/native.py,e1c71fe82c0dd5298f4f7e9f0de966d41f8ab3a9,73436,1078,text,UTF-8 l
 tools/native_abi.py,bdf118affced918a7c7a7f76c92b069bb64d1c8e,8007,123,text,UTF-8 line scan; Python AST,0,0
 tools/native_accelerator.py,6cb2caa13f93d9cb948aa183ef7a3d1666f4eb62,7845,133,text,UTF-8 line scan; Python AST,0,0
 tools/native_bus.py,57026f6653caf78924445edb1d402d240bb0862a,10916,236,text,UTF-8 line scan; Python AST,0,0
-tools/native_ceremony.py,bd4b2d77d715fc8cfbbcbee4331ffb1586ee7f32,18738,313,text,UTF-8 line scan; Python AST,0,0
+tools/native_ceremony.py,fbeeb25918fd833a424a801bf9332bb3de8382c7,17991,303,text,UTF-8 line scan; Python AST,0,0
 tools/native_column.py,bf35debaa103faba546766a4484082a3885fbdec,10087,181,text,UTF-8 line scan; Python AST,0,0
 tools/native_description.py,04c6bc5686f89b698f77276fbeda5c45528eeab3,29898,405,text,UTF-8 line scan; Python AST,0,0
 tools/native_device.py,8feaccefa4ee9d074a555b354deb4e1a3cbe7612,11457,151,text,UTF-8 line scan; Python AST,0,0
