@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "39bcc2db3bdab2fee90f57f7e08885509c1faf04",
+  "source_revision": "e9142246365dd9edb7e6cf9cefa4377ec0e1eeb4",
   "last_settled_verdict_run": 51735029645,
   "last_settled_verdict_tests": 1133,
   "last_settled_verdict_revision": "4fb9b6b05e95464c8542912b6ef2899359b55d00",
@@ -924,8 +924,8 @@
     },
     {
       "path": "docs/known-limitations.md",
-      "sha256": "c312079d17216e0caf77d8f3a7c6a1efd950b4597a5ebfd49b9e35bc78073bac",
-      "size": 10113
+      "sha256": "0a8d18e4d31ddbd6df9ae691fc0258e1496c6af241e55fd419c49d1e25969b02",
+      "size": 10104
     },
     {
       "path": "docs/mapping-guide.md",
@@ -1424,7 +1424,7 @@
     },
     {
       "path": "governance/normative-status.json",
-      "sha256": "7c32aea7e53a3c9f4bd7a4850dafd016fd89bc5f71614c11c48c5641b2858504",
+      "sha256": "af68025e3a6541c6ad208da2bea92ecc769e077a951f96505eec03573e117900",
       "size": 184223
     },
     {
@@ -1588,8 +1588,8 @@
       "size": 134265
     },
     {
-      "path": "governance/relocation/review-census-9539ec0.csv",
-      "sha256": "3312e8722c41cac67761672f708bc577bd4ce90430086d1a8428bf50bc16eda6",
+      "path": "governance/relocation/review-census-fdad988.csv",
+      "sha256": "1cef06e605abf4320b233684f029b36cc750fa5717ba25a81706a3c85552a6aa",
       "size": 79183
     },
     {
