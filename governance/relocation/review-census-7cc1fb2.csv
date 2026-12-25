@@ -311,7 +311,7 @@ governance/relocation/release-artifacts.md,d1388e3814ac26f51448b93bd1476d8b2b811
 governance/relocation/release-readiness-scaffold.md,98d63f13fe46be94723cf1b645b52a91fc96526f,10441,114,text,UTF-8 line scan,0,0
 governance/relocation/relocation-plan.md,3bd2d09592590f648dbfeb4a0f92ea7411f4c748,26286,326,text,UTF-8 line scan,0,0
 governance/relocation/relocation-register.csv,eb800c120e81c6d4410f0548cf5e157a44770300,134265,202,text,UTF-8 line scan,0,0
-governance/relocation/retired-artifacts.json,541da649a140c7df75d9f1a46e636963b6a3b84c,19168,460,text,UTF-8 line scan; JSON parse,0,0
+governance/relocation/retired-artifacts.json,a6fc2ea868f9fabada42add52c206a6c53fac015,19166,460,text,UTF-8 line scan; JSON parse,0,0
 governance/relocation/wp-accounting-4.0.0.md,d024962d2949616016fef7f3e9bc5c05d963eddb,37395,208,text,UTF-8 line scan,0,0
 governance/terminology.md,088cbbd2e02ec8090f2b23cc5a248a7f6bc75bd6,16447,199,text,UTF-8 line scan,0,0
 governance/tool-qualification.md,c8d559037cbe31efc03d7154eccd9bbc75b003f6,12989,168,text,UTF-8 line scan,0,0
@@ -555,7 +555,7 @@ tests/test_record_key_claims.py,fea4873ff4a3b49afb979b8ba3beeeacc29ed3f3,18130,3
 tests/test_record_locators.py,0e390558fc4ccd574f845db4d9736bcc4a0f9f17,14522,252,text,UTF-8 line scan; Python AST,0,0
 tests/test_release_gates.py,f78405d20fffd0baba76c8344e2f7994a3af7ce0,33628,540,text,UTF-8 line scan; Python AST,0,0
 tests/test_research_coverage_register.py,3f113ae62ca43591f623a9f5ad470741fd961da6,21681,372,text,UTF-8 line scan; Python AST,0,0
-tests/test_review_census.py,db467c9fa420008560ae47cad79a692a6e3ca800,23077,403,text,UTF-8 line scan; Python AST,0,0
+tests/test_review_census.py,c4a8ae945f79d94d113510f75a76e23ebfba4931,23217,405,text,UTF-8 line scan; Python AST,0,0
 tests/test_schema_resolution.py,d665fe9961af4f664e3754d9bd5bc00fa3c76977,38431,673,text,UTF-8 line scan; Python AST,0,0
 tests/test_sdk.py,3c038ca7b09c18af533fbfa723400689343ee96e,33732,589,text,UTF-8 line scan; Python AST,0,0
 tests/test_semantics.py,ba4465cf8064c3b7eb49df2b59cc93349629c2a6,29145,517,text,UTF-8 line scan; Python AST,0,0
