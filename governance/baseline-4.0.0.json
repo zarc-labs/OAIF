@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "333992d891564100b8bc4af4492b2d3300674daa",
+  "source_revision": "d60cc1fe55a33e954ece3b4a3c331ad77a921667",
   "last_settled_verdict_run": 51735029645,
   "last_settled_verdict_tests": 1133,
   "last_settled_verdict_revision": "4fb9b6b05e95464c8542912b6ef2899359b55d00",
@@ -1429,7 +1429,7 @@
     },
     {
       "path": "governance/normative-status.json",
-      "sha256": "5e57b9abb4ec80e1053cf2b9a64e3929d5f3c28c2ca004bc2dd19be9f2a1b52d",
+      "sha256": "401059b072843d7a0b0bc0b8b80c952937019659cdbe70424efaf686f32c143a",
       "size": 184467
     },
     {
@@ -1444,8 +1444,8 @@
     },
     {
       "path": "governance/owner-decisions-2026-12-24.md",
-      "sha256": "f5c344b8e85fa13df53e7c437dd835a8376974f44003dbfd5524319c984f9ed1",
-      "size": 20401
+      "sha256": "dcd8e72b8cdd6615ed32c4e6b4f97e3448f7a5ff93c4df44ecae9e0077998582",
+      "size": 20166
     },
     {
       "path": "governance/ownership/acquisition-register.md",
@@ -1593,8 +1593,8 @@
       "size": 134265
     },
     {
-      "path": "governance/relocation/review-census-0abb1a5.csv",
-      "sha256": "f9376784cd02f6e2fc344485811ea55dadbcb0c120075decac00018528eb31d8",
+      "path": "governance/relocation/review-census-9044864.csv",
+      "sha256": "7854cf2657f029e0db6fd9e3f6e393138d4ed0d92db24a277942749193fac8df",
       "size": 79294
     },
     {
@@ -1674,8 +1674,8 @@
     },
     {
       "path": "oaif/baseline.py",
-      "sha256": "0997958fe5998ef80b2e9e5e3845940623bc45dd0503852aa3f9878de86c1fbd",
-      "size": 28122
+      "sha256": "5ccac2bfea6bc63308212e4f8da81d02fdee5b30523b62a0e84fe314c972779c",
+      "size": 32060
     },
     {
       "path": "oaif/catalog.py",
@@ -2814,8 +2814,8 @@
     },
     {
       "path": "tests/test_baseline.py",
-      "sha256": "1f0e839b57c00882750fc665dfd556af57df3a36d2fc5d54a373693a3932ad5d",
-      "size": 32937
+      "sha256": "295f879a038c95464a2b4a72162bc47efc8d37df056818da3fefe3e11885924b",
+      "size": 36635
     },
     {
       "path": "tests/test_behavior.py",
