@@ -328,7 +328,7 @@ oaif/__init__.py,7a886cc1db9724bdaacdd224683c7672f85bf4a7,4107,54,text,UTF-8 lin
 oaif/__main__.py,d78ae58225f9f53ae37a66c35d8e9c32c0e2cb78,24530,410,text,UTF-8 line scan; Python AST,0,0
 oaif/architecture.py,af70201e23f5d77e8e7074bb67842bc3c3d1fb25,40583,770,text,UTF-8 line scan; Python AST,0,0
 oaif/artifacts.py,0680ed475c1c621af8c74c94081cc208afdb6b12,5047,96,text,UTF-8 line scan; Python AST,0,0
-oaif/baseline.py,a41149c239bcbfdb8724af467da19ed239ece08e,28122,466,text,UTF-8 line scan; Python AST,0,0
+oaif/baseline.py,93ec9721e89690d381347171c021eea86c1d5682,32060,529,text,UTF-8 line scan; Python AST,0,0
 oaif/catalog.py,2073c965fdc21acb4474d2ec18e0deaf1ba18210,8803,133,text,UTF-8 line scan; Python AST,0,0
 oaif/composition.py,722ccb4f8f128d150f72b0e77a4ae630db27c9d9,61141,1001,text,UTF-8 line scan; Python AST,0,0
 oaif/composition_dimensions.py,57acea8bf23d5f04a94097761a71f3c0de0ce3dc,25184,414,text,UTF-8 line scan; Python AST,0,0
@@ -556,7 +556,7 @@ tests/test_artifact_classes.py,8ad36e188448cf2dbfe4dff81f80e7a5dd5f02ac,57017,94
 tests/test_assurance_evidence.py,abf89f7e3fc04aa989b7d3a2695d39a38b960229,32432,578,text,UTF-8 line scan; Python AST,0,0
 tests/test_assurance_retention.py,9aa0094bc03726a903dbca20ead256d09d073f00,12626,227,text,UTF-8 line scan; Python AST,0,0
 tests/test_authoring.py,1f3fd4cd6a05ec30e5ba33021639c9e7e61a5e5f,3708,85,text,UTF-8 line scan; Python AST,0,0
-tests/test_baseline.py,a2c34a9684b307c28b10d0d8eebfbee7cb5a8dd4,32937,538,text,UTF-8 line scan; Python AST,0,0
+tests/test_baseline.py,eb70f32992cdc7483ab9eaf8b166e17ad3bc6e0f,36635,600,text,UTF-8 line scan; Python AST,0,0
 tests/test_behavior.py,b9b0abf27dbf401a0493ca71b3624e1517fa9f74,8927,175,text,UTF-8 line scan; Python AST,0,0
 tests/test_binding_catalog.py,a2ca4ed273df7c9951486a97ccbe2dd930cfe8f5,37523,612,text,UTF-8 line scan; Python AST,0,0
 tests/test_canonicalisation_differential.py,82a18738cda9cc4c4da2b552a5ad1199beb0131d,47554,881,text,UTF-8 line scan; Python AST,0,0
