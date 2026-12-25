@@ -18,7 +18,7 @@ from pathlib import Path
 from collection_lane import CONTRACT_DIR
 from probe_bounds import run_bounded
 
-from oaif import register
+from oaif import GRAMMAR_IDENTITY as DIALECT_VERSION, register
 from oaif.baseline import tracked_paths
 from oaif.contract import InvalidContract, canonical, data_path, digest
 from oaif.sdk import (BY_SLUG, CITATION_FIELDS, COLLECTION_NAMESPACE, LANGUAGES, RECORD_NAME,
@@ -560,9 +560,10 @@ class SdkCarrierClaim(unittest.TestCase):
         self.assertIn(f"`{ROUND_TRIP_CARRIER}`", text,
                       f"docs/mapping-guide.md does not publish the carrier the constant spells "
                       f"({ROUND_TRIP_CARRIER!r}), so a reader cites a grammar no manifest pins")
-        self.assertNotIn("canonical oaif/4.0.0 review value bytes", text,
-                         "the guide restates the carrier as a 4.0.0 claim; the 13 manifests and the "
-                         "constant both say 3.0.0, so a green SDK compile run is not 4.0.0 evidence")
+        self.assertNotIn(f"canonical oaif/{DIALECT_VERSION} review value bytes", text,
+                         f"the guide restates the carrier as a {DIALECT_VERSION} claim; the 13 "
+                         f"manifests and the constant both say {ROUND_TRIP_CARRIER}, so a green "
+                         f"SDK compile run is not {DIALECT_VERSION} evidence")
 
 
 if __name__ == "__main__":

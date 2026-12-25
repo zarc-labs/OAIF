@@ -34,6 +34,10 @@ if str(ROOT / "tests") not in sys.path:
 
 from probe_bounds import GIT_BOUND_SECONDS, run_bounded
 from collection_lane import COMPAT_FORMAT, DIALECT_DIR, DIALECT_FORMAT
+# The two grammar categories are read from the packaged authorities rather than spelled in the
+# assertion messages below: tests/test_version_authority.py refuses a second place a release has
+# to remember, and the messages are value positions in that census.
+from oaif import GRAMMAR_IDENTITY as DIALECT_VERSION, INTERFACE_GRAMMAR_IDENTITY as COMPAT_VERSION
 
 RECORD_PATH = ROOT / "governance" / "relocation" / "dialect4-contract-crosswalk.json"
 PROSE_PATH = ROOT / "governance" / "relocation" / "dialect4-contract-crosswalk.md"
@@ -439,13 +443,13 @@ class AliasTableIsPublished(CrosswalkBase):
         self.assertEqual(sorted(new["required"]),
                          ["format", "identity", "interactions", "purpose", "revision", "types"])
         self.assertTrue(set(old["required"]) <= set(table),
-                        "a required 3.0.0 root field has no alias, so the table is not a migration path")
+                        f"a required {COMPAT_VERSION} root field has no alias, so the table is not a migration path")
         self.assertTrue(set(new["required"]) <= set(table.values()),
-                        "a required 4.0.0 root field is named by no alias")
+                        f"a required {DIALECT_VERSION} root field is named by no alias")
         self.assertTrue(set(table) <= set(old["properties"]),
-                        "the table maps a 3.0.0 name the grammar does not declare")
+                        f"the table maps a {COMPAT_VERSION} name the grammar does not declare")
         self.assertTrue(set(table.values()) <= set(new["properties"]),
-                        "the table maps onto a 4.0.0 name the grammar does not declare")
+                        f"the table maps onto a {DIALECT_VERSION} name the grammar does not declare")
         self.assertEqual([k for k, v in table.items() if v == k], ["format", "types"],
                          "the shared-name rows moved, and the docs say only `format` is shared")
 
@@ -455,7 +459,7 @@ class AliasTableIsPublished(CrosswalkBase):
         named |= {key for alt in alternatives_of(self.NEW_SCHEMA, "types")
                   for key in alt.get("properties", {})}
         self.assertEqual(sorted(self.NO_CARRIER), sorted(n for n in self.NO_CARRIER if n not in named),
-                         f"docs/versioning.md says the 4.0.0 dialect carries none of "
+                         f"docs/versioning.md says the {DIALECT_VERSION} dialect carries none of "
                          f"{self.NO_CARRIER}; the dialect now declares "
                          f"{sorted(set(self.NO_CARRIER) & named)}")
         self.assertIn("interaction", {key for alt in alternatives_of(self.NEW_SCHEMA, "interactions")

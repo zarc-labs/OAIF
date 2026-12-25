@@ -82,7 +82,7 @@ admits, approves or reviews anything: `governance/release-gates.json:13` held `n
 `NOT_APPROVED` when this request was written -- it reads `APPROVED` now, moved by the owner's separate decision of 2026-12-24 recorded at `governance/adr/normative-admission-2026-12-24.md`, not by anything this file did -- and a row recorded as `externally-owned` states where a capability lives, not that anyone
 accepted it. One path note, since the table in Q1 above is quoted unchanged: `collection-4.0.0/dialect4/` is not
 a path in this tree at this revision — owner decision G-2 of 2026-12-23 relocated the dialect to
-`collection/dialect4/`, which is the path every 2026-12-24 citation here and in `grammar/capability-matrix.md`
+collection/dialect4/, which is the path every 2026-12-24 citation here and in `grammar/capability-matrix.md`
 §8 uses.
 
 ### Q2 — What shape is the union?

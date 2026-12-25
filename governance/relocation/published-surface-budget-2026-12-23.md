@@ -199,3 +199,57 @@ predicted: after every directory citation that a published claim does not need w
 directory-citation population is 51 files over 37,380 B, all of it pinned by a gate or a view link, which is
 less than the debt the old warning line had run up. Prose had stopped being the lever, and this file said so a
 day before it was acted on.
+
+
+## Dated 2026-12-25 -- the directory route closed again, and the escape ratchet brought under its bound
+
+The records4 fold left this file's subject red in one place and short of headroom in another, and both were
+measured before anything was written. At 3523638, the revision this lane sits on, the built surface measured
+**351 files over 8,058,270 B** -- inside the 409-file and 8,388,608 B early-warning lines owner decision F-11
+re-based -- while the unmarked-test-span census this file's class-3 ledger counts measured **102 occurrences
+against the bound of 99** in the same test class. So the byte limb was already repaired by the earlier
+defusing fold, and what remained red was the ratchet. Both were then acted on, and the two acts are recorded
+separately because they cost different things.
+
+**The directory route, again.** Two path-shaped inline spans in grammar/capability-matrix.md and one in
+governance/relocation/owner-decision-request-F-4-implementation.md named *directories* rather than files: the
+dialect root and its contracts directory. A directory citation is served file by file at every depth, so those
+spans were putting the whole contracts tree on the published surface as a side effect of a sentence explaining
+that the tree is *not* what carries a capability. Flattening them to prose moved the built surface from 351
+files / 8,058,270 B to **312 files / 7,318,222 B** -- 39 files and 740,048 B -- with **zero** rows under
+document_citations.not_published, so no citation became a dead reference, and with the withheld census
+unchanged at 8. This is class 3 of the ledger above arriving through the smallest possible edit, and the
+narrative in the matrix's D3-28 row now says plainly that the tree is named, not served, which is what the
+sentence was always asserting.
+
+**The ratchet, by the two remedies F-10 and F-11 name.** 102 became **97**, and each of the five movements is
+attributed:
+
+* two spans converted to the identity marker -- governance/verification.md line 611 (the temp-hygiene ledger
+  row's citation of the status module) and line 179 (the RC-086/RC-087 paragraph's citation of the extension
+  generator module). Neither moved the pinned evidence census: both paths were already among the fourteen
+  identity citations that record carries, both documents were already among the ten that cite them, and both
+  modules stay published by another span, so served_by remains surface for both and the withheld count held at
+  8. The identity census went 19 rows to 21, which is the record gaining attestations rather than the surface
+  losing bytes;
+* three spans flattened to prose -- the module enumeration in the suite-figure clause of
+  governance/verification.md at lines 116 and 117, which lists the modules that gained test methods rather
+  than citing one as evidence. Each of those three modules is still published, by its own citation elsewhere in
+  the same record, so the flattening cost no bytes at all: the surface moved 6 B, which is the six backtick
+  characters removed. That is why they are the ones de-spanned and not the other three the same wave added.
+
+**What this lane refused to do, and what is therefore still owed.** Two of the wave's added citations are the
+only published citation of their module -- tests/test_record_locators.py and tests/test_conformance_vectors.py,
+each named once in governance/verification.md. Either remedy for those two changes evidence rather than
+presentation: marking them takes 1 module each off the published surface and moves the withheld census from 8
+to 10, which the conversion guard says out loud is a change of evidence policy, and de-spanning them takes the
+same bytes off without even recording a digest. Beyond those two, 55 further occurrences sit in the ten pinned
+records naming modules that are *not* in the pinned fourteen but are cited two or more times, and every one of
+them could carry the marker today for zero bytes lost -- it would only need the pinned identity-citation list to
+grow. Growing a census the owner pinned is not this lane's act, so the surface stands at 97, the bound holds at
+99 unmodified, and the question filed here for the owner is whether the fourteen should become a derived
+population, which would turn the ratchet from a hand-kept list into a measurement.
+
+No cap, ratio, bound or assertion moved in this section. The caps stay 1 MiB per file and 512 files, the
+early-warning multiplier stays 4/5 as owner decision F-11 set it, the closure rule stays file-by-file at every
+depth, and the only numbers that changed are the ones the builder derives from the tree.

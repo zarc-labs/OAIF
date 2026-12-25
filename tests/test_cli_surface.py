@@ -2596,7 +2596,7 @@ class ReadmeAuthority(unittest.TestCase):
         self.assertEqual(len(set(stated.values())), 1,
                          "the project READMEs state different maturity states for one revision: "
                          + " vs ".join(f"{k} -> {v}" for k, v in stated.items()))
-        self.assertIn("4.0.0", stated["README.md"],
+        self.assertIn(CANDIDATE_VERSION, stated["README.md"],
                       "the single status line does not name the revision it describes")
 
     def test_profile_readme_is_a_pointer_to_the_authority(self):
@@ -2612,7 +2612,7 @@ class ReadmeAuthority(unittest.TestCase):
     def test_the_status_line_rule_reads_the_line_it_names(self):
         """Anti-vacuity: planting the historical divergence breaks the equality the leg asserts."""
         authority = self.status_line((ROOT / "README.md").read_text(encoding="utf-8"))
-        drifted = "**OAIF 4.0.0 · Development candidate · Not a normative or qualified release**"
+        drifted = f"**OAIF {CANDIDATE_VERSION} · Development candidate · Not a normative or qualified release**"
         self.assertNotEqual(authority, drifted, "the control states the authority's own line back")
         self.assertEqual(len({authority, self.status_line(f"x\n{drifted}\n")}), 2,
                          "status_line reads no line the first leg compares, so the leg cannot "
