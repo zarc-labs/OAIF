@@ -2,9 +2,9 @@
 
 A native slice carries one observation through a pinned library and returns it as an oaif.value
 document. The steps of that ceremony -- plan, value, exchange, result -- are shared by all 50
-profiles, so they are stated here once and every technology module imports them. Nothing in this
-module touches a vendor library, and no exchange body lives here either: the profile -> exchange
-rows are registered by ``tools/native.py`` beside the slice entry points they name, so a renamed
+profiles, so they are stated here once and every technology module imports them. This host-side
+implementation also carries SDK and network helpers; technology-specific exchange dispatch is in
+``tools/native.py`` beside the slice entry points it names, so a renamed
 exchange is an import-time NameError rather than a row that silently dispatches to nothing.
 
 A pass here is a reference-implementation observation made on the host. It is not an independent,

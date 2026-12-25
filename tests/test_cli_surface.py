@@ -1262,8 +1262,9 @@ class CliSurface(unittest.TestCase):
             self.assertIn(artifact, assemble["run"], f"{artifact} left the evidence set")
         self.assertIn("sys.exit(1)", assemble["run"],
                       "the assembler no longer refuses an incomplete evidence set")
-        campaign = [step for step in steps if "unittest discover -s tests" in step.get("run", "")]
+        campaign = [step for step in steps if step.get("name") == "Run the consolidated campaign and retain its record"]
         self.assertEqual(len(campaign), 1, "the consolidated campaign left the required job")
+        self.assertIn("unittest discover -s tests -v", campaign[0]["run"])
         self.assertIn("tee", campaign[0]["run"],
                       "redirecting the campaign instead of teeing it loses the console record")
         # Nothing credential-shaped may ride into the artifact, by the site's own standard. The set
@@ -1302,7 +1303,7 @@ class CliSurface(unittest.TestCase):
                        if "pip install -r requirements-verification.txt" in step.get("run", ""))
         guard = index["Require the installed set to match the pins"]
         campaign = next(position for position, step in enumerate(steps)
-                        if "unittest discover -s tests" in step.get("run", ""))
+                        if step.get("name") == "Run the consolidated campaign and retain its record")
         self.assertTrue(install < guard < campaign,
                         "the pin guard must run after the install it audits and before the campaign")
         text = steps[guard]["run"]
@@ -2814,8 +2815,12 @@ class ReadmeAuthority(unittest.TestCase):
         self.assertEqual(len(set(stated.values())), 1,
                          "the project READMEs state different maturity states for one revision: "
                          + " vs ".join(f"{k} -> {v}" for k, v in stated.items()))
-        self.assertIn(CANDIDATE_VERSION, stated["README.md"],
-                      "the single status line does not name the revision it describes")
+        for name, link in (("README.md", "[VERSION](VERSION)"),
+                           (".github/README.md", "[VERSION](../VERSION)")):
+            self.assertIn(link, (ROOT / name).read_text(encoding="utf-8"),
+                          "project maturity must refer to the central version authority")
+            self.assertNotIn(CANDIDATE_VERSION, stated[name],
+                             "status lines must not duplicate the release version")
 
     def test_profile_readme_is_a_pointer_to_the_authority(self):
         text = (ROOT / ".github" / "README.md").read_text(encoding="utf-8")

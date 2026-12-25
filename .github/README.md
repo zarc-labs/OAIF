@@ -1,6 +1,8 @@
 # OAIF — Open Automotive Interface Framework
 
-**OAIF 4.0.0 · Frozen clean-sheet design candidate · Review only**
+**Frozen clean-sheet design candidate · Review only**
+
+Candidate release version: [VERSION](../VERSION).
 
 This file is a pointer, not a second project README. GitHub's community-profile API resolves this
 repository's readme key to `.github/README.md`, so the maturity state is restated here in the words

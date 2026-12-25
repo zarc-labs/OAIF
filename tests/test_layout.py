@@ -43,9 +43,14 @@ class LayoutTests(unittest.TestCase):
         checkouts = [step for step in steps if str(step.get("uses", "")).startswith("actions/checkout@")]
         self.assertEqual(len(checkouts), 1)
         self.assertNotIn("repository", checkouts[0].get("with", {}))
-        self.assertEqual([step["run"] for step in steps if "run" in step], [
+        self.assertEqual([line for step in steps if "run" in step
+                          for line in step["run"].splitlines() if line.strip()], [
             "python -m pip install -r requirements.txt",
+            "python -m pip check",
+            "python -B tools/version_sync.py --check",
             "python -B collection/dialect4/check_contracts.py",
+            "python -B collection/dialect4/generate_collection.py --check",
+            "python -B collection/dialect4/generate_conformance.py --check",
             "python -B -m unittest discover -s tests -p test_dialect4.py -k test_collection_projection_and_schema",
         ])
         manifest = read("manifest.json")

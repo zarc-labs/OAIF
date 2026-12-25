@@ -2,8 +2,8 @@
 
 CycloneDDS resolves the annotation of an `IdlStruct` field by looking it up in the
 module that declares the class, so the struct has to live at module scope with its
-field types imported there. The pinned middleware is imported only when a DDS
-exercise runs, matching the other optional SDK slices.
+field types imported there. Importing this module requires the pinned middleware;
+the portable normative checker does not import it. DDS execution stays optional.
 
 The registered type name and the field names below are the OMG IDL identifiers that
 the pinned middleware derives from this class, so they are checked against the same
