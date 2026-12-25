@@ -404,6 +404,86 @@ class MappingTests(unittest.TestCase):
                          "the cross-repo leg reported a row count that does not match whether the two "
                          "upstream roots were reachable, so the suite cannot say what it verified")
 
+    def test_the_mapping_check_refuses_a_planted_drift(self):
+        """PRD-032 positive control: the generator's ``--check`` mode really refuses a changed mirror.
+
+        The register's row is that the drift mode exists and no leg invokes it. Wiring it into
+        `collection/run_checks.py` only matters if the mode can fail, and that cannot be shown by a grep.
+        This needs no upstream checkout: it synthesizes a schema pair that exercises every pattern the
+        vocabulary claims to measure, generates the two artifacts from it in a scratch directory, then
+        runs `--check` twice -- once clean, which must exit 0, and once with one planted byte inside a
+        recorded `zarc_blob`, which must come back non-zero naming the artifact. So the control runs
+        wherever the suite runs, and it fails loudly rather than skipping if the generator's invariants
+        change under it. The committed artifacts are never touched: the scratch copy of the script writes
+        beside itself, and `HERE` resolves to the temporary directory.
+
+        The separate claim that the COMMITTED mirror reproduces from the real upstream trees is measured
+        by `test_source_identity_is_pinned` when `OAIF_ZARC_ROOT` / `OAIF_STUDIO_ROOT` name checkouts, and
+        it is recorded as NOT RUN when they do not.
+        """
+        tool = ROOT / "collection" / "generate_engineering.py"
+        spec = spec_from_file_location("engineering_drift_probe", tool)
+        module = module_from_spec(spec)
+        spec.loader.exec_module(module)
+        generator = module
+        patterns = sorted(generator.PATTERN_TO_CLASS)
+        self.assertGreater(len(patterns), 1,
+                           "the vocabulary claims a single source pattern, so this control measures nothing")
+        with tempfile.TemporaryDirectory() as raw:
+            work = Path(raw) / "collection"
+            (work / "dialect4").mkdir(parents=True)
+            shutil.copyfile(tool, work / "generate_engineering.py")
+            zarc = Path(raw) / "zarc"
+            studio = Path(raw) / "studio"
+            (zarc / generator.SCHEMA_DIR).mkdir(parents=True, exist_ok=True)
+            (studio / generator.STUDIO_DIR).mkdir(parents=True, exist_ok=True)
+            (zarc / generator.SCHEMA_DIR / "registry.json").write_text("{}\n", encoding="utf-8")
+            for index, document in enumerate(("synthetic-alpha", "synthetic-beta")):
+                properties = {}
+                for number, pattern in enumerate(patterns):
+                    if number % 2 != index:
+                        continue
+                    properties[f"field_{number}"] = {
+                        "type": "string",
+                        "pattern": pattern,
+                        "minLength": 1,
+                        "maxLength": generator.LONG,
+                    }
+                self.assertTrue(properties, f"no source pattern landed in {document}")
+                payload = json.dumps({"$id": f"https://example.invalid/{document}/1.0.0",
+                                      "title": document, "type": "object",
+                                      "required": sorted(properties), "properties": properties},
+                                     indent=2, sort_keys=True) + "\n"
+                for directory in (zarc / generator.SCHEMA_DIR, studio / generator.STUDIO_DIR):
+                    (directory / f"{document}.schema.json").write_text(payload, encoding="utf-8")
+            argv = [sys.executable, "-B", str(work / "generate_engineering.py"),
+                    "--zarc-root", str(zarc), "--studio-root", str(studio)]
+            write = subprocess.run(argv, capture_output=True, text=True, cwd=str(ROOT), timeout=600)
+            self.assertEqual(write.returncode, 0,
+                             f"the generator refused to build the synthetic mirror, so the control below "
+                             f"is unreachable: {write.stdout[-400:]}{write.stderr[-400:]}")
+            clean = subprocess.run([*argv, "--check"], capture_output=True, text=True,
+                                   cwd=str(ROOT), timeout=600)
+            self.assertEqual(clean.returncode, 0,
+                             f"the check refused a freshly generated, unchanged artifact pair: "
+                             f"{clean.stdout[-400:]}{clean.stderr[-400:]}")
+            target = work / "dialect4" / "engineering-document-mapping.json"
+            payload = target.read_bytes()
+            anchor = b'"zarc_blob": "'
+            self.assertIn(anchor, payload, "the generated mapping carries no recorded zarc blob to perturb")
+            at = payload.rindex(anchor) + len(anchor) + 3
+            planted = payload[:at] + (b"0" if payload[at:at + 1] != b"0" else b"1") + payload[at + 1:]
+            self.assertNotEqual(planted, payload, "the planted byte was a no-op, so this control is vacuous")
+            target.write_bytes(planted)
+            drifted = subprocess.run([*argv, "--check"], capture_output=True, text=True,
+                                     cwd=str(ROOT), timeout=600)
+            self.assertNotEqual(drifted.returncode, 0,
+                                "the check accepted a mapping whose recorded source blob was changed "
+                                "under it, so the leg wired into the harness cannot fail")
+            self.assertIn("mapping drift: dialect4/engineering-document-mapping.json",
+                          drifted.stderr + drifted.stdout,
+                          f"the check refused for an unrelated reason: {drifted.stderr[-400:]}")
+
     def test_agreed_bounds_are_open_not_invented(self):
         self.assertEqual(self.mapping["disposition_vocabulary"]["OPEN"],
                          "an owner, standards or domain decision is required before a mapping can be fixed")

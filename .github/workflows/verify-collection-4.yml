@@ -29,3 +29,43 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - name: Verify the OAIF 4.0.0 collection
         run: python collection/run_checks.py --oaif-root oaif-3-source-validator
+      # PRD-032. The normative 4.0.0 dialect carries a field-level mirror of twelve engineering-document
+      # schemas owned by two OTHER repositories (`collection/dialect4/engineering-document-mapping.json`
+      # `source_authority`, `measured_at` 2026-12-22), and the generator that produces that mirror has had
+      # a byte-exact `--check` mode since it was written (`collection/generate_engineering.py:295`, raising
+      # `mapping drift: <target>`). Before this step, no CI leg in this repository invoked it: the harness
+      # table in `collection/run_checks.py` ran ten legs, none of them this one, and the only test that
+      # touched the generator asserted its source text. So the authority's normative surface could drift
+      # against both upstream grammars and nothing in the ecosystem would say so.
+      #
+      # Both checkouts are read-only (`persist-credentials: false`, workflow `permissions: contents: read`,
+      # no write step anywhere in this job), and the ref is `main` deliberately: pinning a revision would
+      # freeze the mirror against the very drift this step exists to notice. `--require-cross-repo` is what
+      # keeps the leg honest -- if either checkout fails to materialise, the harness refuses rather than
+      # reporting the absence as a pass (`--cross-repo-only` so a drift failure names this step).
+      #
+      # Recorded rather than assumed, from this revision: the same command against both upstream `main`
+      # trees (ZARC `5bb8aab0c`, ZARC-Studio `fd5344dfb`) exits 0 and prints
+      # `schemas=12 field_paths=297 patterns=26 unique=25 unbounded_text=51 unbounded_list=29
+      # unconstrained=127`, and all 24 recorded blob identities equal the `main` blob ids returned by the
+      # contents API, so this step is wired to a green condition at the moment it is added. A red run here
+      # means ZARC or Studio changed an engineering-document grammar under the authority; it does not mean
+      # the grammar is wrong, and it qualifies nothing.
+      - name: Check out zarc-labs/ZARC for the mapping re-measure (read-only)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: zarc-labs/ZARC
+          ref: main
+          path: upstream-zarc
+          persist-credentials: false
+      - name: Check out zarc-labs/ZARC-Studio for the mapping re-measure (read-only)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: zarc-labs/ZARC-Studio
+          ref: main
+          path: upstream-zarc-studio
+          persist-credentials: false
+      - name: Re-measure the mirrored engineering-document mapping against both upstream trees
+        run: >-
+          python collection/run_checks.py --cross-repo-only --require-cross-repo
+          --zarc-root upstream-zarc --studio-root upstream-zarc-studio
