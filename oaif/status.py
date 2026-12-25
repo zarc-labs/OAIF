@@ -44,7 +44,9 @@ declared identity scheme:
   rather than dropped, and a cited directory is served file by file at every depth
   over tracked paths only. One form is narrower by authorship than by location: a
   governance record may mark a test source as an identity reference, which pins its
-  digest at the built revision and serves no bytes for it -- see ``IDENTITY_MEANING``;
+  digest at the built revision and contributes no bytes of its own -- the marker never
+  withdraws a module some other citation publishes, so each row states its own `served_by`
+  and the `published_by` documents responsible -- see ``IDENTITY_MEANING``;
 * ``index.html`` is generated from that same derived state so the site has a landing
   page, and it is listed in the record like any other published artifact.
 * under ``views/`` one generated page per audience is rendered from that same state:
@@ -130,7 +132,10 @@ PATHISH_RX = re.compile(r"\A[A-Za-z0-9][A-Za-z0-9._/-]*\Z")
 # exists because a governance record repeatedly names the test source a claim was measured against
 # without needing that source served. Owner decision F-11 of 2026-12-24 chose this shape over raising
 # `MAX_SITE_FILES`/`MAX_SITE_BYTES` or relaxing the F-10 early-warning ceiling, so no bound, no
-# margin and no assertion moved: the record gains a row and the surface loses bytes.
+# margin and no assertion moved: the record gains a row and the surface loses the bytes only that one
+# span would have cost. It loses nothing when another citation still names the module, which is why the
+# row carries its own `served_by` and `published_by` rather than resting on the marker's intent: the
+# withheld set is a property of the whole surface, measured per build (PRD-038).
 #
 # The marker is a reserved word inside the code span, `@identity <path>`, and it is deliberately not
 # path-shaped: `PATHISH_RX` cannot match it, so an unmarked scan neither publishes it nor reads it as
@@ -145,12 +150,16 @@ TEST_SOURCE_DIR = "tests"
 IDENTITY_MEANING = (
     "A governance record marked `@identity <tests path>` states that its claim was measured against "
     "that test source; the row pins the source by SHA-256 of its committed bytes at the revision this "
-    "record names, and the surface serves no bytes for it. Confirm a row with "
+    "record names, and the marker itself puts none of those bytes on the surface. Each row states what "
+    "the whole surface does with it: `served_by` is `repository` when the mark is the only reference and "
+    "no byte of the module is served, and `surface` when some other citation still publishes it, with "
+    "those citing records listed in `published_by`. Confirm a row with "
     "`git show <commit>:<path> | sha256sum`. An identity reference attests nothing: it does not say "
     "the named test passed, ran, covers the claim or qualifies anything, and it records no reviewer, "
     "date or decision. Ordinary path spans, Markdown links and every directory citation still publish "
-    "as before, and a marked span naming anything other than a plain test source file in a governance "
-    "record refuses the build."
+    "as before -- the mark withholds what it marks and withdraws nothing another record cites -- and a "
+    "marked span naming anything other than a plain test source file in a governance record refuses the "
+    "build."
 )
 
 
@@ -505,8 +514,17 @@ def surface(candidate_version: str) -> tuple[list[dict[str, Any]], dict[str, byt
             # The surface and the identity row would pin one path to two digests. Both come from the
             # same committed bytes, so a mismatch is the tree moving mid-build, not a spelling.
             fail("status", f"{rel}: its identity digest is not the digest the surface serves")
+        # Attribution, not inference: the closure has settled, so the documents that put this module on
+        # the surface are already listed as published citations (a directory citation appears under its
+        # citing document, and the `via_directory` row states the directory). An identity row whose
+        # module is served is lawful, but only as a stated fact -- `served_by` without `published_by`
+        # left a defeated mark indistinguishable from an unreferenced module, which is how PRD-038's
+        # plain span at `governance/verification.md` published a source another record had marked.
         citations["identity"].append({"cited_from": doc_rel, "citation": rel, "sha256": digest,
-                                      "served_by": "surface" if entry else "repository"})
+                                      "served_by": "surface" if entry else "repository",
+                                      "published_by": sorted(
+                                          {item["cited_from"] for item in citations["published"]
+                                           if item["citation"] == rel})})
     return [entries[path] for path in sorted(entries)], blobs, identities, citations
 
 
