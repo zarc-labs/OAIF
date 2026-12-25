@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "c55d85e9121c2fa7d9db85f2258c5d292f03566f",
+  "source_revision": "d01c303c87071a8885c472544827fb0e2f9b0a87",
   "last_settled_verdict_run": 51655827226,
   "last_settled_verdict_tests": 1061,
   "last_settled_verdict_revision": "e5e5eebbf28ba91173804c6a48bc2c3db45af7f3",
@@ -1429,7 +1429,7 @@
     },
     {
       "path": "governance/normative-status.json",
-      "sha256": "b48d3c2ef9d4352d0df542411ca5d75d59fcfa198b73050c72ad2b2b6d00cf62",
+      "sha256": "5f5820fd8bbe51ca64bf33ce38b8dac9083103224e8ab4fcbaa37047afe06767",
       "size": 184467
     },
     {
@@ -1559,13 +1559,13 @@
     },
     {
       "path": "governance/relocation/owner-decision-request-F-4-implementation.md",
-      "sha256": "2d1a92ee83636f5528153871917c33b0fd770008081d0c407561e3475ef24427",
-      "size": 14850
+      "sha256": "32b146740c2faf5d24013dadd0d578dee323918be00dd47dbf111201e2fb06de",
+      "size": 14848
     },
     {
       "path": "governance/relocation/published-surface-budget-2026-12-23.md",
-      "sha256": "ab497ff18246fc2768e054533044201f30a751beb8d45b438636167dd1453aea",
-      "size": 29001
+      "sha256": "3fb82c76aeff7f228088cb6dc5ed93dca3e3a083b34c0d523817339bb5b58f14",
+      "size": 33606
     },
     {
       "path": "governance/relocation/release-acceptance-matrix-4.0.0.md",
@@ -1593,8 +1593,8 @@
       "size": 134265
     },
     {
-      "path": "governance/relocation/review-census-1d0b295.csv",
-      "sha256": "4210b54de9b48cad1c96a782acfe1437af32cd57cc3495e2bbb114d5f5ae66e8",
+      "path": "governance/relocation/review-census-dada17f.csv",
+      "sha256": "07ee15b74f504e0f018fd8146d091e138d0ef39139ad4ed5c47ce28db35cbdcf",
       "size": 79291
     },
     {
@@ -1614,8 +1614,8 @@
     },
     {
       "path": "governance/verification.md",
-      "sha256": "fe3b6178df806d45a78936a088156d091dd937f58a2a981e72049f58bfc517b2",
-      "size": 381895
+      "sha256": "707389ba00b1ec2e1ffbaa4902290febe99f6a89c9aab2eff43404f219c3e3f5",
+      "size": 382495
     },
     {
       "path": "grammar/DECISION.md",
@@ -1624,8 +1624,8 @@
     },
     {
       "path": "grammar/capability-matrix.md",
-      "sha256": "00a004f56b37488c1e74866ff6caffc6f941a4a6da55a845480867e75d5f6eaf",
-      "size": 58367
+      "sha256": "22f635db76716368a74bfbd4034ba6809f7faa74597794636256776e97254c12",
+      "size": 58687
     },
     {
       "path": "grammar/contract-manifest.schema.json",
@@ -2844,8 +2844,8 @@
     },
     {
       "path": "tests/test_cli_surface.py",
-      "sha256": "75c7bf74cca24fbb88aa3a6a40d32dec279ec545921e38bb915db9920218cfcc",
-      "size": 164829
+      "sha256": "51b9d951333f9ebc70dd77e09352a403865d162acd21115c84edd622ae6d8ad1",
+      "size": 164854
     },
     {
       "path": "tests/test_completion_register.py",
@@ -2884,8 +2884,8 @@
     },
     {
       "path": "tests/test_contract_crosswalk.py",
-      "sha256": "126b9a9539e3fd21d956e1bd76aa87d442ce9f86a5c94e1319ad972dab7b46c2",
-      "size": 25003
+      "sha256": "289fd624a1fd463e97092e4661f7808cbc31a98826a7c19251428fa217f6f7c5",
+      "size": 25937
     },
     {
       "path": "tests/test_contract_facets.py",
@@ -3129,8 +3129,8 @@
     },
     {
       "path": "tests/test_sdk.py",
-      "sha256": "57c80c99eb0f32879029a40aecaf309b96ac80b4202fd0ba79bdc8f933bddd55",
-      "size": 32921
+      "sha256": "0a20b66c6deb5c99aee35108f6e2703309d5673d6abd687fe90ff154b9310bd8",
+      "size": 33041
     },
     {
       "path": "tests/test_semantics.py",
