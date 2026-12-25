@@ -82,11 +82,11 @@ LOAD_BEARING = {
     "tools/native.py:323": "def _matter_import",
     "schemas/interface.schema.json:757": "monotonic",
     ".github/workflows/verify.yml:32": "timeout-minutes",
-    # Re-aimed 2026-12-24, not relaxed: the tokens are the ones architecture.md's sentences name, and
-    # only the line numbers moved, because the normative-admission boundary added lines above each job's
-    # timeout. architecture.md's citations moved with them, so the pin still refuses a shifted line.
+    # Re-aimed 2026-12-24 and again 2026-12-25, not relaxed: the tokens are the ones architecture.md's
+    # sentences name and only the numbers moved -- first the normative-admission boundary added lines
+    # above each job's timeout, then 612ef255 added a four-line note above the Pages deploy job.
     ".github/workflows/publish.yml:70": "timeout-minutes",
-    ".github/workflows/publish.yml:345": "timeout-minutes",
+    ".github/workflows/publish.yml:349": "timeout-minutes",
     # The three status_render anchors moved by one line on 2026-12-24 for the same reason: the layer
     # docstring above them grew. Each token is unchanged.
     "oaif/status_render.py:36": "ROLE_VIEWS",
