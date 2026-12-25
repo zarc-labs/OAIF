@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "1d21b6b39fece90aff4b148852eb0f610943eb22",
+  "source_revision": "972687d1b4292d7e19e2222f273e794c12ae6ab7",
   "last_settled_verdict_run": 51735029645,
   "last_settled_verdict_tests": 1133,
   "last_settled_verdict_revision": "4fb9b6b05e95464c8542912b6ef2899359b55d00",
@@ -1429,7 +1429,7 @@
     },
     {
       "path": "governance/normative-status.json",
-      "sha256": "0e2d2ce662309132f2b3b5d013cbae9e214a93e8d1f7de3f97255943bc96cefd",
+      "sha256": "12de618387c9d8fc47de757ad9334cdbb12929d4804529520777505edc93e97c",
       "size": 184467
     },
     {
@@ -1593,8 +1593,8 @@
       "size": 134265
     },
     {
-      "path": "governance/relocation/review-census-e24218a.csv",
-      "sha256": "253c88688cdad4e36586735122ee54c18cbfb647de273653d98affb33dcb45b4",
+      "path": "governance/relocation/review-census-efee13b.csv",
+      "sha256": "953baef549946f1adc7bcb752ca8de753a67acf3a20df8dc483060d443af9468",
       "size": 79293
     },
     {
@@ -1614,8 +1614,8 @@
     },
     {
       "path": "governance/verification.md",
-      "sha256": "7bfff197d645fe207191d2bed8ea1b39b86a69ed85d6f18f1949fb840b6085d3",
-      "size": 423329
+      "sha256": "b1ca1bd6afe7a595d31ce052882dc0ebc2d2192869dde346afbbff26f49c6cab",
+      "size": 428083
     },
     {
       "path": "grammar/DECISION.md",
@@ -2314,8 +2314,8 @@
     },
     {
       "path": "specification/architecture.md",
-      "sha256": "a2907663f08f204a3ad8a92020cc73f4b6fdb589a7f1563a464518f1f28b8a1b",
-      "size": 33308
+      "sha256": "28483685ec361674176be9384bd73dbb63e59c9a5d1c03fdc0bf1afa28510ff1",
+      "size": 33595
     },
     {
       "path": "specification/assurance.md",
@@ -2789,8 +2789,8 @@
     },
     {
       "path": "tests/test_architecture_inventory.py",
-      "sha256": "ce426fadcaab24dda4b78b4a4e38f5a837aa428e47b2309a3c9481bedccb1e44",
-      "size": 33666
+      "sha256": "c7f029f3e1adf1f2b01f4a749bfc526530a19f5a5270684851a1e657a22519c8",
+      "size": 33660
     },
     {
       "path": "tests/test_artifact_classes.py",
