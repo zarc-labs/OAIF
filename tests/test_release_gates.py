@@ -2,9 +2,10 @@
 
 This suite pins the truthful gate state: the gates no owner decision has moved stay in their
 not-approved literals (NOT_APPROVED, NOT_RECORDED, NOT_RUN, NOT_GRANTED, NOT_AUTHORIZED, BLOCKED)
-and any positive admission additionally requires a decision record that exists in the tree. The
-one admitted gate as of 2026-12-24 is normative_admission, whose record is named in the PRESERVED
-comment below; every other admission-shaped value stays un-approved. It never fabricates, infers or
+and any positive admission additionally requires a decision record that exists in the tree. Two
+gates are admitted as of 2026-12-26: normative_admission, admitted on 2026-12-24, and
+release_authorization, granted on 2026-12-26; both records are named in the PRESERVED comment
+below. Every other admission-shaped value stays un-approved. It never fabricates, infers or
 auto-satisfies an approval; passing here means the recorded state is intact, not
 that any gate is approved. It also checks the mechanical release-posture claim
 behind OAIF2-028: the authoring surface pulls in no cloud, vendor or AI runtime.
@@ -59,8 +60,15 @@ ADMISSION_POSITIVE = {
 # decision-record test) and this expectation is consciously rewritten.
 # Dated 2026-12-24: one entry below was rewritten, because the project owner answered the standing
 # admission question "Apply to the candidate now" and the register now carries the decisions entry that
-# entry describes (governance/adr/normative-admission-2026-12-24.md). That is the only such entry: the
-# other fourteen are untouched and still fail if edited. What still polices the moved one is
+# entry describes (governance/adr/normative-admission-2026-12-24.md). Dated 2026-12-26: a second entry
+# was rewritten, release_authorization, because the owner reversed the no-tag clause of owner decision
+# G-4 of 2026-12-23 by the decision recorded in governance/owner-decisions-2026-12-26.md; that record
+# states outright that the grant supplies no evidence, so the thirteen gates reporting whether an
+# artifact exists -- rights_clearance, independent_review, independent_implementations,
+# external_binding_qualification, hardware_and_runtime_qualification, production_qualification,
+# security_and_trust_qualification, supply_chain_integrity and consumer_cutover among them -- stay
+# withheld and still fail if edited. Those are the other thirteen. What still polices the two moved
+# entries is
 # test_granted_gates_require_decision_records, which demands a record path that exists in the tree, a
 # non-agent actor and a dated actor field, so an admission-shaped value without its decision record is red
 # here rather than merely a different expected string.
@@ -74,7 +82,7 @@ PRESERVED = {
     "production_qualification": "NOT_RUN",
     "security_and_trust_qualification": "NOT_RUN",
     "supply_chain_integrity": "NOT_RUN",
-    "release_authorization": "NOT_GRANTED",
+    "release_authorization": "GRANTED",
     "consumer_cutover": "NOT_AUTHORIZED",
     "binding_reference_slice_campaign": "LOCAL_PASS",
     "global_binding_completion": "BLOCKED",
@@ -286,7 +294,12 @@ class ReleaseGates(unittest.TestCase):
         # Owner scope change excludes process assessment from an interface-standard release.
         self.assertNotIn("automotive_spice_assessment", gates)
         self.assertNotIn("automotive_spice_assessment", doc["gate_evidence"])
-        self.assertEqual(gates["release_authorization"], "NOT_GRANTED")
+        # Dated 2026-12-26: this assertion read `assertEqual(gates["release_authorization"],
+        # "NOT_GRANTED")` until the owner decision recorded in
+        # governance/owner-decisions-2026-12-26.md reversed the no-tag clause of owner decision G-4.
+        # The value is still pinned, not released: the grant is lawful only together with its decision
+        # record, which test_granted_gates_require_decision_records refuses without.
+        self.assertEqual(gates["release_authorization"], "GRANTED")
         for name, value in gates.items():
             with self.subTest(gate=name):
                 self.assertIsInstance(value, str)
