@@ -59,6 +59,22 @@ REPOSITORY_LABELS = frozenset({
 # below refuses; if the owner creates either label, move the templates back to it in the same change
 # and re-measure the set above.
 ABSENT_TEMPLATE_LABELS = frozenset({"conformance", "specification"})
+# The branch model the repository actually carries, read 2026-12-25 at main 9cc979659 with
+#   git ls-remote --heads origin
+# nine refs: main, pre-main, one open dependabot branch and six archive/** snapshots. There is no
+# "4.0.0" branch, and there never was one at this base -- yet seven workflow trigger lines named it,
+# six of them in a list beside main and pre-main (inert) and one (verify-collection-4.yml) as the
+# only branch on both push and pull_request (a gate that could never fire). The lists were composed
+# from CANDIDATE_VERSION, i.e. from oaif.__version__, so a version bump silently rewrote the expected
+# branch model and this module's own assertion demanded the phantom. PRD-317 removed the entries; the
+# census below is what stops a new one arriving from the same source. Creating a branch is a hosted
+# act of the owner; if the owner opens one, re-measure this set in the same change that names it.
+REMOTE_BRANCHES = frozenset({
+    "main", "pre-main", "archive/2026-12-23/oaif-verdict-green",
+    "archive/2026-12-24/fold11-attempt-a", "archive/2026-12-24/fold11-superseded-2026-12-24",
+    "archive/2026-12-24/fold11-unmerged-pointer-walk", "archive/2026-12-24/keep-trace-order-1",
+    "archive/2026-12-24/oaif-surface-ceiling-carry",
+    "dependabot/pip/pre-main/re-pin-freeze-manifest-af005f4181"})
 WRAPPER = REPO / "shared-free-quality-review.yml"
 # The organisation-side advisory review this repository delegates to, measured 2026-12-19 as the
 # same target and revision carried by the ZARC and ZARC-Studio copies of the wrapper.
@@ -1413,23 +1429,31 @@ class CliSurface(unittest.TestCase):
             return sorted(pull["branches"]) if isinstance(pull, dict) else None
 
         bases = pr_bases(text)
-        lane = CANDIDATE_VERSION
         self.assertEqual(bases, pr_bases(VERIFY.read_text(encoding="utf-8")),
                          "verify-portable.yml and verify.yml no longer read the same base branches, so "
                          "the parity this file's trigger comment claims is false for one of the two")
-        self.assertIn(lane, bases, "the release lane this candidate is carried on is not a base the "
-                      "matrix will ever run for, which makes the workflow inert for every pull request "
-                      "that could fix it")
+        # PRD-317 re-wrote this arm. It read `lane = CANDIDATE_VERSION` and demanded that name among
+        # the bases, which asserted a branch out of a package version: `4.0.0` came from
+        # ``oaif.__version__``, and `git ls-remote --heads origin` carries no such ref. The entry
+        # matched no event, so the assertion existed to hold dead configuration in place. What the
+        # dead entry actually violated is the invariant now stated here: every branch a trigger names
+        # is a branch the repository carries.
+        self.assertEqual(sorted(set(bases) - REMOTE_BRANCHES), [],
+                         "verify-portable.yml filters pull_request on a branch the repository does not "
+                         "carry; that entry matches no event and reads as a scope the job cannot reach")
         self.assertNotIn("push", triggers_of(text), "a push trigger here would make the breadth matrix a "
                          "second queue on the verdict's own branches, which its header disclaims")
         self.assertIn("workflow_dispatch", triggers_of(text), "without a dispatch trigger an operator "
                       "cannot request a sweep outside a pull request, the only other way the header says "
                       "a run can be produced")
-        narrowed = text.replace(f"branches: [{lane}, pre-main, main]", "branches: [pre-main, main]")
-        self.assertEqual(text.count(f"branches: [{lane}, pre-main, main]"), 1,
+        invented = text.replace("branches: [pre-main, main]", "branches: [pre-main, main, 4.0.0]")
+        self.assertEqual(text.count("branches: [pre-main, main]"), 1,
                          "control anchor: the trigger line this arm perturbs is not the one shipped")
-        self.assertNotEqual(pr_bases(narrowed), pr_bases(VERIFY.read_text(encoding="utf-8")),
-                            "control: the parity arm above would not notice the omission it exists to catch")
+        self.assertNotEqual(pr_bases(invented), pr_bases(VERIFY.read_text(encoding="utf-8")),
+                            "control: the parity arm above would not notice the addition it exists to catch")
+        self.assertNotEqual([b for b in pr_bases(invented) if b not in REMOTE_BRANCHES], [],
+                            "control: the branch-existence arm above would not refuse the ref it exists "
+                            "to refuse")
 
     def test_cli_issue_templates_pre_apply_only_existing_labels(self):
         """Finding G1-004: an intake whose label the tracker discards is an unlabelled intake.
@@ -1584,6 +1608,24 @@ class CliSurface(unittest.TestCase):
                 other_triggers = doc["on"] if "on" in doc else doc[True]
                 self.assertNotIn("workflow_run", other_triggers,
                                  "a workflow_run trigger would couple two verdicts and can self-cancel")
+                # PRD-039 and PRD-317, censused over every workflow rather than the one file that
+                # failed. A branch-scoped filter naming a ref the repository does not carry matches no
+                # event, so it is not reach: verify-collection-4.yml read '4.0.0' on both push and
+                # pull_request, and `git ls-remote --heads origin` carries no such branch, which left
+                # a cited gate able to run only by hand while its stored green history read as
+                # coverage. An unmatched entry is inert; a list made only of them is a dead file.
+                named = sorted({branch for event in ("push", "pull_request")
+                                for branch in (other_triggers.get(event) or {}).get("branches", [])})
+                unmatched = [branch for branch in named if branch not in REMOTE_BRANCHES]
+                self.assertEqual(unmatched, [],
+                                 f"{other.name} filters a trigger on {unmatched}, branch names the "
+                                 "repository does not carry, so those entries start no run for anyone")
+                manual = [event for event in ("workflow_dispatch", "schedule", "workflow_call")
+                          if event in other_triggers]
+                if not manual:
+                    self.assertTrue([b for b in named if b in REMOTE_BRANCHES],
+                                    f"{other.name} has neither a dispatch, schedule or call entry point "
+                                    "nor a carried branch to trigger on, so it can never run at all")
                 self.assertEqual(job_env_rejections(doc), [],
                                  f"{other.name} declares a job-level env value naming a context GitHub's "
                                  "parser refuses there. The file then never runs: every event produces a "

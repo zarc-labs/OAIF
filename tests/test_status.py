@@ -1697,8 +1697,19 @@ class PublishWorkflowChecks(unittest.TestCase):
         self.assertEqual(self.workflow["permissions"], {"contents": "read"})
         self.assertEqual(self.workflow["jobs"]["build"].get("permissions"), None,
                          "the derivation job should inherit read-only, not declare its own scope")
+        # `actions: read` joined the deploy job for PRD-160: that job now refuses to serve a revision
+        # whose verify.yml run is not settled green, and reading the hosted run list is what the scope
+        # is for. It is a read on run metadata and nothing else -- the write scopes stay exactly the
+        # two the Pages deployment needs, and the derivation job still declares none.
         self.assertEqual(self.workflow["jobs"]["deploy"]["permissions"],
-                         {"contents": "read", "id-token": "write", "pages": "write"})
+                         {"actions": "read", "contents": "read", "id-token": "write", "pages": "write"})
+        gate = [step for step in self.workflow["jobs"]["deploy"]["steps"]
+                if "Refuse to deploy" in (step.get("name") or "")]
+        self.assertEqual(len(gate), 1, "the verdict gate step the deploy job depends on is not shipped")
+        self.assertEqual([step.get("name") for step in self.workflow["jobs"]["deploy"]["steps"]],
+                         ["Refuse to deploy a revision whose consolidated verdict is not green",
+                          "Deploy to GitHub Pages"],
+                         "the verdict gate must run before the step that serves the surface")
         self.assertTrue(self.workflow["concurrency"]["group"].endswith("${{ github.ref }}"))
         self.assertIs(self.workflow["concurrency"]["cancel-in-progress"], False)
 

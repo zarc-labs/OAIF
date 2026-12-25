@@ -22,8 +22,8 @@ name: Publish OAIF candidate Pages surface
 # reviewer, approver or signature, and release_authorization stays NOT_GRANTED under owner decision G-4.
 # The consolidated
 # verification verdict ("Required consolidated verification verdict" in
-# .github/workflows/verify.yml) is NOT evaluated by this workflow and a green verdict
-# would not admit anything normative either; that limitation is published in status.json.
+# .github/workflows/verify.yml) admits nothing normative even when it is green, and status.json
+# still says so; what the deploy job now does is refuse to serve a revision whose verdict is not.
 # What this workflow does gate on is integrity and its own boundary. `python -m oaif
 # baseline-verify` runs before the surface is built, so a freeze manifest that no longer matches
 # the bytes being published stops the publication instead of being presented as this candidate's
@@ -43,11 +43,11 @@ name: Publish OAIF candidate Pages surface
 # entry, the record file it names, and that file being served. Refusing here records no decision about any
 # gate and approves nothing; it just keeps the two publication kinds from sharing one unguarded route.
 #
-# Residual gap, stated rather than hidden: this workflow is not itself a required check,
-# so a direct push to main publishes whatever main carries at that revision, and any
-# job-level gate would only be self-reported. Repository settings are not changed here.
-# The guard below does close one piece of that: it ties the artifact's declared revision to the
-# revision the checkout resolved, so the published record cannot name some other commit.
+# Closed, and still stated rather than hidden: this workflow is not a required check, but the deploy
+# job now asks the Actions API for the verify.yml run at the revision it is about to serve and refuses
+# unless that run settled green, so a direct push to main cannot publish a red, absent or unfinished
+# verdict. The guard below still ties the artifact's declared revision to the revision the checkout
+# resolved, so the published record names the commit it measured. Repository settings are not changed.
 # The generated record embeds the interpreter version, so byte-identical regeneration below
 # holds within one toolchain; a later interpreter produces a different toolchain line and the
 # same repository bytes.
@@ -347,10 +347,79 @@ jobs:
       contents: read
       pages: write
       id-token: write
+      # PRD-160: reading this revision's verify.yml run is the whole reason for the scope, and it is
+      # a read scope on the run log, not a write on anything. The gate step below is the only consumer.
+      actions: read
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Refuse to deploy a revision whose consolidated verdict is not green
+        # PRD-160. Measured on revision 36dcbb215: six runs existed, the verify run failed, and all
+        # five siblings -- including the Pages site derivation -- concluded success, so the surface
+        # derived at a failing commit was served. Nothing in the pipeline read the verdict.
+        #
+        # The gate binds to the revision, not to the branch tip: it lists this repository's
+        # verify.yml runs filtered by head_sha to the commit this deploy job is publishing. It fails
+        # closed in every direction, so it cannot pass vacuously: no run at that revision is a
+        # refusal (an unmeasured tip is not a green one), a run that has not settled is a refusal
+        # (publishing ahead of a verdict is what the finding is), and a settled conclusion other
+        # than success is a refusal naming the run and its URL.
+        #
+        # Residual limit, stated: the newest run at the revision is taken as its verdict, so a green
+        # re-run after a red reads as green. That is how the Checks API itself reports a commit, and
+        # branch protection on verify.yml's required job remains the owner's setting, not this file's.
+        env:
+          OAIF_TOKEN: ${{ github.token }}
+          OAIF_API: ${{ github.api_url }}
+          OAIF_REPO: ${{ github.repository }}
+          OAIF_REV: ${{ github.sha }}
+        run: |
+          python - <<'PY'
+          import json, os, sys, urllib.request
+
+          api, repo, rev = os.environ["OAIF_API"], os.environ["OAIF_REPO"], os.environ["OAIF_REV"]
+          if not rev or len(rev) != 40 or any(c not in "0123456789abcdef" for c in rev.lower()):
+              print(f"OAIF publication gate refused: revision {rev!r} is not a 40-hex object id",
+                    file=sys.stderr)
+              raise SystemExit(2)
+          url = (f"{api}/repos/{repo}/actions/workflows/verify.yml/runs"
+                 f"?head_sha={rev}&per_page=100")
+          request = urllib.request.Request(url, headers={
+              "Authorization": f"Bearer {os.environ['OAIF_TOKEN']}",
+              "Accept": "application/vnd.github+json", "User-Agent": "oaif-publish-verdict-gate"})
+          with urllib.request.urlopen(request, timeout=60) as response:
+              payload = json.load(response)
+          runs = [run for run in payload.get("workflow_runs", []) if run.get("head_sha") == rev]
+          print(f"verify.yml runs recorded at {rev}: {len(runs)}")
+          if not runs:
+              print("OAIF publication gate refused: no consolidated verdict run exists at this "
+                    "revision, so its state is unknown rather than green", file=sys.stderr)
+              raise SystemExit(2)
+          newest = max(runs, key=lambda run: (run.get("run_number") or 0, run.get("id") or 0))
+          status = newest.get("status")
+          conclusion = newest.get("conclusion")
+          print(f"verdict run {newest.get('id')} attempt {newest.get('run_number')} "
+                f"status={status} conclusion={conclusion} {newest.get('html_url')}")
+          if status != "completed":
+              print(f"OAIF publication gate refused: the verdict at this revision is {status}, not "
+                    "settled; publishing ahead of it is the defect PRD-160 records", file=sys.stderr)
+              raise SystemExit(2)
+          if conclusion != "success":
+              print(f"OAIF publication gate refused: the verdict at this revision concluded "
+                    f"{conclusion}, so this surface would be served from a red commit", file=sys.stderr)
+              raise SystemExit(2)
+          summary = os.environ.get("GITHUB_STEP_SUMMARY")
+          if summary:
+              with open(summary, "a", encoding="utf-8") as handle:
+                  handle.write("## Deploy gated on the consolidated verdict\n\n"
+                               f"- revision: `{rev}`\n"
+                               f"- verify.yml run: `{newest.get('id')}` concluded `{conclusion}`\n"
+                               f"- link: {newest.get('html_url')}\n\n"
+                               "This reads a hosted run's settled conclusion. It records no approval "
+                               "and admits nothing normative.\n")
+          print(f"OAIF publication gate: verdict green at {rev}")
+          PY
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
