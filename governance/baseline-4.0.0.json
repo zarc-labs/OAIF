@@ -1,10 +1,10 @@
 {
   "format": "oaif.baseline/4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "e34fc4b4be281dc2eafd1c1e88c077c24d248a95",
-  "last_settled_verdict_run": 51862812834,
-  "last_settled_verdict_tests": 1143,
-  "last_settled_verdict_revision": "8db90fd96fa2784e4e66ad38554f1f92163fd499",
+  "source_revision": "128909ee239d952c65ba89a8cf677cc362211e3f",
+  "last_settled_verdict_run": 51876660536,
+  "last_settled_verdict_tests": 1144,
+  "last_settled_verdict_revision": "c5403df254c782fa5d0edff943ac072ba441ee3e",
   "verdict_at_source_revision": false,
   "verdict_revision_relation": "STRICT_ANCESTOR_OF_FROZEN_REVISION",
   "counts": {
@@ -34,18 +34,18 @@
     },
     {
       "path": ".github/ISSUE_TEMPLATE/bug-report.yml",
-      "sha256": "31fcfaf753718af46c3038a09aadd84dc881849b93b3b559f459cf7d4b6a80b8",
-      "size": 2803
+      "sha256": "608998d6b38fa7df1d08ebbdaf3d53b2df59a10f3c2d2b0754cc603ececed8d7",
+      "size": 2798
     },
     {
       "path": ".github/ISSUE_TEMPLATE/conformance-claim.yml",
-      "sha256": "603a2035e7826a8997dbff0afee6490bf883b2cb5a16ea901b9198b3c04fe3bc",
-      "size": 2526
+      "sha256": "650b5d22be575efc4f3be3e6006c03a22e0718c91ae8cd3797f0ac6451eec4be",
+      "size": 2520
     },
     {
       "path": ".github/ISSUE_TEMPLATE/specification-question.yml",
-      "sha256": "d04c2ca4aae4b35ef58b4e8d120e7e59788a567aed4380aec0da52c26fe5d109",
-      "size": 2185
+      "sha256": "9c53e253d6ed10fe53642a8924a5f104ac4e2103d8c0252eacb7665d3f1c6518",
+      "size": 2175
     },
     {
       "path": ".github/README.md",
@@ -59,8 +59,8 @@
     },
     {
       "path": ".github/dependabot.yml",
-      "sha256": "5172538719f27a466511e723f8f9a0020660ecb15ced31d76ad05314e809d31e",
-      "size": 5056
+      "sha256": "6ca21c95f8f9fd5fe44451a5a2c7d88cde3250f4e60f49071c5313aa4ced6cd4",
+      "size": 3948
     },
     {
       "path": ".github/pull_request_template.md",
@@ -69,8 +69,8 @@
     },
     {
       "path": ".github/workflows/coverage-report.yml",
-      "sha256": "47f213d62116f166ad855472d371a57c36ecbacf08a922657e100160fd144d00",
-      "size": 74985
+      "sha256": "0bc0430c829fed99a66dc03a80471408f7f36c23301b6cb02c30e5115ddc0510",
+      "size": 74965
     },
     {
       "path": ".github/workflows/publish.yml",
@@ -84,28 +84,28 @@
     },
     {
       "path": ".github/workflows/verify-collection-4.yml",
-      "sha256": "1bfb798da5403c9d24c1b495d198a3246eb53c807c8fdfed128c510755aec660",
-      "size": 6752
+      "sha256": "1a8f54d13277f3092c53f8aaafb6a41caf61394dde66a145ca6ac61663451940",
+      "size": 6732
     },
     {
       "path": ".github/workflows/verify-portable.yml",
-      "sha256": "6931de5d181115c9553d54debc2862eb614cd2716740da8c1c6fbc7798a99d1f",
-      "size": 19340
+      "sha256": "c765f666c407f3acf589cc82c4dc2fe3bd36946212c4129786bc7489ad5d8191",
+      "size": 19320
     },
     {
       "path": ".github/workflows/verify-sdk-compile.yml",
-      "sha256": "c27e1dfbb39a92633a454a7d46e5b25de19e0796628df903dd9f7287bb964203",
-      "size": 25957
+      "sha256": "02f3bf041b3a1ec701d71b22dedf1b19d906bf4107a98676acb485b44cbbc18a",
+      "size": 25947
     },
     {
       "path": ".github/workflows/verify-typing.yml",
-      "sha256": "95d80a69eac82536539cfda7ff1e3f7d2f03fddfb5744ba1b8fbf80970e575aa",
-      "size": 35321
+      "sha256": "5a3b0e04632fb9e8452aa0d39e43b647e70766ea87473717357f5160953875cc",
+      "size": 35290
     },
     {
       "path": ".github/workflows/verify.yml",
-      "sha256": "b9c754ab99381fb6997166d8b5c37735d3df1dc1a372a8ab2525bc69c6a4440f",
-      "size": 46305
+      "sha256": "4f7767527e524a91e503a1ed873b591d5c30daae58385a578459229d5a5a5543",
+      "size": 46285
     },
     {
       "path": ".gitignore",
@@ -129,8 +129,8 @@
     },
     {
       "path": "CONTRIBUTING.md",
-      "sha256": "e6538af04010ba831fd7224ff510d605ec1aaf050bb091dd49962316e03eabec",
-      "size": 9122
+      "sha256": "97fa045df6af7bafe52fdab8038870339e85bb0817295e027627fc3a3c2397bb",
+      "size": 9356
     },
     {
       "path": "GOVERNANCE.md",
@@ -154,8 +154,8 @@
     },
     {
       "path": "SECURITY.md",
-      "sha256": "a941810a1715d98cdcef033dd4d12ac67e033d23b6ef0d95b9755b85aa6e562c",
-      "size": 8858
+      "sha256": "8981fe72663d29494da49c8eac5b8c3f7286c87235c4cf4de4a2cb301165cfd3",
+      "size": 8875
     },
     {
       "path": "SUPPORT.md",
@@ -934,8 +934,8 @@
     },
     {
       "path": "docs/release-notes.md",
-      "sha256": "bcb6628c1d23fec054da3d2f6d0368e090ff16dd2b13b1b2d45b05cf90232244",
-      "size": 12251
+      "sha256": "5c295e4c562ceae0864ca2b8505e10c974d9fe7a73708209a0f216da766c2554",
+      "size": 12363
     },
     {
       "path": "docs/versioning.md",
@@ -1249,8 +1249,8 @@
     },
     {
       "path": "governance/README.md",
-      "sha256": "cb6c1933edf3b390b28c481a2846bc344e47d6871240ee94109bfdb7db884662",
-      "size": 4790
+      "sha256": "d998cdb77c8b535aa2717eab96cddc84dad46728231825ea3b5269f574f24474",
+      "size": 4991
     },
     {
       "path": "governance/adr/0001-normative-status-taxonomy.md",
@@ -1419,7 +1419,7 @@
     },
     {
       "path": "governance/normative-status.json",
-      "sha256": "d2507f49b5c7e8307f7cf41ce143b2e201f373f700cea74d3716f442588c0ea1",
+      "sha256": "cdb969895647f08f50267f89a4df174454e9e92905b1f4a86dbc33d161d22d1e",
       "size": 169089
     },
     {
@@ -1593,8 +1593,8 @@
       "size": 19166
     },
     {
-      "path": "governance/relocation/review-census-425f9c0.csv",
-      "sha256": "03dca05483017eaad62c2a7051ba21748a839b946beb9884dcbeb303f3a66da8",
+      "path": "governance/relocation/review-census-95d7343.csv",
+      "sha256": "e4d44d4cf22fa233a71aed4978f6a3f854a02fc9b4a96e2bfa3267c1385f49ec",
       "size": 72223
     },
     {
@@ -1614,8 +1614,8 @@
     },
     {
       "path": "governance/verification.md",
-      "sha256": "7c1510c5ceeb7770be18ceb792bcbe837caee978c2db0e81131f9cf36b98b3d1",
-      "size": 437006
+      "sha256": "3748dc2aa29a447ecbdf7fcf44be99b4af68762fd738e1094508a9c46a5b936e",
+      "size": 437811
     },
     {
       "path": "grammar/DECISION.md",
@@ -2539,8 +2539,8 @@
     },
     {
       "path": "tests/test_cli_surface.py",
-      "sha256": "009ab112d449682f84a21dd44d7a97ed5919506289761876b1ec1e50299532b1",
-      "size": 180792
+      "sha256": "09d21ba5655e4ffcb2e3de108e80e5ffadd85738a8dbc89e83ea00a66d6ccc16",
+      "size": 175938
     },
     {
       "path": "tests/test_completion_register.py",
