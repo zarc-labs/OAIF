@@ -4,8 +4,8 @@
   "criteria": {
     "media_type": "text/markdown",
     "path": "specification/extensions.md",
-    "sha256": "b32376261be067a73457c4a037355acac206af9ab13e20fd35758c6f3d5b3868",
-    "size": 26968,
+    "sha256": "56d1f9120e828abec9e9c0344f53735081b339eb6fd5a558791f5a7e5eab8e85",
+    "size": 27108,
     "uri": "oaif:artifact/specification/extensions.md",
     "version": "4.0.0"
   },
