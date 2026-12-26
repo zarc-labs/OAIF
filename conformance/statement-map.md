@@ -9,7 +9,7 @@ marked candidate; nothing here admits an obligation, maps a standard, or records
 | Identity system | Authority | Members | Traces to |
 | --- | --- | --- | --- |
 | Normative statements | `specification/core.md:110` (§7 register, bullets from `specification/core.md:114` to `:219`) | **106** `OAIF2-NNN` | `specification/requirements.md` rows, which cite test methods by name |
-| Specification-suite cases | `tests/*.py` | **1,143** methods (1,138, 1,136, 1,133, 1,127 and 1,106 as re-measured earlier on 2026-12-25, 1,061 as re-measured on 2026-12-24, 949 before owner decision F-6 folded the collection's suites in), `^\s*(?:async\s+)?def\s+(test_\w+)` over the 81 `tests/test_*.py` modules -- the same pattern also matches 7 names in tests/evidence_class_samples.py, which the runner never collects -- so the census is of collected methods | 106 statements, via `tests/test_traceability.py:184` |
+| Specification-suite cases | `tests/*.py` | **1,144** methods (1,143 as re-measured 2026-12-25, and 1,138, 1,136, 1,133, 1,127 and 1,106 as re-measured earlier on 2026-12-25, 1,061 as re-measured on 2026-12-24, 949 before owner decision F-6 folded the collection's suites in), `^\s*(?:async\s+)?def\s+(test_\w+)` over the 81 `tests/test_*.py` modules -- the same pattern also matches 7 names in tests/evidence_class_samples.py, which the runner never collects -- so the census is of collected methods | 106 statements, via `tests/test_traceability.py:184` |
 | Kit activities | `governance/missions/oaif-3.0.0-global-sdv-mission.md` §18, read by `oaif/tck.py:213` | **20** `TCK-*` cases over 48 fixture files | mission bullets **only** in the `tck` kit; `conformance/tck-statement-map.json` names 34 statements across the 20 activities, declared rather than measured |
 | Canonicalisation vectors | `conformance/manifest.json:1` | **35** `OAIF-CAN-NNN` | `tests/test_conformance_vectors.py`, not to any statement |
 | §12 verification areas | the owner's directive | 14 | nothing in-tree |
@@ -66,7 +66,7 @@ Three measured disconnects make this a gap rather than a relabelling exercise:
 | --- | --- | --- |
 | `TCK-*` | a kit case, one per mission §18 activity | name is `TCK-` + slug of the bullet; derived at `oaif/tck.py:213`, so it arrives with the bullet or not at all |
 | `OAIF-CAN-NNN` | a canonicalisation vector | pinned in `conformance/manifest.json` with its own `sha256` |
-| `test_*` | a suite method acting as a case | already bound by `tests/test_traceability.py:184`; re-measured 2026-12-25: 1,143 unique names over 1,174 citation instances, so 21 names serve more than one statement (15 twice, 3 thrice, 2 four times, 1 five times). This row said 1,136 over 1,167, then 1,133 over 1,164, earlier on 2026-12-25, 1,011 over 1,042 when it was written, 1,048 over 1,079 on 2026-12-23, 1,061 over 1,092 on 2026-12-24, 1,106 over 1,137 the same day and 1,127 over 1,158 earlier on 2026-12-25, against the same 21 multi-use names and the same multiplicity distribution each time -- the counts move with the suite, the shape of the sharing does not, and section 9 now refuses a row that stops saying so. Both halves are read from the obligation rows in `specification/requirements.md`, which `tests/test_traceability.py:136` parses: the tokens are its `TOKEN` matches per row, counted over the match list rather than a set, so a double assignment stays visible |
+| `test_*` | a suite method acting as a case | already bound by `tests/test_traceability.py:184`; re-measured 2026-12-26: 1,144 unique names over 1,175 citation instances, so 21 names serve more than one statement (15 twice, 3 thrice, 2 four times, 1 five times). The movement is one method, `tests/test_status.py::test_publication_boundary_refuses_every_injected_release_state`, which the publication-boundary fold of 2026-12-26 added to `StatusRecordChecks` and OAIF2-027 now cites. This row said 1,143 over 1,174 on 2026-12-25, 1,136 over 1,167, then 1,133 over 1,164, earlier on 2026-12-25, 1,011 over 1,042 when it was written, 1,048 over 1,079 on 2026-12-23, 1,061 over 1,092 on 2026-12-24, 1,106 over 1,137 the same day and 1,127 over 1,158 earlier on 2026-12-25, against the same 21 multi-use names and the same multiplicity distribution each time -- the counts move with the suite, the shape of the sharing does not, and section 9 now refuses a row that stops saying so. Both halves are read from the obligation rows in `specification/requirements.md`, which `tests/test_traceability.py:136` parses: the tokens are its `TOKEN` matches per row, counted over the match list rather than a set, so a double assignment stays visible |
 | `OAIF-E-N` | an erratum | see `conformance/errata.md` |
 | `GAP-<NNN>` | a declared gap in this file | allocated here only, monotonic, never reused |
 
@@ -102,13 +102,13 @@ The mechanical trace that exists today, with its measured aggregates:
 | `OAIF2-094` | the kit register is re-derived from the tree it claims on | 18 `test_tck_*` names | all 20 implicitly | none | **TRACED** |
 | `OAIF2-095` | both directions execute; a mismatched refusal is a forged pass; rungs and deferral stated | 16 `test_tck_*` names (34 distinct across the two rows) | all 20 | none | **TRACED** |
 | `OAIF2-067` | no claim against an unstated identifier | 0 kit, suite only | none | none | PARTIAL — the rule exists, nothing enforces statement↔case binding |
-| `OAIF2-001` … `OAIF2-106` | — | 1,143 names over 106 rows | **2 rows cite kit methods; 104 do not** | 0 rows cite a vector | **UNBRIDGED** |
+| `OAIF2-001` … `OAIF2-106` | — | 1,144 names over 106 rows | **2 rows cite kit methods; 104 do not** | 0 rows cite a vector | **UNBRIDGED** |
 
 Reproduce with
 `python -c "import re,pathlib;t=pathlib.Path('specification/requirements.md').read_text(encoding='utf-8');r=dict((m[0],m[2]) for m in re.findall(r'(?m)^\| (OAIF2-\d{3}) \| (.+?) \| (.+?) \|$',t));print([len(set(re.findall(r'test_tck_[A-Za-z0-9_]+',r[k]))) for k in ('OAIF2-094','OAIF2-095')])"`
 → `[18, 16]`.
 
-The reading: the suite side is already bridged — every one of the 1,143 methods is cited by name from an
+The reading: the suite side is already bridged — every one of the 1,144 methods is cited by name from an
 obligation row, which is what makes lost coverage visible. The kit side is bridged at exactly two
 statements, and both of them are *about the kit* rather than about a subject. No statement about timing,
 state, resources or performance has a kit-side trace, because the kit's identifiers come from the

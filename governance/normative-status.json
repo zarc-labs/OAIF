@@ -2,12 +2,12 @@
   "actor": "DELEGATED_AGENT",
   "baseline_revision": "b3ee4be66669e742033a3a48876c42e82519b568",
   "counts": {
-    "informative": 524,
+    "informative": 525,
     "normative": 29,
     "historical": 24,
     "rationale": 20,
     "compatibility": 1,
-    "rows": 598
+    "rows": 599
   },
   "format": "oaif.normative-status/4.0.0",
   "generated_by": "governance/adr/derive-normative-status.py",
@@ -1441,6 +1441,11 @@
       "status": "informative"
     },
     "governance/owner-decisions-2026-12-24.md": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/owner-decisions-2026-12-26.md": {
       "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
       "review_status": "NOT_RECORDED",
       "status": "informative"

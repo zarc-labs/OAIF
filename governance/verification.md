@@ -102,8 +102,8 @@ disposition and SOVD attribution tranches landed, and again on 2026-12-22 when t
 gate landed: the candidate global catalog contains 120
 representative technology targets: 73 executable reference slices (15 wire, 8 restricted model,
 50 native API/ABI) and 47 planned/not-tested targets. 0 catalog entries are fully qualified and
-the completion gate stays BLOCKED. The consolidated suite in this tree is 1143 test methods
-(re-measured 2026-12-25 after adding five portability, corpus integrity and version-evidence refusal tests; the prior 1138 figure was measured at `c2e6a63`, the merged wave-6 tree, again at the tree that carried the
+the completion gate stays BLOCKED. The consolidated suite in this tree is 1144 test methods
+(re-measured 2026-12-26 after the publication-boundary fold landed one method, `tests/test_status.py::test_publication_boundary_refuses_every_injected_release_state` in `StatusRecordChecks`, which took that module from 39 methods to 40 and which OAIF2-027 cites; it stood at 1143 until then, re-measured 2026-12-25 after adding five portability, corpus integrity and version-evidence refusal tests; the prior 1138 figure was measured at `c2e6a63`, the merged wave-6 tree, again at the tree that carried the
 previous band, and again at the tree carrying this sentence, with
 `grep -c -E "^[[:space:]]*def test_[A-Za-z0-9_]+[[:space:]]*\("
 tests/test_*.py` summed over the 81 tracked modules, the same rule `tests/test_spec_claims.py` gates
