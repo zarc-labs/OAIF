@@ -145,6 +145,7 @@ MEASURED_LANE_CENSUS = (
     "tools/native_middleware.py", "tools/native_osi.py", "tools/native_pins.py",
     "tools/native_ros2.py", "tools/native_rpc.py", "tools/native_scenario.py",
     "tools/native_serialization.py", "tools/native_transport.py", "tools/native_v2x.py",
+    "tools/plan_audit.py", "tools/production_readiness.py",
     "tools/review_census.py", "tools/version_sync.py",
 )
 # The quarantine declaration of tests/test_cli_surface.py, read back from that file by
