@@ -1,0 +1,26 @@
+name: OAIF production readiness
+
+on:
+  push:
+    branches: [IF_5_0_0]
+  pull_request:
+    branches: [IF_5_0_0, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  readiness:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out exact revision
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run fail-closed readiness audit
+        run: python tools/production_readiness.py
+      - name: Run repository unit tests
+        run: python -m unittest discover -s tests -v
