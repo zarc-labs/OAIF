@@ -37,6 +37,8 @@ jobs:
                   print("CLASSIFY", json.dumps([path, row]))
           PY
           git restore --worktree -- governance/normative-status.json
+      - name: Read every tracked file and inspect dependencies
+        run: python -c "import sys; sys.path.insert(0, 'edition5'); from tree_review import audit; audit()"
       - name: Record reference unit test outcomes
         shell: bash
         run: |
@@ -119,6 +121,8 @@ jobs:
           JS
       - run: python edition5/migration.py > migration.json
       - run: python edition5/inventory.py > successor.json
+      - name: Assemble current edition only
+        run: python -c "import sys,json; sys.path.insert(0, 'edition5'); from tree_review import package; package(json.load(open('tree-audit.json'))['files'])"
       - name: Collect exact checkout release review
         run: |
           python -m pip freeze > review-packages.txt
@@ -126,7 +130,10 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: release-review-${{ github.sha }}
-          path: release-review/
+          path: |
+            release-review/
+            tree-audit.json
+            oaif5-current.zip
           if-no-files-found: error
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:

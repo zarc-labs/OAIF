@@ -49,13 +49,15 @@ def collect():
                    review="Project-authored evidence collection. No independent sign-off.",
                    reference="b3ca6031bb3332088b571b04a903b5566852548c")
     save("01-summary", context)
+    inspection = read("tree-audit.json")["files"]
     files = []
     for path in git("ls-files", "-z").rstrip("\0").split("\0"):
         kind, area = lane(path)
         files.append(dict(repository=repo, path=path, classification=kind, lane=area,
                           finding=area + "-01", clause=None, owner=None, scope="tracked",
                           evidence=f"https://github.com/{repo}/blob/{sha}/{path}",
-                          status="INVENTORIED_ONLY", substantive_review="NOT_ASSESSED"))
+                          status="FLAGGED" if inspection[path]["issues"] else "MACHINE_CHECKED",
+                          inspection=inspection[path], substantive_review="NOT_ASSESSED"))
     save("02-files", files)
     issues = read("edition5/review-findings.json")
     save("03-issues", issues)
