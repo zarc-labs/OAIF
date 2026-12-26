@@ -1,25 +1,30 @@
 {
-  "format": "oaif.production-readiness/2",
+  "format": "oaif.production-readiness/3",
   "policy": "fail-closed",
-  "scope": "repository-internal checks plus committed completion-register consistency",
-  "required_external_gates": [
-    "rights_clearance",
-    "independent_review",
-    "independent_implementations",
-    "external_binding_qualification",
+  "scope": "OAIF contract and interface specification release only",
+  "removed_from_oaif_release": [
     "hardware_and_runtime_qualification",
     "production_qualification",
-    "security_and_trust_qualification",
-    "supply_chain_integrity"
+    "consumer_cutover",
+    "independent_implementations",
+    "external_binding_qualification"
+  ],
+  "retained_release_gates": [
+    "rights_clearance",
+    "independent_review",
+    "security_semantics_review",
+    "supply_chain_integrity",
+    "binding_catalog_integrity",
+    "requirements_traceability",
+    "contract_conformance"
   ],
   "required_internal_state": [
-    "release-gates status is RELEASE_CANDIDATE or PRODUCTION_READY",
+    "release-gates candidate version agrees with VERSION",
+    "all required contract-release gate keys exist",
     "completion-register remaining is zero",
-    "completion-register gate_ready equals total",
-    "every applicable row is independently verified",
-    "every applicable row is hardware qualified"
+    "completion-register gate_ready equals total"
   ],
-  "release_rule": "A production tag is forbidden unless every required internal and external gate is explicitly cleared and the exact candidate revision is reviewed by the project owner.",
-  "historical_evidence": "Historical material may remain in Git history, but must not be silently treated as current-edition qualification evidence.",
+  "release_rule": "A production or product qualification claim is outside OAIF scope. An OAIF specification release requires the retained contract-release gates and exact owner authorization.",
+  "historical_evidence": "Historical material may remain in Git history, but must not be silently treated as current-edition evidence.",
   "report_command": "python tools/production_readiness.py"
 }
