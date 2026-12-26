@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "72b37588b8cf4b395536c14e7b9bd456a78f73ab",
+  "source_revision": "06c2f45d13afa1a3b0cc5ea59096861e992ed387",
   "last_settled_verdict_run": 51876660536,
   "last_settled_verdict_tests": 1144,
   "last_settled_verdict_revision": "c5403df254c782fa5d0edff943ac072ba441ee3e",
@@ -74,8 +74,8 @@
     },
     {
       "path": ".github/workflows/edition5.yml",
-      "sha256": "2954d799ae0048d30c12ff37c045cef4fd14626adc4c09d9a8b761c63af64d03",
-      "size": 3502
+      "sha256": "8bee8ba2baa14f8d9664a94971a57056e244c286ca173cfde5e86c497ac48462",
+      "size": 3588
     },
     {
       "path": ".github/workflows/publish.yml",
@@ -949,8 +949,8 @@
     },
     {
       "path": "edition5/README.md",
-      "sha256": "45c2bc0b2ba551f46436d8892a877bc824baab84d730721edee4b479dce97fb6",
-      "size": 7952
+      "sha256": "48d8ab97bfbba4fd22245d67116a2aa4416ae49bb8857cd48e3d72928065995d",
+      "size": 8361
     },
     {
       "path": "edition5/author.py",
@@ -986,6 +986,11 @@
       "path": "edition5/inventory.py",
       "sha256": "e3a54ed7cdc498ddc72dc8278e9a8ef8f315f094d6bd0b003e3a6ecf306809a8",
       "size": 2884
+    },
+    {
+      "path": "edition5/migration.py",
+      "sha256": "d211b1c972ba152cf3c304dd0677d8447bc0b9a030f980c1794a4bb2b8dfb58a",
+      "size": 3582
     },
     {
       "path": "edition5/model.py",
@@ -1031,6 +1036,11 @@
       "path": "edition5/test_evolution.py",
       "sha256": "7ad91032ce6beff9272d316dc3bff3fc3f367a389f5c4ef3fa6df42c3b87c9e9",
       "size": 1156
+    },
+    {
+      "path": "edition5/test_migration.py",
+      "sha256": "68331e2d398633bffff54d2c91665cd6cd0d03678414d678ed1c7e1dcbb90c0f",
+      "size": 1101
     },
     {
       "path": "edition5/test_native.py",
