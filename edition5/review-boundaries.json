@@ -1,0 +1,33 @@
+[
+  {
+    "repository": "zarc-labs/ZARC",
+    "revision": "4499ea7f899fba1f80e57ae24f99e5c060ac90cd",
+    "evidence": [
+      "README.md"
+    ],
+    "scope": "Runtime consumer README refers to a 2.0.0 candidate.",
+    "consumer_migration": "not authorized",
+    "full_review": "NOT_ASSESSED"
+  },
+  {
+    "repository": "zarc-labs/zarc-studio",
+    "revision": "e878b15456169d59d4189103c95013ea25e2a68f",
+    "evidence": [
+      "README.md"
+    ],
+    "scope": "Studio README supplies no evidence of an edition 5 pin.",
+    "consumer_migration": "not authorized",
+    "full_review": "NOT_ASSESSED"
+  },
+  {
+    "repository": "zarc-labs/OAIF-verification",
+    "revision": "b5d57dbf111443111c06d1820767fbe1c97bdeac",
+    "evidence": [
+      "README.md",
+      "source-lock.json"
+    ],
+    "scope": "Reference source pin 375c31866d393bcd2ff56307db25efa4daa2400f is historical.",
+    "consumer_migration": "not authorized",
+    "full_review": "NOT_ASSESSED"
+  }
+]

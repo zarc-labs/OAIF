@@ -1,0 +1,149 @@
+{
+  "cabin": [
+    {
+      "event": "request",
+      "role": "consumer",
+      "at_ms": 1,
+      "value": "sample"
+    },
+    {
+      "event": "result",
+      "role": "provider",
+      "at_ms": 101,
+      "value": {
+        "reading": "22.1",
+        "quality": "good"
+      }
+    }
+  ],
+  "report": [
+    {
+      "event": "request",
+      "role": "consumer",
+      "at_ms": 1,
+      "value": "22.1"
+    },
+    {
+      "event": "result",
+      "role": "provider",
+      "at_ms": 101,
+      "value": {
+        "kelvin": "295.25",
+        "report_id": "r1"
+      }
+    }
+  ],
+  "telemetry": [
+    {
+      "event": "request",
+      "role": "consumer",
+      "at_ms": 1,
+      "value": "sample"
+    },
+    {
+      "event": "result",
+      "role": "provider",
+      "at_ms": 101,
+      "value": [
+        "21",
+        "22"
+      ]
+    }
+  ],
+  "asset": [
+    {
+      "event": "request",
+      "role": "consumer",
+      "at_ms": 1,
+      "value": "sample"
+    },
+    {
+      "event": "result",
+      "role": "provider",
+      "at_ms": 101,
+      "value": {
+        "asset_id": "motor",
+        "revision": 2
+      }
+    }
+  ],
+  "simulation": [
+    {
+      "event": "request",
+      "role": "consumer",
+      "at_ms": 1,
+      "value": "sample"
+    },
+    {
+      "event": "result",
+      "role": "provider",
+      "at_ms": 101,
+      "value": {
+        "tick": 13,
+        "reading": "23"
+      }
+    }
+  ],
+  "component": [
+    {
+      "event": "request",
+      "role": "consumer",
+      "at_ms": 1,
+      "value": "sample"
+    },
+    {
+      "event": "result",
+      "role": "provider",
+      "at_ms": 101,
+      "value": {
+        "major": 1,
+        "minor": 2,
+        "feature": true
+      }
+    }
+  ],
+  "tensor": [
+    {
+      "event": "request",
+      "role": "consumer",
+      "at_ms": 1,
+      "value": "sample"
+    },
+    {
+      "event": "result",
+      "role": "provider",
+      "at_ms": 101,
+      "value": {
+        "model_id": "demo",
+        "matrix": [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "-1",
+            "0.1"
+          ]
+        ]
+      }
+    }
+  ],
+  "diagnostic": [
+    {
+      "event": "request",
+      "role": "consumer",
+      "at_ms": 1,
+      "value": "sample"
+    },
+    {
+      "event": "result",
+      "role": "provider",
+      "at_ms": 101,
+      "value": {
+        "supplier": "vendor",
+        "code": 1001,
+        "status": "stored"
+      }
+    }
+  ]
+}
