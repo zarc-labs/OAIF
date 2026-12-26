@@ -6,6 +6,7 @@ from pathlib import Path
 import subprocess
 
 from inventory import read
+from profile_review import dispositions
 
 OUT = Path("release-review")
 
@@ -68,7 +69,7 @@ def collect():
     save("05-ownership", dict(
         authority="4.0 candidate remains public. No approved edition 5 grammar.",
         experiment="edition5/model.py", historical_profiles=read("schemas/profiles.json"),
-        candidate_profiles=["bounded@1", "monotonic@1", "virtual@1", "lifecycle@1", "observations@1"],
+        profile_dispositions=dispositions(), candidate_profiles=["stream@1", "bounded@1", "monotonic@1", "virtual@1", "lifecycle@1", "observations@1"],
         composition="Exact references and locks only", evolution="Changed paths and quantity domains",
         boundaries=read("edition5/review-boundaries.json"),
         migration=read("migration.json"), index=inventory["successors"]))
@@ -98,7 +99,8 @@ def collect():
                                  for r in records if r["record_class"] == "language_sdk"},
                             source_commands=commands, platform=os.environ["RUNNER_OS"],
                             compilers=Path("generated/versions.txt").read_text().splitlines(),
-                            package="Edition 5 installed distribution NOT_ASSESSED",
+                            package=dict(scope="Isolated Python CLI zipapp. No wheel qualification.",
+                                         sha256=Path("oaif5.sha256").read_text().split()[0]),
                             generated=read("generated/vectors.json")))
     save("08-conformance", dict(context=context, bindings=bindings,
          tests=Path("review-tests.txt").read_text().splitlines(),

@@ -1,0 +1,76 @@
+{
+  "speed": [
+    {
+      "instance": "a",
+      "at_ms": 0,
+      "event": "open",
+      "role": "provider"
+    },
+    {
+      "instance": "b",
+      "at_ms": 0,
+      "event": "open",
+      "role": "provider"
+    },
+    {
+      "instance": "a",
+      "at_ms": 1,
+      "event": "offer",
+      "seq": 0,
+      "value": 4,
+      "role": "provider"
+    },
+    {
+      "instance": "a",
+      "at_ms": 2,
+      "event": "blocked",
+      "role": "provider"
+    },
+    {
+      "instance": "b",
+      "at_ms": 2,
+      "event": "offer",
+      "seq": 0,
+      "value": 9,
+      "role": "provider"
+    },
+    {
+      "instance": "a",
+      "at_ms": 3,
+      "event": "disconnect",
+      "role": "provider"
+    },
+    {
+      "instance": "b",
+      "at_ms": 4,
+      "event": "consume",
+      "seq": 0,
+      "role": "consumer"
+    },
+    {
+      "instance": "b",
+      "at_ms": 5,
+      "event": "close",
+      "role": "provider"
+    },
+    {
+      "instance": "a",
+      "at_ms": 8,
+      "event": "recover",
+      "role": "provider"
+    },
+    {
+      "instance": "a",
+      "at_ms": 11,
+      "event": "consume",
+      "seq": 0,
+      "role": "consumer"
+    },
+    {
+      "instance": "a",
+      "at_ms": 12,
+      "event": "close",
+      "role": "provider"
+    }
+  ]
+}

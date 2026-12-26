@@ -42,6 +42,7 @@ def main():
             print(json.dumps({key: dict(sha256=digest(mod), imports=mod["imports"],
                                          properties=sorted(mod["properties"]),
                                          interactions=sorted(mod.get("interactions", {})),
+                                         streams=sorted(mod.get("streams", {})),
                                          observations=sorted(mod.get("observations", {}).get("members", {})))
                               for key, mod in bundle["modules"].items()}, sort_keys=True))
         elif args.command == "value":
@@ -68,6 +69,8 @@ def main():
         elif args.command == "card":
             for key, module in sorted(bundle["modules"].items()):
                 print(key)
+                for name, stream in sorted(module.get("streams", {}).items()):
+                    print("  ", name, *stream["profiles"], "capacity", stream["capacity"])
                 for name, obs in sorted(module.get("observations", {}).get("members", {}).items()):
                     print("  ", name, obs["role"], obs["availability"], obs["payload"])
                 for name, prop in sorted(module["properties"].items()):
@@ -83,7 +86,9 @@ def main():
             traces = read(args.traces)
             if not isinstance(traces, dict) or not traces:
                 parser.error("expected a nonempty trace map")
-            print(json.dumps({key: replay(bundle, args.module, key, trace)
+            from streams import verify_stream
+            stream_map = bundle["modules"].get(args.module, {}).get("streams", {})
+            print(json.dumps({key: (verify_stream if key in stream_map else replay)(bundle, args.module, key, trace)
                               for key, trace in traces.items()}, sort_keys=True))
     except (OSError, ValueError) as exc:
         parser.exit(1, str(exc) + "\n")

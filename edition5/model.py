@@ -166,7 +166,7 @@ def validate(bundle):
         match(MODULE, key)
         require(type(mod) is dict, "E_MODULE")
         shape(mod, "imports types properties" + "".join(
-            " " + k for k in ("interactions", "observations") if k in mod))
+            " " + k for k in ("interactions", "observations", "streams") if k in mod))
         if "observations" in mod:
             from observations import check
             check(mod["observations"])
@@ -178,7 +178,7 @@ def validate(bundle):
             require(type(mod[field]) is dict, "E_MAP")
             for name in mod[field]:
                 match(NAME, name)
-        require(mod["types"] or mod["properties"] or mod.get("interactions") or mod.get("observations"), "E_EMPTY")
+        require(mod["types"] or mod["properties"] or mod.get("interactions") or mod.get("observations") or mod.get("streams"), "E_EMPTY")
         for name, spec in mod["types"].items():
             shape(spec, "unit min max step")
             match(r"K|Cel|m/s|Pa|V|A|1", spec["unit"])
@@ -196,6 +196,15 @@ def validate(bundle):
         observed = mod.get("observations", {}).get("members", {})
         require(observed.keys().isdisjoint(interactions) and
                 observed.keys().isdisjoint(mod["properties"]), "E_COLLISION")
+        streams = mod.get("streams", {})
+        require(type(streams) is dict, "E_STREAMS")
+        for name, spec in streams.items():
+            from streams import check_stream
+            match(NAME, name)
+            require(name not in observed and name not in interactions and
+                    name not in mod["properties"], "E_COLLISION")
+            check_stream(spec, {ref for ref in types
+                                if ref.split("/")[0] in [key, *mod["imports"]]})
         for name, machine in interactions.items():
             match(NAME, name)
             require(name not in mod["properties"], "E_COLLISION")

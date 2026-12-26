@@ -179,3 +179,28 @@ The release-review artifact contains ten registers for the exact checkout.
 File inventory alone carries no substantive review credit. The report
 records open findings and missing assessments. Its NO-GO verdict applies
 to final publication. Check other workflow outcomes separately.
+
+## Offline authoring archive and streams
+
+Extract the offline-cli artifact. From its root, with Python 3.12, run
+
+    python oaif5.pyz replay edition5/stream.json --module org.example.telemetry@1.0.0 --traces edition5/stream-trace.json
+
+The archive contains the nine authoring commands and standard-library-only
+helpers. The source conversion, protocol adapters and CI utilities stay outside
+the archive. CI rebuilds it twice and runs commands from a temporary directory
+with site packages and user search paths disabled.
+
+A stream@1 trace has globally nondecreasing millisecond timestamps and an
+event budget. Each instance opens once. Offers start at sequence zero and
+advance by one. Only the consumer may consume the FIFO head. The provider
+records all other events. A full queue permits blocked events and refuses
+new offers. A consumption at the deadline succeeds. A later head requires
+an expired event. Disconnect suspends the instance until recovery. Retain
+preserves the queue and original deadlines. Discard counts queued entries
+as lost. Both policies preserve sequence numbers. Close requires an empty
+queue. Every instance must close. This checks recorded observations only.
+
+The ownership report enumerates all historical profiles from schemas/profiles.json.
+Partial links are review aids. No automatic equivalence or external assurance
+is implied.

@@ -26,6 +26,19 @@ jobs:
           python edition5/source_cases.py > source-cases.jsonl
           python edition5/wire.py migrated.json source-cases.jsonl > binding-results.json
           cat binding-results.json
+      - name: Rebuild and exercise the isolated CLI
+        run: python edition5/package_cli.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: offline-cli-${{ github.sha }}
+          path: |
+            oaif5.pyz
+            oaif5.sha256
+            edition5/stream.json
+            edition5/stream-trace.json
+            edition5/README.md
+            LICENSE
+          if-no-files-found: error
       - uses: actions/setup-node@v4
         with:
           node-version: '22.14.0'

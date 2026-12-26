@@ -33,6 +33,9 @@ def project(bundle):
     paths, channels, operations, report = {}, {}, {}, []
     info = {"title": "OAIF experimental exchange", "version": bundle["format"].split("/")[1]}
     for key, module in sorted(bundle["modules"].items()):
+        for name in module.get("streams", {}):
+            report.append(dict(target="ASYNCAPI", member=key + "/" + name,
+                               payload="NOT_REPRESENTABLE", reason="No stream recovery mapping."))
         for name in module.get("observations", {}).get("members", {}):
             report.append(dict(target="HTTP-OPENAPI/ASYNCAPI", member=key + "/" + name,
                                payload="NOT_REPRESENTABLE",

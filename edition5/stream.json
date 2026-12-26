@@ -1,0 +1,25 @@
+{
+  "format": "oaif/5.0.0-experimental",
+  "modules": {
+    "org.example.telemetry@1.0.0": {
+      "imports": [],
+      "properties": {},
+      "types": {},
+      "streams": {
+        "speed": {
+          "profiles": [
+            "bounded@1",
+            "monotonic@1",
+            "stream@1"
+          ],
+          "capacity": 1,
+          "instances": 2,
+          "limit": 64,
+          "deadline_ms": 10,
+          "recovery": "retain",
+          "payload": "uint32"
+        }
+      }
+    }
+  }
+}
