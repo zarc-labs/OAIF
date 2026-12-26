@@ -640,7 +640,7 @@ tools/native_transport.py,8670f6a2abb1e4ce5d8ce19200b994370aebbfe3,11870,205,tex
 tools/native_v2x.py,5dc94f53c45e2fe298d63472e959ae1740278459,35014,491,text,UTF-8 line scan; Python AST,0,0
 tools/native.py,e1c71fe82c0dd5298f4f7e9f0de966d41f8ab3a9,73436,1078,text,UTF-8 line scan; Python AST,0,0
 tools/plan_audit.py,ceaec69f80511207c8da524bc5d05550e94a9e81,2671,62,text,UTF-8 line scan; Python AST,0,0
-tools/production_readiness.py,8f2644bb21ddd213b8e9988b65602176b20ecf54,6461,146,text,UTF-8 line scan; Python AST,1,0
+tools/production_readiness.py,ddab674420f2cac7acf4f6c208109ade0dddb8d7,6439,145,text,UTF-8 line scan; Python AST,1,0
 tools/review_census.py,9dd40cf5b9a1ac1a2c12869a0943737277f89863,22905,415,text,UTF-8 line scan; Python AST,0,0
 tools/version_sync.py,7a7f3412b267141bd8985d0e170d50623966497a,13315,242,text,UTF-8 line scan; Python AST,0,0
 VERSION,fcdb2e109f68cff5600955a73908885fe8599bb4,6,1,text,UTF-8 line scan,0,0
