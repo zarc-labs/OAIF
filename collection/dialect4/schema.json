@@ -1,5 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zarc-labs.github.io/OAIF/schemas/4/dialect4/schema.json",
   "title": "OAIF 4.0.0 offline authoring dialect",
   "type": "object",
   "properties": {
@@ -95,7 +96,9 @@
                   "pattern": "^[A-Za-z][A-Za-z0-9_]{0,79}$"
                 },
                 "additionalProperties": {
-                  "type": "integer"
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
                 }
               }
             },

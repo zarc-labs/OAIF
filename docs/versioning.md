@@ -56,10 +56,8 @@ constants in `oaif/architecture.py`, `oaif/artifacts.py`, `oaif/baseline.py`, `o
 1. Edit `VERSION`. It carries one line and nothing else.
 2. Run `python tools/version_sync.py`. It validates the figure as `MAJOR.MINOR.PATCH`, rewrites the
    single `__version__` binding, and prints every other site it found with the reason it kept it. Add
-   `--check` to a CI step to make the same comparison without writing; exit status 1 means the two
-   authorities disagree and 2 means the tool refused to act.
-3. Re-pin the release-addressed records: the freeze record and the candidate version in
-   `governance/release-gates.json`. These are the release-category sites a bump is expected to move.
+   `--check` to a CI step to check the packaged metadata and current release gate record against `VERSION` without writing; exit status 1 means a release-bound record disagrees and 2 means the tool refused to act.
+3. Re-pin the release-addressed freeze record and prepare a new controlled candidate gate record naming the version from `VERSION`. The record's embedded identity binds evidence to a specific release; it is not a second version authority. An old approved gate record must never be repinned to a new release by bulk substitution. The version check refuses a stale gate identity rather than transferring approvals.
 4. Regenerate the records whose bytes are produced rather than authored, and re-run
    `python -m oaif baseline-verify` plus the specification suite from the release revision.
 

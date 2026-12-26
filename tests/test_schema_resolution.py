@@ -578,10 +578,8 @@ class SchemaResolution(unittest.TestCase):
 # of them is read by any Draft 2020-12 checker in the suite, so an invalid commit to the grammar the
 # collection speaks passes CI (2026-12-24 audit row O1-018). The census below widens the *validity*
 # leg over the tracked inventory -- tracked paths, so a host-built ``.pyc`` or a scratch file cannot
-# join it -- while the ``$id``-addresses-itself rule stays where the dialect cannot satisfy it: the
-# normative grammar declares no ``$id`` at all, and the extension schemas use the ``oaif:artifact/``
-# form rather than a URL path. Identifying the dialect is a separate open question, not something a
-# coverage widening decides here.
+# join it -- and the URL identity rule now includes the normative dialect at its own canonical
+# address. The extension schemas still use the ``oaif:artifact/`` form rather than a URL path.
 # ---------------------------------------------------------------------------
 
 DRAFT_2020_12 = "https://json-schema.org/draft/2020-12/schema"
@@ -630,6 +628,10 @@ class PublishedSchemaValidity(unittest.TestCase):
 
     def test_sr_url_identified_documents_address_themselves(self):
         """The $id rule the schemas/ leg carries, extended only as far as the forms actually use it."""
+        from oaif import GRAMMAR_MAJOR
+        grammar = json.loads((ROOT / NORMATIVE_GRAMMAR).read_text(encoding="utf-8"))
+        self.assertEqual(grammar.get("$id"),
+                         f"https://zarc-labs.github.io/OAIF/schemas/{GRAMMAR_MAJOR}/dialect4/schema.json")
         checked = 0
         for rel in self.documents():
             document = json.loads((ROOT / rel).read_text(encoding="utf-8"))

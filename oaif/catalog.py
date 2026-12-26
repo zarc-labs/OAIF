@@ -11,7 +11,7 @@ leaf has no edge back out, so the arrangement cannot form a cycle. ``PROFILE_GRO
 ``ALL_PROFILES`` stay resolvable from this module because ``oaif.status``, ``oaif.vocabulary`` and the
 published projections read them through it.
 """
-from .contract import data_path,load,structural,fail
+from .contract import data_path,load,structural,fail,digest,validate
 from .profile_registry import (ALL_PROFILES, MODEL_PROFILES, NATIVE_PROFILES, PROFILE_GROUPS,
                                PROFILE_VERSION, WIRE_PROFILES)
 
@@ -25,6 +25,23 @@ EVIDENCE_BASES=frozenset(("DEVICE_EXERCISED","HOST_BINDING_ONLY","ABSENCE_REFUTE
 # device was reached; it exercises no device capability, so it cannot be promoted by its own result.
 ABSENCE_REFUTED="ABSENCE_REFUTED"
 DEVICE_BASES=frozenset(("DEVICE_EXERCISED",))
+
+def native_plan(contract: dict, member: str, profile: str) -> dict:
+    """Declare one native review profile without importing or executing a provider."""
+    validate(contract)
+    if not isinstance(profile,str) or profile not in NATIVE_PROFILES:
+        fail("profile","unknown native profile")
+    if not isinstance(member,str) or member not in contract["members"]:
+        fail("member","unknown member")
+    m=contract["members"][member]
+    if m["kind"]!="property" or m.get("type")!="uint32" or m.get("access")!="read":
+        fail("member","native slice requires read-only uint32 property")
+    if contract.get("profiles") or contract.get("facets") or contract.get("required_extensions"):
+        fail("contract","specialized semantics require separate admission")
+    return {"format":f"oaif.native-plan/{PROFILE_VERSION}","profile":profile,"profile_version":PROFILE_VERSION,
+            "contract":{"id":contract["id"],"version":contract["version"],"sha256":digest(contract)},
+            "member":member,"technology":NATIVE_PROFILES[profile],"scope":"ONE_MEMBER_NATIVE_REVIEW_ONLY"}
+
 
 def entries() -> list:
     catalog=load(data_path("bindings/catalog.json"))

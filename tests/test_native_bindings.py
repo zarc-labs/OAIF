@@ -506,7 +506,7 @@ class NativeBindings(unittest.TestCase):
             self.skipTest(
                 "OAIF_ORT_INCLUDE is not exported, so the ONNX Runtime native header leg cannot "
                 "run: the 'Acquire pinned ONNX Runtime SDK test inputs' step of "
-                ".github/workflows/verify.yml downloads, verifies and exports the header root for "
+                ".github/actions/native-verification/action.yml downloads, verifies and exports the header root for "
                 f"the pinned onnxruntime=={pin}; off-CI, run `python tools/native_headers.py` and "
                 "export the lines it prints. The leg is covered by the required consolidated "
                 "verification verdict job in CI.")
@@ -660,7 +660,7 @@ class NativeBindings(unittest.TestCase):
             self.assertEqual(holders,["tools/native_pins.py"],
                              f"the fetched digest for {name} is written in {len(holders)} places "
                              f"{holders}; one record is the point of this gate")
-        workflow=(ROOT/".github"/"workflows"/"verify.yml").read_text(encoding="utf-8")
+        workflow=(ROOT/".github"/"actions"/"native-verification"/"action.yml").read_text(encoding="utf-8")
         marker="- name: Acquire pinned ONNX Runtime SDK test inputs"
         self.assertIn(marker,workflow,"the workflow no longer fetches the ONNX Runtime header")
         step=workflow.split(marker,1)[1].split("- name:",1)[0]

@@ -45,15 +45,18 @@ fixed engineering reference point, "**not an approved normative standard or prod
 | `production_qualification` | `NOT_RUN` |
 | `security_and_trust_qualification` | `NOT_RUN` |
 | `supply_chain_integrity` | `NOT_RUN` |
-| `release_authorization` | `NOT_GRANTED` |
+| `release_authorization` | `GRANTED` (owner decision 2026-12-26, `governance/owner-decisions-2026-12-26.md`; it authorises a tag and publishes none) |
 | `consumer_cutover` | `NOT_AUTHORIZED` |
 | `binding_reference_slice_campaign` | `LOCAL_PASS` |
 | `global_binding_completion` | `BLOCKED` |
 | `design_baseline_freeze` | `OWNER_DIRECTED_CANDIDATE_FREEZE` |
 
-One gate is recorded against this repository's own direction, one describes a locally-passing
-reference-slice campaign, one records a blocked backlog, and one records a freeze that is not a
-release. Twelve of the fifteen are open. No gate is green.
+Two of the fifteen now carry a positive owner decision: `normative_admission` of 2026-12-24 and
+`release_authorization` of 2026-12-26, the latter authorising a tag and publishing none. One each records a
+direction, a locally-passing campaign, a blocked backlog and a freeze that is not a release. That is six; the
+remaining nine are open on evidence — eight `NOT_*` clearance or qualification states plus `consumer_cutover:
+NOT_AUTHORIZED` — and no gate reads `PASS`: a grant is a decision, not an artifact, and none of these states is
+externally pinned.
 
 ### Every gate state is self-attested
 
@@ -219,7 +222,9 @@ decisions are in `specification/architecture.md` and in the dated records under 
 they can be read against the revision they describe.
 
 **No approval for the candidate.** The candidate calls itself `FROZEN_REVIEW_CANDIDATE` in three
-places and `release_authorization` reads `NOT_GRANTED`. No completion percentage is asserted anywhere
+places, and `release_authorization` reads `GRANTED` only since the owner decision of 2026-12-26 at
+`governance/owner-decisions-2026-12-26.md`, which authorises a tag and records no review, no rights
+position and no qualification. No completion percentage is asserted anywhere
 in this repository; `governance/completion-dashboard.md` is a derived view of per-row states, not a
 score.
 

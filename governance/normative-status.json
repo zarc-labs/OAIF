@@ -2,12 +2,12 @@
   "actor": "DELEGATED_AGENT",
   "baseline_revision": "b3ee4be66669e742033a3a48876c42e82519b568",
   "counts": {
-    "informative": 557,
+    "informative": 525,
     "normative": 29,
     "historical": 24,
-    "rationale": 49,
+    "rationale": 20,
     "compatibility": 1,
-    "rows": 660
+    "rows": 599
   },
   "format": "oaif.normative-status/4.0.0",
   "generated_by": "governance/adr/derive-normative-status.py",
@@ -55,6 +55,11 @@
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
+    ".github/actions/native-verification/action.yml": {
+      "basis": "R15; ledger UNLISTED/unclassified -- CI process artifact; it enforces, it does not oblige an implementer",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
     ".github/dependabot.yml": {
       "basis": "R15; ledger PRESERVE/ci-template -- CI process artifact; it enforces, it does not oblige an implementer",
       "review_status": "NOT_RECORDED",
@@ -81,11 +86,6 @@
       "status": "informative"
     },
     ".github/workflows/verify-collection-4.yml": {
-      "basis": "R15; ledger MIGRATE/ci-workflow -- CI process artifact; it enforces, it does not oblige an implementer",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
-    ".github/workflows/verify-coverage.yml": {
       "basis": "R15; ledger MIGRATE/ci-workflow -- CI process artifact; it enforces, it does not oblige an implementer",
       "review_status": "NOT_RECORDED",
       "status": "informative"
@@ -187,11 +187,6 @@
     },
     "collection/README.md": {
       "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/markdown-document -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
-    "collection/REVIEW-2026-12-22.md": {
-      "basis": "R14; ledger PRESERVE/markdown-document -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
@@ -526,7 +521,7 @@
       "status": "informative"
     },
     "collection/dialect4/schema.json": {
-      "basis": "R4-EXCEPTION; ledger MIGRATE/authoring-tool-module -- the normative record grammar and the sole claimant to the bare \"oaif/4.0.0\" token since owner decision G-1 of 2026-12-23: declares const \"oaif/4.0.0\" at :7 with required ['format', 'identity', 'revision', 'purpose', 'types', 'interactions'], which shares only the token field with schemas/interface.schema.json:1459 at \"oaif/3.0.0\" while requiring ['identity', 'interactions', 'purpose', 'revision'], which that document does not declare, so no record conforms to both and the two tokens are what keep the two languages apart -- governance/authority-model.md section 5",
+      "basis": "R4-EXCEPTION; ledger MIGRATE/authoring-tool-module -- the normative record grammar and the sole claimant to the bare \"oaif/4.0.0\" token since owner decision G-1 of 2026-12-23: declares const \"oaif/4.0.0\" at :8 with required ['format', 'identity', 'revision', 'purpose', 'types', 'interactions'], which shares only the token field with schemas/interface.schema.json:1459 at \"oaif/3.0.0\" while requiring ['identity', 'interactions', 'purpose', 'revision'], which that document does not declare, so no record conforms to both and the two tokens are what keep the two languages apart -- governance/authority-model.md section 5",
       "review_status": "NOT_RECORDED",
       "status": "normative"
     },
@@ -557,11 +552,6 @@
     },
     "collection/manifest.json": {
       "basis": "R14; ledger MIGRATE (OWNER DECISION G-2 LANDED 2026-12-23)/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
-    "collection/review-census-2f2a57f.csv": {
-      "basis": "R14; ledger PRESERVE/record-tabulation -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
@@ -1455,6 +1445,11 @@
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
+    "governance/owner-decisions-2026-12-26.md": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
     "governance/ownership/acquisition-register.md": {
       "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
       "review_status": "NOT_RECORDED",
@@ -1600,7 +1595,12 @@
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "governance/relocation/review-census-c9eb872.csv": {
+    "governance/relocation/retired-artifacts.json": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/relocation/review-census-95d7343.csv": {
       "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
       "review_status": "NOT_RECORDED",
       "status": "informative"
@@ -1835,41 +1835,6 @@
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
-    "research/ai-hpc-platform-probes-2026-12-21.md": {
-      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
-      "review_status": "NOT_RECORDED",
-      "status": "rationale"
-    },
-    "research/ai-hpc-slice-design-opencl-2026-12-21.md": {
-      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
-      "review_status": "NOT_RECORDED",
-      "status": "rationale"
-    },
-    "research/ai-hpc-slice-design-sycl-2026-12-21.md": {
-      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
-      "review_status": "NOT_RECORDED",
-      "status": "rationale"
-    },
-    "research/ai-hpc-slice-design-vulkan-2026-12-21.md": {
-      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
-      "review_status": "NOT_RECORDED",
-      "status": "rationale"
-    },
-    "research/arxml-binding-drafts-2026-12-21.md": {
-      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
-      "review_status": "NOT_RECORDED",
-      "status": "rationale"
-    },
-    "research/asam-family-gap-draft-2026-12-21.md": {
-      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
-      "review_status": "NOT_RECORDED",
-      "status": "rationale"
-    },
-    "research/binding-depth-model-2026-12-21.md": {
-      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
-      "review_status": "NOT_RECORDED",
-      "status": "rationale"
-    },
     "research/catalog-test-inventory-2026-12-21.md": {
       "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
       "review_status": "NOT_RECORDED",
@@ -1880,22 +1845,12 @@
       "review_status": "NOT_RECORDED",
       "status": "rationale"
     },
-    "research/dds-tsn-mapping-note-2026-12-21.md": {
-      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
-      "review_status": "NOT_RECORDED",
-      "status": "rationale"
-    },
     "research/dlt-exclusion-disposition-2026-12-21.md": {
       "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
       "review_status": "NOT_RECORDED",
       "status": "rationale"
     },
     "research/eclipse-platform-mapping-2026-12-21.md": {
-      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
-      "review_status": "NOT_RECORDED",
-      "status": "rationale"
-    },
-    "research/flexray-isobus-slice-plan-2026-12-21.md": {
       "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
       "review_status": "NOT_RECORDED",
       "status": "rationale"
@@ -1915,27 +1870,7 @@
       "review_status": "NOT_RECORDED",
       "status": "rationale"
     },
-    "research/global-sdv-coverage-2026-12-18/refine-existing-drafts-2026-12-21.md": {
-      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
-      "review_status": "NOT_RECORDED",
-      "status": "rationale"
-    },
-    "research/gsdv-47-obligation-refinement-draft-2026-12-21.md": {
-      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
-      "review_status": "NOT_RECORDED",
-      "status": "rationale"
-    },
-    "research/gsdv-new-requirement-drafts-2026-12-21.md": {
-      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
-      "review_status": "NOT_RECORDED",
-      "status": "rationale"
-    },
     "research/independent-conformance-program-design-2026-12-21.md": {
-      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
-      "review_status": "NOT_RECORDED",
-      "status": "rationale"
-    },
-    "research/normative-admission-readiness-2026-12-21.md": {
       "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
       "review_status": "NOT_RECORDED",
       "status": "rationale"
@@ -1950,42 +1885,12 @@
       "review_status": "NOT_RECORDED",
       "status": "rationale"
     },
-    "research/opc-ua-fx-tracking-2026-12-21.md": {
-      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
-      "review_status": "NOT_RECORDED",
-      "status": "rationale"
-    },
-    "research/open-issue-gap-assessment-2026-12-23.md": {
-      "basis": "R11; ledger UNLISTED/unclassified -- dated design rationale and derivation input; it states no obligation",
-      "review_status": "NOT_RECORDED",
-      "status": "rationale"
-    },
     "research/otx-sovd-slice-plan-2026-12-21.md": {
       "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
       "review_status": "NOT_RECORDED",
       "status": "rationale"
     },
-    "research/planned-row-binding-scope-drafts-2026-12-21.md": {
-      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
-      "review_status": "NOT_RECORDED",
-      "status": "rationale"
-    },
-    "research/publisher-rereads-2026-12-23.md": {
-      "basis": "R11; ledger UNLISTED/unclassified -- dated design rationale and derivation input; it states no obligation",
-      "review_status": "NOT_RECORDED",
-      "status": "rationale"
-    },
-    "research/qualification-campaign-plan-2026-12-21.md": {
-      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
-      "review_status": "NOT_RECORDED",
-      "status": "rationale"
-    },
     "research/r155-csms-traceability-mapping-2026-12-21.md": {
-      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
-      "review_status": "NOT_RECORDED",
-      "status": "rationale"
-    },
-    "research/reference-audit-2026-12-20.md": {
       "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
       "review_status": "NOT_RECORDED",
       "status": "rationale"
@@ -2000,37 +1905,7 @@
       "review_status": "NOT_RECORDED",
       "status": "rationale"
     },
-    "research/safety-attribute-vocabulary-draft-2026-12-21.md": {
-      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
-      "review_status": "NOT_RECORDED",
-      "status": "rationale"
-    },
-    "research/soafee-deployment-interface-scoping-2026-12-21.md": {
-      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
-      "review_status": "NOT_RECORDED",
-      "status": "rationale"
-    },
     "research/sovd-attribution-amendment-2026-12-21.md": {
-      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
-      "review_status": "NOT_RECORDED",
-      "status": "rationale"
-    },
-    "research/spec-gap-drafts-2026-12-21/README.md": {
-      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
-      "review_status": "NOT_RECORDED",
-      "status": "rationale"
-    },
-    "research/spec-gap-drafts-2026-12-21/decision-register-draft.md": {
-      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
-      "review_status": "NOT_RECORDED",
-      "status": "rationale"
-    },
-    "research/spec-gap-drafts-2026-12-21/liveness-supervision-primitives-draft.md": {
-      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
-      "review_status": "NOT_RECORDED",
-      "status": "rationale"
-    },
-    "research/spec-gap-drafts-2026-12-21/match-result-schema-draft.md": {
       "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
       "review_status": "NOT_RECORDED",
       "status": "rationale"
@@ -2052,26 +1927,6 @@
     },
     "research/third-party-inventory-2026-12-20/third-party-inventory.cdx.json": {
       "basis": "R11; ledger PRESERVE/research-record -- dated design rationale and derivation input; it states no obligation",
-      "review_status": "NOT_RECORDED",
-      "status": "rationale"
-    },
-    "research/update-lifecycle-interface-semantics-2026-12-21.md": {
-      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
-      "review_status": "NOT_RECORDED",
-      "status": "rationale"
-    },
-    "research/w3c-process-2026-12-23.md": {
-      "basis": "R11; ledger UNLISTED/unclassified -- dated design rationale and derivation input; it states no obligation",
-      "review_status": "NOT_RECORDED",
-      "status": "rationale"
-    },
-    "research/wot-td2-binding-registry-tracking-2026-12-21.md": {
-      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
-      "review_status": "NOT_RECORDED",
-      "status": "rationale"
-    },
-    "research/wot-td2-oaif-mapping-draft-2026-12-21.md": {
-      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
       "review_status": "NOT_RECORDED",
       "status": "rationale"
     },
@@ -2111,7 +1966,7 @@
       "status": "normative"
     },
     "schemas/interface.schema.json": {
-      "basis": "R4-EXCEPTION; the interface document grammar, re-labelled a compatibility representation by owner decision G-1 of 2026-12-23 rather than a normative one: :1459 declares const \"oaif/3.0.0\" with required ['format', 'id', 'version', 'description', 'members'], the identity the 25 declarations under collection/contracts/ already carried, and the normative record grammar is collection/dialect4/schema.json:7 at \"oaif/4.0.0\". The two languages remain disjoint -- this document requires ['description', 'id', 'members', 'version'], none of which the normative schema declares -- so the supported mapping between them is the limited field projection in governance/relocation/dialect4-contract-crosswalk.md, never a semantic equivalence; seven capabilities carried here and not by the normative grammar are enumerated with a declared carrier or a documented successor in grammar/capability-matrix.md",
+      "basis": "R4-EXCEPTION; the interface document grammar, re-labelled a compatibility representation by owner decision G-1 of 2026-12-23 rather than a normative one: :1459 declares const \"oaif/3.0.0\" with required ['format', 'id', 'version', 'description', 'members'], the identity the 25 declarations under collection/contracts/ already carried, and the normative record grammar is collection/dialect4/schema.json:8 at \"oaif/4.0.0\". The two languages remain disjoint -- this document requires ['description', 'id', 'members', 'version'], none of which the normative schema declares -- so the supported mapping between them is the limited field projection in governance/relocation/dialect4-contract-crosswalk.md, never a semantic equivalence; seven capabilities carried here and not by the normative grammar are enumerated with a declared carrier or a documented successor in grammar/capability-matrix.md",
       "review_status": "NOT_RECORDED",
       "status": "compatibility"
     },
@@ -2159,166 +2014,6 @@
       "basis": "R4; ledger PRESERVE/json-schema -- structural authority for the shape it declares",
       "review_status": "NOT_RECORDED",
       "status": "normative"
-    },
-    "sdk/C/manifest.json": {
-      "basis": "R14; ledger REGENERATE/generated-language-manifest -- generated language representation; regenerated, not edited",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
-    "sdk/C/oaif_contract.h": {
-      "basis": "R14; ledger REGENERATE/language-representation -- generated language representation; regenerated, not edited",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
-    "sdk/C/oaif_roundtrip.c": {
-      "basis": "R14; ledger REGENERATE/language-representation -- generated language representation; regenerated, not edited",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
-    "sdk/C_PLUS/manifest.json": {
-      "basis": "R14; ledger REGENERATE/generated-language-manifest -- generated language representation; regenerated, not edited",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
-    "sdk/C_PLUS/oaif_contract.hpp": {
-      "basis": "R14; ledger REGENERATE/language-representation -- generated language representation; regenerated, not edited",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
-    "sdk/C_PLUS/oaif_roundtrip.cpp": {
-      "basis": "R14; ledger REGENERATE/language-representation -- generated language representation; regenerated, not edited",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
-    "sdk/C_SHARP/OaifContract.cs": {
-      "basis": "R14; ledger REGENERATE/language-representation -- generated language representation; regenerated, not edited",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
-    "sdk/C_SHARP/manifest.json": {
-      "basis": "R14; ledger REGENERATE/generated-language-manifest -- generated language representation; regenerated, not edited",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
-    "sdk/GO/manifest.json": {
-      "basis": "R14; ledger REGENERATE/generated-language-manifest -- generated language representation; regenerated, not edited",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
-    "sdk/GO/oaif_contract.go": {
-      "basis": "R14; ledger REGENERATE/language-representation -- generated language representation; regenerated, not edited",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
-    "sdk/JAVA/OaifContract.java": {
-      "basis": "R14; ledger REGENERATE/language-representation -- generated language representation; regenerated, not edited",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
-    "sdk/JAVA/manifest.json": {
-      "basis": "R14; ledger REGENERATE/generated-language-manifest -- generated language representation; regenerated, not edited",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
-    "sdk/JAVASCRIPT/manifest.json": {
-      "basis": "R14; ledger REGENERATE/generated-language-manifest -- generated language representation; regenerated, not edited",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
-    "sdk/JAVASCRIPT/oaif_contract.mjs": {
-      "basis": "R14; ledger REGENERATE/language-representation -- generated language representation; regenerated, not edited",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
-    "sdk/JAVASCRIPT/oaif_roundtrip.mjs": {
-      "basis": "R14; ledger REGENERATE/language-representation -- generated language representation; regenerated, not edited",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
-    "sdk/KOTLIN/OaifContract.kt": {
-      "basis": "R14; ledger REGENERATE/language-representation -- generated language representation; regenerated, not edited",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
-    "sdk/KOTLIN/manifest.json": {
-      "basis": "R14; ledger REGENERATE/generated-language-manifest -- generated language representation; regenerated, not edited",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
-    "sdk/PYTHON/manifest.json": {
-      "basis": "R14; ledger REGENERATE/generated-language-manifest -- generated language representation; regenerated, not edited",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
-    "sdk/PYTHON/oaif_contract.py": {
-      "basis": "R14; ledger REGENERATE/python-source -- generated language representation; regenerated, not edited",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
-    "sdk/PYTHON/oaif_roundtrip.py": {
-      "basis": "R14; ledger REGENERATE/python-source -- generated language representation; regenerated, not edited",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
-    "sdk/RUST/manifest.json": {
-      "basis": "R14; ledger REGENERATE/generated-language-manifest -- generated language representation; regenerated, not edited",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
-    "sdk/RUST/oaif_contract.rs": {
-      "basis": "R14; ledger REGENERATE/language-representation -- generated language representation; regenerated, not edited",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
-    "sdk/RUST/oaif_roundtrip.rs": {
-      "basis": "R14; ledger REGENERATE/language-representation -- generated language representation; regenerated, not edited",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
-    "sdk/SWIFT/OaifContract.swift": {
-      "basis": "R14; ledger REGENERATE/language-representation -- generated language representation; regenerated, not edited",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
-    "sdk/SWIFT/manifest.json": {
-      "basis": "R14; ledger REGENERATE/generated-language-manifest -- generated language representation; regenerated, not edited",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
-    "sdk/TYPESCRIPT/manifest.json": {
-      "basis": "R14; ledger REGENERATE/generated-language-manifest -- generated language representation; regenerated, not edited",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
-    "sdk/TYPESCRIPT/oaif_contract.ts": {
-      "basis": "R14; ledger REGENERATE/language-representation -- generated language representation; regenerated, not edited",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
-    "sdk/TYPESCRIPT/oaif_roundtrip.ts": {
-      "basis": "R14; ledger REGENERATE/language-representation -- generated language representation; regenerated, not edited",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
-    "sdk/WEBASSEMBLY/manifest.json": {
-      "basis": "R14; ledger REGENERATE/generated-language-manifest -- generated language representation; regenerated, not edited",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
-    "sdk/WEBASSEMBLY/oaif_contract.wat": {
-      "basis": "R14; ledger REGENERATE/language-representation -- generated language representation; regenerated, not edited",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
-    "sdk/WIT_WASI/manifest.json": {
-      "basis": "R14; ledger REGENERATE/generated-language-manifest -- generated language representation; regenerated, not edited",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
-    "sdk/WIT_WASI/oaif_contract.wit": {
-      "basis": "R14; ledger REGENERATE/language-representation -- generated language representation; regenerated, not edited",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
     },
     "specification/architecture.md": {
       "basis": "R3-EXCEPTION; an ISO/IEC/IEEE 42010 architecture description whose own :241 refuses to model a decision register; it explains and disclaims, it does not oblige",

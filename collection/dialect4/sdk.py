@@ -2,7 +2,7 @@
 import keyword
 import json
 from pathlib import Path
-from model import Contract, ModelError, require, canonical, syntax_vocabulary
+from model import Contract, DIALECT_IDENTITY, ModelError, require, canonical, syntax_vocabulary
 
 
 def python_sdk(contract: Contract):
@@ -11,8 +11,8 @@ def python_sdk(contract: Contract):
     def ref(t):
         return {"uint32":"str","uint64":"str","int32":"str","int64":"str","rational":"str","bool":"bool"}.get(t, t)
     for t in types:
-        require(not keyword.iskeyword(t) and t not in {"TypedDict","Literal","NotRequired","TypeAlias","Annotated","str","bool","list","dict","object"}, "Python SDK incompatible identifier")
-    lines = ["# Generated from an OAIF 4.0.0 contract; representation aliases, not runtime validation.",
+        require(not keyword.iskeyword(t) and t not in {"TypedDict","Literal","NotRequired","TypeAlias","Annotated","str","bool","list","dict","object","INTERACTIONS"}, "Python SDK incompatible identifier")
+    lines = [f"# Generated from an OAIF {DIALECT_IDENTITY} contract; representation aliases, not runtime validation.",
              "from __future__ import annotations",
              "from typing import TypedDict, Literal, NotRequired, TypeAlias", ""]
     done = set()
@@ -66,7 +66,7 @@ def javascript_sdk(contract: Contract):
         "classes": {name: {"parts": vocabulary["classes"][name]["parts"]} for name in used},
     }
     # Generated local descriptor and exact-value checker; no transport.
-    return ("// Generated OAIF 4.0.0 declaration; no network or device binding.\n"
+    return (f"// Generated OAIF {DIALECT_IDENTITY} declaration; no network or device binding.\n"
             "export const declaration = " + canonical(doc) + ";\n"
             "export const syntaxClasses = " + canonical(payload) + ";\n"
             "export function interaction(name) {\n"
@@ -89,18 +89,21 @@ def rust_sdk(contract: Contract):
         "yield", "try",
     }
     for type_name, spec in types.items():
-        require(type_name not in reserved, "Rust SDK incompatible type identifier")
+        require(type_name not in reserved | {"String", "Vec", "Option", "BTreeMap"},
+                "Rust SDK incompatible type identifier")
         if spec["form"] == "struct":
             require(not (set(spec["fields"]) & reserved), "Rust SDK incompatible field identifier")
         if spec["form"] == "enum":
             require(not (set(spec["symbols"]) & reserved), "Rust SDK incompatible enum identifier")
+        if spec["form"] == "choice":
+            require(not (set(spec["alternatives"]) & reserved), "Rust SDK incompatible choice identifier")
 
     def ref(type_name):
         return {"uint32": "String", "uint64": "String", "int32": "String",
                 "int64": "String", "rational": "String", "bool": "bool"}.get(type_name, type_name)
 
     lines = [
-        "// Generated from an OAIF 4.0.0 contract; representations only, no runtime or transport.",
+        f"// Generated from an OAIF {DIALECT_IDENTITY} contract; representations only, no runtime or transport.",
         "#[allow(unused_imports)]",
         "use std::collections::BTreeMap;",
         "",

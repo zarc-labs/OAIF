@@ -655,8 +655,27 @@ class EnvironmentRecord(unittest.TestCase):
         self.assertEqual(gates["gates"]["external_binding_qualification"], "NOT_RUN",
                          "the external binding qualification gate moved; this lane produced no "
                          "external evidence that could justify it")
-        self.assertEqual(gates["gates"]["release_authorization"], "NOT_GRANTED",
-                         "the release authorization gate moved; no gate value is this lane's to take")
+        # Re-aimed 2026-12-26. This asserted the literal `NOT_GRANTED` while owner decision G-4 of
+        # 2026-12-23 stood, and the claim it carried was about the lane rather than the string: no
+        # value in the gate record is this lane's to take. The owner reversed G-4's no-tag clause on
+        # 2026-12-26 (governance/owner-decisions-2026-12-26.md), so `GRANTED` is the tree's state now
+        # and a literal here would only age. What stays enforced is the lane's own limit: an
+        # affirmative grant has to be an owner act backed by a record in this tree, which is the one
+        # shape an agent-authored approval cannot take. `tests/test_release_gates.py` refuses the
+        # pairing wholesale; this is the lane-local restatement, and both must move together.
+        self.assertIn(gates["gates"]["release_authorization"], ("GRANTED", "NOT_GRANTED"),
+                      "release_authorization carries a value neither this lane nor the gate record "
+                      "has ever stated, so the field changed shape and this record's prose about it "
+                      "needs re-measuring")
+        if gates["gates"]["release_authorization"] == "GRANTED":
+            entry = gates["decisions"]["release_authorization"]
+            self.assertNotIn("agent", entry["actor"].lower(),
+                             "the release gate reads GRANTED on an agent-authored decision; nothing "
+                             "emitted from this repository approves its own release")
+            self.assertTrue(entry["record"].startswith("governance/"),
+                            "the release decision points outside the tree it claims to bind")
+            self.assertTrue((ROOT / entry["record"]).is_file(),
+                            "the release decision names a record that is not in the checkout")
         self.assertEqual(gates["status"], "FROZEN_REVIEW_CANDIDATE")
 
     def test_er_cited_locations_resolve_to_the_lines_they_are_given_for(self):

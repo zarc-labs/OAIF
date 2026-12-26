@@ -4,14 +4,14 @@ from pathlib import Path
 from jsonschema import Draft202012Validator
 
 from conformance import corpus, verify
-from model import Contract, read_json, require
+from model import Contract, DIALECT_IDENTITY, record_format, read_json, require
 
 HERE = Path(__file__).resolve().parent
 
 
 def check():
     index = read_json(HERE / "collection-index.json")
-    require(index["format"] == "oaif.collection-index/4.0.0", "wrong collection index format")
+    require(index["format"] == record_format("collection-index"), "wrong collection index format")
     schema = Draft202012Validator(read_json(HERE / "schema.json"))
     schema.check_schema(schema.schema)
     actual = {p.name for p in (HERE / "contracts").glob("*.json")}
@@ -46,6 +46,6 @@ def check():
 
 if __name__ == "__main__":
     documents, members, cases, study_cases, engineering_cases = check()
-    print(f"OAIF 4.0.0 portable contract check: {documents} indexed declarations, "
+    print(f"OAIF {DIALECT_IDENTITY} portable contract check: {documents} indexed declarations, "
           f"{members} members, {cases + study_cases + engineering_cases} value cases; "
           f"no provider execution.")

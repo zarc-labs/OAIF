@@ -529,11 +529,27 @@ file's own provenance that `self_attested` is true and `external_pinned_record` 
 `security_and_trust_qualification` NOT_RUN, `supply_chain_integrity` NOT_RUN,
 `consumer_cutover` NOT_AUTHORIZED, `release_authorization` NOT_GRANTED.
 
-One value in that list is not what it was when this section was first written. `normative_admission` reads `APPROVED` by the owner decision of 2026-12-24 at `governance/adr/normative-admission-2026-12-24.md`, with the `decisions` entry this gate's own `planned_method` field prescribed: actor `PROJECT_OWNER`, date `2026-12-24`, record path that file. The heading still holds in the sense it was written in -- this register moves no gate, and the act that moved this one was the owner's, recorded where the schema demanded. Nothing else changed, and `release_authorization` stays `NOT_GRANTED` under owner decision G-4 of 2026-12-23.
+One value in that list is not what it was when this section was first written. `normative_admission` reads `APPROVED` by the owner decision of 2026-12-24 at `governance/adr/normative-admission-2026-12-24.md`, with the `decisions` entry this gate's own `planned_method` field prescribed: actor `PROJECT_OWNER`, date `2026-12-24`, record path that file. The heading still holds in the sense it was written in -- this register moves no gate, and the act that moved this one was the owner's, recorded where the schema demanded. Nothing else in that list changed on 2026-12-24, and `release_authorization` read `NOT_GRANTED` under owner decision G-4 of 2026-12-23 until the dated note below.
+
+Dated 2026-12-26, on the one value above this section can no longer state in the present tense. The list at the
+head of this section is a copy of `governance/release-gates.json` at the revision it was written against and is
+not rewritten; this paragraph is the correction beside it. `release_authorization` now reads `GRANTED`, by the
+owner decision of 2026-12-26 recorded at `governance/owner-decisions-2026-12-26.md` with a
+`decisions.release_authorization` entry naming that record, which reverses the no-tag clause of owner decision
+G-4 of 2026-12-23 and nothing else in it. The section heading still holds in the sense it was written in: this
+register moved no gate, and the act that moved this one was the owner's. What the grant bought is permission for
+the release lane to make a `v4.0.0` tag and a GitHub Release at the approved protected `main` commit. It supplied
+no evidence, so `rights_clearance`, `independent_review`, `independent_implementations`,
+`external_binding_qualification`, `hardware_and_runtime_qualification`, `production_qualification`,
+`security_and_trust_qualification`, `supply_chain_integrity` and `consumer_cutover` keep the states listed above;
+the gate record is still self-attested with `external_pinned_record: false` and no externally pinned record; and
+any tag the lane makes will be unsigned, because no signing key or trust anchor is recorded in this repository.
+No `v4.0.0` tag and no `4.0.0` GitHub Release exists at the revision this paragraph lands on, so no row of the
+matrix above moves, and A11's release limb closes on a published artifact rather than on a decision.
 
 ## What this register does not establish
 
-- It is not a review. No reviewer, review date or signature is recorded here, and none exists anywhere in this repository. The one approval in the tree is `normative_admission`, recorded 2026-12-24 in `governance/release-gates.json` as the owner's act with agent-authored text; it is a decision about the specification set, not a review of this register, and it grants no release authority,
+- It is not a review. No reviewer, review date or signature is recorded here, and none exists anywhere in this repository. `normative_admission` is the only gate this register's own measurement moved: recorded 2026-12-24 in `governance/release-gates.json` as the owner's act with agent-authored text, it is a decision about the specification set, not a review of this register, and it grants no release authority,
   and the 99 relocation rows and the rows of `governance/normative-status.json` stay exactly as recorded. That
   register carries 655 rows at the tip this record lands on -- one more than the 654 counted in the content leg that wrote this sentence, because the fold's own census re-key renames a tracked path and the status record keys on the tracked set, which is the mechanism and not a discrepancy -- against 560 at `b3ee4be`, 636 at `31e88e3` and 643 at the tip the earlier reading of this line named
   (`git show <rev>:governance/normative-status.json | python -c "import json,sys;print(len(json.load(sys.stdin)['rows']))"`)

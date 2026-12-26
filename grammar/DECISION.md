@@ -355,11 +355,14 @@ and all four went green again once it read `oaif/3.0.0`. The schema's digest at 
 is the one the freeze manifest republishes; it is not carried here, because a number quoted into prose
 rots the next time the file legitimately moves.
 
-**What G-1 does not do.** It changes no release gate. `release_authorization` stays `NOT_GRANTED`,
-`normative_admission` was `NOT_APPROVED` when this record was written and moved to `APPROVED` on 2026-12-24
+**What G-1 does not do.** It changes no release gate. `release_authorization` was `NOT_GRANTED` when this
+record was written and moved to `GRANTED` on 2026-12-26 by a separate owner decision at
+`governance/owner-decisions-2026-12-26.md`, not by G-1; that decision reverses row G-4's no-tag clause and
+nothing else about it. `normative_admission` was `NOT_APPROVED` when this record was written and moved to `APPROVED` on 2026-12-24
 by a separate owner decision at `governance/adr/normative-admission-2026-12-24.md`, not by G-1,
-`independent_review` stays `NOT_RUN`, `rights_clearance` stays
-`NOT_RECORDED`, and row G-4 of the same record keeps this wave from tagging or releasing. It qualifies no
-binding, raises no evidence level, and asserts nothing about the content of any external standard. That a
+`independent_review` stays `NOT_RUN`, and `rights_clearance` stays
+`NOT_RECORDED`. Row G-4 of the same record kept this wave from tagging or releasing; it stands as the history
+it describes, and the 2026-12-26 decision records no reviewer, approver or sign-off in its place. G-1 itself
+qualifies no binding, raises no evidence level, and asserts nothing about the content of any external standard. That a
 schema is *authoritative* here means this repository's own contracts are scored against it; it is not a
 claim that any third party, laboratory or regulator has accepted it.

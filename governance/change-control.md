@@ -137,10 +137,10 @@ did not record it.
 
 Applying the rule to the current `4.0.0` candidate, at this baseline: it **fails**. CR-2026-12-001
 below is `SUSPENDED` on exactly the identity token the candidate declares, so the gate is closed by
-the first clause. Independently, `git tag | grep -i "4\.0\.0"` returns nothing (exit 1) against 41
-tags of which the release-shaped ones are `v1.0.0` and `v3.0.0`, so there is no `v4.0.0` tag and no
-release record; and `governance/release-gates.json` still reads `release_authorization: NOT_GRANTED`.
-This document does not change any of that.
+the first clause. Independently, at this baseline `git tag | grep -i "4\.0\.0"` returned nothing (exit 1)
+against 41 tags whose only release-shaped ones are `v1.0.0` and `v3.0.0`: no `v4.0.0` tag, no release record,
+and `release_authorization: NOT_GRANTED` — a value the owner moved to `GRANTED` on 2026-12-26 by
+`governance/owner-decisions-2026-12-26.md`, which mints no tag and records no approver; this document moves no gate, accepts no CR and creates no release.
 
 ## 7. Standards tracking
 

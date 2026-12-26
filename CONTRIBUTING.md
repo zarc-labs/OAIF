@@ -1,7 +1,7 @@
 # Contributing to OAIF
 
 Follow the usability-first design principle in README and the governance guide.
-Use clear English, meaningful names, an example and a traceable acceptance test for every new rule. Keep changes focused, preserve license notices and comply with the Developer Certificate of Origin and repository review policy. Submit to pre-main, verify with the documented commands and request review. No bypass of branch protections or unapproved production claims. Do not include real vehicle data, secrets, restricted OEM interfaces or unsupported certification claims.
+Use clear English, meaningful names, an example and a traceable acceptance test for every new rule. Keep changes focused, preserve license notices and comply with the Developer Certificate of Origin and repository review policy. Submit a focused pull request to protected main from a temporary change branch, verify with the documented commands and request review; delete that branch after integration. No bypass of branch protections or unapproved production claims. Do not include real vehicle data, secrets, restricted OEM interfaces or unsupported certification claims.
 
 ## Commit sign-off
 
@@ -33,8 +33,7 @@ Commit signing is a different question and stays NOT RUN here, re-verified on 20
 
 ## Dependency updates
 
-`.github/dependabot.yml` opens weekly `pip` and `github-actions` pull requests against
-`pre-main`. Such a pull request cannot land as-authored, and this is the gate working as
+`.github/dependabot.yml` retains the `pip` and `github-actions` configuration but sets the scheduled version-update pull-request limit to zero during the freeze. Security fixes and explicitly approved dependency changes target `main`. Such a pull request cannot land as-authored, and this is the gate working as
 designed rather than a defect in it: `governance/baseline-4.0.0.json` carries one
 `(path, size, sha256)` row per tracked file except itself, and `test_exact_frozen_inventory`
 requires those rows to equal the tracked inventory with matching bytes. A requirements bump
@@ -53,8 +52,9 @@ measurements, and a queued or in-flight run is not one. This sequence was reprod
 them"), and the same head with a regenerated record passed all 22 tests.
 
 Whether a dependency may move at all is a separate question from how the record is repaired.
-The tree is a frozen review candidate (`release_authorization: NOT_GRANTED`,
-`status: FROZEN_REVIEW_CANDIDATE`), so accepting an update is an owner decision under freeze
+The tree is still a frozen review candidate (`status: FROZEN_REVIEW_CANDIDATE`); `release_authorization`
+reads `GRANTED` by the owner decision of 2026-12-26 at `governance/owner-decisions-2026-12-26.md`, which
+authorises a tag and leaves the freeze standing, so accepting an update remains an owner decision under freeze
 change control; opening the pull request is not acceptance of it.
 
 ## Public and private surface

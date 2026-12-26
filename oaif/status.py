@@ -14,7 +14,12 @@ reaches the published site unchanged, and so does an admitted one. Dated 2026-12
 gate record carries ``normative_admission: APPROVED`` together with a ``decisions`` entry naming an
 in-tree record path, an actor token and a date, and those three fields reach this record verbatim by
 the same rule -- nothing here decides them, and the record still disclaims every outcome the gate
-record leaves open.
+record leaves open. Dated 2026-12-26: the same rule now carries a second settled value, because the
+owner decision that reversed the no-tag clause of owner decision G-4 put ``release_authorization:
+GRANTED`` beside its own ``decisions`` entry, and that entry's record, actor and date are copied the
+same way. Two settled values are not a qualified estate: every gate that record leaves withheld
+reaches the page with its withheld value still on it, and nothing in this module turns a grant into a
+qualification, a review or a clearance.
 
 This module grants nothing and proves nothing about approval. It records no reviewer, approver or
 signature, it copies a decision only from the committed gate record that holds it, and it does not read
@@ -218,43 +223,80 @@ def identity_refusal(doc_rel: str, rel: str) -> str | None:
 
 # What the published record refuses to assert. Dated 2026-12-24: "normative admission" left this tuple,
 # because the owner decision of that date is recorded in the gate record this surface copies, and a
-# disclaimer of it would be the false statement. Every entry that remains is still undecided in
-# governance/release-gates.json -- production_qualification and release_authorization are NOT_RUN and
-# NOT_GRANTED, independent review is NOT_RUN -- and the record must keep disclaiming them. This says
-# nothing about who decided, and it is not a reviewer, approver or signature.
+# disclaimer of it would be the false statement. Dated 2026-12-26: "release authorization" left it the
+# same way, on the owner decision that record's decisions entry names -- and it left for the same reason
+# and no wider one, because the surface copies `GRANTED` from that file rather than granting it. Every
+# entry that remains is still undecided in governance/release-gates.json: production qualification and
+# independent review are NOT_RUN and rights clearance is NOT_RECORDED, so the record keeps disclaiming
+# them. A grant authorises a tag; it certifies, qualifies, reviews or clears nothing, it says nothing
+# about who decided, and it is not a reviewer, approver or signature.
 NOT_ASSERTED = (
     "approval", "acceptance", "certification", "conformance", "independent review",
-    "production qualification", "release authorization",
-    "signing or provenance",
+    "production qualification", "signing or provenance",
 )
-# The two lawful values of this_record.human_decision, chosen by what the committed gate record holds.
-# The recorded token names the decision, not a person: no name, reviewer, approver or signature exists.
+# The gates this route can publish as settled, each with the affirmative literal the committed record
+# carries for it and the token its committed decisions entry earns. The two are not synonyms: the
+# admission of 2026-12-24 reads APPROVED, the release grant of 2026-12-26 reads GRANTED, so the value a
+# surface must hold is held per gate rather than compared against one word. A gate absent from this
+# mapping is separated, and an affirmative value there is a refusal at the publication boundary -- it
+# never becomes a token here.
+DECISION_VALUES = {"normative_admission": "APPROVED", "release_authorization": "GRANTED"}
+DECISION_TOKENS = {"normative_admission": "NORMATIVE_ADMISSION_RECORDED",
+                   "release_authorization": "RELEASE_AUTHORIZATION_RECORDED"}
+# The lawful values of this_record.human_decision, chosen by what the committed gate record holds. A
+# recorded token names a decision, never a person: no name, reviewer, approver or signature exists. When
+# both gates are evidenced the token names both, joined in ascending gate order, so withdrawing either
+# decision record returns the shorter token instead of keeping a claim nobody made.
 HUMAN_DECISION_NONE = "NONE_RECORDED"
-HUMAN_DECISION_ADMISSION = "NORMATIVE_ADMISSION_RECORDED"
+DECISION_JOIN = "+"
 DECISION_FIELDS = ("record", "date", "actor")
-ADMITTED = "APPROVED"
 
 
-def admission_decision(document: dict[str, Any]) -> dict[str, str] | str:
-    """The gate record's decision entry for the admitted gate, copied verbatim, or NOT_RECORDED.
+def gate_decisions(document: dict[str, Any]) -> dict[str, Any]:
+    """Every decision the committed gate record evidences, each copied verbatim, keyed by gate name.
 
-    The pair is read together and never assembled from one half: an ``APPROVED`` value with no
-    ``decisions`` object, or a decisions object beside an unresolved gate, publishes no decision field and
-    leaves ``human_decision`` at its not-recorded token. That is the state the publication boundary in the
-    Pages publish workflow refuses to serve, so the generator cannot present an unsupported admission as a
-    recorded one; it copies, it does not decide.
+    A gate and its entry are read together and never assembled from one half: an affirmative value with
+    no ``decisions`` object, a decisions object beside a gate that does not carry that gate's affirmative
+    value, and an entry that is not an object all contribute nothing. Then ``human_decision`` stays at
+    its not-recorded token and the gate's own field publishes ``NOT_RECORDED``, which is the state the
+    publication boundary in the Pages publish workflow refuses to serve, so the generator cannot present
+    an unsupported decision as a recorded one; it copies, it does not decide. Red cases, each of which
+    yields no entry for ``release_authorization``: ``GRANTED`` with no ``decisions`` object at all; a
+    ``decisions`` object carrying no ``release_authorization`` key; ``NOT_GRANTED`` beside a complete
+    entry; an entry spelled as a string rather than an object.
     """
     gates = document["gates"]
     decisions = document.get("decisions")
-    entry = decisions.get("normative_admission") if isinstance(decisions, dict) else None
-    if gates.get("normative_admission") != ADMITTED or not isinstance(entry, dict):
-        return "NOT_RECORDED"
-    return {key: entry[key] for key in DECISION_FIELDS if key in entry}
+    entries = decisions if isinstance(decisions, dict) else {}
+    evidenced: dict[str, Any] = {}
+    for name, affirmative in DECISION_VALUES.items():
+        entry = entries.get(name)
+        if gates.get(name) != affirmative or not isinstance(entry, dict):
+            continue
+        evidenced[name] = {key: entry[key] for key in DECISION_FIELDS if key in entry}
+    return evidenced
 
 
-def human_decision(document: dict[str, Any], decision: Any) -> str:
+def decision_records(decisions: dict[str, Any]) -> list[str]:
+    """The decision records an evidenced decision names, for ``this_record.derived_from``.
+
+    Deduplicated in ascending gate order, and empty of anything that is not a non-empty string: a field
+    a gate carries without a path behind it must not put a blank provenance entry on the surface, and a
+    record that evidences two gates is listed once.
+    """
+    found: list[str] = []
+    for name in sorted(decisions):
+        rel = decisions[name].get("record") if isinstance(decisions[name], dict) else None
+        if isinstance(rel, str) and rel and rel not in found:
+            found.append(rel)
+    return found
+
+
+def human_decision(decisions: dict[str, Any]) -> str:
     """The decision token the committed gate record supports for the surface it publishes."""
-    return HUMAN_DECISION_ADMISSION if isinstance(decision, dict) else HUMAN_DECISION_NONE
+    if not decisions:
+        return HUMAN_DECISION_NONE
+    return DECISION_JOIN.join(DECISION_TOKENS[name] for name in sorted(decisions))
 
 
 def require_commit(commit: str) -> str:
@@ -543,8 +585,7 @@ def build(commit: str) -> tuple[dict[str, Any], list[tuple[str, bytes]]]:
     """Return (status record, [(published path, exact bytes)]) for one revision."""
     require_commit(commit)
     gates = gate_record()
-    decision = admission_decision(gates)
-    decision_record = decision["record"] if isinstance(decision, dict) else None
+    decisions = gate_decisions(gates)
     provenance = provenance_files(gates["candidate_version"])
     files, blobs, identities, citations = surface(gates["candidate_version"])
     record = {
@@ -570,10 +611,11 @@ def build(commit: str) -> tuple[dict[str, Any], list[tuple[str, bytes]]]:
             "derived_from": ["oaif/__init__.py", GATES_FILE,
                              provenance[1], "oaif/catalog.py",
                              "bindings/catalog.json", "schemas/", "specification/"]
-                            + ([decision_record] if decision_record else []),
+                            + decision_records(decisions),
             "generated_by": "oaif/status.py from committed repository state at build time",
-            "human_decision": human_decision(gates, decision),
-            "normative_admission_decision": decision,
+            "human_decision": human_decision(decisions),
+            "normative_admission_decision": decisions.get("normative_admission", "NOT_RECORDED"),
+            "release_authorization_decision": decisions.get("release_authorization", "NOT_RECORDED"),
             "records_no": list(NOT_ASSERTED),
             "revision_source": "commit supplied by the publishing workflow",
             "toolchain": toolchain_identity(),
@@ -592,6 +634,12 @@ def build(commit: str) -> tuple[dict[str, Any], list[tuple[str, bytes]]]:
             "No artifact published here is signed, and nothing published here confers an approval: "
             "a settled gate value in this record is the owner's decision copied verbatim from the "
             "gate record, not this surface's act.",
+            "The release authorization this surface carries is the owner decision its "
+            f"release_authorization_decision field names, recorded in {GATES_FILE} at the date that "
+            "entry states. It authorises the release of this candidate; it supplies no evidence for any "
+            "other gate, so rights clearance, independent review, every qualification gate and consumer "
+            "cutover keep the withheld value this record copies for them, and no page here reads as a "
+            "qualified or approved estate.",
         ],
     }
     # The landing page is generated rather than committed, so it carries no repository source.

@@ -47,12 +47,24 @@ BOUNDARY_STEP = "Refuse to publish a surface that does not declare its own candi
 # Dated 2026-12-24: normative_admission moved from SEPARATION_GATES to ADMISSIBLE_GATES by the owner
 # decision recorded in governance/release-gates.json and in the record its decisions entry names. It is
 # refused below unless that entry, its record file and the surface's copy of it all agree, so admitting
-# it is a check rather than an omission. The five gates that stayed separated are refused on the same
-# condition as before, and a granted release is still not publishable on this route.
-SEPARATION_GATES = ("release_authorization", "production_qualification",
-                    "consumer_cutover", "independent_review", "rights_clearance")
-ADMISSIBLE_GATES = ("normative_admission",)
-HUMAN_DECISION = "NORMATIVE_ADMISSION_RECORDED"
+# it is a check rather than an omission. Dated 2026-12-26: release_authorization follows the same
+# mechanism on its own evidence, and the four gates that stayed separated are refused on the same
+# condition as before -- an affirmative value in any of them still stops the publication here.
+SEPARATION_GATES = ("production_qualification", "consumer_cutover",
+                    "independent_review", "rights_clearance")
+# Each admissible gate with the affirmative literal its owner decision carries. Not one word: the
+# admission reads APPROVED, the release grant reads GRANTED, and a value that is neither unresolved nor
+# that gate's own literal is refused rather than waved through.
+ADMISSIBLE_GATES = {"normative_admission": "APPROVED", "release_authorization": "GRANTED"}
+HUMAN_DECISION = {"normative_admission": "NORMATIVE_ADMISSION_RECORDED",
+                  "release_authorization": "RELEASE_AUTHORIZATION_RECORDED"}
+DECISION_JOIN = "+"
+# The prose label each admissible gate would carry in this_record.records_no while the surface has no
+# decision to show for it. The disclaimer and the decision move together: a gate an owner decision settles
+# leaves `status.NOT_ASSERTED` with it, so a surface that kept disclaiming it would hide a recorded
+# decision, and one that dropped a still-open disclaimer would invent a decision nobody made.
+DISCLAIMERS = {"normative_admission": "normative admission",
+               "release_authorization": "release authorization"}
 DECISION_WORDS = ("APPROVED", "APPROVE", "GRANTED", "GRANT", "ACCEPTED", "ACCEPT", "CERTIFIED",
                   "AUTHORIZED", "AUTHORISED", "ADMITTED", "ADOPTED", "RELEASED", "SHIPPED",
                   "QUALIFIED", "REVIEWED", "CONFORMANT", "COMPLIANT", "PASSED", "SUCCESSFUL")
@@ -63,9 +75,13 @@ DATE_SHAPE = re.compile(r"\A\d{4}-\d{2}-\d{2}\Z")
 def decision_entry(committed, name, site=None):
     """(entry, gap) for one gate's committed decision record, mirroring the workflow's own reader.
 
+    It is called once per gate in ADMISSIBLE_GATES, so the release grant of 2026-12-26 is held to the
+    same evidence as the admission of 2026-12-24 and neither inherits the other's record.
+
     Red cases this returns a gap for, each one an injected condition the boundary must refuse: no
-    decisions object, a record path outside the tree, a path with no file behind it, an empty actor, an
-    actor naming an agent, and a date that is not a bare YYYY-MM-DD string.
+    decisions object, or no key for the gate being read; a record path outside the tree; a path with no
+    file behind it, or a file the built surface does not serve; an empty actor; an actor naming an agent
+    in any case; and a date that is not a bare YYYY-MM-DD string.
     """
     entry = (committed.get("decisions") or {}).get(name)
     if not isinstance(entry, dict):
@@ -220,18 +236,27 @@ def layer_definitions():
     return found
 
 
-def boundary_problems(site, revision):
+def boundary_problems(site, revision, gates=None):
     """Audit a written surface for candidate provenance; return every reason to refuse to upload it.
 
     This reads the bytes on disk -- the artifact ``actions/upload-pages-artifact`` would publish --
     rather than the generator's in-memory blobs, because a generator that stopped rendering the
     candidate banner still produces a surface byte-consistent with its own record, and no digest
     check can see that a state declaration went missing.
+
+    ``gates`` is the committed gate record the audit is measured against, read from the tree when it is
+    not given. The parameter exists for the injected red cases in
+    ``test_publication_boundary_refuses_every_injected_release_state``: a refusal the suite can only
+    reach by editing ``governance/release-gates.json`` is a refusal nobody verifies, so the injected
+    record arrives as data instead. The CI step has no such parameter and reads one file; what this
+    mirror proves is that the conditions are enumerated and reachable, which the step's own body is
+    asserted against in ``PublishWorkflowChecks.test_exactly_one_uploaded_surface_and_it_is_not_the_repository``.
     """
     site = Path(site)
     problems = []
     record = json.loads((site / status.STATUS_FILE).read_text(encoding="utf-8"))
-    committed = json.loads((ROOT / "governance" / "release-gates.json").read_text(encoding="utf-8"))
+    committed = (json.loads((ROOT / "governance" / "release-gates.json").read_text(encoding="utf-8"))
+                 if gates is None else gates)
     served = json.loads((site / "governance" / "release-gates.json").read_text(encoding="utf-8"))
     if record["commit"] != revision:
         problems.append(f"surface names {record['commit']}, the run resolved {revision}")
@@ -249,38 +274,49 @@ def boundary_problems(site, revision):
         if not (OPEN_GATE.match(value or "") or value == "BLOCKED"):
             problems.append(f"gate {name} is {value!r}, so this is no longer a candidate surface")
     evidenced = {}
-    for name in ADMISSIBLE_GATES:
+    for name, admitted in ADMISSIBLE_GATES.items():
         value = committed["gates"].get(name)
         if OPEN_GATE.match(value or ""):
             continue
-        if value != "APPROVED":
+        if value != admitted:
             problems.append(f"gate {name} is {value!r}, which is neither an unresolved state nor the "
-                            "admitted one this route can evidence")
+                            f"{admitted!r} this route can evidence for it")
             continue
         entry, gap = decision_entry(committed, name, site)
         if gap:
-            problems.append(f"gate {name} is APPROVED without its decision record: {gap}")
+            problems.append(f"gate {name} is {value} without its decision record: {gap}")
         else:
             evidenced[name] = {key: entry[key] for key in ("record", "date", "actor")}
     this = record["this_record"]
-    # The token follows the committed evidence, both ways: an admitted gate whose surface still says
-    # NONE_RECORDED hides a recorded decision, and a recorded token with no entry behind it invents one.
-    wanted = HUMAN_DECISION if evidenced else "NONE_RECORDED"
+    # The token follows the committed evidence, both ways and over every evidenced gate: an admitted gate
+    # whose surface still says NONE_RECORDED hides a recorded decision, a recorded token with no entry
+    # behind it invents one, and a token that keeps a withdrawn decision claims one nobody left standing.
+    wanted = (DECISION_JOIN.join(HUMAN_DECISION[name] for name in sorted(evidenced)) if evidenced
+              else "NONE_RECORDED")
     if this["human_decision"] != wanted:
         problems.append(f"the record states {this['human_decision']!r}, not the {wanted!r} the gate "
                         "record supports")
-    if this.get("normative_admission_decision") != evidenced.get("normative_admission", "NOT_RECORDED"):
-        problems.append("the record does not copy the committed decisions entry verbatim")
+    for name in ADMISSIBLE_GATES:
+        if this.get(f"{name}_decision") != evidenced.get(name, "NOT_RECORDED"):
+            problems.append(f"the record does not copy the committed decisions.{name} entry verbatim")
     if this["verification_verdict"] != "NOT_EVALUATED_BY_THIS_RECORD":
         problems.append(f"the record evaluates the hosted verdict: {this['verification_verdict']!r}")
+    for omitted in ("production qualification", "independent review", "signing or provenance"):
+        if omitted not in this["records_no"]:
+            problems.append(f"the record no longer disclaims {omitted!r}")
+    # Dated 2026-12-26: the disclaimer and the decision move together, so a surface that still disclaims
+    # the release authorization its own gate record evidences is as false as one that invents it.
+    if "release_authorization" in evidenced and "release authorization" in this["records_no"]:
+        problems.append("the record disclaims a release authorization its own gate record evidences")
     pages = sorted(p.relative_to(site).as_posix() for p in site.rglob("*.html") if p.is_file())
     if "index.html" not in pages:
         problems.append("the built surface has no landing page")
     index = (site / "index.html").read_text(encoding="utf-8")
     for name, value in sorted(committed["gates"].items()):
         # The admitted value is rendered on the same terms as an unresolved one, so a page that drops or
-        # softens the row fails here once the word scan below stops seeing APPROVED as an offender.
-        if OPEN_GATE.match(value) or value in ("BLOCKED", "APPROVED"):
+        # softens the row fails here once the word scan below stops seeing APPROVED or GRANTED as an
+        # offender. Dated 2026-12-26, that covers the release row as well as the admission row.
+        if OPEN_GATE.match(value) or value == "BLOCKED" or value in ADMISSIBLE_GATES.values():
             if f"<td><code>{name}</code></td><td>{value}</td>" not in index:
                 problems.append(f"gate {name}={value} is not rendered on the landing page")
     allowed = repository_decision_values(committed["gates"])
@@ -375,16 +411,159 @@ class StatusRecordChecks(unittest.TestCase):
                 self.assertNotIn(value.strip().upper(), CLAIMS)
         self.assertEqual(self.record["gates"], self.gates["gates"])
         self.assertEqual(self.record["candidate_state"], self.gates["status"])
-        entry, gap = decision_entry(self.gates, "normative_admission")
+        # One pair per gate this route can publish as settled, each read from the committed record on its
+        # own evidence. Red cases for either gate, each of which moves the expected value below: the gate
+        # keeps its affirmative literal but its decisions entry is deleted; that entry's record path names
+        # no file in the tree; its actor is empty or spells "agent" in any case; its date reads
+        # 2026-12-26T00:00 rather than a bare YYYY-MM-DD.
+        evidenced = []
+        for name, admitted in ADMISSIBLE_GATES.items():
+            with self.subTest(gate=name):
+                entry, gap = decision_entry(self.gates, name)
+                settled = self.gates["gates"].get(name) == admitted and not gap
+                self.assertEqual(self.record["this_record"][f"{name}_decision"],
+                                 "NOT_RECORDED" if not settled
+                                 else {key: entry[key] for key in ("record", "date", "actor")},
+                                 "the published decision field is not the committed decisions entry verbatim")
+                if settled:
+                    evidenced.append(name)
         self.assertEqual(self.record["this_record"]["human_decision"],
-                         "NONE_RECORDED" if gap else HUMAN_DECISION,
+                         DECISION_JOIN.join(HUMAN_DECISION[name] for name in sorted(evidenced))
+                         if evidenced else "NONE_RECORDED",
                          "the decision token must follow the committed evidence, in both directions")
-        self.assertEqual(self.record["this_record"]["normative_admission_decision"],
-                         "NOT_RECORDED" if gap
-                         else {key: entry[key] for key in ("record", "date", "actor")},
-                         "the published decision field is not the committed decisions entry verbatim")
+        # Dated 2026-12-26: the tuple and the decision moved together, exactly as they did on 2026-12-24.
+        # A surface that still disclaimed an evidenced release authorization would be stating a falsehood
+        # about its own record, and one that dropped a disclaimer the gate record leaves open would be
+        # claiming a decision nobody made; `boundary_problems` refuses both directions at the surface.
+        for name in ADMISSIBLE_GATES:
+            if name in evidenced:
+                self.assertNotIn(DISCLAIMERS[name], self.record["this_record"]["records_no"],
+                                 f"the record still disclaims the {name} the gate record evidences")
+        for omitted in ("production qualification", "independent review", "signing or provenance"):
+            self.assertIn(omitted, self.record["this_record"]["records_no"],
+                          f"the record no longer disclaims {omitted!r}")
         self.assertEqual(self.record["this_record"]["records_no"], list(status.NOT_ASSERTED))
         self.assertEqual(self.record["this_record"]["verification_verdict"], "NOT_EVALUATED_BY_THIS_RECORD")
+
+    def test_publication_boundary_refuses_every_injected_release_state(self):
+        """The grant is publishable on evidence only, so each way that evidence can fail stays red.
+
+        Injected conditions, one per refusal this fold added or kept, and each one a state the committed
+        gate record does not hold today: ``GRANTED`` with no ``decisions`` entry at all; an entry whose
+        record path is absent from the checkout; an entry whose record is in the tree but not served on the
+        built surface; an ``actor`` naming an agent in any case; a ``date`` of ``2026-12-26T00:00``; a
+        surface whose decision token still says ``NONE_RECORDED`` while the gate record evidences the
+        grant; a ``RECORDED`` token with no entry behind it; the token naming a decision that was
+        withdrawn; ``production_qualification: COMPLETE`` and every other affirmative value in a separated
+        gate; a gate value that is neither unresolved nor that gate's own literal; and a surface whose
+        copied gate values differ from the committed file.
+
+        Nothing here approves the grant. It is the refusal that is being measured, so every case is a
+        record that would have to be false for the boundary to let a page through.
+        """
+        unserved = ".github/workflows/publish.yml"  # in the tree, never on the surface
+        self.assertTrue((ROOT / unserved).is_file())
+        self.assertNotIn(unserved, self.paths)
+
+        def gate_record(**changes):
+            """The committed gate record with each dotted path replaced; a None value deletes the key."""
+            document = json.loads(json.dumps(self.gates))
+            for path, value in changes.items():
+                node = document
+                keys = path.split(".")
+                for key in keys[:-1]:
+                    node = node[key]
+                if value is None:
+                    node.pop(keys[-1], None)
+                else:
+                    node[keys[-1]] = value
+            return document
+
+        cases = {
+            "grant with no decisions entry": (
+                gate_record(**{"decisions.release_authorization": None}),
+                "carries no decisions.release_authorization object"),
+            "grant whose record is absent from the checkout": (
+                gate_record(**{"decisions.release_authorization.record": "governance/no-such-record.md"}),
+                "is not a file in this checkout"),
+            "grant whose record is not served on the surface": (
+                gate_record(**{"decisions.release_authorization.record": unserved}),
+                "is not served on the built surface"),
+            "grant whose actor is empty": (
+                gate_record(**{"decisions.release_authorization.actor": "  "}),
+                "actor is missing or empty"),
+            "grant whose actor names an agent in mixed case": (
+                gate_record(**{"decisions.release_authorization.actor": "Delegated_Agent"}),
+                "names an agent"),
+            "grant with a timestamp instead of a date": (
+                gate_record(**{"decisions.release_authorization.date": "2026-12-26T00:00"}),
+                "is not a YYYY-MM-DD string"),
+            "grant that also claims the admission literal": (
+                gate_record(**{"gates.release_authorization": "APPROVED"}),
+                "neither an unresolved state nor the 'GRANTED'"),
+            "production qualification COMPLETE": (
+                gate_record(**{"gates.production_qualification": "COMPLETE"}),
+                "no longer a candidate surface"),
+            "consumer cutover AUTHORISED": (
+                gate_record(**{"gates.consumer_cutover": "AUTHORISED"}), "no longer a candidate surface"),
+            "independent review COMPLETED": (
+                gate_record(**{"gates.independent_review": "COMPLETED"}), "no longer a candidate surface"),
+            "rights clearance CLEARED": (
+                gate_record(**{"gates.rights_clearance": "CLEARED"}), "no longer a candidate surface"),
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            site = Path(tmp) / "site"
+            status.write_site(site, self.files)
+            self.assertEqual(boundary_problems(site, COMMIT), [],
+                             "the honest surface no longer clears its own boundary")
+            for label, (document, expected) in sorted(cases.items()):
+                with self.subTest(case=label):
+                    problems = boundary_problems(site, COMMIT, document)
+                    self.assertTrue(any(expected in p for p in problems),
+                                    f"{label} was accepted: {problems}")
+            status_path = site / status.STATUS_FILE
+            honest = json.loads(status_path.read_text(encoding="utf-8"))
+            withdrawn = gate_record(**{"gates.release_authorization": "NOT_GRANTED",
+                                        "decisions.release_authorization": None})
+
+            def record_with(**this_changes):
+                """The served record's `this_record` rewritten, then re-serialised to the built surface."""
+                document = json.loads(json.dumps(honest))
+                for key, value in this_changes.items():
+                    if value is None:
+                        document["this_record"].pop(key, None)
+                    else:
+                        document["this_record"][key] = value
+                status_path.write_bytes(canonical(document) + b"\n")
+                return document
+
+            for label, changes, injected, expected in (
+                ("evidenced grant the surface still reports as NONE_RECORDED",
+                 {"human_decision": "NONE_RECORDED", "release_authorization_decision": "NOT_RECORDED"},
+                 None, "not the 'NORMATIVE_ADMISSION_RECORDED+RELEASE_AUTHORIZATION_RECORDED'"),
+                ("RECORDED token naming a decision the gate record no longer evidences",
+                 {}, withdrawn, "not the 'NORMATIVE_ADMISSION_RECORDED' the gate record supports"),
+                ("invented decision field beside an absent entry",
+                 {"release_authorization_decision": self.gates["decisions"]["release_authorization"]},
+                 withdrawn, "does not copy the committed decisions.release_authorization entry verbatim"),
+                ("surface that stops disclaiming production qualification",
+                 {"records_no": [s for s in status.NOT_ASSERTED if s != "production qualification"]},
+                 None, "the record no longer disclaims 'production qualification'"),
+                ("surface that still disclaims the evidenced grant",
+                 {"records_no": list(status.NOT_ASSERTED) + ["release authorization"]},
+                 None, "disclaims a release authorization its own gate record evidences"),
+                ("copied gate values that differ from the committed file",
+                 {}, gate_record(**{"gates.normative_admission": "NOT_APPROVED"}),
+                 "not the committed gate values verbatim"),
+            ):
+                with self.subTest(case=label):
+                    record_with(**changes)
+                    problems = boundary_problems(site, COMMIT, injected)
+                    self.assertTrue(any(expected in p for p in problems),
+                                    f"{label} was accepted: {problems}")
+            status_path.write_bytes(canonical(honest) + b"\n")
+            self.assertEqual(boundary_problems(site, COMMIT), [],
+                             "the audit did not clear once the injected records were removed")
 
     def test_declared_schema_identities_are_backed_by_published_paths(self):
         """Every committed schema that declares a site identity is served at exactly that path.
@@ -405,6 +584,10 @@ class StatusRecordChecks(unittest.TestCase):
                 continue
             (declared if artifact_id.startswith(base) else offsite)[rel] = artifact_id
         self.assertTrue(declared)
+        grammar_path = "collection/dialect4/schema.json"
+        self.assertIn(grammar_path, declared, "normative grammar has no published canonical identity")
+        self.assertNotEqual(declared[grammar_path], declared["schemas/interface.schema.json"],
+                            "normative and compatibility schemas share one identity")
         # Anti-vacuity for the widening: a census that still only saw `schemas/` would pass every
         # assertion below while being exactly the census that missed the moved schema.
         self.assertTrue([rel for rel in declared if not rel.startswith("schemas/")],
@@ -1249,19 +1432,33 @@ class StatusRecordChecks(unittest.TestCase):
             truthful = index.read_bytes()
             self.assertEqual(truthful.count(b"FROZEN_REVIEW_CANDIDATE"), 1,
                              "the landing page carries more than one candidate state banner")
+            # Dated 2026-12-26: this fixture planted a softened release row, and the committed record now
+            # carries GRANTED there, so the planted softening moved to a gate the grant does not reach.
+            # production_qualification is NOT_RUN in that record and stays separated at the boundary, so a
+            # page rendering it as QUALIFIED is refused twice over: the verbatim row is gone, and QUALIFIED
+            # is a decision value no committed record of this candidate carries.
             index.write_bytes(truthful
                               .replace(b"FROZEN_REVIEW_CANDIDATE", b"RELEASE_READY")
-                              .replace(b"<td><code>release_authorization</code></td><td>NOT_GRANTED</td>",
-                                       b"<td><code>release_authorization</code></td><td>GRANTED</td>"))
+                              .replace(b"<td><code>production_qualification</code></td><td>NOT_RUN</td>",
+                                       b"<td><code>production_qualification</code></td><td>QUALIFIED</td>"))
             problems = boundary_problems(site, COMMIT)
             self.assertTrue(any("candidate state" in p for p in problems),
                             f"a surface with no candidate banner was accepted: {problems}")
-            self.assertTrue(any("release_authorization" in p for p in problems),
+            self.assertTrue(any("production_qualification" in p for p in problems),
                             f"a surface that softened a gate row was accepted: {problems}")
-            self.assertTrue(any("presents GRANTED as a decision value" in p for p in problems),
-                            f"a surface rendering an ungranted decision was accepted: {problems}")
+            self.assertTrue(any("presents QUALIFIED as a decision value" in p for p in problems),
+                            f"a surface rendering an unqualified gate was accepted: {problems}")
             with self.assertRaises(InvalidContract):
                 status.verify_site(site, self.record, self.files)
+            # The granted row is verbatim material in both directions now: a surface that hides the
+            # recorded grant misstates the gate record as surely as one that grants a release on its own
+            # authority, and the boundary refuses either rather than trusting the page.
+            index.write_bytes(truthful.replace(
+                b"<td><code>release_authorization</code></td><td>GRANTED</td>",
+                b"<td><code>release_authorization</code></td><td>NOT_GRANTED</td>"))
+            problems = boundary_problems(site, COMMIT)
+            self.assertTrue(any("release_authorization=GRANTED is not rendered" in p for p in problems),
+                            f"a surface that hid the recorded grant was accepted: {problems}")
             index.write_bytes(truthful)
             self.assertEqual(boundary_problems(site, COMMIT), [],
                              "the audit did not clear once the banner was restored")
@@ -1807,13 +2004,29 @@ class PublishWorkflowChecks(unittest.TestCase):
             self.assertIn(obligation, body, f"the boundary audit no longer checks {obligation}")
         for gate in SEPARATION_GATES:
             self.assertIn(gate, body, f"the audit lets the surface publish {gate} as settled")
-        # Dated 2026-12-24: the one gate an owner decision has admitted is published only on the
-        # evidence the committed record carries, so the audit must name the gate, its decisions entry and
-        # both decision tokens. Red case: a guard step that admits APPROVED on the gate value alone.
-        for gate in ADMISSIBLE_GATES:
+        self.assertFalse(set(SEPARATION_GATES) & set(ADMISSIBLE_GATES),
+                         "one gate cannot be both separated and admissible at the boundary")
+        self.assertIn("separation = (", body, "the audit no longer carries a separated-gate tuple")
+        # Dated 2026-12-24: a gate an owner decision has admitted is published only on the evidence the
+        # committed record carries, so the audit must name the gate, its decisions entry and its token.
+        # Dated 2026-12-26: with two gates the per-gate literal is the point. The step has to hold each
+        # gate to its own affirmative value instead of comparing both against one word. Red cases: a guard
+        # step that admits APPROVED on the gate value alone, one that treats GRANTED as the admission
+        # literal, and one that prints the value without the record that authorized it.
+        for gate, admitted in ADMISSIBLE_GATES.items():
             self.assertIn(gate, body, f"the audit no longer conditions {gate} on its decision record")
+            self.assertIn(f'"{gate}": "{admitted}"', body,
+                          f"the audit no longer holds {gate} to its own affirmative literal {admitted}")
             self.assertIn("decisions", body, "the audit no longer reads the committed decisions entry")
-        self.assertIn(HUMAN_DECISION, body, "the audit no longer demands the evidenced decision token")
+            self.assertIn(HUMAN_DECISION[gate], body,
+                          f"the audit no longer demands the evidenced {gate} decision token")
+        # Two evidenced gates mean one token joined from the evidence, never from a single constant.
+        self.assertIn('+".join(HUMAN_DECISION[name]', body,
+                      "the audit no longer derives the decision token from the evidenced gates")
+        self.assertIn('"".join(f"- gate', body,
+                          "the audit summary no longer names the decision record behind a settled value")
+        self.assertIn("does not move", body,
+                      "the audit summary no longer states what a grant leaves unmet")
         self.assertIn("NONE_RECORDED", body)
         self.assertIn("NOT_EVALUATED_BY_THIS_RECORD", body)
         self.assertIn("GITHUB_STEP_SUMMARY", body,

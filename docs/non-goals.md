@@ -19,8 +19,8 @@ Each row below is a category OAIF declines to be, with the artifact that records
 | OAIF is not | Recorded at |
 | --- | --- |
 | an operating system, or a claim about one | `specification/architecture.md:100`; `governance/contract-only-scope.md:3` |
-| a runtime | `README.md:33`; the tool's own output, `card` printing "Review only. Runtime qualification not assessed." |
-| middleware | `README.md:33`; `specification/interoperability.md` treats binding as a review artifact, not a transport |
+| a runtime | `README.md:54-55`; the tool's own output, `card` printing "Review only. Runtime qualification not assessed." |
+| middleware | `README.md:54-55`; `specification/interoperability.md` treats binding as a review artifact, not a transport |
 | a vehicle application | `governance/contract-only-scope.md:10` assigns execution and measurement to external implementation |
 | a device driver or a hardware-control implementation | `governance/contract-only-scope.md:16` — "Hardware, drivers and execution engines: No implementation dependency" |
 | a HAL realization | `governance/contract-only-scope.md:11` splits "declarative mapping and portable example vectors" from "native integration and platform-specific transport" |

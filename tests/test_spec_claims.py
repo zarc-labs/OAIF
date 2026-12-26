@@ -285,11 +285,14 @@ def header_input_tags():
     own beside it. Governance prose quotes all three releases, so the prose is compared with that
     site rather than with itself.
     """
-    workflow = WORKFLOW.read_text(encoding="utf-8")
-    flat = flattened(workflow)
+    caller = WORKFLOW.read_text(encoding="utf-8")
+    invariant("uses: ./.github/actions/native-verification" in caller,
+              "verify.yml must invoke the one shared native header intake")
+    workflow = (ROOT / ".github/actions/native-verification/action.yml").read_text(encoding="utf-8")
+    flat = flattened(caller + "\n" + workflow)
     for product, symbol in HEADER_RECORD_SYMBOLS.items():
         invariant(re.search(r"\b%s\b" % symbol, workflow),
-                  f"verify.yml no longer derives the {product} headers from {symbol}, so the record "
+                  f"shared native action no longer derives the {product} headers from {symbol}, so the record "
                   "this gate compares the prose against is not the record the job fetches from")
     inline = {}
     for match in HEADER_URL_RE.finditer(flat):

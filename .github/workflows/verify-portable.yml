@@ -64,7 +64,7 @@ name: OAIF portable authoring matrix
 on:
   pull_request:
     # The same base branches the consolidated verdict reads, at this file's own commit:
-    # ``verify.yml`` names ``[pre-main, main]``, and the parity assertion in
+    # ``verify.yml`` names ``[main]``, and the parity assertion in
     # ``tests/test_cli_surface.py`` is what keeps the two lists from parting. The ``4.0.0`` entry
     # this list carried was removed under PRD-317: ``git ls-remote --heads origin`` measured nine
     # refs at 9cc979659 and none of them is that branch, so the filter could not match an event and
@@ -73,7 +73,7 @@ on:
     # branch with no reviewer would spend twelve OS/interpreter queues to inform nobody.
     # ``workflow_dispatch`` covers an operator asking for a sweep against current images without
     # opening a pull request.
-    branches: [pre-main, main]
+    branches: [main]
   workflow_dispatch:
 
 permissions:

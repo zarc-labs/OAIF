@@ -58,7 +58,7 @@ MOVED_TARGETS = {
 TOKEN_HOLDINGS = {
     "oaif/sdk.py:54": "SOURCE_CONTRACT",
     "oaif/sdk.py:884": "Do not edit: manifest.json pins the digest",
-    "oaif/sdk.py:1066": 'path.name != "__pycache__"',
+    "oaif/sdk.py:1078": 'path.name != "__pycache__"',
     # CHANGELOG.md:26 says line 25 "reads __version__ = ..."; the figure is read from the packaged
     # authority that line binds rather than restated here, so this suite holds no second place a
     # release bump has to remember (tests/test_version_authority.py refuses such a restatement).

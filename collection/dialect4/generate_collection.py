@@ -2,7 +2,7 @@
 import argparse
 import json
 from pathlib import Path
-from model import read_json
+from model import read_json, record_format
 from project import project
 
 HERE=Path(__file__).resolve().parent
@@ -18,7 +18,7 @@ def generated():
         files[target]=json.dumps(doc,ensure_ascii=False,indent=2,sort_keys=True)+"\n"
         entries.append({"source":source,"projection":target,"identity":doc["identity"],
                         "member_count":len(doc["interactions"])})
-    files["collection-index.json"]=json.dumps({"format":"oaif.collection-index/4.0.0",
+    files["collection-index.json"]=json.dumps({"format":record_format("collection-index"),
       "status":"DRAFT_STRUCTURAL_PROJECTION","source_feature_count":len(manifest["feature_ids"]),
       "documents":entries},ensure_ascii=False,indent=2,sort_keys=True)+"\n"
     return files

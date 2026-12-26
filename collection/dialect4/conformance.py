@@ -2,12 +2,12 @@
 from __future__ import annotations
 
 import copy
-import json
+import hashlib
 
-from model import (Contract, ModelError, canonical, syntax_alphabet, syntax_outside_alphabet,
+from model import (Contract, ModelError, canonical, parse_json, record_format, require, syntax_alphabet, syntax_outside_alphabet,
                    syntax_sample, syntax_vocabulary)
 
-CORPUS_FORMAT = "oaif.conformance-corpus/4.0.0"
+CORPUS_FORMAT = record_format("conformance-corpus")
 
 
 def _base_encode(index, alphabet, length):
@@ -57,6 +57,11 @@ def _vary_syntax(class_name, index):
 
 def _unique_elements(contract, type_name, count):
     """Distinct witnesses for a unique collection; the element must be text or enum to vary."""
+    if count == 0:
+        return []
+    if type_name in ("uint32", "uint64", "int32", "int64", "rational", "bool"):
+        require(count == 1, "automatic distinct witnesses for this primitive are not implemented")
+        return [sample(contract, type_name)]
     spec = contract.declaration()["types"][type_name]
     if spec["form"] == "enum":
         symbols = list(spec["symbols"])
@@ -64,13 +69,26 @@ def _unique_elements(contract, type_name, count):
             raise ModelError("unique collection needs more distinct enum symbols than declared")
         return symbols[:count]
     if spec["form"] != "text":
-        raise ModelError("unique collection needs a text or enum element to vary")
+        require(count == 1, "automatic distinct witnesses for this type are not implemented")
+        return [sample(contract, type_name)]
     values = []
     for index in range(count):
         if "syntax" in spec:
             values.append(_vary_syntax(spec["syntax"], index))
         else:
-            values.append(("sample" + "x" * max(0, spec.get("min_length", 0) - 6))[:spec["limit"]] + str(index))
+            candidate = ("sample" + "x" * max(0, spec.get("min_length", 0) - 6))[:spec["limit"]] + str(index)
+            try:
+                contract.value(type_name, candidate)
+            except ModelError:
+                if count == 1:
+                    candidate = sample(contract, type_name)
+                else:
+                    # Preserve the measured existing witnesses; short bounded text can
+                    # instead carry a padded decimal index when its declared bounds allow it.
+                    width = max(len(str(count - 1)), spec.get("min_length", 0), spec.get("min_chars", 0))
+                    candidate = str(index).zfill(width)
+            contract.value(type_name, candidate)
+            values.append(candidate)
     return values
 
 
@@ -136,12 +154,21 @@ def invalid(contract: Contract, type_name: str, valid):
     if form == "enum":
         return "__unknown__"
     if form == "list" and spec.get("unique"):
-        values = _unique_elements(contract, spec["element"], max(2, spec.get("min_length", 0)))
+        if spec["limit"] == 1:
+            return [valid[0], valid[0]]
+        try:
+            values = _unique_elements(contract, spec["element"], max(2, spec.get("min_length", 0)))
+        except ModelError:
+            # A duplicate is a valid negative probe even if generation of distinct
+            # witnesses is not implemented for this declared element type.
+            values = valid if len(valid) >= 2 else [valid[0], valid[0]]
         return values[:-1] + [values[0]]
     if form in ("list", "array", "map"):
         return "wrong-container"
     if form == "nullable":
-        return {"__invalid__": True}
+        # The former arbitrary object can itself be a valid map/struct value.
+        element = spec["element"]
+        return invalid(contract, element, sample(contract, element))
     if form == "text":
         if "syntax" in spec:
             return syntax_outside_alphabet(spec["syntax"]) * max(1, spec.get("min_chars", 0), spec.get("min_length", 0))
@@ -171,20 +198,20 @@ def roles(interaction):
 
 def cases(contract: Contract):
     doc = contract.declaration()
+    identity = {"format": CORPUS_FORMAT, "contract": doc["identity"], "revision": doc["revision"],
+                "declaration_sha256": hashlib.sha256(canonical(doc).encode("utf-8")).hexdigest()}
     result = []
     for name, interaction in doc["interactions"].items():
         for role, type_name in roles(interaction).items():
             value = sample(contract, type_name)
             contract.value(type_name, value)
-            result.append({"format": CORPUS_FORMAT, "contract": doc["identity"],
-                           "interaction": name, "role": role, "type": type_name,
+            result.append({**identity, "interaction": name, "role": role, "type": type_name,
                            "expected": "accept", "value": value})
             bad = invalid(contract, type_name, value)
             try:
                 contract.value(type_name, bad)
             except ModelError as error:
-                result.append({"format": CORPUS_FORMAT, "contract": doc["identity"],
-                               "interaction": name, "role": role, "type": type_name,
+                result.append({**identity, "interaction": name, "role": role, "type": type_name,
                                "expected": "reject", "value": bad, "error": str(error)})
             else:
                 raise ModelError(f"corpus negative accepted: {name}/{role}")
@@ -197,25 +224,34 @@ def corpus(contract: Contract):
 
 def verify(contract: Contract, text: str):
     doc = contract.declaration()
-    expected_identity = doc["identity"]
-    count = 0
-    for line in text.splitlines():
-        case = json.loads(line)
-        if case.get("format") != CORPUS_FORMAT or case.get("contract") != expected_identity:
-            raise ModelError("wrong corpus identity")
-        interaction = doc["interactions"].get(case.get("interaction"))
-        if interaction is None or roles(interaction).get(case.get("role")) != case.get("type"):
-            raise ModelError("wrong corpus interaction role")
-        if case.get("expected") not in ("accept", "reject"):
-            raise ModelError("unknown corpus verdict")
+    expected = {(name, role, t, verdict)
+                for name, interaction in doc["interactions"].items()
+                for role, t in roles(interaction).items()
+                for verdict in ("accept", "reject")}
+    identity = {"format": CORPUS_FORMAT, "contract": doc["identity"], "revision": doc["revision"],
+                "declaration_sha256": hashlib.sha256(canonical(doc).encode("utf-8")).hexdigest()}
+    fields = set(identity) | {"interaction", "role", "type", "expected", "value"}
+    require(isinstance(text, str) and text.endswith("\n"), "corpus must contain complete LF-terminated records")
+    seen = set()
+    # Split on LF only: valid JSON strings can contain other Unicode line separators.
+    for line in text[:-1].split("\n"):
+        case = parse_json(line)
+        require(type(case) is dict, "corpus case must be an object")
+        require(all(case.get(key) == value for key, value in identity.items()), "wrong corpus identity or declaration digest")
+        verdict = case.get("expected")
+        require(verdict in ("accept", "reject"), "unknown corpus verdict")
+        require(set(case) == fields | ({"error"} if verdict == "reject" else set()), "wrong corpus case fields")
+        if verdict == "reject":
+            require(isinstance(case["error"], str) and bool(case["error"]), "missing rejection diagnostic")
+        role = tuple(case.get(k) for k in ("interaction", "role", "type", "expected"))
+        require(all(isinstance(x, str) for x in role) and role in expected, "wrong corpus interaction role")
+        require(role not in seen, "duplicate corpus case")
+        seen.add(role)
         accepted = True
         try:
             contract.value(case["type"], case["value"])
         except ModelError:
             accepted = False
-        if accepted != (case.get("expected") == "accept"):
-            raise ModelError("corpus verdict mismatch")
-        count += 1
-    if not count:
-        raise ModelError("empty corpus")
-    return count
+        require(accepted == (verdict == "accept"), "corpus verdict mismatch")
+    require(seen == expected, "incomplete corpus coverage")
+    return len(seen)

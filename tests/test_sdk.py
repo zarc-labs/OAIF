@@ -1,8 +1,8 @@
-"""The thirteen language trees under sdk/: what they pin, what they run, what they refuse.
+"""The thirteen externally generated language trees: what they pin, run and refuse.
 
-Every check here reads the committed bytes or runs a committed program; none re-derives a tree
+Every check here reads the exported bytes or runs an exported program; none re-derives a tree
 through a path the mission does not own. The determinism limb regenerates each tree twice and
-compares against what is committed, the round-trip limb executes the interpreter targets and
+compares against what was exported, the round-trip limb executes the interpreter targets and
 compares their printed bytes against oaif.contract.canonical's spelling of the review value, and
 the refusal limb drives each guard in oaif/sdk.py with an input it must reject. No native
 toolchain runs here: the C, C++, and Rust scanners are proven by replaying their committed call
@@ -13,6 +13,7 @@ import re
 import shutil
 import sys
 import unittest
+import tempfile
 from pathlib import Path
 
 from collection_lane import CONTRACT_DIR
@@ -28,7 +29,7 @@ from oaif.sdk import (BY_SLUG, CITATION_FIELDS, COLLECTION_NAMESPACE, LANGUAGES,
                       roundtrip_shape, scope_of, sha256_hex, spell, verify_tree)
 
 ROOT = Path(__file__).resolve().parents[1]
-SDK_DIR = ROOT / "sdk"
+
 COLLECTION_DIR = CONTRACT_DIR
 CANONICAL_OCTETS = len(canonical(json.loads(
     (ROOT / SOURCE_VALUE).read_bytes().decode("utf-8"))))
@@ -44,12 +45,12 @@ def inputs():
     return doc, value
 
 
-def committed_trees():
-    """{slug: (files, manifest record)} as committed, excluding the byte-compiled cache."""
+def generated_trees(directory_root):
+    """{slug: (files, manifest record)} as generated, excluding the byte-compiled cache."""
     out = {}
     for entry in LANGUAGES:
         slug = entry["slug"]
-        directory = SDK_DIR / slug
+        directory = directory_root / slug
         files = {path.name: path.read_bytes().decode("utf-8")
                  for path in sorted(directory.iterdir())
                  if path.is_file() and path.name != RECORD_NAME and path.name != "__pycache__"}
@@ -85,22 +86,38 @@ def path_tokens(text: str) -> set[str]:
             if "/" in chunk and chunk.endswith(PATH_SUFFIXES)}
 
 
+def external_trees(test):
+    from oaif.sdk import build_trees
+    scratch = tempfile.TemporaryDirectory(prefix="oaif-sdk-")
+    test.addCleanup(scratch.cleanup)
+    directory = Path(scratch.name)
+    build_trees(directory)
+    return directory
+
+
 class SdkTrees(unittest.TestCase):
-    """The trees as committed: their spread, their determinism, their pins, their honesty."""
+    """The external trees: their spread, determinism, pins and honesty."""
 
     def setUp(self):
         self.doc, self.value = inputs()
-        self.trees = committed_trees()
+        self.sdk_dir = external_trees(self)
+        self.trees = generated_trees(self.sdk_dir)
 
     def test_every_mission_language_row_carries_a_committed_tree(self):
         """One tree per mission language, no tree for any language outside the mission."""
-        slugs_on_disk = sorted(path.name for path in SDK_DIR.iterdir() if path.is_dir())
+        slugs_on_disk = sorted(path.name for path in self.sdk_dir.iterdir() if path.is_dir())
         self.assertEqual(slugs_on_disk, sorted(entry["slug"] for entry in LANGUAGES),
                          "sdk/ holds trees for languages the mission section 11 does not name, or "
                          "is missing one it does")
         self.assertEqual(len(LANGUAGES), 13, "the mission names thirteen languages")
+        self.assertFalse(any(path.startswith("sdk/") for path in tracked_paths()))
+        from oaif.sdk import build_trees
+        with self.assertRaises(InvalidContract):
+            build_trees(ROOT / "sdk")
+        with self.assertRaises(InvalidContract):
+            build_trees(self.sdk_dir)
         from oaif.sdk import verify_trees
-        report = verify_trees()
+        report = verify_trees(self.sdk_dir)
         self.assertEqual(report["status"], "SDK_TREES_VERIFIED")
         self.assertEqual(report["languages"], 13)
         self.assertEqual(sorted(report["slugs"]), slugs_on_disk)
@@ -128,7 +145,7 @@ class SdkTrees(unittest.TestCase):
                                  f"{slug}: regenerating from the pinned contract does not produce "
                                  "the committed sources")
                 self.assertEqual(manifest_bytes(first_record),
-                                 (SDK_DIR / slug / RECORD_NAME).read_bytes(),
+                                 (self.sdk_dir / slug / RECORD_NAME).read_bytes(),
                                  f"{slug}: regenerating does not reproduce the committed manifest "
                                  "bytes")
 
@@ -233,7 +250,7 @@ class SdkTrees(unittest.TestCase):
                                      "the emitted scope declaration says none does")
 
     def test_register_joins_every_committed_tree_to_its_row(self):
-        """The register's language_sdk rows cite the committed manifests and claim nothing more."""
+        """External demonstration generation is not a delivered or qualified language SDK."""
         rows = {row["id"]: row for row in register.derived_rows()
                 if row["record_class"] == "language_sdk"}
         self.assertEqual(len(rows), len(LANGUAGES))
@@ -242,11 +259,11 @@ class SdkTrees(unittest.TestCase):
             with self.subTest(slug=entry["slug"]):
                 self.assertIn(entry["slug"], self.trees)
                 self.assertEqual(row["title"], entry["language"])
-                self.assertEqual(row["evidence"], [f"sdk/{entry['slug']}/manifest.json"])
-                self.assertEqual(row["implementation_location"], ["oaif/sdk.py"])
-                self.assertEqual(row["implementation_status"], "IMPLEMENTED")
+                self.assertEqual(row["evidence"], [])
+                self.assertEqual(row["implementation_location"], [])
+                self.assertEqual(row["implementation_status"], "NOT_IMPLEMENTED")
                 self.assertEqual(row["verification_status"], "NOT_RUN")
-                self.assertIn("GENERATED_NOT_COMPILED", row["known_limitations"])
+                self.assertIn("No SDK artifact", row["known_limitations"])
 
 
 @unittest.skipUnless(shutil.which("node"), "no node on this host to run the script targets")
@@ -256,6 +273,7 @@ class SdkRoundTrips(unittest.TestCase):
     def setUp(self):
         self.doc, self.value = inputs()
         self.canonical_raw = canonical(self.value)
+        self.sdk_dir = external_trees(self)
 
     def _run_and_compare(self, argv, slug, cwd):
         done = run_bounded(argv, cwd=str(cwd), capture_output=True)
@@ -269,26 +287,26 @@ class SdkRoundTrips(unittest.TestCase):
                          "value")
         self.assertEqual(octets, len(self.canonical_raw))
         self.assertEqual(sha256_hex(raw), sha256_hex(self.canonical_raw))
-        record = json.loads((SDK_DIR / slug / RECORD_NAME).read_bytes().decode("utf-8"))
+        record = json.loads((self.sdk_dir / slug / RECORD_NAME).read_bytes().decode("utf-8"))
         self.assertEqual(record["round_trip"]["sha256"], sha256_hex(raw),
                          f"{slug}: the manifest pins a digest the executed program does not print")
 
     def test_python_roundtrip_prints_the_canonical_review_value_bytes(self):
         """The committed Python program builds, encodes, reads back and prints the canonical bytes."""
-        self._run_and_compare([sys.executable, "oaif_roundtrip.py"], "PYTHON", SDK_DIR / "PYTHON")
+        self._run_and_compare([sys.executable, "oaif_roundtrip.py"], "PYTHON", self.sdk_dir / "PYTHON")
 
     def test_javascript_roundtrip_prints_the_canonical_review_value_bytes(self):
         """The committed module runs under node and prints the same canonical bytes."""
         self._run_and_compare(["node", "oaif_roundtrip.mjs"], "JAVASCRIPT",
-                              SDK_DIR / "JAVASCRIPT")
+                              self.sdk_dir / "JAVASCRIPT")
 
     def test_typescript_roundtrip_runs_under_type_erasure_not_typecheck(self):
         """Node runs the .ts by stripping types: a run, and the tree says it proves no typing."""
-        self._run_and_compare(["node", "oaif_roundtrip.ts"], "TYPESCRIPT", SDK_DIR / "TYPESCRIPT")
+        self._run_and_compare(["node", "oaif_roundtrip.ts"], "TYPESCRIPT", self.sdk_dir / "TYPESCRIPT")
         runtime = BY_SLUG["TYPESCRIPT"]["runtime"]
         self.assertEqual(runtime["kind"], "TYPE_ERASURE_NOT_TYPECHECK")
         self.assertEqual(BY_SLUG["TYPESCRIPT"]["typecheck_toolchain"], "tsc")
-        source = (SDK_DIR / "TYPESCRIPT" / "oaif_roundtrip.ts").read_bytes().decode("utf-8")
+        source = (self.sdk_dir / "TYPESCRIPT" / "oaif_roundtrip.ts").read_bytes().decode("utf-8")
         self.assertIn("That is a run, not a type", source,
                       "the TypeScript round-trip no longer states that running it is not "
                       "typechecking it")
@@ -324,10 +342,11 @@ class SdkScannerReplay(unittest.TestCase):
 
     def test_static_targets_scan_the_canonical_document_byte_for_byte(self):
         _doc, value = inputs()
+        self.sdk_dir = external_trees(self)
         document = canonical(value).decode("utf-8")
         for slug, (directory, start, end, pattern) in self.SCANNERS.items():
             with self.subTest(slug=slug):
-                source = (SDK_DIR / directory / {
+                source = (self.sdk_dir / directory / {
                     "C": "oaif_roundtrip.c", "C++": "oaif_roundtrip.cpp",
                     "Rust": "oaif_roundtrip.rs"}[slug]).read_bytes().decode("utf-8")
                 body = source[source.index(start):source.index(end)]
@@ -546,7 +565,7 @@ class SdkCarrierClaim(unittest.TestCase):
     GUIDE = ROOT / "docs" / "mapping-guide.md"
 
     def test_every_committed_manifest_pins_the_constant_carrier(self):
-        trees = committed_trees()
+        trees = generated_trees(external_trees(self))
         self.assertEqual(len(trees), 13, "the SDK census is not reading the thirteen language trees")
         disagreeing = {slug: record["round_trip"]["carrier"]
                        for slug, (_, record) in trees.items()

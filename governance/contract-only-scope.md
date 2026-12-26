@@ -19,14 +19,14 @@ The contract-only lane is the materialized independent 4.0.0 declarations, schem
 
 | Area | Disposition |
 | --- | --- |
-| schemas/, specification/, examples/, conformance/, tck/ | Candidate contract/reference material. Normative admission was recorded 2026-12-24 by `governance/adr/normative-admission-2026-12-24.md` as the owner's act on the frozen candidate; the dialect-authority reconciliation this row has always required remains a standing expectation of this lane and no in-tree record settles it -- `git grep -in "dialect authorit"` returns this row alone |
+| schemas/, specification/, examples/, conformance/, tck/ | Candidate contract/reference material. Normative admission was recorded 2026-12-24 by `governance/adr/normative-admission-2026-12-24.md` as the owner's act on the frozen candidate; owner decision G-1 and `specification/core.md` identify the independent dialect as normative and the former interface grammar as compatibility. Remaining capabilities, compatibility CLI migration and binding obligations still require explicit successors and independent evidence |
 | bindings/ | Declarative mapping inventory; retain without implying implementation qualification |
 | collection/contracts/ and `trace/` | Preserved source declarations and trace evidence; not the independent 4.0.0 dialect |
 | collection/study/ | Preserved source-dialect declaration and synthetic example only |
 | collection/test_fixtures/ | All local study reference providers and behavior examples; non-normative test-only code, not part of portable contract verification |
-| sdk/ | Representation examples and language-specific evidence, not required for contract authoring |
+| Generated SDKs | Not tracked. The deterministic example generator exports and verifies ephemeral language trees outside the source checkout. It is not a published SDK or implementation qualification. |
 | tools/native*.py, tests/peers/, native integration suites and requirements-verification.txt (the path moved out of the package on 2026-12-23 under owner decision G-3; this row's "retained pending separate relocation and dependency review" is half-settled: the relocation landed, the dependency review has not) | Inherited technology-specific verification implementation; outside the contract-only lane, retained pending separate relocation and dependency review |
-| governance/, research/, historical review records | Preserve evidence and scope limitations |
+| governance/, research/ | Preserve active obligation, provenance and assessment records. Superseded working papers and the historical collection review snapshot are retired from the candidate; see [retired artifacts](relocation/retired-artifacts.json) for exact source and digests. |
 | oaif/ (32 modules; the `oaif/native*.py` exclusion matched nothing after 2026-12-23 and is kept as the dated scope it was written against) and tests/ outside the native and peer suites | The contract-only core: value and semantics rules, schema materialization, CLI, registers and their gates. In the lane; the portable check re-implements its own subset independently in collection/dialect4/ rather than importing this package |
 | .github/ (workflows, issue and pull-request templates, `dependabot.yml`) | Repository-hosting material, not contract content. Gated: workflow citations are pinned in `tests/test_architecture_inventory.py`, pin coverage in `tests/test_cli_surface.py` |
 | extensions/ (record schema, records, register) | Extension framework reference material; declarative records only, no executable extension |
@@ -40,6 +40,10 @@ The independent 4.0 study behavior suite now shares only pure synthetic arithmet
 
 The strict whole-repository boundary is **not yet satisfied**: retained integration code and platform-specific expanded verification still share the branch, and the independent dialect and repository-root format are not yet a unified normative grammar. Do not equate portable contract success with whole-repository purification. Do not remove historical or trace evidence merely to make a qualification claim. A release must have one authoritative contract grammar, a portable mandatory authoring/conformance lane, and a separate external implementation/qualification programme.
 
+## CI execution and scope
+
+The required consolidated verification verdict runs the provider-free normative contract check and generated-artifact drift checks before provisioning native dependencies, retaining the existing native test and evidence steps until their independently qualified external replacements are admitted. The standalone collection workflow remains available to exercise the provider-free route without a native SDK. Its legacy-source and external mapping jobs remain distinct from that route. Both push and pull-request coverage reports now share `coverage-report.yml` and one instrument version, with event-specific jobs, preserved report formats and a manual selector. Advisory failures remain visible; artifacts are retained before a red campaign is propagated. Neither coverage nor CI results confer independent qualification or release authorization. No process-assessment gate is imposed on the contract specification.
+
 ## Portable contract verification
 
 From a repository checkout with Python and the declared authoring dependencies:
@@ -49,3 +53,10 @@ python collection/dialect4/check_contracts.py
 ```
 
 This verifies the materialized collection index, independent 4.0.0 schema, declarations and accept/reject value cases. Physical qualification and external virtual-lab execution remain separate from this check. No real-time, physical behavior or runtime integration claim follows from a pass.
+
+
+## External reference-verification destination
+
+Owner-directed destination: [zarc-labs/OAIF-verification](https://github.com/zarc-labs/OAIF-verification), private companion repository. Its initial [locked source transfer](https://github.com/zarc-labs/OAIF-verification/commit/a7875e0d5d83ea4e969ead43b83bc3bdeb0086e2) preserves 48 source artifacts, including the native verification code, test peers and pinned environment, and locks all 50 historical native reference profiles to predecessor revision `375c31866d393bcd2ff56307db25efa4daa2400f`. The transferred tree was byte-verified, not independently qualified. The companion first exercises that exact predecessor; OAIF must not claim a later candidate was verified by that campaign. Retain the in-tree executable lane during migration until the companion runs against the replacement contract-only tree with complete traceability and no discarded obligations.
+
+The initial companion campaign and its retry were blocked before execution. No source test result or current-candidate qualification was produced by either attempt. Hosted execution must be restored before the successor lane can be validated.

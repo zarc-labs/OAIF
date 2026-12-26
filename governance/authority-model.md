@@ -6,8 +6,8 @@ section 1.3.
 **Review status:** `NOT_RECORDED`. No human reviewer, approver or sign-off exists for any statement
 here, and an agent-authored classification is not an independent review. Nothing in this file
 admits anything. `governance/release-gates.json` records `normative_admission: APPROVED` by the owner
-decision of 2026-12-24 at `governance/adr/normative-admission-2026-12-24.md` and `independent_review: NOT_RUN`. That decision reaches the specification
-set, not this document, and this document changes neither value.
+decision of 2026-12-24 at `governance/adr/normative-admission-2026-12-24.md` (which reaches the specification set), `release_authorization: GRANTED` by the owner decision of 2026-12-26 at `governance/owner-decisions-2026-12-26.md` (which authorises a tag and publishes none), and `independent_review: NOT_RUN`. Neither decision reaches this document, which
+classifies standing rather than admitting, releasing or qualifying anything, and this document changes no gate value.
 
 ## 1. Why this file exists
 

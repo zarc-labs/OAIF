@@ -202,7 +202,7 @@ name: OAIF typed-boundary check
 
 on:
   pull_request:
-    # ``pre-main`` and ``main`` are the whole base set, which is what makes this job govern the same
+    # ``main`` is the sole permanent base, which makes this job govern the same
     # bases as ``verify.yml``; the ``4.0.0`` entry removed under PRD-317 named a branch the repository
     # does not carry, so a filter for it could never match. Measured on the remote rather than from a
     # local ref at the merge of these two lanes: ``git ls-remote --heads origin`` lists nine heads --
@@ -217,7 +217,7 @@ on:
     # returned HTTP 404 for the same reason, and the file is absent from the repository's workflow
     # listing -- while ``verify.yml`` opened a ``pull_request`` run within seconds. Trigger lists
     # therefore do not create this job's first run; landing the file on the default branch does.
-    branches: [pre-main, main]
+    branches: [main]
   push:
     # PRD-167. The register row asked for a run on push to ``main``, and the reasoning above was that a
     # push to a long-lived branch spends runner queues "to inform no reviewer". That argument does not

@@ -55,7 +55,7 @@ on:
     # Deliberately no ``push`` trigger: this is an advisory measurement, not a gate, and a push to a
     # long-lived branch with no reviewer would spend a native-toolchain queue to inform nobody.
     # ``workflow_dispatch`` covers an operator asking for a compile sweep against current images.
-    branches: [pre-main, main]
+    branches: [main]
   schedule:
     # PRD-143: pull_request plus workflow_dispatch left main unmeasured between pull requests, so a
     # regression in the generated trees could sit there with no signal. A daily sweep, not a per-merge
@@ -162,21 +162,14 @@ jobs:
         # does not pretend to authenticate it.
         run: python -m pip check
       - name: Regenerate the SDK trees and refuse drift
-        # The generator must reproduce the committed trees byte for byte. A green compile of trees
-        # that differ from what the generator emits would measure a state the repository does not
-        # carry, so the diff gate runs first and fails loudly on drift.
+        # Two independent external exports must agree; generated SDK sources are not tracked.
         run: |
-          python -m oaif.sdk build
-          git diff --exit-code -- sdk/ || {
-            echo "::error title=SDK drift::the committed sdk/ trees are not what 'python -m oaif.sdk build' generates"
-            exit 1
-          }
+          python -m oaif.sdk build --out "$RUNNER_TEMP/oaif-sdk"
+          python -m oaif.sdk build --out "$RUNNER_TEMP/oaif-sdk-repeat"
+          diff -r "$RUNNER_TEMP/oaif-sdk" "$RUNNER_TEMP/oaif-sdk-repeat"
+          test -z "$(git ls-files sdk/)"
       - name: Verify all thirteen trees against their manifests
-        # The checker's own integrity path over every tree, including the ten this job does not
-        # compile: committed bytes against pinned octets and digests, and the round-trip digest
-        # against the canonical review value. It refuses a manifest claiming a host-measured
-        # toolchain, which is the gate this workflow deliberately does not weaken.
-        run: python -m oaif.sdk verify
+        run: python -m oaif.sdk verify --out "$RUNNER_TEMP/oaif-sdk"
       - name: Bind this file's grammar claim to the constant the manifests pin
         # The prose above once claimed the canonical ``oaif/<GRAMMAR_IDENTITY>`` review-value bytes.
         # That was false, and false silently: the digest comparison below passes whatever grammar the
@@ -188,12 +181,12 @@ jobs:
         # a file that stops naming a grammar at all has nothing left to check, so it fails here.
         run: |
           python - <<'PY'
-          import json, pathlib, re, sys
+          import json, os, pathlib, re, sys
           from oaif import GRAMMAR_IDENTITY, INTERFACE_GRAMMAR_IDENTITY
           from oaif.sdk import ROUND_TRIP_CARRIER
 
           text = pathlib.Path(".github/workflows/verify-sdk-compile.yml").read_text(encoding="utf-8")
-          manifests = sorted(pathlib.Path("sdk").glob("*/manifest.json"))
+          manifests = sorted((pathlib.Path(os.environ["RUNNER_TEMP"]) / "oaif-sdk").glob("*/manifest.json"))
           carriers = {json.loads(leaf.read_text(encoding="utf-8"))["round_trip"]["carrier"]
                       for leaf in manifests}
           claimed = sorted(set(re.findall(r"oaif/(\d+\.\d+\.\d+)", text)))
@@ -265,7 +258,7 @@ jobs:
           states = {}
 
           for slug, language, run_argv in TREES:
-              tree = ROOT / "sdk" / slug
+              tree = Path(os.environ["RUNNER_TEMP"]) / "oaif-sdk" / slug
               manifest = json.loads((tree / "manifest.json").read_text(encoding="utf-8"))
               command_template = manifest["toolchain"]["compile_commands"]
               with tempfile.TemporaryDirectory() as work:
@@ -348,7 +341,7 @@ jobs:
           # with the state this job actually reached, including the seven that commit no
           # oaif_roundtrip program and therefore cannot be executed by any job.
           census = {}
-          for leaf in sorted((ROOT / "sdk").iterdir()):
+          for leaf in sorted((Path(os.environ["RUNNER_TEMP"]) / "oaif-sdk").iterdir()):
               if not (leaf / "manifest.json").is_file():
                   continue
               programs = sorted(item.name for item in leaf.glob("oaif_roundtrip.*"))

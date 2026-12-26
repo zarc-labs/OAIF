@@ -48,6 +48,18 @@ against a frozen revision, with no release, no rights position, no external revi
 behind it. A reader who needs any of those must find a separate record for it; none is created here, and
 no tag, release, signature or announcement follows from this file.
 
+### Dated correction, 2026-12-26, on the `release_authorization` row
+
+The row above records the state as this decision settled it on 2026-12-24 and is not rewritten: on that date
+`release_authorization` read `NOT_GRANTED` under owner decision G-4 of 2026-12-23, and nothing in this file
+moved it. The owner's decision of 2026-12-26 at `governance/owner-decisions-2026-12-26.md` reversed the no-tag
+clause of G-4 alone and moved that gate to `GRANTED`, with a `decisions.release_authorization` entry naming that
+record. What the grant covers is a `v4.0.0` tag and a GitHub Release at the approved protected `main` commit.
+What it supplies is a decision and no evidence, so every other row of the table above keeps the state written
+there, the gate record stays self-attested with `external_pinned_record: false`, and any tag the release lane
+makes will be unsigned. No tag and no GitHub Release for `4.0.0` exist at this writing, and this correction
+admits nothing beyond what this file already admitted.
+
 ## Evidence the owner relied on, and its limit
 
 The owner relied on the consolidated hosted verification verdicts recorded in the run ledger of

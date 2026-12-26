@@ -319,8 +319,8 @@ def verify(report: dict[str, Any] | None = None) -> dict[str, Any]:
     if report["counts"] != {key: counts[key] for key in COUNTS}:
         fail("baseline", "catalog coverage differs from freeze record")
     gates = load(data_path("governance/release-gates.json"))
-    if gates["status"] != report["status"] or gates["gates"]["release_authorization"] != "NOT_GRANTED":
-        fail("baseline", "unexpected release gate status")
+    if gates["status"] != report["status"] or not release_grant_is_recorded(gates):
+        fail("baseline", "unexpected release gate status; see release_grant_is_recorded")
     return {"status": "FROZEN_REVIEW_CANDIDATE", "files_verified": len(paths),
             "counts": report["counts"], "release_eligibility": "BLOCKED",
             # The verdict names what it attests: the tracked inventory, never the build shapes
@@ -527,3 +527,55 @@ def write(verdict_run: int, verdict_tests: int, verdict_revision: str,
             "last_settled_verdict_tests": verdict_tests,
             "last_settled_verdict_revision": verdict_revision,
             "verdict_revision_relation": manifest["verdict_revision_relation"]}
+
+
+# The two states this repository's gate record has ever used for the release decision. Named as data so
+# the freeze verifier reads the field instead of matching a string it happens to recognise: a third
+# value is a refusal, not a pass.
+RELEASE_GRANTED = "GRANTED"
+RELEASE_WITHHELD = "NOT_GRANTED"
+_BARE_DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
+
+
+def release_grant_is_recorded(gates: dict[str, Any]) -> bool:
+    """Whether the gate record holds a release state this freeze may carry. Both limbs are read.
+
+    ``NOT_GRANTED`` is the candidate state the record carried under owner decision G-4 of 2026-12-23,
+    and until 2026-12-26 this predicate asserted that literal inline. Keeping the literal would have
+    made ``python -m oaif baseline-verify`` red on the very tree the release fold lands on, because the
+    owner reversed G-4's no-tag clause the same day and recorded the grant in
+    ``governance/owner-decisions-2026-12-26.md``. Deleting the check would have let any text in that
+    field verify. So the grant is read as an act with a record behind it, in the shape
+    ``tests/test_release_gates.py::test_granted_gates_require_decision_records`` enforces at the suite
+    layer and the publication guard in ``.github/workflows/publish.yml`` enforces at the surface: a
+    ``GRANTED`` needs a ``decisions.release_authorization`` entry naming an in-tree ``governance/``
+    record that exists on disk, an actor that is not an agent, and a bare ``YYYY-MM-DD`` date. Anything
+    else -- an unlisted value, a grant with no entry, a pointer outside the tree or at a file that is
+    not there, an agent-shaped actor, a timestamp where a date belongs -- is False, and the freeze
+    refuses.
+
+    What this deliberately does not say: the grant authorizes a tag, and it qualifies nothing. The
+    verdict above keeps ``release_eligibility`` at ``BLOCKED``, because the gates that decision record's
+    section 3 lists stay withheld on evidence rather than on permission, and no verifier can produce
+    that evidence by reading the one field the owner moved.
+    """
+    gates_section = gates.get("gates")
+    value = gates_section.get("release_authorization") if isinstance(gates_section, dict) else None
+    if value == RELEASE_WITHHELD:
+        return True
+    if value != RELEASE_GRANTED:
+        return False
+    decisions = gates.get("decisions")
+    entry = decisions.get("release_authorization") if isinstance(decisions, dict) else None
+    if not isinstance(entry, dict):
+        return False
+    record = entry.get("record", "")
+    actor = entry.get("actor", "")
+    date = entry.get("date", "")
+    if not isinstance(record, str) or not record.startswith("governance/") or ".." in record:
+        return False
+    if not isinstance(actor, str) or not actor or "agent" in actor.lower():
+        return False
+    if not isinstance(date, str) or not _BARE_DATE.fullmatch(date):
+        return False
+    return data_path(*PurePosixPath(record).parts).is_file()

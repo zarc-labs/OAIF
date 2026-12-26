@@ -54,6 +54,8 @@ import csv
 import importlib.util
 import io
 import re
+import json
+import hashlib
 import subprocess
 import tempfile
 import unittest
@@ -198,7 +200,16 @@ class ReviewCensusTests(unittest.TestCase):
         self.assertEqual(rows[0], list(HEADER),
                          f"{name}: header drifted from the instrument it extends, so the two records "
                          "can no longer be read as one")
-        historical = git("cat-file", "blob", f"HEAD:{BASELINE_CENSUS}").decode("utf-8")
+        retired = json.loads((REPO / "governance/relocation/retired-artifacts.json").read_text())
+        self.assertEqual(retired["format"], "oaif.retired-artifacts")
+        record = next(row for row in retired["artifacts"] if row["path"] == BASELINE_CENSUS)
+        payload = git("cat-file", "blob", f"{retired['source_tree']}:{BASELINE_CENSUS}")
+        self.assertEqual(git("rev-parse", f"{retired['source_tree']}:{BASELINE_CENSUS}").decode().strip(),
+                         record["blob_sha1"])
+        self.assertEqual(hashlib.sha256(payload).hexdigest(), record["sha256"])
+        self.assertEqual(len(payload), record["bytes"])
+        self.assertEqual(record["header"], list(HEADER))
+        historical = payload.decode("utf-8")
         self.assertEqual(historical.split("\n")[0].split(","), list(HEADER),
                          "the header this gate holds the census to is no longer the header of the "
                          "file it was taken from")
@@ -232,17 +243,29 @@ class ReviewCensusTests(unittest.TestCase):
         self.assertEqual(omitted, {name, tool.FREEZE_MANIFEST, tool.NORMATIVE_STATUS},
                          f"{name}: the generator exempts {sorted(omitted)}, not the three derived records "
                          "this gate is written against")
-        self.assertIn(BASELINE_CENSUS, listed,
-                      f"{BASELINE_CENSUS} lost its row -- the exemption matched a census by name rather "
-                      "than by the live directory that rewrites it, so a historical instrument stopped "
-                      "being described")
+        self.assertNotIn(BASELINE_CENSUS, listed, "the archived census re-entered the live inventory")
+        self.assertIn("governance/relocation/retired-artifacts.json", listed)
+        retired = json.loads((REPO / "governance/relocation/retired-artifacts.json").read_text())
+        self.assertEqual(retired["format"], "oaif.retired-artifacts")
+        paths = [row["path"] for row in retired["artifacts"]]
+        self.assertEqual(paths, sorted(set(paths)))
+        self.assertTrue(paths)
+        for row in retired["artifacts"]:
+            with self.subTest(retired=row["path"]):
+                self.assertNotIn(row["path"], tree)
+                self.assertFalse((REPO / row["path"]).exists())
+                locator = f"{retired['source_tree']}:{row['path']}"
+                self.assertEqual(git("rev-parse", locator).decode().strip(), row["blob_sha1"])
+                blob = git("cat-file", "blob", locator)
+                self.assertEqual(len(blob), row["bytes"])
+                self.assertEqual(hashlib.sha256(blob).hexdigest(), row["sha256"])
         missing = sorted(tree - listed - omitted)
         self.assertEqual(missing, [],
                          f"tracked paths absent from {name}; the record may omit only the live census, "
                          f"the freeze manifest and the classification register, and it omits "
                          f"{sorted(omitted)}: {missing}")
         control = sorted(tree - omitted)
-        self.assertGreater(len(control), 600,
+        self.assertGreater(len(control) + len(paths), 600,
                            "the exemptions removed almost the whole tree, so the comparison above "
                            "proves nothing")
         self.assertEqual(sorted(set(control) - listed), [],
@@ -374,7 +397,7 @@ class ReviewCensusTests(unittest.TestCase):
             commit_in(root, "census refusal control repaired")
             self.assertEqual([r[0] for r in tool.build(root, "HEAD", exclude=None)],
                              ["broken.json"], "the refusal was not about the unparseable blob")
-        self.assertGreater(len(committed_census()[1]) - 1, 600,
+        self.assertEqual(len(committed_census()[1]) - 1, len(committed_tree()) - 3,
                            "the committed census is too short to be describing this tree")
 
 

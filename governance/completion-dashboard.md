@@ -30,7 +30,7 @@ Counts never include a row that names an external blocker. Mission section 20:
 | HPC | 11 | 6 | 1 | 1 | 0 | 0 | 0 | 5 |
 | Accelerators | 6 | 2 | 2 | 2 | 0 | 0 | 1 | 3 |
 | Native ABI | 15 | 5 | 2 | 2 | 0 | 0 | 1 | 9 |
-| Programming languages | 13 | 13 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Programming languages | 13 | 0 | 0 | 0 | 0 | 0 | 0 | 13 |
 | Engineering tooling | 14 | 6 | 2 | 2 | 0 | 0 | 3 | 5 |
 | Simulation | 10 | 6 | 3 | 3 | 0 | 0 | 1 | 3 |
 | Safety assurance | 23 | 3 | 3 | 3 | 0 | 0 | 3 | 17 |
@@ -44,7 +44,7 @@ Counts never include a row that names an external blocker. Mission section 20:
 | Research coverage | 2 | 2 | 2 | 2 | 0 | 0 | 0 | 0 |
 | Governance and ecosystem | 7 | 3 | 3 | 3 | 0 | 0 | 3 | 1 |
 
-Across 477 records: 220 implemented,
+Across 477 records: 207 implemented,
 104 integrated, 106 software verified,
 0 independently verified,
 0 hardware qualified,
@@ -95,13 +95,13 @@ where the criterion applies to it, so the columns do not sum to the record count
 | Criterion | Satisfied | Not satisfied | Not applicable | Not assessed |
 | --- | --- | --- | --- | --- |
 | requirement_documented | 477 | 0 | 0 | 0 |
-| semantics_specified | 139 | 179 | 159 | 0 |
-| implementation_exists | 298 | 20 | 159 | 0 |
-| integration_established | 283 | 35 | 159 | 0 |
-| normal_behavior_verified | 285 | 33 | 159 | 0 |
+| semantics_specified | 139 | 166 | 172 | 0 |
+| implementation_exists | 285 | 20 | 172 | 0 |
+| integration_established | 283 | 22 | 172 | 0 |
+| normal_behavior_verified | 285 | 20 | 172 | 0 |
 | refusal_behavior_verified | 262 | 23 | 192 | 0 |
 | limitations_explicit | 477 | 0 | 0 | 0 |
-| evidence_reproducible | 318 | 0 | 159 | 0 |
+| evidence_reproducible | 305 | 0 | 172 | 0 |
 | dependencies_and_rights_documented | 284 | 193 | 0 | 0 |
 | catalog_scope_accurate | 193 | 0 | 284 | 0 |
 | documentation_matches_implementation | 0 | 0 | 0 | 477 |

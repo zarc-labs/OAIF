@@ -20,9 +20,9 @@ The resolved table is written into the tree's manifest, so a reader can see whic
 SDK does not hold rather than having to infer it from silence. A tree whose manifest does not match
 its files is drift, and `verify()` refuses it.
 
-Entry point: ``python -m oaif.sdk build`` writes the trees and ``python -m oaif.sdk verify``
+Entry point: ``python -m oaif.sdk build --out PATH`` writes external trees; ``verify --out PATH``
 re-derives them from the pinned contract and refuses a tree whose manifest has drifted from the
-bytes committed beside it. This module is not a subcommand of the checker CLI; like
+bytes emitted beside it. This module is not a subcommand of the checker CLI; like
 ``python -m oaif.status`` it stands alone, and it states no build fact: a toolchain claim belongs
 to a run, and no run is recorded here.
 """
@@ -31,7 +31,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
-from pathlib import PurePosixPath
+from pathlib import Path, PurePosixPath
 
 from . import GRAMMAR_IDENTITY, INTERFACE_GRAMMAR_IDENTITY, __version__
 from .contract import InvalidContract, PRIMITIVES, canonical, data_path, digest, load, validate
@@ -1032,10 +1032,20 @@ def _inputs() -> tuple[dict, dict]:
     return doc, value
 
 
-def build_trees() -> dict:
-    """Write every language tree under sdk/ and report what was written."""
+def _export_root(output: str | Path) -> Path:
+    root = Path(output).resolve()
+    if root.is_relative_to(data_path().resolve()):
+        fail("sdk", "the output must be outside the contract repository")
+    return root
+
+
+def build_trees(output: str | Path) -> dict:
+    """Write all demonstration trees into a fresh external directory."""
     doc, value = _inputs()
-    root = data_path(SDK_ROOT)
+    root = _export_root(output)
+    if root.exists() and (not root.is_dir() or any(root.iterdir())):
+        fail("sdk", "the export directory must be empty")
+    root.mkdir(parents=True, exist_ok=True)
     written = []
     for entry in LANGUAGES:
         slug = entry["slug"]
@@ -1051,16 +1061,18 @@ def build_trees() -> dict:
             "note": "the trees are generated sources; no toolchain was run to compile them"}
 
 
-def verify_trees() -> dict:
-    """Re-read every committed tree against its own manifest and refuse drift."""
+def verify_trees(output: str | Path) -> dict:
+    """Re-read every exported tree against its own manifest and refuse drift."""
     doc, value = _inputs()
-    root = data_path(SDK_ROOT)
+    root = _export_root(output)
+    if not root.is_dir() or {p.name for p in root.iterdir()} != set(BY_SLUG):
+        fail("sdk", "the export must contain exactly the declared language trees")
     results = []
     for entry in LANGUAGES:
         slug = entry["slug"]
         directory = root / slug
         if not directory.is_dir():
-            fail("sdk", f"{slug}: no tree is committed under sdk/{slug}/")
+            fail("sdk", f"{slug}: no tree was exported for {slug}")
         files = {path.name: path.read_bytes().decode("utf-8")
                  for path in sorted(directory.iterdir())
                  if path.is_file() and path.name != RECORD_NAME and path.name != "__pycache__"}
@@ -1132,15 +1144,15 @@ if __name__ == "__main__":
     # Standalone entry point, spelled `python -m oaif.sdk` in specification/engineering-guide.md.
     # `build` regenerates every sdk/<slug>/ tree from the pinned example contract and review
     # value; `verify` re-reads the committed trees against their manifests and exits 2 on drift.
+    import argparse
     import sys
-    command = sys.argv[1] if len(sys.argv) > 1 else ""
+    parser = argparse.ArgumentParser(description="Generate or verify external demonstration SDKs")
+    parser.add_argument("command", choices=("build", "verify"))
+    parser.add_argument("--out", required=True, type=Path)
+    args = parser.parse_args()
     try:
-        if command == "build":
-            print(json.dumps(build_trees(), sort_keys=True))
-        elif command == "verify":
-            print(json.dumps(verify_trees(), sort_keys=True))
-        else:
-            fail("sdk", "usage: python -m oaif.sdk build|verify")
+        operation = build_trees if args.command == "build" else verify_trees
+        print(json.dumps(operation(args.out), sort_keys=True))
     except InvalidContract as exc:
         sys.stderr.write(f"sdk: {exc}\n")
         raise SystemExit(2)

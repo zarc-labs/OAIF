@@ -241,21 +241,21 @@ stale paragraph behind.
 | `GATE-normative_admission` | APPROVED | NOT_RUN |
 | `GATE-owner_design_direction` | RECORDED | NOT_RUN |
 | `GATE-production_qualification` | NOT_RUN | NOT_RUN |
-| `GATE-release_authorization` | NOT_GRANTED | NOT_RUN |
+| `GATE-release_authorization` | GRANTED | NOT_RUN |
 | `GATE-rights_clearance` | NOT_RECORDED | NOT_RUN |
 | `GATE-security_and_trust_qualification` | NOT_RUN | NOT_RUN |
 | `GATE-supply_chain_integrity` | NOT_RUN | NOT_RUN |
 
 ## Acceptance criteria still open
 
-- `semantics_specified`: 179 not satisfied, 0 not assessed
-  179 rows -- see each row's own `acceptance_gate` field.
+- `semantics_specified`: 166 not satisfied, 0 not assessed
+  166 rows -- see each row's own `acceptance_gate` field.
 - `implementation_exists`: 20 not satisfied, 0 not assessed
   20 rows -- see each row's own `acceptance_gate` field.
-- `integration_established`: 35 not satisfied, 0 not assessed
-  35 rows -- see each row's own `acceptance_gate` field.
-- `normal_behavior_verified`: 33 not satisfied, 0 not assessed
-  33 rows -- see each row's own `acceptance_gate` field.
+- `integration_established`: 22 not satisfied, 0 not assessed
+  22 rows -- see each row's own `acceptance_gate` field.
+- `normal_behavior_verified`: 20 not satisfied, 0 not assessed
+  20 rows -- see each row's own `acceptance_gate` field.
 - `refusal_behavior_verified`: 23 not satisfied, 0 not assessed
   23 rows -- see each row's own `acceptance_gate` field.
 - `dependencies_and_rights_documented`: 193 not satisfied, 0 not assessed
@@ -263,7 +263,7 @@ stale paragraph behind.
 - `documentation_matches_implementation`: 0 not satisfied, 477 not assessed
   477 rows -- see each row's own `acceptance_gate` field.
 
-159 rows state no implementation yet, so the criteria about behaviour are not
+172 rows state no implementation yet, so the criteria about behaviour are not
 applicable to them and their gate reads as a work item rather than a pass.
 
 `documentation_matches_implementation` is the criterion no checker in this repository can

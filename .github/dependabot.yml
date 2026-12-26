@@ -35,37 +35,22 @@
 # requirements.txt 233 B and requirements-verification.txt 21498 B, both under the 500000 B
 # fetch ceiling).
 #
-# labels replaces Dependabot's defaults rather than adding to them, so the list restates what
-# this repository already carries: dependencies, plus python for pip and github_actions for
-# Actions, read from this repository's own Dependabot pull requests #260 and #255. The added
-# label names the regeneration step, and it appears on a pull request only once the label
-# exists -- an undefined label is ignored silently, per the Dependabot options reference -- so
-# until an owner creates it in the repository's label settings the group identifier in the pull
-# request title carries the same instruction, which is why the groups below are named after the
-# act they require instead of after the packages they touch.
-#
-# target-branch is pre-main because CONTRIBUTING.md directs changes there; promotion to main
-# stays a separate decision and is not automated by this file. One consequence of naming a
-# non-default branch is recorded rather than assumed away: security updates always use the
-# repository default branch, so on this configuration labels, commit-message and assignees
-# reach version updates only, and a security-only pull request arrives on main carrying
-# Dependabot's default labels. Nothing in this file changes that, and the same freeze argument
-# above applies to such a pull request.
+# Owner-directed single-branch freeze, 2026-12-26. Default branch main is the only
+# permanent integration target. Scheduled version-update PRs are disabled;
+# this setting does not change repository security alert settings. A dependency change must re-pin the freeze
+# manifest and pass the existing mandatory review and verification gates.
+# No repository labels are required or applied by this configuration.
 # SPDX-License-Identifier: Apache-2.0
 version: 2
 updates:
   - package-ecosystem: "pip"
     directory: "/"
-    target-branch: "pre-main"
     schedule:
       interval: "weekly"
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 0
     commit-message:
       prefix: deps
-    labels:
-      - dependencies
-      - python
-      - freeze-manifest-repin-required
+    labels: []
     groups:
       re-pin-freeze-manifest:
         applies-to: version-updates
@@ -74,16 +59,12 @@ updates:
 
   - package-ecosystem: "github-actions"
     directory: "/"
-    target-branch: "pre-main"
     schedule:
       interval: "weekly"
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 0
     commit-message:
       prefix: deps
-    labels:
-      - dependencies
-      - github_actions
-      - freeze-manifest-repin-required
+    labels: []
     groups:
       re-pin-freeze-manifest:
         applies-to: version-updates

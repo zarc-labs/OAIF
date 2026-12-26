@@ -35,10 +35,28 @@ def read(relative: str):
 
 class LayoutTests(unittest.TestCase):
     def test_inventory(self):
+        # The independent normative CI route must not check out any external repository,
+        # install the verification SDK set, or execute an external provider campaign.
+        import yaml
+        workflow = yaml.safe_load((ROOT / ".github/workflows/verify-collection-4.yml").read_text(encoding="utf-8"))
+        steps = workflow["jobs"]["contract-only"]["steps"]
+        checkouts = [step for step in steps if str(step.get("uses", "")).startswith("actions/checkout@")]
+        self.assertEqual(len(checkouts), 1)
+        self.assertNotIn("repository", checkouts[0].get("with", {}))
+        self.assertEqual([line for step in steps if "run" in step
+                          for line in step["run"].splitlines() if line.strip()], [
+            "python -m pip install -r requirements.txt",
+            "python -m pip check",
+            "python -B tools/version_sync.py --check",
+            "python -B collection/dialect4/check_contracts.py",
+            "python -B collection/dialect4/generate_collection.py --check",
+            "python -B collection/dialect4/generate_conformance.py --check",
+            "python -B -m unittest discover -s tests -p test_dialect4.py -k test_collection_projection_and_schema",
+        ])
         manifest = read("manifest.json")
         index = read("dialect4/collection-index.json")
         declared = {
-            "README.md", "REVIEW-2026-12-22.md", "review-census-2f2a57f.csv",
+            "README.md",
             "manifest.json", "standards-crosswalk.json", "authoring.py",
             "validate.py", "run_checks.py",
             "generate_engineering.py",
@@ -88,7 +106,7 @@ class LayoutTests(unittest.TestCase):
         # is declared-against-actual, so a tree that emptied and a set of expectations that emptied agree
         # silently. These three numbers are read off the tree, not from the expectations, and they fail if
         # the census loses the lane it exists to measure.
-        self.assertEqual(len(actual), 102, "the collection tree holds 102 files; a relocation that "
+        self.assertEqual(len(actual), 100, "the active collection tree holds 100 files; a relocation that "
                          "re-points HERE without re-pointing this census measures an empty lane")
         self.assertEqual(len(manifest["contract_paths"]), 25,
                          "the manifest no longer indexes the 25 compatibility contract records")

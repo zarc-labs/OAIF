@@ -19,7 +19,7 @@
     "production_qualification": "NOT_RUN",
     "security_and_trust_qualification": "NOT_RUN",
     "supply_chain_integrity": "NOT_RUN",
-    "release_authorization": "NOT_GRANTED",
+    "release_authorization": "GRANTED",
     "consumer_cutover": "NOT_AUTHORIZED",
     "binding_reference_slice_campaign": "LOCAL_PASS",
     "global_binding_completion": "BLOCKED",
@@ -77,9 +77,9 @@
       "planned_method": "no supply-chain integrity process or method is recorded in the tree; dependency pins exist in requirements.txt and requirements-verification.txt but no integrity process gates them. This is a declared gap, not a planned method."
     },
     "release_authorization": {
-      "evidence": null,
-      "owner": "@zarc-labs/maintainers (review routing per CODEOWNERS)",
-      "planned_method": "no authorization procedure is recorded in the tree; a grant would require a decision record per tests/test_release_gates.py::test_granted_gates_require_decision_records"
+      "evidence": "governance/owner-decisions-2026-12-26.md",
+      "owner": "@zarc-labs/maintainers (review routing per CODEOWNERS); the authorization is the project owner's act of 2026-12-26, recorded in governance/owner-decisions-2026-12-26.md, whose text is DELEGATED_AGENT-authored on that instruction",
+      "planned_method": "the method is a decisions entry in this file naming the owner as actor and an in-tree record path, refused without one by tests/test_release_gates.py::test_granted_gates_require_decision_records; the entry is present, so the method has been used rather than planned. The grant reverses only the no-tag clause of owner decision G-4 of 2026-12-23; it supplies no evidence, so rights_clearance, independent_review, independent_implementations, external_binding_qualification, hardware_and_runtime_qualification, production_qualification, security_and_trust_qualification, supply_chain_integrity and consumer_cutover keep their withheld states."
     },
     "consumer_cutover": {
       "evidence": null,
@@ -107,6 +107,11 @@
       "record": "governance/adr/normative-admission-2026-12-24.md",
       "actor": "PROJECT_OWNER",
       "date": "2026-12-24"
+    },
+    "release_authorization": {
+      "record": "governance/owner-decisions-2026-12-26.md",
+      "actor": "PROJECT_OWNER",
+      "date": "2026-12-26"
     }
   }
 }

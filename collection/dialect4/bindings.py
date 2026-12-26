@@ -1,18 +1,11 @@
 """Local file representation adapters; no runtime binding or transport claim."""
 import csv
 import io
-import json
-from model import canonical, require
+from model import canonical, parse_json, require
 
 
 def parse(text):
-    def pairs(items):
-        result = {}
-        for k, v in items:
-            require(k not in result, "duplicate JSON member")
-            result[k] = v
-        return result
-    return json.loads(text, object_pairs_hook=pairs)
+    return parse_json(text)
 
 
 def encode_json(contract, type_name, value):

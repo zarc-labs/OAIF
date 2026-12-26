@@ -34,7 +34,7 @@ SUITE_DIR = "tests"
 # drift apart. The tuple stays literal on purpose: that gate reads it with ast.literal_eval, which
 # resolves no names.
 DATA_DIRS = ("bindings", "conformance", "examples", "extensions", "governance", "research",
-             "schemas", "sdk", "specification", "tck", "tests")
+             "schemas", "specification", "tck", "tests")
 MAX_BYTES = 1_048_576
 MAX_DEPTH = 48
 MAX_NODES = 50_000
@@ -656,7 +656,7 @@ def digest(doc: dict) -> str:
 def exact(value: str, where: str) -> Fraction:
     # The bound belongs here, not in each caller: two call sites reach this function without
     # passing through a length guard of their own, and the published `$defs/exact` maxLength is
-    # the same 80. Both regexes and the Fraction parse below are near-linear, so this is a
+    # the same 80. The lexical check and Fraction parse below are bounded, so this is a
     # ceiling on the work an unvalidated record can request, not a fix for a blowup.
     if not isinstance(value, str):
         fail(where, "exact endpoint must be a quoted string")
@@ -664,9 +664,9 @@ def exact(value: str, where: str) -> Fraction:
         fail(where, f"exact endpoint exceeds {MAX_TOKEN} characters")
     if not RANGE_TOKEN_RX.fullmatch(value):
         fail(where, "expected canonical exact decimal or reduced rational string")
-    m = RAT_RX.fullmatch(value)
-    if m:
-        f = Fraction(int(m[1]), int(m[2]))
+    if "/" in value:
+        numerator, denominator = value.split("/", 1)
+        f = Fraction(int(numerator), int(denominator))
         if f.denominator <= 1 or str(f) != value:
             fail(where, "rational must be reduced, with denominator greater than one")
         return f

@@ -45,47 +45,14 @@ VERIFY = ROOT / ".github" / "workflows" / "verify.yml"
 REPO = ROOT / ".github" / "workflows"
 DEPENDABOT = ROOT / ".github" / "dependabot.yml"
 ISSUE_TEMPLATES = ROOT / ".github" / "ISSUE_TEMPLATE"
-# The repository's issue-label set, read 2026-12-24 from the tracker itself with
-#   curl -s "https://api.github.com/repos/zarc-labs/OAIF/labels?per_page=100"
-# A template may pre-apply a label that does not exist: GitHub discards it silently instead of
-# refusing the form, so the queue the template exists to fill stays empty (finding G1-004). This is
-# the measured set, not an aspiration; creating further labels is a hosted-setting act of the owner.
-REPOSITORY_LABELS = frozenset({
-    "accessibility", "agent-doable", "bug", "dependencies", "documentation", "duplicate",
-    "enhancement", "epic", "external-blocked", "gap-study", "github_actions", "good first issue",
-    "help wanted", "invalid", "owner-gated", "python", "question", "story", "task", "wontfix"})
-# The two names two templates pre-applied while the tracker carried neither, measured as HTTP 404
-# against the label endpoint on 2026-12-24 while `bug` resolved. They are the shape the subset check
-# below refuses; if the owner creates either label, move the templates back to it in the same change
-# and re-measure the set above.
-ABSENT_TEMPLATE_LABELS = frozenset({"conformance", "specification"})
-# The branch model the repository actually carries, read 2026-12-25 at main 9cc979659 with
-#   git ls-remote --heads origin
-# nine refs: main, pre-main, one open dependabot branch and six archive/** snapshots. There is no
-# "4.0.0" branch, and there never was one at this base -- yet seven workflow trigger lines named it,
-# six of them in a list beside main and pre-main (inert) and one (verify-collection-4.yml) as the
-# only branch on both push and pull_request (a gate that could never fire). The lists were composed
-# from CANDIDATE_VERSION, i.e. from oaif.__version__, so a version bump silently rewrote the expected
-# branch model and this module's own assertion demanded the phantom. PRD-317 removed the entries; the
-# census below is what stops a new one arriving from the same source. Creating a branch is a hosted
-# act of the owner; if the owner opens one, re-measure this set in the same change that names it.
-REMOTE_BRANCHES = frozenset({
-    "main", "pre-main", "archive/2026-12-23/oaif-verdict-green",
-    "archive/2026-12-24/fold11-attempt-a", "archive/2026-12-24/fold11-superseded-2026-12-24",
-    "archive/2026-12-24/fold11-unmerged-pointer-walk", "archive/2026-12-24/keep-trace-order-1",
-    "archive/2026-12-24/oaif-surface-ceiling-carry",
-    "dependabot/pip/pre-main/re-pin-freeze-manifest-af005f4181"})
+# Owner-directed single-main freeze: labels are intentionally not required by intake
+# forms, and only main is a permanent integration target. Temporary PR refs are
+# not valid workflow base branches.
+REMOTE_BRANCHES = frozenset({"main"})
 WRAPPER = REPO / "shared-free-quality-review.yml"
 # The organisation-side advisory review this repository delegates to, measured 2026-12-19 as the
 # same target and revision carried by the ZARC and ZARC-Studio copies of the wrapper.
 CANONICAL_REVIEW = "zarc-labs/.github/.github/workflows/shared-free-quality-review.yml"
-# The two labels Dependabot itself applies here, measured from this repository's own Dependabot
-# pull requests (#260 for pip, #255 for github-actions), and the label naming the regeneration step
-# that a grouped proposal still needs from a person. `labels` replaces the defaults rather than
-# adding to them, so the pins below exist to keep the defaults.
-ECOSYSTEM_LABELS = {"pip": "python", "github-actions": "github_actions"}
-REGEN_LABEL = "freeze-manifest-repin-required"
-REGEN_LABEL_PREFIX = "freeze-manifest-"
 EXACT_PIN = re.compile(r"\A(?P<name>[A-Za-z0-9][A-Za-z0-9._-]*)"
                        r"(?:\s*\[[^]]*\])?\s*==\s*(?P<version>[^;\s]+)(?:\s*;.*)?\Z")
 START, END, AS_OF = "2026-01-01T00:00:00Z", "2026-12-31T00:00:00Z", "2026-06-01T00:00:00Z"
@@ -1117,12 +1084,21 @@ class CliSurface(unittest.TestCase):
         self.assertEqual(list(jobs), ["verify"], "the required verdict job id must stay 'verify'")
         job = jobs["verify"]
         self.assertEqual(job["name"], "Required consolidated verification verdict",
-                         "branch protection requires this exact job name on pre-main and main")
+                         "branch protection requires this exact job name on main")
         runs = [step.get("run", "") for step in job["steps"]]
         self.assertTrue(any("python -m oaif baseline-verify" in run for run in runs),
                         "the frozen inventory is not verified through the CLI in CI")
         self.assertTrue(any("unittest discover -s tests" in run for run in runs),
                         "the consolidated test campaign left the required job")
+        portable = [i for i, run in enumerate(runs) if "collection/dialect4/check_contracts.py" in run]
+        native = [i for i, step in enumerate(job["steps"])
+                  if step.get("uses") == "./.github/actions/native-verification"]
+        native_action = yaml.safe_load((ROOT / ".github/actions/native-verification/action.yml").read_text())
+        self.assertTrue(any("sudo apt-get" in step.get("run", "") for step in native_action["runs"]["steps"]),
+                        "the shared action must provision native tools")
+        self.assertEqual(len(native), 1, "the native verification action must run exactly once")
+        self.assertEqual(len(portable), 1, "the provider-free contract verification must belong to the required job")
+        self.assertTrue(native and portable[0] < min(native), "verify normative contracts before installing native tools")
         self.assertIsInstance(job["timeout-minutes"], int)
         # The consolidated run is the only verdict this repository has, so a second push to the same
         # head must queue behind it rather than cancel it. The write scope is the one this job spends
@@ -1258,8 +1234,9 @@ class CliSurface(unittest.TestCase):
             self.assertIn(artifact, assemble["run"], f"{artifact} left the evidence set")
         self.assertIn("sys.exit(1)", assemble["run"],
                       "the assembler no longer refuses an incomplete evidence set")
-        campaign = [step for step in steps if "unittest discover -s tests" in step.get("run", "")]
+        campaign = [step for step in steps if step.get("name") == "Run the consolidated campaign and retain its record"]
         self.assertEqual(len(campaign), 1, "the consolidated campaign left the required job")
+        self.assertIn("unittest discover -s tests -v", campaign[0]["run"])
         self.assertIn("tee", campaign[0]["run"],
                       "redirecting the campaign instead of teeing it loses the console record")
         # Nothing credential-shaped may ride into the artifact, by the site's own standard. The set
@@ -1298,7 +1275,7 @@ class CliSurface(unittest.TestCase):
                        if "pip install -r requirements-verification.txt" in step.get("run", ""))
         guard = index["Require the installed set to match the pins"]
         campaign = next(position for position, step in enumerate(steps)
-                        if "unittest discover -s tests" in step.get("run", ""))
+                        if step.get("name") == "Run the consolidated campaign and retain its record")
         self.assertTrue(install < guard < campaign,
                         "the pin guard must run after the install it audits and before the campaign")
         text = steps[guard]["run"]
@@ -1467,8 +1444,8 @@ class CliSurface(unittest.TestCase):
         # module that restates the release in a quoted string, because a second spelling of the version
         # is a second version authority. The invented branch is still the version-named ref the dead
         # trigger line used, whatever that version reads.
-        invented = text.replace("branches: [pre-main, main]", f"branches: [pre-main, main, {CANDIDATE_VERSION}]")
-        self.assertEqual(text.count("branches: [pre-main, main]"), 1,
+        invented = text.replace("branches: [main]", f"branches: [main, {CANDIDATE_VERSION}]")
+        self.assertEqual(text.count("branches: [main]"), 1,
                          "control anchor: the trigger line this arm perturbs is not the one shipped")
         self.assertNotEqual(pr_bases(invented), pr_bases(VERIFY.read_text(encoding="utf-8")),
                             "control: the parity arm above would not notice the addition it exists to catch")
@@ -1477,34 +1454,18 @@ class CliSurface(unittest.TestCase):
                             "to refuse")
 
     def test_cli_issue_templates_pre_apply_only_existing_labels(self):
-        """Finding G1-004: an intake whose label the tracker discards is an unlabelled intake.
-
-        ``conformance-claim.yml`` and ``specification-question.yml`` pre-applied ``conformance`` and
-        ``specification`` while neither label existed, and GitHub drops an unknown template label
-        without refusing the form -- no error, no queue. The forms still work; this binds the labels
-        they pre-apply to the set the tracker actually carries, and refuses the two retired names so
-        the silent drop cannot come back wearing the same words.
-        """
+        """Owner-directed label-free intake preserves all three distinct issue forms."""
         templates = sorted(ISSUE_TEMPLATES.glob("*.yml"))
         self.assertEqual([path.name for path in templates],
-                         ["bug-report.yml", "conformance-claim.yml", "specification-question.yml"],
-                         "the intake set moved, so this census covers something else")
-        # The premise, held to the measured set rather than remembered: these two names are outside
-        # the labels the tracker carries, which is why pre-applying them filed an unlabelled issue.
-        self.assertEqual(sorted(ABSENT_TEMPLATE_LABELS - REPOSITORY_LABELS),
-                         sorted(ABSENT_TEMPLATE_LABELS),
-                         "the label endpoint now carries a name this test assumes absent; re-read it")
+                         ["bug-report.yml", "conformance-claim.yml", "specification-question.yml"])
         for path in templates:
             config = yaml.safe_load(path.read_text(encoding="utf-8"))
-            labels = config.get("labels")
             with self.subTest(template=path.name):
-                self.assertIsInstance(labels, list, "a template pre-applying no label at all")
-                self.assertTrue(labels, "an empty label list leaves the intake untriaged")
-                self.assertEqual(sorted(set(labels) - REPOSITORY_LABELS), [],
-                                 f"{path.name} pre-applies a label the tracker does not carry, which "
-                                 "GitHub discards instead of refusing the form")
-                for label in labels:
-                    self.assertTrue(label.strip(), "a blank label is dropped by the platform")
+                self.assertEqual(config.get("labels"), [],
+                                 "intake must not depend on deleted repository labels")
+                self.assertTrue(config.get("name"))
+                self.assertTrue(config.get("description"))
+                self.assertTrue(config.get("body"), "the issue form must still collect evidence")
 
     def test_cli_dependabot_groups_updates_and_names_the_regeneration(self):
         """Dependabot proposals must arrive bounded, and only with keys the schema documents.
@@ -1532,12 +1493,11 @@ class CliSurface(unittest.TestCase):
                 self.assertFalse(set(entry) - entry_keys,
                                  f"{ecosystem} uses an option the Dependabot schema does not define")
                 self.assertEqual(entry["directory"], "/")
-                self.assertEqual(entry["target-branch"], "pre-main",
-                                 "CONTRIBUTING.md directs changes to pre-main, not to main")
+                self.assertNotIn("target-branch", entry, "use the repository default main branch")
                 self.assertEqual(entry["schedule"], {"interval": "weekly"})
                 self.assertIsInstance(entry["open-pull-requests-limit"], int)
-                self.assertTrue(0 < entry["open-pull-requests-limit"] <= 5,
-                                "a zero limit disables updates and a large one removes the bound")
+                self.assertEqual(entry["open-pull-requests-limit"], 0,
+                                 "scheduled version-update PRs must remain disabled during freeze")
                 self.assertEqual(entry["commit-message"], {"prefix": "deps"})
                 groups = entry["groups"]
                 self.assertEqual(len(groups), 1, "one grouped pull request per ecosystem per week")
@@ -1550,17 +1510,8 @@ class CliSurface(unittest.TestCase):
                                  "grouping security updates would delay one fix behind another review")
                 self.assertEqual(group["patterns"], ["*"],
                                  "a pattern narrower than * leaves ungrouped pull requests behind")
-                # labels replaces the defaults, so a list that drops one is a silent regression.
-                labels = entry["labels"]
-                self.assertIsInstance(labels, list)
-                self.assertIn("dependencies", labels, "labels replace defaults, so retain this one")
-                self.assertIn(ECOSYSTEM_LABELS[ecosystem], labels,
-                              "the measured ecosystem label of this repository must stay")
-                self.assertEqual([label for label in labels if label.startswith(REGEN_LABEL_PREFIX)],
-                                 [REGEN_LABEL], "exactly one label must name the regeneration step")
-                for label in labels:
-                    self.assertIsInstance(label, str)
-                    self.assertTrue(label.strip(), "an empty label is dropped by the platform")
+                self.assertEqual(entry["labels"], [],
+                                 "dependency updates must not depend on repository labels")
         # The premise the grouping answers must stay measurable, not remembered: the freeze record
         # carries a row for each pinned surface, so a bump really does stale it.
         manifest = json.loads((ROOT / MANIFEST).read_text(encoding="utf-8"))
@@ -1733,38 +1684,13 @@ class CliSurface(unittest.TestCase):
                              "averaged, because the later one is the tree the suite actually sees")
 
     def test_cli_ci_inline_installs_resolve_to_one_authority_per_distribution(self):
-        """Every version a workflow installs for itself must be readable, single, and not a second pin.
+        """Resolve each version from one authority; refuse drift and undisclosed copies.
 
-        Audit item OAIF-QA-022's coverage work left a shape behind that no gate could see. Measured on this
-        tree: `.github/workflows/coverage-report.yml:90` and `.github/workflows/verify-coverage.yml:187`
-        both run ``python -m pip install coverage==7.18.0``, in two files that neither mention each other
-        nor the fact that the same instrument version is declared twice. The two copies agree today because
-        a person remembered to move them together. Nothing in the suite notices the day one moves alone,
-        and then the push report and the pull-request report measure with two different instruments while
-        both say they measured coverage -- which is the same class of defect this directory has now caught
-        twice from the other direction (`job_env_rejections`, where a workflow that could not parse made 11
-        runs look alive, and `suite_job_checkouts`, where a shallow fetch let a job publish a figure it
-        could not have produced).
-
-        The rule is deliberately not "one copy". Deleting ``coverage-report.yml`` would break
-        ``test_cli_surface.py``'s own census of jobs that run the suite, and folding the pin into a new
-        ``requirements-tooling.txt`` would move it outside the two files the published dependency inventory
-        derives from -- ``test_research_coverage_register.py:107`` reads the component count as
-        "N from `requirements.txt`, M from `requirements-verification.txt`", so an instrument pinned in a
-        third file would be a dependency the record does not enumerate. What is refused instead, at the
-        install sites as they stand:
-
-        * a version the reading cannot resolve -- an install whose revision comes from a variable no
-          ``env`` mapping or assignment in that file declares;
-        * a range (``>=``, ``<=``, ``~=`) instead of an exact pin, which would let the runner pick a
-          revision the report never names;
-        * one distribution resolving to two different versions anywhere in the directory;
-        * an inline install of a distribution a committed requirement file already pins, which makes two
-          authorities for one instrument and the later install wins;
-        * a copy written twice that cannot be seen from either file.
-
-        The census is structural (parsed steps, comment lines skipped), and each refusal below is shown
-        live by perturbing the real file text and re-running the same function.
+        The consolidated coverage workflow has two event-routed report jobs and one
+        workflow-level COVERAGE_VERSION. No report is deleted, and the required
+        consolidated verification verdict remains a separate unchanged context.
+        Perturb one job's install or add a new duplicate workflow to prove the
+        structural census still rejects the original drift classes.
         """
         pinned = requirement_names(RUNTIME_PINS) | requirement_names(VERIFICATION_PINS)
         real = {path.name: path.read_text(encoding="utf-8") for path in REPO.glob("*.yml")}
@@ -1802,18 +1728,27 @@ class CliSurface(unittest.TestCase):
         self.assertEqual(counts(specs), {"coverage"}, "control: the census does not read the coverage "
                          "install this lane is about, so nothing above can be believed")
 
+        source = real["coverage-report.yml"]
+        workflow = yaml.safe_load(source)
+        self.assertNotIn("verify-coverage.yml", real, "superseded duplicate workflow remains active")
+        self.assertEqual(set(workflow["jobs"]), {"coverage", "candidate-coverage"})
+        self.assertEqual(source.count("COVERAGE_VERSION: '7.18.0'"), 1)
+        install = 'python -m pip install "coverage==${COVERAGE_VERSION}"'
+        self.assertEqual(source.count(install), 2)
+        coverage_specs = [r for r in specs if r["dist"] == "coverage"]
+        self.assertEqual({r["job"] for r in coverage_specs}, {"coverage", "candidate-coverage"})
+        self.assertTrue(all(r["kind"] == "from-env" for r in coverage_specs))
+        self.assertIn("github.event_name == 'push'", workflow["jobs"]["coverage"]["if"])
+        self.assertIn("github.event_name == 'pull_request'", workflow["jobs"]["candidate-coverage"]["if"])
+        self.assertNotIn("continue-on-error", workflow["jobs"]["candidate-coverage"])
         diverging = dict(real)
-        source = diverging["coverage-report.yml"]
-        diverging["coverage-report.yml"] = source.replace("python -m pip install coverage==7.18.0",
-                                                         "python -m pip install coverage==7.17.0")
-        self.assertEqual(source.count("python -m pip install coverage==7.18.0"), 1,
-                         "control anchor: the install line this arm perturbs is not the one shipped")
+        diverging["coverage-report.yml"] = source.replace(install, "python -m pip install coverage==7.17.0", 1)
         moved_specs, _ = inline_installs(diverging, pinned)
         moved_versions = {}
         for row in moved_specs:
             moved_versions.setdefault(row["dist"], set()).add(row["version"])
         self.assertEqual(moved_versions.get("coverage"), {"7.18.0", "7.17.0"},
-                         "control: one copy moving alone must read as two versions of one instrument")
+                         "control: a job overriding the shared pin must be visible as drift")
 
         unresolvable = dict(real)
         typing_text = unresolvable["verify-typing.yml"]
@@ -1826,8 +1761,7 @@ class CliSurface(unittest.TestCase):
                       "control: an indirection the file no longer resolves must not read as a pin")
 
         widened = dict(real)
-        widened["verify-coverage.yml"] = real["verify-coverage.yml"].replace(
-            "python -m pip install coverage==7.18.0", "python -m pip install 'coverage>=7.18.0'")
+        widened["coverage-report.yml"] = source.replace(install, "python -m pip install 'coverage>=7.18.0'", 1)
         loose, _ = inline_installs(widened, pinned)
         self.assertIn("coverage", [row["dist"] for row in loose if row["loose"]],
                       "control: a range where an exact revision used to sit must be refused")
@@ -1840,10 +1774,11 @@ class CliSurface(unittest.TestCase):
                       "move the published dependency inventory the docstring declines to disturb)")
 
         blinded = dict(real)
-        blinded["coverage-report.yml"] = source.replace("verify-coverage.yml", "sibling-workflow.yml")
-        self.assertEqual(unnamed_duplicates(inline_installs(blinded, pinned)[0]),
-                         [("coverage", "coverage-report.yml", ["verify-coverage.yml"])],
-                         "control: a copy that stops naming the file it duplicates must be refused")
+        blinded["sibling-workflow.yml"] = "jobs:\n  probe:\n    steps:\n      - run: python -m pip install coverage==7.18.0\n"
+        copies = unnamed_duplicates(inline_installs(blinded, pinned)[0])
+        self.assertIn(("coverage", "coverage-report.yml", ["sibling-workflow.yml"]), copies)
+        self.assertIn(("coverage", "sibling-workflow.yml", ["coverage-report.yml"]), copies,
+                      "control: a second workflow copying the pin must be detected")
 
     def test_cli_no_probe_reaches_a_child_process_unbounded(self):
         """Every child process this tree starts, in the suite and in the shipped code, is bounded.
@@ -2201,25 +2136,24 @@ class CliCommandExecution(unittest.TestCase):
         self.assertIn("unknown native profile", err)
         self.assertNotIn("Traceback", err)
 
-    def test_cli_native_lane_refusal_names_the_relocation(self):
-        # oaif/__main__.py:24-34: outside a repository checkout the lane import fails and the command
-        # refuses with the reason instead of silently dropping the verb. ``None`` in ``sys.modules``
-        # is what makes ``from tools import native`` raise ImportError, which is the state of a tree
-        # where tools/ is not on the path at all.
+    def test_cli_native_plan_does_not_depend_on_verification_lane(self):
+        # The contract command must emit the same declaration even when the external
+        # verification lane cannot be imported. This is a contract check, not an exercise.
+        expected = drive_cli(["native-plan", str(self.OBSERVATION), "count", "c_abi_u32"])
+        self.assertEqual((expected[0], expected[2]), (0, ""))
         saved = sys.modules.get("tools", _ABSENT)
         sys.modules["tools"] = None
         try:
-            code, out, err = drive_cli(["native-plan", str(self.OBSERVATION), "count", "c_abi_u32"])
+            actual = drive_cli(["native-plan", str(self.OBSERVATION), "count", "c_abi_u32"])
+            refused = drive_cli(["native-plan", str(self.OBSERVATION), "count", "unknown"])
         finally:
             if saved is _ABSENT:
                 del sys.modules["tools"]
             else:
                 sys.modules["tools"] = saved
-        self.assertEqual((code, out), (2, ""), "the native verb was dropped instead of refused")
-        self.assertIn("OAIF validation refused:", err)
-        self.assertIn("governance/relocation/relocation-register.csv", err)
-        self.assertIn("G-3", err)
-        self.assertNotIn("Traceback", err)
+        self.assertEqual(actual, expected)
+        self.assertEqual((refused[0], refused[1]), (2, ""))
+        self.assertIn("unknown native profile", refused[2])
 
     def test_cli_payload_unpack_round_trips_and_refuses_a_missing_input(self):
         code, packed, err = drive_cli_raw(["payload-pack", str(self.TEMPERATURE),
@@ -2598,6 +2532,13 @@ class CampaignExitConsumer(unittest.TestCase):
                       "this gate documents, so the producer-consumer contract is broken")
         self.assertIn(f'"{gate.STATUS_FIELD}"', text,
                       "the report assembler no longer writes the field tools/campaign_gate.py reads")
+        workflow = yaml.safe_load(text)
+        steps = workflow["jobs"]["coverage"]["steps"]
+        upload = [i for i, step in enumerate(steps) if str(step.get("uses", "")).startswith("actions/upload-artifact@")]
+        consumer = [i for i, step in enumerate(steps) if "tools/campaign_gate.py" in step.get("run", "")]
+        self.assertEqual(len(consumer), 1, "the recorded campaign status must reach the workflow conclusion")
+        self.assertTrue(upload and consumer[0] > max(upload), "retain the evidence before propagating red status")
+        self.assertEqual(steps[consumer[0]]["if"], "always()")
 
     def test_the_gate_is_a_module_of_the_tools_surface(self):
         """The tool answers --help and runs without a network, an install or the package."""
@@ -2819,8 +2760,12 @@ class ReadmeAuthority(unittest.TestCase):
         self.assertEqual(len(set(stated.values())), 1,
                          "the project READMEs state different maturity states for one revision: "
                          + " vs ".join(f"{k} -> {v}" for k, v in stated.items()))
-        self.assertIn(CANDIDATE_VERSION, stated["README.md"],
-                      "the single status line does not name the revision it describes")
+        for name, link in (("README.md", "[VERSION](VERSION)"),
+                           (".github/README.md", "[VERSION](../VERSION)")):
+            self.assertIn(link, (ROOT / name).read_text(encoding="utf-8"),
+                          "project maturity must refer to the central version authority")
+            self.assertNotIn(CANDIDATE_VERSION, stated[name],
+                             "status lines must not duplicate the release version")
 
     def test_profile_readme_is_a_pointer_to_the_authority(self):
         text = (ROOT / ".github" / "README.md").read_text(encoding="utf-8")

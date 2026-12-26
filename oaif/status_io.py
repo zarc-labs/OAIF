@@ -159,12 +159,13 @@ def committed_schema_paths() -> list[str]:
     on 2026-12-22 with its blob -- and so its declared ``$id`` -- unchanged, and no leg of the
     publisher, the collision scan or the suite could any longer reach an identity that resolves to a
     404. A document is a schema here when the repository says it is: the ``.schema.json`` suffix the
-    tree uses everywhere, plus the JSON documents under `schemas/` that predate the suffix
+    tree uses, the standalone grammar named `schema.json`, plus the JSON documents under `schemas/` that predate the suffix
     (`schemas/profiles.json`). Census of tracked paths, never of a working-tree walk, so an
     uncommitted draft cannot join the published identity set.
     """
     return sorted(path for path in tracked_paths()
                   if path.endswith(SCHEMA_SUFFIX)
+                  or path.rsplit("/", 1)[-1] == "schema.json"
                   or (path.startswith(SCHEMA_DIR + "/") and path.endswith(".json")))
 
 

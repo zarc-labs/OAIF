@@ -74,7 +74,7 @@ LOAD_BEARING = {
     # those citations load-bearing instead of decorative.
     "tools/native.py:268": "from oaif.dds_types import",
     "tools/native_accelerator.py:90": "from oaif.wire import",
-    "oaif/__main__.py:177": "from .contract import",
+    "oaif/__main__.py:161": "from .contract import",
     "tools/native.py:326": "importlib.import_module",
     # specification/architecture.md's stated-limitation paragraph names this function as the
     # run-time edge the static reader cannot see. The document loop above bounds-checks citations
@@ -82,11 +82,11 @@ LOAD_BEARING = {
     "tools/native.py:323": "def _matter_import",
     "schemas/interface.schema.json:757": "monotonic",
     ".github/workflows/verify.yml:32": "timeout-minutes",
-    # Re-aimed 2026-12-24 and again 2026-12-25, not relaxed: the tokens are the ones architecture.md's
-    # sentences name and only the numbers moved -- first the normative-admission boundary added lines
-    # above each job's timeout, then 612ef255 added a four-line note above the Pages deploy job.
+    # Re-aimed 2026-12-24, 2026-12-25 and 2026-12-26, never relaxed: the tokens are the ones architecture.md
+    # names, only numbers moved -- the admission boundary added lines above each job's timeout, 612ef255 then
+    # four more above the Pages deploy job, then the release-decision evidence added 39 to that same step.
     ".github/workflows/publish.yml:70": "timeout-minutes",
-    ".github/workflows/publish.yml:349": "timeout-minutes",
+    ".github/workflows/publish.yml:388": "timeout-minutes",
     # The three status_render anchors moved by one line on 2026-12-24 for the same reason: the layer
     # docstring above them grew. Each token is unchanged.
     "oaif/status_render.py:36": "ROLE_VIEWS",

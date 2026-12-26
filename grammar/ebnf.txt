@@ -10,11 +10,11 @@ OAIF CONTRACT GRAMMAR -- ISO/IEC 14977 EBNF PRODUCTIONS
     `docs/known-limitations.md` §8, whose figures were re-measured on 2026-12-23; the negative stands
     as a statement about the baseline, not about the tree.
 
-0.2 NOT NORMATIVE YET. Two live grammars exist and neither is a superset of the other; which one
-    is authoritative is fork F-4 and is the owner's to decide. See `grammar/DECISION.md`. Every
-    production below therefore carries the dialect it describes (`D3` or `D4`), and no production is
-    presented as the single rule for OAIF. Where the two dialects differ, both are written out and the
-    difference is named.
+0.2 INFORMATIVE NOTATION. Owner decision G-1 selected the independent D4 record schema as the
+    normative grammar and distinct D3 as compatibility. See `specification/core.md` and the historical
+    `grammar/DECISION.md`. Every production below retains the dialect it describes (`D3` or `D4`);
+    this notation does not replace the normative schema or semantic rules. Where the two differ,
+    both are written out and the difference is named.
 
 0.3 TRACE DISCIPLINE. Every production ends with `<- TRACE:` naming the code or schema location that
     enforces it today. A trace is to a *checker that actually runs*, not to a document that describes

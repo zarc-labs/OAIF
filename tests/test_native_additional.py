@@ -9,7 +9,7 @@ try:
     from test_native_bindings import requirement_pin
 except ImportError:
     from tests.test_native_bindings import requirement_pin
-# The fetched-header records. The fetch step in .github/workflows/verify.yml reads these same two
+# The fetched-header records. The fetch step in the shared native verification action reads these same two
 # objects, so neither the workflow nor this module holds a copy of a digest: one record names the
 # revision, the runner enforces that value, and the slice compares against it.
 from tools.native_pins import ARROW_C_SDK_INPUT,FMI3_SDK_INPUT
@@ -56,11 +56,29 @@ def _declared_rows():
                   for record in NATIVE_HEADER_RECORDS for path,url,digest,_ in _record_rows(record))
 
 def _workflow_step(name):
-    """The named verify.yml step's run body, sliced the way the ONNX Runtime gate slices its own."""
-    workflow=(ROOT/".github"/"workflows"/"verify.yml").read_text(encoding="utf-8")
+    """The named shared action step's run body, with all three campaign callers wired."""
+    workflow=(ROOT/".github"/"actions"/"native-verification"/"action.yml").read_text(encoding="utf-8")
+    import yaml
+    action = "./.github/actions/native-verification"
+    for filename, jobs in (("verify.yml", ("verify",)),
+                           ("coverage-report.yml", ("coverage", "candidate-coverage"))):
+        config = yaml.safe_load((ROOT/".github"/"workflows"/filename).read_text(encoding="utf-8"))
+        for job in jobs:
+            steps = config["jobs"][job]["steps"]
+            installed = [i for i, step in enumerate(steps)
+                         if "pip install -r requirements-verification.txt" in step.get("run", "")]
+            provisioned = [i for i, step in enumerate(steps) if step.get("uses") == action]
+            campaign_name = {"verify": "Run the consolidated campaign and retain its record",
+                             "coverage": "Measure line and branch coverage across the consolidated campaign",
+                             "candidate-coverage": "Run the consolidated suite under coverage"}[job]
+            campaigns = [i for i, step in enumerate(steps)
+                         if step.get("name") == campaign_name and
+                         "unittest discover -s tests" in step.get("run", "")]
+            if len(installed) != 1 or len(provisioned) != 1 or len(campaigns) != 1 or not installed[0] < provisioned[0] < campaigns[0]:
+                raise AssertionError(f"{filename}:{job} must provision the shared native environment after installing requirements and before the campaign")
     if f"- name: {name}" not in workflow:
-        raise AssertionError(f"verify.yml no longer carries the {name!r} step")
-    return workflow.split(f"- name: {name}",1)[1].split("\n      - ",1)[0]
+        raise AssertionError(f"native verification action no longer carries the {name!r} step")
+    return workflow.split(f"- name: {name}",1)[1].split("\n    - ",1)[0]
 
 def _tracked_blobs():
     """Tracked repository-relative path -> bytes, the way the freeze walk and the ONNX gate read them."""
@@ -114,7 +132,7 @@ def _include_root(case,record,why):
     """
     if record["include_env"] not in os.environ:
         case.skipTest(f"{why} -- and it is not exported here either, so the leg cannot run: the "
-                      f"'{ARROW_STEP}' step of .github/workflows/verify.yml downloads, verifies "
+                      f"'{ARROW_STEP}' step of .github/actions/native-verification/action.yml downloads, verifies "
                       f"and exports {record['include_env']}; off-CI, run "
                       "`python tools/native_headers.py` and export the lines it prints. The leg "
                       "is covered by the required consolidated verification verdict job in CI.")
@@ -163,7 +181,7 @@ def _require_pin_authority(case,record):
     # Positive control on the scan: this step's own header line is known to live in exactly one tracked
     # file, and it is assembled rather than written out so the scan cannot find it here. A scan
     # answering with nothing for a digest is therefore a broken scan, never a silent agreement.
-    case.assertEqual(_holders(f"- name: {ARROW_STEP}",blobs),[".github/workflows/verify.yml"],
+    case.assertEqual(_holders(f"- name: {ARROW_STEP}",blobs),[".github/actions/native-verification/action.yml"],
                      "the tracked-file scan no longer finds a string that is known to live in one "
                      "file, so the one-copy assertions below would pass without having looked")
     for path,url,digest,size in rows:

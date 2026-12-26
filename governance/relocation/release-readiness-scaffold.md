@@ -79,7 +79,7 @@ values: `owner_design_direction RECORDED`, `normative_admission APPROVED` (moved
 `independent_review NOT_RUN`, `independent_implementations NOT_RUN`, `external_binding_qualification NOT_RUN`,
 `hardware_and_runtime_qualification NOT_RUN`, `production_qualification NOT_RUN`,
 `security_and_trust_qualification NOT_RUN`, `supply_chain_integrity NOT_RUN`,
-`release_authorization NOT_GRANTED`, `consumer_cutover NOT_AUTHORIZED`,
+`release_authorization GRANTED` (moved 2026-12-26 by `governance/owner-decisions-2026-12-26.md`, which tags nothing), `consumer_cutover NOT_AUTHORIZED`,
 `binding_reference_slice_campaign LOCAL_PASS`, `global_binding_completion BLOCKED`,
 `design_baseline_freeze OWNER_DIRECTED_CANDIDATE_FREEZE`. **Zero** are `SATISFIED`.
 
