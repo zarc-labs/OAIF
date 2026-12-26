@@ -24,7 +24,8 @@
     "all required contract-release gate keys exist, including release_authorization",
     "all OAIF core contract rows are resolved or explicitly recorded as external blockers",
     "out-of-scope binding, SDK, technology and qualification rows are reported separately",
-    "historical and compatibility artifacts are retained but excluded from current-edition claims"
+    "historical and compatibility artifacts are retained but excluded from current-edition claims",
+    "governance/edition5-scope.json exists and each work package has an explicit disposition"
   ],
   "release_rule": "An OAIF specification release requires one admitted contract language, resolved internal contract obligations, retained release gates, exact owner authorization, and real evidence for every promoted claim. Runtime, hardware, product, consumer-cutover and native qualification are separate scopes.",
   "historical_evidence": "Historical material may remain in Git history, but must not be silently treated as current-edition evidence.",
