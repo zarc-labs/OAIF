@@ -68,3 +68,21 @@ supplier diagnostic records. They demonstrate payload and lifecycle checks
 only. A report value is range checked, without asserting conversion correctness.
 These examples are authored alongside the checker and supply no independent
 qualification. Existing edition 4 contract bytes and release claims are unchanged.
+
+## Offline composition
+
+    python edition5/author.py compose edition5/exchange.json --view edition5/view.json > exchange.lock
+    python edition5/author.py compose edition5/exchange.json --view edition5/view.json --lock exchange.lock
+
+Instance aliases are local to the view. Ports reference a fully versioned module
+and a member. Every required port must have one explicit connection to another
+instance offering exactly that member. Fan-out is allowed. A property cannot
+satisfy an interaction. Different revisions require an explicit migration review.
+The lock records resolved connections and SHA-256 digests of canonical instance
+declarations and all referenced modules, including transitive imports.
+Link order has no meaning. The lock detects drift against a trusted copy.
+It provides no publisher authentication or runtime assurance.
+
+The successor artifact includes a targets object keyed by inherited catalog ID.
+Historical results remain nested under historical_evidence. Missing decisions
+are null or unassessed. An empty supported subset grants no edition 5 support.

@@ -11,6 +11,25 @@ def read(path):
     return json.loads((ROOT / path).read_text(encoding="utf-8"))
 
 
+def targets(entries):
+    result = {}
+    for entry in entries:
+        key = entry["id"]
+        if not key or key in result:
+            raise ValueError("invalid or duplicate catalog ID")
+        result[key] = dict(
+            id=key, name=entry["name"], regions=entry["regions"],
+            domain=entry["layer"], source=entry["reference"],
+            organization=None, target_edition=None, access="unreviewed",
+            classification="inherited", use_case=entry.get("scope"),
+            clauses=[], direction=None, fidelity=None, supported_subset=[],
+            exclusions=[], limitations=entry.get("qualification"),
+            native_evidence=[], reviewer=None, owner=None, reviewed_on=None,
+            maturity=None, result="unassessed", blocker="edition 5 mapping review",
+            historical_evidence=entry)
+    return result
+
+
 def inventory():
     records = {}
 
@@ -46,7 +65,8 @@ def inventory():
         for name in contract["types"]:
             add("type", key + "/" + name, path)
     counts = Counter(row["kind"] for row in records.values())
-    return dict(reference=BASE, counts=counts, successors=records)
+    return dict(reference=BASE, counts=counts, successors=records,
+                targets=targets(read("bindings/catalog.json")["entries"]))
 
 
 if __name__ == "__main__":

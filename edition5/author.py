@@ -3,6 +3,7 @@ import argparse
 import json
 from pathlib import Path
 
+from composition import compose
 from model import decode, replay, validate
 
 
@@ -12,15 +13,24 @@ def read(path):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["validate", "normalize", "card", "replay"])
+    parser.add_argument("command", choices=["validate", "normalize", "card", "replay", "compose"])
     parser.add_argument("contract")
     parser.add_argument("--module")
     parser.add_argument("--traces")
+    parser.add_argument("--view")
+    parser.add_argument("--lock")
     args = parser.parse_args()
     try:
         bundle = read(args.contract)
         canonical = validate(bundle)
-        if args.command == "normalize":
+        if args.command == "compose":
+            if not args.view:
+                parser.error("compose requires --view")
+            lock = read(args.lock) if args.lock else None
+            if args.lock and not isinstance(lock, dict):
+                parser.error("expected a lock object")
+            print(json.dumps(compose(bundle, read(args.view), lock), sort_keys=True))
+        elif args.command == "normalize":
             print(canonical)
         elif args.command == "validate":
             print("valid experimental contract")
