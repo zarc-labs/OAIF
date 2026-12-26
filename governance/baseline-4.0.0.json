@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "ff401c35fdd06ec53b2e5c471805045e95eb0927",
+  "source_revision": "4905e1a9a15c4dcf9569966a65ed8cd56c132a7d",
   "last_settled_verdict_run": 51876660536,
   "last_settled_verdict_tests": 1144,
   "last_settled_verdict_revision": "c5403df254c782fa5d0edff943ac072ba441ee3e",
@@ -1629,8 +1629,8 @@
     },
     {
       "path": "governance/normative-status.json",
-      "sha256": "1ac9f0fcacb32360cca843affe0b8cafbc69ec81a4393957d7d793fab556aa3a",
-      "size": 177728
+      "sha256": "ed6811f6c59b2f9b29a807ac92ca32cbcbbb6020e57a79cbb2121700d935b065",
+      "size": 177890
     },
     {
       "path": "governance/owner-decisions-2026-12-22.md",
@@ -1799,8 +1799,8 @@
     },
     {
       "path": "governance/relocation/review-census-95d7343.csv",
-      "sha256": "7e6b369fd38f95cefaeb9eea5dfbbf92e48d6088a3031d8a190b95d3bd0f433e",
-      "size": 76565
+      "sha256": "52cd6bb6e30876fc563328bce2218d711308ee78c9e8522383e60fdc706eb057",
+      "size": 76656
     },
     {
       "path": "governance/relocation/wp-accounting-4.0.0.md",
