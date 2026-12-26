@@ -66,7 +66,7 @@
     "binding_catalog_integrity": {
       "evidence": "governance/evidence/interoperability-index.json",
       "owner": "@zarc-labs/maintainers",
-      "planned_method": "catalog schema and traceability checks"
+      "planned_method": "catalog schema, exact target editions, supported subsets and limitations; external peer evidence is conditional on promoting interoperability claims"
     },
     "requirements_traceability": {
       "evidence": "specification/requirements.md",
