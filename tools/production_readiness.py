@@ -14,6 +14,8 @@ REQUIRED_DIRS = (
     "specification", "grammar", "schemas", "bindings", "conformance",
     "tools", "tests", "governance", "docs", "examples",
 )
+CORE_CLASSES = {"requirement", "interface_capability", "review_finding", "verification_activity"}
+
 RELEASE_GATES = (
     "rights_clearance",
     "independent_review",
