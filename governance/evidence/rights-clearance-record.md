@@ -1,0 +1,15 @@
+# Rights and provenance clearance
+
+Status: NOT_CLEARED
+
+This record must be completed by the owner or qualified legal/provenance authority.
+
+Required evidence:
+- exact candidate commit SHA
+- reviewed source and imported-material inventory
+- applicable licenses and notices
+- copyright and patent-rights disposition
+- restrictions or exclusions
+- named authority, date and authenticated approval
+
+A repository declaration or automated license scan is evidence input, not legal clearance.
