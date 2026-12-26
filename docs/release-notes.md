@@ -15,8 +15,7 @@ so rather than sound like a third party wrote it.
 A note describes a published artifact. Nothing in this repository's 4.0.0 line has been published, and the hosted
 project carries no published artifact of any line: measured 2026-12-26, `GET /repos/zarc-labs/OAIF/releases` and
 `GET /repos/zarc-labs/OAIF/tags` each return 0, while `git tag` lists 47 unpushed local names including `v1.0.0`
-and `v3.0.0`. An earlier draft of this page cited a `v1.0.0` GitHub Release published 2026-12-18; that claim is
-withdrawn as unmeasured, and the re-derivation is `gh api repos/zarc-labs/OAIF/releases --jq length`. The 4.0.0
+and `v3.0.0`. The earlier `v1.0.0` GitHub Release was removed on 2026-12-25 with the owner-authorized cleanup, which also removed all 46 historical remote tags; the current absence of a release is not evidence that none was ever published. Re-derive the current count using `gh api repos/zarc-labs/OAIF/releases --jq length`. The 4.0.0
 identity lives in `oaif/__init__.py:25` and in committed records, and `governance/baseline-4.0.0.json` calls the
 state `FROZEN_REVIEW_CANDIDATE`. Release authorization was granted by the owner decision of 2026-12-26 at
 `governance/owner-decisions-2026-12-26.md`; that decision permits a `v4.0.0` tag and a GitHub Release to be

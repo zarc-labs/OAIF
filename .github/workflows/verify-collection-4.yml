@@ -21,9 +21,9 @@ name: OAIF 4.0 collection draft verification
 # makes the collection gate execute for the changes that touch it.
 on:
   push:
-    branches: [pre-main, main]
+    branches: [main]
   pull_request:
-    branches: [pre-main, main]
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read

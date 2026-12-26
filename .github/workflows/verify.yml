@@ -6,9 +6,9 @@ on:
     # nine refs and none of them is `4.0.0`, the release-lane entry this list named until PRD-317.
     # `pull_request.branches` filters on the BASE branch, so an entry for a ref nobody holds matched
     # no event: inert configuration, not a wider gate. Removal, not comment, is the repair.
-    branches: [pre-main, main]
+    branches: [main]
   push:
-    branches: [pre-main, main]
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read

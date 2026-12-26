@@ -55,7 +55,7 @@ on:
     # Deliberately no ``push`` trigger: this is an advisory measurement, not a gate, and a push to a
     # long-lived branch with no reviewer would spend a native-toolchain queue to inform nobody.
     # ``workflow_dispatch`` covers an operator asking for a compile sweep against current images.
-    branches: [pre-main, main]
+    branches: [main]
   schedule:
     # PRD-143: pull_request plus workflow_dispatch left main unmeasured between pull requests, so a
     # regression in the generated trees could sit there with no signal. A daily sweep, not a per-merge

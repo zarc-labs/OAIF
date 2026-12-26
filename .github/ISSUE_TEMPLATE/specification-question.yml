@@ -1,7 +1,7 @@
 name: Specification question
 description: Ask a question about the OAIF 4.0.0 candidate specification. Identity fields mirror .github/pull_request_template.md and SUPPORT.md.
 title: "[spec]: "
-labels: ["question"]
+labels: []
 body:
   - type: markdown
     attributes:

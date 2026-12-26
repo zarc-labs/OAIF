@@ -6,9 +6,9 @@ name: OAIF coverage and test metrics
 # the required consolidated verdict or an independent qualification result.
 on:
   push:
-    branches: [pre-main, main]
+    branches: [main]
   pull_request:
-    branches: [pre-main, main]
+    branches: [main]
   workflow_dispatch:
     inputs:
       mode:
