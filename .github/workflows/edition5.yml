@@ -18,6 +18,32 @@ jobs:
         with:
           node-version: '22.14.0'
       - run: node edition5/check_values.mjs
+      - name: Generate and exercise C11, C++17, Rust and TypeScript quantities
+        run: |
+          python edition5/author.py generate edition5/exchange.json --output generated
+          cd generated
+          npm install --ignore-scripts --no-audit --no-fund --no-save typescript@5.8.3
+          { gcc --version; g++ --version; rustc --version; node --version; node_modules/.bin/tsc --version; } > versions.txt
+          gcc -std=c11 -Wall -Wextra -Werror -pedantic check.c -o "$RUNNER_TEMP/c-check"
+          "$RUNNER_TEMP/c-check"
+          g++ -x c++ -std=c++17 -Wall -Wextra -Werror -pedantic check.c -o "$RUNNER_TEMP/cpp-check"
+          "$RUNNER_TEMP/cpp-check"
+          rustc --edition 2021 --crate-type lib quantities.rs -o "$RUNNER_TEMP/libquantities.rlib"
+          rustc --edition 2021 --extern quantities="$RUNNER_TEMP/libquantities.rlib" check.rs -o "$RUNNER_TEMP/rust-check"
+          "$RUNNER_TEMP/rust-check"
+          node_modules/.bin/tsc --strict --target ES2020 --module commonjs check.ts quantities.ts
+          node check.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quantity-helpers-${{ github.sha }}
+          path: |
+            generated/*.h
+            generated/*.c
+            generated/*.ts
+            generated/*.rs
+            generated/vectors.json
+            generated/versions.txt
+          if-no-files-found: error
       - name: Replay exchanges and verify dependency lock
         working-directory: edition5
         run: |

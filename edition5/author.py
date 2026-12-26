@@ -3,6 +3,7 @@ import argparse
 import json
 from pathlib import Path
 
+from native import generate
 from composition import compose
 from model import decode, replay, validate
 
@@ -13,17 +14,22 @@ def read(path):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["validate", "normalize", "card", "replay", "compose"])
+    parser.add_argument("command", choices=["validate", "normalize", "card", "replay", "compose", "generate"])
     parser.add_argument("contract")
     parser.add_argument("--module")
     parser.add_argument("--traces")
     parser.add_argument("--view")
     parser.add_argument("--lock")
+    parser.add_argument("--output")
     args = parser.parse_args()
     try:
         bundle = read(args.contract)
         canonical = validate(bundle)
-        if args.command == "compose":
+        if args.command == "generate":
+            if not args.output:
+                parser.error("generate requires --output")
+            print(json.dumps(generate(bundle, args.output), sort_keys=True))
+        elif args.command == "compose":
             if not args.view:
                 parser.error("compose requires --view")
             lock = read(args.lock) if args.lock else None

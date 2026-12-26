@@ -113,3 +113,21 @@ Repeated field absence decodes as an empty list. Decimal values and enum
 symbols use strings. Replay applies the original constraints before and after
 conversion. Never persist these field numbers as a stable wire contract.
 No external peer, independent review or product qualification is claimed.
+
+## Fixed-point SDK generation
+
+    python edition5/author.py generate edition5/exchange.json --output generated
+
+Use a fresh output directory. The generator writes a shared C11/C++17 header,
+a no_std Rust 2021 library, TypeScript ES2020 functions and test drivers.
+Look up a fully qualified type in vectors.json to find its symbol, unit and
+scale. For the example Celsius type, 21.3 degrees is the integer 213 at scale
+10. Call the generated predicate with that scaled integer. Callers must check
+decimal conversion and unit identity before invoking the predicate.
+
+The declared min, max and step determine a power-of-ten scale. Generation
+fails if the scale, endpoint magnitude, step or span exceeds 2^63 minus one.
+Range checks precede subtraction. No binary floating point is involved.
+The hosted artifact records source digest, boundary cases and compiler versions.
+Evidence covers generated quantity membership only. Transport, aggregate
+serialization, lifecycle enforcement and target hardware remain unqualified.
