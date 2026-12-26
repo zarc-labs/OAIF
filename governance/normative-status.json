@@ -2,12 +2,12 @@
   "actor": "DELEGATED_AGENT",
   "baseline_revision": "b3ee4be66669e742033a3a48876c42e82519b568",
   "counts": {
-    "informative": 525,
+    "informative": 524,
     "normative": 29,
     "historical": 24,
     "rationale": 20,
     "compatibility": 1,
-    "rows": 599
+    "rows": 598
   },
   "format": "oaif.normative-status/4.0.0",
   "generated_by": "governance/adr/derive-normative-status.py",
@@ -1596,11 +1596,6 @@
       "status": "informative"
     },
     "governance/relocation/retired-artifacts.json": {
-      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
-    "governance/relocation/review-census-5c7e7a4.csv": {
       "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
       "review_status": "NOT_RECORDED",
       "status": "informative"
