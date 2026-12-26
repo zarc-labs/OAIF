@@ -11,7 +11,7 @@ path,git_blob_sha1,bytes,lines,format,method,trailing_whitespace_lines,marker_ca
 .github/pull_request_template.md,c3e289b2d2ef56549ba00e4696760573a62e0677,1635,35,text,UTF-8 line scan,0,0
 .github/workflows/coverage-report.yml,3bb6ff4d77ea53fc671ad8dbeb645e521c7071a2,74965,1125,text,UTF-8 line scan,0,0
 .github/workflows/edition5.yml,5fa7c7e8d9aeeb0905b933ee23dc1d4cfc31d996,7558,159,text,UTF-8 line scan,0,0
-.github/workflows/production-readiness.yml,bb764c60291958667923eeb1c3720ed0834ca8c1,1997,69,text,UTF-8 line scan,0,2
+.github/workflows/production-readiness.yml,6d2d8d5775dc3a89c1840ee8ff3136def3ab179a,2327,72,text,UTF-8 line scan,0,2
 .github/workflows/publish.yml,afba9518659b31f6d14b0a8f8ef385910c88c9f1,35885,517,text,UTF-8 line scan,0,0
 .github/workflows/shared-free-quality-review.yml,82f8212d0c6a869e64e24992a34ca33d0ee713ab,2842,41,text,UTF-8 line scan,0,0
 .github/workflows/verify-collection-4.yml,4bd00c142bf4616ca89c8b7754d2c50b6c3b9368,6732,116,text,UTF-8 line scan,0,0
