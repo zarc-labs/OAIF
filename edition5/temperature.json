@@ -1,0 +1,30 @@
+{
+  "format": "oaif/5.0.0-experimental",
+  "modules": {
+    "org.example.units@1.0.0": {
+      "imports": [],
+      "types": {
+        "temperature": {
+          "unit": "Cel",
+          "min": "-40",
+          "max": "85",
+          "step": "0.1"
+        }
+      },
+      "properties": {}
+    },
+    "org.example.cabin@1.0.0": {
+      "imports": [
+        "org.example.units@1.0.0"
+      ],
+      "types": {},
+      "properties": {
+        "ambient": {
+          "type": "org.example.units@1.0.0/temperature",
+          "access": "read",
+          "default": "21.3"
+        }
+      }
+    }
+  }
+}

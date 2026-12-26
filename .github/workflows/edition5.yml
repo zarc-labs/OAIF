@@ -1,0 +1,22 @@
+name: OAIF edition 5 candidate
+on:
+  pull_request:
+  push:
+    branches: [IF_5_0_0, main]
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s edition5 -v
+      - run: python edition5/inventory.py > successor.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: successor-${{ github.sha }}
+          path: successor.json
+          if-no-files-found: error
