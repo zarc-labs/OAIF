@@ -288,14 +288,14 @@ for(const [kind,value] of bad){let rejected=false;try{validateValue(kind,value)}
             path = Path(directory) / "record.json"
             path.write_text(json.dumps(doc), encoding="utf-8")
             def validate(path):
-                return run_bounded([sys.executable, "-B", "-m", "oaif", "validate", str(path)],
+                return run_bounded([sys.executable, "-B", "-X", "utf8", "-m", "oaif", "validate", str(path)],
                                    cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
             result = validate(path)
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual(json.loads(result.stdout), doc)
             yaml_file = path.with_suffix(".yaml")
-            yaml_file.write_text("format: " + FORMAT + "\\n" + "".join(
-                key + ": " + json.dumps(value, ensure_ascii=False) + "\\n"
+            yaml_file.write_text("format: " + FORMAT + "\n" + "".join(
+                key + ": " + json.dumps(value, ensure_ascii=False) + "\n"
                 for key, value in doc.items() if key != "format"), encoding="utf-8")
             controlled = validate(yaml_file)
             self.assertEqual(controlled.returncode, 0, controlled.stderr)
