@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "97fdf2912e02c1005172721176dfd374c1f4c756",
+  "source_revision": "72b37588b8cf4b395536c14e7b9bd456a78f73ab",
   "last_settled_verdict_run": 51876660536,
   "last_settled_verdict_tests": 1144,
   "last_settled_verdict_revision": "c5403df254c782fa5d0edff943ac072ba441ee3e",
@@ -74,8 +74,8 @@
     },
     {
       "path": ".github/workflows/edition5.yml",
-      "sha256": "3b47f9a7ef2f676a82c4a14e9f0e8d9cb295c5c9948eb9878692836e6a7e4451",
-      "size": 2114
+      "sha256": "2954d799ae0048d30c12ff37c045cef4fd14626adc4c09d9a8b761c63af64d03",
+      "size": 3502
     },
     {
       "path": ".github/workflows/publish.yml",
@@ -949,13 +949,13 @@
     },
     {
       "path": "edition5/README.md",
-      "sha256": "8cd9606b126a96de08cd7d35389d355c52ae39d7b1247ae434f958f88954c00f",
-      "size": 6931
+      "sha256": "45c2bc0b2ba551f46436d8892a877bc824baab84d730721edee4b479dce97fb6",
+      "size": 7952
     },
     {
       "path": "edition5/author.py",
-      "sha256": "247fabe12a6f64a78f63737763e3641bb9b77662fb0440a4a55f4ccd4d204303",
-      "size": 2486
+      "sha256": "fed006669e50b817e66d8ea58eb6c92de908ec3f2a9e209efec9296c26d8e7af",
+      "size": 2771
     },
     {
       "path": "edition5/check_values.mjs",
@@ -993,6 +993,11 @@
       "size": 8890
     },
     {
+      "path": "edition5/native.py",
+      "sha256": "2793bd58002086108eea804c5a2185b9ff8f8a02155f7743af702eb9da85be79",
+      "size": 3746
+    },
+    {
       "path": "edition5/proto_values.py",
       "sha256": "e75b163bc49542a3321aa661c8c4ffbbf654c42b9e9ea3eee2c2581678af5dd3",
       "size": 4111
@@ -1026,6 +1031,11 @@
       "path": "edition5/test_evolution.py",
       "sha256": "7ad91032ce6beff9272d316dc3bff3fc3f367a389f5c4ef3fa6df42c3b87c9e9",
       "size": 1156
+    },
+    {
+      "path": "edition5/test_native.py",
+      "sha256": "52c27793a091b609a41c3bb41d7f96637fbae2701530df0c1907befe6ac6f0d5",
+      "size": 1728
     },
     {
       "path": "edition5/traces.json",
