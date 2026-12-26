@@ -1,0 +1,28 @@
+{
+  "instances": {
+    "sensor": {
+      "provides": {
+        "ambient": "org.example.cabin@1.0.0/ambient",
+        "sample": "org.example.exchange@1.0.0/cabin"
+      },
+      "requires": {}
+    },
+    "dashboard": {
+      "requires": {
+        "temperature": "org.example.cabin@1.0.0/ambient",
+        "quality": "org.example.exchange@1.0.0/cabin"
+      },
+      "provides": {}
+    }
+  },
+  "connections": [
+    {
+      "consumer": "dashboard/temperature",
+      "provider": "sensor/ambient"
+    },
+    {
+      "consumer": "dashboard/quality",
+      "provider": "sensor/sample"
+    }
+  ]
+}

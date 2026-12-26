@@ -10,6 +10,8 @@ path,git_blob_sha1,bytes,lines,format,method,trailing_whitespace_lines,marker_ca
 .github/dependabot.yml,91ebfaf22649588a7d01109df4fc410b889b4068,3948,72,text,UTF-8 line scan,0,0
 .github/pull_request_template.md,c3e289b2d2ef56549ba00e4696760573a62e0677,1635,35,text,UTF-8 line scan,0,0
 .github/workflows/coverage-report.yml,3bb6ff4d77ea53fc671ad8dbeb645e521c7071a2,74965,1125,text,UTF-8 line scan,0,0
+.github/workflows/edition5.yml,5fa7c7e8d9aeeb0905b933ee23dc1d4cfc31d996,7558,159,text,UTF-8 line scan,0,0
+.github/workflows/production-readiness.yml,d649c42433856f34d89457227b18237abb6ae0a1,2408,73,text,UTF-8 line scan,0,2
 .github/workflows/publish.yml,afba9518659b31f6d14b0a8f8ef385910c88c9f1,35885,517,text,UTF-8 line scan,0,0
 .github/workflows/shared-free-quality-review.yml,82f8212d0c6a869e64e24992a34ca33d0ee713ab,2842,41,text,UTF-8 line scan,0,0
 .github/workflows/verify-collection-4.yml,4bd00c142bf4616ca89c8b7754d2c50b6c3b9368,6732,116,text,UTF-8 line scan,0,0
@@ -26,6 +28,7 @@ GOVERNANCE.md,326d17cf6de4a05d52b267a57f5c2d0b5f80230b,15290,239,text,UTF-8 line
 LICENSE,349cd42133645709a52eade61afa34f82dbee9b8,11349,201,text,UTF-8 line scan,0,0
 NOTICE,f3edcc7b7c79dadd13b49cf54355aec28be83677,5017,58,text,UTF-8 line scan,0,0
 README.md,9337da9032859167de4c11743c094e6cf23b0878,12457,168,text,UTF-8 line scan,0,0
+RELEASE_CHECKLIST.md,c6fce082297c15a32607f19a59d19f51ddb8dc3a,1810,36,text,UTF-8 line scan,0,0
 SECURITY.md,caddd3c1c98725f3f27f4ae940f16cd8b7dc5377,8875,130,text,UTF-8 line scan,0,0
 SUPPORT.md,82102b348ac338a35dd27e54bb2c8d631a2e9eb2,515,3,text,UTF-8 line scan,0,0
 VERSION,fcdb2e109f68cff5600955a73908885fe8599bb4,6,1,text,UTF-8 line scan,0,0
@@ -184,6 +187,50 @@ docs/mapping-guide.md,2956e8df33c7012e5647a1cd9764cb9d6c30e3b5,17502,222,text,UT
 docs/non-goals.md,05ca1178789e09d0b96984a1d88457951ddfb135,10184,123,text,UTF-8 line scan,0,0
 docs/release-notes.md,1f5f51b5f115c237f726f2b0f72f8c2dbbb97d75,12363,182,text,UTF-8 line scan,0,0
 docs/versioning.md,654cd1d693b706a3245006edf582769f112a56eb,11809,145,text,UTF-8 line scan,0,0
+edition5/README.md,0f164097bd3df529c484414375bfb690e78965b1,13370,228,text,UTF-8 line scan,0,0
+edition5/author.py,c50203dce2893e291ff2af5d2b47da3d4324664c,5621,112,text,UTF-8 line scan; Python AST,0,0
+edition5/check_values.mjs,114bf522af55bf46ccd04026b951a840c49d7138,1515,28,text,UTF-8 line scan,0,0
+edition5/composition.py,81cc4d27b9477a9600b0826a9216180e340a90a4,2769,59,text,UTF-8 line scan; Python AST,0,0
+edition5/convert.py,1b2f4a93778bffef347495ff48d03d1159ed8667,3267,77,text,UTF-8 line scan; Python AST,0,0
+edition5/evolution.py,969eac15980581e45f910da7b0bfebe4e7d60ede,4069,99,text,UTF-8 line scan; Python AST,0,0
+edition5/exchange.json,4c530a51dc136d238fac79c21d42a24af887f413,10295,518,text,UTF-8 line scan; JSON parse,0,0
+edition5/export_api.py,f0d0e5d822256c22984ec926cbb11a899d01b9e1,4262,79,text,UTF-8 line scan; Python AST,0,0
+edition5/grammar.py,f9d7d87a56c1b93972479eb1debd32bb1335080c,4514,78,text,UTF-8 line scan; Python AST,0,0
+edition5/inventory.py,ccf5611182a4fe8445a1df32330fe2bd1a392148,2884,73,text,UTF-8 line scan; Python AST,0,0
+edition5/migration.py,b5bb2395b23785cfcf2e6901c719166fb6a70bdd,3582,87,text,UTF-8 line scan; Python AST,0,0
+edition5/model.py,727720f6b6631f16d4507a358afe21b3860688eb,10212,241,text,UTF-8 line scan; Python AST,0,0
+edition5/native.py,5308e9590925acdc57446ef875e5925e54f6da05,3791,78,text,UTF-8 line scan; Python AST,0,0
+edition5/observations.py,6bc4c8e17fafaa541806b09bfe67209e0833a3da,4942,125,text,UTF-8 line scan; Python AST,0,0
+edition5/package_cli.py,a2315d8950bdd3aeef953e19872ae00d4079fa38,3447,74,text,UTF-8 line scan; Python AST,0,0
+edition5/profile_review.py,7c9267e01c45c14fc6e15d78ecb0f67119b76806,1383,26,text,UTF-8 line scan; Python AST,0,0
+edition5/proto_values.py,4aadc1fc0a535d407b0ee05e3b6a06f9732ac508,4111,95,text,UTF-8 line scan; Python AST,0,0
+edition5/quantities.py,c8cbcf9d39fcb9ddb49e7c3fc296b0907fe66080,2233,66,text,UTF-8 line scan; Python AST,0,0
+edition5/review-boundaries.json,11bc8da0c42103800747ce78332ac7728c5063e0,961,33,text,UTF-8 line scan; JSON parse,0,0
+edition5/review-findings.json,5af5674fda11d5b34ca0526a65a5385f813da2fb,5758,134,text,UTF-8 line scan; JSON parse,0,0
+edition5/review.py,50c7187b66088db73ceb062afbda50d2f1e4be2a,7057,127,text,UTF-8 line scan; Python AST,0,0
+edition5/source_cases.py,eab6aa55477f602ddc918f42016a90c229b43131,564,15,text,UTF-8 line scan; Python AST,0,0
+edition5/stream-trace.json,6047682b3cb7f2d9ee2864d96f7c2decdfccf316,1266,76,text,UTF-8 line scan; JSON parse,0,0
+edition5/stream.json,9f3eb856a0900abc9c0bec8f3aca8dcd3fb22a1a,502,25,text,UTF-8 line scan; JSON parse,0,0
+edition5/streams.py,9ab42cc7074e94b2fd2351223a6d2fb60653b6ff,3809,84,text,UTF-8 line scan; Python AST,0,0
+edition5/temperature.json,3984a5a639fa84c0de0e73cf79bcee97c2993bf5,597,30,text,UTF-8 line scan; JSON parse,0,0
+edition5/test_api.py,38da44da385249fb73a9a5049e131ec6705452cf,1483,35,text,UTF-8 line scan; Python AST,0,0
+edition5/test_behavior.py,31c6cdc06e3e6011cd7b0792699a7bd811f0787f,2678,65,text,UTF-8 line scan; Python AST,0,0
+edition5/test_candidate.py,5416c977f340067fc24b9bcade3da67a40ee3db3,2104,57,text,UTF-8 line scan; Python AST,0,0
+edition5/test_composition.py,50f71abcb9b0d957e5040b3932cfe4ffb9a8f9d1,2437,63,text,UTF-8 line scan; Python AST,0,0
+edition5/test_convert.py,dcbe04d1e2cd138134c417dc39f02a816d0b2dd2,1838,42,text,UTF-8 line scan; Python AST,0,0
+edition5/test_evolution.py,28f0321cee1199d7c31eaf07ab77bf2ba573e169,2618,56,text,UTF-8 line scan; Python AST,0,0
+edition5/test_migration.py,df5b5743409d227d9817d63e066da88e11ac7a15,1101,27,text,UTF-8 line scan; Python AST,0,0
+edition5/test_native.py,fa7564862bc6843eccca1ec8784d6dc6644289db,1728,39,text,UTF-8 line scan; Python AST,0,0
+edition5/test_schema.py,d8ae324a490805f94c3374e0c0042533ad1088c1,1848,52,text,UTF-8 line scan; Python AST,0,0
+edition5/test_streams.py,683f9dd4eeb0e208d93152641da5788730a979c3,2388,69,text,UTF-8 line scan; Python AST,0,0
+edition5/test_tree_review.py,b517f77007c58d44565a7019272df3cdfd3cfd0d,771,19,text,UTF-8 line scan; Python AST,0,0
+edition5/test_units.py,00d1b830d5394e35d0fcee30ff1859c5626d1d5e,1719,40,text,UTF-8 line scan; Python AST,0,0
+edition5/traceability.py,fd02e916386b80a3eda339fe8414a09a455e032a,3994,72,text,UTF-8 line scan; Python AST,0,0
+edition5/traces.json,7cb8e4ed7440fe63540a75a37f2079af530cf9a3,2433,149,text,UTF-8 line scan; JSON parse,0,0
+edition5/tree_review.py,4844ea37cca71b9954ef7a0c29433b5e89b3ea11,6367,147,text,UTF-8 line scan; Python AST,0,0
+edition5/values.mjs,72a1f339e0b3cd91ea9672b40ffd0c7fd4de1f56,1784,42,text,UTF-8 line scan,0,0
+edition5/view.json,9e5d8002d6c1c56dbbfc6976a412e93e7913fbe6,592,28,text,UTF-8 line scan; JSON parse,0,0
+edition5/wire.py,cc37a6a283426b8c1a2e009561dc3f2f1ec113f4,5064,115,text,UTF-8 line scan; Python AST,0,0
 examples/README.md,ef29b444535d0a7e8c20111abe24a38f6f3a70ba,2197,25,text,UTF-8 line scan,0,0
 examples/adaptive_provider.yaml,738beaba1e9b3c54bf50da9eb21b1af244cb60d7,907,40,text,UTF-8 line scan,0,0
 examples/agent_catalog.yaml,0b800bb2d368e1b9d8b5d2da893adb3b02082eb2,671,35,text,UTF-8 line scan,0,0
@@ -296,9 +343,9 @@ governance/platforms/middleware-capability-matrix.md,0b1c3b0effb177e3f11d2390978
 governance/platforms/platform-capability-matrix.md,d5ea5dc6ff01b008db0a569f323e7adb2a396ba9,14943,136,text,UTF-8 line scan,0,0
 governance/platforms/source-acquisition-list.md,771b0223edc843d76680af606b264b5493a89ce1,16860,105,text,UTF-8 line scan,0,0
 governance/platforms/zonal-mapping-guide.md,e4211d95d4a74f5ab1e97424b2ef4bce22c3002a,13882,190,text,UTF-8 line scan,0,0
+governance/production-readiness.json,c04e58d0f0eb0aa6c6ce3cf1381625aa49f87028,1271,30,text,UTF-8 line scan; JSON parse,0,0
 governance/register-overlay.json,ec61c756750719ac8656b35bc8f66122fb4dc64a,27862,345,text,UTF-8 line scan; JSON parse,0,0
-governance/release-gates.json,3b58586c4019e5ce6e9676c881aadbc9eef2e57d,7594,117,text,UTF-8 line scan; JSON parse,0,0
-governance/relocation/collection-relocation-2026-12-23.md,fd132f76c150340d2bf55365851078a12c12272a,13854,176,text,UTF-8 line scan,0,0
+governance/release-gates.json,6ccfc12d1502d76e4dd7fe284380a1fdad096612,3157,43,text,UTF-8 line scan; JSON parse,0,9
 governance/relocation/destination-decision.md,67e7c5fca18a8756e39bf3a1eea27174088cf66a,15926,194,text,UTF-8 line scan,0,0
 governance/relocation/dialect4-contract-crosswalk.json,c1ef54d2c17cb784a073a0b123d1782952a83cf0,202243,6528,text,UTF-8 line scan; JSON parse,0,0
 governance/relocation/dialect4-contract-crosswalk.md,1c61a4b544492f193a010985c0313e7e3fb1ce95,118896,1615,text,UTF-8 line scan,0,0
@@ -554,7 +601,7 @@ tests/test_profile_vocabulary.py,5aeb2413616dfb04a58fd4a61935e5cdfffb5427,3701,7
 tests/test_qualification.py,76d8d8c21afdd791d1f9dbb26d85b7246a071169,23846,419,text,UTF-8 line scan; Python AST,0,0
 tests/test_record_key_claims.py,fea4873ff4a3b49afb979b8ba3beeeacc29ed3f3,18130,334,text,UTF-8 line scan; Python AST,0,0
 tests/test_record_locators.py,0e390558fc4ccd574f845db4d9736bcc4a0f9f17,14522,252,text,UTF-8 line scan; Python AST,0,0
-tests/test_release_gates.py,264d51eb0e63818a934555b5d42cc2edd268d7d3,34661,551,text,UTF-8 line scan; Python AST,0,0
+tests/test_release_gates.py,6e205231b7d9671f629d666ecc3b51b5e0ba0306,34215,543,text,UTF-8 line scan; Python AST,0,0
 tests/test_research_coverage_register.py,3f113ae62ca43591f623a9f5ad470741fd961da6,21681,372,text,UTF-8 line scan; Python AST,0,0
 tests/test_review_census.py,c4a8ae945f79d94d113510f75a76e23ebfba4931,23217,405,text,UTF-8 line scan; Python AST,0,0
 tests/test_schema_resolution.py,d665fe9961af4f664e3754d9bd5bc00fa3c76977,38431,673,text,UTF-8 line scan; Python AST,0,0
@@ -593,5 +640,7 @@ tools/native_scenario.py,861661cf54e529aad8f12635efd2c40b24fec897,33633,406,text
 tools/native_serialization.py,8d8dddbddcb30128fb138cd1ce722102ee49a521,5835,109,text,UTF-8 line scan; Python AST,0,0
 tools/native_transport.py,8670f6a2abb1e4ce5d8ce19200b994370aebbfe3,11870,205,text,UTF-8 line scan; Python AST,0,0
 tools/native_v2x.py,5dc94f53c45e2fe298d63472e959ae1740278459,35014,491,text,UTF-8 line scan; Python AST,0,0
+tools/plan_audit.py,ceaec69f80511207c8da524bc5d05550e94a9e81,2671,62,text,UTF-8 line scan; Python AST,0,0
+tools/production_readiness.py,2ea14d16136ab48c4cf4109ad4203c2fd37698ea,6536,148,text,UTF-8 line scan; Python AST,0,4
 tools/review_census.py,9dd40cf5b9a1ac1a2c12869a0943737277f89863,22905,415,text,UTF-8 line scan; Python AST,0,0
 tools/version_sync.py,7a7f3412b267141bd8985d0e170d50623966497a,13315,242,text,UTF-8 line scan; Python AST,0,0

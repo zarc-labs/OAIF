@@ -1,0 +1,134 @@
+[
+  {
+    "id": "A-01",
+    "severity": "Critical",
+    "path": "VERSION",
+    "actual": "4.0.0 remains the public candidate. Edition 5 is experimental.",
+    "remedy": "Approve scope and publish one reviewed grammar and metamodel.",
+    "owner_role": "Standards owner",
+    "status": "OPEN",
+    "dependency": "scope decision",
+    "check": "Inspect VERSION at the candidate SHA against the stated remedy."
+  },
+  {
+    "id": "B-01",
+    "severity": "High",
+    "path": "governance/completion-register.json",
+    "actual": "Inherited records lack reviewed successor clause and evidence links.",
+    "remedy": "Review each successor against clauses and close orphan records.",
+    "owner_role": "Requirements lead",
+    "status": "OPEN",
+    "dependency": "A-01",
+    "check": "Inspect governance/completion-register.json at the candidate SHA against the stated remedy."
+  },
+  {
+    "id": "C-01",
+    "severity": "High",
+    "path": "edition5/model.py",
+    "actual": "Exact scalar conversions cover units@1 only. Uncertainty, wider vocabulary and independent metrology review remain open.",
+    "remedy": "Specify kind identity, offsets, uncertainty and exact conversion vectors.",
+    "owner_role": "Metrology reviewer",
+    "status": "OPEN",
+    "dependency": "A-01",
+    "check": "Inspect edition5/model.py at the candidate SHA against the stated remedy."
+  },
+  {
+    "id": "D-01",
+    "severity": "High",
+    "path": "edition5/model.py",
+    "actual": "Bounded concurrent FIFO and recovery traces are checked. Independent delivery and persistence evidence remains missing.",
+    "remedy": "Specify backpressure, recovery and delivery and supply independent traces.",
+    "owner_role": "Behavior reviewer",
+    "status": "OPEN",
+    "dependency": "A-01",
+    "check": "Inspect edition5/model.py at the candidate SHA against the stated remedy."
+  },
+  {
+    "id": "E-01",
+    "severity": "High",
+    "path": "edition5/evolution.py",
+    "actual": "Changed structures receive conservative review flags. Directional reasoning covers properties only.",
+    "remedy": "Specify directional behavior and profile compatibility and independently test changes.",
+    "owner_role": "Compatibility lead",
+    "status": "OPEN",
+    "dependency": "A-01",
+    "check": "Inspect edition5/evolution.py at the candidate SHA against the stated remedy."
+  },
+  {
+    "id": "F-01",
+    "severity": "High",
+    "path": "schemas/profiles.json",
+    "actual": "All inherited profiles have a migration disposition. No approved profile equivalence or extension admission.",
+    "remedy": "Review all profiles, dependencies, conflicts and extension admission.",
+    "owner_role": "Profile board",
+    "status": "OPEN",
+    "dependency": "A-01",
+    "check": "Inspect schemas/profiles.json at the candidate SHA against the stated remedy."
+  },
+  {
+    "id": "G-01",
+    "severity": "High",
+    "path": "bindings/catalog.json",
+    "actual": "Reference exchanges do not establish independently verified native interoperability.",
+    "remedy": "Pin target editions and rights and reproduce each promoted mapping with external peers.",
+    "owner_role": "Binding maintainers",
+    "status": "OPEN",
+    "dependency": "A-01",
+    "check": "Inspect bindings/catalog.json at the candidate SHA against the stated remedy."
+  },
+  {
+    "id": "H-01",
+    "severity": "High",
+    "path": "edition5/convert.py",
+    "actual": "Conversion retains optional observation semantics. Consumer ownership and required behavior are unresolved.",
+    "remedy": "Review each domain role, deduplicate resolved types and obtain consumer agreement.",
+    "owner_role": "Domain owners",
+    "status": "OPEN",
+    "dependency": "A-01",
+    "check": "Inspect edition5/convert.py at the candidate SHA against the stated remedy."
+  },
+  {
+    "id": "I-01",
+    "severity": "High",
+    "path": "edition5/author.py",
+    "actual": "Isolated Python zipapp and quantity generators cover restricted examples. SDK installations and aggregate generation remain incomplete.",
+    "remedy": "Test packaged entry points, generated aggregates and all promised toolchains.",
+    "owner_role": "SDK team",
+    "status": "OPEN",
+    "dependency": "A-01",
+    "check": "Inspect edition5/author.py at the candidate SHA against the stated remedy."
+  },
+  {
+    "id": "J-01",
+    "severity": "Critical",
+    "path": "edition5/source_cases.py",
+    "actual": "Reference-derived cases and historical verification do not constitute independent evidence.",
+    "remedy": "Obtain independently authored vectors, implementations and qualified assessment reports.",
+    "owner_role": "External assessors",
+    "status": "OPEN",
+    "dependency": "A-01",
+    "check": "Inspect edition5/source_cases.py at the candidate SHA against the stated remedy."
+  },
+  {
+    "id": "K-01",
+    "severity": "High",
+    "path": "README.md",
+    "actual": "Public documentation covers the earlier edition. Full file review and exact final CI remain unconfirmed.",
+    "remedy": "Reconcile release docs and site, review every file and clear exact revision checks.",
+    "owner_role": "Release engineering",
+    "status": "OPEN",
+    "dependency": "A-01",
+    "check": "Inspect README.md at the candidate SHA against the stated remedy."
+  },
+  {
+    "id": "L-01",
+    "severity": "Critical",
+    "path": "governance/release-gates.json",
+    "actual": "No candidate-specific edition 5 rights clearance and release approval demonstrated.",
+    "remedy": "Collect rights decisions and signed authorization after all mandatory gates pass.",
+    "owner_role": "Rights reviewer and owner",
+    "status": "OPEN",
+    "dependency": "A-01 through K-01",
+    "check": "Inspect governance/release-gates.json at the candidate SHA against the stated remedy."
+  }
+]

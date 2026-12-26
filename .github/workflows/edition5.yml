@@ -1,0 +1,159 @@
+name: OAIF edition 5 candidate
+on:
+  pull_request:
+  push:
+    branches-ignore: ['dependabot/**']
+permissions:
+  contents: read
+jobs:
+  portable:
+    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/IF_5_0_0' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Measure tracked review records for the exact checkout
+        run: |
+          python tools/review_census.py HEAD > "$RUNNER_TEMP/census.csv"
+          python governance/adr/derive-normative-status.py
+          python - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          census = Path(os.environ["RUNNER_TEMP"]) / "census.csv"
+          register = Path("governance/normative-status.json")
+          for path in (census, register):
+              print("MEASURE", path.name, len(path.read_bytes()), hashlib.sha256(path.read_bytes()).hexdigest())
+          for line in census.read_text().splitlines():
+              if line.startswith(("edition5/", ".github/workflows/edition5.yml")):
+                  print("SCAN", line)
+          data = json.loads(register.read_text())
+          print("COUNTS", json.dumps(data["counts"]))
+          for path, row in data["rows"].items():
+              if path.startswith(("edition5/", ".github/workflows/edition5.yml")):
+                  print("CLASSIFY", json.dumps([path, row]))
+          PY
+          git restore --worktree -- governance/normative-status.json
+      - name: Read every tracked file and inspect dependencies
+        run: |
+          python -m pip install -r requirements.txt
+          python -c "import sys; sys.path.insert(0, 'edition5'); from tree_review import audit; audit()"
+      - name: Record reference unit test outcomes
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m unittest discover -s edition5 -v 2>&1 | tee review-tests.txt
+      - name: Migrate collection and replay original cases across five bindings
+        run: |
+          python -m pip install cbor2==5.6.5 msgpack==1.1.1 fastavro==1.11.1 cloudevents==1.11.0
+          python edition5/convert.py > migrated.json
+          python edition5/author.py validate migrated.json
+          python edition5/source_cases.py > source-cases.jsonl
+          python edition5/wire.py migrated.json source-cases.jsonl > binding-results.json
+          cat binding-results.json
+      - name: Rebuild and exercise the isolated CLI
+        run: |
+          python edition5/package_cli.py
+          python -I -S oaif5.pyz schema > oaif5.schema.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: offline-cli-${{ github.sha }}
+          path: |
+            oaif5.pyz
+            oaif5.sha256
+            oaif5.schema.json
+            edition5/stream.json
+            edition5/stream-trace.json
+            edition5/README.md
+            LICENSE
+          if-no-files-found: error
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.14.0'
+      - run: node edition5/check_values.mjs
+      - name: Generate and exercise C11, C++17, Rust and TypeScript quantities
+        run: |
+          python edition5/author.py generate edition5/exchange.json --output generated
+          cd generated
+          npm install --ignore-scripts --no-audit --no-fund --no-save typescript@5.8.3
+          { gcc --version; g++ --version; rustc --version; node --version; node_modules/.bin/tsc --version; } > versions.txt
+          gcc -std=c11 -Wall -Wextra -Werror -pedantic check.c -o "$RUNNER_TEMP/c-check"
+          "$RUNNER_TEMP/c-check"
+          g++ -x c++ -std=c++17 -Wall -Wextra -Werror -pedantic check.c -o "$RUNNER_TEMP/cpp-check"
+          "$RUNNER_TEMP/cpp-check"
+          rustc --edition 2021 --crate-type lib quantities.rs -o "$RUNNER_TEMP/libquantities.rlib"
+          rustc --edition 2021 --extern quantities="$RUNNER_TEMP/libquantities.rlib" check.rs -o "$RUNNER_TEMP/rust-check"
+          "$RUNNER_TEMP/rust-check"
+          node_modules/.bin/tsc --strict --target ES2020 --module commonjs check.ts quantities.ts
+          node check.js
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: quantity-helpers-${{ github.sha }}
+          path: |
+            generated/*.h
+            generated/*.c
+            generated/*.ts
+            generated/*.rs
+            generated/vectors.json
+            generated/versions.txt
+          if-no-files-found: error
+      - name: Replay exchanges and verify dependency lock
+        working-directory: edition5
+        run: |
+          python author.py replay exchange.json --module org.example.exchange@1.0.0 --traces traces.json
+          python author.py compose exchange.json --view view.json > "$RUNNER_TEMP/exchange.lock"
+          python author.py compose exchange.json --view view.json --lock "$RUNNER_TEMP/exchange.lock"
+      - name: Validate experimental API exports and protobuf values
+        run: |
+          grep '^protobuf==' requirements-verification.txt > "$RUNNER_TEMP/protobuf.txt"
+          python -m pip install -r "$RUNNER_TEMP/protobuf.txt" openapi-spec-validator==0.7.2
+          python edition5/proto_values.py
+          python edition5/export_api.py edition5/exchange.json api-output
+          python -m openapi_spec_validator api-output/openapi.json
+          cd api-output
+          npm install --ignore-scripts --no-audit --no-fund @asyncapi/parser@3.4.0
+          node - <<'JS'
+          const { Parser } = require('@asyncapi/parser');
+          const input = require('fs').readFileSync('asyncapi.json','utf8');
+          new Parser().parse(input).then(({document, diagnostics}) => {
+            const errors = diagnostics.filter(d => d.severity === 0);
+            if (!document || errors.length) throw Error(JSON.stringify(errors));
+            console.log("Validated AsyncAPI document");
+          });
+          JS
+      - run: python edition5/migration.py > migration.json
+      - run: python edition5/inventory.py > successor.json
+      - name: Assemble current edition only
+        run: python -c "import sys,json; sys.path.insert(0, 'edition5'); from tree_review import package; package(json.load(open('tree-audit.json'))['files'])"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: current-only-${{ github.sha }}
+          path: oaif5-current.zip
+          if-no-files-found: error
+      - name: Collect exact checkout release review
+        run: |
+          python -m pip freeze > review-packages.txt
+          python edition5/review.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: release-review-${{ github.sha }}
+          path: |
+            release-review/
+            tree-audit.json
+            oaif5-current.zip
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: successor-${{ github.sha }}
+          path: |
+            successor.json
+            migration.json
+            migrated.json
+            source-cases.jsonl
+            binding-results.json
+            api-output/*.json
+            !api-output/package*.json
+          if-no-files-found: error
