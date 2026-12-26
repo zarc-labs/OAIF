@@ -2,116 +2,43 @@
   "format": "oaif.release-gates/4",
   "candidate_version": "4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
+  "scope": "contract and interface specification release only; no product, runtime, hardware or consumer cutover claim",
   "gate_state_provenance": {
     "self_attested": true,
     "external_pinned_record": false,
-    "expected_states_pinned_by": "tests/test_release_gates.py (EXPECTED_GATES, ADMISSION_POSITIVE, PRESERVED)",
-    "limitation": "Every gate state in this file is enforced only by expected-value dicts in tests/test_release_gates.py, in the same editable tree, so a single commit can move both the claim and the check together. This is the same class of limitation the freeze record itself declares (verdict_at_source_revision: false in governance/baseline-4.0.0.json): a signed or externally pinned gate record does not exist yet, and producing one is an owner act that is still outstanding. Until such a record exists, every gate claim here is self-attested."
+    "expected_states_pinned_by": "tests/test_release_gates.py",
+    "limitation": "Gate states are repository records and are not independent approval or certification."
   },
   "gates": {
     "owner_design_direction": "RECORDED",
     "normative_admission": "APPROVED",
     "rights_clearance": "NOT_RECORDED",
     "independent_review": "NOT_RUN",
-    "independent_implementations": "NOT_RUN",
-    "external_binding_qualification": "NOT_RUN",
-    "hardware_and_runtime_qualification": "NOT_RUN",
-    "production_qualification": "NOT_RUN",
-    "security_and_trust_qualification": "NOT_RUN",
+    "security_semantics_review": "NOT_RUN",
     "supply_chain_integrity": "NOT_RUN",
     "release_authorization": "GRANTED",
-    "consumer_cutover": "NOT_AUTHORIZED",
     "binding_reference_slice_campaign": "LOCAL_PASS",
-    "global_binding_completion": "BLOCKED",
+    "binding_catalog_integrity": "BLOCKED",
+    "requirements_traceability": "BLOCKED",
+    "contract_conformance": "BLOCKED",
     "design_baseline_freeze": "OWNER_DIRECTED_CANDIDATE_FREEZE"
   },
   "gate_evidence": {
-    "owner_design_direction": {
-      "evidence": "governance/design-freeze.md",
-      "owner": "@zarc-labs/maintainers (review routing per CODEOWNERS); the freeze decision is recorded as owner-directed in governance/design-freeze.md, dated 2026-12-19",
-      "planned_method": null
-    },
-    "normative_admission": {
-      "evidence": "governance/adr/normative-admission-2026-12-24.md",
-      "owner": "@zarc-labs/maintainers (review routing per CODEOWNERS); the admission itself is the project owner's act of 2026-12-24, recorded in governance/adr/normative-admission-2026-12-24.md, whose text is DELEGATED_AGENT-authored on that instruction",
-      "planned_method": "the method recorded on 2026-12-24 is a decisions entry in this file naming the owner as actor and an in-tree record path, refused without one by tests/test_release_gates.py::test_granted_gates_require_decision_records; the entry is present, so the method has been used rather than planned"
-    },
-    "rights_clearance": {
-      "evidence": null,
-      "owner": "@zarc-labs/maintainers (review routing per CODEOWNERS)",
-      "planned_method": "no rights-clearance campaign or method is recorded anywhere in the tree; this is a declared gap, not a planned method"
-    },
-    "independent_review": {
-      "evidence": null,
-      "owner": "@zarc-labs/maintainers (review routing per CODEOWNERS)",
-      "planned_method": "the qualification intake defines an independent_review campaign category (oaif/qualification.py CAMPAIGNS, intake schema schemas/qualification.schema.json); no independent review has been run or scheduled"
-    },
-    "independent_implementations": {
-      "evidence": null,
-      "owner": "@zarc-labs/maintainers (review routing per CODEOWNERS)",
-      "planned_method": "the qualification intake defines a native_implementations campaign category (oaif/qualification.py CAMPAIGNS); no independent-implementation campaign has been run or scheduled"
-    },
-    "external_binding_qualification": {
-      "evidence": null,
-      "owner": "@zarc-labs/maintainers (review routing per CODEOWNERS)",
-      "planned_method": "qualification intake categories exist in oaif/qualification.py CAMPAIGNS with evidence intake in schemas/qualification.schema.json; no external binding qualification run is recorded"
-    },
-    "hardware_and_runtime_qualification": {
-      "evidence": null,
-      "owner": "@zarc-labs/maintainers (review routing per CODEOWNERS)",
-      "planned_method": "no hardware qualification can be executed from this repository; the qualification intake defines a deployment_and_devices campaign category (oaif/qualification.py CAMPAIGNS) that has not been run"
-    },
-    "production_qualification": {
-      "evidence": null,
-      "owner": "@zarc-labs/maintainers (review routing per CODEOWNERS)",
-      "planned_method": "no production qualification method is recorded in the tree; this is a declared gap, not a planned method"
-    },
-    "security_and_trust_qualification": {
-      "evidence": null,
-      "owner": "@zarc-labs/maintainers (review routing per CODEOWNERS)",
-      "planned_method": "the qualification intake defines a trust_and_safety campaign category (oaif/qualification.py CAMPAIGNS, intake schema schemas/qualification.schema.json); no security or trust qualification has been run. This gate records the gate class only and approves nothing."
-    },
-    "supply_chain_integrity": {
-      "evidence": null,
-      "owner": "@zarc-labs/maintainers (review routing per CODEOWNERS)",
-      "planned_method": "no supply-chain integrity process or method is recorded in the tree; dependency pins exist in requirements.txt and requirements-verification.txt but no integrity process gates them. This is a declared gap, not a planned method."
-    },
-    "release_authorization": {
-      "evidence": "governance/owner-decisions-2026-12-26.md",
-      "owner": "@zarc-labs/maintainers (review routing per CODEOWNERS); the authorization is the project owner's act of 2026-12-26, recorded in governance/owner-decisions-2026-12-26.md, whose text is DELEGATED_AGENT-authored on that instruction",
-      "planned_method": "the method is a decisions entry in this file naming the owner as actor and an in-tree record path, refused without one by tests/test_release_gates.py::test_granted_gates_require_decision_records; the entry is present, so the method has been used rather than planned. The grant reverses only the no-tag clause of owner decision G-4 of 2026-12-23; it supplies no evidence, so rights_clearance, independent_review, independent_implementations, external_binding_qualification, hardware_and_runtime_qualification, production_qualification, security_and_trust_qualification, supply_chain_integrity and consumer_cutover keep their withheld states."
-    },
-    "consumer_cutover": {
-      "evidence": null,
-      "owner": "@zarc-labs/maintainers (review routing per CODEOWNERS)",
-      "planned_method": "no consumer-cutover procedure is recorded in the tree"
-    },
-    "binding_reference_slice_campaign": {
-      "evidence": "governance/verification.md",
-      "owner": "@zarc-labs/maintainers (review routing per CODEOWNERS)",
-      "planned_method": null
-    },
-    "global_binding_completion": {
-      "evidence": "governance/verification.md",
-      "owner": "@zarc-labs/maintainers (review routing per CODEOWNERS)",
-      "planned_method": null
-    },
-    "design_baseline_freeze": {
-      "evidence": "governance/baseline-4.0.0.json",
-      "owner": "@zarc-labs/maintainers (review routing per CODEOWNERS); the freeze decision is recorded as owner-directed in governance/design-freeze.md",
-      "planned_method": null
-    }
+    "owner_design_direction": {"evidence": "governance/design-freeze.md", "owner": "@zarc-labs/maintainers", "planned_method": null},
+    "normative_admission": {"evidence": "governance/adr/normative-admission-2026-12-24.md", "owner": "@zarc-labs/maintainers", "planned_method": "owner decision record"},
+    "rights_clearance": {"evidence": null, "owner": "@zarc-labs/maintainers", "planned_method": "authorized provenance and license review"},
+    "independent_review": {"evidence": null, "owner": "@zarc-labs/maintainers", "planned_method": "independent specification review"},
+    "security_semantics_review": {"evidence": null, "owner": "@zarc-labs/maintainers", "planned_method": "review OAIF security and trust semantics as specification content; do not certify deployments"},
+    "supply_chain_integrity": {"evidence": null, "owner": "@zarc-labs/maintainers", "planned_method": "dependency, provenance, SBOM and artifact-integrity review"},
+    "release_authorization": {"evidence": "governance/owner-decisions-2026-12-26.md", "owner": "@zarc-labs/maintainers", "planned_method": "owner decision record"},
+    "binding_reference_slice_campaign": {"evidence": "governance/verification.md", "owner": "@zarc-labs/maintainers", "planned_method": null},
+    "binding_catalog_integrity": {"evidence": "bindings/catalog.json", "owner": "@zarc-labs/maintainers", "planned_method": "catalog schema and traceability checks"},
+    "requirements_traceability": {"evidence": "specification/requirements.md", "owner": "@zarc-labs/maintainers", "planned_method": "requirement-to-clause-to-test trace audit"},
+    "contract_conformance": {"evidence": "governance/verification.md", "owner": "@zarc-labs/maintainers", "planned_method": "hosted contract conformance suite"},
+    "design_baseline_freeze": {"evidence": "governance/baseline-4.0.0.json", "owner": "@zarc-labs/maintainers", "planned_method": null}
   },
   "decisions": {
-    "normative_admission": {
-      "record": "governance/adr/normative-admission-2026-12-24.md",
-      "actor": "PROJECT_OWNER",
-      "date": "2026-12-24"
-    },
-    "release_authorization": {
-      "record": "governance/owner-decisions-2026-12-26.md",
-      "actor": "PROJECT_OWNER",
-      "date": "2026-12-26"
-    }
+    "normative_admission": {"record": "governance/adr/normative-admission-2026-12-24.md", "actor": "PROJECT_OWNER", "date": "2026-12-24"},
+    "release_authorization": {"record": "governance/owner-decisions-2026-12-26.md", "actor": "PROJECT_OWNER", "date": "2026-12-26"}
   }
 }
