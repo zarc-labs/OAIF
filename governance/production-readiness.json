@@ -1,7 +1,7 @@
 {
-  "format": "oaif.production-readiness/1",
+  "format": "oaif.production-readiness/2",
   "policy": "fail-closed",
-  "scope": "repository-internal checks only",
+  "scope": "repository-internal checks plus committed completion-register consistency",
   "required_external_gates": [
     "rights_clearance",
     "independent_review",
@@ -12,7 +12,14 @@
     "security_and_trust_qualification",
     "supply_chain_integrity"
   ],
-  "release_rule": "A production tag is forbidden unless every required external gate is explicitly cleared and the exact candidate revision is reviewed by the project owner.",
+  "required_internal_state": [
+    "release-gates status is RELEASE_CANDIDATE or PRODUCTION_READY",
+    "completion-register remaining is zero",
+    "completion-register gate_ready equals total",
+    "every applicable row is independently verified",
+    "every applicable row is hardware qualified"
+  ],
+  "release_rule": "A production tag is forbidden unless every required internal and external gate is explicitly cleared and the exact candidate revision is reviewed by the project owner.",
   "historical_evidence": "Historical material may remain in Git history, but must not be silently treated as current-edition qualification evidence.",
   "report_command": "python tools/production_readiness.py"
 }
