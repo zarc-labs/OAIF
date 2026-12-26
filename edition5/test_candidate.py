@@ -48,3 +48,10 @@ class Candidate(unittest.TestCase):
                                 language_sdk=13, catalog=120, member=410,
                                 review_finding=15, document=25).items():
             self.assertGreaterEqual(counts[kind], floor)
+
+
+class InputChecks(unittest.TestCase):
+    def test_malformed(self):
+        for raw in ("NaN", "Infinity", "-Infinity", "1e1000", '"\\ud800"', '{"a":1,"a":2}'):
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                decode(raw)

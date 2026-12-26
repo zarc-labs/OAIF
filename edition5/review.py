@@ -61,12 +61,12 @@ def collect():
     save("02-files", files)
     issues = read("edition5/review-findings.json")
     save("03-issues", issues)
-    records = read("governance/completion-register.json")["rows"]
-    save("04-trace", [dict(id=r["id"], kind=r["record_class"], title=r["title"],
-          source=r["source"], inherited_evidence=r["evidence"], clause=None,
-          method="inherited register reconciliation", result="NOT_ASSESSED",
-          independent=False, blocker="B-01", successor="5/" + r["record_class"] + "/" + r["id"])
-          for r in records])
+    from traceability import matrix
+    register = read("governance/completion-register.json")
+    records = register["rows"]
+    trace = matrix(register, Path("review-tests.txt").read_text().splitlines())
+    save("04-trace", trace)
+    print("TRACE", len(trace), "reference links for", sum(bool(t["candidate_evidence"]) for t in trace))
     inventory = read("successor.json")
     save("05-ownership", dict(
         authority="4.0 candidate remains public. No approved edition 5 grammar.",

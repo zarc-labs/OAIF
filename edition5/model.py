@@ -19,7 +19,23 @@ def unique(pairs):
 
 
 def decode(raw):
-    return json.loads(raw, object_pairs_hook=unique)
+    def invalid(token):
+        raise ValueError("E_NONFINITE")
+
+    def finite(token):
+        import math
+        value = float(token)
+        require(math.isfinite(value), "E_NONFINITE")
+        return value
+
+    try:
+        value = json.loads(raw, object_pairs_hook=unique, parse_constant=invalid, parse_float=finite)
+        json.dumps(value, ensure_ascii=False, allow_nan=False).encode("utf-8")
+        return value
+    except RecursionError as exc:
+        raise ValueError("E_DEPTH") from exc
+    except UnicodeError as exc:
+        raise ValueError("E_UNICODE") from exc
 
 
 def shape(obj, fields):
