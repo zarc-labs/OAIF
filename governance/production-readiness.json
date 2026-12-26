@@ -1,0 +1,18 @@
+{
+  "format": "oaif.production-readiness/1",
+  "policy": "fail-closed",
+  "scope": "repository-internal checks only",
+  "required_external_gates": [
+    "rights_clearance",
+    "independent_review",
+    "independent_implementations",
+    "external_binding_qualification",
+    "hardware_and_runtime_qualification",
+    "production_qualification",
+    "security_and_trust_qualification",
+    "supply_chain_integrity"
+  ],
+  "release_rule": "A production tag is forbidden unless every required external gate is explicitly cleared and the exact candidate revision is reviewed by the project owner.",
+  "historical_evidence": "Historical material may remain in Git history, but must not be silently treated as current-edition qualification evidence.",
+  "report_command": "python tools/production_readiness.py"
+}
