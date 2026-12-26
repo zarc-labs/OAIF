@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "6c845eebfa715c7c4f68fb11203cacda46a24e47",
+  "source_revision": "d41769871330be67a4328575c67a7737efc721f0",
   "last_settled_verdict_run": 51876660536,
   "last_settled_verdict_tests": 1144,
   "last_settled_verdict_revision": "c5403df254c782fa5d0edff943ac072ba441ee3e",
@@ -71,6 +71,11 @@
       "path": ".github/workflows/coverage-report.yml",
       "sha256": "0bc0430c829fed99a66dc03a80471408f7f36c23301b6cb02c30e5115ddc0510",
       "size": 74965
+    },
+    {
+      "path": ".github/workflows/edition5.yml",
+      "sha256": "e720beac192b1cc738b36e498b39918595107b2f4b2a342eee1e0065423a2c0a",
+      "size": 575
     },
     {
       "path": ".github/workflows/publish.yml",
@@ -941,6 +946,61 @@
       "path": "docs/versioning.md",
       "sha256": "7fa1e509ae3a65f2b14970b9054a84d47921cac41197bb5ba0aa6af15edd87b3",
       "size": 11809
+    },
+    {
+      "path": "edition5/README.md",
+      "sha256": "d9b34815389807f48b354f98499c1b8b0373181bfc49f6620a99c200660aac46",
+      "size": 4272
+    },
+    {
+      "path": "edition5/author.py",
+      "sha256": "f9cf533546c86badae89e3f338775a5e898e1c304bd1730613ed4bd32f6320ae",
+      "size": 1993
+    },
+    {
+      "path": "edition5/evolution.py",
+      "sha256": "04de31d4301ed95c35185589911c79721a03fc83ec7bc1c436b57d0eeff47130",
+      "size": 2282
+    },
+    {
+      "path": "edition5/exchange.json",
+      "sha256": "fa6772a653a4cd5adabbec46e350502fcc83702d907faf882d5476bd6b229344",
+      "size": 10295
+    },
+    {
+      "path": "edition5/inventory.py",
+      "sha256": "27efae9b8e2a3d71ea76b27fb05e26016860b5cf170f2b532eec070c61dc0a8c",
+      "size": 1957
+    },
+    {
+      "path": "edition5/model.py",
+      "sha256": "81bad742b7a9dfc22ccf7e3b4ec82208a8cd96624ee1dbcd29ef56deae8b5462",
+      "size": 8890
+    },
+    {
+      "path": "edition5/temperature.json",
+      "sha256": "8f674932e9dd018beb3b003920767580e228fdf601c62efd9f45a64f71d59a1d",
+      "size": 597
+    },
+    {
+      "path": "edition5/test_behavior.py",
+      "sha256": "4ea72a9f72e0658c74eb9267f2a45dc5d4e68aaaf8af6ecde3097af94bc01119",
+      "size": 2678
+    },
+    {
+      "path": "edition5/test_candidate.py",
+      "sha256": "c0f5ed0d56c3af451ba7799246dae80126d5ef2ad4e1797d7fd41c704f02d5c0",
+      "size": 1842
+    },
+    {
+      "path": "edition5/test_evolution.py",
+      "sha256": "7ad91032ce6beff9272d316dc3bff3fc3f367a389f5c4ef3fa6df42c3b87c9e9",
+      "size": 1156
+    },
+    {
+      "path": "edition5/traces.json",
+      "sha256": "bffc67fff7bff159e005023503e1ce0a3b67027c79ae3e55c4deddf41d63baa7",
+      "size": 2433
     },
     {
       "path": "examples/README.md",
