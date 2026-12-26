@@ -28,3 +28,13 @@ Both max and default must lie on that lattice. Exact decimals use strings,
 up to 64 digits per part, without exponent, redundant zeros or negative zero.
 Canonical output sorts ASCII keys, omits insignificant whitespace and preserves
 array order. Access describes the contract and grants no operational authority.
+
+## Directional value comparison
+
+Run `python edition5/evolution.py OLD NEW BEFORE_ID AFTER_ID` with two bundle
+paths and their fully versioned module keys. Matching property names within
+the same module namespace are compared. A new provider's output set must fit
+the old reader. Existing writers need continued write access and acceptance
+of the entire prior input set. Different units block both assurances.
+Reference, default and access changes require separate review. This tool
+does not determine behavioral compatibility or authorize revision reuse.
