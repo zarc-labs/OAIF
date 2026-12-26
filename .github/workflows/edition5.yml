@@ -24,9 +24,29 @@ jobs:
           python author.py replay exchange.json --module org.example.exchange@1.0.0 --traces traces.json
           python author.py compose exchange.json --view view.json > "$RUNNER_TEMP/exchange.lock"
           python author.py compose exchange.json --view view.json --lock "$RUNNER_TEMP/exchange.lock"
+      - name: Validate experimental API exports and protobuf values
+        run: |
+          python -m pip install protobuf==6.33.5 openapi-spec-validator==0.7.2
+          python edition5/proto_values.py
+          python edition5/export_api.py edition5/exchange.json api-output
+          python -m openapi_spec_validator api-output/openapi.json
+          cd api-output
+          npm install --ignore-scripts --no-audit --no-fund @asyncapi/parser@3.4.0
+          node - <<'JS'
+          const { Parser } = require('@asyncapi/parser');
+          const input = require('fs').readFileSync('asyncapi.json','utf8');
+          new Parser().parse(input).then(({document, diagnostics}) => {
+            const errors = diagnostics.filter(d => d.severity === 0);
+            if (!document || errors.length) throw Error(JSON.stringify(errors));
+            console.log("Validated AsyncAPI document");
+          });
+          JS
       - run: python edition5/inventory.py > successor.json
       - uses: actions/upload-artifact@v4
         with:
           name: successor-${{ github.sha }}
-          path: successor.json
+          path: |
+            successor.json
+            api-output/*.json
+            !api-output/package*.json
           if-no-files-found: error

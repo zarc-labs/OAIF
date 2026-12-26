@@ -97,3 +97,19 @@ JSON number token spelling and duplicate object keys cannot be recovered
 after ordinary JSON.parse. Validate raw input with the source checker first.
 Lifecycle, clocks and transport behavior are outside this adapter. Both
 implementations are project-authored and require independent assessment.
+
+## Experimental binding evidence
+
+Run python edition5/export_api.py edition5/exchange.json api-output to derive
+[OpenAPI 3.1.1](https://spec.openapis.org/oas/v3.1.1.html) property reads,
+[AsyncAPI 3.0.0](https://www.asyncapi.com/docs/reference/specification/v3.0.0)
+provider messages and a per-member limitation report. Hosted checks parse
+both documents. The exports describe data, without scheduling or deployment.
+
+proto_values.py builds transient proto2 descriptors for validated payloads.
+It checks both directions within one schema using the Python protobuf runtime.
+Sorted field positions are temporary and can change between revisions.
+Repeated field absence decodes as an empty list. Decimal values and enum
+symbols use strings. Replay applies the original constraints before and after
+conversion. Never persist these field numbers as a stable wire contract.
+No external peer, independent review or product qualification is claimed.
