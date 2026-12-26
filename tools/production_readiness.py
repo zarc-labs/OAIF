@@ -104,7 +104,6 @@ def main() -> int:
                 gate_ready = counts.get("gate_ready")
                 if core_remaining:
                     failures.append(f"OAIF core completion rows remain unresolved: {len(core_remaining)}")
-                    )
         except (OSError, ValueError) as exc:
             failures.append(f"completion-register.json is not valid JSON: {exc}")
 
