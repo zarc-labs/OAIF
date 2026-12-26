@@ -14,7 +14,8 @@
     "model_slices": 8,
     "native_slices": 50,
     "planned_not_tested": 47,
-    "fully_qualified": 0
+    "fully_qualified": 0,
+    "files": 647
   },
   "files": [
     {
@@ -76,6 +77,11 @@
       "path": ".github/workflows/edition5.yml",
       "sha256": "03af3eb04b082cc8749f2490546a9b448b0923d16da9c0f24f7ba7efb26701b1",
       "size": 7558
+    },
+    {
+      "path": ".github/workflows/production-readiness.yml",
+      "sha256": "713972631c8b15bfc45a1a4089bc36d2cf0bdb0efc826e85de276cdebda98135",
+      "size": 2408
     },
     {
       "path": ".github/workflows/publish.yml",
@@ -156,6 +162,11 @@
       "path": "README.md",
       "sha256": "0accd154d693a7510d8e809f0a1637ef1f72bf2772b0cc06777428f90b74d511",
       "size": 12457
+    },
+    {
+      "path": "RELEASE_CHECKLIST.md",
+      "sha256": "738c7fd2c4f765731f63ec760aeaf94aea145554fe8f4c6bc4d36d9bdb2f2a1b",
+      "size": 2336
     },
     {
       "path": "SECURITY.md",
@@ -1644,8 +1655,8 @@
     },
     {
       "path": "governance/normative-status.json",
-      "sha256": "d03771442e3d6d6d98a1e05e646fb86f4cdc7c064092ea009266fd0c3f581a1e",
-      "size": 178535
+      "sha256": "648f99bccf8938f73d59569adf47131c72fdea29611b7c3bea0618cac12eda00",
+      "size": 179829
     },
     {
       "path": "governance/owner-decisions-2026-12-22.md",
@@ -1733,14 +1744,19 @@
       "size": 13882
     },
     {
+      "path": "governance/production-readiness.json",
+      "sha256": "91b5e86517a824df8931577202f8b15bc5573ccf2535aef7510fa442ef70401e",
+      "size": 1599
+    },
+    {
       "path": "governance/register-overlay.json",
       "sha256": "bd0b8d8c41900e2bdd6e6c7edb6d21e14971f1adf1aac25f53ad7ea25f0c203a",
       "size": 27862
     },
     {
       "path": "governance/release-gates.json",
-      "sha256": "69c17a75ffbca8c905441d278b6e811bb92d95a2306438e4c1e48973ea2bd761",
-      "size": 7594
+      "sha256": "227194be8a365e8f666f7bb483558b001708541d3a415fb900f2d10247951e36",
+      "size": 3157
     },
     {
       "path": "governance/relocation/destination-decision.md",
@@ -1814,8 +1830,8 @@
     },
     {
       "path": "governance/relocation/review-census-95d7343.csv",
-      "sha256": "74ce124132d94c62c7862f983cb00b6dda9987ff56645be0da890faf7e097af0",
-      "size": 76984
+      "sha256": "cf933ef7c4d3b54d20dba2afe66e418c101ec1030481508ccdd364f2792e3417",
+      "size": 77543
     },
     {
       "path": "governance/relocation/wp-accounting-4.0.0.md",
@@ -3024,8 +3040,8 @@
     },
     {
       "path": "tests/test_release_gates.py",
-      "sha256": "3b152160930410887c63752716463674246aac8baa6426bf6b504fc09a8b70e8",
-      "size": 34661
+      "sha256": "30d8092b8084b39007a9591dac2c577d87c037dcf06714a18dd2bb31b281c9e6",
+      "size": 34275
     },
     {
       "path": "tests/test_research_coverage_register.py",
@@ -3216,6 +3232,16 @@
       "path": "tools/native_v2x.py",
       "sha256": "99157c362be8a45240adaf9c84998e4aa9ace015d981ae82f5bd2b69947b1c14",
       "size": 35014
+    },
+    {
+      "path": "tools/plan_audit.py",
+      "sha256": "cec9895da170e0e78b68d9e02f2c1ec406c80dac975b937d468a43bc6115d306",
+      "size": 4835
+    },
+    {
+      "path": "tools/production_readiness.py",
+      "sha256": "dfb9dd103870133cba6ec9a860ffdade22e75367ded97323282838439c58d4f2",
+      "size": 6984
     },
     {
       "path": "tools/review_census.py",
