@@ -2,7 +2,7 @@ name: OAIF production readiness
 
 on:
   push:
-    branches: [IF_5_0_0]
+    branches: [main, IF_5_0_0]
   pull_request:
     branches: [IF_5_0_0, main]
   workflow_dispatch:
