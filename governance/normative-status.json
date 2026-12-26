@@ -2,12 +2,12 @@
   "actor": "DELEGATED_AGENT",
   "baseline_revision": "b3ee4be66669e742033a3a48876c42e82519b568",
   "counts": {
-    "informative": 569,
-    "normative": 29,
-    "historical": 24,
-    "rationale": 20,
     "compatibility": 1,
-    "rows": 643
+    "historical": 24,
+    "informative": 574,
+    "normative": 29,
+    "rationale": 20,
+    "rows": 648
   },
   "format": "oaif.normative-status/4.0.0",
   "generated_by": "governance/adr/derive-normative-status.py",
@@ -76,6 +76,11 @@
       "status": "informative"
     },
     ".github/workflows/edition5.yml": {
+      "basis": "R15; ledger UNLISTED/unclassified -- CI process artifact; it enforces, it does not oblige an implementer",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    ".github/workflows/production-readiness.yml": {
       "basis": "R15; ledger UNLISTED/unclassified -- CI process artifact; it enforces, it does not oblige an implementer",
       "review_status": "NOT_RECORDED",
       "status": "informative"
@@ -157,6 +162,11 @@
     },
     "README.md": {
       "basis": "R16; ledger MIGRATE/markdown-document -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "RELEASE_CHECKLIST.md": {
+      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
@@ -1740,6 +1750,11 @@
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
+    "governance/production-readiness.json": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
     "governance/register-overlay.json": {
       "basis": "R10; ledger PRESERVE/governance-record -- governance record or authored input; it reports state and grants no approval",
       "review_status": "NOT_RECORDED",
@@ -3222,6 +3237,16 @@
     },
     "tools/native_v2x.py": {
       "basis": "R12; ledger EXTERNALIZE (OWNER DECISION G-3 QUARANTINE ACCEPTED 2026-12-23)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tools/plan_audit.py": {
+      "basis": "R12; ledger UNLISTED/unclassified -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tools/production_readiness.py": {
+      "basis": "R12; ledger UNLISTED/unclassified -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
