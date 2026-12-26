@@ -11,7 +11,7 @@ path,git_blob_sha1,bytes,lines,format,method,trailing_whitespace_lines,marker_ca
 .github/pull_request_template.md,c3e289b2d2ef56549ba00e4696760573a62e0677,1635,35,text,UTF-8 line scan,0,0
 .github/workflows/coverage-report.yml,3bb6ff4d77ea53fc671ad8dbeb645e521c7071a2,74965,1125,text,UTF-8 line scan,0,0
 .github/workflows/edition5.yml,5fa7c7e8d9aeeb0905b933ee23dc1d4cfc31d996,7558,159,text,UTF-8 line scan,0,0
-.github/workflows/production-readiness.yml,ec4fcc25b70c668fd950e733100589a8ef3233ea,1728,63,text,UTF-8 line scan,0,0
+.github/workflows/production-readiness.yml,bb764c60291958667923eeb1c3720ed0834ca8c1,1997,69,text,UTF-8 line scan,0,2
 .github/workflows/publish.yml,afba9518659b31f6d14b0a8f8ef385910c88c9f1,35885,517,text,UTF-8 line scan,0,0
 .github/workflows/shared-free-quality-review.yml,82f8212d0c6a869e64e24992a34ca33d0ee713ab,2842,41,text,UTF-8 line scan,0,0
 .github/workflows/verify-collection-4.yml,4bd00c142bf4616ca89c8b7754d2c50b6c3b9368,6732,116,text,UTF-8 line scan,0,0
@@ -345,7 +345,7 @@ governance/platforms/source-acquisition-list.md,771b0223edc843d76680af606b264b54
 governance/platforms/zonal-mapping-guide.md,e4211d95d4a74f5ab1e97424b2ef4bce22c3002a,13882,190,text,UTF-8 line scan,0,0
 governance/production-readiness.json,c04e58d0f0eb0aa6c6ce3cf1381625aa49f87028,1271,30,text,UTF-8 line scan; JSON parse,0,0
 governance/register-overlay.json,ec61c756750719ac8656b35bc8f66122fb4dc64a,27862,345,text,UTF-8 line scan; JSON parse,0,0
-governance/release-gates.json,945c884b590d8d0088aba6e1d65c20098f9c081e,3143,43,text,UTF-8 line scan; JSON parse,0,0
+governance/release-gates.json,6ccfc12d1502d76e4dd7fe284380a1fdad096612,3157,43,text,UTF-8 line scan; JSON parse,0,9
 governance/relocation/destination-decision.md,67e7c5fca18a8756e39bf3a1eea27174088cf66a,15926,194,text,UTF-8 line scan,0,0
 governance/relocation/dialect4-contract-crosswalk.json,c1ef54d2c17cb784a073a0b123d1782952a83cf0,202243,6528,text,UTF-8 line scan; JSON parse,0,0
 governance/relocation/dialect4-contract-crosswalk.md,1c61a4b544492f193a010985c0313e7e3fb1ce95,118896,1615,text,UTF-8 line scan,0,0
@@ -641,6 +641,6 @@ tools/native_serialization.py,8d8dddbddcb30128fb138cd1ce722102ee49a521,5835,109,
 tools/native_transport.py,8670f6a2abb1e4ce5d8ce19200b994370aebbfe3,11870,205,text,UTF-8 line scan; Python AST,0,0
 tools/native_v2x.py,5dc94f53c45e2fe298d63472e959ae1740278459,35014,491,text,UTF-8 line scan; Python AST,0,0
 tools/plan_audit.py,ceaec69f80511207c8da524bc5d05550e94a9e81,2671,62,text,UTF-8 line scan; Python AST,0,0
-tools/production_readiness.py,5cf33b14fa4026bff80603266d2b4c4e7c686ec6,6437,146,text,UTF-8 line scan; Python AST,0,0
+tools/production_readiness.py,2ea14d16136ab48c4cf4109ad4203c2fd37698ea,6536,148,text,UTF-8 line scan; Python AST,0,4
 tools/review_census.py,9dd40cf5b9a1ac1a2c12869a0943737277f89863,22905,415,text,UTF-8 line scan; Python AST,0,0
 tools/version_sync.py,7a7f3412b267141bd8985d0e170d50623966497a,13315,242,text,UTF-8 line scan; Python AST,0,0
