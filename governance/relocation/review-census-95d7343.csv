@@ -138,8 +138,8 @@ conformance/errata.md,4191cbf7cf0603a3db208d051e3f154ea61f640f,6896,101,text,UTF
 conformance/ics-proforma.md,0ed70e9a5d9dca7bfe3e0b8138f5363fb0216e89,14059,229,text,UTF-8 line scan,0,0
 conformance/manifest.json,c8d09e8f9424a82172c8624fecbaae024d522470,7622,1,text,UTF-8 line scan; JSON parse,0,0
 conformance/profiles.md,d1a653238300d0d67c46da2fb07c9082e1fe169a,9846,145,text,UTF-8 line scan,0,0
-conformance/statement-index.json,b9b9cbbeeadaee0ae4e0f86196ec9cd219ad0e45,74099,1,text,UTF-8 line scan; JSON parse,0,0
-conformance/statement-map.md,6b783638840cc102477850e8cf6746b501e13822,32337,305,text,UTF-8 line scan,0,0
+conformance/statement-index.json,3f51924f3677f8f2d7c81b3fff1a2c4563449080,74262,1,text,UTF-8 line scan; JSON parse,0,0
+conformance/statement-map.md,bca29caeac892608fbdee1b2be47e4013e5ef720,32645,305,text,UTF-8 line scan,0,0
 conformance/tck-statement-map.json,7bca3dfaf2bc5923b4164eb9d749ac081749676d,13855,480,text,UTF-8 line scan; JSON parse,0,0
 conformance/vector-statement-map.json,80aa5f3dd939401a0b6e32af0025f54b3b8c3b8a,21793,726,text,UTF-8 line scan; JSON parse,0,0
 conformance/vectors/OAIF-CAN-001.json,1edc902f70597e1e720249eda73e45799aee7bd7,588,1,text,UTF-8 line scan; JSON parse,0,0
@@ -270,7 +270,7 @@ governance/capability-matrix.json,a2e48d4f0da75f273dc9e1182d72f8148fb5b105,29310
 governance/change-control.md,cd8f42e4df79365bcaf60c2595a762eb102458aa,26660,352,text,UTF-8 line scan,0,0
 governance/compatibility.json,2524b9fc348873586bc60e00c7440cbd54e38cf7,32201,520,text,UTF-8 line scan; JSON parse,0,0
 governance/completion-dashboard.md,e22722a4dc6414b5c52e6b578dc20bd9f4aca9f2,4749,115,text,UTF-8 line scan,0,0
-governance/completion-register.json,f38186d73370c2faa8c68a5d7e0aa745da61be5c,812550,1,text,UTF-8 line scan; JSON parse,0,0
+governance/completion-register.json,bc85c73a1cac422515dc46ff896eb1e53de4c18b,812713,1,text,UTF-8 line scan; JSON parse,0,0
 governance/contract-only-scope.md,dcd02b26e7c5632b02911f94108aa1b9275cf038,10635,62,text,UTF-8 line scan,0,0
 governance/decision-model.md,bae6c4311efc869b2808065850d1d0d1ee10ccc5,14602,192,text,UTF-8 line scan,0,0
 governance/design-freeze.md,446c1d563bc413dd54edd4825f1c66fd5eeb439a,12185,114,text,UTF-8 line scan,0,0
