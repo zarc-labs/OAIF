@@ -2,6 +2,7 @@
 import json
 import re
 from fractions import Fraction
+from grammar import DECIMAL, FORMAT, MODULE, NAME, PROFILES
 
 
 def require(condition, code):
@@ -30,16 +31,9 @@ def match(pattern, value):
 
 
 def number(value):
-    match(r"-?(?:0|[1-9][0-9]{0,63})(?:\.[0-9]{0,63}[1-9])?", value)
+    match(DECIMAL, value)
     require(value != "-0", "E_ZERO")
     return Fraction(value)
-
-
-NAME = r"[a-z][a-z0-9_]{0,62}"
-MODULE = NAME + r"(?:\." + NAME + r")+@(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)"
-
-
-PROFILES = {"lifecycle@1", "bounded@1", "monotonic@1", "virtual@1"}
 
 
 def names(values):
@@ -158,7 +152,7 @@ def replay(bundle, module, member, trace):
 
 def validate(bundle):
     shape(bundle, "format modules")
-    require(bundle["format"] == "oaif/5.0.0-experimental", "E_FORMAT")
+    require(bundle["format"] == FORMAT, "E_FORMAT")
     modules = bundle["modules"]
     require(type(modules) is dict and modules, "E_MODULES")
     types = {}

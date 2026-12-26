@@ -39,8 +39,7 @@ jobs:
           git restore --worktree -- governance/normative-status.json
       - name: Read every tracked file and inspect dependencies
         run: |
-          grep '^PyYAML==' requirements.txt > "$RUNNER_TEMP/yaml.txt"
-          python -m pip install -r "$RUNNER_TEMP/yaml.txt"
+          python -m pip install -r requirements.txt
           python -c "import sys; sys.path.insert(0, 'edition5'); from tree_review import audit; audit()"
       - name: Record reference unit test outcomes
         shell: bash
@@ -56,13 +55,16 @@ jobs:
           python edition5/wire.py migrated.json source-cases.jsonl > binding-results.json
           cat binding-results.json
       - name: Rebuild and exercise the isolated CLI
-        run: python edition5/package_cli.py
+        run: |
+          python edition5/package_cli.py
+          python -I -S oaif5.pyz schema > oaif5.schema.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: offline-cli-${{ github.sha }}
           path: |
             oaif5.pyz
             oaif5.sha256
+            oaif5.schema.json
             edition5/stream.json
             edition5/stream-trace.json
             edition5/README.md

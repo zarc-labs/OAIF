@@ -14,6 +14,17 @@ Run `python edition5/inventory.py` to enumerate the checked-out sources. Each su
 is pending review. CI attaches the queue to the tested revision. Topic counts use
 matching observation and _event names only. Review unmatched members before freeze.
 
+## Structural and semantic checks
+
+Run `python oaif5.pyz schema` to print the Draft 2020-12 structural schema.
+The same schema ships as oaif5.schema.json in the current package. It checks
+closed object shapes, primitive spellings, profiles and payload structure.
+Run `python oaif5.pyz validate edition5/exchange.json` for the semantic check.
+It resolves dependencies, checks quantity domains, checks lifecycle paths
+and enforces constraints that a structural schema cannot establish.
+A structural pass alone does not establish conformance. The experimental
+format identifier remains distinct from any future approved edition.
+
 ## Experimental interchange
 
 Run `python edition5/model.py < edition5/temperature.json` in a POSIX shell.
@@ -186,7 +197,7 @@ Extract the offline-cli artifact. From its root, with Python 3.12, run
 
     python oaif5.pyz replay edition5/stream.json --module org.example.telemetry@1.0.0 --traces edition5/stream-trace.json
 
-The archive contains the ten authoring commands and standard-library-only
+The archive contains the eleven authoring commands and standard-library-only
 helpers. The source conversion, protocol adapters and CI utilities stay outside
 the archive. CI rebuilds it twice and runs commands from a temporary directory
 with site packages and user search paths disabled.

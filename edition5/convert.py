@@ -6,6 +6,7 @@ import hashlib
 import json
 from inventory import read
 from migration import analyze
+from grammar import FORMAT
 from model import decode, require, shape, validate
 
 
@@ -58,7 +59,7 @@ def convert(docs):
                            allow_nan=False).encode("utf-8")).hexdigest(), members=members,
                        definitions={n: definition(t) for n, t in doc["types"].items()})
         modules[key] = dict(imports=[], properties={}, types={}, observations=profile)
-    result = dict(format="oaif/5.0.0-experimental", modules=modules)
+    result = dict(format=FORMAT, modules=modules)
     validate(result)
     return result
 

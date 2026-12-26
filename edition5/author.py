@@ -14,8 +14,8 @@ def read(path):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["validate", "normalize", "card", "replay", "compose", "generate", "value", "compare", "inspect", "convert"])
-    parser.add_argument("contract")
+    parser.add_argument("command", choices=["validate", "normalize", "card", "replay", "compose", "generate", "value", "compare", "inspect", "convert", "schema"])
+    parser.add_argument("contract", nargs="?")
     parser.add_argument("--module")
     parser.add_argument("--traces")
     parser.add_argument("--view")
@@ -29,6 +29,14 @@ def main():
     parser.add_argument("--target-type")
     parser.add_argument("--decimal")
     args = parser.parse_args()
+    if args.command == "schema":
+        if args.contract:
+            parser.error("schema takes no contract")
+        from grammar import grammar
+        print(json.dumps(grammar(), sort_keys=True, indent=2))
+        return
+    if not args.contract:
+        parser.error("contract path required")
     try:
         bundle = read(args.contract)
         canonical = validate(bundle)

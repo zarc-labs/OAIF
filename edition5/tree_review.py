@@ -136,10 +136,10 @@ def package(index):
             if meta["issues"] or meta["status"] in ("historical", "pending-classification"):
                 raise ValueError("unapproved release input " + path)
             archive.writestr(ZipInfo(path), Path(path).read_bytes())
-        for path in ("oaif5.pyz", "oaif5.sha256"):
+        for path in ("oaif5.pyz", "oaif5.sha256", "oaif5.schema.json"):
             archive.writestr(ZipInfo(path), Path(path).read_bytes())
     with ZipFile("oaif5-current.zip") as archive:
-        if archive.testzip() or set(archive.namelist()) != PACKAGE | {"oaif5.pyz", "oaif5.sha256"}:
+        if archive.testzip() or set(archive.namelist()) != PACKAGE | {"oaif5.pyz", "oaif5.sha256", "oaif5.schema.json"}:
             raise ValueError("unexpected distribution content")
 
 

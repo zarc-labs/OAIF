@@ -8,7 +8,7 @@ import tempfile
 from zipfile import ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parent
-SOURCES = ("author", "composition", "evolution", "model", "native", "observations", "streams", "quantities")
+SOURCES = ("author", "composition", "evolution", "model", "native", "observations", "streams", "quantities", "grammar")
 
 
 def build(dest):
@@ -26,8 +26,8 @@ def smoke(dest):
         if build(sandbox / "second.pyz") != hashlib.sha256(dest.read_bytes()).hexdigest():
             raise ValueError("zipapp differs on rebuild")
 
-        def run(action, contract, *args, success=True):
-            cmd = [sys.executable, "-I", "-S", str(dest), action, str(contract), *map(str, args)]
+        def run(action, *args, success=True):
+            cmd = [sys.executable, "-I", "-S", str(dest), action, *map(str, args)]
             result = subprocess.run(cmd, capture_output=True, cwd=work, text=True)
             if result.returncode != (0 if success else 1):
                 raise ValueError(f"{action} failed: {result.stderr}")
@@ -35,6 +35,9 @@ def smoke(dest):
 
         contract = ROOT / "exchange.json"
         key = "org.example.exchange@1.0.0"
+        from grammar import grammar
+        if json.loads(run("schema")) != grammar():
+            raise ValueError("packaged schema drift")
         run("validate", contract)
         prefix = "org.example.units@1.0.0/"
         converted = run("convert", contract, "--source-type", prefix + "temperature",
