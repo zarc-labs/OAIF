@@ -5,7 +5,7 @@ The audit checks repository-internal invariants and consumes the committed compl
 register. It never turns self-attested or missing external evidence into approval.
 """
 from __future__ import annotations
-import json, re, subprocess
+import json, re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,6 +25,7 @@ RELEASE_GATES = (
 )
 
 def tracked_files() -> list[str]:
+    import subprocess
     try:
         out = subprocess.check_output(
             ["git", "-C", str(ROOT), "ls-files", "-z"], text=False
@@ -130,7 +131,7 @@ def main() -> int:
             "out_of_scope_rows": len(out_of_scope_rows),
             "remaining": counts.get("remaining"),
             "gate_ready": counts.get("gate_ready"),
-            
+
             "external_blockers": register.get("external_blockers") if isinstance(register, dict) else None,
         },
         "release_gates": {name: gates.get(name) for name in RELEASE_GATES},
