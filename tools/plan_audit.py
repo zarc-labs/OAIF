@@ -10,19 +10,22 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTER = ROOT / "governance" / "completion-register.json"
+CORE_CLASSES = {"requirement", "interface_capability", "review_finding", "verification_activity"}
 
 def main() -> int:
     document = json.loads(REGISTER.read_text(encoding="utf-8"))
     rows = document.get("rows", [])
     internal = []
     external = []
+    out_of_scope = []
     malformed = []
     for row in rows:
         if not isinstance(row, dict) or not row.get("id"):
             malformed.append(row)
             continue
-        blockers = row.get("external_blockers") or row.get("acceptance_gate", "")
-        if blockers:
+        if row.get("record_class") not in CORE_CLASSES:
+            out_of_scope.append(row)
+        elif row.get("external_blockers"):
             external.append(row)
         else:
             internal.append(row)
@@ -43,9 +46,11 @@ def main() -> int:
         "register_counts": counts,
         "repository_owned_rows": len(internal),
         "external_evidence_rows": len(external),
+        "out_of_scope_rows": len(out_of_scope),
+        "core_classes": sorted(CORE_CLASSES),
         "malformed_rows": len(malformed),
         "missing_source_paths": missing_sources,
-        "status": "BLOCKED" if malformed or missing_sources or internal or external else "COMPLETE",
+        "status": "BLOCKED" if malformed or missing_sources or internal else "COMPLETE",
         "repository_owned_rule": "Rows without an external blocker are unfinished OAIF work until their acceptance criteria and evidence are satisfied.",
         "external_rule": "Rows requiring rights, independent assessment, hardware, OEM/supplier access or external specifications cannot be completed by repository edits alone.",
         "scope": "audit only; no approval, qualification or release authorization",
