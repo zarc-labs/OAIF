@@ -8,7 +8,7 @@ import tempfile
 from zipfile import ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parent
-SOURCES = ("author", "composition", "evolution", "model", "native", "observations", "streams")
+SOURCES = ("author", "composition", "evolution", "model", "native", "observations", "streams", "quantities")
 
 
 def build(dest):
@@ -36,6 +36,11 @@ def smoke(dest):
         contract = ROOT / "exchange.json"
         key = "org.example.exchange@1.0.0"
         run("validate", contract)
+        prefix = "org.example.units@1.0.0/"
+        converted = run("convert", contract, "--source-type", prefix + "temperature",
+                        "--target-type", prefix + "absolute", "--decimal", "22.1")
+        if json.loads(converted) != "295.25":
+            raise ValueError("unit conversion drift")
         if json.loads(run("normalize", contract)) != json.loads(contract.read_text()):
             raise ValueError("normalization drift")
         if key not in json.loads(run("inspect", contract)) or key not in run("card", contract):

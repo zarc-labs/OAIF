@@ -180,8 +180,9 @@ def validate(bundle):
                 match(NAME, name)
         require(mod["types"] or mod["properties"] or mod.get("interactions") or mod.get("observations") or mod.get("streams"), "E_EMPTY")
         for name, spec in mod["types"].items():
-            shape(spec, "unit min max step")
-            match(r"K|Cel|m/s|Pa|V|A|1", spec["unit"])
+            from quantities import kind
+            shape(spec, "unit min max step" + (" kind" if type(spec) is dict and "kind" in spec else ""))
+            kind(spec)
             low, high, step = (number(spec[f]) for f in ("min", "max", "step"))
             require(step > 0 and high >= low and (high-low) % step == 0, "E_RANGE")
             types[key + "/" + name] = low, high, step

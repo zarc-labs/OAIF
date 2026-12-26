@@ -3,6 +3,7 @@ import hashlib
 import json
 from pathlib import Path
 
+from quantities import kind
 from model import number, require, validate
 
 MAX = 2**63 - 1
@@ -32,7 +33,7 @@ def describe(bundle):
                 cases[low - 1] = False
             if high < MAX:
                 cases[high + 1] = False
-            rows[symbol] = dict(reference=ref, unit=spec["unit"], scale=scale,
+            rows[symbol] = dict(reference=ref, kind=kind(spec), unit=spec["unit"], scale=scale,
                                 low=low, high=high, step=step,
                                 cases=sorted(cases.items()))
     require(rows, "E_NO_QUANTITIES")

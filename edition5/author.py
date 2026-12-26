@@ -14,7 +14,7 @@ def read(path):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["validate", "normalize", "card", "replay", "compose", "generate", "value", "compare", "inspect"])
+    parser.add_argument("command", choices=["validate", "normalize", "card", "replay", "compose", "generate", "value", "compare", "inspect", "convert"])
     parser.add_argument("contract")
     parser.add_argument("--module")
     parser.add_argument("--traces")
@@ -25,11 +25,17 @@ def main():
     parser.add_argument("--input")
     parser.add_argument("--against")
     parser.add_argument("--next-module")
+    parser.add_argument("--source-type")
+    parser.add_argument("--target-type")
+    parser.add_argument("--decimal")
     args = parser.parse_args()
     try:
         bundle = read(args.contract)
         canonical = validate(bundle)
-        if args.command == "compare":
+        if args.command == "convert":
+            from quantities import transform
+            print(json.dumps(transform(bundle, args.source_type, args.target_type, args.decimal)))
+        elif args.command == "compare":
             from evolution import assessment
             if not (args.module and args.against and args.next_module):
                 parser.error("compare requires --module, --against and --next-module")

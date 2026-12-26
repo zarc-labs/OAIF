@@ -25,7 +25,7 @@
     "id": "C-01",
     "severity": "High",
     "path": "edition5/model.py",
-    "actual": "Quantity types do not distinguish physical kind from unit or define conversions.",
+    "actual": "Exact scalar conversions cover units@1 only. Uncertainty, wider vocabulary and independent metrology review remain open.",
     "remedy": "Specify kind identity, offsets, uncertainty and exact conversion vectors.",
     "owner_role": "Metrology reviewer",
     "status": "OPEN",

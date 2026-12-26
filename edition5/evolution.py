@@ -3,13 +3,14 @@ import json
 from pathlib import Path
 import sys
 
+from quantities import kind
 from model import decode, number, require, validate
 
 
 def domain(bundle, prop):
     key, name = prop["type"].split("/")
     spec = bundle["modules"][key]["types"][name]
-    return spec["unit"], *(number(spec[k]) for k in ("min", "max", "step"))
+    return (kind(spec), spec["unit"]), *(number(spec[k]) for k in ("min", "max", "step"))
 
 
 def subset(left, right):

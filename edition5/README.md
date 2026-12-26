@@ -186,7 +186,7 @@ Extract the offline-cli artifact. From its root, with Python 3.12, run
 
     python oaif5.pyz replay edition5/stream.json --module org.example.telemetry@1.0.0 --traces edition5/stream-trace.json
 
-The archive contains the nine authoring commands and standard-library-only
+The archive contains the ten authoring commands and standard-library-only
 helpers. The source conversion, protocol adapters and CI utilities stay outside
 the archive. CI rebuilds it twice and runs commands from a temporary directory
 with site packages and user search paths disabled.
@@ -204,3 +204,14 @@ queue. Every instance must close. This checks recorded observations only.
 The ownership report enumerates all historical profiles from schemas/profiles.json.
 Partial links are review aids. No automatic equivalence or external assurance
 is implied.
+
+## Explicit quantity conversion
+
+    python edition5/author.py convert edition5/exchange.json --source-type org.example.units@1.0.0/temperature --target-type org.example.units@1.0.0/absolute --decimal 22.1
+
+The result is the canonical string 295.25. The experimental units@1 vocabulary
+in quantities.py defines the default physical kind, rational scale and offset
+for each supported symbol. Set kind to temperature_interval on both temperature
+types for differences, which use zero offset. Quantities must match in kind.
+Both source and destination must admit the exact value. No rounding, clipping,
+implicit conversion during composition, or uncertainty propagation occurs.
