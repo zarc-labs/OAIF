@@ -151,7 +151,7 @@ def main() -> int:
 
     counts = register.get("counts", {}) if isinstance(register, dict) else {}
     report = {
-        "format": "oaif.production-readiness/3",
+        "format": "oaif.production-readiness/4",
         "scope": "OAIF contract and interface specification release only",
         "candidate_version": release,
         "release_gate_status": status,
