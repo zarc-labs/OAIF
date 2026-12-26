@@ -75,7 +75,7 @@ def build_parser() -> tuple[argparse.ArgumentParser, argparse._SubParsersAction]
         if cmd=="model-assess":p.add_argument("artifact")
     p=sub.add_parser("native-plan");p.add_argument("contract");p.add_argument("member");p.add_argument("profile")
     p=sub.add_parser("qualification-template");p.add_argument("target")
-    p=sub.add_parser("qualification-assess");p.add_argument("report");p.add_argument("--artifact",action="append",default=[])
+    p=sub.add_parser("qualification-assess");p.add_argument("--binding-set",action="store_true");p.add_argument("report");p.add_argument("--artifact",action="append",default=[])
     for cmd in ("payload-pack","payload-unpack"):
         p=sub.add_parser(cmd);p.add_argument("contract");p.add_argument("other")
     p=sub.add_parser("offer");p.add_argument("offer");p.add_argument("contract");p.add_argument("--as-of")
@@ -173,7 +173,7 @@ def _run_qualification_assess(args: argparse.Namespace) -> int:
         if not sep or not key or not path or key in supplied:
             raise InvalidContract("qualification: expected unique artifact ID=PATH")
         supplied[key]=path
-    result=qualification.assess(load(args.report),supplied)
+    result=_assess_reports(args,supplied)
     print(json.dumps(result,sort_keys=True))
     return 0 if result["status"]=="EVIDENCE_PRESENT_REVIEW_REQUIRED" else 2
 
@@ -259,9 +259,9 @@ def _run_architecture_review(args: argparse.Namespace) -> int:
     return 0
 
 def _run_inspect(args: argparse.Namespace) -> int:
-    result = inspect(load(args.contract))
-    print(json.dumps(result, sort_keys=True))
-    return 2 if result["unadmitted_required_extensions"] else 0
+    """Validate a declaration or inspect a compatibility record."""
+    return _validate_or_inspect(args)
+
 
 def main(argv: list[str] | None = None) -> int:
     # ``argv`` is the argument list without the program name, and defaults to the process's own.
@@ -389,6 +389,41 @@ def _scope_epilog(choices: dict[str, Any]) -> str:
             "nothing it prints qualifies, approves or certifies any implementation outside this\n"
             "repository:\n  " + ", ".join(self_record)
             + "\n\nspecification/engineering-guide.md states the same split with the reason per group.")
+
+def _assess_reports(args: argparse.Namespace, supplied: dict[str, str]) -> dict[str, Any]:
+    document = load(args.report)
+    if not args.binding_set:
+        return qualification.assess(document, supplied)
+    if set(document) != {"targets", "contract_sha256", "reports"}:
+        raise InvalidContract("qualification: expected targets, contract_sha256 and reports")
+    targets, pin, reports = document["targets"], document["contract_sha256"], document["reports"]
+    if not (isinstance(targets, list) and all(isinstance(t, str) for t in targets)
+            and isinstance(pin, str) and isinstance(reports, dict)
+            and all(isinstance(report, dict) for report in reports.values())):
+        raise InvalidContract("qualification: invalid binding set")
+    grouped: dict[str, dict[str, str]] = {}
+    for key, path in supplied.items():
+        target, separator, identifier = key.partition(":")
+        if not separator or not target or not identifier:
+            raise InvalidContract("qualification: expected TARGET:ID=PATH for a binding set")
+        grouped.setdefault(target, {})[identifier] = path
+    return qualification.assess_binding_set(targets, pin, reports, grouped)
+
+
+def _validate_or_inspect(args: argparse.Namespace) -> int:
+    document = load(args.contract)
+    if args.command == "validate":
+        from importlib import import_module
+        dialect = import_module("collection.dialect4.model")
+        if document.get("format") == dialect.FORMAT:
+            try:
+                print(dialect.canonical(dialect.Contract(document).declaration()))
+            except dialect.ModelError as exc:
+                raise InvalidContract(str(exc)) from exc
+            return 0
+    result = inspect(document)
+    print(json.dumps(result, sort_keys=True))
+    return 2 if result["unadmitted_required_extensions"] else 0
 
 if __name__ == "__main__":
     raise SystemExit(main())

@@ -351,6 +351,9 @@ class Contract:
                     require(type(d["min_length"]) is int and 0 <= d["min_length"] <= d["limit"], "invalid list minimum")
                 if "unique" in d:
                     require(type(d["unique"]) is bool, "unique must be boolean")
+                    if d["unique"] and d["element"] == "bool":
+                        require(d.get("min_length", 0) <= 2,
+                                "unique boolean list requires more than two distinct values")
                 children.append(d["element"])
             elif form == "array":
                 keys(d, ("form","element","length"))

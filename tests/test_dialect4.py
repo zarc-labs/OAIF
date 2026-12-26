@@ -258,6 +258,55 @@ for(const [kind,value] of bad){let rejected=false;try{validateValue(kind,value)}
         contract = Contract(doc)
         self.assertEqual(verify(contract, corpus(contract)), 4)
 
+    def test_boolean_domain_and_rust_edition(self):
+        doc = {"format": FORMAT, "identity": "org.example.switches", "revision": REVISION,
+               "purpose": "Boolean domain", "types": {
+                   "Pair": {"form": "list", "element": "bool", "limit": 4,
+                            "unique": True, "min_length": 2},
+                   "State": {"form": "struct", "fields": {
+                       "gen": {"type": "bool", "presence": "required"}}}},
+               "interactions": {"switches": {"interaction": "observation", "value": "Pair",
+                                              "availability": "required", "purpose": "states"}}}
+        contract = Contract(doc)
+        for pair in ([False, True], [True, False]):
+            self.assertEqual(contract.value("Pair", pair), pair)
+        with self.assertRaises(ModelError):
+            contract.value("Pair", [True, True])
+        self.assertEqual(verify(contract, corpus(contract)), 2)
+        source = rust_sdk(contract)
+        self.assertIn("pub r#gen: bool,", source)
+        self.assertIn("pub type Pair = Vec<bool>;", source)
+        doc["types"]["Pair"]["min_length"] = 3
+        with self.assertRaisesRegex(ModelError, "unique boolean"):
+            Contract(doc)
+        doc["types"]["Pair"]["unique"] = False
+        Contract(doc)
+
+    def test_root_validator_canonical_json_and_controlled_yaml(self):
+        doc = self.contracts[0].declaration()
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "record.json"
+            path.write_text(json.dumps(doc), encoding="utf-8")
+            def validate(path):
+                return run_bounded([sys.executable, "-B", "-X", "utf8", "-m", "oaif", "validate", str(path)],
+                                   cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
+            result = validate(path)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(json.loads(result.stdout), doc)
+            yaml_file = path.with_suffix(".yaml")
+            yaml_file.write_text("format: " + FORMAT + "\n" + "".join(
+                key + ": " + json.dumps(value, ensure_ascii=False) + "\n"
+                for key, value in doc.items() if key != "format"), encoding="utf-8")
+            controlled = validate(yaml_file)
+            self.assertEqual(controlled.returncode, 0, controlled.stderr)
+            self.assertEqual(controlled.stdout, result.stdout)
+            doc["types"] = {"Impossible": {"form": "list", "element": "bool", "limit": 3,
+                                           "unique": True, "min_length": 3}}
+            path.write_text(json.dumps(doc), encoding="utf-8")
+            rejected = validate(path)
+            self.assertEqual(rejected.returncode, 2)
+            self.assertIn("unique boolean", rejected.stderr)
+
     def test_bad_declarations(self):
         original=self.contracts[0].declaration()
         for change in (

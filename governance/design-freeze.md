@@ -102,3 +102,13 @@ No blanket claim of complete world coverage, proprietary OEM compatibility, or f
 ## Change control
 
 Do not silently edit the frozen candidate. Proposed corrections or new qualifications must identify the frozen revision, document impact and evidence, regenerate the manifest in a reviewed change, and produce a newly identifiable candidate revision with successful CI. Once a normative version is published, changes require a new version. Release authorization and any signed approval remain independent gates; a candidate freeze does not grant them.
+
+### Selected binding evidence
+
+For SDV-24, `release_eligibility` stays `BLOCKED` in the output of `assess_binding_set()` in `oaif/qualification.py`.
+The manifest has no such key. Its `status` remains `FROZEN_REVIEW_CANDIDATE` after this correction.
+This is not an approval. Run `python -m oaif qualification-assess --binding-set selection.json`
+with a JSON object containing `targets` (distinct catalog IDs), `contract_sha256` (the common digest)
+and `reports` (a mapping of target ID to report). Supply files explicitly using
+`--artifact TARGET:ID=PATH`. Missing targets, incomplete evidence, mismatched pins and self-attested peers
+remain gaps. No execution of the checker grants independent qualification.

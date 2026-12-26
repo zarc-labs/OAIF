@@ -83,6 +83,23 @@ def record(report):
 
 
 class QualificationChecks(unittest.TestCase):
+    def test_binding_set_preserves_missing_targets_and_independence_gaps(self):
+        first, second = sorted(entry["id"] for entry in entries())[:2]
+        pin = "1" * 64
+        assess_set = qualification.assess_binding_set
+        review = assess_set([first, second], pin, {first: template(first)}, {})
+        self.assertEqual(review["status"], "BLOCKED")
+        self.assertEqual(review["gaps"][second], ["missing_report"])
+        self.assertIn("contract_pin", review["gaps"][first])
+        self.assertIn("independent_peers", review["gaps"][first])
+        self.assertIn("independent_review", review["gaps"][first])
+        self.assertEqual(review["release_eligibility"], "BLOCKED")
+        for selected, reports in (([], {}), ([first, first], {}),
+                                  ([first], {first: template(second)}),
+                                  ([first], {second: template(second)})):
+            with self.assertRaises(InvalidContract):
+                assess_set(selected, pin, reports, {})
+
     def test_all_targets_get_blocked_template(self):
         Draft202012Validator.check_schema(read_local_schema("qualification.schema.json"))
         for entry in entries():

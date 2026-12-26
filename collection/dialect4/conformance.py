@@ -56,10 +56,13 @@ def _vary_syntax(class_name, index):
 
 
 def _unique_elements(contract, type_name, count):
-    """Distinct witnesses for a unique collection; the element must be text or enum to vary."""
+    """Distinct witnesses for a unique collection; booleans have exactly two values."""
     if count == 0:
         return []
-    if type_name in ("uint32", "uint64", "int32", "int64", "rational", "bool"):
+    if type_name == "bool":
+        require(count <= 2, "unique boolean list requires more than two distinct values")
+        return [True, False][:count]
+    if type_name in ("uint32", "uint64", "int32", "int64", "rational"):
         require(count == 1, "automatic distinct witnesses for this primitive are not implemented")
         return [sample(contract, type_name)]
     spec = contract.declaration()["types"][type_name]

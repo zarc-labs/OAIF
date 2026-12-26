@@ -687,3 +687,49 @@ def assess(report: dict[str, Any], supplied: dict[str, str] | None = None) -> di
         "retention_state": retention, "trace_state": trace,
         "approval": "NOT_ASSESSED", "release_eligibility": "BLOCKED",
     }
+
+
+def assess_binding_set(targets: list[str], contract_sha256: str,
+                       reports: dict[str, dict[str, Any]],
+                       artifacts: dict[str, dict[str, str]]) -> dict[str, Any]:
+    """Collect independently evidenced reports for a selected contract pin.
+
+    The caller selects the required targets before loading reports. Never infer
+    coverage from the reports present or issue approval on the reviewer's behalf.
+    """
+    if not targets or len(set(targets)) != len(targets):
+        fail("qualification", "expected a nonempty distinct target selection")
+    selected = set(targets)
+    if selected - {entry["id"] for entry in entries()}:
+        fail("qualification", "unknown technology target")
+    if set(reports) - selected or set(artifacts) - set(reports):
+        fail("qualification", "unallocated report or artifact set")
+    if not re.fullmatch(r"[a-f0-9]{64}", contract_sha256) or not contract_sha256.strip("0"):
+        fail("qualification", "expected a nonzero SHA-256 contract pin")
+    gaps: dict[str, list[str]] = {}
+    results: dict[str, dict[str, Any]] = {}
+    for target in sorted(selected):
+        if target not in reports:
+            gaps[target] = ["missing_report"]
+            continue
+        report = reports[target]
+        if report.get("target_id") != target:
+            fail("qualification", "report does not match selected target")
+        result = assess(report, artifacts.get(target, {}))
+        results[target] = result
+        reasons = []
+        if result["status"] != "EVIDENCE_PRESENT_REVIEW_REQUIRED":
+            reasons.append("incomplete_evidence")
+        if not report["contract"] or report["contract"]["sha256"] != contract_sha256:
+            reasons.append("contract_pin")
+        if result["self_attested_identities"] or (
+            report["producer"].get("name") == report["consumer"].get("name")
+        ):
+            reasons.append("independent_peers")
+        if report["campaigns"]["independent_review"]["state"] != "PASS":
+            reasons.append("independent_review")
+        if reasons:
+            gaps[target] = reasons
+    return {"contract_sha256": contract_sha256, "targets": results, "gaps": gaps,
+            "status": "BLOCKED" if gaps else "EVIDENCE_PRESENT_REVIEW_REQUIRED",
+            "approval": "NOT_ASSESSED", "release_eligibility": "BLOCKED"}
