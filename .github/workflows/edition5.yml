@@ -38,7 +38,10 @@ jobs:
           PY
           git restore --worktree -- governance/normative-status.json
       - name: Read every tracked file and inspect dependencies
-        run: python -c "import sys; sys.path.insert(0, 'edition5'); from tree_review import audit; audit()"
+        run: |
+          grep '^PyYAML==' requirements.txt > "$RUNNER_TEMP/yaml.txt"
+          python -m pip install -r "$RUNNER_TEMP/yaml.txt"
+          python -c "import sys; sys.path.insert(0, 'edition5'); from tree_review import audit; audit()"
       - name: Record reference unit test outcomes
         shell: bash
         run: |
@@ -123,6 +126,11 @@ jobs:
       - run: python edition5/inventory.py > successor.json
       - name: Assemble current edition only
         run: python -c "import sys,json; sys.path.insert(0, 'edition5'); from tree_review import package; package(json.load(open('tree-audit.json'))['files'])"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: current-only-${{ github.sha }}
+          path: oaif5-current.zip
+          if-no-files-found: error
       - name: Collect exact checkout release review
         run: |
           python -m pip freeze > review-packages.txt

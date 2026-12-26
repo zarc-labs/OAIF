@@ -8,6 +8,7 @@ from pathlib import Path
 import posixpath
 import re
 import subprocess
+import xml.etree.ElementTree as ET
 import tomllib
 from urllib.parse import unquote
 from zipfile import ZipFile, ZipInfo
@@ -35,13 +36,35 @@ def inspect(path, data, tracked):
         ast.parse(text, filename=path)
         checks.append("python-ast")
     elif path.endswith(".json"):
-        decode(text)
-        checks.append("json-unique-keys")
+        if path == "tck/fixtures/TCK-INVALID_INPUTS/refusal/duplicate-key.json":
+            try:
+                decode(text)
+            except ValueError as exc:
+                if str(exc) != "E_DUPLICATE":
+                    raise
+            else:
+                raise ValueError("duplicate-key refusal vector is no longer negative")
+            checks.append("expected-duplicate-rejection")
+        else:
+            decode(text)
+            checks.append("json-unique-keys")
     elif path.endswith(".jsonl"):
         for line in text.split("\n"):
             if line.strip():
                 decode(line)
         checks.append("json-lines")
+    elif path.endswith(".xml"):
+        ET.fromstring(data)
+        checks.append("xml")
+    elif path.endswith((".yaml", ".yml")):
+        import yaml
+        list(yaml.safe_load_all(text))
+        checks.append("yaml")
+    elif path.endswith((".mjs", ".js")):
+        result = subprocess.run(["node", "--check", path], capture_output=True, timeout=30)
+        if result.returncode:
+            issues.append("JavaScript syntax failure")
+        checks.append("node-syntax")
     elif path.endswith(".toml"):
         tomllib.loads(text)
         checks.append("toml")
@@ -53,7 +76,8 @@ def inspect(path, data, tracked):
                 issues.append("CSV width at " + str(rows.line_num))
         checks.append("csv-width")
     elif path.endswith(".md"):
-        for match in LINK.finditer(text):
+        prose = re.sub(r"`[^`\n]*`", lambda m: " " * len(m[0]), text)
+        for match in LINK.finditer(prose):
             dest = unquote(match[1].split("#")[0].split("?")[0])
             if not dest or ":" in dest or dest.startswith("/") or dest.startswith("<"):
                 continue
