@@ -98,9 +98,14 @@ def rust_sdk(contract: Contract):
         if spec["form"] == "choice":
             require(not (set(spec["alternatives"]) & reserved), "Rust SDK incompatible choice identifier")
 
+    def ident(value):
+        # Keep the declared spelling for wire metadata. Raw identifiers also
+        # compile in earlier editions where gen is not a keyword.
+        return "r#gen" if value == "gen" else value
+
     def ref(type_name):
         return {"uint32": "String", "uint64": "String", "int32": "String",
-                "int64": "String", "rational": "String", "bool": "bool"}.get(type_name, type_name)
+                "int64": "String", "rational": "String", "bool": "bool"}.get(type_name, ident(type_name))
 
     lines = [
         f"// Generated from an OAIF {DIALECT_IDENTITY} contract; representations only, no runtime or transport.",
@@ -125,31 +130,29 @@ def rust_sdk(contract: Contract):
                 emit(alternative)
         derives = "#[derive(Clone, Debug, PartialEq)]"
         if form == "struct":
-            lines.extend((derives, f"pub struct {type_name} {{"))
+            lines.extend((derives, f"pub struct {ident(type_name)} {{"))
             for field_name, field in spec["fields"].items():
                 rust_type = ref(field["type"])
                 if field["presence"] == "optional":
                     rust_type = f"Option<{rust_type}>"
-                lines.append(f"    pub {field_name}: {rust_type},")
+                lines.append(f"    pub {ident(field_name)}: {rust_type},")
             lines.extend(("}", ""))
         elif form == "enum":
-            lines.extend(("#[allow(non_camel_case_types)]", derives, f"pub enum {type_name} {{"))
-            lines.extend(f"    {symbol}," for symbol in spec["symbols"])
+            lines.extend(("#[allow(non_camel_case_types)]", derives, f"pub enum {ident(type_name)} {{"))
+            lines.extend(f"    {ident(symbol)}," for symbol in spec["symbols"])
             lines.extend(("}", ""))
         elif form == "choice":
-            lines.extend(("#[allow(non_camel_case_types)]", derives, f"pub enum {type_name} {{"))
-            lines.extend(f"    {tag}({ref(target)})," for tag, target in spec["alternatives"].items())
+            lines.extend(("#[allow(non_camel_case_types)]", derives, f"pub enum {ident(type_name)} {{"))
+            lines.extend(f"    {ident(tag)}({ref(target)})," for tag, target in spec["alternatives"].items())
             lines.extend(("}", ""))
         elif form in ("list", "array"):
-            lines.extend((f"pub type {type_name} = Vec<{ref(spec['element'])}>;", ""))
+            lines.extend((f"pub type {ident(type_name)} = Vec<{ref(spec['element'])}>;", ""))
         elif form == "nullable":
-            lines.extend((f"pub type {type_name} = Option<{ref(spec['element'])}>;", ""))
+            lines.extend((f"pub type {ident(type_name)} = Option<{ref(spec['element'])}>;", ""))
         elif form == "map":
-            lines.extend((f"pub type {type_name} = BTreeMap<String, {ref(spec['element'])}>;", ""))
-        elif form == "boolean":
-            lines.extend((f"pub type {type_name} = bool;", ""))
+            lines.extend((f"pub type {ident(type_name)} = BTreeMap<String, {ref(spec['element'])}>;", ""))
         else:
-            lines.extend((f"pub type {type_name} = String;", ""))
+            lines.extend((f"pub type {ident(type_name)} = String;", ""))
         done.add(type_name)
 
     for type_name in sorted(types):

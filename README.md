@@ -49,11 +49,12 @@ Save this declaration as `cabin-temperature.json` and validate it with the indep
 
 ```sh
 python collection/dialect4/cli.py validate cabin-temperature.json
+python -m oaif validate cabin-temperature.json
 ```
 
-The normative record grammar and its canonical schema identity are defined in [the 4.0 authoring schema](collection/dialect4/schema.json). `schemas/interface.schema.json` remains the compatibility grammar at its previously published identity; it declares the distinct `oaif/3.0.0` token. The normative schema has its own new identity, so neither the legacy schema URI nor its bytes are silently reassigned. The root `python -m oaif validate` route still serves the compatibility checker until the migration is complete; its examples must not be presented as normative 4.0 contracts.
+The normative record grammar and its canonical schema identity are defined in [the 4.0 authoring schema](collection/dialect4/schema.json). `schemas/interface.schema.json` remains the compatibility grammar at its previously published identity; it declares the distinct `oaif/3.0.0` token. The normative schema has its own new identity, so neither the legacy schema URI nor its bytes are silently reassigned. The root `python -m oaif validate` routes the normative format to the 4.0 checker and prints canonical JSON. Compatibility examples retain their own format and inspection output. A failed normative check never retries with the compatibility grammar.
 
-The normative authoring dialect uses JSON. The separate compatibility checker supports controlled YAML; reconciling its authoring surface is an outstanding migration task. The goal is a single semantic model;
+The normative authoring dialect uses JSON. The root validator also accepts the controlled YAML subset through its bounded input reader. Both representations must pass the same normative model. The goal is a single semantic model;
 optional standards-based bindings; no mandatory runtime, middleware, OS, programming language, cloud, AI, or commercial tool. Specialized requirements are additive profiles, not new languages. Existing or future data formats can be pinned explicitly; unfamiliar mandatory semantics never pass silently. Compose independent contracts rather than creating one monolithic interface.
 
 ## Start here

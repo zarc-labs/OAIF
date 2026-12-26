@@ -259,9 +259,9 @@ def _run_architecture_review(args: argparse.Namespace) -> int:
     return 0
 
 def _run_inspect(args: argparse.Namespace) -> int:
-    result = inspect(load(args.contract))
-    print(json.dumps(result, sort_keys=True))
-    return 2 if result["unadmitted_required_extensions"] else 0
+    """Validate a declaration or inspect a compatibility record."""
+    return _validate_or_inspect(args)
+
 
 def main(argv: list[str] | None = None) -> int:
     # ``argv`` is the argument list without the program name, and defaults to the process's own.
@@ -389,6 +389,21 @@ def _scope_epilog(choices: dict[str, Any]) -> str:
             "nothing it prints qualifies, approves or certifies any implementation outside this\n"
             "repository:\n  " + ", ".join(self_record)
             + "\n\nspecification/engineering-guide.md states the same split with the reason per group.")
+
+def _validate_or_inspect(args: argparse.Namespace) -> int:
+    document = load(args.contract)
+    if args.command == "validate":
+        from importlib import import_module
+        dialect = import_module("collection.dialect4.model")
+        if document.get("format") == dialect.FORMAT:
+            try:
+                print(dialect.canonical(dialect.Contract(document).declaration()))
+            except dialect.ModelError as exc:
+                raise InvalidContract(str(exc)) from exc
+            return 0
+    result = inspect(document)
+    print(json.dumps(result, sort_keys=True))
+    return 2 if result["unadmitted_required_extensions"] else 0
 
 if __name__ == "__main__":
     raise SystemExit(main())
