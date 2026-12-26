@@ -2,7 +2,6 @@
   "format": "oaif.release-gates/4",
   "candidate_version": "4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "scope": "contract and interface specification release only; no product, runtime, hardware or consumer cutover claim",
   "gate_state_provenance": {
     "self_attested": true,
     "external_pinned_record": false,
