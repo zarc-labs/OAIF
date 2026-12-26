@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "696d3b327aed5896288cdfe91b5258d26370a038",
+  "source_revision": "ff401c35fdd06ec53b2e5c471805045e95eb0927",
   "last_settled_verdict_run": 51876660536,
   "last_settled_verdict_tests": 1144,
   "last_settled_verdict_revision": "c5403df254c782fa5d0edff943ac072ba441ee3e",
@@ -74,8 +74,8 @@
     },
     {
       "path": ".github/workflows/edition5.yml",
-      "sha256": "f87402ec8612cdf8360f9514ce4495116315ce784c11d150f9dd66acf088f77f",
-      "size": 7183
+      "sha256": "2464317a10eb6bfd86a4417bfafe4fe8bec4662c140baacd0b5e66addf381733",
+      "size": 7533
     },
     {
       "path": ".github/workflows/publish.yml",
@@ -1118,6 +1118,11 @@
       "size": 2388
     },
     {
+      "path": "edition5/test_tree_review.py",
+      "sha256": "1207ae23e09ee2450e94f9d6486b67f344305736a23eab65b622d9916c054147",
+      "size": 771
+    },
+    {
       "path": "edition5/test_units.py",
       "sha256": "7d7d78bfa61eea511f2f2cdca0a2c46fa47c511383210fa5ce7a4fa36460cc65",
       "size": 1719
@@ -1129,8 +1134,8 @@
     },
     {
       "path": "edition5/tree_review.py",
-      "sha256": "4a5ad0f5405eab402ec58b1caccc57909b11f1ab5f43bb8101727f7328942536",
-      "size": 5321
+      "sha256": "7035d7c9cba46245fcb0f3b57957ddc7eb64e0e265f0b55674f55fb4b705c2cc",
+      "size": 6325
     },
     {
       "path": "edition5/values.mjs",
@@ -1721,11 +1726,6 @@
       "path": "governance/release-gates.json",
       "sha256": "69c17a75ffbca8c905441d278b6e811bb92d95a2306438e4c1e48973ea2bd761",
       "size": 7594
-    },
-    {
-      "path": "governance/relocation/collection-relocation-2026-12-23.md",
-      "sha256": "37998ef6f0ba7085c2c38c4d7c38b8eeb064596c1affcd4265e7697697b4f6dc",
-      "size": 13854
     },
     {
       "path": "governance/relocation/destination-decision.md",
