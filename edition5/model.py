@@ -39,6 +39,123 @@ NAME = r"[a-z][a-z0-9_]{0,62}"
 MODULE = NAME + r"(?:\." + NAME + r")+@(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)"
 
 
+PROFILES = {"lifecycle@1", "bounded@1", "monotonic@1", "virtual@1"}
+
+
+def names(values):
+    require(type(values) is list and values, "E_NAMES")
+    for value in values:
+        match(NAME, value)
+    require(values == sorted(set(values)), "E_ORDER")
+
+
+def payload(spec, refs, value=None, checking=False, depth=0):
+    require(depth <= 12, "E_DEPTH")
+    if type(spec) is str:
+        require(spec in refs or spec in ("name", "flag", "uint32"), "E_TYPE")
+        if not checking:
+            return
+        if spec == "name":
+            match(NAME, value)
+        elif spec == "flag":
+            require(type(value) is bool, "E_BOOLEAN")
+        elif spec == "uint32":
+            require(type(value) is int and 0 <= value < 2**32, "E_UINT")
+        else:
+            low, high, step = refs[spec]
+            n = number(value)
+            require(low <= n <= high and (n-low) % step == 0, "E_VALUE")
+    elif type(spec) is dict and "enum" in spec:
+        shape(spec, "enum")
+        names(spec["enum"])
+        require(not checking or value in spec["enum"], "E_ENUM")
+    elif type(spec) is dict and "fields" in spec:
+        shape(spec, "fields")
+        fields = spec["fields"]
+        require(type(fields) is dict and fields, "E_RECORD")
+        if checking:
+            require(type(value) is dict and value.keys() == fields.keys(), "E_RECORD")
+        for name, child in fields.items():
+            match(NAME, name)
+            payload(child, refs, value[name] if checking else None, checking, depth+1)
+    else:
+        shape(spec, "item min max")
+        lo, hi = spec["min"], spec["max"]
+        require(type(lo) is type(hi) is int and 0 <= lo <= hi <= 65536, "E_BOUNDS")
+        if checking:
+            require(type(value) is list and lo <= len(value) <= hi, "E_SIZE")
+            for item in value:
+                payload(spec["item"], refs, item, True, depth+1)
+        else:
+            payload(spec["item"], refs, depth=depth+1)
+
+
+def check_machine(machine, refs):
+    shape(machine, "profiles initial terminal transitions limit")
+    profiles = machine["profiles"]
+    require(type(profiles) is list and all(type(p) is str for p in profiles)
+            and profiles == sorted(set(profiles)) and set(profiles) <= PROFILES
+            and {"lifecycle@1", "bounded@1"} <= set(profiles)
+            and len(profiles) == 3, "E_PROFILE")
+    limit = machine["limit"]
+    require(type(limit) is int and 1 <= limit <= 65536, "E_LIMIT")
+    initial = machine["initial"]
+    match(NAME, initial)
+    names(machine["terminal"])
+    end = set(machine["terminal"])
+    edges = machine["transitions"]
+    require(type(edges) is dict and edges and initial not in end, "E_GRAPH")
+    states = {initial} | end
+    for event, edge in edges.items():
+        match(NAME, event)
+        shape(edge, "from to role outcome deadline_ms payload")
+        for key in ("from", "to"):
+            match(NAME, edge[key])
+            states.add(edge[key])
+        require(edge["from"] not in end, "E_TERMINAL")
+        require(edge["role"] in ("provider", "consumer"), "E_ROLE")
+        require(edge["outcome"] in ("progress", "success", "failure", "timeout", "cancelled")
+                and (edge["outcome"] == "progress") == (edge["to"] not in end), "E_OUTCOME")
+        ms = edge["deadline_ms"]
+        require(type(ms) is int and 0 < ms < 2**32, "E_DEADLINE")
+        payload(edge["payload"], refs)
+    forward, reverse = {initial: 0}, dict.fromkeys(end, 0)
+    for dist, a, b in ((forward, "from", "to"), (reverse, "to", "from")):
+        for i in range(len(states)):
+            reached = {e[b] for e in edges.values() if e[a] in dist} - dist.keys()
+            if not reached:
+                break
+            dist.update(dict.fromkeys(reached, i+1))
+        require(dist.keys() == states, "E_REACHABILITY")
+    for edge in edges.values():
+        require(forward[edge["from"]] + 1 + reverse[edge["to"]] <= limit, "E_BUDGET")
+
+
+def replay(bundle, module, member, trace):
+    validate(bundle)
+    require(type(module) is str and module in bundle["modules"], "E_MODULE")
+    machines = bundle["modules"][module].get("interactions", {})
+    require(type(member) is str and member in machines, "E_MEMBER")
+    machine = machines[member]
+    refs = {key + "/" + name: tuple(number(spec[k]) for k in ("min", "max", "step"))
+            for key, mod in bundle["modules"].items() for name, spec in mod["types"].items()}
+    require(type(trace) is list and 0 < len(trace) <= machine["limit"], "E_LIMIT")
+    state, last = machine["initial"], 0
+    for row in trace:
+        shape(row, "event role at_ms value")
+        name = row["event"]
+        require(type(name) is str and name in machine["transitions"], "E_EVENT")
+        edge = machine["transitions"][name]
+        require(edge["from"] == state and edge["role"] == row["role"], "E_SEQUENCE")
+        now = row["at_ms"]
+        require(type(now) is int and last <= now < 2**63, "E_CLOCK")
+        require((now-last > edge["deadline_ms"]) == (edge["outcome"] == "timeout"), "E_TIME")
+        payload(edge["payload"], refs, row["value"], True)
+        state, last = edge["to"], now
+    require(state in machine["terminal"], "E_INCOMPLETE")
+    return edge["outcome"]
+
+
 def validate(bundle):
     shape(bundle, "format modules")
     require(bundle["format"] == "oaif/5.0.0-experimental", "E_FORMAT")
@@ -47,7 +164,7 @@ def validate(bundle):
     types = {}
     for key, mod in modules.items():
         match(MODULE, key)
-        shape(mod, "imports types properties")
+        shape(mod, "imports types properties" + (" interactions" if isinstance(mod, dict) and "interactions" in mod else ""))
         imports = mod["imports"]
         require(type(imports) is list and all(type(i) is str for i in imports)
                 and imports == sorted(set(imports)) and set(imports) <= modules.keys(),
@@ -56,7 +173,7 @@ def validate(bundle):
             require(type(mod[field]) is dict, "E_MAP")
             for name in mod[field]:
                 match(NAME, name)
-        require(mod["types"] or mod["properties"], "E_EMPTY")
+        require(mod["types"] or mod["properties"] or mod.get("interactions"), "E_EMPTY")
         for name, spec in mod["types"].items():
             shape(spec, "unit min max step")
             match(r"K|Cel|m/s|Pa|V|A|1", spec["unit"])
@@ -69,6 +186,13 @@ def validate(bundle):
         require(ready, "E_CYCLE")
         pending = {k: deps - ready for k, deps in pending.items() if k not in ready}
     for key, mod in modules.items():
+        interactions = mod.get("interactions", {})
+        require(type(interactions) is dict, "E_INTERACTIONS")
+        for name, machine in interactions.items():
+            match(NAME, name)
+            require(name not in mod["properties"], "E_COLLISION")
+            check_machine(machine, {ref for ref in types
+                                    if ref.split("/")[0] in [key, *mod["imports"]]})
         for prop in mod["properties"].values():
             shape(prop, "type access default")
             ref = prop["type"]

@@ -38,3 +38,33 @@ the old reader. Existing writers need continued write access and acceptance
 of the entire prior input set. Different units block both assurances.
 Reference, default and access changes require separate review. This tool
 does not determine behavioral compatibility or authorize revision reuse.
+
+## Observable interactions
+
+The optional interactions map extends only the experimental grammar. Each
+name identifies a single-instance trace, with a fresh initial state and clock
+origin zero. Event names select one edge. The current state and emitting
+role must agree with that edge. The payload must satisfy its closed record,
+enumeration, bounded array, quantity, uint32, flag or name declaration.
+The next state is exactly the declared destination. Progress edges stay
+nonterminal. Success, failure, cancellation and timeout terminate the trace.
+No implicit retry, persistence, delivery guarantee or actuation is inferred.
+
+Use bounded@1 and lifecycle@1 with exactly one clock profile. monotonic@1
+uses elapsed milliseconds and virtual@1 uses simulation milliseconds.
+Timestamps never decrease. An edge deadline includes equality and is measured
+from the preceding event or origin. Only timeout edges accept a larger delta.
+Every edge must be reachable on a complete path within the event limit.
+A replay validates observed values and order, without measuring runtime latency.
+
+From the repository root run
+
+    python edition5/author.py card edition5/exchange.json
+    python edition5/author.py replay edition5/exchange.json --module org.example.exchange@1.0.0 --traces edition5/traces.json
+
+The eight examples exercise cabin quality, a conversion report, telemetry,
+asset identity, a virtual clock, component features, a 2 by 2 tensor and
+supplier diagnostic records. They demonstrate payload and lifecycle checks
+only. A report value is range checked, without asserting conversion correctness.
+These examples are authored alongside the checker and supply no independent
+qualification. Existing edition 4 contract bytes and release claims are unchanged.
