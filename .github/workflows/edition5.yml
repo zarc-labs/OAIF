@@ -14,6 +14,10 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s edition5 -v
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.14.0'
+      - run: node edition5/check_values.mjs
       - name: Replay exchanges and verify dependency lock
         working-directory: edition5
         run: |

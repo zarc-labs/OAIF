@@ -86,3 +86,14 @@ It provides no publisher authentication or runtime assurance.
 The successor artifact includes a targets object keyed by inherited catalog ID.
 Historical results remain nested under historical_evidence. Missing decisions
 are null or unassessed. An empty supported subset grants no edition 5 support.
+
+## JavaScript reference adapter
+
+values.mjs accepts decoded values against payload declarations from a
+previously validated bundle. It preserves canonical quantity strings and
+checks the lattice using scaled BigInt arithmetic. Run node edition5/check_values.mjs
+to replay the payload cases. The scope is restricted to decoded JSON values.
+JSON number token spelling and duplicate object keys cannot be recovered
+after ordinary JSON.parse. Validate raw input with the source checker first.
+Lifecycle, clocks and transport behavior are outside this adapter. Both
+implementations are project-authored and require independent assessment.
