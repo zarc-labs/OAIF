@@ -2,31 +2,31 @@ path,git_blob_sha1,bytes,lines,format,method,trailing_whitespace_lines,marker_ca
 .coveragerc,e2932e1318383f559584283ee5d1536b81906a47,871,22,text,UTF-8 line scan,0,0
 .editorconfig,c8a783ab95d344ae103a33ca272089a8061d047f,17886,342,text,UTF-8 line scan,0,0
 .gitattributes,91aebb8ae3b8d827d553da22c2f2ce25efea249c,252,4,text,UTF-8 line scan,0,0
-.github/ISSUE_TEMPLATE/bug-report.yml,ebe4bfa0ecc7c99e092bea0711b605f2e2ad59e9,2803,73,text,UTF-8 line scan,0,0
-.github/ISSUE_TEMPLATE/conformance-claim.yml,3eec2ce7a1a677d5b9cd32e053a29a13c51328c4,2526,62,text,UTF-8 line scan,0,0
-.github/ISSUE_TEMPLATE/specification-question.yml,32a088d90f3ffca91e45f90d644b77370e8175d5,2185,55,text,UTF-8 line scan,0,0
+.github/ISSUE_TEMPLATE/bug-report.yml,d244c0a76bbdcad57026795ceb34d5aafe3f2a78,2798,73,text,UTF-8 line scan,0,0
+.github/ISSUE_TEMPLATE/conformance-claim.yml,cbbfe69e2e9695c17a54f0c3859c2b3c778403a7,2520,62,text,UTF-8 line scan,0,0
+.github/ISSUE_TEMPLATE/specification-question.yml,a2e065702b3fe6416b22af1bd823dacfa7d58c87,2175,55,text,UTF-8 line scan,0,0
 .github/README.md,e0e87743483dcd443ec6547ba68fb2a5289c96b3,2404,34,text,UTF-8 line scan,0,0
 .github/actions/native-verification/action.yml,791439376dd7dd5ad22c7cf0fab2dd46d92b5b0c,5829,90,text,UTF-8 line scan,0,0
-.github/dependabot.yml,e93bc412d3bc43d91dbbed4dfde9d486a5ececef,5056,91,text,UTF-8 line scan,0,0
+.github/dependabot.yml,91ebfaf22649588a7d01109df4fc410b889b4068,3948,72,text,UTF-8 line scan,0,0
 .github/pull_request_template.md,c3e289b2d2ef56549ba00e4696760573a62e0677,1635,35,text,UTF-8 line scan,0,0
-.github/workflows/coverage-report.yml,518745ee07899a7bde2ecc3eb68b0f74e398e25f,74985,1125,text,UTF-8 line scan,0,0
+.github/workflows/coverage-report.yml,3bb6ff4d77ea53fc671ad8dbeb645e521c7071a2,74965,1125,text,UTF-8 line scan,0,0
 .github/workflows/publish.yml,afba9518659b31f6d14b0a8f8ef385910c88c9f1,35885,517,text,UTF-8 line scan,0,0
 .github/workflows/shared-free-quality-review.yml,82f8212d0c6a869e64e24992a34ca33d0ee713ab,2842,41,text,UTF-8 line scan,0,0
-.github/workflows/verify-collection-4.yml,4285083ee0a88eb53ff704bed2253825d89bccec,6752,116,text,UTF-8 line scan,0,0
-.github/workflows/verify-portable.yml,f94f122946386cb3b149ad887323baf510e879d1,19340,298,text,UTF-8 line scan,0,0
-.github/workflows/verify-sdk-compile.yml,1fad517dc6356e83fe9b8db7b4f668b8a530f5b9,25957,399,text,UTF-8 line scan,0,0
-.github/workflows/verify-typing.yml,68bd4444f5f9b863947db693b7190ffa2ec4c6e4,35321,493,text,UTF-8 line scan,0,0
-.github/workflows/verify.yml,f2f5ba8f17a93ab88099da177b8ca847c2ad418d,46305,781,text,UTF-8 line scan,0,0
+.github/workflows/verify-collection-4.yml,4bd00c142bf4616ca89c8b7754d2c50b6c3b9368,6732,116,text,UTF-8 line scan,0,0
+.github/workflows/verify-portable.yml,1f6b161bf916d67a46125ba2f8f64273eeb640d9,19320,298,text,UTF-8 line scan,0,0
+.github/workflows/verify-sdk-compile.yml,c16317d1bb5fdbc00222f8fd67a30e5ee9892f07,25947,399,text,UTF-8 line scan,0,0
+.github/workflows/verify-typing.yml,3d906e0b32117e22ce91dc565c2696e0a3eac97c,35290,493,text,UTF-8 line scan,0,0
+.github/workflows/verify.yml,f4a39305573fef064f7bfcd629c144d163a89b0f,46285,781,text,UTF-8 line scan,0,0
 .gitignore,d5c442dcbebd5b7c998b8d2ee5c70e9e5e879b07,1269,36,text,UTF-8 line scan,0,0
 CHANGELOG.md,b143fc40570c9d0c3949d88a7acd447479edb503,19156,266,text,UTF-8 line scan,0,0
 CODEOWNERS,129c6bb1d0281e927cccbf682144041773f205d3,107,2,text,UTF-8 line scan,0,0
 CODE_OF_CONDUCT.md,944a88fc0f489ca4552e15b9bde05e5a0e58566b,7246,115,text,UTF-8 line scan,0,0
-CONTRIBUTING.md,f633aa39961258f27b1efefd6fe57d85f5df58c7,9122,88,text,UTF-8 line scan,0,0
+CONTRIBUTING.md,0b9514e47f904a718a876f38d504b52b85bcaaee,9356,87,text,UTF-8 line scan,0,0
 GOVERNANCE.md,326d17cf6de4a05d52b267a57f5c2d0b5f80230b,15290,239,text,UTF-8 line scan,0,0
 LICENSE,349cd42133645709a52eade61afa34f82dbee9b8,11349,201,text,UTF-8 line scan,0,0
 NOTICE,f3edcc7b7c79dadd13b49cf54355aec28be83677,5017,58,text,UTF-8 line scan,0,0
 README.md,69dc7ee578e682816e392718f3425fd6694a0782,12315,167,text,UTF-8 line scan,0,0
-SECURITY.md,b8a2142cd1ab654f8b6726b662d956ad24499424,8858,130,text,UTF-8 line scan,0,0
+SECURITY.md,caddd3c1c98725f3f27f4ae940f16cd8b7dc5377,8875,130,text,UTF-8 line scan,0,0
 SUPPORT.md,82102b348ac338a35dd27e54bb2c8d631a2e9eb2,515,3,text,UTF-8 line scan,0,0
 VERSION,fcdb2e109f68cff5600955a73908885fe8599bb4,6,1,text,UTF-8 line scan,0,0
 bindings/README.md,2ecfb8edc9755dedfa5d1f63e979a3d4e8be8ee7,44072,211,text,UTF-8 line scan,0,0
@@ -182,7 +182,7 @@ docs/glossary.md,d5e1b0260a86b5d0542db99edf1441cbec9b332b,22765,327,text,UTF-8 l
 docs/known-limitations.md,f7d1111998c591613523972e42c0bafb97d14b5f,10313,79,text,UTF-8 line scan,0,0
 docs/mapping-guide.md,2956e8df33c7012e5647a1cd9764cb9d6c30e3b5,17502,222,text,UTF-8 line scan,0,0
 docs/non-goals.md,05ca1178789e09d0b96984a1d88457951ddfb135,10184,123,text,UTF-8 line scan,0,0
-docs/release-notes.md,42a39bb43b95da57a10227c76ffb094779fcb94a,12251,183,text,UTF-8 line scan,0,0
+docs/release-notes.md,1f5f51b5f115c237f726f2b0f72f8c2dbbb97d75,12363,182,text,UTF-8 line scan,0,0
 docs/versioning.md,654cd1d693b706a3245006edf582769f112a56eb,11809,145,text,UTF-8 line scan,0,0
 examples/README.md,ef29b444535d0a7e8c20111abe24a38f6f3a70ba,2197,25,text,UTF-8 line scan,0,0
 examples/adaptive_provider.yaml,738beaba1e9b3c54bf50da9eb21b1af244cb60d7,907,40,text,UTF-8 line scan,0,0
@@ -245,7 +245,7 @@ extensions/vectors/org.example.oaif.ext.validator_delegate.json,9768f2c973c4b0ba
 extensions/vectors/org.zarc_labs.oaif.ext.derived_unit_composition.json,57dbb78322f3349445ef2cf53d06d9abacda46c2,3659,84,text,UTF-8 line scan; JSON parse,0,0
 extensions/vectors/org.zarc_labs.oaif.ext.diagnostics_coding.json,80090b61f3143713ec0ec26174a51b6126d4432f,3858,81,text,UTF-8 line scan; JSON parse,0,0
 extensions/vectors/org.zarc_labs.oaif.ext.unit_registry.json,b7eef933a47295e6e1fc8628b15443bed1bc088a,5149,93,text,UTF-8 line scan; JSON parse,0,0
-governance/README.md,682c7436c337c2051beafd4eeeacb70239b44577,4790,18,text,UTF-8 line scan,0,0
+governance/README.md,7140d256a57222eba8b1cee0f09cbd43bbcc0255,4991,18,text,UTF-8 line scan,0,0
 governance/adr/0001-normative-status-taxonomy.md,c9af0bf47038c11cb7a63a4f5ba857ab23a85a7a,6179,85,text,UTF-8 line scan,0,0
 governance/adr/0002-authority-resolution-order.md,d9ed41f0c9519157ad5eadf96d557412243944ae,8606,117,text,UTF-8 line scan,0,0
 governance/adr/0003-approver-names.md,39c9bc82d3f4ae6fd2c71bcf23f65a7c2d9800a7,4838,69,text,UTF-8 line scan,0,0
@@ -316,7 +316,7 @@ governance/relocation/retired-artifacts.json,a6fc2ea868f9fabada42add52c206a6c53f
 governance/relocation/wp-accounting-4.0.0.md,d024962d2949616016fef7f3e9bc5c05d963eddb,37395,208,text,UTF-8 line scan,0,0
 governance/terminology.md,088cbbd2e02ec8090f2b23cc5a248a7f6bc75bd6,16447,199,text,UTF-8 line scan,0,0
 governance/tool-qualification.md,c8d559037cbe31efc03d7154eccd9bbc75b003f6,12989,168,text,UTF-8 line scan,0,0
-governance/verification.md,95423b465552a6530af074650b3cbc9f2ff56c94,437006,1726,text,UTF-8 line scan,0,0
+governance/verification.md,b9b2ff3d6084209c01e8af23efddee1ca0e7955c,437811,1727,text,UTF-8 line scan,0,0
 grammar/DECISION.md,302bc454efc0b7b21eef1d51cc2cd1207f2e380d,36235,368,text,UTF-8 line scan,0,0
 grammar/capability-matrix.md,46a1e8c94029662460ecd4654610ec0670fe1c0c,58687,364,text,UTF-8 line scan,0,0
 grammar/contract-manifest.schema.json,51e7f82d3d4ff95ede3f2011d38c1a6d8e2d1e6a,25328,601,text,UTF-8 line scan; JSON parse,0,0
@@ -501,7 +501,7 @@ tests/test_binding_catalog.py,a2ca4ed273df7c9951486a97ccbe2dd930cfe8f5,37523,612
 tests/test_canonicalisation_differential.py,82a18738cda9cc4c4da2b552a5ad1199beb0131d,47554,881,text,UTF-8 line scan; Python AST,0,0
 tests/test_capability_matrix.py,7b0ff3359c9cb36276fac01a59bf8b94130c355d,10856,241,text,UTF-8 line scan; Python AST,0,0
 tests/test_catalog_dispositions.py,c76deb21cc0d5988e61a1ecfc5f62325c2390ba0,11556,200,text,UTF-8 line scan; Python AST,0,0
-tests/test_cli_surface.py,3e6a0e2bc4d8c937343636462f6c2a4d6a7a6345,180792,2850,text,UTF-8 line scan; Python AST,0,0
+tests/test_cli_surface.py,015f7dc40b33b0b92e00136950e6b855b13f7579,175938,2791,text,UTF-8 line scan; Python AST,0,0
 tests/test_completion_register.py,9450604e2fcd6b11e60dc65e7e9b088775af764d,60794,949,text,UTF-8 line scan; Python AST,0,0
 tests/test_composition_dimensions.py,6027f57d14295922e3b046c05c266b169097df21,34603,539,text,UTF-8 line scan; Python AST,0,0
 tests/test_composition_flows.py,e6d254ca76d80a985ee2477bf7228e4ef6853bc0,35911,601,text,UTF-8 line scan; Python AST,0,0
