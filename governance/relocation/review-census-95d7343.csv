@@ -10,7 +10,7 @@ path,git_blob_sha1,bytes,lines,format,method,trailing_whitespace_lines,marker_ca
 .github/dependabot.yml,91ebfaf22649588a7d01109df4fc410b889b4068,3948,72,text,UTF-8 line scan,0,0
 .github/pull_request_template.md,c3e289b2d2ef56549ba00e4696760573a62e0677,1635,35,text,UTF-8 line scan,0,0
 .github/workflows/coverage-report.yml,3bb6ff4d77ea53fc671ad8dbeb645e521c7071a2,74965,1125,text,UTF-8 line scan,0,0
-.github/workflows/edition5.yml,e09a341aa171c139ca1e339f404b28e8bb6b9638,6736,142,text,UTF-8 line scan,0,0
+.github/workflows/edition5.yml,93cc1f0a22ce21c5fbcbb245cc2f8381beed72f2,7533,157,text,UTF-8 line scan,0,0
 .github/workflows/publish.yml,afba9518659b31f6d14b0a8f8ef385910c88c9f1,35885,517,text,UTF-8 line scan,0,0
 .github/workflows/shared-free-quality-review.yml,82f8212d0c6a869e64e24992a34ca33d0ee713ab,2842,41,text,UTF-8 line scan,0,0
 .github/workflows/verify-collection-4.yml,4bd00c142bf4616ca89c8b7754d2c50b6c3b9368,6732,116,text,UTF-8 line scan,0,0
@@ -204,7 +204,7 @@ edition5/proto_values.py,4aadc1fc0a535d407b0ee05e3b6a06f9732ac508,4111,95,text,U
 edition5/quantities.py,c8cbcf9d39fcb9ddb49e7c3fc296b0907fe66080,2233,66,text,UTF-8 line scan; Python AST,0,0
 edition5/review-boundaries.json,11bc8da0c42103800747ce78332ac7728c5063e0,961,33,text,UTF-8 line scan; JSON parse,0,0
 edition5/review-findings.json,5af5674fda11d5b34ca0526a65a5385f813da2fb,5758,134,text,UTF-8 line scan; JSON parse,0,0
-edition5/review.py,9fcf7dfb39205d27ee0d20fcd35b98d2b8e9f3e8,6996,125,text,UTF-8 line scan; Python AST,0,0
+edition5/review.py,3054602a3571b267bb56d853f9b3fb5e8477b697,7145,127,text,UTF-8 line scan; Python AST,0,0
 edition5/source_cases.py,eab6aa55477f602ddc918f42016a90c229b43131,564,15,text,UTF-8 line scan; Python AST,0,0
 edition5/stream-trace.json,6047682b3cb7f2d9ee2864d96f7c2decdfccf316,1266,76,text,UTF-8 line scan; JSON parse,0,0
 edition5/stream.json,9f3eb856a0900abc9c0bec8f3aca8dcd3fb22a1a,502,25,text,UTF-8 line scan; JSON parse,0,0
@@ -219,8 +219,10 @@ edition5/test_evolution.py,28f0321cee1199d7c31eaf07ab77bf2ba573e169,2618,56,text
 edition5/test_migration.py,df5b5743409d227d9817d63e066da88e11ac7a15,1101,27,text,UTF-8 line scan; Python AST,0,0
 edition5/test_native.py,fa7564862bc6843eccca1ec8784d6dc6644289db,1728,39,text,UTF-8 line scan; Python AST,0,0
 edition5/test_streams.py,683f9dd4eeb0e208d93152641da5788730a979c3,2388,69,text,UTF-8 line scan; Python AST,0,0
+edition5/test_tree_review.py,b517f77007c58d44565a7019272df3cdfd3cfd0d,771,19,text,UTF-8 line scan; Python AST,0,0
 edition5/test_units.py,00d1b830d5394e35d0fcee30ff1859c5626d1d5e,1719,40,text,UTF-8 line scan; Python AST,0,0
 edition5/traces.json,7cb8e4ed7440fe63540a75a37f2079af530cf9a3,2433,149,text,UTF-8 line scan; JSON parse,0,0
+edition5/tree_review.py,d6573b28e5e3a16a17db1bd452da74e8c211ea88,6325,147,text,UTF-8 line scan; Python AST,0,0
 edition5/values.mjs,72a1f339e0b3cd91ea9672b40ffd0c7fd4de1f56,1784,42,text,UTF-8 line scan,0,0
 edition5/view.json,9e5d8002d6c1c56dbbfc6976a412e93e7913fbe6,592,28,text,UTF-8 line scan; JSON parse,0,0
 edition5/wire.py,cc37a6a283426b8c1a2e009561dc3f2f1ec113f4,5064,115,text,UTF-8 line scan; Python AST,0,0
@@ -338,7 +340,6 @@ governance/platforms/source-acquisition-list.md,771b0223edc843d76680af606b264b54
 governance/platforms/zonal-mapping-guide.md,e4211d95d4a74f5ab1e97424b2ef4bce22c3002a,13882,190,text,UTF-8 line scan,0,0
 governance/register-overlay.json,ec61c756750719ac8656b35bc8f66122fb4dc64a,27862,345,text,UTF-8 line scan; JSON parse,0,0
 governance/release-gates.json,3b58586c4019e5ce6e9676c881aadbc9eef2e57d,7594,117,text,UTF-8 line scan; JSON parse,0,0
-governance/relocation/collection-relocation-2026-12-23.md,fd132f76c150340d2bf55365851078a12c12272a,13854,176,text,UTF-8 line scan,0,0
 governance/relocation/destination-decision.md,67e7c5fca18a8756e39bf3a1eea27174088cf66a,15926,194,text,UTF-8 line scan,0,0
 governance/relocation/dialect4-contract-crosswalk.json,c1ef54d2c17cb784a073a0b123d1782952a83cf0,202243,6528,text,UTF-8 line scan; JSON parse,0,0
 governance/relocation/dialect4-contract-crosswalk.md,1c61a4b544492f193a010985c0313e7e3fb1ce95,118896,1615,text,UTF-8 line scan,0,0

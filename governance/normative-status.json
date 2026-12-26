@@ -2,12 +2,12 @@
   "actor": "DELEGATED_AGENT",
   "baseline_revision": "b3ee4be66669e742033a3a48876c42e82519b568",
   "counts": {
-    "informative": 565,
+    "informative": 566,
     "normative": 29,
     "historical": 24,
     "rationale": 20,
     "compatibility": 1,
-    "rows": 639
+    "rows": 640
   },
   "format": "oaif.normative-status/4.0.0",
   "generated_by": "governance/adr/derive-normative-status.py",
@@ -1120,12 +1120,22 @@
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
+    "edition5/test_tree_review.py": {
+      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
     "edition5/test_units.py": {
       "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
     "edition5/traces.json": {
+      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "edition5/tree_review.py": {
       "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
       "review_status": "NOT_RECORDED",
       "status": "informative"
@@ -1722,11 +1732,6 @@
     },
     "governance/release-gates.json": {
       "basis": "R10; ledger PRESERVE/governance-record -- governance record or authored input; it reports state and grants no approval",
-      "review_status": "NOT_RECORDED",
-      "status": "informative"
-    },
-    "governance/relocation/collection-relocation-2026-12-23.md": {
-      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
