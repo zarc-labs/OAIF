@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "20f4590731c0befec079f11a033a8855da9e0007",
+  "source_revision": "696d3b327aed5896288cdfe91b5258d26370a038",
   "last_settled_verdict_run": 51876660536,
   "last_settled_verdict_tests": 1144,
   "last_settled_verdict_revision": "c5403df254c782fa5d0edff943ac072ba441ee3e",
@@ -74,8 +74,8 @@
     },
     {
       "path": ".github/workflows/edition5.yml",
-      "sha256": "c346bd053f88e221e22b1b95aa9816da6348d61b7d116bba0ada2c412942ca25",
-      "size": 6736
+      "sha256": "f87402ec8612cdf8360f9514ce4495116315ce784c11d150f9dd66acf088f77f",
+      "size": 7183
     },
     {
       "path": ".github/workflows/publish.yml",
@@ -1044,8 +1044,8 @@
     },
     {
       "path": "edition5/review.py",
-      "sha256": "a05efc3199a52aa5fb8501f3ad2d9dc41016d29bd0f7af103c95397ae6d6eaed",
-      "size": 6996
+      "sha256": "e1a5253f139bcba7e19b729c6a0b0a35012e02382d6b1a14319e5b167b4fc6fa",
+      "size": 7145
     },
     {
       "path": "edition5/source_cases.py",
@@ -1126,6 +1126,11 @@
       "path": "edition5/traces.json",
       "sha256": "bffc67fff7bff159e005023503e1ce0a3b67027c79ae3e55c4deddf41d63baa7",
       "size": 2433
+    },
+    {
+      "path": "edition5/tree_review.py",
+      "sha256": "4a5ad0f5405eab402ec58b1caccc57909b11f1ab5f43bb8101727f7328942536",
+      "size": 5321
     },
     {
       "path": "edition5/values.mjs",
