@@ -21,8 +21,8 @@
   "required_internal_state": [
     "release-gates candidate version agrees with VERSION",
     "all required contract-release gate keys exist",
-    "completion-register remaining is zero",
-    "completion-register gate_ready equals total"
+    "all OAIF core completion rows are resolved",
+    "out-of-scope binding, SDK, technology and qualification rows are reported separately"
   ],
   "release_rule": "A production or product qualification claim is outside OAIF scope. An OAIF specification release requires the retained contract-release gates and exact owner authorization.",
   "historical_evidence": "Historical material may remain in Git history, but must not be silently treated as current-edition evidence.",
