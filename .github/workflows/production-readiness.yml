@@ -20,6 +20,19 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Audit complete OAIF plan
+        id: plan
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          python tools/plan_audit.py | tee oaif-plan-audit.json
+      - name: Upload plan audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: oaif-plan-audit
+          path: oaif-plan-audit.json
       - name: Run fail-closed readiness audit
         id: audit
         continue-on-error: true
@@ -34,7 +47,7 @@ jobs:
           name: production-readiness-report
           path: production-readiness-report.json
       - name: Enforce readiness result
-        if: steps.audit.outcome == 'failure'
+        if: steps.plan.outcome == 'failure' || steps.audit.outcome == 'failure'
         run: exit 1
 
   repository-tests:
