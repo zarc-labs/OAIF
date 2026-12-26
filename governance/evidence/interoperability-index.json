@@ -1,8 +1,8 @@
 {
   "format": "oaif.interoperability-evidence/1",
-  "status": "NOT_PROVIDED",
+  "status": "OPTIONAL_UNLESS_CLAIMED",
   "candidate_revision": null,
-  "claim_policy": "No binding or interoperability claim is promoted without an independently executed peer result.",
+  "claim_policy": "External peer evidence is not required for a contract-only OAIF specification release. It becomes required only when OAIF promotes an interoperability, native binding, or qualification claim.",
   "required_record": {
     "peer_implementation": null,
     "peer_owner": null,
