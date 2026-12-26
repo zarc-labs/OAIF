@@ -12,14 +12,20 @@ so rather than sound like a third party wrote it.
 
 ## When a note may be written
 
-A note describes a published artifact. Nothing in this repository's 4.0.0 line has been published: there is
-no `v4.0.0` tag, and exactly one GitHub Release exists — `v1.0.0`, published 2026-12-18. The 4.0.0 identity
-lives in `oaif/__init__.py:25` and in committed records, and `governance/baseline-4.0.0.json` calls the state
-`FROZEN_REVIEW_CANDIDATE`.
+A note describes a published artifact. Nothing in this repository's 4.0.0 line has been published, and the hosted
+project carries no published artifact of any line: measured 2026-12-26, `GET /repos/zarc-labs/OAIF/releases` and
+`GET /repos/zarc-labs/OAIF/tags` each return 0, while `git tag` lists 47 unpushed local names including `v1.0.0`
+and `v3.0.0`. An earlier draft of this page cited a `v1.0.0` GitHub Release published 2026-12-18; that claim is
+withdrawn as unmeasured, and the re-derivation is `gh api repos/zarc-labs/OAIF/releases --jq length`. The 4.0.0
+identity lives in `oaif/__init__.py:25` and in committed records, and `governance/baseline-4.0.0.json` calls the
+state `FROZEN_REVIEW_CANDIDATE`. Release authorization was granted by the owner decision of 2026-12-26 at
+`governance/owner-decisions-2026-12-26.md`; that decision permits a `v4.0.0` tag and a GitHub Release to be
+made, and neither had been made when this page was last rewritten.
 
-The correct output for the current line is therefore `CHANGELOG.md`, which records unreleased content as
-unreleased. Writing release notes for a candidate would create the one thing the records refuse: an
-impression that something shipped.
+The correct output while the tag and the release do not yet exist is therefore `CHANGELOG.md`, which records
+unreleased content as unreleased. Once they exist, a note may describe them — and must take its identity
+fields from the tag, the commit and the release record rather than from this paragraph. Writing notes before
+those artifacts exist would create the one thing the records refuse: an impression that something shipped.
 
 ## What a note may cite
 
@@ -55,8 +61,10 @@ These are refusals the artifacts already enforce, collected in one place so a no
 
 - **An approval, a review, a sign-off or a review date.** None exists anywhere in this repository, and none
   can be created by a document about a release. Agent-authored and author-authored work is not an
-  independent review. `independent_review` reads `NOT_RUN` and `release_authorization` reads `NOT_GRANTED` in
-  `governance/release-gates.json`. A note repeats those states or says nothing about them.
+  independent review. `independent_review` reads `NOT_RUN` in `governance/release-gates.json`, and
+  `release_authorization` reads `GRANTED` there only since the owner decision of 2026-12-26 at
+  `governance/owner-decisions-2026-12-26.md` — a decision that supplies no evidence and names no reviewer. A
+  note repeats those states or says nothing about them.
 - **A completion percentage.** Nothing in this repository asserts one, and the register publishes
   per-criterion counts instead. `governance/completion-register.json` has 477 rows at this tip (476 at
   `b3ee4be`), 476 of which read

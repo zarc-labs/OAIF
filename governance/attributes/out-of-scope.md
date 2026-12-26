@@ -13,9 +13,9 @@ discharges no regulatory obligation, holds no certificate, performs no assessmen
 hardware. `governance/release-gates.json` records `normative_admission: APPROVED` since the owner
 decision of 2026-12-24 at `governance/adr/normative-admission-2026-12-24.md`, which admits the specification set and no attribute directory,
 alongside `rights_clearance: NOT_RECORDED`, `independent_review: NOT_RUN`, `independent_implementations: NOT_RUN`
-and `release_authorization: NOT_GRANTED`. `README.md:163` states publication, normative admission,
+and `release_authorization: GRANTED` since the owner decision of 2026-12-26 at `governance/owner-decisions-2026-12-26.md`, which authorises a tag, admits no attribute directory and qualifies nothing. `README.md:165` states publication,
 external licensing clearance, independent review, interoperability qualification, product acceptance,
-**safety certification** and production readiness are *not established*.
+**safety certification** and production readiness are *not established*, and records no more than the two owner decisions above.
 
 ## 1. Why the boundary is measurable, not rhetorical
 

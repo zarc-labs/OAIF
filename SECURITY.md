@@ -95,9 +95,10 @@ What this project does **not** claim:
 
 - **No response-time SLA is asserted, and none can be.**
   `governance/release-gates.json` records candidate `4.0.0` as
-  `FROZEN_REVIEW_CANDIDATE` with `production_qualification: NOT_RUN` and
-  `release_authorization: NOT_GRANTED`; 10 of its 13 gates are `NOT_*` or
-  `BLOCKED`. A triage window would describe a supported product that does not
+  `FROZEN_REVIEW_CANDIDATE` with `production_qualification: NOT_RUN`, and 10 of its
+  15 gates read `NOT_*` or `BLOCKED`; `release_authorization` has read `GRANTED` since the owner
+  decision of 2026-12-26 at `governance/owner-decisions-2026-12-26.md`, which authorises a tag and
+  qualifies nothing and publishes nothing. A triage window would describe a supported product that does not
   exist, so the gates are stated as the reason no window is offered.
 - No bug bounty, no paid or volunteer on-call role, no embargo commitment, no
   CVE-numbering authority and no safe-harbour promise is offered here. Saying so

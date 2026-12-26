@@ -80,7 +80,8 @@ revision on the lane is again absent from this table, and its identity is readab
 | Targets without executable reference slices | 47 |
 | Independently fully qualified targets | 0 |
 | Normative admission, rights, independent implementation, external/hardware/production qualification | Blocked or not run |
-| Release and downstream consumer cutover | Not authorized |
+| Release authorization | Granted by the owner decision of 2026-12-26 at `governance/owner-decisions-2026-12-26.md`, which reverses the no-tag clause of the owner decision of 2026-12-23; no `v4.0.0` tag and no GitHub Release exist at this writing, and the grant qualifies nothing |
+| Downstream consumer cutover | Not authorized |
 
 Future compatibility is an extensibility obligation, not a claim that unknown standards can be mapped without assessment. A data slice is not equivalence of units, optional availability, behavior, lifecycle, authorization, timing, security, or safety. A native stack exercise is not system or device qualification. AI, robotic, deterministic, high-performance, embedded and connected profiles require target-specific requirements and proof.
 

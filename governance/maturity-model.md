@@ -74,8 +74,8 @@ orthogonal, and reconciling them is ADR-0004's job.
 Verdict up front, because it is the honest one: **the artifact is a `Draft` on this ladder, not a
 `Candidate`.** It clears D2, D3, D4 and D5; it fails D1 and D6, and D1's failure is the one that makes
 the token `oaif/4.0.0` ambiguous. It clears **none** of the eight Candidate→Release-Candidate criteria
-and **none** of the six Recommendation criteria. A `4.0.0` Recommendation is not near, and describing
-the current state as "candidate awaiting release" would overstate it.
+and **none** of the six Recommendation criteria outright; the owner decision of 2026-12-26 records R5's decision limb and publishes no release. A `4.0.0` Recommendation is not near, and describing this state as
+"released" or "Recommendation" would overstate it.
 
 | Criterion | Met? | Evidence |
 | --- | --- | --- |
@@ -97,11 +97,11 @@ the current state as "candidate awaiting release" would overstate it.
 | R2 immutable publication | **not met** | `git tag` → 41 tags; `git tag \| grep -i "4\.0\.0"` returns nothing (exit 1). Release-shaped tags present are `v1.0.0` and `v3.0.0`. Re-measured 2026-12-23, and the 41 above stands as what the clone held on 2026-12-22 rather than being quietly restated: `git tag -l \| wc -l` now returns **48**, and `git ls-remote --tags origin \| grep -v '\^{}' \| wc -l` returns **43** published. The row's command was the wrong instrument for its own claim — `git tag` reads a clone, not a revision and not the estate, so it cannot attest immutable *publication*, which is the thing R2 names. The published census is 43: 41 under `archive/` (7 of them `archive/2026-12-23/*`, minted after the figure above) plus `v1.0.0` and `v3.0.0`; the remaining 5 local refs are local-only and unpublished (`archive/2026-12-19/oaif-role-views-my-resolved-merge`, `archive/superseded-2026-12-19/oaif-pr208-onnx-soname`, `oaif-3000-merged-46d523c`, `rescue/native-pre-provenance-fix`, `rescue/premerge-422ed0f`). Still not met, and on two counts now: no `v4.0.0` tag (`git ls-remote --tags origin \| grep -c 'refs/tags/v4\.0\.0'` → 0 against the same form for `v3.0.0` → 1), and a ref that exists only in one clone is not published. Moving a ref onto the estate, or minting any `4.0.0` tag, is an owner act and is not proposed by this cell. **Re-measured 2026-12-25 at `2f8ad627`**, and the figures above decay exactly as this cell warns counts do: `git ls-remote --tags origin \| grep -v '\^{}' \| wc -l` now returns **46** published against `git tag -l \| wc -l` = 48 local, so the local-only set this cell named as five is now two — `oaif-3000-merged-46d523c` and `rescue/premerge-422ed0f` — and three refs it recorded as unpublished have since been moved onto the estate by folds outside this file: `archive/2026-12-19/oaif-role-views-my-resolved-merge`, `archive/superseded-2026-12-19/oaif-pr208-onnx-soname` and `rescue/native-pre-provenance-fix`. The control runs the other way as well: the set of published refs absent from this clone is empty, so no published object was lost locally. None of that moves this row's verdict: no `4.0.0` tag is published — `git ls-remote --tags origin \| grep -c 'refs/tags/v4\.0\.0$'` still returns 0 against 1 for the same form at `v3.0.0` — release_authorization stays NOT_GRANTED in governance/release-gates.json, and this correction mints no tag and publishes no ref. What it does change is the size of the second limb: the unpublished-ref count this cell carried as five rests on two refs today |
 | R3 provenance and signing | **not met** | `supply_chain_integrity: NOT_RUN`; `CONTRIBUTING.md` records `required_signatures` is `false` on both protected branches |
 | R4 implementation report | **not applicable in form, not met in substance** | there is nothing to report on: C1 has no implementations, so the criterion cannot be evaluated; recorded as not met rather than waived, because "not applicable" would launder the gap |
-| R5 authorization recorded | **not met** | `release_authorization: NOT_GRANTED`, `consumer_cutover: NOT_AUTHORIZED` |
+| R5 authorization recorded | **met in the recorded-decision limb; the release limb is unmet and this cell publishes nothing** | `release_authorization: GRANTED` since the owner decision of 2026-12-26 at `governance/owner-decisions-2026-12-26.md`, a dated decision naming the candidate revision — the shape this criterion names. It is a decision, not an artifact: no `v4.0.0` tag exists at this writing, `consumer_cutover: NOT_AUTHORIZED`, and R2's publication limb stands unmet on its own measurement |
 | R6 limitations and migration published | **met in part** | limitations: `specification/assurance.md`, `governance/contract-only-scope.md`; migration: not authored in this lane (docs/ belongs to another lane) |
 
-Tally, reproducible from this table: 4 of 6 Draft criteria met, 0 of 8 Candidate criteria met, 1 of 6
-Recommendation criteria met in part and 0 outright.
+Tally, reproducible from this table: 4 of 6 Draft criteria met, 0 of 8 Candidate criteria met, 2 of 6
+Recommendation criteria met in part (R5 and R6) and 0 outright.
 
 ## 4. What the shortest path actually is
 
@@ -132,6 +132,7 @@ Not in order of ease, but in order of dependency:
 ## 5. Intended checks (`CHECK_NOT_IMPLEMENTED`, wave 3)
 
 * that a document's stated maturity level is one this file's criteria can reproduce from the gate record
-  (assert: no artifact says `Recommendation` while `release_authorization` is `NOT_GRANTED`);
+  (assert: no artifact says `Recommendation` while `release_authorization` is `NOT_GRANTED`, nor while no
+   release tag exists — the 2026-12-26 owner decision moved the first condition and not the second);
 * that `FROZEN_REVIEW_CANDIDATE` is never used where a maturity level is meant, and vice versa;
 * that each criterion's clearing command still runs and its expected value is recorded per level.

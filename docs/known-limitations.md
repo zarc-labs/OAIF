@@ -54,7 +54,7 @@ The provider-free verification route checks normative declarations, the example 
 
 ## 13. Gate claims need external authority and Automotive SPICE
 
-The release record is self-attested. Independent signatures, pinned approval evidence, rights clearance, binding and production qualification, security and trust qualification, supply-chain integrity and release authorization remain outstanding. Automotive SPICE assessment is mandatory: the project target is Capability Level 2 for each applicable process in an agreed scope using the assessment baseline documented in [governance](../governance/README.md). Only a competent independent assessor with actual objective evidence may determine ratings; no report is supplied. CI cannot award a capability level. See [release gates](../governance/release-gates.json).
+The release record is self-attested. Independent signatures, pinned approval evidence, rights clearance, binding and production qualification, security and trust qualification and supply-chain integrity remain outstanding; `release_authorization` moved to `GRANTED` by the owner decision of 2026-12-26 at `governance/owner-decisions-2026-12-26.md`, which authorises a tag that does not exist and supplies none of the evidence the rest of this list names. Automotive SPICE assessment is mandatory: the project target is Capability Level 2 for each applicable process in an agreed scope using the assessment baseline documented in [governance](../governance/README.md). Only a competent independent assessor with actual objective evidence may determine ratings; no report is supplied. CI cannot award a capability level. See [release gates](../governance/release-gates.json).
 
 ## 14. Gate and version consistency limitations
 

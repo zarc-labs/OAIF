@@ -318,7 +318,7 @@ of them from a verdict is reading something this file does not say:
 The register lists verdicts about semantics. The obligations this repository still carries -- independent
 review of the criteria themselves, rights clearance for every external source behind a provisional row,
 and a qualification campaign for any implementation -- are unchanged by anything in this file, and each
-gate record that holds them continues to read `NOT_RUN`, `NOT_RECORDED`, `NOT_GRANTED` or `BLOCKED`.
+gate record that holds them continues to read `NOT_RUN`, `NOT_RECORDED` or `BLOCKED`; the owner decision of 2026-12-26 at `governance/owner-decisions-2026-12-26.md` moved `release_authorization` to `GRANTED` and reaches none of these three.
 
 ## 12. What is outstanding here, and what would close it
 

@@ -53,8 +53,9 @@ measurements, and a queued or in-flight run is not one. This sequence was reprod
 them"), and the same head with a regenerated record passed all 22 tests.
 
 Whether a dependency may move at all is a separate question from how the record is repaired.
-The tree is a frozen review candidate (`release_authorization: NOT_GRANTED`,
-`status: FROZEN_REVIEW_CANDIDATE`), so accepting an update is an owner decision under freeze
+The tree is still a frozen review candidate (`status: FROZEN_REVIEW_CANDIDATE`); `release_authorization`
+reads `GRANTED` by the owner decision of 2026-12-26 at `governance/owner-decisions-2026-12-26.md`, which
+authorises a tag and leaves the freeze standing, so accepting an update remains an owner decision under freeze
 change control; opening the pull request is not acceptance of it.
 
 ## Public and private surface

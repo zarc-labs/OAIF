@@ -121,8 +121,10 @@ produced. The estate already carries that pattern on main.
 ## What this record does not claim
 
 It does not claim the relocated lane is a frozen or normative release. The collection's own README states it
-is a development candidate, and owner decision G-4 keeps the release tag unmade, the candidate pointer as the
-only thing moved, and release authorisation at NOT_GRANTED. It does not claim any artifact here was reviewed;
+is a development candidate, and owner decision G-4 kept the release tag unmade, the candidate pointer as the
+only thing moved, and release authorisation at NOT_GRANTED when this record landed; the owner decision of
+2026-12-26 at `governance/owner-decisions-2026-12-26.md` reversed that gate and this relocation moved no gate.
+It does not claim any artifact here was reviewed;
 every register row still reads review_status NOT_RECORDED, which is what acceptance row A02 of the release
 matrix asks for and what this wave does not silently satisfy. It does not claim a hosted verdict at the
 revision this file lands on, because the run that describes it had not been dispatched when these words were

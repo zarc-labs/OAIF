@@ -20,7 +20,9 @@ recorded `normative_admission: NOT_APPROVED` at the measurement below -- a value
 `APPROVED` on 2026-12-24 by `governance/adr/normative-admission-2026-12-24.md`, which changes this record's C3 reading and none of its arithmetic --
 `independent_review: NOT_RUN`,
 `independent_implementations: NOT_RUN`, `rights_clearance: NOT_RECORDED`, `supply_chain_integrity: NOT_RUN`,
-`release_authorization: NOT_GRANTED`; `python -m oaif binding-catalog` reports `fully_qualified: 0`,
+`release_authorization: NOT_GRANTED` at that measurement -- a value the owner moved to `GRANTED` on
+2026-12-26 by `governance/owner-decisions-2026-12-26.md`, which changes this record's R5 reading and none of
+its arithmetic, and publishes no tag --; `python -m oaif binding-catalog` reports `fully_qualified: 0`,
 `device_exercised_slices: 0`, `completion: BLOCKED`; and `git tag | grep -i "4\.0\.0"` returns nothing among
 41 tags, the release-shaped ones being `v1.0.0` and `v3.0.0`.
 
