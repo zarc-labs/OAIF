@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "54f04ee571b97d12fde75099220cb3fb7d3426f7",
+  "source_revision": "f71c67ad07133814515cd44a861d17c5d477f71b",
   "last_settled_verdict_run": 51876660536,
   "last_settled_verdict_tests": 1144,
   "last_settled_verdict_revision": "c5403df254c782fa5d0edff943ac072ba441ee3e",
@@ -1389,8 +1389,8 @@
     },
     {
       "path": "governance/design-freeze.md",
-      "sha256": "82403468fe0d982e7daf0ff6e69436d896db0293536292646870b56dabbd8e70",
-      "size": 11475
+      "sha256": "48e1f6270c035ef7f00ee92fed17dd3ef563fc9d8dfdbfe5785b6961a63fa086",
+      "size": 12185
     },
     {
       "path": "governance/evidence-retention.md",
@@ -1594,7 +1594,7 @@
     },
     {
       "path": "governance/relocation/review-census-95d7343.csv",
-      "sha256": "e4d44d4cf22fa233a71aed4978f6a3f854a02fc9b4a96e2bfa3267c1385f49ec",
+      "sha256": "0cd2a9d831e8430a1e306bfec6ffea703d347a17c25d21a944f87a8b1d58875d",
       "size": 72223
     },
     {
@@ -1614,8 +1614,8 @@
     },
     {
       "path": "governance/verification.md",
-      "sha256": "3748dc2aa29a447ecbdf7fcf44be99b4af68762fd738e1094508a9c46a5b936e",
-      "size": 437811
+      "sha256": "b8cf5cd90ac2e3b3b46a03ebc63d233c585161069d65c319227bcdc715949666",
+      "size": 437949
     },
     {
       "path": "grammar/DECISION.md",
@@ -1659,8 +1659,8 @@
     },
     {
       "path": "oaif/__main__.py",
-      "sha256": "2e38db3e912bf435797e0009c7ea6ef06f626e09b79cb8ab42b5641c434ee63a",
-      "size": 24322
+      "sha256": "471a449e1bda4bf6e4169658d8c5c5a5348627135c6deb4eb80046435bf6121a",
+      "size": 25551
     },
     {
       "path": "oaif/architecture.py",
@@ -2054,8 +2054,8 @@
     },
     {
       "path": "specification/requirements.md",
-      "sha256": "d5f592344db4ad51ba228ebc1c0acbb45545e5c501c44ec2e09afc63276b7bde",
-      "size": 117627
+      "sha256": "f5cad4a0bddd60f604c7f29da80d212eaceb7bbf3c17d21e1f92ecbcbfba6d4c",
+      "size": 117787
     },
     {
       "path": "specification/review-values.md",
@@ -2599,8 +2599,8 @@
     },
     {
       "path": "tests/test_dialect4.py",
-      "sha256": "3b70bf3c7af31b41668317f15a9b1af355499119e0be467b62bd113fe0b01f66",
-      "size": 30261
+      "sha256": "0dc1ce3d900d1a14db677111620b6c7bc64b3bc2d6920f0bccdc8e1a938caf9e",
+      "size": 30273
     },
     {
       "path": "tests/test_digest_index.py",
