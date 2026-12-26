@@ -21,6 +21,27 @@ jobs:
         with:
           python-version: "3.12"
       - name: Run fail-closed readiness audit
-        run: python tools/production_readiness.py
+        id: audit
+        continue-on-error: true
+        run: python tools/production_readiness.py | tee production-readiness-report.json
+      - name: Upload readiness report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: production-readiness-report
+          path: production-readiness-report.json
+      - name: Enforce readiness result
+        if: steps.audit.outcome == 'failure'
+        run: exit 1
+
+  repository-tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out exact revision
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - name: Run repository unit tests
         run: python -m unittest discover -s tests -v
