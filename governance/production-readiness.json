@@ -26,7 +26,7 @@
     "out-of-scope binding, SDK, technology and qualification rows are reported separately",
     "historical and compatibility artifacts are retained but excluded from current-edition claims",
     "governance/edition5-scope.json exists and each work package has an explicit disposition",
-    "independent review, rights clearance, interoperability evidence and exact-SHA release authorization records are completed before release"
+    "independent implementation evidence is required only for promoted interoperability, native binding or qualification claims"
   ],
   "release_rule": "An OAIF specification release requires one admitted contract language, resolved internal contract obligations, retained release gates, exact owner authorization, and real evidence for every promoted claim. Runtime, hardware, product, consumer-cutover and native qualification are separate scopes.",
   "historical_evidence": "Historical material may remain in Git history, but must not be silently treated as current-edition evidence.",
