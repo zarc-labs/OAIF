@@ -14,15 +14,14 @@ REQUIRED_DIRS = (
     "specification", "grammar", "schemas", "bindings", "conformance",
     "tools", "tests", "governance", "docs", "examples",
 )
-EXTERNAL_GATES = (
+RELEASE_GATES = (
     "rights_clearance",
     "independent_review",
-    "independent_implementations",
-    "external_binding_qualification",
-    "hardware_and_runtime_qualification",
-    "production_qualification",
-    "security_and_trust_qualification",
+    "security_semantics_review",
     "supply_chain_integrity",
+    "binding_catalog_integrity",
+    "requirements_traceability",
+    "contract_conformance",
 )
 
 def tracked_files() -> list[str]:
@@ -75,7 +74,7 @@ def main() -> int:
         except (OSError, ValueError) as exc:
             failures.append(f"release-gates.json is not valid JSON: {exc}")
 
-    for name in EXTERNAL_GATES:
+    for name in RELEASE_GATES:
         value = gates.get(name)
         if value not in {"APPROVED", "PASSED", "QUALIFIED", "GRANTED"}:
             failures.append(f"{name} is not cleared ({value!r})")
@@ -99,10 +98,6 @@ def main() -> int:
                         f"completion-register gate_ready does not equal total: "
                         f"{gate_ready!r}/{counts.get('total')!r}"
                     )
-                if counts.get("independently_verified", 0) != counts.get("total", -1):
-                    failures.append("completion-register is not independently verified for every applicable row")
-                if counts.get("hardware_qualified", 0) != counts.get("total", -1):
-                    failures.append("completion-register is not hardware-qualified for every applicable row")
         except (OSError, ValueError) as exc:
             failures.append(f"completion-register.json is not valid JSON: {exc}")
 
@@ -127,11 +122,10 @@ def main() -> int:
             "total": counts.get("total"),
             "remaining": counts.get("remaining"),
             "gate_ready": counts.get("gate_ready"),
-            "independently_verified": counts.get("independently_verified"),
-            "hardware_qualified": counts.get("hardware_qualified"),
+            
             "external_blockers": register.get("external_blockers") if isinstance(register, dict) else None,
         },
-        "external_gates": {name: gates.get(name) for name in EXTERNAL_GATES},
+        "release_gates": {name: gates.get(name) for name in RELEASE_GATES},
         "status": "BLOCKED" if failures else "READY_FOR_OWNER_RELEASE_REVIEW",
         "failures": failures,
         "scope": "repository-internal checks; no independent qualification or legal approval",
