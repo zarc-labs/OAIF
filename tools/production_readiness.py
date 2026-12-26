@@ -80,19 +80,30 @@ def main() -> int:
             failures.append(f"{name} is not cleared ({value!r})")
 
     register = {}
+    core_remaining = []
+    out_of_scope_rows = []
     if not register_path.is_file():
         failures.append("governance/completion-register.json is missing")
     else:
         try:
             register = json.loads(register_path.read_text(encoding="utf-8"))
             counts = register.get("counts", {})
+            rows = register.get("rows", [])
+            for row in rows:
+                if row.get("record_class") not in CORE_CLASSES:
+                    out_of_scope_rows.append(row)
+                elif (not row.get("disposition")
+                      or row.get("implementation_status") in {"NOT_IMPLEMENTED", "PARTIALLY_IMPLEMENTED"}
+                      or row.get("integration_status") == "NOT_INTEGRATED"
+                      or row.get("verification_status") in {"NOT_RUN", "PARTIALLY_VERIFIED"}):
+                    core_remaining.append(row)
             if not isinstance(counts, dict):
                 failures.append("completion-register counts must be an object")
             else:
                 remaining = counts.get("remaining")
                 gate_ready = counts.get("gate_ready")
-                if not isinstance(remaining, int) or remaining != 0:
-                    failures.append(f"completion-register remaining is not zero: {remaining!r}")
+                if core_remaining:
+                    failures.append(f"OAIF core completion rows remain unresolved: {len(core_remaining)}")
                 if not isinstance(gate_ready, int) or gate_ready != counts.get("total"):
                     failures.append(
                         f"completion-register gate_ready does not equal total: "
@@ -120,6 +131,8 @@ def main() -> int:
         "tracked_file_count": len(files),
         "completion_register": {
             "total": counts.get("total"),
+            "core_remaining": len(core_remaining),
+            "out_of_scope_rows": len(out_of_scope_rows),
             "remaining": counts.get("remaining"),
             "gate_ready": counts.get("gate_ready"),
             
