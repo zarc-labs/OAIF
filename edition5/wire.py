@@ -75,7 +75,9 @@ def campaign(bundle, cases):
     for case in cases:
         key = case["contract"] + "@" + case["revision"]
         name, value = case["interaction"], case["value"]
-        member = bundle["modules"][key]["observations"]["members"][name]
+        profile = bundle["modules"][key]["observations"]
+        require(profile["source_sha256"] == case["declaration_sha256"], "E_SOURCE_DIGEST")
+        member = profile["members"][name]
         require(member["payload"] == case["type"], "E_CASE_TYPE")
         identity = key, name, case["expected"]
         require(identity not in seen, "E_DUPLICATE_CASE")

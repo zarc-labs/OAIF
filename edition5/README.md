@@ -165,3 +165,17 @@ CloudEvents uses structured JSON with explicit event IDs and an SDK parse check.
 Only the emitted encoding is accepted. These checks cover value preservation
 and OAIF rejection decisions, without broker delivery or independent peer claims.
 Hosted artifacts contain the converted bundle, original cases and counts by binding.
+
+## Revision review
+
+Use author.py inspect CONTRACT to list pinned modules and members.
+Use author.py compare OLD --module OLD_ID --against NEW --next-module NEW_ID.
+A changed declaration under the same revision exits with status 1. Structural
+changes across revisions require review even when the value domains agree.
+The comparison lists changed paths in the selected dependency closure.
+Hosted replay checks the original UTF-8 declaration digest for each case.
+
+The release-review artifact contains ten registers for the exact checkout.
+File inventory alone carries no substantive review credit. The report
+records open findings and missing assessments. Its NO-GO verdict applies
+to final publication. Check other workflow outcomes separately.

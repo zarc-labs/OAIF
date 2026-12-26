@@ -14,7 +14,7 @@ def read(path):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["validate", "normalize", "card", "replay", "compose", "generate", "value"])
+    parser.add_argument("command", choices=["validate", "normalize", "card", "replay", "compose", "generate", "value", "compare", "inspect"])
     parser.add_argument("contract")
     parser.add_argument("--module")
     parser.add_argument("--traces")
@@ -23,11 +23,28 @@ def main():
     parser.add_argument("--output")
     parser.add_argument("--member")
     parser.add_argument("--input")
+    parser.add_argument("--against")
+    parser.add_argument("--next-module")
     args = parser.parse_args()
     try:
         bundle = read(args.contract)
         canonical = validate(bundle)
-        if args.command == "value":
+        if args.command == "compare":
+            from evolution import assessment
+            if not (args.module and args.against and args.next_module):
+                parser.error("compare requires --module, --against and --next-module")
+            result = assessment(bundle, read(args.against), args.module, args.next_module)
+            print(json.dumps(result, sort_keys=True))
+            if result["verdict"] == "REVISION_REUSED":
+                parser.exit(1)
+        elif args.command == "inspect":
+            from composition import digest
+            print(json.dumps({key: dict(sha256=digest(mod), imports=mod["imports"],
+                                         properties=sorted(mod["properties"]),
+                                         interactions=sorted(mod.get("interactions", {})),
+                                         observations=sorted(mod.get("observations", {}).get("members", {})))
+                              for key, mod in bundle["modules"].items()}, sort_keys=True))
+        elif args.command == "value":
             from observations import accept
             profile = bundle["modules"].get(args.module, {}).get("observations")
             if not profile or not args.member or not args.input:

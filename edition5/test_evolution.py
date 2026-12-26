@@ -25,3 +25,32 @@ class Evolution(unittest.TestCase):
         self.assertFalse(result["old_writes_fit_new_provider"])
         self.assertTrue(result["access_changed"])
         self.assertEqual(compare(new, old, key, key)["ambient"]["change"], "narrowed")
+
+
+class FullReview(unittest.TestCase):
+    def test_interaction_and_import(self):
+        from evolution import assessment
+        raw = Path(__file__).with_name("exchange.json").read_text()
+        old, new = decode(raw), decode(raw)
+        key = "org.example.exchange@1.0.0"
+        self.assertEqual(assessment(old, new, key, key)["verdict"], "IDENTICAL")
+        edge = new["modules"][key]["interactions"]["cabin"]["transitions"]["result"]
+        edge["deadline_ms"] += 1
+        new["modules"]["org.example.units@1.0.0"]["types"]["temperature"]["max"] = "86"
+        result = assessment(old, new, key, key)
+        self.assertEqual(result["verdict"], "REVISION_REUSED")
+        self.assertEqual(len(result["changed_at_same_revision"]), 2)
+        self.assertTrue(result["member_changes"][0]["path"].endswith("/deadline_ms"))
+        self.assertTrue(result["dependency_changes"])
+
+    def test_observation(self):
+        from evolution import assessment
+        from convert import convert
+        from inventory import read
+        doc = read("collection/dialect4/contracts/foundation_oa_01.json")
+        old, new = convert([doc]), convert([doc])
+        key = next(iter(old["modules"]))
+        new["modules"][key]["observations"]["purpose"] += " updated"
+        result = assessment(old, new, key, key)
+        self.assertEqual(result["member_changes"][0]["path"], "/observations/purpose")
+        self.assertEqual(result["verdict"], "REVISION_REUSED")

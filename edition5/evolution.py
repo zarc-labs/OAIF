@@ -51,11 +51,48 @@ def compare(old, new, before, after):
     return result
 
 
+def changes(left, right, path=""):
+    """Return all changed JSON pointers, including presence and type differences."""
+    if type(left) is type(right) is dict:
+        for key in sorted(left.keys() | right.keys()):
+            pointer = path + "/" + key.replace("~", "~0").replace("/", "~1")
+            if key not in left or key not in right:
+                yield {"path": pointer, "change": "added" if key in right else "removed"}
+            else:
+                yield from changes(left[key], right[key], pointer)
+    elif type(left) is not type(right) or left != right:
+        yield {"path": path, "change": "modified"}
+
+
+def assessment(old, new, before, after):
+    properties = compare(old, new, before, after)
+
+    def dependencies(doc, key):
+        pending, result = [key], {}
+        while pending:
+            current = pending.pop()
+            if current not in result:
+                result[current] = doc["modules"][current]
+                pending.extend(result[current]["imports"])
+        return result
+
+    left, right = dependencies(old, before), dependencies(new, after)
+    collisions = sorted(k for k in left.keys() & right.keys() if left[k] != right[k])
+    delta = list(changes(left[before], right[after]))
+    imports = list(changes({k: v for k, v in left.items() if k != before},
+                           {k: v for k, v in right.items() if k != after}))
+    verdict = ("REVISION_REUSED" if collisions else
+               "REVIEW_REQUIRED" if delta or imports or before != after else "IDENTICAL")
+    return dict(before=before, after=after, verdict=verdict,
+                changed_at_same_revision=collisions, member_changes=delta,
+                dependency_changes=imports, property_domains=properties)
+
+
 if __name__ == "__main__":
     if len(sys.argv) != 5:
         sys.exit("usage: evolution.py OLD NEW BEFORE_ID AFTER_ID")
     try:
         docs = [decode(Path(p).read_text(encoding="utf-8")) for p in sys.argv[1:3]]
-        print(json.dumps(compare(*docs, *sys.argv[3:]), indent=2))
+        print(json.dumps(assessment(*docs, *sys.argv[3:]), indent=2))
     except (ValueError, OSError) as exc:
         sys.exit(str(exc))

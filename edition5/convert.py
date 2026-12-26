@@ -2,7 +2,8 @@
 from pathlib import Path
 import sys
 
-from composition import digest
+import hashlib
+import json
 from inventory import read
 from migration import analyze
 from model import decode, require, shape, validate
@@ -52,7 +53,9 @@ def convert(docs):
             members[name] = dict(role=role, availability=item["availability"],
                                  payload=item["value"], purpose=item["purpose"])
         profile = dict(profile="observations@1", purpose=doc["purpose"],
-                       source_sha256=digest(doc), members=members,
+                       source_sha256=hashlib.sha256(json.dumps(
+                           doc, ensure_ascii=False, sort_keys=True, separators=(",", ":"),
+                           allow_nan=False).encode("utf-8")).hexdigest(), members=members,
                        definitions={n: definition(t) for n, t in doc["types"].items()})
         modules[key] = dict(imports=[], properties={}, types={}, observations=profile)
     result = dict(format="oaif/5.0.0-experimental", modules=modules)
