@@ -67,12 +67,14 @@ jobs:
             console.log("Validated AsyncAPI document");
           });
           JS
+      - run: python edition5/migration.py > migration.json
       - run: python edition5/inventory.py > successor.json
       - uses: actions/upload-artifact@v4
         with:
           name: successor-${{ github.sha }}
           path: |
             successor.json
+            migration.json
             api-output/*.json
             !api-output/package*.json
           if-no-files-found: error

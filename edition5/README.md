@@ -131,3 +131,11 @@ Range checks precede subtraction. No binary floating point is involved.
 The hosted artifact records source digest, boundary cases and compiler versions.
 Evidence covers generated quantity membership only. Transport, aggregate
 serialization, lifecycle enforcement and target hardware remain unqualified.
+
+## Migration review
+
+Run python edition5/migration.py to trace source observation and notification
+pairs to successor IDs. The report retains availability, purpose, payload
+dependencies and conversion gaps. Missing pairs or mismatched payloads stop
+generation. Equal declaration bodies are review candidates only. Their local
+references can resolve differently. No inherited topic is promoted automatically.
