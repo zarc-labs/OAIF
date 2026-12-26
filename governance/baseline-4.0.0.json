@@ -80,7 +80,7 @@
     },
     {
       "path": ".github/workflows/production-readiness.yml",
-      "sha256": "713972631c8b15bfc45a1a4089bc36d2cf0bdb0efc826e85de276cdebda98135",
+      "sha256": "11f7a54a41db2884235de7f1c09e79570472a0d2cb3391dc36b0630c2aeb3b48",
       "size": 2408
     },
     {
@@ -165,7 +165,7 @@
     },
     {
       "path": "RELEASE_CHECKLIST.md",
-      "sha256": "738c7fd2c4f765731f63ec760aeaf94aea145554fe8f4c6bc4d36d9bdb2f2a1b",
+      "sha256": "0ec9b4598136de6c11e8e4182da4ad80b2c0930bc21bbdcbb14336ec7697a489",
       "size": 2336
     },
     {
@@ -1655,7 +1655,7 @@
     },
     {
       "path": "governance/normative-status.json",
-      "sha256": "648f99bccf8938f73d59569adf47131c72fdea29611b7c3bea0618cac12eda00",
+      "sha256": "d1fd974e38a1cfec6656d39ea264585e4ded71546472dad81a03e3e1cac1a77c",
       "size": 179829
     },
     {
@@ -1745,7 +1745,7 @@
     },
     {
       "path": "governance/production-readiness.json",
-      "sha256": "91b5e86517a824df8931577202f8b15bc5573ccf2535aef7510fa442ef70401e",
+      "sha256": "ad2cd36d2836cc52c4661030a5715368d275921a2120ae281c15ead5677c51b1",
       "size": 1599
     },
     {
@@ -1755,7 +1755,7 @@
     },
     {
       "path": "governance/release-gates.json",
-      "sha256": "227194be8a365e8f666f7bb483558b001708541d3a415fb900f2d10247951e36",
+      "sha256": "1a5ff8f0807a2ce4251edb1a5951dcd47658ba9664e285c3d8adfaeadb8d2510",
       "size": 3157
     },
     {
@@ -1830,7 +1830,7 @@
     },
     {
       "path": "governance/relocation/review-census-95d7343.csv",
-      "sha256": "cf933ef7c4d3b54d20dba2afe66e418c101ec1030481508ccdd364f2792e3417",
+      "sha256": "ef255be4746b7aeebb4f91dd81840bbb7c889b3ef979480863a3c3aae25c6082",
       "size": 77543
     },
     {
@@ -3040,7 +3040,7 @@
     },
     {
       "path": "tests/test_release_gates.py",
-      "sha256": "30d8092b8084b39007a9591dac2c577d87c037dcf06714a18dd2bb31b281c9e6",
+      "sha256": "57f89f60b3fdcdde3a496a8dc46587bf5b172f497a46413171aec4adf721bbf2",
       "size": 34275
     },
     {
@@ -3235,12 +3235,12 @@
     },
     {
       "path": "tools/plan_audit.py",
-      "sha256": "cec9895da170e0e78b68d9e02f2c1ec406c80dac975b937d468a43bc6115d306",
+      "sha256": "8ecc4659933c90cc626f6d80f9acc6f26ad057c7cde699fce8b4301712788399",
       "size": 4835
     },
     {
       "path": "tools/production_readiness.py",
-      "sha256": "dfb9dd103870133cba6ec9a860ffdade22e75367ded97323282838439c58d4f2",
+      "sha256": "153a552d3b0a6e74b6426d6a67a05fa24cb6f4f106ce13d183204f43d6f3a8ca",
       "size": 6984
     },
     {
