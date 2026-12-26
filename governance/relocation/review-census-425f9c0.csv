@@ -230,7 +230,7 @@ extensions/records/org.example.oaif.ext.validator_delegate.json,ff8a3ba6dcf46df1
 extensions/records/org.zarc_labs.oaif.ext.derived_unit_composition.json,396e964827f203a8c02cdc8c02de9cba97e04138,8777,177,text,UTF-8 line scan; JSON parse,0,0
 extensions/records/org.zarc_labs.oaif.ext.diagnostics_coding.json,8b54101f5f06e9646c934cd1a86ded8f6a745551,10006,181,text,UTF-8 line scan; JSON parse,0,0
 extensions/records/org.zarc_labs.oaif.ext.unit_registry.json,8a9da14e8d052c6596b44e417168f2f7d771cd2b,11204,256,text,UTF-8 line scan; JSON parse,0,0
-extensions/register.json,626ba971f5fe944a06e84173212c8ff28444f84a,9119,203,text,UTF-8 line scan; JSON parse,0,0
+extensions/register.json,3b2e61d25566cf61f0c82018408ef6dfa5bd326d,9119,203,text,UTF-8 line scan; JSON parse,0,0
 extensions/schemas/derived-unit.schema.json,1dea58effeafea643f67435a987c463c345682b0,2745,37,text,UTF-8 line scan; JSON parse,0,0
 extensions/schemas/diagnostics-code.schema.json,991a2b8bef8bea76db579df283b391ae0cf699f9,2396,39,text,UTF-8 line scan; JSON parse,0,0
 extensions/schemas/record.schema.json,0df7ffa2c28b313154c2209347bd956aa283c3b7,7681,150,text,UTF-8 line scan; JSON parse,0,0
@@ -270,7 +270,7 @@ governance/capability-matrix.json,a2e48d4f0da75f273dc9e1182d72f8148fb5b105,29310
 governance/change-control.md,cd8f42e4df79365bcaf60c2595a762eb102458aa,26660,352,text,UTF-8 line scan,0,0
 governance/compatibility.json,2524b9fc348873586bc60e00c7440cbd54e38cf7,32201,520,text,UTF-8 line scan; JSON parse,0,0
 governance/completion-dashboard.md,e22722a4dc6414b5c52e6b578dc20bd9f4aca9f2,4749,115,text,UTF-8 line scan,0,0
-governance/completion-register.json,96f65736db9df3d6a6e9c9007286f368920d639e,812485,1,text,UTF-8 line scan; JSON parse,0,0
+governance/completion-register.json,f38186d73370c2faa8c68a5d7e0aa745da61be5c,812550,1,text,UTF-8 line scan; JSON parse,0,0
 governance/contract-only-scope.md,dcd02b26e7c5632b02911f94108aa1b9275cf038,10635,62,text,UTF-8 line scan,0,0
 governance/decision-model.md,bae6c4311efc869b2808065850d1d0d1ee10ccc5,14602,192,text,UTF-8 line scan,0,0
 governance/design-freeze.md,5b32d52820f9bf4378cf6159f3733a395b04c8c4,11475,104,text,UTF-8 line scan,0,0
