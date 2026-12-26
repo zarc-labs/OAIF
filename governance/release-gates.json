@@ -6,7 +6,7 @@
     "self_attested": true,
     "external_pinned_record": false,
     "expected_states_pinned_by": "tests/test_release_gates.py",
-    "limitation": "Gate states are repository records and are not independent approval or certification."
+    "limitation": "Gate states are self-attested repository records and are not independent approval or certification."
   },
   "gates": {
     "owner_design_direction": "RECORDED",
