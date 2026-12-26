@@ -1,0 +1,40 @@
+{
+  "format": "oaif.edition-scope/1",
+  "edition": "5.0.0",
+  "status": "CANDIDATE_SCOPE_UNAPPROVED",
+  "authority": "OAIF specification repository",
+  "principle": "OAIF defines portable interface contracts and declarative mappings; it does not contain production runtimes or certify implementations.",
+  "in_scope": [
+    "normative metamodel, grammar and authored semantic clauses",
+    "stable identifiers, data, unit, interaction, composition and evolution rules",
+    "approved profiles with applicability, constraints and unsupported semantics",
+    "declarative technology mappings with exact target editions, supported subsets and limitations",
+    "portable conformance vectors, expected results and evidence pointers",
+    "versioning, provenance, rights, release governance and matched documentation",
+    "optional offline authoring/reference validation tools when explicitly labeled non-normative"
+  ],
+  "out_of_scope": [
+    "runtime engines, middleware, drivers and deployment infrastructure",
+    "production SDKs and generated implementation packages",
+    "hardware qualification, performance measurement and safety certification",
+    "consumer cutover, product acceptance and downstream release management",
+    "independent implementation results unless retained as external evidence"
+  ],
+  "claim_rules": [
+    "A reference slice is not native interoperability or target qualification.",
+    "A machine audit is not semantic approval or independent review.",
+    "Historical 4.0 artifacts remain provenance and compatibility evidence, not 5.0 approval.",
+    "No 5.0 claim is promoted without a clause, an applicability decision and evidence at the candidate revision."
+  ],
+  "work_packages": {
+    "WP0": "IMPLEMENTED_IN_BRANCH_PENDING_HOSTED_RECHECK",
+    "WP1": "IMPLEMENTED_AS_CANDIDATE_SCOPE_AND_GATE_POLICY",
+    "WP2": "OPEN_SEMANTIC_APPROVAL_REQUIRED",
+    "WP3": "OPEN_SEMANTIC_APPROVAL_REQUIRED",
+    "WP4": "OPEN_REQUIREMENTS_AND_DOMAIN_REVIEW_REQUIRED",
+    "WP5": "OPEN_BINDING_DISPOSITION_AND_EXTERNAL_EVIDENCE_REQUIRED",
+    "WP6": "IN_PROGRESS_REPOSITORY_BOUNDARY_AND_DOCUMENTATION",
+    "WP7": "OPEN_INDEPENDENT_EVIDENCE_REQUIRED",
+    "WP8": "BLOCKED_UNTIL_WP1_WP7_COMPLETE"
+  }
+}
