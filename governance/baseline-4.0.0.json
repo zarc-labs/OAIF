@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "a30b778b47c944e84c47379b156c6d9a421f344b",
+  "source_revision": "69f98246b9f2bdb6c9704623fd40bebcdedc1007",
   "last_settled_verdict_run": 51876660536,
   "last_settled_verdict_tests": 1144,
   "last_settled_verdict_revision": "c5403df254c782fa5d0edff943ac072ba441ee3e",
@@ -74,8 +74,8 @@
     },
     {
       "path": ".github/workflows/edition5.yml",
-      "sha256": "34f15815e3d7213b13b2f5e0038903f873eda360c75ec01e4bec11e04925fa10",
-      "size": 5053
+      "sha256": "c346bd053f88e221e22b1b95aa9816da6348d61b7d116bba0ada2c412942ca25",
+      "size": 6736
     },
     {
       "path": ".github/workflows/publish.yml",
