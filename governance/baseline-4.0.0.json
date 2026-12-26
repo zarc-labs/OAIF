@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "f71c67ad07133814515cd44a861d17c5d477f71b",
+  "source_revision": "6c845eebfa715c7c4f68fb11203cacda46a24e47",
   "last_settled_verdict_run": 51876660536,
   "last_settled_verdict_tests": 1144,
   "last_settled_verdict_revision": "c5403df254c782fa5d0edff943ac072ba441ee3e",
@@ -714,13 +714,13 @@
     },
     {
       "path": "conformance/statement-index.json",
-      "sha256": "176962fc20b9d8ee05f0f1bdd3cd965a3b491146dd672bdcec06f346c8166b56",
-      "size": 74099
+      "sha256": "a6f908431258a27a5be2d219525e6a6048e76b79bb46386a1703b18cd35882bc",
+      "size": 74262
     },
     {
       "path": "conformance/statement-map.md",
-      "sha256": "acc2df610be4f99c9d604761bf35e761f0a5d5cc8e9080d830ec3a602b504420",
-      "size": 32337
+      "sha256": "cd800092e22c06b776539f42d9f10c7db2975fc92b79e7844e1e5a07364bf6ff",
+      "size": 32645
     },
     {
       "path": "conformance/tck-statement-map.json",
@@ -1374,8 +1374,8 @@
     },
     {
       "path": "governance/completion-register.json",
-      "sha256": "54016d0cfc00833210259964bb31606699f8c0f81f307c46c63f4751d5029969",
-      "size": 812550
+      "sha256": "fd689f047011f0ff68d879a704fabc44478ff1e7699a8f4790cbdf27d2364301",
+      "size": 812713
     },
     {
       "path": "governance/contract-only-scope.md",
@@ -1594,7 +1594,7 @@
     },
     {
       "path": "governance/relocation/review-census-95d7343.csv",
-      "sha256": "0cd2a9d831e8430a1e306bfec6ffea703d347a17c25d21a944f87a8b1d58875d",
+      "sha256": "90d19bc21a629e829b7995416a4fcf4d28b665176740fd30b428f15d081ac428",
       "size": 72223
     },
     {
