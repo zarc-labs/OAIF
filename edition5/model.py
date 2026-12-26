@@ -164,7 +164,12 @@ def validate(bundle):
     types = {}
     for key, mod in modules.items():
         match(MODULE, key)
-        shape(mod, "imports types properties" + (" interactions" if isinstance(mod, dict) and "interactions" in mod else ""))
+        require(type(mod) is dict, "E_MODULE")
+        shape(mod, "imports types properties" + "".join(
+            " " + k for k in ("interactions", "observations") if k in mod))
+        if "observations" in mod:
+            from observations import check
+            check(mod["observations"])
         imports = mod["imports"]
         require(type(imports) is list and all(type(i) is str for i in imports)
                 and imports == sorted(set(imports)) and set(imports) <= modules.keys(),
@@ -173,7 +178,7 @@ def validate(bundle):
             require(type(mod[field]) is dict, "E_MAP")
             for name in mod[field]:
                 match(NAME, name)
-        require(mod["types"] or mod["properties"] or mod.get("interactions"), "E_EMPTY")
+        require(mod["types"] or mod["properties"] or mod.get("interactions") or mod.get("observations"), "E_EMPTY")
         for name, spec in mod["types"].items():
             shape(spec, "unit min max step")
             match(r"K|Cel|m/s|Pa|V|A|1", spec["unit"])
@@ -188,6 +193,9 @@ def validate(bundle):
     for key, mod in modules.items():
         interactions = mod.get("interactions", {})
         require(type(interactions) is dict, "E_INTERACTIONS")
+        observed = mod.get("observations", {}).get("members", {})
+        require(observed.keys().isdisjoint(interactions) and
+                observed.keys().isdisjoint(mod["properties"]), "E_COLLISION")
         for name, machine in interactions.items():
             match(NAME, name)
             require(name not in mod["properties"], "E_COLLISION")

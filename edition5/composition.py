@@ -30,7 +30,8 @@ def compose(bundle, view, lock=None):
                 require(module in modules, "E_MODULE")
                 definition = modules[module]
                 require(member in definition["properties"] or
-                        member in definition.get("interactions", {}), "E_MEMBER")
+                        member in definition.get("interactions", {}) or
+                        member in definition.get("observations", {}).get("members", {}), "E_MEMBER")
                 used.add(module)
                 table[instance + "/" + alias] = ref
     require(needed and offered and needed.keys().isdisjoint(offered), "E_ROLES")

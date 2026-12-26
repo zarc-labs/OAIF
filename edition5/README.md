@@ -139,3 +139,29 @@ pairs to successor IDs. The report retains availability, purpose, payload
 dependencies and conversion gaps. Missing pairs or mismatched payloads stop
 generation. Equal declaration bodies are review candidates only. Their local
 references can resolve differently. No inherited topic is promoted automatically.
+
+## Executable collection migration and bindings
+
+    python edition5/convert.py > migrated.json
+    python edition5/author.py card migrated.json
+    python edition5/source_cases.py > source-cases.jsonl
+    python edition5/wire.py migrated.json source-cases.jsonl
+
+The last command needs the four Python packages pinned in the hosted workflow.
+The converter takes zero arguments for the indexed collection or explicit
+collection contract paths. Each source identity and revision becomes a module.
+The observations@1 profile preserves distinct read and notification roles,
+availability, purpose, source digest, coded symbols, optional fields, tagged
+alternatives, sequence bounds, UTF-8 byte limits, octets and exact numeric
+bounds with units. It makes no promise of ordered or guaranteed delivery.
+Use author.py value with --module, --member and --input to check a value.
+Only the seven forms exercised by the collection are admitted for conversion.
+Unknown constraints stop conversion. Existing source files and consumers are unchanged.
+
+The wire campaign tests a restricted canonical envelope containing module,
+member and value. JSON, CBOR and MessagePack carry the data tree. Avro uses
+a schemaless three-string record with canonical JSON inside the value field.
+CloudEvents uses structured JSON with explicit event IDs and an SDK parse check.
+Only the emitted encoding is accepted. These checks cover value preservation
+and OAIF rejection decisions, without broker delivery or independent peer claims.
+Hosted artifacts contain the converted bundle, original cases and counts by binding.

@@ -33,6 +33,10 @@ def project(bundle):
     paths, channels, operations, report = {}, {}, {}, []
     info = {"title": "OAIF experimental exchange", "version": bundle["format"].split("/")[1]}
     for key, module in sorted(bundle["modules"].items()):
+        for name in module.get("observations", {}).get("members", {}):
+            report.append(dict(target="HTTP-OPENAPI/ASYNCAPI", member=key + "/" + name,
+                               payload="NOT_REPRESENTABLE",
+                               reason="Observation profile needs separate payload mapping."))
         for name, prop in module["properties"].items():
             ref = key + "/" + name
             body = {"application/json": {"schema": schema(bundle, prop["type"])}}

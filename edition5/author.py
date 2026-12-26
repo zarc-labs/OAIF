@@ -14,18 +14,26 @@ def read(path):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["validate", "normalize", "card", "replay", "compose", "generate"])
+    parser.add_argument("command", choices=["validate", "normalize", "card", "replay", "compose", "generate", "value"])
     parser.add_argument("contract")
     parser.add_argument("--module")
     parser.add_argument("--traces")
     parser.add_argument("--view")
     parser.add_argument("--lock")
     parser.add_argument("--output")
+    parser.add_argument("--member")
+    parser.add_argument("--input")
     args = parser.parse_args()
     try:
         bundle = read(args.contract)
         canonical = validate(bundle)
-        if args.command == "generate":
+        if args.command == "value":
+            from observations import accept
+            profile = bundle["modules"].get(args.module, {}).get("observations")
+            if not profile or not args.member or not args.input:
+                parser.error("value requires an observation module, --member and --input")
+            print(json.dumps(accept(profile, args.member, read(args.input)), sort_keys=True))
+        elif args.command == "generate":
             if not args.output:
                 parser.error("generate requires --output")
             print(json.dumps(generate(bundle, args.output), sort_keys=True))
@@ -43,6 +51,8 @@ def main():
         elif args.command == "card":
             for key, module in sorted(bundle["modules"].items()):
                 print(key)
+                for name, obs in sorted(module.get("observations", {}).get("members", {}).items()):
+                    print("  ", name, obs["role"], obs["availability"], obs["payload"])
                 for name, prop in sorted(module["properties"].items()):
                     print("  ", name, prop["access"], prop["type"])
                 for name, spec in sorted(module.get("interactions", {}).items()):
