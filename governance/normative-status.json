@@ -2,12 +2,12 @@
   "actor": "DELEGATED_AGENT",
   "baseline_revision": "b3ee4be66669e742033a3a48876c42e82519b568",
   "counts": {
-    "informative": 525,
+    "informative": 565,
     "normative": 29,
     "historical": 24,
     "rationale": 20,
     "compatibility": 1,
-    "rows": 599
+    "rows": 639
   },
   "format": "oaif.normative-status/4.0.0",
   "generated_by": "governance/adr/derive-normative-status.py",
@@ -72,6 +72,11 @@
     },
     ".github/workflows/coverage-report.yml": {
       "basis": "R15; ledger MIGRATE/ci-workflow -- CI process artifact; it enforces, it does not oblige an implementer",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    ".github/workflows/edition5.yml": {
+      "basis": "R15; ledger UNLISTED/unclassified -- CI process artifact; it enforces, it does not oblige an implementer",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
@@ -941,6 +946,201 @@
       "status": "informative"
     },
     "docs/versioning.md": {
+      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "edition5/README.md": {
+      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "edition5/author.py": {
+      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "edition5/check_values.mjs": {
+      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "edition5/composition.py": {
+      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "edition5/convert.py": {
+      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "edition5/evolution.py": {
+      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "edition5/exchange.json": {
+      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "edition5/export_api.py": {
+      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "edition5/inventory.py": {
+      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "edition5/migration.py": {
+      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "edition5/model.py": {
+      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "edition5/native.py": {
+      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "edition5/observations.py": {
+      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "edition5/package_cli.py": {
+      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "edition5/profile_review.py": {
+      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "edition5/proto_values.py": {
+      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "edition5/quantities.py": {
+      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "edition5/review-boundaries.json": {
+      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "edition5/review-findings.json": {
+      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "edition5/review.py": {
+      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "edition5/source_cases.py": {
+      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "edition5/stream-trace.json": {
+      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "edition5/stream.json": {
+      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "edition5/streams.py": {
+      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "edition5/temperature.json": {
+      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "edition5/test_api.py": {
+      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "edition5/test_behavior.py": {
+      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "edition5/test_candidate.py": {
+      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "edition5/test_composition.py": {
+      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "edition5/test_convert.py": {
+      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "edition5/test_evolution.py": {
+      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "edition5/test_migration.py": {
+      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "edition5/test_native.py": {
+      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "edition5/test_streams.py": {
+      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "edition5/test_units.py": {
+      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "edition5/traces.json": {
+      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "edition5/values.mjs": {
+      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "edition5/view.json": {
+      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "edition5/wire.py": {
       "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
       "review_status": "NOT_RECORDED",
       "status": "informative"
