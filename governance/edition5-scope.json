@@ -36,5 +36,30 @@
     "WP6": "IN_PROGRESS_REPOSITORY_BOUNDARY_AND_DOCUMENTATION",
     "WP7": "OPEN_INDEPENDENT_EVIDENCE_REQUIRED",
     "WP8": "BLOCKED_UNTIL_WP1_WP7_COMPLETE"
+  },
+  "realization_policy": {
+    "oaif_role": "contract_only",
+    "realization_locations": [
+      "ZARC",
+      "ZARC-Studio",
+      "OAIF-verification",
+      "other explicitly identified external implementation repositories"
+    ],
+    "oaif_may_contain": [
+      "normative contract language",
+      "declarative mappings",
+      "portable vectors",
+      "optional offline reference validator",
+      "provenance and evidence pointers"
+    ],
+    "oaif_must_not_be_required_to_contain": [
+      "production runtime",
+      "production SDK",
+      "middleware or protocol stack",
+      "driver or hardware integration",
+      "deployment system",
+      "product qualification"
+    ],
+    "claim_boundary": "OAIF may describe and test contract semantics locally, but does not claim that an external realization interoperates or is qualified unless separately evidenced."
   }
 }
