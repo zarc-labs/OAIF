@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "7984cbf9cac508f33ff1e0bd0ad8a4ece7ea43ae",
+  "source_revision": "e34fc4b4be281dc2eafd1c1e88c077c24d248a95",
   "last_settled_verdict_run": 51862812834,
   "last_settled_verdict_tests": 1143,
   "last_settled_verdict_revision": "8db90fd96fa2784e4e66ad38554f1f92163fd499",
@@ -1174,7 +1174,7 @@
     },
     {
       "path": "extensions/register.json",
-      "sha256": "ffc0c14fe20b676458de26b6e599113f33603142a46396969341bb1fd7867d15",
+      "sha256": "22253b7e7944bff50e76b045ea27c5eba75569049ce301e0835029cf2de82bb3",
       "size": 9119
     },
     {
@@ -1374,8 +1374,8 @@
     },
     {
       "path": "governance/completion-register.json",
-      "sha256": "c56d5a675b4bf60dcb744f1cdd5c52058fbf10c4672f42a4310d80f8ff9b6c9f",
-      "size": 812485
+      "sha256": "54016d0cfc00833210259964bb31606699f8c0f81f307c46c63f4751d5029969",
+      "size": 812550
     },
     {
       "path": "governance/contract-only-scope.md",
@@ -1419,8 +1419,8 @@
     },
     {
       "path": "governance/normative-status.json",
-      "sha256": "d33c6eee1bf519ff1ea500e0a80f8bfbb9820dd9975c0e9d63d978fc6d3a19d7",
-      "size": 168824
+      "sha256": "d2507f49b5c7e8307f7cf41ce143b2e201f373f700cea74d3716f442588c0ea1",
+      "size": 169089
     },
     {
       "path": "governance/owner-decisions-2026-12-22.md",
@@ -1593,8 +1593,8 @@
       "size": 19166
     },
     {
-      "path": "governance/relocation/review-census-1ed5250.csv",
-      "sha256": "b5ef5753d332629b59d3911cd254e0bf5155baf7a103cfc6586b5d5044dec468",
+      "path": "governance/relocation/review-census-425f9c0.csv",
+      "sha256": "03dca05483017eaad62c2a7051ba21748a839b946beb9884dcbeb303f3a66da8",
       "size": 72223
     },
     {
