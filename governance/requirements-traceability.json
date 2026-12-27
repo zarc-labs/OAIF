@@ -558,7 +558,13 @@
       "applicability": "contract",
       "clause": "specification/core.md#oaif2-024",
       "checks": [],
-      "review": "manual"
+      "review": "manual",
+      "disposition": {
+        "status": "OPEN_MANUAL_REVIEW",
+        "criteria": "Verify diagnostics correlation, session and trust constraints against the normative clause; no runtime claim is made.",
+        "owner": "independent specification reviewer",
+        "evidence": "NOT_AVAILABLE_IN_OAIF"
+      }
     },
     {
       "id": "OAIF2-025",
@@ -663,7 +669,13 @@
       "applicability": "contract",
       "clause": "specification/core.md#oaif2-034",
       "checks": [],
-      "review": "manual"
+      "review": "manual",
+      "disposition": {
+        "status": "OPEN_MANUAL_REVIEW",
+        "criteria": "Define admissible provider-capability evidence and refusal conditions without claiming a provider exists.",
+        "owner": "domain owner and independent specification reviewer",
+        "evidence": "NOT_AVAILABLE_IN_OAIF"
+      }
     },
     {
       "id": "OAIF2-035",
@@ -968,7 +980,13 @@
       "applicability": "contract",
       "clause": "specification/core.md#oaif2-069",
       "checks": [],
-      "review": "manual"
+      "review": "manual",
+      "disposition": {
+        "status": "OPEN_MANUAL_REVIEW",
+        "criteria": "Review every projection relationship and confirm resolved, lossy and refused mappings are classified.",
+        "owner": "binding editor and independent specification reviewer",
+        "evidence": "NOT_AVAILABLE_IN_OAIF"
+      }
     },
     {
       "id": "OAIF2-070",
@@ -1008,7 +1026,13 @@
       "applicability": "contract",
       "clause": "specification/core.md#oaif2-074",
       "checks": [],
-      "review": "manual"
+      "review": "manual",
+      "disposition": {
+        "status": "OPEN_EXTERNAL_APPLICABILITY",
+        "criteria": "Name the external authority required for undecidable semantics; OAIF must not infer the result.",
+        "owner": "domain owner",
+        "evidence": "NOT_AVAILABLE_IN_OAIF"
+      }
     },
     {
       "id": "OAIF2-075",
@@ -1144,7 +1168,13 @@
       "applicability": "contract",
       "clause": "specification/core.md#oaif2-088",
       "checks": [],
-      "review": "manual"
+      "review": "manual",
+      "disposition": {
+        "status": "OPEN_MANUAL_REVIEW",
+        "criteria": "Verify contract/deployment ownership boundaries and ensure no deployment assessment is inferred.",
+        "owner": "independent specification reviewer",
+        "evidence": "NOT_AVAILABLE_IN_OAIF"
+      }
     },
     {
       "id": "OAIF2-089",
@@ -1162,7 +1192,13 @@
       "applicability": "contract",
       "clause": "specification/core.md#oaif2-090",
       "checks": [],
-      "review": "manual"
+      "review": "manual",
+      "disposition": {
+        "status": "OPEN_MANUAL_REVIEW",
+        "criteria": "Rebuild derived-document consistency and record the exact input/output relationship.",
+        "owner": "release evidence owner",
+        "evidence": "NOT_AVAILABLE_IN_OAIF"
+      }
     },
     {
       "id": "OAIF2-091",
@@ -1263,7 +1299,13 @@
       "applicability": "contract",
       "clause": "specification/core.md#oaif2-100",
       "checks": [],
-      "review": "manual"
+      "review": "manual",
+      "disposition": {
+        "status": "OPEN_MANUAL_REVIEW",
+        "criteria": "Verify omission, approximation and mismatch refusal for every declared carrier and manifest.",
+        "owner": "independent specification reviewer",
+        "evidence": "NOT_AVAILABLE_IN_OAIF"
+      }
     },
     {
       "id": "OAIF2-101",
@@ -1313,5 +1355,14 @@
       "checks": [],
       "review": "inventory"
     }
-  ]
+  ],
+  "manual_review_policy": {
+    "status": "OPEN",
+    "rule": "Manual or external obligations are never read as passed by automated checks. They remain explicit until an authorized reviewer records evidence at an exact revision.",
+    "statuses": [
+      "OPEN_MANUAL_REVIEW",
+      "OPEN_EXTERNAL_APPLICABILITY"
+    ],
+    "non_claim": "No disposition in this object is independent review, legal clearance, interoperability evidence or release authorization."
+  }
 }
