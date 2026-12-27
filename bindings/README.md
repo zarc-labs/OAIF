@@ -12,3 +12,5 @@ qualify their implementation.
 ## Additional projection rules
 
 `projections.json` defines partial, one-way design mappings. Each source requires the stated metadata. Refuse the projection when a refusal condition holds or a listed loss affects a mandatory obligation. These rows grant no wire profile, native support or interoperability claim.
+
+Target editions identify design inputs for review. The DBC subset is locally defined. No target is admitted for protocol conformance or rights clearance by this table.

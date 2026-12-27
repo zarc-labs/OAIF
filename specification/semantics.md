@@ -2,7 +2,7 @@
 
 The key words MUST, MUST NOT and MAY in this document are to be read as described in
 `specification/core.md`. This document states the semantics the candidate description
-language attaches to the obligations of mission section 7, and it states, obligation by
+language attaches to the obligations of the core obligation register, and it states, obligation by
 obligation, which of them are decidable from a declaration, which are declarative maps
 over vocabulary that exists elsewhere in the specification, and which are out of reach of
 any description language and MUST be reported as out of reach rather than approximated.
@@ -14,7 +14,7 @@ declaration, never a correct implementation.
 ## 1. Scope and method
 
 Every semantic obligation is assigned exactly one of three homes, and the assignment is
-enumerated by `oaif.semantics.SEMANTIC_ITEMS` keyed by the mission's own bullet text:
+enumerated by `oaif.semantics.SEMANTIC_ITEMS` by semantic topic:
 
 * a core rule: a check the tool performs on declarations it already admits,
 * a declarative rule: a closed map from a semantic state to the declaration syntax that
@@ -101,7 +101,7 @@ names the exact extremum a domain reaches. `oaif/value.py` applies this single p
 
 Scaling in the restricted model projections is the identity affine (scale 1, offset 0):
 the physical interval written beside a raw interval MUST be its image under that affine
-pair, which is what `oaif/models.py` checks while emitting a DBC signal declaration. Any
+pair when projecting a DBC signal declaration. Any
 other scaling pair needs an admitted mapping and is refused by the projections here.
 
 ## 5. Time: stamps and uncertainty
@@ -196,19 +196,6 @@ the canonical key `<contract-id>@<version>` plus the sorted, duplicate-free prof
 list; declaration order of profiles is authorial and MUST NOT affect the key. A variant
 whose id, version or profile tokens fall outside the shared grammars is refused.
 
-## 11. Enforcement, and what remains proposal
+## 11. Enforcement scope
 
-Decided here: identity and pin grammars (`oaif/value.py` via `oaif.semantics.check_pin`),
-the exceptional-value admission policy (`oaif/value.py`), the identity URN form and the
-fixed-point/affine consistency of every emitted model projection (`oaif/models.py`), and
-the ruled tables above, each exercised with matched near-miss refusals by
-`tests/test_semantics.py`. The capability-by-technology-family state of every mission
-section 6 item is recorded in `governance/capability-matrix.json`, whose shape is gated
-by `oaif.semantics.check_matrix` through `tests/test_capability_matrix.py`.
-
-Not yet folded into the shared contract validator (`oaif/contract.py`, owned by the
-integrator): the unit-requires-bound pairing, the error-symbol-shadows-outcome refusal,
-the timestamp profile inside timing facets, and frame-membership of the robotics facet.
-Until that fold lands, these rules are enforced at the semantic layer and by this
-document's MUSTs, and a validator that accepts a declaration this section refuses is a
-finding to file, not a license to skip the rule.
+The external verifier tests boolean admission, exact fixed-point grids, timestamps, rotation, quality, validity, dependency cycles and variant identity in tests/test_semantic_primitives.py. A standalone primitive check does not imply enforcement across every facet. Review quantity bounds, error-symbol collisions, timestamp use and robotics frame membership separately when applying those rules to a complete declaration. The capability matrix lists the admitted contract topics.

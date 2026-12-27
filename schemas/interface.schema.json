@@ -3,7 +3,7 @@
   "$id": "https://zarc-labs.github.io/OAIF/schemas/4/interface.schema.json",
   "title": "OAIF interface contract structure",
   "description": "Structural shape for an OAIF interface contract. Semantic validation is defined by the OAIF specification and performed by the offline checker. This schema is contract-only and does not describe a runtime, transport, product or qualification result.",
-  "x-oaif-normative-status": "COMPATIBILITY",
+  "x-oaif-normative-status": "NORMATIVE",
   "x-oaif-grammar-identity": "oaif/3.0.0",
   "$defs": {
     "name": {

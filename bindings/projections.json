@@ -126,5 +126,77 @@
     "projection": "Map numeric samples to channel and timestamp to master channel",
     "refuse": "Unspecified time base or conversion",
     "loss": "Live delivery semantics are lost"
+  },
+  {
+    "target": "AUTOSAR Classic",
+    "edition": "R23-11",
+    "source": "property",
+    "projection": "Map data element and primitive type to a sender-receiver interface",
+    "refuse": "Missing data type or conflicting directions",
+    "loss": "Runnable scheduling stays external"
+  },
+  {
+    "target": "AUTOSAR Adaptive",
+    "edition": "R23-11",
+    "source": "operation",
+    "projection": "Map explicit inputs and outputs to service method arguments",
+    "refuse": "Ambiguous result or missing service identity",
+    "loss": "Service discovery and transport are external"
+  },
+  {
+    "target": "Automotive Ethernet",
+    "edition": "IEEE 802.3-2022",
+    "source": "bounded frame",
+    "projection": "Map declared payload length and link identity to frame budget metadata",
+    "refuse": "Payload exceeds stated MTU",
+    "loss": "Physical timing and link availability are excluded"
+  },
+  {
+    "target": "uProtocol",
+    "edition": "uProtocol 1.0",
+    "source": "event",
+    "projection": "Map a declared topic URI and payload type to a publish message description",
+    "refuse": "Missing URI or incompatible payload encoding",
+    "loss": "Delivery and routing remain external"
+  },
+  {
+    "target": "Sparkplug",
+    "edition": "3.0.0",
+    "source": "sample",
+    "projection": "Map a named typed value to a node metric with explicit timestamp",
+    "refuse": "Missing node identity or unrepresentable type",
+    "loss": "Birth and death handling remain external"
+  },
+  {
+    "target": "AMQP",
+    "edition": "1.0",
+    "source": "event",
+    "projection": "Map subject and opaque byte payload to message properties and data section",
+    "refuse": "Missing address or unsupported transfer requirement",
+    "loss": "Settlement and retry policies are external"
+  },
+  {
+    "target": "ASAM OSI",
+    "edition": "3.5.0",
+    "source": "environment sample",
+    "projection": "Map explicitly identified objects to ground truth entries in a common frame",
+    "refuse": "Missing frame or ambiguous object IDs",
+    "loss": "Sensor uncertainty requires additional modeling"
+  },
+  {
+    "target": "DBC",
+    "edition": "OAIF DBC subset 1",
+    "source": "integer signal",
+    "projection": "Map declared start bit, width, byte order, signedness, scale and offset to a signal",
+    "refuse": "Signal overlaps another slot or scale lacks an exact representation",
+    "loss": "Multiplexing excluded"
+  },
+  {
+    "target": "FIBEX",
+    "edition": "4.1.2",
+    "source": "signal",
+    "projection": "Map a typed source signal to an explicit PDU instance and bit position",
+    "refuse": "Missing PDU reference or overlapping bit positions",
+    "loss": "Topology and scheduling remain external"
   }
 ]
