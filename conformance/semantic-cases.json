@@ -82,7 +82,11 @@
           "kind": "property",
           "type": "float32",
           "access": "read",
-          "unit": "Cel"
+          "unit": "Cel",
+          "range": [
+            "85",
+            "-40"
+          ]
         }
       }
     },
@@ -795,5 +799,349 @@
       ]
     },
     "result": "REFUSE"
+  },
+  {
+    "id": "R2-unit-negative",
+    "operation": "validate",
+    "input": {
+      "format": "oaif/3.0.0",
+      "id": "org.example.cabin_temperature",
+      "version": "1.0.0",
+      "description": "Reports the current cabin temperature.",
+      "members": {
+        "temperature": {
+          "kind": "property",
+          "type": "float32",
+          "access": "read",
+          "unit": "Cel"
+        }
+      }
+    },
+    "result": "REFUSE"
+  },
+  {
+    "id": "R4-event-unit-negative",
+    "operation": "validate",
+    "input": {
+      "format": "oaif/3.0.0",
+      "id": "org.example.cabin_temperature",
+      "version": "1.0.0",
+      "description": "Reports the current cabin temperature.",
+      "members": {
+        "temperature_changed": {
+          "kind": "event",
+          "type": "float32",
+          "unit": "Cel"
+        }
+      }
+    },
+    "result": "REFUSE"
+  },
+  {
+    "id": "R4-stream-unit-negative",
+    "operation": "validate",
+    "input": {
+      "format": "oaif/3.0.0",
+      "id": "org.example.cabin_temperature",
+      "version": "1.0.0",
+      "description": "Reports the current cabin temperature.",
+      "members": {
+        "temperature_samples": {
+          "kind": "stream",
+          "type": "float32",
+          "unit": "Cel"
+        }
+      }
+    },
+    "result": "REFUSE"
+  },
+  {
+    "id": "R2-alias-positive",
+    "operation": "validate",
+    "input": {
+      "format": "oaif/3.0.0",
+      "id": "org.example.cabin_temperature",
+      "version": "1.0.0",
+      "description": "Reports the current cabin temperature.",
+      "members": {
+        "temperature": {
+          "kind": "property",
+          "type": "Temperature",
+          "access": "read"
+        }
+      },
+      "types": {
+        "Temperature": {
+          "kind": "scalar",
+          "base": "float32",
+          "unit": "Cel",
+          "range": [
+            "-40",
+            "85"
+          ]
+        }
+      }
+    },
+    "result": "ACCEPT"
+  },
+  {
+    "id": "R2-alias-unit-negative",
+    "operation": "validate",
+    "input": {
+      "format": "oaif/3.0.0",
+      "id": "org.example.cabin_temperature",
+      "version": "1.0.0",
+      "description": "Reports the current cabin temperature.",
+      "members": {
+        "temperature": {
+          "kind": "property",
+          "type": "Temperature",
+          "access": "read"
+        }
+      },
+      "types": {
+        "Temperature": {
+          "kind": "scalar",
+          "base": "float32",
+          "unit": "Cel"
+        }
+      }
+    },
+    "result": "REFUSE"
+  },
+  {
+    "id": "R2-widen-negative",
+    "operation": "validate",
+    "input": {
+      "format": "oaif/3.0.0",
+      "id": "org.example.cabin_temperature",
+      "version": "1.0.0",
+      "description": "Reports the current cabin temperature.",
+      "members": {
+        "temperature": {
+          "kind": "property",
+          "type": "Temperature",
+          "access": "read",
+          "range": [
+            "-41",
+            "85"
+          ]
+        }
+      },
+      "types": {
+        "Temperature": {
+          "kind": "scalar",
+          "base": "float32",
+          "unit": "Cel",
+          "range": [
+            "-40",
+            "85"
+          ]
+        }
+      }
+    },
+    "result": "REFUSE"
+  },
+  {
+    "id": "R2-conflict-negative",
+    "operation": "validate",
+    "input": {
+      "format": "oaif/3.0.0",
+      "id": "org.example.cabin_temperature",
+      "version": "1.0.0",
+      "description": "Reports the current cabin temperature.",
+      "members": {
+        "temperature": {
+          "kind": "property",
+          "type": "Temperature",
+          "access": "read",
+          "unit": "K",
+          "range": [
+            "0",
+            "40"
+          ]
+        }
+      },
+      "types": {
+        "Temperature": {
+          "kind": "scalar",
+          "base": "float32",
+          "unit": "Cel",
+          "range": [
+            "-40",
+            "85"
+          ]
+        }
+      }
+    },
+    "result": "REFUSE"
+  },
+  {
+    "id": "R2-narrow-positive",
+    "operation": "validate",
+    "input": {
+      "format": "oaif/3.0.0",
+      "id": "org.example.cabin_temperature",
+      "version": "1.0.0",
+      "description": "Reports the current cabin temperature.",
+      "members": {
+        "temperature": {
+          "kind": "property",
+          "type": "Temperature",
+          "access": "read",
+          "range": [
+            "-40",
+            "0"
+          ]
+        }
+      },
+      "types": {
+        "Temperature": {
+          "kind": "scalar",
+          "base": "float32",
+          "unit": "Cel",
+          "range": [
+            "-40",
+            "85"
+          ]
+        }
+      }
+    },
+    "result": "ACCEPT"
+  },
+  {
+    "id": "R2-boundary-positive",
+    "operation": "validate",
+    "input": {
+      "format": "oaif/3.0.0",
+      "id": "org.example.cabin_temperature",
+      "version": "1.0.0",
+      "description": "Reports the current cabin temperature.",
+      "members": {
+        "temperature": {
+          "kind": "property",
+          "type": "float32",
+          "access": "read",
+          "unit": "Cel",
+          "range": [
+            "0",
+            "0"
+          ]
+        }
+      }
+    },
+    "result": "ACCEPT"
+  },
+  {
+    "id": "R4-event-unit-positive",
+    "operation": "validate",
+    "input": {
+      "format": "oaif/3.0.0",
+      "id": "org.example.cabin_temperature",
+      "version": "1.0.0",
+      "description": "Reports the current cabin temperature.",
+      "members": {
+        "temperature_changed": {
+          "kind": "event",
+          "type": "float32",
+          "unit": "Cel",
+          "range": [
+            "-40",
+            "85"
+          ]
+        }
+      }
+    },
+    "result": "ACCEPT"
+  },
+  {
+    "id": "R4-stream-unit-positive",
+    "operation": "validate",
+    "input": {
+      "format": "oaif/3.0.0",
+      "id": "org.example.cabin_temperature",
+      "version": "1.0.0",
+      "description": "Reports the current cabin temperature.",
+      "members": {
+        "temperature_samples": {
+          "kind": "stream",
+          "type": "float32",
+          "unit": "Cel",
+          "range": [
+            "-40",
+            "85"
+          ]
+        }
+      }
+    },
+    "result": "ACCEPT"
+  },
+  {
+    "id": "R7-identity-positive",
+    "operation": "compare",
+    "input": {
+      "format": "oaif/3.0.0",
+      "id": "org.example.cabin_temperature",
+      "version": "1.0.2",
+      "description": "Updated wording for the same cabin temperature property.",
+      "members": {
+        "temperature": {
+          "kind": "property",
+          "type": "float32",
+          "access": "read",
+          "unit": "Cel",
+          "range": [
+            "-40",
+            "85"
+          ]
+        }
+      }
+    },
+    "result": "SAME_DECLARATION"
+  },
+  {
+    "id": "R7-removed-negative",
+    "operation": "compare",
+    "input": {
+      "format": "oaif/3.0.0",
+      "id": "org.example.cabin_temperature",
+      "version": "1.0.1",
+      "description": "Reports the current cabin temperature.",
+      "members": {
+        "temperature": {
+          "kind": "property",
+          "type": "float32",
+          "access": "read"
+        }
+      }
+    },
+    "result": "NOT_PROVEN"
+  },
+  {
+    "id": "R7-added-negative",
+    "operation": "compare",
+    "input": {
+      "format": "oaif/3.0.0",
+      "id": "org.example.cabin_temperature",
+      "version": "1.0.1",
+      "description": "Reports the current cabin temperature.",
+      "members": {
+        "temperature": {
+          "kind": "property",
+          "type": "float32",
+          "access": "read",
+          "unit": "Cel",
+          "range": [
+            "-40",
+            "85"
+          ]
+        },
+        "sample": {
+          "kind": "event",
+          "type": "uint32"
+        }
+      }
+    },
+    "result": "NOT_PROVEN"
   }
 ]
