@@ -1083,7 +1083,7 @@
       "format": "oaif/3.0.0",
       "id": "org.example.cabin_temperature",
       "version": "1.0.2",
-      "description": "Reports the current cabin temperature.",
+      "description": "Updated wording for the same cabin temperature property.",
       "members": {
         "temperature": {
           "kind": "property",

@@ -15,3 +15,5 @@
 Each file here declares its canonical identity under the one base https://zarc-labs.github.io/OAIF/schemas/4/, and a schema may reference a sibling of that set by its bare file name instead of restating it: review-payload.schema.json references value.schema.json for the review document it wraps, so the envelope cannot decide differently from the schema the checker applies to the same bytes. A schema that carries such a reference is therefore not self-contained: resolving it needs the referenced file. The external reference checker resolves it from the repository checkout without retrieving anything, refusing a missing sibling as an incomplete checkout rather than validating a document against nothing. Reference resolution carries no normative weight: it admits nothing, approves nothing and qualifies nothing.
 
 The specifications and schemas are versioned together. Reconcile contradictions before admission.
+
+The projections.schema.json schema governs the declarative projection register. Each target carries its own closed input schema, reviewed loss statement and references to positive and negative metadata cases.
