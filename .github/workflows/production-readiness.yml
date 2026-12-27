@@ -8,7 +8,7 @@ on:
 permissions:
   contents: read
 env:
-  VERIFIER: 5ad2da12adbcef631f916a99f673ab6f5d372e03
+  VERIFIER: d227e845a1e0cf7ef0555acaa346de1a407c0f6f
 jobs:
   readiness:
     runs-on: ubuntu-24.04
