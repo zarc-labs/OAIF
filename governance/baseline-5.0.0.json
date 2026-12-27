@@ -1,12 +1,12 @@
 {
   "format": "oaif.baseline/5.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "13edaa16ad3af942310f3f92f66f97738aeaab63",
+  "source_revision": "c8b998f1636a0d77ee090c21a895fd1259ae6d47",
   "last_settled_verdict_run": 52108027142,
   "last_settled_verdict_tests": 234,
   "last_settled_verdict_revision": "c8b998f1636a0d77ee090c21a895fd1259ae6d47",
-  "verdict_at_source_revision": false,
-  "verdict_revision_relation": "UNDETERMINED_HISTORY_ABSENT",
+  "verdict_at_source_revision": true,
+  "verdict_revision_relation": "EQUAL_TO_FROZEN_REVISION",
   "counts": {
     "catalog_entries": 15,
     "executable_slices": 15,
