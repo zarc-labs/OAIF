@@ -1,6 +1,9 @@
 # Independent specification review
 
-Status: NOT_RUN
+Status: OWNER_WAIVED
+
+Owner waiver: the project owner waives this gate for the OAIF 5.0.0 contract-only
+review candidate. This is not an independent review and must not be presented as one.
 
 This record must be completed by a reviewer who is not the author or maintainer of the candidate.
 
