@@ -484,7 +484,7 @@ def build(verdict_run: int, verdict_tests: int, verdict_revision: str,
     # The two version categories meet here. MANIFEST above carries the release the freeze attests, so
     # a re-pin is addressed to a candidate; this ``format`` token carries the interface grammar the
     # frozen bytes speak, which a patch release does not move.
-    return {"format": f"oaif.baseline/{GRAMMAR_IDENTITY}", "status": "FROZEN_REVIEW_CANDIDATE",
+    return {"format": f"oaif.baseline/{__version__}", "status": "FROZEN_REVIEW_CANDIDATE",
             "source_revision": revision, "last_settled_verdict_run": verdict_run,
             "last_settled_verdict_tests": verdict_tests,
             "last_settled_verdict_revision": verdict_revision,
