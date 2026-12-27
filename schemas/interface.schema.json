@@ -76,7 +76,21 @@
             "kind",
             "base"
           ],
-          "additionalProperties": false
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "required": [
+                  "unit"
+                ]
+              },
+              "then": {
+                "required": [
+                  "range"
+                ]
+              }
+            }
+          ]
         },
         {
           "type": "object",
@@ -479,7 +493,21 @@
             "type",
             "access"
           ],
-          "additionalProperties": false
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "required": [
+                  "unit"
+                ]
+              },
+              "then": {
+                "required": [
+                  "range"
+                ]
+              }
+            }
+          ]
         },
         {
           "type": "object",
