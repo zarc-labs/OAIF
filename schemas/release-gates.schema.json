@@ -49,5 +49,6 @@
         "type": "string"
       }
     }
-  }
+  },
+  "$id": "https://zarc-labs.github.io/OAIF/schemas/5/release-gates.schema.json"
 }
