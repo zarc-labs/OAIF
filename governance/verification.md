@@ -1,14 +1,7 @@
-# Verification record
+# Candidate verification
 
-OAIF verification is repository-owned contract verification. The current audit
-runs the validator, semantic contract tests, declarative catalog checks,
-requirements checks, and baseline verification in CI.
+The workflow checks out the exact GitHub event SHA and the pinned external verifier separately. A disposable copy hosts validation. The verifier compares every tracked byte against the Git tree and runs the semantic cases and regression suite. A successful job uploads candidate.json containing the revision, verifier, run, attempt, file inventory and executed test count.
 
-The resulting status is a contract review candidate. It is not independent
-review, external interoperability evidence, legal clearance, or production
-authorization.
+For publication use only a successful main push run at the proposed release commit. Compare every listed path, mode, size and digest to that tree. Pull request merge revisions are review evidence only. Independent review, rights clearance and an owner decision identifying that exact revision are still required before tagging.
 
-| Hosted run | Revision | Result |
-| --- | --- | --- |
-| [51876660536](https://github.com/zarc-labs/OAIF/actions/runs/51876660536) | `c5403df254c782fa5d0edff943ac072ba441ee3e` | Contract verification completed; reused only as the predecessor verdict for the candidate freeze. |
-| [52108027142](https://github.com/zarc-labs/OAIF/actions/runs/52108027142) | `c8b998f1636a0d77ee090c21a895fd1259ae6d47` | Pre-hardening main verification; the candidate freeze records this run as its predecessor evidence. |
+Paths under `oaif/` and `tests/` in descriptive text, extension pointers and trace rows resolve relative to the pinned verifier’s `edition5/` directory. They are external references. The normative contract and schema paths resolve in OAIF.

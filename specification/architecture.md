@@ -9,11 +9,14 @@ review them. The repository has no runtime architecture and makes no deployment 
 2. `specification/` defines normative semantic meaning.
 3. `bindings/` defines declarative wire mappings and their limits.
 4. `conformance/` provides portable vectors for the OAIF representation.
-5. `oaif/` provides offline authoring and validation support.
-6. `governance/` records the contract release boundary and frozen inventory.
+5. `governance/` records the contract release boundary and frozen inventory.
 
 The layers are independent of middleware, operating systems, devices, suppliers and customer products.
 A realization may consume these contracts, but its implementation and qualification belong outside OAIF.
+
+## Verification boundary
+
+The pinned OAIF-verification project owns executable validators, authoring commands and regression tests. Paths to these modules refer to its edition5 directory.
 
 ## Evidence boundary
 

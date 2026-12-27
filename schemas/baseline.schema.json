@@ -1,131 +1,82 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://zarc-labs.github.io/OAIF/schemas/4/baseline.schema.json",
-  "title": "Owner-directed candidate freeze integrity manifest",
-  "$defs": {
-    "count": {
-      "description": "One measured count. The ceiling is the largest integer a JSON double carries exactly, so a record cannot state a total the tooling cannot read back.",
-      "type": "integer",
-      "minimum": 0,
-      "maximum": 9007199254740991
-    }
-  },
+  "title": "GitHub Actions candidate inventory",
   "type": "object",
+  "required": [
+    "source_revision",
+    "verifier",
+    "run",
+    "attempt",
+    "status",
+    "tests",
+    "obligations",
+    "files"
+  ],
+  "additionalProperties": false,
   "properties": {
-    "format": {
-      "const": "oaif.baseline/5.0.0"
-    },
-    "status": {
-      "const": "FROZEN_REVIEW_CANDIDATE"
-    },
     "source_revision": {
       "type": "string",
-      "pattern": "^[0-9a-f]{40}(?![\\s\\S])"
+      "pattern": "^[0-9a-f]{40}$"
     },
-    "last_settled_verdict_run": {
-      "type": "integer",
-      "minimum": 1,
-      "description": "Hosted Actions run identifier of the most recent consolidated verdict that settled before this manifest was written. It is not a verdict about source_revision: this manifest excludes itself, so it is necessarily the commit after the run it can cite."
-    },
-    "last_settled_verdict_tests": {
-      "type": "integer",
-      "minimum": 1,
-      "description": "Test-method count read from that run's own job log."
-    },
-    "last_settled_verdict_revision": {
+    "verifier": {
       "type": "string",
-      "pattern": "^[0-9a-f]{40}(?![\\s\\S])",
-      "description": "The commit that run checked out, read from the run's own head_sha. Measured, never inferred from a later revision."
+      "pattern": "^[0-9a-f]{40}$"
     },
-    "verdict_at_source_revision": {
-      "type": "boolean",
-      "description": "Derived, never authored: true only when last_settled_verdict_revision equals source_revision, i.e. the cited run really settled at the revision this manifest freezes."
+    "run": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]*$"
     },
-    "verdict_revision_relation": {
-      "enum": [
-        "EQUAL_TO_FROZEN_REVISION",
-        "STRICT_ANCESTOR_OF_FROZEN_REVISION",
-        "DIVERGENT_FROM_FROZEN_REVISION",
-        "UNDETERMINED_HISTORY_ABSENT"
-      ],
-      "description": "Derived from the two revisions and, where both commit objects are readable, from git's own ancestor test. DIVERGENT_FROM_FROZEN_REVISION is refused by the writer: a run outside this lineage attests nothing. UNDETERMINED_HISTORY_ABSENT states that the checkout could not read the pair rather than concluding it was unrelated."
+    "attempt": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]*$"
     },
-    "counts": {
-      "type": "object",
-      "properties": {
-        "catalog_entries": {
-          "$ref": "#/$defs/count"
-        },
-        "executable_slices": {
-          "$ref": "#/$defs/count"
-        },
-        "wire_slices": {
-          "$ref": "#/$defs/count"
-        },
-        "model_slices": {
-          "$ref": "#/$defs/count"
-        },
-        "native_slices": {
-          "$ref": "#/$defs/count"
-        },
-        "planned_not_tested": {
-          "$ref": "#/$defs/count"
-        },
-        "fully_qualified": {
-          "$ref": "#/$defs/count"
-        }
-      },
-      "required": [
-        "catalog_entries",
-        "executable_slices",
-        "wire_slices",
-        "model_slices",
-        "native_slices",
-        "planned_not_tested",
-        "fully_qualified"
-      ],
-      "additionalProperties": false
+    "status": {
+      "const": "CONTRACT_REVIEW_CANDIDATE"
+    },
+    "tests": {
+      "type": "integer",
+      "minimum": 234
+    },
+    "obligations": {
+      "const": 106
     },
     "files": {
-      "description": "Every tracked file the freeze pins. This is a declared exception to the bound-every-collection rule and the reason is recorded here: the width of this manifest is the repository's own file count, no measurement in this tree states a ceiling for it, and a hand-chosen cap would refuse legitimate growth rather than drift. tests/test_artifact_classes.py pins this location as the declared exception, so a new unbounded collection elsewhere in the schema tree is refused rather than added quietly.",
       "type": "array",
       "minItems": 1,
+      "uniqueItems": true,
       "items": {
         "type": "object",
+        "required": [
+          "path",
+          "mode",
+          "blob",
+          "size",
+          "sha256"
+        ],
+        "additionalProperties": false,
         "properties": {
           "path": {
             "type": "string",
-            "minLength": 1,
-            "maxLength": 4096
+            "minLength": 1
+          },
+          "mode": {
+            "const": "100644"
+          },
+          "blob": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 0
           },
           "sha256": {
             "type": "string",
-            "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
-          },
-          "size": {
-            "$ref": "#/$defs/count"
+            "pattern": "^[0-9a-f]{64}$"
           }
-        },
-        "required": [
-          "path",
-          "sha256",
-          "size"
-        ],
-        "additionalProperties": false
+        }
       }
     }
-  },
-  "required": [
-    "format",
-    "status",
-    "source_revision",
-    "last_settled_verdict_run",
-    "last_settled_verdict_tests",
-    "last_settled_verdict_revision",
-    "verdict_at_source_revision",
-    "verdict_revision_relation",
-    "counts",
-    "files"
-  ],
-  "additionalProperties": false
+  }
 }

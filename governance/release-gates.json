@@ -13,7 +13,7 @@
     "contract_conformance": "governance/evidence/internal-contract-audit.md",
     "binding_catalog_integrity": "governance/evidence/internal-contract-audit.md",
     "requirements_traceability": "governance/evidence/internal-contract-audit.md",
-    "design_baseline_freeze": "governance/baseline-5.0.0.json"
+    "design_baseline_freeze": "governance/inventory-policy.json"
   },
   "non_claims": [
     "OAIF does not own runtime, SDK, driver, hardware, product or deployment qualification.",

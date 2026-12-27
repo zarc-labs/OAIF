@@ -53,30 +53,4 @@ only the rules explicitly written in this repository and the properties checked 
 | ISO 24089 | NOT_VERIFIED | Road vehicles, software update engineering. Not verified |
 | ISO/PAS 8800 | NOT_VERIFIED | Road vehicles, safety and artificial intelligence. A publicly available specification, not an International Standard; title read from a public listing on 2026-12-20, edition not verified |
 
-**How the edition field is earned, stated rather than assumed.** Two provenances are accepted and no
-third is. `(url)` means the edition is readable from an entry point the row cites, and
-`tests/test_architecture_inventory.py::test_every_reference_entry_carries_a_supported_edition`
-checks that mechanically by requiring every version-bearing token of the edition to appear in one
-of the entry points the row cites.
-`(catalogue YYYY-MM-DD)` means the edition was read from a public standards catalogue on the named
-date; the date is part of the claim, so a reader knows how old the verification is. Everywhere
-else the cell reads `NOT_VERIFIED`, which is a finding and not a placeholder: a rolling portal such
-as AUTOSAR or ASAM names no edition at all, and inventing one would be worse than admitting the gap.
-
-No licensed standard's text was read in producing this register, and no clause-level citation
-appears in it. That is a stated limit, not an oversight: `tests/test_architecture_inventory.py`
-refuses a clause citation in this file precisely because a clause cannot be checked from here.
-Two defects were reported against this file by the 2026-12-20 reviews — an ASPICE entry cited as
-"version 3.1" without its part, and a 6.4.4/6.4.5 range attributed to the wrong part of ISO 26262.
-Neither string is present: no revision of this file in this repository's history contains "ASPICE",
-and "6.4.4" appears nowhere in the tree. They are recorded here as unfounded rather than corrected,
-because correcting a citation that is absent would invent one. No ASPICE entry has been added, for
-the same reason: its title, part and edition could not be verified from this host.
-
-None of the entry-point URLs above was fetched while producing this revision, because this host
-could not reach them, so no claim is made here that any of them resolves. Reachability is a
-separate question from accuracy, and neither is asserted by the presence of a link.
-
-European, American, Japanese, Chinese, Korean, Indian and other regional catalogs, suppliers and regulatory ecosystems are in future mapping evaluation scope. Do not infer access to nonpublic OEM interfaces. External standards provide complementary layers, not a mandate to incorporate dozens of dependencies.
-
-The binding register adds publisher entry points for the specific global and regional evaluation targets; see [global binding catalog](../bindings/catalog.json). The executable slice references are pinned by the candidate profile specification, not qualified native-stack or vendor versions.
+Edition markers identify the cited URL or dated catalogue. NOT_VERIFIED means the edition still needs independent verification. Each projection remains subject to rights and applicability review.

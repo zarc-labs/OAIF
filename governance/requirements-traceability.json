@@ -1,19 +1,1317 @@
 {
-  "format": "oaif.requirements-traceability/1",
+  "format": "oaif.requirements-traceability/2",
   "candidate_version": "5.0.0",
-  "requirement_ids": ["R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8", "R9", "R10", "R11", "R12"],
+  "requirement_ids": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "R9",
+    "R10",
+    "R11",
+    "R12"
+  ],
   "requirements": [
-    {"id":"R1","clause":"specification/core.md#1-scope-and-language","profiles":["core"],"schema":"schemas/interface.schema.json","positive_vectors":["OAIF-CAN-001","OAIF-CAN-002"],"negative_vectors":["OAIF-REF-001","OAIF-REF-002"],"tests":["tests/test_contract.py"],"expected_result":"ACCEPT_OR_REFUSE_AS_DECLARED"},
-    {"id":"R2","clause":"specification/core.md#3-type-system","profiles":["core"],"schema":"schemas/interface.schema.json","positive_vectors":["OAIF-CAN-003","OAIF-CAN-004"],"negative_vectors":["OAIF-REF-003","OAIF-REF-004"],"tests":["tests/test_contract_semantics.py","tests/test_value.py","tests/test_value_bounds.py"],"expected_result":"ACCEPT_OR_REFUSE_AS_DECLARED"},
-    {"id":"R3","clause":"specification/core.md#2-file-formats-and-limits","profiles":["core"],"schema":"schemas/interface.schema.json","positive_vectors":["OAIF-CAN-005","OAIF-CAN-006"],"negative_vectors":["OAIF-REF-005","OAIF-REF-006"],"tests":["tests/test_wire_encoding.py"],"expected_result":"ACCEPT_OR_REFUSE_AS_DECLARED"},
-    {"id":"R4","clause":"specification/core.md#4-interaction-types-and-outcomes","profiles":["core"],"schema":"schemas/interface.schema.json","positive_vectors":["OAIF-CAN-007","OAIF-CAN-008"],"negative_vectors":["OAIF-REF-007","OAIF-REF-008"],"tests":["tests/test_outcome.py","tests/test_contract_facets.py"],"expected_result":"ACCEPT_OR_REFUSE_AS_DECLARED"},
-    {"id":"R5","clause":"specification/profiles.md","profiles":["profiles"],"schema":"schemas/profiles.schema.json","positive_vectors":["OAIF-CAN-009","OAIF-CAN-010"],"negative_vectors":["OAIF-REF-009","OAIF-REF-010"],"tests":["tests/test_contract_semantics.py"],"expected_result":"ACCEPT_OR_REFUSE_AS_DECLARED"},
-    {"id":"R6","clause":"specification/semantics.md","profiles":["core","profiles"],"schema":"schemas/composition.schema.json","positive_vectors":["OAIF-CAN-011","OAIF-CAN-012"],"negative_vectors":["OAIF-REF-011","OAIF-REF-012"],"tests":["tests/test_composition_dimensions.py","tests/test_composition_flows.py","tests/test_composition_scopes.py"],"expected_result":"ACCEPT_OR_REFUSE_AS_DECLARED"},
-    {"id":"R7","clause":"specification/semantics.md","profiles":["core"],"schema":"schemas/interface.schema.json","positive_vectors":["OAIF-CAN-013","OAIF-CAN-014"],"negative_vectors":["OAIF-REF-013"],"tests":["tests/test_contract_semantics.py"],"expected_result":"ACCEPT_OR_REFUSE_AS_DECLARED"},
-    {"id":"R8","clause":"specification/extensions.md","profiles":["extensions"],"schema":"extensions/schemas/record.schema.json","positive_vectors":["OAIF-CAN-015","OAIF-CAN-016"],"negative_vectors":["OAIF-REF-001"],"tests":["tests/test_extensions.py"],"expected_result":"ACCEPT_OR_REFUSE_AS_DECLARED"},
-    {"id":"R9","clause":"specification/core.md#5-composition-and-evolution","profiles":["composition"],"schema":"schemas/composition.schema.json","positive_vectors":["OAIF-CAN-017","OAIF-CAN-018"],"negative_vectors":["OAIF-REF-002"],"tests":["tests/test_composition_flows.py","tests/test_composition_scopes.py"],"expected_result":"ACCEPT_OR_REFUSE_AS_DECLARED"},
-    {"id":"R10","clause":"specification/core.md#6-binding-boundary","profiles":["bindings"],"schema":"schemas/binding-catalog.schema.json","positive_vectors":["OAIF-CAN-019","OAIF-CAN-020"],"negative_vectors":["OAIF-REF-003"],"tests":["tests/test_wire_encoding.py","tests/test_release_gates.py"],"expected_result":"ACCEPT_OR_REFUSE_AS_DECLARED"},
-    {"id":"R11","clause":"specification/review-values.md","profiles":["review-values"],"schema":"schemas/review-payload.schema.json","positive_vectors":["OAIF-CAN-021","OAIF-CAN-022"],"negative_vectors":["OAIF-REF-004"],"tests":["tests/test_payload.py","tests/test_value.py"],"expected_result":"ACCEPT_OR_REFUSE_AS_DECLARED"},
-    {"id":"R12","clause":"governance/release-gates.json","profiles":["release"],"schema":"schemas/baseline.schema.json","positive_vectors":["OAIF-CAN-001"],"negative_vectors":["OAIF-REF-001"],"tests":["tests/test_release_gates.py"],"expected_result":"PASS_ONLY_WHEN_ALL_REQUIRED_GATES_PASS"}
+    {
+      "id": "R1",
+      "clause": "specification/core.md#1-scope-and-language",
+      "profiles": [
+        "core"
+      ],
+      "schema": "schemas/interface.schema.json",
+      "positive_vectors": [
+        "R1-positive"
+      ],
+      "negative_vectors": [
+        "R1-negative"
+      ],
+      "tests": [
+        "tests/test_contract.py",
+        "review.py"
+      ],
+      "expected_result": [
+        "ACCEPT",
+        "REFUSE"
+      ]
+    },
+    {
+      "id": "R2",
+      "clause": "specification/core.md#3-type-system",
+      "profiles": [
+        "core"
+      ],
+      "schema": "schemas/interface.schema.json",
+      "positive_vectors": [
+        "R2-positive"
+      ],
+      "negative_vectors": [
+        "R2-negative"
+      ],
+      "tests": [
+        "tests/test_contract_semantics.py",
+        "tests/test_value.py",
+        "tests/test_value_bounds.py",
+        "review.py"
+      ],
+      "expected_result": [
+        "ACCEPT",
+        "REFUSE"
+      ]
+    },
+    {
+      "id": "R3",
+      "clause": "specification/core.md#2-file-formats-and-limits",
+      "profiles": [
+        "core"
+      ],
+      "schema": "schemas/interface.schema.json",
+      "positive_vectors": [
+        "R3-positive"
+      ],
+      "negative_vectors": [
+        "R3-negative"
+      ],
+      "tests": [
+        "tests/test_wire_encoding.py",
+        "review.py"
+      ],
+      "expected_result": [
+        "{\"a\":1,\"b\":2}",
+        "REFUSE"
+      ]
+    },
+    {
+      "id": "R4",
+      "clause": "specification/core.md#4-interaction-types-and-outcomes",
+      "profiles": [
+        "core"
+      ],
+      "schema": "schemas/interface.schema.json",
+      "positive_vectors": [
+        "R4-positive"
+      ],
+      "negative_vectors": [
+        "R4-negative"
+      ],
+      "tests": [
+        "tests/test_outcome.py",
+        "tests/test_contract_facets.py",
+        "review.py"
+      ],
+      "expected_result": [
+        "ACCEPT",
+        "REFUSE"
+      ]
+    },
+    {
+      "id": "R5",
+      "clause": "specification/profiles.md",
+      "profiles": [
+        "profiles"
+      ],
+      "schema": "schemas/profiles.schema.json",
+      "positive_vectors": [
+        "R5-positive"
+      ],
+      "negative_vectors": [
+        "R5-negative"
+      ],
+      "tests": [
+        "tests/test_contract_semantics.py",
+        "review.py"
+      ],
+      "expected_result": [
+        "ACCEPT",
+        "REFUSE"
+      ]
+    },
+    {
+      "id": "R6",
+      "clause": "specification/semantics.md",
+      "profiles": [
+        "core",
+        "profiles"
+      ],
+      "schema": "schemas/composition.schema.json",
+      "positive_vectors": [
+        "R6-positive"
+      ],
+      "negative_vectors": [
+        "R6-negative"
+      ],
+      "tests": [
+        "tests/test_composition_dimensions.py",
+        "tests/test_composition_flows.py",
+        "tests/test_composition_scopes.py",
+        "review.py"
+      ],
+      "expected_result": [
+        "RESOLVED",
+        "UNRESOLVED"
+      ]
+    },
+    {
+      "id": "R7",
+      "clause": "specification/semantics.md",
+      "profiles": [
+        "core"
+      ],
+      "schema": "schemas/interface.schema.json",
+      "positive_vectors": [
+        "R7-positive"
+      ],
+      "negative_vectors": [
+        "R7-negative"
+      ],
+      "tests": [
+        "tests/test_contract_semantics.py",
+        "review.py"
+      ],
+      "expected_result": [
+        "SAME_DECLARATION",
+        "NOT_PROVEN"
+      ]
+    },
+    {
+      "id": "R8",
+      "clause": "specification/extensions.md",
+      "profiles": [
+        "extensions"
+      ],
+      "schema": "schemas/interface.schema.json",
+      "positive_vectors": [
+        "R8-positive"
+      ],
+      "negative_vectors": [
+        "R8-negative"
+      ],
+      "tests": [
+        "tests/test_extensions.py",
+        "review.py"
+      ],
+      "expected_result": [
+        "ACCEPT",
+        "REFUSE"
+      ]
+    },
+    {
+      "id": "R9",
+      "clause": "specification/core.md#oaif2-035",
+      "profiles": [
+        "composition"
+      ],
+      "schema": "schemas/composition.schema.json",
+      "positive_vectors": [
+        "R9-positive"
+      ],
+      "negative_vectors": [
+        "R9-negative"
+      ],
+      "tests": [
+        "tests/test_composition_flows.py",
+        "tests/test_composition_scopes.py",
+        "review.py"
+      ],
+      "expected_result": [
+        "RESOLVED",
+        "REFUSE"
+      ]
+    },
+    {
+      "id": "R10",
+      "clause": "specification/core.md#oaif2-025",
+      "profiles": [
+        "bindings"
+      ],
+      "schema": "schemas/binding.schema.json",
+      "positive_vectors": [
+        "R10-positive"
+      ],
+      "negative_vectors": [
+        "R10-negative"
+      ],
+      "tests": [
+        "tests/test_wire_encoding.py",
+        "tests/test_release_gates.py",
+        "review.py"
+      ],
+      "expected_result": [
+        "ACCEPT",
+        "REFUSE"
+      ]
+    },
+    {
+      "id": "R11",
+      "clause": "specification/review-values.md",
+      "profiles": [
+        "review-values"
+      ],
+      "schema": "schemas/value.schema.json",
+      "positive_vectors": [
+        "R11-positive"
+      ],
+      "negative_vectors": [
+        "R11-negative"
+      ],
+      "tests": [
+        "tests/test_payload.py",
+        "tests/test_value.py",
+        "review.py"
+      ],
+      "expected_result": [
+        "ACCEPT",
+        "REFUSE"
+      ]
+    },
+    {
+      "id": "R12",
+      "clause": "governance/release-gates.json",
+      "profiles": [
+        "release"
+      ],
+      "schema": "schemas/release-gates.schema.json",
+      "positive_vectors": [
+        "R12-positive"
+      ],
+      "negative_vectors": [
+        "R12-negative"
+      ],
+      "tests": [
+        "tests/test_release_gates.py",
+        "review.py"
+      ],
+      "expected_result": [
+        "ACCEPT",
+        "REFUSE"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "id": "OAIF2-001",
+      "group": "R1",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-001",
+      "checks": [
+        "tests/test_contract.py::test_binding_example",
+        "tests/test_contract.py::test_binding_errors"
+      ],
+      "review": "regression"
+    },
+    {
+      "id": "OAIF2-002",
+      "group": "R3",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-002",
+      "checks": [
+        "tests/test_contract.py::test_yaml_json_equivalent"
+      ],
+      "review": "regression"
+    },
+    {
+      "id": "OAIF2-003",
+      "group": "R3",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-003",
+      "checks": [
+        "tests/test_contract.py::test_canonical_sorting_and_utf8",
+        "tests/test_future_interoperability.py::test_composition_exact_pin"
+      ],
+      "review": "regression"
+    },
+    {
+      "id": "OAIF2-004",
+      "group": "R3",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-004",
+      "checks": [
+        "tests/test_contract.py::test_bad_source",
+        "tests/test_contract.py::test_oversize",
+        "tests/test_contract.py::test_structural_errors",
+        "tests/test_contract.py::test_source_nesting_bound_agrees_across_the_three_guards"
+      ],
+      "review": "regression"
+    },
+    {
+      "id": "OAIF2-005",
+      "group": "R1",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-005",
+      "checks": [
+        "tests/test_contract.py::test_structural_errors",
+        "tests/test_release_gates.py::test_version_authority"
+      ],
+      "review": "regression"
+    },
+    {
+      "id": "OAIF2-006",
+      "group": "R1",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-006",
+      "checks": [
+        "tests/test_contract.py::test_cs_unresolved_reference_vectors",
+        "tests/test_contract.py::test_cs_self_reference_refused",
+        "tests/test_contract.py::test_cs_two_node_cycle_refused",
+        "tests/test_contract.py::test_cs_three_node_cycle_refused"
+      ],
+      "review": "regression"
+    },
+    {
+      "id": "OAIF2-007",
+      "group": "R2",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-007",
+      "checks": [
+        "tests/test_contract.py::test_cs_type_path_limit_boundary",
+        "tests/test_value_bounds.py::test_vb_declared_size_bounds_are_inclusive"
+      ],
+      "review": "regression"
+    },
+    {
+      "id": "OAIF2-008",
+      "group": "R2",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-008",
+      "checks": [
+        "tests/test_contract.py::test_exact_ranges",
+        "tests/test_contract.py::test_tc_exact_bounds_the_token_before_the_grammar_scans_it",
+        "tests/test_value_bounds.py::test_vb_decimal_and_rational_never_take_a_float_path",
+        "tests/test_value_bounds.py::test_vb_member_range_edges_are_inclusive"
+      ],
+      "review": "regression"
+    },
+    {
+      "id": "OAIF2-009",
+      "group": "R4",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-009",
+      "checks": [
+        "tests/test_contract_facets.py::test_profile_member_kind_guard_refuses_for_absent_kind",
+        "tests/test_outcome.py::test_phase_and_kind_rules_stay_spec_anchored"
+      ],
+      "review": "regression"
+    },
+    {
+      "id": "OAIF2-010",
+      "group": "R4",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-010",
+      "checks": [
+        "tests/test_outcome.py::test_synchronous_operation_needs_a_terminal_category",
+        "tests/test_outcome.py::test_asynchronous_member_needs_both_phases",
+        "tests/test_outcome.py::test_async_operation_declaration"
+      ],
+      "review": "regression"
+    },
+    {
+      "id": "OAIF2-011",
+      "group": "R5",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-011",
+      "checks": [
+        "tests/test_contract_facets.py::test_profile_conflict_guard_refuses_for_conflicting_pair"
+      ],
+      "review": "regression"
+    },
+    {
+      "id": "OAIF2-012",
+      "group": "R5",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-012",
+      "checks": [
+        "tests/test_contract_facets.py::test_embedded_allocation_guard_refuses_dynamic_allocation"
+      ],
+      "review": "regression"
+    },
+    {
+      "id": "OAIF2-013",
+      "group": "R5",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-013",
+      "checks": [
+        "tests/test_contract_facets.py::test_timing_distribution_guard_refuses_jitter_over_period",
+        "tests/test_contract_semantics.py::test_cs_firm_realtime_dynamic_discovery_refused"
+      ],
+      "review": "regression"
+    },
+    {
+      "id": "OAIF2-014",
+      "group": "R4",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-014",
+      "checks": [
+        "tests/test_contract_facets.py::test_state_machine_guard_refuses_unknown_initial_state",
+        "tests/test_contract_semantics.py::test_cs_unreachable_state_refused",
+        "tests/test_contract_semantics.py::test_cs_volatile_state_cannot_restore"
+      ],
+      "review": "regression"
+    },
+    {
+      "id": "OAIF2-015",
+      "group": "R4",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-015",
+      "checks": [
+        "tests/test_contract_facets.py::test_trust_authority_guard_refuses_unpinned_secure_trust",
+        "tests/test_contract_semantics.py::test_cs_effectful_member_requires_audit_trail"
+      ],
+      "review": "regression"
+    },
+    {
+      "id": "OAIF2-016",
+      "group": "R4",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-016",
+      "checks": [
+        "tests/test_contract_semantics.py::test_cs_physical_effect_requires_concrete_bounds"
+      ],
+      "review": "regression"
+    },
+    {
+      "id": "OAIF2-017",
+      "group": "R5",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-017",
+      "checks": [
+        "tests/test_contract_semantics.py::test_cs_dynamic_discovery_needs_trust_facet",
+        "tests/test_contract_semantics.py::test_cs_partition_and_store_forward_rules"
+      ],
+      "review": "regression"
+    },
+    {
+      "id": "OAIF2-018",
+      "group": "R5",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-018",
+      "checks": [
+        "tests/test_contract_facets.py::test_adaptation_guard_refuses_mode_change_mismatch",
+        "tests/test_contract_semantics.py::test_cs_adaptation_static_cannot_carry_obligations",
+        "tests/test_contract_semantics.py::test_cs_critical_adaptation_names_missing_obligations",
+        "tests/test_contract_semantics.py::test_cs_adaptation_state_transfer_pairing",
+        "tests/test_contract_semantics.py::test_cs_adaptation_placeholder_fallback_refused",
+        "tests/test_contract_semantics.py::test_cs_adaptation_isolation_for_physical_effect"
+      ],
+      "review": "regression"
+    },
+    {
+      "id": "OAIF2-019",
+      "group": "R5",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-019",
+      "checks": [
+        "tests/test_contract_facets.py::test_ai_independence_guard_refuses_critical_contract_without_safety",
+        "tests/test_contract_semantics.py::test_cs_ai_facet_placeholder_fallback_refused",
+        "tests/test_contract_semantics.py::test_cs_ai_facet_refused_on_hard_realtime_path"
+      ],
+      "review": "regression"
+    },
+    {
+      "id": "OAIF2-020",
+      "group": "R5",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-020",
+      "checks": [
+        "tests/test_contract_facets.py::test_agent_authority_guard_refuses_unknown_exposed_member",
+        "tests/test_contract_semantics.py::test_cs_agent_unrestricted_authority_refused",
+        "tests/test_contract_semantics.py::test_cs_agent_policy_reference_for_effectful_member"
+      ],
+      "review": "regression"
+    },
+    {
+      "id": "OAIF2-021",
+      "group": "R2",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-021",
+      "checks": [
+        "tests/test_contract_facets.py::test_compute_buffer_guard_refuses_borrowed_buffer_without_fence",
+        "tests/test_value.py::test_tensor"
+      ],
+      "review": "regression"
+    },
+    {
+      "id": "OAIF2-022",
+      "group": "R5",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-022",
+      "checks": [
+        "tests/test_contract_facets.py::test_robotics_frame_guard_refuses_undeclared_reference_frame"
+      ],
+      "review": "regression"
+    },
+    {
+      "id": "OAIF2-023",
+      "group": "R5",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-023",
+      "checks": [
+        "tests/test_contract_facets.py::test_simulation_clock_guard_refuses_disagreeing_time_mode"
+      ],
+      "review": "regression"
+    },
+    {
+      "id": "OAIF2-024",
+      "group": "R5",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-024",
+      "checks": [],
+      "review": "manual"
+    },
+    {
+      "id": "OAIF2-025",
+      "group": "R10",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-025",
+      "checks": [
+        "tests/test_contract.py::test_binding_example",
+        "tests/test_contract.py::test_binding_errors",
+        "tests/test_contract_semantics.py::test_cs_binding_release_version_requires_rights",
+        "tests/test_contract_semantics.py::test_cs_binding_licence_expression_closed_form",
+        "tests/test_contract_semantics.py::test_cs_binding_rights_placeholders_refused"
+      ],
+      "review": "regression"
+    },
+    {
+      "id": "OAIF2-026",
+      "group": "R7",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-026",
+      "checks": [
+        "tests/test_contract.py::test_comparison"
+      ],
+      "review": "regression"
+    },
+    {
+      "id": "OAIF2-027",
+      "group": "R12",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-027",
+      "checks": [
+        "tests/test_contract.py::test_cli"
+      ],
+      "review": "external"
+    },
+    {
+      "id": "OAIF2-028",
+      "group": "R12",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-028",
+      "checks": [],
+      "review": "external"
+    },
+    {
+      "id": "OAIF2-029",
+      "group": "R8",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-029",
+      "checks": [
+        "tests/test_contract_semantics.py::test_cs_binding_licence_expression_closed_form",
+        "tests/test_contract_semantics.py::test_cs_binding_rights_placeholders_refused"
+      ],
+      "review": "regression"
+    },
+    {
+      "id": "OAIF2-030",
+      "group": "R12",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-030",
+      "checks": [
+        "tests/test_release_gates.py::test_external_qualification_is_not_a_gate",
+        "tests/test_semantic_primitives.py::test_gate_confusion"
+      ],
+      "review": "regression"
+    },
+    {
+      "id": "OAIF2-031",
+      "group": "R11",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-031",
+      "checks": [
+        "tests/test_value.py::test_examples",
+        "tests/test_value.py::test_member_range"
+      ],
+      "review": "regression"
+    },
+    {
+      "id": "OAIF2-032",
+      "group": "R2",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-032",
+      "checks": [
+        "tests/test_contract.py::test_cs_external_format_pin_required",
+        "tests/test_future_interoperability.py::test_external_schema"
+      ],
+      "review": "regression"
+    },
+    {
+      "id": "OAIF2-033",
+      "group": "R8",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-033",
+      "checks": [
+        "tests/test_contract_semantics.py::test_cs_mandatory_extension_fails_closed_everywhere",
+        "tests/test_future_interoperability.py::test_required_extension"
+      ],
+      "review": "regression"
+    },
+    {
+      "id": "OAIF2-034",
+      "group": "R5",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-034",
+      "checks": [],
+      "review": "manual"
+    },
+    {
+      "id": "OAIF2-035",
+      "group": "R6",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-035",
+      "checks": [
+        "tests/test_future_interoperability.py::test_composition_schema_and_example",
+        "tests/test_future_interoperability.py::test_composition_missing_and_wrong_connections",
+        "tests/test_future_interoperability.py::test_composition_exact_pin"
+      ],
+      "review": "regression"
+    },
+    {
+      "id": "OAIF2-036",
+      "group": "R10",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-036",
+      "checks": [
+        "tests/test_wire_encoding.py::test_we_every_registry_profile_declares_a_producer_and_a_consumer"
+      ],
+      "review": "regression"
+    },
+    {
+      "id": "OAIF2-037",
+      "group": "R10",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-037",
+      "checks": [
+        "tests/test_wire_encoding.py::test_we_refuses_profile_outside_the_registry",
+        "tests/test_wire_encoding.py::test_we_refuses_member_type_outside_the_closed_set",
+        "tests/test_wire_encoding.py::test_we_pins_exactly_one_member_per_plan",
+        "tests/test_wire_encoding.py::test_we_refuses_plan_identity_drift"
+      ],
+      "review": "regression"
+    },
+    {
+      "id": "OAIF2-038",
+      "group": "R10",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-038",
+      "checks": [
+        "tests/test_wire_encoding.py::test_we_round_trips_every_declared_profile_across_the_domain"
+      ],
+      "review": "external"
+    },
+    {
+      "id": "OAIF2-039",
+      "group": "R10",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-039",
+      "checks": [],
+      "review": "external"
+    },
+    {
+      "id": "OAIF2-040",
+      "group": "R10",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-040",
+      "checks": [
+        "tests/test_contract_semantics.py::test_cs_binding_release_version_requires_rights",
+        "tests/test_contract_semantics.py::test_cs_binding_rights_placeholders_refused"
+      ],
+      "review": "regression"
+    },
+    {
+      "id": "OAIF2-041",
+      "group": "R10",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-041",
+      "checks": [],
+      "review": "external"
+    },
+    {
+      "id": "OAIF2-042",
+      "group": "R10",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-042",
+      "checks": [],
+      "review": "external"
+    },
+    {
+      "id": "OAIF2-043",
+      "group": "R10",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-043",
+      "checks": [],
+      "review": "external"
+    },
+    {
+      "id": "OAIF2-044",
+      "group": "R10",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-044",
+      "checks": [
+        "tests/test_wire_encoding.py::test_we_wire_exercise_evidence_is_labelled_wire_alone",
+        "tests/test_wire_encoding.py::test_we_wire_slice_evidence_stays_single_member_and_unqualified"
+      ],
+      "review": "regression"
+    },
+    {
+      "id": "OAIF2-045",
+      "group": "R10",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-045",
+      "checks": [],
+      "review": "external"
+    },
+    {
+      "id": "OAIF2-046",
+      "group": "R11",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-046",
+      "checks": [
+        "tests/test_payload.py::test_exact_extended_review_payloads",
+        "tests/test_payload.py::test_payload_refusal"
+      ],
+      "review": "regression"
+    },
+    {
+      "id": "OAIF2-047",
+      "group": "R12",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-047",
+      "checks": [],
+      "review": "external"
+    },
+    {
+      "id": "OAIF2-048",
+      "group": "R10",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-048",
+      "checks": [],
+      "review": "external"
+    },
+    {
+      "id": "OAIF2-049",
+      "group": "R10",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-049",
+      "checks": [],
+      "review": "external"
+    },
+    {
+      "id": "OAIF2-050",
+      "group": "R3",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-050",
+      "checks": [
+        "tests/test_contract.py::test_yaml_json_equivalent",
+        "tests/test_contract.py::test_canonical_sorting_and_utf8"
+      ],
+      "review": "regression"
+    },
+    {
+      "id": "OAIF2-051",
+      "group": "R12",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-051",
+      "checks": [],
+      "review": "external"
+    },
+    {
+      "id": "OAIF2-052",
+      "group": "R12",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-052",
+      "checks": [],
+      "review": "inventory"
+    },
+    {
+      "id": "OAIF2-053",
+      "group": "R10",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-053",
+      "checks": [],
+      "review": "external"
+    },
+    {
+      "id": "OAIF2-054",
+      "group": "R10",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-054",
+      "checks": [],
+      "review": "external"
+    },
+    {
+      "id": "OAIF2-055",
+      "group": "R10",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-055",
+      "checks": [],
+      "review": "external"
+    },
+    {
+      "id": "OAIF2-056",
+      "group": "R10",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-056",
+      "checks": [],
+      "review": "external"
+    },
+    {
+      "id": "OAIF2-057",
+      "group": "R10",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-057",
+      "checks": [],
+      "review": "external"
+    },
+    {
+      "id": "OAIF2-058",
+      "group": "R10",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-058",
+      "checks": [],
+      "review": "external"
+    },
+    {
+      "id": "OAIF2-059",
+      "group": "R10",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-059",
+      "checks": [],
+      "review": "external"
+    },
+    {
+      "id": "OAIF2-060",
+      "group": "R10",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-060",
+      "checks": [],
+      "review": "external"
+    },
+    {
+      "id": "OAIF2-061",
+      "group": "R10",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-061",
+      "checks": [],
+      "review": "external"
+    },
+    {
+      "id": "OAIF2-062",
+      "group": "R10",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-062",
+      "checks": [],
+      "review": "external"
+    },
+    {
+      "id": "OAIF2-063",
+      "group": "R10",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-063",
+      "checks": [],
+      "review": "external"
+    },
+    {
+      "id": "OAIF2-064",
+      "group": "R10",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-064",
+      "checks": [],
+      "review": "external"
+    },
+    {
+      "id": "OAIF2-065",
+      "group": "R10",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-065",
+      "checks": [],
+      "review": "external"
+    },
+    {
+      "id": "OAIF2-066",
+      "group": "R10",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-066",
+      "checks": [],
+      "review": "external"
+    },
+    {
+      "id": "OAIF2-067",
+      "group": "R12",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-067",
+      "checks": [],
+      "review": "trace"
+    },
+    {
+      "id": "OAIF2-068",
+      "group": "R3",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-068",
+      "checks": [],
+      "review": "corpus"
+    },
+    {
+      "id": "OAIF2-069",
+      "group": "R10",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-069",
+      "checks": [],
+      "review": "manual"
+    },
+    {
+      "id": "OAIF2-070",
+      "group": "R12",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-070",
+      "checks": [],
+      "review": "external"
+    },
+    {
+      "id": "OAIF2-071",
+      "group": "R12",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-071",
+      "checks": [],
+      "review": "external"
+    },
+    {
+      "id": "OAIF2-072",
+      "group": "R12",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-072",
+      "checks": [],
+      "review": "external"
+    },
+    {
+      "id": "OAIF2-073",
+      "group": "R12",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-073",
+      "checks": [],
+      "review": "external"
+    },
+    {
+      "id": "OAIF2-074",
+      "group": "R12",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-074",
+      "checks": [],
+      "review": "manual"
+    },
+    {
+      "id": "OAIF2-075",
+      "group": "R12",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-075",
+      "checks": [
+        "tests/test_contract.py::test_tc_exact_bounds_the_token_before_the_grammar_scans_it",
+        "tests/test_value_bounds.py::test_vb_decimal_and_rational_never_take_a_float_path"
+      ],
+      "review": "regression"
+    },
+    {
+      "id": "OAIF2-076",
+      "group": "R1",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-076",
+      "checks": [
+        "tests/test_composition_flows.py::test_cf_identifiers_are_the_compositions_own_production",
+        "tests/test_value.py::test_identity_newline_and_compare_type_distinction"
+      ],
+      "review": "regression"
+    },
+    {
+      "id": "OAIF2-077",
+      "group": "R2",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-077",
+      "checks": [
+        "tests/test_semantic_primitives.py::test_boolean"
+      ],
+      "review": "regression"
+    },
+    {
+      "id": "OAIF2-078",
+      "group": "R2",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-078",
+      "checks": [
+        "tests/test_semantic_primitives.py::test_grid"
+      ],
+      "review": "regression"
+    },
+    {
+      "id": "OAIF2-079",
+      "group": "R2",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-079",
+      "checks": [
+        "tests/test_semantic_primitives.py::test_timestamp"
+      ],
+      "review": "regression"
+    },
+    {
+      "id": "OAIF2-080",
+      "group": "R2",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-080",
+      "checks": [
+        "tests/test_semantic_primitives.py::test_rotation"
+      ],
+      "review": "regression"
+    },
+    {
+      "id": "OAIF2-081",
+      "group": "R2",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-081",
+      "checks": [
+        "tests/test_semantic_primitives.py::test_quality"
+      ],
+      "review": "regression"
+    },
+    {
+      "id": "OAIF2-082",
+      "group": "R2",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-082",
+      "checks": [
+        "tests/test_semantic_primitives.py::test_validity"
+      ],
+      "review": "regression"
+    },
+    {
+      "id": "OAIF2-083",
+      "group": "R4",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-083",
+      "checks": [
+        "tests/test_semantic_primitives.py::test_dependencies",
+        "tests/test_composition_flows.py::test_cf_dependency_cycles_are_beyond_this_models_rules"
+      ],
+      "review": "regression"
+    },
+    {
+      "id": "OAIF2-084",
+      "group": "R7",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-084",
+      "checks": [
+        "tests/test_semantic_primitives.py::test_variant",
+        "tests/test_contract.py::test_comparison"
+      ],
+      "review": "regression"
+    },
+    {
+      "id": "OAIF2-085",
+      "group": "R9",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-085",
+      "checks": [],
+      "review": "external"
+    },
+    {
+      "id": "OAIF2-086",
+      "group": "R6",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-086",
+      "checks": [],
+      "review": "external"
+    },
+    {
+      "id": "OAIF2-087",
+      "group": "R6",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-087",
+      "checks": [],
+      "review": "external"
+    },
+    {
+      "id": "OAIF2-088",
+      "group": "R6",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-088",
+      "checks": [],
+      "review": "manual"
+    },
+    {
+      "id": "OAIF2-089",
+      "group": "R12",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-089",
+      "checks": [
+        "tests/test_extensions.py::test_verify_all_rederives_every_verdict_from_the_pinned_bytes"
+      ],
+      "review": "regression"
+    },
+    {
+      "id": "OAIF2-090",
+      "group": "R12",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-090",
+      "checks": [],
+      "review": "manual"
+    },
+    {
+      "id": "OAIF2-091",
+      "group": "R8",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-091",
+      "checks": [
+        "tests/test_extensions.py::test_register_loads_under_the_closed_field_census",
+        "tests/test_extensions.py::test_register_lists_no_admitted_row_and_keeps_the_policy_blocked",
+        "tests/test_extensions.py::test_closed_vocabularies_are_mirrored_in_both_directions"
+      ],
+      "review": "regression"
+    },
+    {
+      "id": "OAIF2-092",
+      "group": "R8",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-092",
+      "checks": [
+        "tests/test_extensions.py::test_criteria_pin_verifies_against_the_specification_bytes",
+        "tests/test_extensions.py::test_unit_registry_record_verifies_every_pinned_artifact",
+        "tests/test_extensions.py::test_derived_record_exercises_each_rule_in_both_directions",
+        "tests/test_extensions.py::test_diagnostics_record_keeps_the_rights_need_outstanding"
+      ],
+      "review": "regression"
+    },
+    {
+      "id": "OAIF2-093",
+      "group": "R8",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-093",
+      "checks": [
+        "tests/test_extensions.py::test_refused_record_still_refuses_as_the_register_lists",
+        "tests/test_extensions.py::test_hazard_scan_refuses_a_record_that_names_an_executable",
+        "tests/test_extensions.py::test_refusal_census_is_closed_in_both_directions"
+      ],
+      "review": "regression"
+    },
+    {
+      "id": "OAIF2-094",
+      "group": "R10",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-094",
+      "checks": [],
+      "review": "external"
+    },
+    {
+      "id": "OAIF2-095",
+      "group": "R10",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-095",
+      "checks": [],
+      "review": "external"
+    },
+    {
+      "id": "OAIF2-096",
+      "group": "R6",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-096",
+      "checks": [
+        "tests/test_composition_scopes.py::test_cs_claimed_mode_binds_every_subsystem_and_names_the_contradicted_one",
+        "tests/test_composition_scopes.py::test_cs_state_coexistence_report_names_its_own_contracts",
+        "tests/test_composition_scopes.py::test_cs_isolation_ranking_is_read_from_the_interface_schema"
+      ],
+      "review": "regression"
+    },
+    {
+      "id": "OAIF2-097",
+      "group": "R6",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-097",
+      "checks": [
+        "tests/test_composition_dimensions.py::test_cd_rows_are_the_eleven_dimensions_in_the_declared_order",
+        "tests/test_composition_dimensions.py::test_cd_the_rollup_takes_the_weakest_subsystem_not_the_strongest",
+        "tests/test_composition_dimensions.py::test_cd_full_agreement_across_the_report_leaves_the_rollup_empty"
+      ],
+      "review": "regression"
+    },
+    {
+      "id": "OAIF2-098",
+      "group": "R12",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-098",
+      "checks": [],
+      "review": "external"
+    },
+    {
+      "id": "OAIF2-099",
+      "group": "R12",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-099",
+      "checks": [],
+      "review": "external"
+    },
+    {
+      "id": "OAIF2-100",
+      "group": "R11",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-100",
+      "checks": [],
+      "review": "manual"
+    },
+    {
+      "id": "OAIF2-101",
+      "group": "R12",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-101",
+      "checks": [],
+      "review": "external"
+    },
+    {
+      "id": "OAIF2-102",
+      "group": "R12",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-102",
+      "checks": [],
+      "review": "external"
+    },
+    {
+      "id": "OAIF2-103",
+      "group": "R10",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-103",
+      "checks": [],
+      "review": "external"
+    },
+    {
+      "id": "OAIF2-104",
+      "group": "R10",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-104",
+      "checks": [],
+      "review": "catalog"
+    },
+    {
+      "id": "OAIF2-105",
+      "group": "R12",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-105",
+      "checks": [],
+      "review": "external"
+    },
+    {
+      "id": "OAIF2-106",
+      "group": "R12",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-106",
+      "checks": [],
+      "review": "inventory"
+    }
   ]
 }
