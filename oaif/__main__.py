@@ -413,14 +413,11 @@ def _assess_reports(args: argparse.Namespace, supplied: dict[str, str]) -> dict[
 def _validate_or_inspect(args: argparse.Namespace) -> int:
     document = load(args.contract)
     if args.command == "validate":
-        from importlib import import_module
-        dialect = import_module("collection.dialect4.model")
-        if document.get("format") == dialect.FORMAT:
-            try:
-                print(dialect.canonical(dialect.Contract(document).declaration()))
-            except dialect.ModelError as exc:
-                raise InvalidContract(str(exc)) from exc
-            return 0
+        # OAIF is contract-only. The historical dialect implementation was
+        # removed from the release tree, so validation must use the retained
+        # contract validator rather than importing a deleted compatibility tree.
+        print(canonical(validate(document)))
+        return 0
     result = inspect(document)
     print(json.dumps(result, sort_keys=True))
     return 2 if result["unadmitted_required_extensions"] else 0
