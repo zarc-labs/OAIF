@@ -110,7 +110,8 @@
         "frame_id": 15,
         "publisher_count": 1,
         "payload_bytes": 4,
-        "signal_offset": 0
+        "signal_offset": 0,
+        "signal_width": 8
       }
     },
     {
@@ -126,7 +127,8 @@
         "frame_id": 15,
         "publisher_count": 2,
         "payload_bytes": 4,
-        "signal_offset": 0
+        "signal_offset": 0,
+        "signal_width": 8
       }
     },
     {
@@ -143,7 +145,8 @@
         "key": "device",
         "reliability": "reliable",
         "durability": "volatile",
-        "history_depth": 8
+        "history_depth": 8,
+        "samples_per_instance": 10
       }
     },
     {
@@ -160,7 +163,8 @@
         "key": "device",
         "reliability": "reliable",
         "durability": "volatile",
-        "history_depth": 0
+        "history_depth": 0,
+        "samples_per_instance": 10
       }
     },
     {
@@ -241,7 +245,10 @@
         "contract_identity": "org.example.sample",
         "did": 250,
         "session": "default",
-        "access": "read"
+        "access": "read",
+        "permitted_sessions": [
+          "default"
+        ]
       }
     },
     {
@@ -256,7 +263,10 @@
         "contract_identity": "org.example.sample",
         "did": 250,
         "session": "default",
-        "access": "write"
+        "access": "write",
+        "permitted_sessions": [
+          "default"
+        ]
       }
     },
     {
@@ -753,7 +763,8 @@
         "byte_order": "little",
         "scale": "1/10",
         "offset": "0",
-        "overlap": false
+        "overlap": false,
+        "frame_bytes": 8
       }
     },
     {
@@ -772,7 +783,8 @@
         "byte_order": "little",
         "scale": "1/10",
         "offset": "0",
-        "overlap": true
+        "overlap": true,
+        "frame_bytes": 8
       }
     },
     {
@@ -788,7 +800,9 @@
         "pdu_reference": "pdu_1",
         "signal_reference": "signal_1",
         "bit_position": 8,
-        "overlap": false
+        "overlap": false,
+        "signal_width": 8,
+        "pdu_bytes": 8
       }
     },
     {
@@ -804,7 +818,134 @@
         "pdu_reference": "pdu_1",
         "signal_reference": "signal_1",
         "bit_position": 8,
-        "overlap": true
+        "overlap": true,
+        "signal_width": 8,
+        "pdu_bytes": 8
+      }
+    },
+    {
+      "id": "PROJECTION-003-inconsistent",
+      "target": "CAN FD",
+      "kind": "negative",
+      "result": "REFUSE_METADATA",
+      "expected": "Reject the inconsistent start_bit even when individual field types are valid.",
+      "input": {
+        "target_edition": "ISO 11898-1:2015",
+        "source_selector": "bounded sample",
+        "contract_identity": "org.example.sample",
+        "frame_id": 99,
+        "start_bit": 57,
+        "bit_width": 8,
+        "byte_order": "little",
+        "payload_bytes": 8,
+        "overlap": false
+      }
+    },
+    {
+      "id": "PROJECTION-004-inconsistent",
+      "target": "LIN",
+      "kind": "negative",
+      "result": "REFUSE_METADATA",
+      "expected": "Reject the inconsistent signal_offset even when individual field types are valid.",
+      "input": {
+        "target_edition": "2.2A",
+        "source_selector": "property",
+        "contract_identity": "org.example.sample",
+        "frame_id": 15,
+        "publisher_count": 1,
+        "payload_bytes": 4,
+        "signal_offset": 25,
+        "signal_width": 8
+      }
+    },
+    {
+      "id": "PROJECTION-005-inconsistent",
+      "target": "DDS",
+      "kind": "negative",
+      "result": "REFUSE_METADATA",
+      "expected": "Reject the inconsistent history_depth even when individual field types are valid.",
+      "input": {
+        "target_edition": "OMG DDS 1.4",
+        "source_selector": "stream",
+        "contract_identity": "org.example.sample",
+        "topic": "sample",
+        "key": "device",
+        "reliability": "reliable",
+        "durability": "volatile",
+        "history_depth": 11,
+        "samples_per_instance": 10
+      }
+    },
+    {
+      "id": "PROJECTION-008-inconsistent",
+      "target": "UDS",
+      "kind": "negative",
+      "result": "REFUSE_METADATA",
+      "expected": "Reject the inconsistent session even when individual field types are valid.",
+      "input": {
+        "target_edition": "ISO 14229-1:2020",
+        "source_selector": "read-only property",
+        "contract_identity": "org.example.sample",
+        "did": 250,
+        "session": "extended",
+        "access": "read",
+        "permitted_sessions": [
+          "default"
+        ]
+      }
+    },
+    {
+      "id": "PROJECTION-019-inconsistent",
+      "target": "Automotive Ethernet",
+      "kind": "negative",
+      "result": "REFUSE_METADATA",
+      "expected": "Reject the inconsistent payload_bytes even when individual field types are valid.",
+      "input": {
+        "target_edition": "IEEE 802.3-2022",
+        "source_selector": "bounded frame",
+        "contract_identity": "org.example.sample",
+        "link_identity": "link_1",
+        "mtu_bytes": 1500,
+        "payload_bytes": 1501,
+        "exceeds_mtu": false
+      }
+    },
+    {
+      "id": "PROJECTION-024-inconsistent",
+      "target": "DBC",
+      "kind": "negative",
+      "result": "REFUSE_METADATA",
+      "expected": "Reject the inconsistent start_bit even when individual field types are valid.",
+      "input": {
+        "target_edition": "OAIF DBC subset 1",
+        "source_selector": "integer signal",
+        "contract_identity": "org.example.sample",
+        "start_bit": 49,
+        "width": 16,
+        "signed": true,
+        "byte_order": "little",
+        "scale": "1/10",
+        "offset": "0",
+        "overlap": false,
+        "frame_bytes": 8
+      }
+    },
+    {
+      "id": "PROJECTION-025-inconsistent",
+      "target": "FIBEX",
+      "kind": "negative",
+      "result": "REFUSE_METADATA",
+      "expected": "Reject the inconsistent bit_position even when individual field types are valid.",
+      "input": {
+        "target_edition": "4.1.2",
+        "source_selector": "signal",
+        "contract_identity": "org.example.sample",
+        "pdu_reference": "pdu_1",
+        "signal_reference": "signal_1",
+        "bit_position": 57,
+        "overlap": false,
+        "signal_width": 8,
+        "pdu_bytes": 8
       }
     }
   ]

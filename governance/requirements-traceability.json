@@ -1328,7 +1328,8 @@
       "clause": "specification/core.md#oaif2-084",
       "checks": [
         "tests/test_semantic_primitives.py::test_variant",
-        "tests/test_contract.py::test_comparison"
+        "tests/test_contract.py::test_comparison",
+        "tests/test_release_evidence.py::test_evolution_oracle"
       ],
       "review": "regression"
     },
