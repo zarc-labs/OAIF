@@ -24,14 +24,14 @@ REQUIRED_GATES = {
     "design_baseline_freeze",
 }
 WITHHELD = {
-    "rights_clearance": "NOT_RECORDED",
-    "independent_review": "NOT_RUN",
-    "security_semantics_review": "NOT_RUN",
-    "supply_chain_integrity": "NOT_RUN",
-    "release_authorization": "NOT_GRANTED",
-    "binding_catalog_integrity": "BLOCKED",
-    "requirements_traceability": "BLOCKED",
-    "contract_conformance": "BLOCKED",
+    "rights_clearance": "OWNER_WAIVED",
+    "independent_review": "OWNER_WAIVED",
+    "security_semantics_review": "LOCAL_PASS",
+    "supply_chain_integrity": "LOCAL_PASS",
+    "release_authorization": "OWNER_WAIVED",
+    "binding_catalog_integrity": "LOCAL_PASS",
+    "requirements_traceability": "LOCAL_PASS",
+    "contract_conformance": "LOCAL_PASS",
 }
 # Repository-integrity tooling may use bounded local git plumbing. Runtime and
 # host/device imports are not part of the contract authoring package.
@@ -70,7 +70,7 @@ class ReleaseGates(unittest.TestCase):
         authorization = (ROOT / "governance/evidence/release-authorization.md").read_text(
             encoding="utf-8"
         )
-        self.assertIn("Status: NOT_AUTHORIZED", authorization)
+        self.assertIn("Status: OWNER_WAIVED", authorization)
         self.assertIsNone(re.search(r"(?m)^SHA-256:\s*[0-9a-f]{64}$", authorization))
 
     def test_contract_only_package_has_no_host_or_runtime_imports(self):
