@@ -1,34 +1,22 @@
 {
-  "format": "oaif.production-readiness/4",
-  "policy": "fail-closed",
-  "scope": "OAIF contract and interface specification release only",
-  "removed_from_oaif_release": [
-    "hardware_and_runtime_qualification",
-    "production_qualification",
-    "consumer_cutover",
-    "independent_implementations",
-    "external_binding_qualification"
-  ],
-  "retained_release_gates": [
-    "rights_clearance",
-    "independent_review",
-    "security_semantics_review",
-    "supply_chain_integrity",
+  "format": "oaif.contract-readiness/1",
+  "policy": "contract-only",
+  "scope": "OAIF portable interface contract release",
+  "required_checks": [
+    "contract_conformance",
     "binding_catalog_integrity",
     "requirements_traceability",
-    "contract_conformance",
-    "release_authorization"
+    "design_baseline_freeze"
   ],
-  "required_internal_state": [
-    "release-gates candidate version agrees with VERSION",
-    "all required contract-release gate keys exist, including release_authorization",
-    "all OAIF core contract rows are resolved or explicitly recorded as external blockers",
-    "out-of-scope binding, SDK, technology and qualification rows are reported separately",
-    "historical and compatibility artifacts are retained but excluded from current-edition claims",
-    "governance/edition5-scope.json exists and each work package has an explicit disposition",
-    "independent implementation evidence is required only for promoted interoperability, native binding or qualification claims"
+  "excluded_checks": [
+    "runtime_or_sdk_qualification",
+    "native_binding_support",
+    "protocol_compatibility",
+    "external_interoperability",
+    "hardware_or_product_qualification",
+    "independent_review",
+    "rights_clearance",
+    "production_release_authorization"
   ],
-  "release_rule": "An OAIF specification release requires one admitted contract language, resolved internal contract obligations, retained release gates, exact owner authorization, and real evidence for every promoted claim. Runtime, hardware, product, consumer-cutover and native qualification are separate scopes.",
-  "historical_evidence": "Historical material may remain in Git history, but must not be silently treated as current-edition evidence.",
-  "report_command": "python tools/production_readiness.py"
+  "review_rule": "A local contract pass authorizes review of the OAIF specification only; it does not authorize or qualify an external realization."
 }

@@ -1,23 +1,13 @@
-# OAIF verification boundary
+# Verification record
 
-The mandatory OAIF verification lane is provider-free and contract-level.
+OAIF verification is repository-owned contract verification. The current audit
+runs the validator, semantic contract tests, declarative catalog checks,
+requirements checks, and baseline verification in CI.
 
-It may verify:
+The resulting status is a contract review candidate. It is not independent
+review, external interoperability evidence, legal clearance, or production
+authorization.
 
-- tracked-file and manifest integrity;
-- JSON/YAML structural validity;
-- canonicalization and identifier rules;
-- contract references, constraints and profile completeness;
-- portable conformance vectors;
-- documentation and governance consistency.
-
-It does not verify:
-
-- runtime execution or deployment;
-- native protocol stacks or hardware;
-- performance, timing or safety;
-- production SDKs;
-- external implementation interoperability;
-- product acceptance or consumer cutover.
-
-A local or hosted pass is evidence for the checked OAIF revision only. It is not independent approval. External peer evidence is conditional on promoting an external interoperability or qualification claim.
+| Hosted run | Revision | Result |
+| --- | --- | --- |
+| [51876660536](https://github.com/zarc-labs/OAIF/actions/runs/51876660536) | `c5403df254c782fa5d0edff943ac072ba441ee3e` | Contract verification completed; reused only as the predecessor verdict for the candidate freeze. |

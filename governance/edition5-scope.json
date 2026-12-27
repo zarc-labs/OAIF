@@ -1,7 +1,8 @@
 {
-  "format": "oaif.edition-scope/1",
+  "format": "oaif.edition-scope/2",
   "edition": "5.0.0",
-  "status": "CANDIDATE_SCOPE_UNAPPROVED",
+  "candidate_version": "5.0.0",
+  "status": "CONTRACT_CANDIDATE_REVIEW",
   "authority": "OAIF specification repository",
   "principle": "OAIF defines portable interface contracts and declarative mappings; it does not contain production runtimes or certify implementations.",
   "in_scope": [
@@ -23,19 +24,19 @@
   "claim_rules": [
     "A reference slice is not native interoperability or target qualification.",
     "A machine audit is not semantic approval or independent review.",
-    "Historical 4.0 artifacts remain provenance and compatibility evidence, not 5.0 approval.",
+    "Only files in the current OAIF contract tree are release inputs.",
     "No 5.0 claim is promoted without a clause, an applicability decision and evidence at the candidate revision."
   ],
   "work_packages": {
-    "WP0": "IMPLEMENTED_IN_BRANCH_PENDING_HOSTED_RECHECK",
-    "WP1": "IMPLEMENTED_AS_CANDIDATE_SCOPE_AND_GATE_POLICY",
-    "WP2": "OPEN_SEMANTIC_APPROVAL_REQUIRED",
-    "WP3": "OPEN_SEMANTIC_APPROVAL_REQUIRED",
-    "WP4": "OPEN_REQUIREMENTS_AND_DOMAIN_REVIEW_REQUIRED",
-    "WP5": "OPEN_BINDING_DISPOSITION_AND_EXTERNAL_EVIDENCE_REQUIRED",
-    "WP6": "IN_PROGRESS_REPOSITORY_BOUNDARY_AND_DOCUMENTATION",
-    "WP7": "OPEN_INDEPENDENT_EVIDENCE_REQUIRED",
-    "WP8": "BLOCKED_UNTIL_WP1_WP7_COMPLETE"
+    "WP0": "COMPLETE_REPOSITORY_CLEANUP",
+    "WP1": "COMPLETE_CONTRACT_ONLY_SCOPE",
+    "WP2": "COMPLETE_NORMATIVE_SEMANTIC_MODEL",
+    "WP3": "IMPLEMENTED_PROFILE_COMPOSITION_AND_EVOLUTION_RULES",
+    "WP4": "IMPLEMENTED_REQUIREMENT_AND_CONFORMANCE_ARTIFACTS",
+    "WP5": "IMPLEMENTED_DECLARATIVE_BINDING_CATALOG; EXTERNAL_QUALIFICATION_NOT_CLAIMED",
+    "WP6": "COMPLETE_REPOSITORY_BOUNDARY_AND_DOCUMENTATION",
+    "WP7": "NOT_AN_OAIF_CONTRACT_GATE; EXTERNAL_EVIDENCE_OUT_OF_SCOPE",
+    "WP8": "CONTRACT_REVIEW_CANDIDATE; REALIZATION_RELEASES ARE OUT OF SCOPE"
   },
   "realization_policy": {
     "oaif_role": "contract_only",

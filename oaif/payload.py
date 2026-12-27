@@ -16,8 +16,7 @@ def pin(contract: dict[str, Any]) -> dict[str, Any]:
 def resolve(declared: object, document: dict[str, Any]) -> dict[str, Any]:
     """Return the contract a declared pin names, refusing bytes that disagree with it.
 
-    specification/assurance.md:17 states that "A hash binds bytes, not identity", so a
-    pin quoted from a report is never evidence on its own: the checker validates the
+    A hash binds bytes, not identity, so a pin quoted from a report is never evidence on its own: the checker validates the
     document, re-derives its canonical digest and refuses the pair unless both the
     identity fields and the digest agree. This proves agreement between bytes and a
     pin, nothing more; it does not approve, assess or qualify the contract.

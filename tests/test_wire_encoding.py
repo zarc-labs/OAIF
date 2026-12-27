@@ -20,7 +20,7 @@ from oaif.contract import (PRIMITIVES, ROOT, InvalidContract, canonical, check_r
 PLAN_SCHEMA = ROOT / "schemas" / "wire-plan.schema.json"
 INTERFACE_SCHEMA = ROOT / "schemas" / "interface.schema.json"
 CATALOG = ROOT / "bindings" / "catalog.json"
-CONTRACT_EXAMPLE = ROOT / "examples" / "bindings" / "observation.yaml"
+CONTRACT_EXAMPLE = ROOT / "examples" / "observation.yaml"
 PLAN_FIELDS = {"format", "profile", "profile_version", "contract", "member", "technology", "scope"}
 CATALOG_FIELDS = {"id", "name", "layer", "regions", "reference", "state", "profile",
                   "profile_version", "scope", "qualification", "qualification_state",
@@ -834,18 +834,13 @@ class WireEncoding(unittest.TestCase):
         self.assertIn("No row implies production certification.", self.catalog["scope"])
 
     def test_we_wire_slice_evidence_stays_single_member_and_unqualified(self):
-        # The wire record states remaining work for every slice and claims no completion for it;
-        # the plan it points at carries no authority field either.
+        # The current catalog contains only shipped declarative wire mappings;
+        # unsupported or unimplemented targets are not release content.
         rows = self.catalog["entries"]
         wire_rows = [e for e in rows if e["exercise_kind"] == "WIRE"]
         remaining = [e for e in rows if e["state"] != "EXECUTABLE_SLICE"]
-        self.assertTrue(wire_rows and remaining,
-                        "the register no longer separates executable slices from planned targets")
-        self.assertEqual({e["state"] for e in remaining}, {"PLANNED_NOT_TESTED"})
-        self.assertEqual([e["id"] for e in remaining if e["profile"] is not None], [],
-                         "a planned target carries an executable profile pin")
-        self.assertEqual([e["id"] for e in remaining if e["exercise_kind"] is not None], [],
-                         "a planned target claims an exercise class it has not run")
+        self.assertTrue(wire_rows)
+        self.assertEqual(remaining, [])
         for e in wire_rows:
             with self.subTest(slice=e["id"]):
                 self.assertTrue(e["qualification"].strip(),

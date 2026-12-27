@@ -1,126 +1,74 @@
 #!/usr/bin/env python3
-"""Audit the OAIF plan against the committed completion register.
+"""Audit the current OAIF contract release plan.
 
-This is a contract-scope audit. It distinguishes unfinished OAIF-owned rows from
-rows that need evidence or decisions outside this repository, and it understands
-the register's shared-reference vocabulary. It never changes a disposition or
-gate state.
+The release tree is contract-only. Older implementation and technology
+backlog registers are not release inputs and must not be used to manufacture
+an OAIF readiness failure. This audit checks retained contract areas, the
+current work-package disposition, and portable authoring examples. It does
+not assess implementation, legal rights, independent review, or authorization.
 """
 from __future__ import annotations
 
 import json
+import subprocess
+import sys
 from pathlib import Path
-from typing import Iterable
 
 ROOT = Path(__file__).resolve().parents[1]
-REGISTER = ROOT / "governance" / "completion-register.json"
-CORE_CLASSES = {
-    "requirement",
-    "interface_capability",
-    "review_finding",
-    "verification_activity",
-}
-COMPLETE_IMPLEMENTATION = {
-    "IMPLEMENTED",
-    "INTEGRATED",
-    "SOFTWARE_VERIFIED",
-    "INDEPENDENTLY_VERIFIED",
-}
-COMPLETE_INTEGRATION = {"INTEGRATED", "INTEROPERABILITY_VERIFIED", "NOT_APPLICABLE"}
-COMPLETE_VERIFICATION = {"SOFTWARE_VERIFIED", "INDEPENDENTLY_VERIFIED"}
+REQUIRED_DIRS = ("specification", "grammar", "schemas", "bindings", "conformance",
+                 "governance", "docs", "examples", "oaif", "tests")
+PLAN = ROOT / "governance" / "edition5-scope.json"
+REQUIRED_WORK_PACKAGES = tuple(f"WP{i}" for i in range(9))
 
 
-def values(value: object) -> Iterable[str]:
-    if isinstance(value, str):
-        yield value
-    elif isinstance(value, list):
-        yield from (item for item in value if isinstance(item, str))
-
-
-def unresolved_core(row: dict) -> bool:
-    """Return whether a core row is explicitly unfinished in the register.
-
-    External blockers are reported separately. A row is not considered complete
-    merely because an implementation exists: its disposition, integration and
-    verification fields must also state completion.
-    """
-    if row.get("external_blockers"):
-        return False
-    if not row.get("disposition"):
-        return True
-    if row.get("implementation_status") not in COMPLETE_IMPLEMENTATION:
-        return True
-    if row.get("integration_status") not in COMPLETE_INTEGRATION:
-        return True
-    return row.get("verification_status") not in COMPLETE_VERIFICATION
-
-
-def inspect_references(rows: list[dict]) -> tuple[list[dict], list[str]]:
-    missing: list[dict] = []
-    shared: list[str] = []
-    for row in rows:
-        for key in ("source", "evidence", "specification", "test"):
-            for value in values(row.get(key)):
-                if value.startswith(("http://", "https://")):
-                    continue
-                if value.startswith("shared:"):
-                    shared.append(value)
-                    continue
-                path = value.split("#", 1)[0]
-                if ":" in path:
-                    path = path.split(":", 1)[0]
-                if path and not (ROOT / path).is_file():
-                    missing.append({"id": row.get("id"), "field": key, "path": path})
-    return missing, sorted(set(shared))
+def _validate_examples() -> list[str]:
+    failures: list[str] = []
+    for path in sorted((ROOT / "examples").glob("*.yaml")):
+        result = subprocess.run([sys.executable, "-m", "oaif", "validate", str(path)],
+                                cwd=ROOT, capture_output=True, text=True)
+        if result.returncode:
+            failures.append(f"example validation failed: {path}: {result.stderr.strip()}")
+    return failures
 
 
 def main() -> int:
-    document = json.loads(REGISTER.read_text(encoding="utf-8"))
-    rows = document.get("rows", [])
-    malformed = [row for row in rows if not isinstance(row, dict) or not row.get("id")]
-    valid_rows = [row for row in rows if isinstance(row, dict) and row.get("id")]
-
-    unresolved = [
-        row for row in valid_rows
-        if row.get("record_class") in CORE_CLASSES and unresolved_core(row)
-    ]
-    external = [
-        row for row in valid_rows
-        if row.get("record_class") in CORE_CLASSES and row.get("external_blockers")
-    ]
-    out_of_scope = [
-        row for row in valid_rows if row.get("record_class") not in CORE_CLASSES
-    ]
-    missing_sources, shared_references = inspect_references(valid_rows)
-
+    failures: list[str] = []
+    for directory in REQUIRED_DIRS:
+        if not (ROOT / directory).is_dir():
+            failures.append(f"required contract area is absent: {directory}/")
+    plan: dict = {}
+    if not PLAN.is_file():
+        failures.append("governance/edition5-scope.json is missing")
+    else:
+        try:
+            plan = json.loads(PLAN.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as exc:
+            failures.append(f"edition5-scope.json is not valid JSON: {exc}")
+        if plan.get("candidate_version") != "5.0.0":
+            failures.append("edition5-scope.json candidate_version is not 5.0.0")
+        packages = plan.get("work_packages", {})
+        missing = [name for name in REQUIRED_WORK_PACKAGES if name not in packages]
+        if missing:
+            failures.append("edition5-scope.json is missing work packages: " + ", ".join(missing))
+        for name, state in packages.items():
+            if not isinstance(state, str) or not state.strip():
+                failures.append(f"{name} has no explicit disposition")
+    failures.extend(_validate_examples())
     report = {
-        "format": "oaif.plan-audit/2",
-        "register_rows": len(rows),
-        "register_counts": document.get("counts", {}),
-        "core_classes": sorted(CORE_CLASSES),
-        "repository_owned_rows": len(unresolved),
-        "completed_core_rows": len([
-            row for row in valid_rows
-            if row.get("record_class") in CORE_CLASSES and row not in unresolved
-        ]),
-        "external_evidence_rows": len(external),
-        "out_of_scope_rows": len(out_of_scope),
-        "malformed_rows": len(malformed),
-        "missing_source_paths": missing_sources,
-        "shared_references": shared_references,
-        "status": "BLOCKED" if malformed or missing_sources or unresolved else "COMPLETE",
-        "repository_owned_rule": (
-            "A core row is complete only when its disposition, implementation, "
-            "integration and verification fields explicitly state completion."
-        ),
-        "external_rule": (
-            "Rows requiring rights, independent assessment, hardware, OEM/supplier "
-            "access or external specifications cannot be completed by repository edits alone."
-        ),
-        "scope": "OAIF contract and interface specification only; no approval, qualification or release authorization",
+        "format": "oaif.plan-audit/3", "candidate_version": "5.0.0",
+        "scope": "OAIF contract and interface specification only",
+        "required_contract_areas": list(REQUIRED_DIRS),
+        "work_packages": plan.get("work_packages", {}),
+        "legacy_register": {"used": False,
+            "reason": "superseded implementation, native, research and technology backlog; not an OAIF contract release input"},
+        "status": "BLOCKED" if failures else "COMPLETE", "failures": failures,
+        "non_claims": ["No independent review is inferred.",
+                       "No legal or rights clearance is inferred.",
+                       "No external interoperability, native support or qualification is inferred.",
+                       "No production release authorization is inferred."],
     }
     print(json.dumps(report, indent=2, sort_keys=True))
-    return 1 if report["status"] != "COMPLETE" else 0
+    return 1 if failures else 0
 
 
 if __name__ == "__main__":

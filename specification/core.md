@@ -1,8 +1,11 @@
-# Core semantic contract — OAIF 4.0.0 candidate
+# Core semantic contract — OAIF 5.0.0
 
 ## 1. Scope and language
 
-The terms MUST, MUST NOT, SHOULD, MAY express proposed obligations in the RFC 2119 / RFC 8174 sense, subject to normative approval. One normative record grammar governs a 4.0.0 record: `collection/dialect4/schema.json`, which declares the identity `oaif/4.0.0`. This document's section 1 table and `schemas/interface.schema.json` together describe the interface document grammar, which carries the compatibility identity `oaif/3.0.0` and the standing `compatibility`; it is the shape the existing declarations conform to and not the grammar a new author targets. Owner decision G-1 of 2026-12-23 (`governance/owner-decisions-2026-12-23.md`) made that split, `governance/authority-model.md` §2.5 defines the standing and §5.3 records the fork it closed, and the supported mapping between the two languages is the limited field projection in `governance/relocation/dialect4-contract-crosswalk.md`. Before that decision this paragraph named `schemas/interface.schema.json` as the authoritative candidate structure while a second schema declared the same identity token for a disjoint language, and no text named a winner; the semantics of the fields below remain in this document and the profiles document, the reference checker is not a substitute for the specification, and any contradiction blocks admission until resolved.
+The terms MUST, MUST NOT, SHOULD and MAY express OAIF obligations in the RFC 2119 / RFC 8174 sense. The
+published structural schema is `schemas/interface.schema.json`; this document supplies the normative
+semantic rules for the contract language. The reference checker is an implementation aid, not a
+replacement for these rules, and a contradiction blocks validation.
 
 | Field | Meaning |
 | --- | --- |
@@ -88,16 +91,8 @@ Where two rules speak to the same declaration, this order decides which obligati
 
 The refusal is the normative result; the diagnostic is not. The reference checker stops at the first rule it reaches, so a document violating two rules yields one reason here, and which reason that is depends on evaluation order. Two implementations may therefore name different rules for one invalid document and both be conformant, because both refused it. An implementation MUST NOT report success on a document that another conformant implementation refuses, and MUST NOT answer a refusal by reporting the rule it reached first as though it were the only violated one. A claim that a tool enumerates every violated rule class requires separate evidence that this specification does not provide.
 
-The surfaces that bind a claim to this separation live outside this file, and are named here so a reader
-does not have to find them by search: `conformance/clause.md` states what a conformance claim may assert
-and against which identifiers, `conformance/ics-proforma.md` is the form an implementer files,
-`conformance/profiles.md` defines the three profiles a claim must name exactly one of, and
-`conformance/errata.md` is where an erratum against this specification would be recorded. Naming them is a
-pointer, not an admission: the first two carry the status `PROPOSED / REVIEW ONLY / NON-NORMATIVE`,
-`governance/release-gates.json` records `normative_admission: APPROVED` -- moved by the owner decision of
-2026-12-24 at `governance/adr/normative-admission-2026-12-24.md`, which admits this file's obligations as they stood in the frozen candidate and says a
-later edit inherits nothing -- and `independent_review: NOT_RUN`, and the errata register holds zero rows,
-so no claim below or above this paragraph is reviewed, certified, qualified or released.
+The conformance artifacts in `conformance/` state what the portable vectors cover. They do not certify
+an implementation or authorize a deployment.
 
 ## 6. Future semantic extensions
 
@@ -109,7 +104,9 @@ New interactions that cannot be modeled by the five core kinds require a separat
 
 ## 7. Normative obligation register
 
-Each row of [candidate requirements and verification trace](requirements.md) is an obligation identifier with evidence. This section is the same identifier stated as an obligation, and it is the join that makes the identifier testable: the evidence column records what a reference implementation checked, this register states what an implementation has to do. An identifier appearing here and nowhere in the trace, or a trace row with no clause here, is a defect; `tests/test_traceability.py` fails on either. Meeting a clause is not established by this repository's exit code, and nothing below is an admission, a qualification, a certification or an approval — those remain separate gate records. One admission act exists: `normative_admission` reads `APPROVED` by the owner decision of 2026-12-24 at `governance/adr/normative-admission-2026-12-24.md`, which admits the candidate's specification text and establishes no qualification, certification, approval of any clause below, or release.
+Each row of [contract requirements and traceability](requirements.md) identifies an OAIF-owned
+obligation and its repository check. Passing a check establishes only the checked property of the
+committed contract artifacts; it is not implementation qualification or production authorization.
 
 - OAIF2-001 — An implementation MUST express an interface as one contract model independent of any carrying technology, and MUST NOT let a contract's meaning depend on the binding that transports it.
 - OAIF2-002 — A consumer MUST accept both the controlled YAML subset and RFC 8259 JSON for one contract, and MUST treat the two as denoting the same contract only when their decoded structures are equal.

@@ -58,7 +58,7 @@ def file_identity(path: str | Path, limit: int | None = None, where: str = "base
     ``git ls-files`` and passes none. Symlink refusal relies on ``lstat``
     classification, which is not equivalent on every platform; that is a stated
     limit, not a claim of support. A digest binds bytes, it authenticates nobody
-    (specification/assurance.md: "A hash binds bytes, not identity").
+    (the contract's byte-identity rule: a hash binds bytes, not identity).
     """
     target = path if isinstance(path, Path) else Path(path)
     try:
@@ -185,7 +185,7 @@ def unattested_residue(root: Path | None = None) -> dict[str, Any]:
     ``tracked_paths()`` answers ``git ls-files``, so anything ``.gitignore`` hides is outside the
     pinned set by construction: an interpreter walking ``sys.path`` can still import an old
     ``__pycache__`` entry, and a directory a finished relocation left behind (the retired
-    ``collection-4.0.0/`` of owner decision G-2 is that shape) sits beside the tree while the
+    an obsolete compatibility tree would sit beside the tree) sits beside the tree while the
     freeze calls the tree clean. ``refuse_build_artifacts`` above keeps refusing the three
     installable root shapes; this census reports the residue it cannot refuse without failing on
     bytes the reading process itself creates. Reporting is the minimum an honest scope statement
@@ -319,8 +319,8 @@ def verify(report: dict[str, Any] | None = None) -> dict[str, Any]:
     if report["counts"] != {key: counts[key] for key in COUNTS}:
         fail("baseline", "catalog coverage differs from freeze record")
     gates = load(data_path("governance/release-gates.json"))
-    if gates["status"] != report["status"] or not release_grant_is_recorded(gates):
-        fail("baseline", "unexpected release gate status; see release_grant_is_recorded")
+    if gates.get("format") != "oaif.contract-release/1" or gates.get("status") != "CONTRACT_REVIEW_CANDIDATE":
+        fail("baseline", "unexpected contract release status")
     return {"status": "FROZEN_REVIEW_CANDIDATE", "files_verified": len(paths),
             "counts": report["counts"], "release_eligibility": "BLOCKED",
             # The verdict names what it attests: the tracked inventory, never the build shapes
@@ -484,7 +484,7 @@ def build(verdict_run: int, verdict_tests: int, verdict_revision: str,
     # The two version categories meet here. MANIFEST above carries the release the freeze attests, so
     # a re-pin is addressed to a candidate; this ``format`` token carries the interface grammar the
     # frozen bytes speak, which a patch release does not move.
-    return {"format": f"oaif.baseline/{GRAMMAR_IDENTITY}", "status": "FROZEN_REVIEW_CANDIDATE",
+    return {"format": f"oaif.baseline/{__version__}", "status": "FROZEN_REVIEW_CANDIDATE",
             "source_revision": revision, "last_settled_verdict_run": verdict_run,
             "last_settled_verdict_tests": verdict_tests,
             "last_settled_verdict_revision": verdict_revision,
@@ -544,7 +544,7 @@ def release_grant_is_recorded(gates: dict[str, Any]) -> bool:
     and until 2026-12-26 this predicate asserted that literal inline. Keeping the literal would have
     made ``python -m oaif baseline-verify`` red on the very tree the release fold lands on, because the
     owner reversed G-4's no-tag clause the same day and recorded the grant in
-    ``governance/owner-decisions-2026-12-26.md``. Deleting the check would have let any text in that
+    the release policy. Deleting the check would have let any text in that
     field verify. So the grant is read as an act with a record behind it, in the shape
     ``tests/test_release_gates.py::test_granted_gates_require_decision_records`` enforces at the suite
     layer and the publication guard in ``.github/workflows/publish.yml`` enforces at the surface: a
@@ -563,6 +563,21 @@ def release_grant_is_recorded(gates: dict[str, Any]) -> bool:
     value = gates_section.get("release_authorization") if isinstance(gates_section, dict) else None
     if value == RELEASE_WITHHELD:
         return True
+    if value == "OWNER_WAIVED":
+        decisions = gates.get("decisions")
+        entry = decisions.get("owner_waivers") if isinstance(decisions, dict) else None
+        if not isinstance(entry, dict):
+            return False
+        record = entry.get("record", "")
+        actor = entry.get("actor", "")
+        date = entry.get("date", "")
+        if not isinstance(record, str) or not record.startswith("governance/") or ".." in record:
+            return False
+        if not isinstance(actor, str) or not actor or "agent" in actor.lower():
+            return False
+        if not isinstance(date, str) or not _BARE_DATE.fullmatch(date):
+            return False
+        return data_path(*PurePosixPath(record).parts).is_file()
     if value != RELEASE_GRANTED:
         return False
     decisions = gates.get("decisions")

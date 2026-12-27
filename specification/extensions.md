@@ -315,15 +315,13 @@ of them from a verdict is reading something this file does not say:
   `UNSUPPORTED_REQUIRED_EXTENSION`, which is a refusal, and the five forbidden readings of section 2 are
   the readings this framework refuses to permit.
 
-The register lists verdicts about semantics. The obligations this repository still carries -- independent
-review of the criteria themselves, rights clearance for every external source behind a provisional row,
-and a qualification campaign for any implementation -- are unchanged by anything in this file, and each
-gate record that holds them continues to read `NOT_RUN`, `NOT_RECORDED` or `BLOCKED`; the owner decision of 2026-12-26 at `governance/owner-decisions-2026-12-26.md` moved `release_authorization` to `GRANTED` and reaches none of these three.
+The register lists mechanical decisions about extension semantics. It does not create an independent
+review, legal clearance, implementation qualification or release authorization. Those decisions are
+outside the OAIF contract repository.
 
 ## 12. What is outstanding here, and what would close it
 
-No extension is `ADMITTED` by this candidate, and that is the honest state of the evidence rather than a
-placeholder: `specification/core.md` section 3 states that no unit registry is admitted by the OAIF 4.0.0
+No extension is `ADMITTED` by this contract candidate: `specification/core.md` section 3 states that no unit registry is admitted by OAIF
 candidate and that the edition and code set of the external authority it names as a candidate are not
 pinned here, and `specification/references.md` states that no full-text licensed standard is reproduced in
 this repository. A `PROVISIONAL` row is therefore what a reader can verify today: the shape, the

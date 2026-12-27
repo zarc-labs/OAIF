@@ -19,11 +19,8 @@ from yaml.nodes import ScalarNode, MappingNode, SequenceNode
 ROOT = Path(__file__).resolve().parents[1]
 # Every top-level directory whose content a verdict reads: the schemas the documents are checked
 # against, the specification the claims cite, the governance records the status copies, the
-# conformance vectors the corpus counts, the binding catalog the summary walks, the research
-# coverage register whose rows the completion register disposes one by one, the extension register
-# and its pinned schemas and vectors that admission reads, the compatibility kit whose cases and
-# fixtures the technology compatibility runner opens, and the test tree the completion register
-# censuses for the evidence each row cites. Declared here because it is the resolver's own
+# conformance vectors, the binding catalog, the extension register and its pinned schemas and
+# vectors, the compatibility kit, and the test tree. Declared here because it is the resolver's own
 # precondition, and tests/test_packaging.py asserts it equals the set the shipped code actually
 # opens, so a new data directory cannot join one side only.
 SUITE_DIR = "tests"
@@ -33,8 +30,8 @@ SUITE_DIR = "tests"
 # reads this name from here, and refuses when it is no longer one of DATA_DIRS, so the two cannot
 # drift apart. The tuple stays literal on purpose: that gate reads it with ast.literal_eval, which
 # resolves no names.
-DATA_DIRS = ("bindings", "conformance", "examples", "extensions", "governance", "research",
-             "schemas", "specification", "tck", "tests")
+DATA_DIRS = ("bindings", "conformance", "examples", "extensions", "governance",
+             "schemas", "specification")
 MAX_BYTES = 1_048_576
 MAX_DEPTH = 48
 MAX_NODES = 50_000
@@ -154,10 +151,9 @@ def repo_root() -> Path:
     if absent:
         fail("source", "the OAIF data directories are absent beside this package: "
                        + ", ".join(absent)
-                       + " missing. The checker validates against the repository's own schemas, "
-                       "specification, governance records, conformance vectors, binding catalog, "
-                       "research coverage register and committed test tree, so run it from a full "
-                       "repository tree")
+                       + " missing. The checker validates the repository's contract artifacts, "
+                       "schemas, conformance vectors, governance records and committed test tree, "
+                       "so run it from a full repository tree")
     return _remember_root(key, ROOT)
 
 

@@ -23,7 +23,7 @@ import re
 import unittest
 from pathlib import Path
 
-from oaif import __version__
+from oaif import GRAMMAR_IDENTITY, __version__
 from oaif import extensions as X
 from oaif.contract import InvalidContract, ROOT, load
 
@@ -139,8 +139,8 @@ class ExtensionRegister(unittest.TestCase):
         pin = document["criteria"]
         self.assertEqual(pin["path"], X.CRITERIA_PATH)
         self.assertEqual(pin["uri"], X.ARTIFACT_URI_PREFIX + X.CRITERIA_PATH)
-        self.assertEqual(pin["version"], __version__,
-                         "the criteria must be pinned to the version this build declares")
+        self.assertEqual(pin["version"], GRAMMAR_IDENTITY,
+                         "the criteria must be pinned to the grammar this build declares")
         measured = X.criteria_identity(pin, "tests/test_extensions.py")
         self.assertEqual(measured["sha256"], pin["sha256"])
         tampered = copy.deepcopy(pin)
