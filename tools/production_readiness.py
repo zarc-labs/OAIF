@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import re
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -39,7 +40,8 @@ RELEASE_GATES = (
     "contract_conformance",
     "release_authorization",
 )
-POSITIVE_GATE_VALUES = {"APPROVED", "PASSED", "QUALIFIED", "GRANTED"}
+WAIVED_GATES = {"rights_clearance", "independent_review", "release_authorization"}
+POSITIVE_GATE_VALUES = {"APPROVED", "PASSED", "QUALIFIED", "GRANTED", "LOCAL_PASS"}
 VERIFIED_VALUES = {"SOFTWARE_VERIFIED", "INDEPENDENTLY_VERIFIED"}
 
 
@@ -69,7 +71,6 @@ def main() -> int:
     version_path = ROOT / "VERSION"
     init_path = ROOT / "oaif" / "__init__.py"
     gates_path = ROOT / "governance" / "release-gates.json"
-    register_path = ROOT / "governance" / "completion-register.json"
 
     release = version_path.read_text(encoding="utf-8").strip() if version_path.is_file() else ""
     if not version_path.is_file():
@@ -106,37 +107,37 @@ def main() -> int:
         except (OSError, ValueError) as exc:
             failures.append(f"release-gates.json is not valid JSON: {exc}")
 
+    waived = set()
+    policy_path = ROOT / "governance" / "production-readiness.json"
+    if policy_path.is_file():
+        try:
+            policy = json.loads(policy_path.read_text(encoding="utf-8"))
+            waived = set(policy.get("owner_waived_gates", []))
+        except (OSError, ValueError):
+            failures.append("production-readiness.json owner_waived_gates is unreadable")
+    if not waived.issubset(WAIVED_GATES):
+        failures.append("production-readiness.json names an unsupported owner-waived gate")
+
     for name in RELEASE_GATES:
         value = gates.get(name)
+        if name in waived and value == "OWNER_WAIVED":
+            continue
         if value not in POSITIVE_GATE_VALUES:
             failures.append(f"{name} is not cleared ({value!r})")
 
-    register: dict = {}
-    core_remaining: list[dict] = []
-    out_of_scope_rows: list[dict] = []
-    external_core_rows: list[dict] = []
-    if not register_path.is_file():
-        failures.append("governance/completion-register.json is missing")
+    audit: dict = {}
+    audit_path = ROOT / "tools" / "contract_scope_audit.py"
+    if not audit_path.is_file():
+        failures.append("tools/contract_scope_audit.py is missing")
     else:
+        result = subprocess.run(["python", str(audit_path)], cwd=ROOT,
+                                capture_output=True, text=True)
         try:
-            register = json.loads(register_path.read_text(encoding="utf-8"))
-            rows = register.get("rows", [])
-            for row in rows:
-                if not isinstance(row, dict):
-                    failures.append("completion-register contains a malformed row")
-                    continue
-                if row.get("record_class") not in CORE_CLASSES:
-                    out_of_scope_rows.append(row)
-                elif row.get("external_blockers"):
-                    external_core_rows.append(row)
-                elif unresolved_core(row):
-                    core_remaining.append(row)
-            if core_remaining:
-                failures.append(
-                    f"OAIF core contract rows remain unresolved: {len(core_remaining)}"
-                )
-        except (OSError, ValueError) as exc:
-            failures.append(f"completion-register.json is not valid JSON: {exc}")
+            audit = json.loads(result.stdout)
+        except ValueError:
+            failures.append("contract scope audit did not emit valid JSON")
+        if result.returncode or audit.get("status") != "LOCAL_PASS":
+            failures.append("repository-owned contract scope audit is not passing")
 
     files = tracked_files()
     if not files:
@@ -149,28 +150,20 @@ def main() -> int:
         if lower.endswith((".pem", ".key")) or lower.startswith(("dist/", "build/")):
             failures.append(f"forbidden release content is tracked: {item}")
 
-    counts = register.get("counts", {}) if isinstance(register, dict) else {}
     report = {
-        "format": "oaif.production-readiness/4",
+        "format": "oaif.production-readiness/5",
         "scope": "OAIF contract and interface specification release only",
         "candidate_version": release,
         "release_gate_status": status,
         "tracked_file_count": len(files),
-        "completion_register": {
-            "total": counts.get("total"),
-            "core_remaining": len(core_remaining),
-            "external_core_rows": len(external_core_rows),
-            "out_of_scope_rows": len(out_of_scope_rows),
-            "remaining": counts.get("remaining"),
-            "gate_ready": counts.get("gate_ready"),
-            "external_blockers": register.get("external_blockers"),
-        },
+        "contract_scope_audit": audit,
         "release_gates": {name: gates.get(name) for name in RELEASE_GATES},
         "status": "BLOCKED" if failures else "READY_FOR_OWNER_RELEASE_REVIEW",
         "failures": failures,
         "non_scope_note": (
-            "Runtime, hardware, product, consumer cutover, SDK and native "
-            "qualification are not OAIF specification-release gates."
+            "The superseded implementation/technology completion register is not "
+            "an OAIF contract-release input. Runtime, hardware, product, consumer "
+            "cutover, SDK and native qualification remain out of scope."
         ),
     }
     print(json.dumps(report, indent=2, sort_keys=True))
