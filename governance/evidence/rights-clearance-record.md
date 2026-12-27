@@ -1,6 +1,9 @@
 # Rights and provenance clearance
 
-Status: NOT_CLEARED
+Status: OWNER_WAIVED
+
+Owner waiver: the project owner waives this gate for the OAIF 5.0.0 contract-only
+review candidate. This is not legal advice, provenance clearance or rights approval.
 
 This record must be completed by the owner or qualified legal/provenance authority.
 
