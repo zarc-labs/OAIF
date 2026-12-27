@@ -82,11 +82,7 @@
           "kind": "property",
           "type": "float32",
           "access": "read",
-          "unit": "Cel",
-          "range": [
-            "85",
-            "-40"
-          ]
+          "unit": "Cel"
         }
       }
     },
