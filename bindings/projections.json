@@ -9,18 +9,21 @@
     "classification": "LOSSY",
     "direction": "OAIF_TO_TARGET",
     "required_metadata": [
-      "target_edition",
-      "source_identity",
-      "member_or_type_selector"
+      "SOME/IP:edition",
+      "source_selector",
+      "contract_identity"
     ],
     "applicable_profiles": [
       "core"
     ],
     "semantic_obligations": [
-      "R10"
+      "OAIF2-069"
     ],
-    "conformance_cases": [],
-    "assessment": "DECLARATIVE_REVIEW_ONLY"
+    "conformance_cases": [
+      "PROJECTION-001-positive",
+      "PROJECTION-001-negative"
+    ],
+    "assessment": "PORTABLE_CASES_RECORDED"
   },
   {
     "target": "SOME/IP-SD",
@@ -32,18 +35,21 @@
     "classification": "LOSSY",
     "direction": "OAIF_TO_TARGET",
     "required_metadata": [
-      "target_edition",
-      "source_identity",
-      "member_or_type_selector"
+      "SOME/IP-SD:edition",
+      "source_selector",
+      "contract_identity"
     ],
     "applicable_profiles": [
       "core"
     ],
     "semantic_obligations": [
-      "R10"
+      "OAIF2-069"
     ],
-    "conformance_cases": [],
-    "assessment": "DECLARATIVE_REVIEW_ONLY"
+    "conformance_cases": [
+      "PROJECTION-002-positive",
+      "PROJECTION-002-negative"
+    ],
+    "assessment": "PORTABLE_CASES_RECORDED"
   },
   {
     "target": "CAN FD",
@@ -55,18 +61,21 @@
     "classification": "LOSSY",
     "direction": "OAIF_TO_TARGET",
     "required_metadata": [
-      "target_edition",
-      "source_identity",
-      "member_or_type_selector"
+      "CAN FD:edition",
+      "source_selector",
+      "contract_identity"
     ],
     "applicable_profiles": [
       "core"
     ],
     "semantic_obligations": [
-      "R10"
+      "OAIF2-069"
     ],
-    "conformance_cases": [],
-    "assessment": "DECLARATIVE_REVIEW_ONLY"
+    "conformance_cases": [
+      "PROJECTION-003-positive",
+      "PROJECTION-003-negative"
+    ],
+    "assessment": "PORTABLE_CASES_RECORDED"
   },
   {
     "target": "LIN",
@@ -78,18 +87,21 @@
     "classification": "LOSSY",
     "direction": "OAIF_TO_TARGET",
     "required_metadata": [
-      "target_edition",
-      "source_identity",
-      "member_or_type_selector"
+      "LIN:edition",
+      "source_selector",
+      "contract_identity"
     ],
     "applicable_profiles": [
       "core"
     ],
     "semantic_obligations": [
-      "R10"
+      "OAIF2-069"
     ],
-    "conformance_cases": [],
-    "assessment": "DECLARATIVE_REVIEW_ONLY"
+    "conformance_cases": [
+      "PROJECTION-004-positive",
+      "PROJECTION-004-negative"
+    ],
+    "assessment": "PORTABLE_CASES_RECORDED"
   },
   {
     "target": "DDS",
@@ -101,18 +113,21 @@
     "classification": "LOSSY",
     "direction": "OAIF_TO_TARGET",
     "required_metadata": [
-      "target_edition",
-      "source_identity",
-      "member_or_type_selector"
+      "DDS:edition",
+      "source_selector",
+      "contract_identity"
     ],
     "applicable_profiles": [
       "core"
     ],
     "semantic_obligations": [
-      "R10"
+      "OAIF2-069"
     ],
-    "conformance_cases": [],
-    "assessment": "DECLARATIVE_REVIEW_ONLY"
+    "conformance_cases": [
+      "PROJECTION-005-positive",
+      "PROJECTION-005-negative"
+    ],
+    "assessment": "PORTABLE_CASES_RECORDED"
   },
   {
     "target": "DDS-XTypes",
@@ -124,18 +139,21 @@
     "classification": "LOSSY",
     "direction": "OAIF_TO_TARGET",
     "required_metadata": [
-      "target_edition",
-      "source_identity",
-      "member_or_type_selector"
+      "DDS-XTypes:edition",
+      "source_selector",
+      "contract_identity"
     ],
     "applicable_profiles": [
       "core"
     ],
     "semantic_obligations": [
-      "R10"
+      "OAIF2-069"
     ],
-    "conformance_cases": [],
-    "assessment": "DECLARATIVE_REVIEW_ONLY"
+    "conformance_cases": [
+      "PROJECTION-006-positive",
+      "PROJECTION-006-negative"
+    ],
+    "assessment": "PORTABLE_CASES_RECORDED"
   },
   {
     "target": "ROS 2",
@@ -147,18 +165,21 @@
     "classification": "LOSSY",
     "direction": "OAIF_TO_TARGET",
     "required_metadata": [
-      "target_edition",
-      "source_identity",
-      "member_or_type_selector"
+      "ROS 2:edition",
+      "source_selector",
+      "contract_identity"
     ],
     "applicable_profiles": [
       "core"
     ],
     "semantic_obligations": [
-      "R10"
+      "OAIF2-069"
     ],
-    "conformance_cases": [],
-    "assessment": "DECLARATIVE_REVIEW_ONLY"
+    "conformance_cases": [
+      "PROJECTION-007-positive",
+      "PROJECTION-007-negative"
+    ],
+    "assessment": "PORTABLE_CASES_RECORDED"
   },
   {
     "target": "UDS",
@@ -170,18 +191,21 @@
     "classification": "LOSSY",
     "direction": "OAIF_TO_TARGET",
     "required_metadata": [
-      "target_edition",
-      "source_identity",
-      "member_or_type_selector"
+      "UDS:edition",
+      "source_selector",
+      "contract_identity"
     ],
     "applicable_profiles": [
       "core"
     ],
     "semantic_obligations": [
-      "R10"
+      "OAIF2-069"
     ],
-    "conformance_cases": [],
-    "assessment": "DECLARATIVE_REVIEW_ONLY"
+    "conformance_cases": [
+      "PROJECTION-008-positive",
+      "PROJECTION-008-negative"
+    ],
+    "assessment": "PORTABLE_CASES_RECORDED"
   },
   {
     "target": "DoIP",
@@ -193,18 +217,21 @@
     "classification": "LOSSY",
     "direction": "OAIF_TO_TARGET",
     "required_metadata": [
-      "target_edition",
-      "source_identity",
-      "member_or_type_selector"
+      "DoIP:edition",
+      "source_selector",
+      "contract_identity"
     ],
     "applicable_profiles": [
       "core"
     ],
     "semantic_obligations": [
-      "R10"
+      "OAIF2-069"
     ],
-    "conformance_cases": [],
-    "assessment": "DECLARATIVE_REVIEW_ONLY"
+    "conformance_cases": [
+      "PROJECTION-009-positive",
+      "PROJECTION-009-negative"
+    ],
+    "assessment": "PORTABLE_CASES_RECORDED"
   },
   {
     "target": "VSS",
@@ -216,18 +243,21 @@
     "classification": "LOSSY",
     "direction": "OAIF_TO_TARGET",
     "required_metadata": [
-      "target_edition",
-      "source_identity",
-      "member_or_type_selector"
+      "VSS:edition",
+      "source_selector",
+      "contract_identity"
     ],
     "applicable_profiles": [
       "core"
     ],
     "semantic_obligations": [
-      "R10"
+      "OAIF2-069"
     ],
-    "conformance_cases": [],
-    "assessment": "DECLARATIVE_REVIEW_ONLY"
+    "conformance_cases": [
+      "PROJECTION-010-positive",
+      "PROJECTION-010-negative"
+    ],
+    "assessment": "PORTABLE_CASES_RECORDED"
   },
   {
     "target": "OPC UA",
@@ -239,18 +269,21 @@
     "classification": "LOSSY",
     "direction": "OAIF_TO_TARGET",
     "required_metadata": [
-      "target_edition",
-      "source_identity",
-      "member_or_type_selector"
+      "OPC UA:edition",
+      "source_selector",
+      "contract_identity"
     ],
     "applicable_profiles": [
       "core"
     ],
     "semantic_obligations": [
-      "R10"
+      "OAIF2-069"
     ],
-    "conformance_cases": [],
-    "assessment": "DECLARATIVE_REVIEW_ONLY"
+    "conformance_cases": [
+      "PROJECTION-011-positive",
+      "PROJECTION-011-negative"
+    ],
+    "assessment": "PORTABLE_CASES_RECORDED"
   },
   {
     "target": "gRPC",
@@ -262,18 +295,21 @@
     "classification": "LOSSY",
     "direction": "OAIF_TO_TARGET",
     "required_metadata": [
-      "target_edition",
-      "source_identity",
-      "member_or_type_selector"
+      "gRPC:edition",
+      "source_selector",
+      "contract_identity"
     ],
     "applicable_profiles": [
       "core"
     ],
     "semantic_obligations": [
-      "R10"
+      "OAIF2-069"
     ],
-    "conformance_cases": [],
-    "assessment": "DECLARATIVE_REVIEW_ONLY"
+    "conformance_cases": [
+      "PROJECTION-012-positive",
+      "PROJECTION-012-negative"
+    ],
+    "assessment": "PORTABLE_CASES_RECORDED"
   },
   {
     "target": "AsyncAPI",
@@ -285,18 +321,21 @@
     "classification": "LOSSY",
     "direction": "OAIF_TO_TARGET",
     "required_metadata": [
-      "target_edition",
-      "source_identity",
-      "member_or_type_selector"
+      "AsyncAPI:edition",
+      "source_selector",
+      "contract_identity"
     ],
     "applicable_profiles": [
       "core"
     ],
     "semantic_obligations": [
-      "R10"
+      "OAIF2-069"
     ],
-    "conformance_cases": [],
-    "assessment": "DECLARATIVE_REVIEW_ONLY"
+    "conformance_cases": [
+      "PROJECTION-013-positive",
+      "PROJECTION-013-negative"
+    ],
+    "assessment": "PORTABLE_CASES_RECORDED"
   },
   {
     "target": "GraphQL",
@@ -308,18 +347,21 @@
     "classification": "LOSSY",
     "direction": "OAIF_TO_TARGET",
     "required_metadata": [
-      "target_edition",
-      "source_identity",
-      "member_or_type_selector"
+      "GraphQL:edition",
+      "source_selector",
+      "contract_identity"
     ],
     "applicable_profiles": [
       "core"
     ],
     "semantic_obligations": [
-      "R10"
+      "OAIF2-069"
     ],
-    "conformance_cases": [],
-    "assessment": "DECLARATIVE_REVIEW_ONLY"
+    "conformance_cases": [
+      "PROJECTION-014-positive",
+      "PROJECTION-014-negative"
+    ],
+    "assessment": "PORTABLE_CASES_RECORDED"
   },
   {
     "target": "FMI",
@@ -331,18 +373,21 @@
     "classification": "LOSSY",
     "direction": "OAIF_TO_TARGET",
     "required_metadata": [
-      "target_edition",
-      "source_identity",
-      "member_or_type_selector"
+      "FMI:edition",
+      "source_selector",
+      "contract_identity"
     ],
     "applicable_profiles": [
       "core"
     ],
     "semantic_obligations": [
-      "R10"
+      "OAIF2-069"
     ],
-    "conformance_cases": [],
-    "assessment": "DECLARATIVE_REVIEW_ONLY"
+    "conformance_cases": [
+      "PROJECTION-015-positive",
+      "PROJECTION-015-negative"
+    ],
+    "assessment": "PORTABLE_CASES_RECORDED"
   },
   {
     "target": "ASAM MDF",
@@ -354,18 +399,21 @@
     "classification": "LOSSY",
     "direction": "OAIF_TO_TARGET",
     "required_metadata": [
-      "target_edition",
-      "source_identity",
-      "member_or_type_selector"
+      "ASAM MDF:edition",
+      "source_selector",
+      "contract_identity"
     ],
     "applicable_profiles": [
       "core"
     ],
     "semantic_obligations": [
-      "R10"
+      "OAIF2-069"
     ],
-    "conformance_cases": [],
-    "assessment": "DECLARATIVE_REVIEW_ONLY"
+    "conformance_cases": [
+      "PROJECTION-016-positive",
+      "PROJECTION-016-negative"
+    ],
+    "assessment": "PORTABLE_CASES_RECORDED"
   },
   {
     "target": "AUTOSAR Classic",
@@ -377,18 +425,21 @@
     "classification": "LOSSY",
     "direction": "OAIF_TO_TARGET",
     "required_metadata": [
-      "target_edition",
-      "source_identity",
-      "member_or_type_selector"
+      "AUTOSAR Classic:edition",
+      "source_selector",
+      "contract_identity"
     ],
     "applicable_profiles": [
       "core"
     ],
     "semantic_obligations": [
-      "R10"
+      "OAIF2-069"
     ],
-    "conformance_cases": [],
-    "assessment": "DECLARATIVE_REVIEW_ONLY"
+    "conformance_cases": [
+      "PROJECTION-017-positive",
+      "PROJECTION-017-negative"
+    ],
+    "assessment": "PORTABLE_CASES_RECORDED"
   },
   {
     "target": "AUTOSAR Adaptive",
@@ -400,18 +451,21 @@
     "classification": "LOSSY",
     "direction": "OAIF_TO_TARGET",
     "required_metadata": [
-      "target_edition",
-      "source_identity",
-      "member_or_type_selector"
+      "AUTOSAR Adaptive:edition",
+      "source_selector",
+      "contract_identity"
     ],
     "applicable_profiles": [
       "core"
     ],
     "semantic_obligations": [
-      "R10"
+      "OAIF2-069"
     ],
-    "conformance_cases": [],
-    "assessment": "DECLARATIVE_REVIEW_ONLY"
+    "conformance_cases": [
+      "PROJECTION-018-positive",
+      "PROJECTION-018-negative"
+    ],
+    "assessment": "PORTABLE_CASES_RECORDED"
   },
   {
     "target": "Automotive Ethernet",
@@ -423,18 +477,21 @@
     "classification": "LOSSY",
     "direction": "OAIF_TO_TARGET",
     "required_metadata": [
-      "target_edition",
-      "source_identity",
-      "member_or_type_selector"
+      "Automotive Ethernet:edition",
+      "source_selector",
+      "contract_identity"
     ],
     "applicable_profiles": [
       "core"
     ],
     "semantic_obligations": [
-      "R10"
+      "OAIF2-069"
     ],
-    "conformance_cases": [],
-    "assessment": "DECLARATIVE_REVIEW_ONLY"
+    "conformance_cases": [
+      "PROJECTION-019-positive",
+      "PROJECTION-019-negative"
+    ],
+    "assessment": "PORTABLE_CASES_RECORDED"
   },
   {
     "target": "uProtocol",
@@ -446,18 +503,21 @@
     "classification": "LOSSY",
     "direction": "OAIF_TO_TARGET",
     "required_metadata": [
-      "target_edition",
-      "source_identity",
-      "member_or_type_selector"
+      "uProtocol:edition",
+      "source_selector",
+      "contract_identity"
     ],
     "applicable_profiles": [
       "core"
     ],
     "semantic_obligations": [
-      "R10"
+      "OAIF2-069"
     ],
-    "conformance_cases": [],
-    "assessment": "DECLARATIVE_REVIEW_ONLY"
+    "conformance_cases": [
+      "PROJECTION-020-positive",
+      "PROJECTION-020-negative"
+    ],
+    "assessment": "PORTABLE_CASES_RECORDED"
   },
   {
     "target": "Sparkplug",
@@ -469,18 +529,21 @@
     "classification": "LOSSY",
     "direction": "OAIF_TO_TARGET",
     "required_metadata": [
-      "target_edition",
-      "source_identity",
-      "member_or_type_selector"
+      "Sparkplug:edition",
+      "source_selector",
+      "contract_identity"
     ],
     "applicable_profiles": [
       "core"
     ],
     "semantic_obligations": [
-      "R10"
+      "OAIF2-069"
     ],
-    "conformance_cases": [],
-    "assessment": "DECLARATIVE_REVIEW_ONLY"
+    "conformance_cases": [
+      "PROJECTION-021-positive",
+      "PROJECTION-021-negative"
+    ],
+    "assessment": "PORTABLE_CASES_RECORDED"
   },
   {
     "target": "AMQP",
@@ -492,18 +555,21 @@
     "classification": "LOSSY",
     "direction": "OAIF_TO_TARGET",
     "required_metadata": [
-      "target_edition",
-      "source_identity",
-      "member_or_type_selector"
+      "AMQP:edition",
+      "source_selector",
+      "contract_identity"
     ],
     "applicable_profiles": [
       "core"
     ],
     "semantic_obligations": [
-      "R10"
+      "OAIF2-069"
     ],
-    "conformance_cases": [],
-    "assessment": "DECLARATIVE_REVIEW_ONLY"
+    "conformance_cases": [
+      "PROJECTION-022-positive",
+      "PROJECTION-022-negative"
+    ],
+    "assessment": "PORTABLE_CASES_RECORDED"
   },
   {
     "target": "ASAM OSI",
@@ -515,18 +581,21 @@
     "classification": "LOSSY",
     "direction": "OAIF_TO_TARGET",
     "required_metadata": [
-      "target_edition",
-      "source_identity",
-      "member_or_type_selector"
+      "ASAM OSI:edition",
+      "source_selector",
+      "contract_identity"
     ],
     "applicable_profiles": [
       "core"
     ],
     "semantic_obligations": [
-      "R10"
+      "OAIF2-069"
     ],
-    "conformance_cases": [],
-    "assessment": "DECLARATIVE_REVIEW_ONLY"
+    "conformance_cases": [
+      "PROJECTION-023-positive",
+      "PROJECTION-023-negative"
+    ],
+    "assessment": "PORTABLE_CASES_RECORDED"
   },
   {
     "target": "DBC",
@@ -538,18 +607,21 @@
     "classification": "LOSSY",
     "direction": "OAIF_TO_TARGET",
     "required_metadata": [
-      "target_edition",
-      "source_identity",
-      "member_or_type_selector"
+      "DBC:edition",
+      "source_selector",
+      "contract_identity"
     ],
     "applicable_profiles": [
       "core"
     ],
     "semantic_obligations": [
-      "R10"
+      "OAIF2-069"
     ],
-    "conformance_cases": [],
-    "assessment": "DECLARATIVE_REVIEW_ONLY"
+    "conformance_cases": [
+      "PROJECTION-024-positive",
+      "PROJECTION-024-negative"
+    ],
+    "assessment": "PORTABLE_CASES_RECORDED"
   },
   {
     "target": "FIBEX",
@@ -561,17 +633,20 @@
     "classification": "LOSSY",
     "direction": "OAIF_TO_TARGET",
     "required_metadata": [
-      "target_edition",
-      "source_identity",
-      "member_or_type_selector"
+      "FIBEX:edition",
+      "source_selector",
+      "contract_identity"
     ],
     "applicable_profiles": [
       "core"
     ],
     "semantic_obligations": [
-      "R10"
+      "OAIF2-069"
     ],
-    "conformance_cases": [],
-    "assessment": "DECLARATIVE_REVIEW_ONLY"
+    "conformance_cases": [
+      "PROJECTION-025-positive",
+      "PROJECTION-025-negative"
+    ],
+    "assessment": "PORTABLE_CASES_RECORDED"
   }
 ]
