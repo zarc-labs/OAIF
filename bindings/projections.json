@@ -5,7 +5,22 @@
     "source": "operation",
     "projection": "Map explicit service and method IDs to a request and response pair",
     "refuse": "Unassigned IDs or streaming results",
-    "loss": "Deadline guarantees remain external"
+    "loss": "Deadline guarantees remain external",
+    "classification": "LOSSY",
+    "direction": "OAIF_TO_TARGET",
+    "required_metadata": [
+      "target_edition",
+      "source_identity",
+      "member_or_type_selector"
+    ],
+    "applicable_profiles": [
+      "core"
+    ],
+    "semantic_obligations": [
+      "R10"
+    ],
+    "conformance_cases": [],
+    "assessment": "DECLARATIVE_REVIEW_ONLY"
   },
   {
     "target": "SOME/IP-SD",
@@ -13,7 +28,22 @@
     "source": "provider",
     "projection": "Map service instance and major version to an offer with bounded TTL",
     "refuse": "Missing instance or TTL",
-    "loss": "Discovery conveys no authorization"
+    "loss": "Discovery conveys no authorization",
+    "classification": "LOSSY",
+    "direction": "OAIF_TO_TARGET",
+    "required_metadata": [
+      "target_edition",
+      "source_identity",
+      "member_or_type_selector"
+    ],
+    "applicable_profiles": [
+      "core"
+    ],
+    "semantic_obligations": [
+      "R10"
+    ],
+    "conformance_cases": [],
+    "assessment": "DECLARATIVE_REVIEW_ONLY"
   },
   {
     "target": "CAN FD",
@@ -21,7 +51,22 @@
     "source": "bounded sample",
     "projection": "Allocate signal bits by explicit offset, width and byte order in one frame",
     "refuse": "Overlap or payload over 64 bytes",
-    "loss": "Frame ID omits contract identity"
+    "loss": "Frame ID omits contract identity",
+    "classification": "LOSSY",
+    "direction": "OAIF_TO_TARGET",
+    "required_metadata": [
+      "target_edition",
+      "source_identity",
+      "member_or_type_selector"
+    ],
+    "applicable_profiles": [
+      "core"
+    ],
+    "semantic_obligations": [
+      "R10"
+    ],
+    "conformance_cases": [],
+    "assessment": "DECLARATIVE_REVIEW_ONLY"
   },
   {
     "target": "LIN",
@@ -29,7 +74,22 @@
     "source": "property",
     "projection": "Allocate a fixed width signal in an unconditional frame",
     "refuse": "More than eight payload bytes or multiple publishers",
-    "loss": "Scheduling is external"
+    "loss": "Scheduling is external",
+    "classification": "LOSSY",
+    "direction": "OAIF_TO_TARGET",
+    "required_metadata": [
+      "target_edition",
+      "source_identity",
+      "member_or_type_selector"
+    ],
+    "applicable_profiles": [
+      "core"
+    ],
+    "semantic_obligations": [
+      "R10"
+    ],
+    "conformance_cases": [],
+    "assessment": "DECLARATIVE_REVIEW_ONLY"
   },
   {
     "target": "DDS",
@@ -37,7 +97,22 @@
     "source": "stream",
     "projection": "Map a fully qualified member to a topic and bounded history to KEEP_LAST depth",
     "refuse": "Missing key or unbounded depth",
-    "loss": "History does not encode application acknowledgement"
+    "loss": "History does not encode application acknowledgement",
+    "classification": "LOSSY",
+    "direction": "OAIF_TO_TARGET",
+    "required_metadata": [
+      "target_edition",
+      "source_identity",
+      "member_or_type_selector"
+    ],
+    "applicable_profiles": [
+      "core"
+    ],
+    "semantic_obligations": [
+      "R10"
+    ],
+    "conformance_cases": [],
+    "assessment": "DECLARATIVE_REVIEW_ONLY"
   },
   {
     "target": "DDS-XTypes",
@@ -45,7 +120,22 @@
     "source": "record",
     "projection": "Map named fields to structure members with stable numeric IDs",
     "refuse": "Duplicate IDs or unsupported unions",
-    "loss": "Units require annotations"
+    "loss": "Units require annotations",
+    "classification": "LOSSY",
+    "direction": "OAIF_TO_TARGET",
+    "required_metadata": [
+      "target_edition",
+      "source_identity",
+      "member_or_type_selector"
+    ],
+    "applicable_profiles": [
+      "core"
+    ],
+    "semantic_obligations": [
+      "R10"
+    ],
+    "conformance_cases": [],
+    "assessment": "DECLARATIVE_REVIEW_ONLY"
   },
   {
     "target": "ROS 2",
@@ -53,7 +143,22 @@
     "source": "event",
     "projection": "Map namespace segments to a topic and bounded payload to a message",
     "refuse": "Invalid topic segments or undeclared bounds",
-    "loss": "Lifecycle transitions require separate declarations"
+    "loss": "Lifecycle transitions require separate declarations",
+    "classification": "LOSSY",
+    "direction": "OAIF_TO_TARGET",
+    "required_metadata": [
+      "target_edition",
+      "source_identity",
+      "member_or_type_selector"
+    ],
+    "applicable_profiles": [
+      "core"
+    ],
+    "semantic_obligations": [
+      "R10"
+    ],
+    "conformance_cases": [],
+    "assessment": "DECLARATIVE_REVIEW_ONLY"
   },
   {
     "target": "UDS",
@@ -61,7 +166,22 @@
     "source": "read-only property",
     "projection": "Map explicit two-byte DID to ReadDataByIdentifier",
     "refuse": "Unassigned DID or writable interaction",
-    "loss": "Session requirements stay external"
+    "loss": "Session requirements stay external",
+    "classification": "LOSSY",
+    "direction": "OAIF_TO_TARGET",
+    "required_metadata": [
+      "target_edition",
+      "source_identity",
+      "member_or_type_selector"
+    ],
+    "applicable_profiles": [
+      "core"
+    ],
+    "semantic_obligations": [
+      "R10"
+    ],
+    "conformance_cases": [],
+    "assessment": "DECLARATIVE_REVIEW_ONLY"
   },
   {
     "target": "DoIP",
@@ -69,7 +189,22 @@
     "source": "diagnostic endpoint",
     "projection": "Map explicit source and destination logical addresses to diagnostic routing metadata",
     "refuse": "Absent addresses",
-    "loss": "No session state conveyed"
+    "loss": "No session state conveyed",
+    "classification": "LOSSY",
+    "direction": "OAIF_TO_TARGET",
+    "required_metadata": [
+      "target_edition",
+      "source_identity",
+      "member_or_type_selector"
+    ],
+    "applicable_profiles": [
+      "core"
+    ],
+    "semantic_obligations": [
+      "R10"
+    ],
+    "conformance_cases": [],
+    "assessment": "DECLARATIVE_REVIEW_ONLY"
   },
   {
     "target": "VSS",
@@ -77,7 +212,22 @@
     "source": "property",
     "projection": "Map declared path to leaf with matching datatype and unit",
     "refuse": "Branch path or incompatible unit",
-    "loss": "Access control remains external"
+    "loss": "Access control remains external",
+    "classification": "LOSSY",
+    "direction": "OAIF_TO_TARGET",
+    "required_metadata": [
+      "target_edition",
+      "source_identity",
+      "member_or_type_selector"
+    ],
+    "applicable_profiles": [
+      "core"
+    ],
+    "semantic_obligations": [
+      "R10"
+    ],
+    "conformance_cases": [],
+    "assessment": "DECLARATIVE_REVIEW_ONLY"
   },
   {
     "target": "OPC UA",
@@ -85,7 +235,22 @@
     "source": "property",
     "projection": "Map namespace URI and identifier to a Variable NodeId",
     "refuse": "Missing namespace URI or ambiguous identifier",
-    "loss": "Server access policy remains external"
+    "loss": "Server access policy remains external",
+    "classification": "LOSSY",
+    "direction": "OAIF_TO_TARGET",
+    "required_metadata": [
+      "target_edition",
+      "source_identity",
+      "member_or_type_selector"
+    ],
+    "applicable_profiles": [
+      "core"
+    ],
+    "semantic_obligations": [
+      "R10"
+    ],
+    "conformance_cases": [],
+    "assessment": "DECLARATIVE_REVIEW_ONLY"
   },
   {
     "target": "gRPC",
@@ -93,7 +258,22 @@
     "source": "operation",
     "projection": "Map one request and one result to a unary RPC with named message types",
     "refuse": "Streaming or ambiguous result",
-    "loss": "Deadlines require separate metadata"
+    "loss": "Deadlines require separate metadata",
+    "classification": "LOSSY",
+    "direction": "OAIF_TO_TARGET",
+    "required_metadata": [
+      "target_edition",
+      "source_identity",
+      "member_or_type_selector"
+    ],
+    "applicable_profiles": [
+      "core"
+    ],
+    "semantic_obligations": [
+      "R10"
+    ],
+    "conformance_cases": [],
+    "assessment": "DECLARATIVE_REVIEW_ONLY"
   },
   {
     "target": "AsyncAPI",
@@ -101,7 +281,22 @@
     "source": "event",
     "projection": "Map event path to channel address and event payload to message schema",
     "refuse": "Undefined address or payload",
-    "loss": "Transport QoS requires a binding"
+    "loss": "Transport QoS requires a binding",
+    "classification": "LOSSY",
+    "direction": "OAIF_TO_TARGET",
+    "required_metadata": [
+      "target_edition",
+      "source_identity",
+      "member_or_type_selector"
+    ],
+    "applicable_profiles": [
+      "core"
+    ],
+    "semantic_obligations": [
+      "R10"
+    ],
+    "conformance_cases": [],
+    "assessment": "DECLARATIVE_REVIEW_ONLY"
   },
   {
     "target": "GraphQL",
@@ -109,7 +304,22 @@
     "source": "read-only property",
     "projection": "Map property name and nullable scalar to a Query field",
     "refuse": "Unsupported scalar or name collision",
-    "loss": "Units require metadata"
+    "loss": "Units require metadata",
+    "classification": "LOSSY",
+    "direction": "OAIF_TO_TARGET",
+    "required_metadata": [
+      "target_edition",
+      "source_identity",
+      "member_or_type_selector"
+    ],
+    "applicable_profiles": [
+      "core"
+    ],
+    "semantic_obligations": [
+      "R10"
+    ],
+    "conformance_cases": [],
+    "assessment": "DECLARATIVE_REVIEW_ONLY"
   },
   {
     "target": "FMI",
@@ -117,7 +327,22 @@
     "source": "sample",
     "projection": "Map bounded scalar to a variable with explicit valueReference",
     "refuse": "Duplicate reference or missing causality",
-    "loss": "Clock scheduling stays external"
+    "loss": "Clock scheduling stays external",
+    "classification": "LOSSY",
+    "direction": "OAIF_TO_TARGET",
+    "required_metadata": [
+      "target_edition",
+      "source_identity",
+      "member_or_type_selector"
+    ],
+    "applicable_profiles": [
+      "core"
+    ],
+    "semantic_obligations": [
+      "R10"
+    ],
+    "conformance_cases": [],
+    "assessment": "DECLARATIVE_REVIEW_ONLY"
   },
   {
     "target": "ASAM MDF",
@@ -125,7 +350,22 @@
     "source": "measurement",
     "projection": "Map numeric samples to channel and timestamp to master channel",
     "refuse": "Unspecified time base or conversion",
-    "loss": "Live delivery semantics are lost"
+    "loss": "Live delivery semantics are lost",
+    "classification": "LOSSY",
+    "direction": "OAIF_TO_TARGET",
+    "required_metadata": [
+      "target_edition",
+      "source_identity",
+      "member_or_type_selector"
+    ],
+    "applicable_profiles": [
+      "core"
+    ],
+    "semantic_obligations": [
+      "R10"
+    ],
+    "conformance_cases": [],
+    "assessment": "DECLARATIVE_REVIEW_ONLY"
   },
   {
     "target": "AUTOSAR Classic",
@@ -133,7 +373,22 @@
     "source": "property",
     "projection": "Map data element and primitive type to a sender-receiver interface",
     "refuse": "Missing data type or conflicting directions",
-    "loss": "Runnable scheduling stays external"
+    "loss": "Runnable scheduling stays external",
+    "classification": "LOSSY",
+    "direction": "OAIF_TO_TARGET",
+    "required_metadata": [
+      "target_edition",
+      "source_identity",
+      "member_or_type_selector"
+    ],
+    "applicable_profiles": [
+      "core"
+    ],
+    "semantic_obligations": [
+      "R10"
+    ],
+    "conformance_cases": [],
+    "assessment": "DECLARATIVE_REVIEW_ONLY"
   },
   {
     "target": "AUTOSAR Adaptive",
@@ -141,7 +396,22 @@
     "source": "operation",
     "projection": "Map explicit inputs and outputs to service method arguments",
     "refuse": "Ambiguous result or missing service identity",
-    "loss": "Service discovery and transport are external"
+    "loss": "Service discovery and transport are external",
+    "classification": "LOSSY",
+    "direction": "OAIF_TO_TARGET",
+    "required_metadata": [
+      "target_edition",
+      "source_identity",
+      "member_or_type_selector"
+    ],
+    "applicable_profiles": [
+      "core"
+    ],
+    "semantic_obligations": [
+      "R10"
+    ],
+    "conformance_cases": [],
+    "assessment": "DECLARATIVE_REVIEW_ONLY"
   },
   {
     "target": "Automotive Ethernet",
@@ -149,7 +419,22 @@
     "source": "bounded frame",
     "projection": "Map declared payload length and link identity to frame budget metadata",
     "refuse": "Payload exceeds stated MTU",
-    "loss": "Physical timing and link availability are excluded"
+    "loss": "Physical timing and link availability are excluded",
+    "classification": "LOSSY",
+    "direction": "OAIF_TO_TARGET",
+    "required_metadata": [
+      "target_edition",
+      "source_identity",
+      "member_or_type_selector"
+    ],
+    "applicable_profiles": [
+      "core"
+    ],
+    "semantic_obligations": [
+      "R10"
+    ],
+    "conformance_cases": [],
+    "assessment": "DECLARATIVE_REVIEW_ONLY"
   },
   {
     "target": "uProtocol",
@@ -157,7 +442,22 @@
     "source": "event",
     "projection": "Map a declared topic URI and payload type to a publish message description",
     "refuse": "Missing URI or incompatible payload encoding",
-    "loss": "Delivery and routing remain external"
+    "loss": "Delivery and routing remain external",
+    "classification": "LOSSY",
+    "direction": "OAIF_TO_TARGET",
+    "required_metadata": [
+      "target_edition",
+      "source_identity",
+      "member_or_type_selector"
+    ],
+    "applicable_profiles": [
+      "core"
+    ],
+    "semantic_obligations": [
+      "R10"
+    ],
+    "conformance_cases": [],
+    "assessment": "DECLARATIVE_REVIEW_ONLY"
   },
   {
     "target": "Sparkplug",
@@ -165,7 +465,22 @@
     "source": "sample",
     "projection": "Map a named typed value to a node metric with explicit timestamp",
     "refuse": "Missing node identity or unrepresentable type",
-    "loss": "Birth and death handling remain external"
+    "loss": "Birth and death handling remain external",
+    "classification": "LOSSY",
+    "direction": "OAIF_TO_TARGET",
+    "required_metadata": [
+      "target_edition",
+      "source_identity",
+      "member_or_type_selector"
+    ],
+    "applicable_profiles": [
+      "core"
+    ],
+    "semantic_obligations": [
+      "R10"
+    ],
+    "conformance_cases": [],
+    "assessment": "DECLARATIVE_REVIEW_ONLY"
   },
   {
     "target": "AMQP",
@@ -173,7 +488,22 @@
     "source": "event",
     "projection": "Map subject and opaque byte payload to message properties and data section",
     "refuse": "Missing address or unsupported transfer requirement",
-    "loss": "Settlement and retry policies are external"
+    "loss": "Settlement and retry policies are external",
+    "classification": "LOSSY",
+    "direction": "OAIF_TO_TARGET",
+    "required_metadata": [
+      "target_edition",
+      "source_identity",
+      "member_or_type_selector"
+    ],
+    "applicable_profiles": [
+      "core"
+    ],
+    "semantic_obligations": [
+      "R10"
+    ],
+    "conformance_cases": [],
+    "assessment": "DECLARATIVE_REVIEW_ONLY"
   },
   {
     "target": "ASAM OSI",
@@ -181,7 +511,22 @@
     "source": "environment sample",
     "projection": "Map explicitly identified objects to ground truth entries in a common frame",
     "refuse": "Missing frame or ambiguous object IDs",
-    "loss": "Sensor uncertainty requires additional modeling"
+    "loss": "Sensor uncertainty requires additional modeling",
+    "classification": "LOSSY",
+    "direction": "OAIF_TO_TARGET",
+    "required_metadata": [
+      "target_edition",
+      "source_identity",
+      "member_or_type_selector"
+    ],
+    "applicable_profiles": [
+      "core"
+    ],
+    "semantic_obligations": [
+      "R10"
+    ],
+    "conformance_cases": [],
+    "assessment": "DECLARATIVE_REVIEW_ONLY"
   },
   {
     "target": "DBC",
@@ -189,7 +534,22 @@
     "source": "integer signal",
     "projection": "Map declared start bit, width, byte order, signedness, scale and offset to a signal",
     "refuse": "Signal overlaps another slot or scale lacks an exact representation",
-    "loss": "Multiplexing excluded"
+    "loss": "Multiplexing excluded",
+    "classification": "LOSSY",
+    "direction": "OAIF_TO_TARGET",
+    "required_metadata": [
+      "target_edition",
+      "source_identity",
+      "member_or_type_selector"
+    ],
+    "applicable_profiles": [
+      "core"
+    ],
+    "semantic_obligations": [
+      "R10"
+    ],
+    "conformance_cases": [],
+    "assessment": "DECLARATIVE_REVIEW_ONLY"
   },
   {
     "target": "FIBEX",
@@ -197,6 +557,21 @@
     "source": "signal",
     "projection": "Map a typed source signal to an explicit PDU instance and bit position",
     "refuse": "Missing PDU reference or overlapping bit positions",
-    "loss": "Topology and scheduling remain external"
+    "loss": "Topology and scheduling remain external",
+    "classification": "LOSSY",
+    "direction": "OAIF_TO_TARGET",
+    "required_metadata": [
+      "target_edition",
+      "source_identity",
+      "member_or_type_selector"
+    ],
+    "applicable_profiles": [
+      "core"
+    ],
+    "semantic_obligations": [
+      "R10"
+    ],
+    "conformance_cases": [],
+    "assessment": "DECLARATIVE_REVIEW_ONLY"
   }
 ]
