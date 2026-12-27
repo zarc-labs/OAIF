@@ -23,8 +23,6 @@ OAIF does not contain production runtimes, middleware, drivers, deployment syste
 | `bindings/` | Declarative mapping catalog and limitations |
 | `examples/` | Small contract-authoring examples |
 | `governance/` | Scope, provenance, release gates and evidence records |
-| `oaif/` | Optional offline authoring and validation support |
-| `tests/` | Contract-level repository checks |
 
 ## Boundary
 
@@ -38,13 +36,6 @@ scope for this repository and must be made, if needed, by the realization or ver
 This branch is the OAIF 5.0.0 contract-only release candidate. Its local gates authorize contract review
 of this repository only; they are not production authorization for any realization.
 
-## Local authoring
+## Verification
 
-Use the packaged authoring command documented by the specification and examples:
-
-```sh
-python -m oaif validate examples/temperature.yaml
-python -m oaif normalize examples/temperature.yaml
-```
-
-The repository must remain independent of any runtime or platform implementation.
+GitHub Actions uses [OAIF-verification](https://github.com/zarc-labs/OAIF-verification) at an immutable revision. See [verification](governance/verification.md) and [edition identities](grammar/identity-token-model.md).

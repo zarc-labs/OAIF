@@ -1,9 +1,3 @@
-# Identity tokens
+# Edition 5 identities
 
-OAIF identity tokens are versioned namespace values used by schemas and
-machine-readable contract records. A token identifies the grammar or record
-kind; it does not identify a runtime, vendor, transport, or implementation.
-
-The authoritative token declarations are in `oaif/__init__.py` and the schemas
-under `schemas/`. A change to a normative token requires a versioned schema and
-updated conformance vectors.
+VERSION identifies the specification release. Schema constants govern document tokens. Edition 5.0.0 admits oaif/3.0.0 for interface documents and 4.0.0 for the binding and review record grammars. These tokens identify syntax independently of the release. OAIF2 identifiers are permanent clause keys. Do not rewrite them when publishing an edition. A token change requires revised schemas, examples and positive and negative cases.

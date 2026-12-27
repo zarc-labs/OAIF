@@ -2,7 +2,7 @@
 
 Every mandatory OAIF obligation has one stable identifier and a machine-readable trace in
 `governance/requirements-traceability.json`. A trace records the normative clause, applicable profile,
-structural schema, positive and negative portable vectors, executable repository checks and expected
+structural schema, positive and negative portable vectors, external verifier checks and expected
 result. The trace is an integrity index; passing a repository check does not qualify an external
 implementation.
 
@@ -16,8 +16,8 @@ implementation.
 | R6 | Composition dimensions, seams and scope | `specification/semantics.md` |
 | R7 | Evolution, compatibility and refusal of unsafe changes | `specification/semantics.md` |
 | R8 | Namespaced extension admission and non-executable semantics | `specification/extensions.md` |
-| R9 | Composition and migration declarations | `specification/core.md` §5 |
-| R10 | Declarative binding mappings and explicit information limits | `specification/core.md` §6 |
+| R9 | Composition and migration declarations | `specification/core.md` OAIF2-035 |
+| R10 | Declarative binding mappings and explicit information limits | `specification/core.md` OAIF2-025 |
 | R11 | Review-value payload identity and bounded validation | `specification/review-values.md` |
 | R12 | Contract-only release gates and frozen inventory | `governance/release-gates.json` |
 

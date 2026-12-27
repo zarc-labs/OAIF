@@ -1,19 +1,931 @@
 {
-  "format": "oaif.requirements-traceability/1",
+  "format": "oaif.requirements-traceability/2",
   "candidate_version": "5.0.0",
-  "requirement_ids": ["R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8", "R9", "R10", "R11", "R12"],
+  "requirement_ids": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "R9",
+    "R10",
+    "R11",
+    "R12"
+  ],
   "requirements": [
-    {"id":"R1","clause":"specification/core.md#1-scope-and-language","profiles":["core"],"schema":"schemas/interface.schema.json","positive_vectors":["OAIF-CAN-001","OAIF-CAN-002"],"negative_vectors":["OAIF-REF-001","OAIF-REF-002"],"tests":["tests/test_contract.py"],"expected_result":"ACCEPT_OR_REFUSE_AS_DECLARED"},
-    {"id":"R2","clause":"specification/core.md#3-type-system","profiles":["core"],"schema":"schemas/interface.schema.json","positive_vectors":["OAIF-CAN-003","OAIF-CAN-004"],"negative_vectors":["OAIF-REF-003","OAIF-REF-004"],"tests":["tests/test_contract_semantics.py","tests/test_value.py","tests/test_value_bounds.py"],"expected_result":"ACCEPT_OR_REFUSE_AS_DECLARED"},
-    {"id":"R3","clause":"specification/core.md#2-file-formats-and-limits","profiles":["core"],"schema":"schemas/interface.schema.json","positive_vectors":["OAIF-CAN-005","OAIF-CAN-006"],"negative_vectors":["OAIF-REF-005","OAIF-REF-006"],"tests":["tests/test_wire_encoding.py"],"expected_result":"ACCEPT_OR_REFUSE_AS_DECLARED"},
-    {"id":"R4","clause":"specification/core.md#4-interaction-types-and-outcomes","profiles":["core"],"schema":"schemas/interface.schema.json","positive_vectors":["OAIF-CAN-007","OAIF-CAN-008"],"negative_vectors":["OAIF-REF-007","OAIF-REF-008"],"tests":["tests/test_outcome.py","tests/test_contract_facets.py"],"expected_result":"ACCEPT_OR_REFUSE_AS_DECLARED"},
-    {"id":"R5","clause":"specification/profiles.md","profiles":["profiles"],"schema":"schemas/profiles.schema.json","positive_vectors":["OAIF-CAN-009","OAIF-CAN-010"],"negative_vectors":["OAIF-REF-009","OAIF-REF-010"],"tests":["tests/test_contract_semantics.py"],"expected_result":"ACCEPT_OR_REFUSE_AS_DECLARED"},
-    {"id":"R6","clause":"specification/semantics.md","profiles":["core","profiles"],"schema":"schemas/composition.schema.json","positive_vectors":["OAIF-CAN-011","OAIF-CAN-012"],"negative_vectors":["OAIF-REF-011","OAIF-REF-012"],"tests":["tests/test_composition_dimensions.py","tests/test_composition_flows.py","tests/test_composition_scopes.py"],"expected_result":"ACCEPT_OR_REFUSE_AS_DECLARED"},
-    {"id":"R7","clause":"specification/semantics.md","profiles":["core"],"schema":"schemas/interface.schema.json","positive_vectors":["OAIF-CAN-013","OAIF-CAN-014"],"negative_vectors":["OAIF-REF-013"],"tests":["tests/test_contract_semantics.py"],"expected_result":"ACCEPT_OR_REFUSE_AS_DECLARED"},
-    {"id":"R8","clause":"specification/extensions.md","profiles":["extensions"],"schema":"extensions/schemas/record.schema.json","positive_vectors":["OAIF-CAN-015","OAIF-CAN-016"],"negative_vectors":["OAIF-REF-001"],"tests":["tests/test_extensions.py"],"expected_result":"ACCEPT_OR_REFUSE_AS_DECLARED"},
-    {"id":"R9","clause":"specification/core.md#5-composition-and-evolution","profiles":["composition"],"schema":"schemas/composition.schema.json","positive_vectors":["OAIF-CAN-017","OAIF-CAN-018"],"negative_vectors":["OAIF-REF-002"],"tests":["tests/test_composition_flows.py","tests/test_composition_scopes.py"],"expected_result":"ACCEPT_OR_REFUSE_AS_DECLARED"},
-    {"id":"R10","clause":"specification/core.md#6-binding-boundary","profiles":["bindings"],"schema":"schemas/binding-catalog.schema.json","positive_vectors":["OAIF-CAN-019","OAIF-CAN-020"],"negative_vectors":["OAIF-REF-003"],"tests":["tests/test_wire_encoding.py","tests/test_release_gates.py"],"expected_result":"ACCEPT_OR_REFUSE_AS_DECLARED"},
-    {"id":"R11","clause":"specification/review-values.md","profiles":["review-values"],"schema":"schemas/review-payload.schema.json","positive_vectors":["OAIF-CAN-021","OAIF-CAN-022"],"negative_vectors":["OAIF-REF-004"],"tests":["tests/test_payload.py","tests/test_value.py"],"expected_result":"ACCEPT_OR_REFUSE_AS_DECLARED"},
-    {"id":"R12","clause":"governance/release-gates.json","profiles":["release"],"schema":"schemas/baseline.schema.json","positive_vectors":["OAIF-CAN-001"],"negative_vectors":["OAIF-REF-001"],"tests":["tests/test_release_gates.py"],"expected_result":"PASS_ONLY_WHEN_ALL_REQUIRED_GATES_PASS"}
+    {
+      "id": "R1",
+      "clause": "specification/core.md#1-scope-and-language",
+      "profiles": [
+        "core"
+      ],
+      "schema": "schemas/interface.schema.json",
+      "positive_vectors": [
+        "R1-positive"
+      ],
+      "negative_vectors": [
+        "R1-negative"
+      ],
+      "tests": [
+        "tests/test_contract.py",
+        "review.py"
+      ],
+      "expected_result": [
+        "ACCEPT",
+        "REFUSE"
+      ]
+    },
+    {
+      "id": "R2",
+      "clause": "specification/core.md#3-type-system",
+      "profiles": [
+        "core"
+      ],
+      "schema": "schemas/interface.schema.json",
+      "positive_vectors": [
+        "R2-positive"
+      ],
+      "negative_vectors": [
+        "R2-negative"
+      ],
+      "tests": [
+        "tests/test_contract_semantics.py",
+        "tests/test_value.py",
+        "tests/test_value_bounds.py",
+        "review.py"
+      ],
+      "expected_result": [
+        "ACCEPT",
+        "REFUSE"
+      ]
+    },
+    {
+      "id": "R3",
+      "clause": "specification/core.md#2-file-formats-and-limits",
+      "profiles": [
+        "core"
+      ],
+      "schema": "schemas/interface.schema.json",
+      "positive_vectors": [
+        "R3-positive"
+      ],
+      "negative_vectors": [
+        "R3-negative"
+      ],
+      "tests": [
+        "tests/test_wire_encoding.py",
+        "review.py"
+      ],
+      "expected_result": [
+        "{\"a\":1,\"b\":2}",
+        "REFUSE"
+      ]
+    },
+    {
+      "id": "R4",
+      "clause": "specification/core.md#4-interaction-types-and-outcomes",
+      "profiles": [
+        "core"
+      ],
+      "schema": "schemas/interface.schema.json",
+      "positive_vectors": [
+        "R4-positive"
+      ],
+      "negative_vectors": [
+        "R4-negative"
+      ],
+      "tests": [
+        "tests/test_outcome.py",
+        "tests/test_contract_facets.py",
+        "review.py"
+      ],
+      "expected_result": [
+        "ACCEPT",
+        "REFUSE"
+      ]
+    },
+    {
+      "id": "R5",
+      "clause": "specification/profiles.md",
+      "profiles": [
+        "profiles"
+      ],
+      "schema": "schemas/profiles.schema.json",
+      "positive_vectors": [
+        "R5-positive"
+      ],
+      "negative_vectors": [
+        "R5-negative"
+      ],
+      "tests": [
+        "tests/test_contract_semantics.py",
+        "review.py"
+      ],
+      "expected_result": [
+        "ACCEPT",
+        "REFUSE"
+      ]
+    },
+    {
+      "id": "R6",
+      "clause": "specification/semantics.md",
+      "profiles": [
+        "core",
+        "profiles"
+      ],
+      "schema": "schemas/composition.schema.json",
+      "positive_vectors": [
+        "R6-positive"
+      ],
+      "negative_vectors": [
+        "R6-negative"
+      ],
+      "tests": [
+        "tests/test_composition_dimensions.py",
+        "tests/test_composition_flows.py",
+        "tests/test_composition_scopes.py",
+        "review.py"
+      ],
+      "expected_result": [
+        "RESOLVED",
+        "UNRESOLVED"
+      ]
+    },
+    {
+      "id": "R7",
+      "clause": "specification/semantics.md",
+      "profiles": [
+        "core"
+      ],
+      "schema": "schemas/interface.schema.json",
+      "positive_vectors": [
+        "R7-positive"
+      ],
+      "negative_vectors": [
+        "R7-negative"
+      ],
+      "tests": [
+        "tests/test_contract_semantics.py",
+        "review.py"
+      ],
+      "expected_result": [
+        "SAME_DECLARATION",
+        "NOT_PROVEN"
+      ]
+    },
+    {
+      "id": "R8",
+      "clause": "specification/extensions.md",
+      "profiles": [
+        "extensions"
+      ],
+      "schema": "schemas/interface.schema.json",
+      "positive_vectors": [
+        "R8-positive"
+      ],
+      "negative_vectors": [
+        "R8-negative"
+      ],
+      "tests": [
+        "tests/test_extensions.py",
+        "review.py"
+      ],
+      "expected_result": [
+        "ACCEPT",
+        "REFUSE"
+      ]
+    },
+    {
+      "id": "R9",
+      "clause": "specification/core.md#oaif2-035",
+      "profiles": [
+        "composition"
+      ],
+      "schema": "schemas/composition.schema.json",
+      "positive_vectors": [
+        "R9-positive"
+      ],
+      "negative_vectors": [
+        "R9-negative"
+      ],
+      "tests": [
+        "tests/test_composition_flows.py",
+        "tests/test_composition_scopes.py",
+        "review.py"
+      ],
+      "expected_result": [
+        "RESOLVED",
+        "REFUSE"
+      ]
+    },
+    {
+      "id": "R10",
+      "clause": "specification/core.md#oaif2-025",
+      "profiles": [
+        "bindings"
+      ],
+      "schema": "schemas/binding.schema.json",
+      "positive_vectors": [
+        "R10-positive"
+      ],
+      "negative_vectors": [
+        "R10-negative"
+      ],
+      "tests": [
+        "tests/test_wire_encoding.py",
+        "tests/test_release_gates.py",
+        "review.py"
+      ],
+      "expected_result": [
+        "ACCEPT",
+        "REFUSE"
+      ]
+    },
+    {
+      "id": "R11",
+      "clause": "specification/review-values.md",
+      "profiles": [
+        "review-values"
+      ],
+      "schema": "schemas/value.schema.json",
+      "positive_vectors": [
+        "R11-positive"
+      ],
+      "negative_vectors": [
+        "R11-negative"
+      ],
+      "tests": [
+        "tests/test_payload.py",
+        "tests/test_value.py",
+        "review.py"
+      ],
+      "expected_result": [
+        "ACCEPT",
+        "REFUSE"
+      ]
+    },
+    {
+      "id": "R12",
+      "clause": "governance/release-gates.json",
+      "profiles": [
+        "release"
+      ],
+      "schema": "schemas/release-gates.schema.json",
+      "positive_vectors": [
+        "R12-positive"
+      ],
+      "negative_vectors": [
+        "R12-negative"
+      ],
+      "tests": [
+        "tests/test_release_gates.py",
+        "review.py"
+      ],
+      "expected_result": [
+        "ACCEPT",
+        "REFUSE"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "id": "OAIF2-001",
+      "group": "R1",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-001"
+    },
+    {
+      "id": "OAIF2-002",
+      "group": "R3",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-002"
+    },
+    {
+      "id": "OAIF2-003",
+      "group": "R3",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-003"
+    },
+    {
+      "id": "OAIF2-004",
+      "group": "R3",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-004"
+    },
+    {
+      "id": "OAIF2-005",
+      "group": "R1",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-005"
+    },
+    {
+      "id": "OAIF2-006",
+      "group": "R1",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-006"
+    },
+    {
+      "id": "OAIF2-007",
+      "group": "R2",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-007"
+    },
+    {
+      "id": "OAIF2-008",
+      "group": "R2",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-008"
+    },
+    {
+      "id": "OAIF2-009",
+      "group": "R4",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-009"
+    },
+    {
+      "id": "OAIF2-010",
+      "group": "R4",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-010"
+    },
+    {
+      "id": "OAIF2-011",
+      "group": "R5",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-011"
+    },
+    {
+      "id": "OAIF2-012",
+      "group": "R5",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-012"
+    },
+    {
+      "id": "OAIF2-013",
+      "group": "R5",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-013"
+    },
+    {
+      "id": "OAIF2-014",
+      "group": "R4",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-014"
+    },
+    {
+      "id": "OAIF2-015",
+      "group": "R4",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-015"
+    },
+    {
+      "id": "OAIF2-016",
+      "group": "R4",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-016"
+    },
+    {
+      "id": "OAIF2-017",
+      "group": "R5",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-017"
+    },
+    {
+      "id": "OAIF2-018",
+      "group": "R5",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-018"
+    },
+    {
+      "id": "OAIF2-019",
+      "group": "R5",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-019"
+    },
+    {
+      "id": "OAIF2-020",
+      "group": "R5",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-020"
+    },
+    {
+      "id": "OAIF2-021",
+      "group": "R2",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-021"
+    },
+    {
+      "id": "OAIF2-022",
+      "group": "R5",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-022"
+    },
+    {
+      "id": "OAIF2-023",
+      "group": "R5",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-023"
+    },
+    {
+      "id": "OAIF2-024",
+      "group": "R5",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-024"
+    },
+    {
+      "id": "OAIF2-025",
+      "group": "R10",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-025"
+    },
+    {
+      "id": "OAIF2-026",
+      "group": "R7",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-026"
+    },
+    {
+      "id": "OAIF2-027",
+      "group": "R12",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-027"
+    },
+    {
+      "id": "OAIF2-028",
+      "group": "R12",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-028"
+    },
+    {
+      "id": "OAIF2-029",
+      "group": "R8",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-029"
+    },
+    {
+      "id": "OAIF2-030",
+      "group": "R12",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-030"
+    },
+    {
+      "id": "OAIF2-031",
+      "group": "R11",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-031"
+    },
+    {
+      "id": "OAIF2-032",
+      "group": "R2",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-032"
+    },
+    {
+      "id": "OAIF2-033",
+      "group": "R8",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-033"
+    },
+    {
+      "id": "OAIF2-034",
+      "group": "R5",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-034"
+    },
+    {
+      "id": "OAIF2-035",
+      "group": "R6",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-035"
+    },
+    {
+      "id": "OAIF2-036",
+      "group": "R10",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-036"
+    },
+    {
+      "id": "OAIF2-037",
+      "group": "R10",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-037"
+    },
+    {
+      "id": "OAIF2-038",
+      "group": "R10",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-038"
+    },
+    {
+      "id": "OAIF2-039",
+      "group": "R10",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-039"
+    },
+    {
+      "id": "OAIF2-040",
+      "group": "R10",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-040"
+    },
+    {
+      "id": "OAIF2-041",
+      "group": "R10",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-041"
+    },
+    {
+      "id": "OAIF2-042",
+      "group": "R10",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-042"
+    },
+    {
+      "id": "OAIF2-043",
+      "group": "R10",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-043"
+    },
+    {
+      "id": "OAIF2-044",
+      "group": "R10",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-044"
+    },
+    {
+      "id": "OAIF2-045",
+      "group": "R10",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-045"
+    },
+    {
+      "id": "OAIF2-046",
+      "group": "R11",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-046"
+    },
+    {
+      "id": "OAIF2-047",
+      "group": "R12",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-047"
+    },
+    {
+      "id": "OAIF2-048",
+      "group": "R10",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-048"
+    },
+    {
+      "id": "OAIF2-049",
+      "group": "R10",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-049"
+    },
+    {
+      "id": "OAIF2-050",
+      "group": "R3",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-050"
+    },
+    {
+      "id": "OAIF2-051",
+      "group": "R12",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-051"
+    },
+    {
+      "id": "OAIF2-052",
+      "group": "R12",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-052"
+    },
+    {
+      "id": "OAIF2-053",
+      "group": "R10",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-053"
+    },
+    {
+      "id": "OAIF2-054",
+      "group": "R10",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-054"
+    },
+    {
+      "id": "OAIF2-055",
+      "group": "R10",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-055"
+    },
+    {
+      "id": "OAIF2-056",
+      "group": "R10",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-056"
+    },
+    {
+      "id": "OAIF2-057",
+      "group": "R10",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-057"
+    },
+    {
+      "id": "OAIF2-058",
+      "group": "R10",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-058"
+    },
+    {
+      "id": "OAIF2-059",
+      "group": "R10",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-059"
+    },
+    {
+      "id": "OAIF2-060",
+      "group": "R10",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-060"
+    },
+    {
+      "id": "OAIF2-061",
+      "group": "R10",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-061"
+    },
+    {
+      "id": "OAIF2-062",
+      "group": "R10",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-062"
+    },
+    {
+      "id": "OAIF2-063",
+      "group": "R10",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-063"
+    },
+    {
+      "id": "OAIF2-064",
+      "group": "R10",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-064"
+    },
+    {
+      "id": "OAIF2-065",
+      "group": "R10",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-065"
+    },
+    {
+      "id": "OAIF2-066",
+      "group": "R10",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-066"
+    },
+    {
+      "id": "OAIF2-067",
+      "group": "R12",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-067"
+    },
+    {
+      "id": "OAIF2-068",
+      "group": "R3",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-068"
+    },
+    {
+      "id": "OAIF2-069",
+      "group": "R10",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-069"
+    },
+    {
+      "id": "OAIF2-070",
+      "group": "R12",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-070"
+    },
+    {
+      "id": "OAIF2-071",
+      "group": "R12",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-071"
+    },
+    {
+      "id": "OAIF2-072",
+      "group": "R12",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-072"
+    },
+    {
+      "id": "OAIF2-073",
+      "group": "R12",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-073"
+    },
+    {
+      "id": "OAIF2-074",
+      "group": "R12",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-074"
+    },
+    {
+      "id": "OAIF2-075",
+      "group": "R12",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-075"
+    },
+    {
+      "id": "OAIF2-076",
+      "group": "R1",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-076"
+    },
+    {
+      "id": "OAIF2-077",
+      "group": "R2",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-077"
+    },
+    {
+      "id": "OAIF2-078",
+      "group": "R2",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-078"
+    },
+    {
+      "id": "OAIF2-079",
+      "group": "R2",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-079"
+    },
+    {
+      "id": "OAIF2-080",
+      "group": "R2",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-080"
+    },
+    {
+      "id": "OAIF2-081",
+      "group": "R2",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-081"
+    },
+    {
+      "id": "OAIF2-082",
+      "group": "R2",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-082"
+    },
+    {
+      "id": "OAIF2-083",
+      "group": "R4",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-083"
+    },
+    {
+      "id": "OAIF2-084",
+      "group": "R7",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-084"
+    },
+    {
+      "id": "OAIF2-085",
+      "group": "R9",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-085"
+    },
+    {
+      "id": "OAIF2-086",
+      "group": "R6",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-086"
+    },
+    {
+      "id": "OAIF2-087",
+      "group": "R6",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-087"
+    },
+    {
+      "id": "OAIF2-088",
+      "group": "R6",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-088"
+    },
+    {
+      "id": "OAIF2-089",
+      "group": "R12",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-089"
+    },
+    {
+      "id": "OAIF2-090",
+      "group": "R12",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-090"
+    },
+    {
+      "id": "OAIF2-091",
+      "group": "R8",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-091"
+    },
+    {
+      "id": "OAIF2-092",
+      "group": "R8",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-092"
+    },
+    {
+      "id": "OAIF2-093",
+      "group": "R8",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-093"
+    },
+    {
+      "id": "OAIF2-094",
+      "group": "R10",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-094"
+    },
+    {
+      "id": "OAIF2-095",
+      "group": "R10",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-095"
+    },
+    {
+      "id": "OAIF2-096",
+      "group": "R6",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-096"
+    },
+    {
+      "id": "OAIF2-097",
+      "group": "R6",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-097"
+    },
+    {
+      "id": "OAIF2-098",
+      "group": "R12",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-098"
+    },
+    {
+      "id": "OAIF2-099",
+      "group": "R12",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-099"
+    },
+    {
+      "id": "OAIF2-100",
+      "group": "R11",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-100"
+    },
+    {
+      "id": "OAIF2-101",
+      "group": "R12",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-101"
+    },
+    {
+      "id": "OAIF2-102",
+      "group": "R12",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-102"
+    },
+    {
+      "id": "OAIF2-103",
+      "group": "R10",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-103"
+    },
+    {
+      "id": "OAIF2-104",
+      "group": "R10",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-104"
+    },
+    {
+      "id": "OAIF2-105",
+      "group": "R12",
+      "applicability": "external",
+      "clause": "specification/core.md#oaif2-105"
+    },
+    {
+      "id": "OAIF2-106",
+      "group": "R12",
+      "applicability": "contract",
+      "clause": "specification/core.md#oaif2-106"
+    }
   ]
 }

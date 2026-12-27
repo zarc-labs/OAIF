@@ -10,7 +10,7 @@ OAIF owns the portable interface contract. It does not own a realization.
 - declarative bindings with exact scope and limitations;
 - portable conformance vectors and expected results;
 - provenance, governance, release and evidence records;
-- optional offline authoring and reference validation.
+- portable expected results.
 
 ## External realization responsibilities
 
@@ -23,7 +23,7 @@ OAIF owns the portable interface contract. It does not own a realization.
 
 ## Current-tree rule
 
-The OAIF working tree must contain only current contract material, contract-level tests, documentation, governance and optional offline validation support. Experimental work, native peers, implementation-specific tests, research drafts and superseded collection material are relocated to the OAIF-verification archive and are not release inputs.
+The OAIF working tree must contain only current contract material, portable cases, documentation and governance. Experimental work, native peers, implementation-specific tests, research drafts and superseded collection material are relocated to the OAIF-verification archive and are not release inputs.
 
 ## Claims
 

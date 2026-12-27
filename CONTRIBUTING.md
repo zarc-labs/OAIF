@@ -1,6 +1,6 @@
 # Contributing to OAIF
 
-OAIF is contract-only. Contributions must improve the normative contract language, schemas, declarative mappings, portable conformance vectors, documentation, governance or optional offline validation support.
+OAIF is contract-only. Contributions must improve the normative contract language, schemas, declarative mappings, portable conformance vectors, documentation, governance or expected results.
 
 Do not add production runtimes, middleware, drivers, hardware integration, deployment code, generated SDKs or product-specific qualification to this repository. Put realization work in ZARC, ZARC-Studio, OAIF-verification or another explicitly named external repository.
 
@@ -16,7 +16,7 @@ Do not add production runtimes, middleware, drivers, hardware integration, deplo
 
 ## Release inventory
 
-The current candidate inventory is governance/baseline-5.0.0.json. It excludes the manifest itself and must be regenerated whenever the tracked contract tree changes. The manifest is an integrity record, not release approval.
+GitHub Actions derives candidate.json from every tracked blob at the checked revision. See governance/verification.md.
 
 ## Review standard
 
