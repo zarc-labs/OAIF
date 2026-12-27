@@ -58,7 +58,7 @@ def file_identity(path: str | Path, limit: int | None = None, where: str = "base
     ``git ls-files`` and passes none. Symlink refusal relies on ``lstat``
     classification, which is not equivalent on every platform; that is a stated
     limit, not a claim of support. A digest binds bytes, it authenticates nobody
-    (specification/assurance.md: "A hash binds bytes, not identity").
+    (the contract's byte-identity rule: a hash binds bytes, not identity).
     """
     target = path if isinstance(path, Path) else Path(path)
     try:
@@ -185,7 +185,7 @@ def unattested_residue(root: Path | None = None) -> dict[str, Any]:
     ``tracked_paths()`` answers ``git ls-files``, so anything ``.gitignore`` hides is outside the
     pinned set by construction: an interpreter walking ``sys.path`` can still import an old
     ``__pycache__`` entry, and a directory a finished relocation left behind (the retired
-    ``collection-4.0.0/`` of owner decision G-2 is that shape) sits beside the tree while the
+    an obsolete compatibility tree would sit beside the tree) sits beside the tree while the
     freeze calls the tree clean. ``refuse_build_artifacts`` above keeps refusing the three
     installable root shapes; this census reports the residue it cannot refuse without failing on
     bytes the reading process itself creates. Reporting is the minimum an honest scope statement
@@ -544,7 +544,7 @@ def release_grant_is_recorded(gates: dict[str, Any]) -> bool:
     and until 2026-12-26 this predicate asserted that literal inline. Keeping the literal would have
     made ``python -m oaif baseline-verify`` red on the very tree the release fold lands on, because the
     owner reversed G-4's no-tag clause the same day and recorded the grant in
-    ``governance/owner-decisions-2026-12-26.md``. Deleting the check would have let any text in that
+    the release policy. Deleting the check would have let any text in that
     field verify. So the grant is read as an act with a record behind it, in the shape
     ``tests/test_release_gates.py::test_granted_gates_require_decision_records`` enforces at the suite
     layer and the publication guard in ``.github/workflows/publish.yml`` enforces at the surface: a
