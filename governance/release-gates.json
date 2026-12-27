@@ -1,5 +1,5 @@
 {
-  "format": "oaif.release-gates/4",
+  "format": "oaif.release-gates/5",
   "candidate_version": "5.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
   "gate_state_provenance": {
@@ -15,7 +15,7 @@
     "independent_review": "NOT_RUN",
     "security_semantics_review": "NOT_RUN",
     "supply_chain_integrity": "NOT_RUN",
-    "release_authorization": "NOT_RECORDED",
+    "release_authorization": "NOT_GRANTED",
     "binding_reference_slice_campaign": "LOCAL_PASS",
     "binding_catalog_integrity": "BLOCKED",
     "requirements_traceability": "BLOCKED",
