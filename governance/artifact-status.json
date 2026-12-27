@@ -137,5 +137,6 @@
   "specification/requirements.md": "normative",
   "specification/review-values.md": "normative",
   "specification/semantics.md": "normative",
-  "schemas/projections.schema.json": "normative"
+  "schemas/projections.schema.json": "normative",
+  "conformance/projection-cases.json": "conformance"
 }
