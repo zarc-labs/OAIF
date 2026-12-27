@@ -13,3 +13,11 @@ Approved repository boundary:
 - Git history and the controlled archive remain the recovery path for retained provenance.
 
 This is scope authorization for cleanup. It is not a fabricated independent review, legal rights clearance, interoperability result, or final release authorization. Final release authorization must name the exact release commit SHA after cleanup and required evidence review.
+
+## Explicit owner waiver for contract-only review candidate
+
+The project owner explicitly waives the `rights_clearance`, `independent_review` and
+`release_authorization` gates for the 5.0.0 contract-only review candidate. The resulting
+`OWNER_WAIVED` state is a governance disposition only. It is not legal clearance, an
+independent review, an exact-SHA production authorization, a certification or a claim that
+the remaining security, supply-chain, traceability, binding or conformance gates passed.
