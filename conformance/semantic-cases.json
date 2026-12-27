@@ -82,7 +82,11 @@
           "kind": "property",
           "type": "float32",
           "access": "read",
-          "unit": "Cel"
+          "unit": "Cel",
+          "range": [
+            "85",
+            "-40"
+          ]
         }
       }
     },
@@ -793,6 +797,63 @@
         "OAIF does not claim independent review, legal clearance, external interoperability or protocol compatibility.",
         "This record is not production authorization for ZARC, ZARC-Studio or any other realization."
       ]
+    },
+    "result": "REFUSE"
+  },
+  {
+    "id": "R2-unit-negative",
+    "operation": "validate",
+    "input": {
+      "format": "oaif/3.0.0",
+      "id": "org.example.cabin_temperature",
+      "version": "1.0.0",
+      "description": "Reports the current cabin temperature.",
+      "members": {
+        "temperature": {
+          "kind": "property",
+          "type": "float32",
+          "access": "read",
+          "unit": "Cel"
+        }
+      }
+    },
+    "result": "REFUSE"
+  },
+  {
+    "id": "R4-event-unit-negative",
+    "operation": "validate",
+    "input": {
+      "format": "oaif/3.0.0",
+      "id": "org.example.cabin_temperature",
+      "version": "1.0.0",
+      "description": "Reports the current cabin temperature.",
+      "members": {
+        "temperature_changed": {
+          "kind": "event",
+          "type": "float32",
+          "access": "read",
+          "unit": "Cel"
+        }
+      }
+    },
+    "result": "REFUSE"
+  },
+  {
+    "id": "R4-stream-unit-negative",
+    "operation": "validate",
+    "input": {
+      "format": "oaif/3.0.0",
+      "id": "org.example.cabin_temperature",
+      "version": "1.0.0",
+      "description": "Reports the current cabin temperature.",
+      "members": {
+        "temperature_samples": {
+          "kind": "stream",
+          "type": "float32",
+          "access": "read",
+          "unit": "Cel"
+        }
+      }
     },
     "result": "REFUSE"
   }
