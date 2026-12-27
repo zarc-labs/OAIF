@@ -1,123 +1,24 @@
 # SPDX-License-Identifier: Apache-2.0
-# PEP 621 project metadata for the OAIF candidate reference tooling (audit item E3: the project
-# could not be installed at all, so every consumer had to vendor this tree).
-#
-# What this file makes true: `pip install .` resolves the `oaif` package and the pinned review-tool
-# dependencies this repository already declares, so `import oaif` succeeds and reading
-# `oaif.__version__` answers. It does not make the checker importable by name: `oaif.contract`
-# calls load_profile_registry() at module scope (oaif/contract.py:417), which resolves repository
-# data through repo_root(), so the precondition fires at import -- before argparse -- and
-# `import oaif.contract` and `python -m oaif --help` both refuse in an installed wheel whose
-# site-packages directory is not beside the data directories. The supported usage is a full
-# repository checkout.
-#
-# `license-files` is deliberately absent, and the reason is a contradiction in this tree rather than an
-# oversight. `NOTICE:3` states that "No third-party source is vendored, bundled or redistributed inside
-# OAIF artifacts", while `tools/native_v2x.py:22` embeds an ETSI ITS ASN.1 type block that the wheel
-# carries (`packages = ["oaif"]`). Adding `license-files = ["LICENSE", "NOTICE"]` would distribute that
-# sentence inside every built artifact, so the packaging fix is coupled to the attribution question and
-# not to the build: which upstream text the snippet reproduces, under what licence it may be
-# redistributed, is the `rights_clearance` decision that `governance/release-gates.json` records as
-# `NOT_RECORDED`. Nothing in the verification surface currently inspects the built metadata either --
-# `grep -rn "License-File" .github/workflows/ tests/test_packaging.py` returns no matches -- so a
-# `license-files` key would also be an unguarded claim. Both halves belong to the owner's rights
-# decision, and this comment is the record that the omission is reasoned rather than unknown.
-#
-# One shipped module is not importable at all, and it is named rather than discovered by a consumer:
-# oaif/dds_types.py imports cyclonedds at module scope (oaif/dds_types.py:17), and cyclonedds is a
-# verification-only pin (requirements-verification.txt:109), not a runtime dependency of this package.
-# `packages = ["oaif"]` therefore ships a module that raises ModuleNotFoundError on import for anyone
-# who installs this project without the review toolchain. That is a declared boundary of the wheel, not
-# a defect to hide by excluding the module: the DDS IDL types are the reference material the binding
-# catalog describes, and excluding them would remove published surface to protect a reader from one
-# import.
-#
-# What it deliberately does not claim: that an installed wheel can run the candidate's own verdicts.
-# The freeze walk, the digest index and the published surface read repository content -- the
-# schemas, the specification, the governance records, the conformance vectors and the binding
-# catalog -- and none of that content lives inside the `oaif` package directory, so none of it can
-# be declared as package data without moving it. Moving it would rewrite every row of the freeze
-# manifest and every path in the suite, which the freeze design does not permit. So there is no
-# package-data table here, and no silent fallback: oaif/contract.py states the precondition in
-# words (repo_root names the absent directories and refuses) instead of letting a reader report a
-# missing file. tests/test_packaging.py proves the declared set and the in-package data set agree,
-# so a future file placed inside the package without a declaration fails that gate.
-#
-# CI as re-measured at `5d003f6258cebd6694c7467496e52210965c7e99` on 2026-12-23: the hosted jobs
-# install their pinned requirements files (verify.yml via `-r requirements-verification.txt`, which
-# itself pulls `-r requirements.txt`; publish.yml via `-r requirements.txt`) and run the checker from
-# the checkout. This project IS built and installed by the consolidated verdict: the step "Build the
-# wheel and sdist at the checked-out revision" in `.github/workflows/verify.yml` runs the PEP 517 hooks
-# in a throwaway venv, `pip install`s each artifact into its own venv, and the step "Compare the built
-# archives" prints the reproducibility census. The installed behaviour recorded above is therefore
-# exercised by a build, and run 51235381820 is the hosted evidence that it passes: `OAIF packaging smoke
-# builds at commit 5d003f62...`, `OAIF built artifacts agree with the commit: 53 package modules
-# byte-identical to HEAD`, and both an `env-wheel` and an `env-sdist` smoke that refuse informatively.
-# The earlier sentence here read "No workflow step at this commit builds or installs this project",
-# written at base `41c7443` on 2026-12-20 and superseded by the packaging lane that landed after it. A
-# later change to either step supersedes this paragraph and must re-verify it, not inherit it.
 
 [build-system]
-# Pinned, not floored (audit item OAIF-QA-025: this row read `setuptools>=77`). A floor leaves the
-# build environment unbounded in principle and drifting in practice. Measured on this tree: the
-# floor resolves to 84.2.1 today, and the wheel that backend answers with differs from the one
-# 78.1.0 answers with in two member payloads -- the `Generator:` line in dist-info/WHEEL, and the
-# dist-info/RECORD digest of that file -- so two environments an interval apart do not build the
-# same artifact. 78.1.0 is the release the measurements behind that change were made with, and the pin has since moved to 84.1.0: the reproducibility figures in this comment and in .github/workflows/verify.yml are recorded at 78.1.0, and the required job re-measures whatever this file pins rather than inheriting them.
-# The previous note named 77.0.0 as the first setuptools with PEP 639 license expressions. 77.0.0
-# was never published: the 77 line on the Python Package Index starts at 77.0.1, which is the lowest
-# release measured against this file to answer with `Metadata-Version: 2.4` and the
-# `License-Expression: Apache-2.0` this metadata declares. requirements.txt stays the one dependency
-# authority: tests/test_packaging.py holds every row here to an exact pin that names none of the
-# distributions pinned there, so a toolchain pin cannot grow into a second list to reconcile.
-# What the pin does not buy is byte-identical archives, and it would be a lie to imply otherwise.
-# The shape is measured, not remembered. .github/workflows/verify.yml, "Measure whether the built
-# archives are byte reproducible", builds this revision twice in clean interpreters at
-# SOURCE_DATE_EPOCH=1700000000, asserts the two wheels are byte-identical while an epoch shift
-# changes the bytes and nothing else, and asserts the sdist's file payloads match while its container
-# does not: setuptools writes each sdist member's mtime from os.stat and carries no SOURCE_DATE_EPOCH
-# path at all. That step prints the census, and this comment deliberately does not restate it,
-# because every figure restated here has gone stale the moment a module joined the package -- the note
-# read 25 payloads, then 29. The census line this step prints is the authority, not this comment; the
-# values it reported at `5d003f6258cebd6694c7467496e52210965c7e99` (run 51235381820, 2026-12-23) are
-# `wheel members=59 ... sdist files=140`, where the sentence this replaces restated 59 wheel members
-# against 133 sdist entries as measured 2026-12-21 at `0d869fc` with setuptools 84.2.1 -- so the wheel
-# figure held across that range and the sdist figure did not, which is the drift this paragraph warns
-# about being caught by its own reproduction command rather than by an edit. Each build there
-# runs in its own interpreter: distutils caches directory creation per process, so a second in-process
-# build_wheel writes into the staging directory the first build removed, which the earlier note never
-# recorded. 84.2.1 behaves the same way as the pinned 84.1.0, so that is not a question of choosing a
-# newer release. The boundary is stated by content: the wheel is reproducible under a fixed epoch, the
-# sdist's files are reproducible and its container is not.
 requires = ["setuptools==84.1.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-# Normalises (PEP 503) to `oaif`, which is the identity namespace the `format` values throughout
-# this repository already use (oaif.baseline/, oaif.digest-index/, oaif.wire-plan/, ...).
 name = "OAIF"
-description = "OAIF candidate reference authoring checker, not a runtime"
+description = "OAIF contract authoring and validation support"
 readme = "README.md"
 requires-python = ">=3.12"
 license = "Apache-2.0"
 authors = [{ name = "ZARC Labs" }]
 keywords = ["conformance", "automotive", "specification", "verification"]
 classifiers = ["Programming Language :: Python :: 3"]
-# The version and the dependency set are dynamic, and both are read from the one place this
-# repository already keeps them. `oaif/__init__.py` is the single declared version authority
-# (tests/test_version_authority.py gates it), so restating 4.0.0 here would create a second one.
-# requirements.txt is the only dependency list (tests/test_release_gates.py gates its pin set),
-# so importing it keeps metadata and the reviewed install path from drifting apart. Its comment
-# line and blank lines are excluded by the `file` directive, and each remaining line is PEP 508.
 dynamic = ["version", "dependencies"]
 
 [project.urls]
 Repository = "https://github.com/zarc-labs/OAIF"
 
 [tool.setuptools]
-# Explicit, not auto-discovery: the repository root also holds tests, schemas, specification,
-# governance, conformance, examples, bindings and research, which are project content rather than
-# importable packages. Only `oaif` is code.
 packages = ["oaif"]
 
 [tool.setuptools.dynamic]

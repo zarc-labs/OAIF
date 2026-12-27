@@ -1,6 +1,6 @@
 {
   "format": "oaif.release-gates/4",
-  "candidate_version": "4.0.0",
+  "candidate_version": "5.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
   "gate_state_provenance": {
     "self_attested": true,
@@ -10,12 +10,12 @@
   },
   "gates": {
     "owner_design_direction": "RECORDED",
-    "normative_admission": "APPROVED",
+    "normative_admission": "OWNER_SCOPE_APPROVAL_ONLY",
     "rights_clearance": "NOT_RECORDED",
     "independent_review": "NOT_RUN",
     "security_semantics_review": "NOT_RUN",
     "supply_chain_integrity": "NOT_RUN",
-    "release_authorization": "GRANTED",
+    "release_authorization": "NOT_RECORDED",
     "binding_reference_slice_campaign": "LOCAL_PASS",
     "binding_catalog_integrity": "BLOCKED",
     "requirements_traceability": "BLOCKED",
@@ -29,9 +29,9 @@
       "planned_method": null
     },
     "normative_admission": {
-      "evidence": "governance/adr/normative-admission-2026-12-24.md",
-      "owner": "@zarc-labs/maintainers",
-      "planned_method": "owner decision record"
+      "evidence": "governance/owner-decisions-2026-12-27.md",
+      "owner": "PROJECT_OWNER",
+      "planned_method": "owner approval of contract-only cleanup; normative clause admission remains a release review decision"
     },
     "rights_clearance": {
       "evidence": "governance/evidence/rights-clearance-record.md",
@@ -55,8 +55,8 @@
     },
     "release_authorization": {
       "evidence": "governance/evidence/release-authorization.md",
-      "owner": "@zarc-labs/maintainers",
-      "planned_method": "owner decision record"
+      "owner": "PROJECT_OWNER",
+      "planned_method": "exact-SHA release authorization after final review"
     },
     "binding_reference_slice_campaign": {
       "evidence": "governance/verification.md",
@@ -79,21 +79,16 @@
       "planned_method": "hosted contract conformance suite"
     },
     "design_baseline_freeze": {
-      "evidence": "governance/baseline-4.0.0.json",
+      "evidence": "governance/baseline-5.0.0.json",
       "owner": "@zarc-labs/maintainers",
       "planned_method": null
     }
   },
   "decisions": {
-    "normative_admission": {
-      "record": "governance/adr/normative-admission-2026-12-24.md",
+    "scope_cleanup": {
+      "record": "governance/owner-decisions-2026-12-27.md",
       "actor": "PROJECT_OWNER",
-      "date": "2026-12-24"
-    },
-    "release_authorization": {
-      "record": "governance/owner-decisions-2026-12-26.md",
-      "actor": "PROJECT_OWNER",
-      "date": "2026-12-26"
+      "date": "2026-12-27"
     }
   }
 }

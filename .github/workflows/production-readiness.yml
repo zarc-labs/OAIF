@@ -70,4 +70,3 @@ jobs:
       - name: Run OAIF contract checks
         run: |
           PYTHONPATH=tests python -m unittest discover -s tests -p 'test_release_gates.py'
-          PYTHONPATH=tests python -m unittest discover -s tests -p 'test_normative_status.py'
