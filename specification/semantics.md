@@ -81,6 +81,8 @@ a dimension whose limits the description never states. A unit code remains the l
 UCUM-shaped token of `oaif.contract.check_unit`; nothing here claims dimensional
 equivalence between distinct codes, which needs an admitted unit registry.
 
+A member may inherit both unit and range from a named scalar without repeating them. A locally stated unit requires a local range and must match any inherited unit. A local range may narrow or equal the inherited bounds and must never widen them. These constraints apply equally to properties, events and streams.
+
 Fixed-point representation is declared as a word width from 8, 16, 32 or 64 bits, an
 explicit signedness, a positive exact rational scale, an exact rational offset and the
 grid `physical = offset + scale * raw` over the two's-complement raw interval. Scale and
@@ -198,4 +200,4 @@ whose id, version or profile tokens fall outside the shared grammars is refused.
 
 ## 11. Enforcement scope
 
-The external verifier tests boolean admission, exact fixed-point grids, timestamps, rotation, quality, validity, dependency cycles and variant identity in tests/test_semantic_primitives.py. A standalone primitive check does not imply enforcement across every facet. Review quantity bounds, error-symbol collisions, timestamp use and robotics frame membership separately when applying those rules to a complete declaration. The capability matrix lists the admitted contract topics.
+The external verifier tests boolean admission, exact fixed-point grids, timestamps, rotation, quality, validity, dependency cycles and variant identity in tests/test_semantic_primitives.py. A standalone primitive check does not imply enforcement across every facet. Review error-symbol collisions, timestamp use and robotics frame membership separately when applying those rules to a complete declaration. The capability matrix lists the admitted contract topics.

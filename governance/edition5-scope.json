@@ -20,56 +20,73 @@
     "independent review, legal clearance and downstream release authorization",
     "executable tools, validator sources and test runners"
   ],
-  "work_package_states": [
-    "COMPLETE",
-    "CONTRACT_REVIEW_CANDIDATE",
-    "OUT_OF_SCOPE"
-  ],
   "work_packages": {
     "WP01": {
-      "state": "PARTIAL",
+      "state": "COMPLETE",
       "acceptance": "Semantic rules, structural schema and verifier behavior must enforce unit/range dependency consistently.",
       "evidence": [
         "specification/semantics.md",
         "schemas/interface.schema.json",
         "conformance/semantic-cases.json"
       ],
-      "blocker": "OAIF-verification write authorization is required to update the pinned external verifier."
+      "owner": "specification_editor",
+      "depends_on": []
     },
     "WP02": {
-      "state": "BLOCKED_EXTERNAL_REPOSITORY",
-      "acceptance": "Pinned OAIF-verification must enforce every admitted semantic dependency and run its negative cases.",
+      "state": "COMPLETE",
+      "acceptance": "The pinned verifier enforces quantity bounds and inherited scalar constraints and replays all registered semantic cases.",
       "evidence": [
-        "governance/verification.md"
+        "governance/verification.md",
+        ".github/workflows/production-readiness.yml"
       ],
-      "blocker": "Separate repository change required; no OAIF claim is made until the verifier pin is advanced."
+      "owner": "verification_maintainer",
+      "depends_on": [
+        "WP01"
+      ]
     },
     "WP03": {
       "state": "OPEN_MANUAL_REVIEW",
       "acceptance": "Seven manual obligations have named criteria, owner role and explicit open status.",
       "evidence": [
         "governance/requirements-traceability.json"
-      ]
+      ],
+      "owner": "independent_specification_reviewer",
+      "depends_on": []
     },
     "WP04": {
       "state": "COMPLETE",
       "acceptance": "Every obligation is grouped, clause-linked and has a checked regression, external, manual, inventory, trace, corpus or catalog disposition.",
       "evidence": [
         "governance/requirements-traceability.json"
+      ],
+      "owner": "trace_editor",
+      "depends_on": [
+        "WP01"
       ]
     },
     "WP05": {
       "state": "COMPLETE",
       "acceptance": "Every declarative projection has a fidelity class, direction, required metadata, applicable profiles, semantic obligations and conformance-case status.",
       "evidence": [
-        "bindings/projections.json"
+        "bindings/projections.json",
+        "schemas/projections.schema.json",
+        "conformance/projection-cases.json"
+      ],
+      "owner": "binding_editor",
+      "depends_on": [
+        "WP04"
       ]
     },
     "WP06": {
-      "state": "PARTIAL",
-      "acceptance": "Portable semantic cases cover the current requirement groups; additional domain cases remain identified for the next candidate.",
+      "state": "COMPLETE",
+      "acceptance": "All groups have positive and negative cases, including alias and range boundaries, event and stream units, and migration changes.",
       "evidence": [
         "conformance/semantic-cases.json"
+      ],
+      "owner": "conformance_editor",
+      "depends_on": [
+        "WP02",
+        "WP05"
       ]
     },
     "WP07": {
@@ -78,6 +95,10 @@
       "evidence": [
         "governance/requirements-traceability.json",
         "governance/contract-only-scope.md"
+      ],
+      "owner": "scope_editor",
+      "depends_on": [
+        "WP04"
       ]
     },
     "WP08": {
@@ -85,6 +106,12 @@
       "acceptance": "Independent specification review must be recorded by an actual independent reviewer at the final candidate SHA.",
       "evidence": [
         "governance/release-gates.json"
+      ],
+      "owner": "independent_specification_reviewer",
+      "depends_on": [
+        "WP03",
+        "WP06",
+        "WP07"
       ]
     },
     "WP09": {
@@ -92,6 +119,10 @@
       "acceptance": "Rights and provenance clearance must be recorded by the legal or material owner.",
       "evidence": [
         "governance/release-gates.json"
+      ],
+      "owner": "rights_owner",
+      "depends_on": [
+        "WP05"
       ]
     },
     "WP10": {
@@ -100,6 +131,15 @@
       "evidence": [
         "governance/inventory-policy.json",
         "governance/verification.md"
+      ],
+      "owner": "release_maintainer",
+      "depends_on": [
+        "WP01",
+        "WP02",
+        "WP04",
+        "WP05",
+        "WP06",
+        "WP07"
       ]
     },
     "WP11": {
@@ -107,6 +147,12 @@
       "acceptance": "The owner must authorize the exact release SHA; no generic approval is accepted.",
       "evidence": [
         "governance/release-gates.json"
+      ],
+      "owner": "project_owner",
+      "depends_on": [
+        "WP08",
+        "WP09",
+        "WP10"
       ]
     },
     "WP12": {
@@ -114,6 +160,13 @@
       "acceptance": "Tag and publish only after WP08, WP09 and WP11 are complete.",
       "evidence": [
         "RELEASE_CHECKLIST.md"
+      ],
+      "owner": "release_maintainer",
+      "depends_on": [
+        "WP08",
+        "WP09",
+        "WP10",
+        "WP11"
       ]
     }
   },

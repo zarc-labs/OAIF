@@ -3,7 +3,7 @@
   "$id": "https://zarc-labs.github.io/OAIF/schemas/4/projections.schema.json",
   "title": "OAIF declarative projection fidelity records",
   "type": "array",
-  "minItems": 1,
+  "minItems": 25,
   "items": {
     "type": "object",
     "required": [
@@ -19,7 +19,9 @@
       "applicable_profiles",
       "semantic_obligations",
       "conformance_cases",
-      "assessment"
+      "assessment",
+      "metadata_schema",
+      "fidelity_basis"
     ],
     "properties": {
       "target": {
@@ -69,7 +71,8 @@
           "type": "string",
           "minLength": 1
         },
-        "uniqueItems": true
+        "uniqueItems": true,
+        "minItems": 4
       },
       "applicable_profiles": {
         "type": "array",
@@ -95,7 +98,8 @@
           "type": "string",
           "minLength": 1
         },
-        "uniqueItems": true
+        "uniqueItems": true,
+        "minItems": 2
       },
       "assessment": {
         "enum": [
@@ -103,6 +107,43 @@
           "PORTABLE_CASES_RECORDED",
           "INDEPENDENTLY_ASSESSED"
         ]
+      },
+      "fidelity_basis": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "metadata_schema": {
+        "type": "object",
+        "required": [
+          "type",
+          "properties",
+          "required",
+          "additionalProperties"
+        ],
+        "properties": {
+          "type": {
+            "const": "object"
+          },
+          "properties": {
+            "type": "object",
+            "minProperties": 4
+          },
+          "required": {
+            "type": "array",
+            "uniqueItems": true,
+            "minItems": 4,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "additionalProperties": {
+            "const": false
+          }
+        },
+        "additionalProperties": false
       }
     },
     "additionalProperties": false
