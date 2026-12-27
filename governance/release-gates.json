@@ -23,21 +23,77 @@
     "design_baseline_freeze": "OWNER_DIRECTED_CANDIDATE_FREEZE"
   },
   "gate_evidence": {
-    "owner_design_direction": {"evidence": "governance/design-freeze.md", "owner": "@zarc-labs/maintainers", "planned_method": null},
-    "normative_admission": {"evidence": "governance/adr/normative-admission-2026-12-24.md", "owner": "@zarc-labs/maintainers", "planned_method": "owner decision record"},
-    "rights_clearance": {"evidence": null, "owner": "@zarc-labs/maintainers", "planned_method": "authorized provenance and license review"},
-    "independent_review": {"evidence": null, "owner": "@zarc-labs/maintainers", "planned_method": "independent specification review"},
-    "security_semantics_review": {"evidence": null, "owner": "@zarc-labs/maintainers", "planned_method": "review OAIF security and trust semantics as specification content; do not certify deployments"},
-    "supply_chain_integrity": {"evidence": null, "owner": "@zarc-labs/maintainers", "planned_method": "dependency, provenance, SBOM and artifact-integrity review"},
-    "release_authorization": {"evidence": "governance/owner-decisions-2026-12-26.md", "owner": "@zarc-labs/maintainers", "planned_method": "owner decision record"},
-    "binding_reference_slice_campaign": {"evidence": "governance/verification.md", "owner": "@zarc-labs/maintainers", "planned_method": null},
-    "binding_catalog_integrity": {"evidence": "bindings/catalog.json", "owner": "@zarc-labs/maintainers", "planned_method": "catalog schema and traceability checks"},
-    "requirements_traceability": {"evidence": "specification/requirements.md", "owner": "@zarc-labs/maintainers", "planned_method": "requirement-to-clause-to-test trace audit"},
-    "contract_conformance": {"evidence": "governance/verification.md", "owner": "@zarc-labs/maintainers", "planned_method": "hosted contract conformance suite"},
-    "design_baseline_freeze": {"evidence": "governance/baseline-4.0.0.json", "owner": "@zarc-labs/maintainers", "planned_method": null}
+    "owner_design_direction": {
+      "evidence": "governance/design-freeze.md",
+      "owner": "@zarc-labs/maintainers",
+      "planned_method": null
+    },
+    "normative_admission": {
+      "evidence": "governance/adr/normative-admission-2026-12-24.md",
+      "owner": "@zarc-labs/maintainers",
+      "planned_method": "owner decision record"
+    },
+    "rights_clearance": {
+      "evidence": "governance/evidence/rights-clearance-record.md",
+      "owner": "@zarc-labs/maintainers",
+      "planned_method": "authorized provenance and license review"
+    },
+    "independent_review": {
+      "evidence": "governance/evidence/independent-review-record.md",
+      "owner": "@zarc-labs/maintainers",
+      "planned_method": "independent specification review"
+    },
+    "security_semantics_review": {
+      "evidence": null,
+      "owner": "@zarc-labs/maintainers",
+      "planned_method": "review OAIF security and trust semantics as specification content; do not certify deployments"
+    },
+    "supply_chain_integrity": {
+      "evidence": null,
+      "owner": "@zarc-labs/maintainers",
+      "planned_method": "dependency, provenance, SBOM and artifact-integrity review"
+    },
+    "release_authorization": {
+      "evidence": "governance/evidence/release-authorization.md",
+      "owner": "@zarc-labs/maintainers",
+      "planned_method": "owner decision record"
+    },
+    "binding_reference_slice_campaign": {
+      "evidence": "governance/verification.md",
+      "owner": "@zarc-labs/maintainers",
+      "planned_method": null
+    },
+    "binding_catalog_integrity": {
+      "evidence": "governance/evidence/interoperability-index.json",
+      "owner": "@zarc-labs/maintainers",
+      "planned_method": "catalog schema, exact target editions, supported subsets and limitations; external peer evidence is conditional on promoting interoperability claims"
+    },
+    "requirements_traceability": {
+      "evidence": "specification/requirements.md",
+      "owner": "@zarc-labs/maintainers",
+      "planned_method": "requirement-to-clause-to-test trace audit"
+    },
+    "contract_conformance": {
+      "evidence": "governance/verification.md",
+      "owner": "@zarc-labs/maintainers",
+      "planned_method": "hosted contract conformance suite"
+    },
+    "design_baseline_freeze": {
+      "evidence": "governance/baseline-4.0.0.json",
+      "owner": "@zarc-labs/maintainers",
+      "planned_method": null
+    }
   },
   "decisions": {
-    "normative_admission": {"record": "governance/adr/normative-admission-2026-12-24.md", "actor": "PROJECT_OWNER", "date": "2026-12-24"},
-    "release_authorization": {"record": "governance/owner-decisions-2026-12-26.md", "actor": "PROJECT_OWNER", "date": "2026-12-26"}
+    "normative_admission": {
+      "record": "governance/adr/normative-admission-2026-12-24.md",
+      "actor": "PROJECT_OWNER",
+      "date": "2026-12-24"
+    },
+    "release_authorization": {
+      "record": "governance/owner-decisions-2026-12-26.md",
+      "actor": "PROJECT_OWNER",
+      "date": "2026-12-26"
+    }
   }
 }

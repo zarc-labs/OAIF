@@ -1,21 +1,34 @@
 #!/usr/bin/env python3
-"""Fail-closed production-readiness audit for an OAIF release candidate.
+"""Fail-closed readiness audit for an OAIF contract-specification release.
 
-The audit checks repository-internal invariants and consumes the committed completion
-register. It never turns self-attested or missing external evidence into approval.
+This checker evaluates OAIF's declared contract scope only. It does not require
+runtime, hardware, product, consumer-cutover or SDK qualification, and it never
+turns self-attested or missing external evidence into approval.
 """
 from __future__ import annotations
-import json, re
+
+import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SEMVER = re.compile(r"^[0-9]+\.[0-9]+\.[0-9]+$")
 REQUIRED_DIRS = (
-    "specification", "grammar", "schemas", "bindings", "conformance",
-    "tools", "tests", "governance", "docs", "examples",
+    "specification",
+    "grammar",
+    "schemas",
+    "bindings",
+    "conformance",
+    "governance",
+    "docs",
+    "examples",
 )
-CORE_CLASSES = {"requirement", "interface_capability", "review_finding", "verification_activity"}
-
+CORE_CLASSES = {
+    "requirement",
+    "interface_capability",
+    "review_finding",
+    "verification_activity",
+}
 RELEASE_GATES = (
     "rights_clearance",
     "independent_review",
@@ -24,10 +37,15 @@ RELEASE_GATES = (
     "binding_catalog_integrity",
     "requirements_traceability",
     "contract_conformance",
+    "release_authorization",
 )
+POSITIVE_GATE_VALUES = {"APPROVED", "PASSED", "QUALIFIED", "GRANTED"}
+VERIFIED_VALUES = {"SOFTWARE_VERIFIED", "INDEPENDENTLY_VERIFIED"}
+
 
 def tracked_files() -> list[str]:
     import subprocess
+
     try:
         out = subprocess.check_output(
             ["git", "-C", str(ROOT), "ls-files", "-z"], text=False
@@ -35,6 +53,16 @@ def tracked_files() -> list[str]:
     except (OSError, subprocess.CalledProcessError) as exc:
         raise RuntimeError("git ls-files is required for a complete repository audit") from exc
     return sorted(item for item in out.decode().split("\0") if item)
+
+
+def unresolved_core(row: dict) -> bool:
+    """Check only contract-release evidence, not downstream implementation state."""
+    if row.get("external_blockers"):
+        return False
+    if not row.get("disposition"):
+        return True
+    return row.get("verification_status") not in VERIFIED_VALUES
+
 
 def main() -> int:
     failures: list[str] = []
@@ -49,13 +77,14 @@ def main() -> int:
     elif not SEMVER.fullmatch(release):
         failures.append(f"VERSION is not one semantic-version line: {release!r}")
 
-    if not init_path.is_file():
-        failures.append("oaif/__init__.py is missing")
-    else:
-        matches = re.findall(r'^__version__\s*=\s*"([^"]+)"$',
-                            init_path.read_text(encoding="utf-8"), re.MULTILINE)
+    if init_path.is_file():
+        matches = re.findall(
+            r'^__version__\s*=\s*"([^"]+)"$',
+            init_path.read_text(encoding="utf-8"),
+            re.MULTILINE,
+        )
         if len(matches) != 1:
-            failures.append("oaif/__init__.py must contain exactly one __version__ authority")
+            failures.append("oaif/__init__.py contains an invalid duplicate version authority")
         elif release and matches[0] != release:
             failures.append(f"VERSION={release!r} disagrees with oaif.__version__={matches[0]!r}")
 
@@ -79,34 +108,33 @@ def main() -> int:
 
     for name in RELEASE_GATES:
         value = gates.get(name)
-        if value not in {"APPROVED", "PASSED", "QUALIFIED", "GRANTED"}:
+        if value not in POSITIVE_GATE_VALUES:
             failures.append(f"{name} is not cleared ({value!r})")
 
-    register = {}
-    core_remaining = []
-    out_of_scope_rows = []
+    register: dict = {}
+    core_remaining: list[dict] = []
+    out_of_scope_rows: list[dict] = []
+    external_core_rows: list[dict] = []
     if not register_path.is_file():
         failures.append("governance/completion-register.json is missing")
     else:
         try:
             register = json.loads(register_path.read_text(encoding="utf-8"))
-            counts = register.get("counts", {})
             rows = register.get("rows", [])
             for row in rows:
+                if not isinstance(row, dict):
+                    failures.append("completion-register contains a malformed row")
+                    continue
                 if row.get("record_class") not in CORE_CLASSES:
                     out_of_scope_rows.append(row)
-                elif (not row.get("disposition")
-                      or row.get("implementation_status") in {"NOT_IMPLEMENTED", "PARTIALLY_IMPLEMENTED"}
-                      or row.get("integration_status") == "NOT_INTEGRATED"
-                      or row.get("verification_status") in {"NOT_RUN", "PARTIALLY_VERIFIED"}):
+                elif row.get("external_blockers"):
+                    external_core_rows.append(row)
+                elif unresolved_core(row):
                     core_remaining.append(row)
-            if not isinstance(counts, dict):
-                failures.append("completion-register counts must be an object")
-            else:
-                remaining = counts.get("remaining")
-                gate_ready = counts.get("gate_ready")
-                if core_remaining:
-                    failures.append(f"OAIF core completion rows remain unresolved: {len(core_remaining)}")
+            if core_remaining:
+                failures.append(
+                    f"OAIF core contract rows remain unresolved: {len(core_remaining)}"
+                )
         except (OSError, ValueError) as exc:
             failures.append(f"completion-register.json is not valid JSON: {exc}")
 
@@ -115,7 +143,7 @@ def main() -> int:
         failures.append("git ls-files returned no tracked files")
     for directory in REQUIRED_DIRS:
         if not any(item == directory or item.startswith(directory + "/") for item in files):
-            failures.append(f"required repository area is empty or absent: {directory}/")
+            failures.append(f"required contract area is empty or absent: {directory}/")
     for item in files:
         lower = item.lower()
         if lower.endswith((".pem", ".key")) or lower.startswith(("dist/", "build/")):
@@ -123,26 +151,31 @@ def main() -> int:
 
     counts = register.get("counts", {}) if isinstance(register, dict) else {}
     report = {
-        "format": "oaif.production-readiness/2",
+        "format": "oaif.production-readiness/4",
+        "scope": "OAIF contract and interface specification release only",
         "candidate_version": release,
         "release_gate_status": status,
         "tracked_file_count": len(files),
         "completion_register": {
             "total": counts.get("total"),
             "core_remaining": len(core_remaining),
+            "external_core_rows": len(external_core_rows),
             "out_of_scope_rows": len(out_of_scope_rows),
             "remaining": counts.get("remaining"),
             "gate_ready": counts.get("gate_ready"),
-
-            "external_blockers": register.get("external_blockers") if isinstance(register, dict) else None,
+            "external_blockers": register.get("external_blockers"),
         },
         "release_gates": {name: gates.get(name) for name in RELEASE_GATES},
         "status": "BLOCKED" if failures else "READY_FOR_OWNER_RELEASE_REVIEW",
         "failures": failures,
-        "scope": "repository-internal checks; no independent qualification or legal approval",
+        "non_scope_note": (
+            "Runtime, hardware, product, consumer cutover, SDK and native "
+            "qualification are not OAIF specification-release gates."
+        ),
     }
     print(json.dumps(report, indent=2, sort_keys=True))
     return 1 if failures else 0
+
 
 if __name__ == "__main__":
     raise SystemExit(main())

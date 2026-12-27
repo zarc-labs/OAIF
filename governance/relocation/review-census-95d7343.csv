@@ -28,7 +28,7 @@ GOVERNANCE.md,326d17cf6de4a05d52b267a57f5c2d0b5f80230b,15290,239,text,UTF-8 line
 LICENSE,349cd42133645709a52eade61afa34f82dbee9b8,11349,201,text,UTF-8 line scan,0,0
 NOTICE,f3edcc7b7c79dadd13b49cf54355aec28be83677,5017,58,text,UTF-8 line scan,0,0
 README.md,9337da9032859167de4c11743c094e6cf23b0878,12457,168,text,UTF-8 line scan,0,0
-RELEASE_CHECKLIST.md,c6fce082297c15a32607f19a59d19f51ddb8dc3a,1810,36,text,UTF-8 line scan,0,0
+RELEASE_CHECKLIST.md,95a867bb4cf1946dca0b340ff1211d89eb5e2fd9,2336,40,text,UTF-8 line scan,1,2
 SECURITY.md,caddd3c1c98725f3f27f4ae940f16cd8b7dc5377,8875,130,text,UTF-8 line scan,0,0
 SUPPORT.md,82102b348ac338a35dd27e54bb2c8d631a2e9eb2,515,3,text,UTF-8 line scan,0,0
 VERSION,fcdb2e109f68cff5600955a73908885fe8599bb4,6,1,text,UTF-8 line scan,0,0
@@ -343,7 +343,7 @@ governance/platforms/middleware-capability-matrix.md,0b1c3b0effb177e3f11d2390978
 governance/platforms/platform-capability-matrix.md,d5ea5dc6ff01b008db0a569f323e7adb2a396ba9,14943,136,text,UTF-8 line scan,0,0
 governance/platforms/source-acquisition-list.md,771b0223edc843d76680af606b264b5493a89ce1,16860,105,text,UTF-8 line scan,0,0
 governance/platforms/zonal-mapping-guide.md,e4211d95d4a74f5ab1e97424b2ef4bce22c3002a,13882,190,text,UTF-8 line scan,0,0
-governance/production-readiness.json,c04e58d0f0eb0aa6c6ce3cf1381625aa49f87028,1271,30,text,UTF-8 line scan; JSON parse,0,0
+governance/production-readiness.json,d05e217e0bda0376c44fa44963a0bbd3579818d6,1599,32,text,UTF-8 line scan; JSON parse,0,2
 governance/register-overlay.json,ec61c756750719ac8656b35bc8f66122fb4dc64a,27862,345,text,UTF-8 line scan; JSON parse,0,0
 governance/release-gates.json,6ccfc12d1502d76e4dd7fe284380a1fdad096612,3157,43,text,UTF-8 line scan; JSON parse,0,9
 governance/relocation/destination-decision.md,67e7c5fca18a8756e39bf3a1eea27174088cf66a,15926,194,text,UTF-8 line scan,0,0
@@ -640,7 +640,7 @@ tools/native_scenario.py,861661cf54e529aad8f12635efd2c40b24fec897,33633,406,text
 tools/native_serialization.py,8d8dddbddcb30128fb138cd1ce722102ee49a521,5835,109,text,UTF-8 line scan; Python AST,0,0
 tools/native_transport.py,8670f6a2abb1e4ce5d8ce19200b994370aebbfe3,11870,205,text,UTF-8 line scan; Python AST,0,0
 tools/native_v2x.py,5dc94f53c45e2fe298d63472e959ae1740278459,35014,491,text,UTF-8 line scan; Python AST,0,0
-tools/plan_audit.py,ceaec69f80511207c8da524bc5d05550e94a9e81,2671,62,text,UTF-8 line scan; Python AST,0,0
-tools/production_readiness.py,2ea14d16136ab48c4cf4109ad4203c2fd37698ea,6536,148,text,UTF-8 line scan; Python AST,0,4
+tools/plan_audit.py,9bbfe72748dab75b4bb86d6f54a494d1f2651d33,4835,127,text,UTF-8 line scan; Python AST,0,1
+tools/production_readiness.py,3d7c994c739beff2a0f968dc2d7aa43386d5bf33,6984,181,text,UTF-8 line scan; Python AST,0,4
 tools/review_census.py,9dd40cf5b9a1ac1a2c12869a0943737277f89863,22905,415,text,UTF-8 line scan; Python AST,0,0
 tools/version_sync.py,7a7f3412b267141bd8985d0e170d50623966497a,13315,242,text,UTF-8 line scan; Python AST,0,0

@@ -1,36 +1,40 @@
-# OAIF production release checklist
+# OAIF contract-specification release checklist
 
-This checklist is normative for the repository release process. The readiness audit is
-fail-closed and reports blockers; it does not manufacture evidence.
+This checklist applies to the OAIF specification and its declarative contract artifacts.
+It does not qualify runtimes, hardware, products, consumer cutover, SDKs or native
+technology implementations. The readiness audit is fail-closed and never manufactures
+evidence.
 
 ## Candidate integrity
 
-- [ ] VERSION, oaif.__version__, package metadata and release-gate candidate agree.
+- [ ] VERSION, grammar identity, package metadata and release-gate candidate agree.
 - [ ] The exact candidate commit is frozen and reproducible.
-- [ ] All tracked files are inventoried and classified.
+- [ ] Every tracked artifact is inventoried and classified.
 - [ ] No generated build output, secret, credential or unlicensed material is in the release tree.
-- [ ] Current-edition distribution excludes superseded artifacts; historical evidence remains in Git history.
+- [ ] Historical and compatibility evidence is preserved but excluded from current-edition claims.
+- [ ] The current-edition distribution contains only declared specification artifacts and declarative examples.
 
-## Engineering
+## Specification
 
-- [ ] Authoritative grammar and semantic model are complete and independently implementable.
-- [ ] All mandatory requirements have a normative clause, implementation, positive test and negative test.
-- [ ] Supported bindings and SDKs pass their declared conformance vectors.
-- [ ] Compatibility and migration rules pass cross-version tests.
-- [ ] CI is green on the exact candidate revision.
-- [ ] Source and binary artifacts have checksums and an SBOM.
+- [ ] One authoritative semantic model and grammar identity are admitted.
+- [ ] Every mandatory interface obligation has a normative clause and an objective conformance rule.
+- [ ] Types, profiles, behavior, composition, compatibility and migration rules are complete for the admitted scope.
+- [ ] All shared references resolve and no duplicate editable authority remains.
+- [ ] Every advertised binding has a declarative mapping, fidelity classification and limitation record.
+- [ ] Portable positive, negative, boundary and evolution vectors cover the admitted scope.
+- [ ] Documentation, schemas, examples and generated declarative views agree.
 
-## Independent evidence
+## Independent and external evidence
 
-- [ ] Rights and provenance clearance is recorded by the authorized owner.
-- [ ] Independent implementation evidence is attached.
-- [ ] Independent interoperability evidence is attached for every claimed binding.
-- [ ] Security, safety, supply-chain and runtime qualification evidence is attached where in scope.
-- [ ] External reviewers have signed or otherwise authenticated their reports.
+- [ ] Rights and provenance clearance is recorded for promoted material.
+- [ ] Independent specification review is attached.
+- [ ] Independent semantic implementation evidence is attached where the release scope claims it.
+- [ ] Native interoperability or product qualification is required only for an explicitly advertised claim and is separately evidenced.
+- [ ] Security, safety, supply-chain and deployment assessments are clearly scoped; none is implied by OAIF CI.
 
 ## Approval
 
-- [ ] The owner reviews the complete evidence bundle.
-- [ ] All release-gate states are updated from evidence, not from intention.
-- [ ] The owner authorizes the exact commit and tag.
-- [ ] The tag is created only after the readiness workflow and required repository checks pass.
+- [ ] All release-gate states are updated from evidence, not intention.
+- [ ] The owner authorizes the exact final revision.
+- [ ] The readiness workflow and required contract checks pass at that revision.
+- [ ] A release tag is created only after the final review records a truthful GO.

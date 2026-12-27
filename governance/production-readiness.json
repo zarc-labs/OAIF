@@ -1,5 +1,5 @@
 {
-  "format": "oaif.production-readiness/3",
+  "format": "oaif.production-readiness/4",
   "policy": "fail-closed",
   "scope": "OAIF contract and interface specification release only",
   "removed_from_oaif_release": [
@@ -16,15 +16,19 @@
     "supply_chain_integrity",
     "binding_catalog_integrity",
     "requirements_traceability",
-    "contract_conformance"
+    "contract_conformance",
+    "release_authorization"
   ],
   "required_internal_state": [
     "release-gates candidate version agrees with VERSION",
-    "all required contract-release gate keys exist",
-    "all OAIF core completion rows are resolved",
-    "out-of-scope binding, SDK, technology and qualification rows are reported separately"
+    "all required contract-release gate keys exist, including release_authorization",
+    "all OAIF core contract rows are resolved or explicitly recorded as external blockers",
+    "out-of-scope binding, SDK, technology and qualification rows are reported separately",
+    "historical and compatibility artifacts are retained but excluded from current-edition claims",
+    "governance/edition5-scope.json exists and each work package has an explicit disposition",
+    "independent implementation evidence is required only for promoted interoperability, native binding or qualification claims"
   ],
-  "release_rule": "A production or product qualification claim is outside OAIF scope. An OAIF specification release requires the retained contract-release gates and exact owner authorization.",
+  "release_rule": "An OAIF specification release requires one admitted contract language, resolved internal contract obligations, retained release gates, exact owner authorization, and real evidence for every promoted claim. Runtime, hardware, product, consumer-cutover and native qualification are separate scopes.",
   "historical_evidence": "Historical material may remain in Git history, but must not be silently treated as current-edition evidence.",
   "report_command": "python tools/production_readiness.py"
 }

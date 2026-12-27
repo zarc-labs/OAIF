@@ -1,0 +1,65 @@
+{
+  "format": "oaif.edition-scope/1",
+  "edition": "5.0.0",
+  "status": "CANDIDATE_SCOPE_UNAPPROVED",
+  "authority": "OAIF specification repository",
+  "principle": "OAIF defines portable interface contracts and declarative mappings; it does not contain production runtimes or certify implementations.",
+  "in_scope": [
+    "normative metamodel, grammar and authored semantic clauses",
+    "stable identifiers, data, unit, interaction, composition and evolution rules",
+    "approved profiles with applicability, constraints and unsupported semantics",
+    "declarative technology mappings with exact target editions, supported subsets and limitations",
+    "portable conformance vectors, expected results and evidence pointers",
+    "versioning, provenance, rights, release governance and matched documentation",
+    "optional offline authoring/reference validation tools when explicitly labeled non-normative"
+  ],
+  "out_of_scope": [
+    "runtime engines, middleware, drivers and deployment infrastructure",
+    "production SDKs and generated implementation packages",
+    "hardware qualification, performance measurement and safety certification",
+    "consumer cutover, product acceptance and downstream release management",
+    "independent implementation results unless retained as external evidence"
+  ],
+  "claim_rules": [
+    "A reference slice is not native interoperability or target qualification.",
+    "A machine audit is not semantic approval or independent review.",
+    "Historical 4.0 artifacts remain provenance and compatibility evidence, not 5.0 approval.",
+    "No 5.0 claim is promoted without a clause, an applicability decision and evidence at the candidate revision."
+  ],
+  "work_packages": {
+    "WP0": "IMPLEMENTED_IN_BRANCH_PENDING_HOSTED_RECHECK",
+    "WP1": "IMPLEMENTED_AS_CANDIDATE_SCOPE_AND_GATE_POLICY",
+    "WP2": "OPEN_SEMANTIC_APPROVAL_REQUIRED",
+    "WP3": "OPEN_SEMANTIC_APPROVAL_REQUIRED",
+    "WP4": "OPEN_REQUIREMENTS_AND_DOMAIN_REVIEW_REQUIRED",
+    "WP5": "OPEN_BINDING_DISPOSITION_AND_EXTERNAL_EVIDENCE_REQUIRED",
+    "WP6": "IN_PROGRESS_REPOSITORY_BOUNDARY_AND_DOCUMENTATION",
+    "WP7": "OPEN_INDEPENDENT_EVIDENCE_REQUIRED",
+    "WP8": "BLOCKED_UNTIL_WP1_WP7_COMPLETE"
+  },
+  "realization_policy": {
+    "oaif_role": "contract_only",
+    "realization_locations": [
+      "ZARC",
+      "ZARC-Studio",
+      "OAIF-verification",
+      "other explicitly identified external implementation repositories"
+    ],
+    "oaif_may_contain": [
+      "normative contract language",
+      "declarative mappings",
+      "portable vectors",
+      "optional offline reference validator",
+      "provenance and evidence pointers"
+    ],
+    "oaif_must_not_be_required_to_contain": [
+      "production runtime",
+      "production SDK",
+      "middleware or protocol stack",
+      "driver or hardware integration",
+      "deployment system",
+      "product qualification"
+    ],
+    "claim_boundary": "OAIF may describe and test contract semantics locally, but does not claim that an external realization interoperates or is qualified unless separately evidenced."
+  }
+}
