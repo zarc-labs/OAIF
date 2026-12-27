@@ -563,6 +563,21 @@ def release_grant_is_recorded(gates: dict[str, Any]) -> bool:
     value = gates_section.get("release_authorization") if isinstance(gates_section, dict) else None
     if value == RELEASE_WITHHELD:
         return True
+    if value == "OWNER_WAIVED":
+        decisions = gates.get("decisions")
+        entry = decisions.get("owner_waivers") if isinstance(decisions, dict) else None
+        if not isinstance(entry, dict):
+            return False
+        record = entry.get("record", "")
+        actor = entry.get("actor", "")
+        date = entry.get("date", "")
+        if not isinstance(record, str) or not record.startswith("governance/") or ".." in record:
+            return False
+        if not isinstance(actor, str) or not actor or "agent" in actor.lower():
+            return False
+        if not isinstance(date, str) or not _BARE_DATE.fullmatch(date):
+            return False
+        return data_path(*PurePosixPath(record).parts).is_file()
     if value != RELEASE_GRANTED:
         return False
     decisions = gates.get("decisions")
