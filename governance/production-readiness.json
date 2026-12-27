@@ -1,5 +1,5 @@
 {
-  "format": "oaif.production-readiness/4",
+  "format": "oaif.production-readiness/5",
   "policy": "fail-closed",
   "scope": "OAIF contract and interface specification release only",
   "removed_from_oaif_release": [
