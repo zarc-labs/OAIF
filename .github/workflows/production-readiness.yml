@@ -78,6 +78,14 @@ jobs:
           git -C ../spec archive --format=tar --prefix=OAIF-5.0.0/ "$GITHUB_SHA" | gzip -n > OAIF-5.0.0.tar.gz
           sha256sum * > SHA256SUMS
           sha256sum --check SHA256SUMS
+          cat SHA256SUMS
+          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main ]]; then
+            echo "Inventory for permanent release evidence"
+            base64 -w 0 candidate.json | fold -w 2000 | sed 's/^/OAIF_INVENTORY /'
+            echo
+            base64 -w 0 verification.log | fold -w 2000 | sed 's/^/OAIF_RESULTS /'
+            echo
+          fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: oaif-candidate-${{ github.sha }}
