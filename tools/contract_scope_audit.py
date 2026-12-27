@@ -15,8 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-LOCAL_TESTS = ("test_contract.py", "test_contract_semantics.py", "test_future_interoperability.py",
-               "test_release_gates.py")
+TRACE = ROOT / "governance/requirements-traceability.json"
 REQUIRED = ("specification/requirements.md", "bindings/catalog.json", "conformance/manifest.json",
             "schemas/interface.schema.json", "VERSION")
 
@@ -24,6 +23,45 @@ REQUIRED = ("specification/requirements.md", "bindings/catalog.json", "conforman
 def command(*args: str) -> tuple[bool, str]:
     result = subprocess.run(args, cwd=ROOT, capture_output=True, text=True)
     return result.returncode == 0, (result.stdout + result.stderr).strip()
+
+
+def validate_trace(failures: list[str]) -> int:
+    if not TRACE.is_file():
+        failures.append("requirements-traceability.json is missing")
+        return 0
+    try:
+        trace = json.loads(TRACE.read_text(encoding="utf-8"))
+        manifest = json.loads((ROOT / "conformance/manifest.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        failures.append(f"requirements trace cannot be loaded: {exc}")
+        return 0
+    vectors = {row.get("vector") for row in manifest.get("vectors", [])}
+    records = trace.get("requirements")
+    ids = trace.get("requirement_ids")
+    if not isinstance(records, list) or not records or ids != [row.get("id") for row in records]:
+        failures.append("requirements trace IDs and records are not a deterministic ordered set")
+        return 0
+    document = (ROOT / "specification/requirements.md").read_text(encoding="utf-8")
+    document_ids = set(re.findall(r"(?m)^\|\s*(R\d+)\s*\|", document))
+    if document_ids != set(ids):
+        failures.append("requirements document IDs do not match machine-readable trace")
+    for row in records:
+        rid = row.get("id", "<missing>")
+        for field in ("clause", "schema", "tests", "positive_vectors", "negative_vectors", "expected_result"):
+            if not row.get(field):
+                failures.append(f"{rid} has no {field}")
+        source = str(row.get("clause", "")).split("#", 1)[0]
+        if source and not (ROOT / source).is_file():
+            failures.append(f"{rid} clause source is missing: {source}")
+        if row.get("schema") and not (ROOT / row["schema"]).is_file():
+            failures.append(f"{rid} schema is missing: {row['schema']}")
+        for test in row.get("tests", []):
+            if not (ROOT / test).is_file():
+                failures.append(f"{rid} test is missing: {test}")
+        for vector in row.get("positive_vectors", []) + row.get("negative_vectors", []):
+            if vector not in vectors:
+                failures.append(f"{rid} vector is missing from conformance manifest: {vector}")
+    return len(records)
 
 
 def main() -> int:
@@ -56,10 +94,10 @@ def main() -> int:
     if not pinned or not all(pinned):
         failures.append("all direct review dependencies must use exact == pins")
 
-    for name in LOCAL_TESTS:
-        ok, output = command(sys.executable, "-m", "unittest", "discover", "-s", "tests", "-p", name)
-        if not ok:
-            failures.append(f"contract test suite failed: {name}: {output[-400:]}")
+    trace_count = validate_trace(failures)
+    ok, output = command(sys.executable, "-m", "unittest", "discover", "-s", "tests", "-p", "test_*.py")
+    if not ok:
+        failures.append(f"complete contract test suite failed: {output[-1000:]}")
 
     report = {
         "format": "oaif.contract-scope-audit/1",
@@ -67,12 +105,12 @@ def main() -> int:
         "status": "LOCAL_PASS" if not failures else "BLOCKED",
         "checks": {
             "binding_catalog_integrity": "LOCAL_PASS" if catalog_count else "BLOCKED",
-            "requirements_traceability": "LOCAL_PASS" if not any("requirements" in x for x in failures) else "BLOCKED",
-            "contract_conformance": "LOCAL_PASS" if not any("contract test" in x for x in failures) else "BLOCKED",
-            "security_semantics_review": "LOCAL_PASS" if not any("contract test" in x for x in failures) else "BLOCKED",
+            "contract_conformance": "LOCAL_PASS" if not any("test suite" in x for x in failures) else "BLOCKED",
+            "requirements_traceability": "LOCAL_PASS" if trace_count and not any("requirements" in x or "trace" in x for x in failures) else "BLOCKED",
             "supply_chain_integrity": "LOCAL_PASS" if not any("dependency" in x for x in failures) else "BLOCKED",
         },
         "catalog_entries": catalog_count,
+        "requirements_traced": trace_count,
         "failures": failures,
         "non_claims": [
             "LOCAL_PASS is repository-owned evidence only.",
