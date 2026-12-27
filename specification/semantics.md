@@ -201,3 +201,9 @@ whose id, version or profile tokens fall outside the shared grammars is refused.
 ## 11. Enforcement scope
 
 The external verifier tests boolean admission, exact fixed-point grids, timestamps, rotation, quality, validity, dependency cycles and variant identity in tests/test_semantic_primitives.py. A standalone primitive check does not imply enforcement across every facet. Review error-symbol collisions, timestamp use and robotics frame membership separately when applying those rules to a complete declaration. The capability matrix lists the admitted contract topics.
+
+## 12. Enforcement and interpretation
+
+The primary review method for each obligation is in governance/enforcement.json. STRUCTURAL uses schema admission. SEMANTIC requires evaluation of declared relationships or repository evidence. MANUAL requires an explicit reviewer decision. EXTERNAL is conditional on a realization claim. OUT_OF_SCOPE excludes an obligation from this edition. A method identifies who or what can check the rule and carries no pass verdict.
+
+For complete declarations, error-symbol collisions, timestamp placement in timing facets and robotics frame membership require manual review in addition to the primitive checks. Record their outcomes under the independent specification review. For OAIF2-084, use the direct declaration difference and evolution classifier on conformance/evolution-cases.json. The separate comparison status in the R7 cases does not substitute for this classification.

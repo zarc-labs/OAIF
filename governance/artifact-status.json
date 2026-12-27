@@ -24,8 +24,10 @@
   "bindings/projections.json": "normative",
   "conformance/README.md": "conformance",
   "conformance/clause.md": "conformance",
+  "conformance/evolution-cases.json": "conformance",
   "conformance/manifest.json": "conformance",
   "conformance/profiles.md": "conformance",
+  "conformance/projection-cases.json": "conformance",
   "conformance/semantic-cases.json": "conformance",
   "conformance/vectors/OAIF-CAN-001.json": "conformance",
   "conformance/vectors/OAIF-CAN-002.json": "conformance",
@@ -109,7 +111,9 @@
   "governance/compatibility.json": "governance",
   "governance/contract-only-scope.md": "governance",
   "governance/edition5-scope.json": "governance",
+  "governance/enforcement.json": "governance",
   "governance/evidence/internal-contract-audit.md": "governance",
+  "governance/evidence/owner-review.json": "governance",
   "governance/inventory-policy.json": "governance",
   "governance/production-readiness.json": "governance",
   "governance/release-gates.json": "governance",
@@ -125,6 +129,7 @@
   "schemas/interface.schema.json": "normative",
   "schemas/profiles.json": "normative",
   "schemas/profiles.schema.json": "normative",
+  "schemas/projections.schema.json": "normative",
   "schemas/release-gates.schema.json": "normative",
   "schemas/review-payload.schema.json": "normative",
   "schemas/value.schema.json": "normative",
@@ -136,7 +141,5 @@
   "specification/references.md": "informative",
   "specification/requirements.md": "normative",
   "specification/review-values.md": "normative",
-  "specification/semantics.md": "normative",
-  "schemas/projections.schema.json": "normative",
-  "conformance/projection-cases.json": "conformance"
+  "specification/semantics.md": "normative"
 }
