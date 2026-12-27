@@ -1,6 +1,10 @@
 # OAIF 5.0.0 release authorization
 
-Status: NOT_AUTHORIZED
+Status: OWNER_WAIVED
+
+Owner waiver: the project owner waives exact-SHA publication authorization for this
+contract-only review candidate. This record does not authorize a production release,
+tag, certification or customer deployment.
 
 This record must be completed by the project owner after all mandatory gates are satisfied.
 
