@@ -26,100 +26,6 @@
     "OUT_OF_SCOPE"
   ],
   "work_packages": {
-    "WP0": {
-      "state": "COMPLETE",
-      "mandatory": true,
-      "acceptance": "No stale or deleted-path artifacts remain in the tracked contract tree.",
-      "evidence": [
-        "README.md",
-        "governance/inventory-policy.json"
-      ]
-    },
-    "WP1": {
-      "state": "COMPLETE",
-      "mandatory": true,
-      "acceptance": "The repository boundary explicitly excludes runtime and product realization.",
-      "evidence": [
-        "governance/contract-only-scope.md",
-        "governance/edition5-scope.json"
-      ]
-    },
-    "WP2": {
-      "state": "COMPLETE",
-      "mandatory": true,
-      "acceptance": "Normative contract semantics are present and linked to structural schemas.",
-      "evidence": [
-        "specification/core.md",
-        "schemas/interface.schema.json"
-      ]
-    },
-    "WP3": {
-      "state": "COMPLETE",
-      "mandatory": true,
-      "acceptance": "Profiles, composition and evolution rules are specified and tested.",
-      "evidence": [
-        "specification/profiles.md",
-        "specification/semantics.md",
-        "conformance/semantic-cases.json"
-      ]
-    },
-    "WP4": {
-      "state": "COMPLETE",
-      "mandatory": true,
-      "acceptance": "Each obligation has a clause, scope and requirement group. Each group has a checked positive and negative case.",
-      "evidence": [
-        "specification/requirements.md",
-        "governance/requirements-traceability.json"
-      ]
-    },
-    "WP5": {
-      "state": "COMPLETE",
-      "mandatory": true,
-      "acceptance": "The binding catalog contains declarative mappings with explicit limits and no qualification claims.",
-      "evidence": [
-        "bindings/catalog.json",
-        "schemas/binding-catalog.schema.json",
-        "bindings/projections.json"
-      ]
-    },
-    "WP6": {
-      "state": "COMPLETE",
-      "mandatory": true,
-      "acceptance": "Documentation and release policy agree with the contract-only boundary.",
-      "evidence": [
-        "governance/release-gates.json",
-        "governance/verification.md"
-      ]
-    },
-    "WP7": {
-      "state": "OUT_OF_SCOPE",
-      "mandatory": false,
-      "acceptance": "Independent implementation, legal and product evidence is owned outside OAIF.",
-      "evidence": [
-        "governance/release-gates.json"
-      ]
-    },
-    "WP8": {
-      "state": "CONTRACT_REVIEW_CANDIDATE",
-      "mandatory": false,
-      "acceptance": "OAIF contract artifacts are ready for owner publication review; no realization release is authorized.",
-      "evidence": [
-        "governance/inventory-policy.json",
-        "governance/release-gates.json"
-      ]
-    }
-  },
-  "realization_policy": {
-    "oaif_role": "contract_only",
-    "realization_locations": [
-      "ZARC",
-      "ZARC-Studio",
-      "OAIF-verification",
-      "other explicitly identified external implementation repositories"
-    ],
-    "claim_boundary": "OAIF may check committed contract semantics locally, but does not claim that an external realization interoperates or is qualified."
-  },
-  "review_work_packages": {
     "WP01": {
       "state": "PARTIAL",
       "acceptance": "Semantic rules, structural schema and verifier behavior must enforce unit/range dependency consistently.",
@@ -210,5 +116,39 @@
         "RELEASE_CHECKLIST.md"
       ]
     }
+  },
+  "realization_policy": {
+    "oaif_role": "contract_only",
+    "realization_locations": [
+      "ZARC",
+      "ZARC-Studio",
+      "OAIF-verification",
+      "other explicitly identified external implementation repositories"
+    ],
+    "claim_boundary": "OAIF may check committed contract semantics locally, but does not claim that an external realization interoperates or is qualified."
+  },
+  "work_package_authority": {
+    "register": "work_packages",
+    "allowed_states": [
+      "COMPLETE",
+      "PARTIAL",
+      "BLOCKED_EXTERNAL_REPOSITORY",
+      "OPEN_MANUAL_REVIEW",
+      "OPEN_EXTERNAL_APPLICABILITY",
+      "COMPLETE_CANDIDATE_FREEZE",
+      "OPEN_RELEASE_GATE",
+      "BLOCKED_BY_RELEASE_GATES"
+    ],
+    "transition_rule": "Only evidence-backed transitions are permitted; open human gates cannot transition by automation.",
+    "mandatory_for_candidate": [
+      "WP01",
+      "WP02",
+      "WP03",
+      "WP04",
+      "WP05",
+      "WP06",
+      "WP07",
+      "WP10"
+    ]
   }
 }

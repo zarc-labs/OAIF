@@ -1,0 +1,355 @@
+{
+  "format": "oaif.projection-cases/1",
+  "cases": [
+    {
+      "id": "PROJECTION-001-positive",
+      "target": "SOME/IP",
+      "kind": "positive",
+      "result": "DECLARATIVE_MAPPING_RECORDED",
+      "expected": "The projection record is structurally complete and its preconditions are stated."
+    },
+    {
+      "id": "PROJECTION-001-negative",
+      "target": "SOME/IP",
+      "kind": "negative",
+      "result": "REFUSE_UNSATISFIED_PRECONDITION",
+      "expected": "Unassigned IDs or streaming results"
+    },
+    {
+      "id": "PROJECTION-002-positive",
+      "target": "SOME/IP-SD",
+      "kind": "positive",
+      "result": "DECLARATIVE_MAPPING_RECORDED",
+      "expected": "The projection record is structurally complete and its preconditions are stated."
+    },
+    {
+      "id": "PROJECTION-002-negative",
+      "target": "SOME/IP-SD",
+      "kind": "negative",
+      "result": "REFUSE_UNSATISFIED_PRECONDITION",
+      "expected": "Missing instance or TTL"
+    },
+    {
+      "id": "PROJECTION-003-positive",
+      "target": "CAN FD",
+      "kind": "positive",
+      "result": "DECLARATIVE_MAPPING_RECORDED",
+      "expected": "The projection record is structurally complete and its preconditions are stated."
+    },
+    {
+      "id": "PROJECTION-003-negative",
+      "target": "CAN FD",
+      "kind": "negative",
+      "result": "REFUSE_UNSATISFIED_PRECONDITION",
+      "expected": "Overlap or payload over 64 bytes"
+    },
+    {
+      "id": "PROJECTION-004-positive",
+      "target": "LIN",
+      "kind": "positive",
+      "result": "DECLARATIVE_MAPPING_RECORDED",
+      "expected": "The projection record is structurally complete and its preconditions are stated."
+    },
+    {
+      "id": "PROJECTION-004-negative",
+      "target": "LIN",
+      "kind": "negative",
+      "result": "REFUSE_UNSATISFIED_PRECONDITION",
+      "expected": "More than eight payload bytes or multiple publishers"
+    },
+    {
+      "id": "PROJECTION-005-positive",
+      "target": "DDS",
+      "kind": "positive",
+      "result": "DECLARATIVE_MAPPING_RECORDED",
+      "expected": "The projection record is structurally complete and its preconditions are stated."
+    },
+    {
+      "id": "PROJECTION-005-negative",
+      "target": "DDS",
+      "kind": "negative",
+      "result": "REFUSE_UNSATISFIED_PRECONDITION",
+      "expected": "Missing key or unbounded depth"
+    },
+    {
+      "id": "PROJECTION-006-positive",
+      "target": "DDS-XTypes",
+      "kind": "positive",
+      "result": "DECLARATIVE_MAPPING_RECORDED",
+      "expected": "The projection record is structurally complete and its preconditions are stated."
+    },
+    {
+      "id": "PROJECTION-006-negative",
+      "target": "DDS-XTypes",
+      "kind": "negative",
+      "result": "REFUSE_UNSATISFIED_PRECONDITION",
+      "expected": "Duplicate IDs or unsupported unions"
+    },
+    {
+      "id": "PROJECTION-007-positive",
+      "target": "ROS 2",
+      "kind": "positive",
+      "result": "DECLARATIVE_MAPPING_RECORDED",
+      "expected": "The projection record is structurally complete and its preconditions are stated."
+    },
+    {
+      "id": "PROJECTION-007-negative",
+      "target": "ROS 2",
+      "kind": "negative",
+      "result": "REFUSE_UNSATISFIED_PRECONDITION",
+      "expected": "Invalid topic segments or undeclared bounds"
+    },
+    {
+      "id": "PROJECTION-008-positive",
+      "target": "UDS",
+      "kind": "positive",
+      "result": "DECLARATIVE_MAPPING_RECORDED",
+      "expected": "The projection record is structurally complete and its preconditions are stated."
+    },
+    {
+      "id": "PROJECTION-008-negative",
+      "target": "UDS",
+      "kind": "negative",
+      "result": "REFUSE_UNSATISFIED_PRECONDITION",
+      "expected": "Unassigned DID or writable interaction"
+    },
+    {
+      "id": "PROJECTION-009-positive",
+      "target": "DoIP",
+      "kind": "positive",
+      "result": "DECLARATIVE_MAPPING_RECORDED",
+      "expected": "The projection record is structurally complete and its preconditions are stated."
+    },
+    {
+      "id": "PROJECTION-009-negative",
+      "target": "DoIP",
+      "kind": "negative",
+      "result": "REFUSE_UNSATISFIED_PRECONDITION",
+      "expected": "Absent addresses"
+    },
+    {
+      "id": "PROJECTION-010-positive",
+      "target": "VSS",
+      "kind": "positive",
+      "result": "DECLARATIVE_MAPPING_RECORDED",
+      "expected": "The projection record is structurally complete and its preconditions are stated."
+    },
+    {
+      "id": "PROJECTION-010-negative",
+      "target": "VSS",
+      "kind": "negative",
+      "result": "REFUSE_UNSATISFIED_PRECONDITION",
+      "expected": "Branch path or incompatible unit"
+    },
+    {
+      "id": "PROJECTION-011-positive",
+      "target": "OPC UA",
+      "kind": "positive",
+      "result": "DECLARATIVE_MAPPING_RECORDED",
+      "expected": "The projection record is structurally complete and its preconditions are stated."
+    },
+    {
+      "id": "PROJECTION-011-negative",
+      "target": "OPC UA",
+      "kind": "negative",
+      "result": "REFUSE_UNSATISFIED_PRECONDITION",
+      "expected": "Missing namespace URI or ambiguous identifier"
+    },
+    {
+      "id": "PROJECTION-012-positive",
+      "target": "gRPC",
+      "kind": "positive",
+      "result": "DECLARATIVE_MAPPING_RECORDED",
+      "expected": "The projection record is structurally complete and its preconditions are stated."
+    },
+    {
+      "id": "PROJECTION-012-negative",
+      "target": "gRPC",
+      "kind": "negative",
+      "result": "REFUSE_UNSATISFIED_PRECONDITION",
+      "expected": "Streaming or ambiguous result"
+    },
+    {
+      "id": "PROJECTION-013-positive",
+      "target": "AsyncAPI",
+      "kind": "positive",
+      "result": "DECLARATIVE_MAPPING_RECORDED",
+      "expected": "The projection record is structurally complete and its preconditions are stated."
+    },
+    {
+      "id": "PROJECTION-013-negative",
+      "target": "AsyncAPI",
+      "kind": "negative",
+      "result": "REFUSE_UNSATISFIED_PRECONDITION",
+      "expected": "Undefined address or payload"
+    },
+    {
+      "id": "PROJECTION-014-positive",
+      "target": "GraphQL",
+      "kind": "positive",
+      "result": "DECLARATIVE_MAPPING_RECORDED",
+      "expected": "The projection record is structurally complete and its preconditions are stated."
+    },
+    {
+      "id": "PROJECTION-014-negative",
+      "target": "GraphQL",
+      "kind": "negative",
+      "result": "REFUSE_UNSATISFIED_PRECONDITION",
+      "expected": "Unsupported scalar or name collision"
+    },
+    {
+      "id": "PROJECTION-015-positive",
+      "target": "FMI",
+      "kind": "positive",
+      "result": "DECLARATIVE_MAPPING_RECORDED",
+      "expected": "The projection record is structurally complete and its preconditions are stated."
+    },
+    {
+      "id": "PROJECTION-015-negative",
+      "target": "FMI",
+      "kind": "negative",
+      "result": "REFUSE_UNSATISFIED_PRECONDITION",
+      "expected": "Duplicate reference or missing causality"
+    },
+    {
+      "id": "PROJECTION-016-positive",
+      "target": "ASAM MDF",
+      "kind": "positive",
+      "result": "DECLARATIVE_MAPPING_RECORDED",
+      "expected": "The projection record is structurally complete and its preconditions are stated."
+    },
+    {
+      "id": "PROJECTION-016-negative",
+      "target": "ASAM MDF",
+      "kind": "negative",
+      "result": "REFUSE_UNSATISFIED_PRECONDITION",
+      "expected": "Unspecified time base or conversion"
+    },
+    {
+      "id": "PROJECTION-017-positive",
+      "target": "AUTOSAR Classic",
+      "kind": "positive",
+      "result": "DECLARATIVE_MAPPING_RECORDED",
+      "expected": "The projection record is structurally complete and its preconditions are stated."
+    },
+    {
+      "id": "PROJECTION-017-negative",
+      "target": "AUTOSAR Classic",
+      "kind": "negative",
+      "result": "REFUSE_UNSATISFIED_PRECONDITION",
+      "expected": "Missing data type or conflicting directions"
+    },
+    {
+      "id": "PROJECTION-018-positive",
+      "target": "AUTOSAR Adaptive",
+      "kind": "positive",
+      "result": "DECLARATIVE_MAPPING_RECORDED",
+      "expected": "The projection record is structurally complete and its preconditions are stated."
+    },
+    {
+      "id": "PROJECTION-018-negative",
+      "target": "AUTOSAR Adaptive",
+      "kind": "negative",
+      "result": "REFUSE_UNSATISFIED_PRECONDITION",
+      "expected": "Ambiguous result or missing service identity"
+    },
+    {
+      "id": "PROJECTION-019-positive",
+      "target": "Automotive Ethernet",
+      "kind": "positive",
+      "result": "DECLARATIVE_MAPPING_RECORDED",
+      "expected": "The projection record is structurally complete and its preconditions are stated."
+    },
+    {
+      "id": "PROJECTION-019-negative",
+      "target": "Automotive Ethernet",
+      "kind": "negative",
+      "result": "REFUSE_UNSATISFIED_PRECONDITION",
+      "expected": "Payload exceeds stated MTU"
+    },
+    {
+      "id": "PROJECTION-020-positive",
+      "target": "uProtocol",
+      "kind": "positive",
+      "result": "DECLARATIVE_MAPPING_RECORDED",
+      "expected": "The projection record is structurally complete and its preconditions are stated."
+    },
+    {
+      "id": "PROJECTION-020-negative",
+      "target": "uProtocol",
+      "kind": "negative",
+      "result": "REFUSE_UNSATISFIED_PRECONDITION",
+      "expected": "Missing URI or incompatible payload encoding"
+    },
+    {
+      "id": "PROJECTION-021-positive",
+      "target": "Sparkplug",
+      "kind": "positive",
+      "result": "DECLARATIVE_MAPPING_RECORDED",
+      "expected": "The projection record is structurally complete and its preconditions are stated."
+    },
+    {
+      "id": "PROJECTION-021-negative",
+      "target": "Sparkplug",
+      "kind": "negative",
+      "result": "REFUSE_UNSATISFIED_PRECONDITION",
+      "expected": "Missing node identity or unrepresentable type"
+    },
+    {
+      "id": "PROJECTION-022-positive",
+      "target": "AMQP",
+      "kind": "positive",
+      "result": "DECLARATIVE_MAPPING_RECORDED",
+      "expected": "The projection record is structurally complete and its preconditions are stated."
+    },
+    {
+      "id": "PROJECTION-022-negative",
+      "target": "AMQP",
+      "kind": "negative",
+      "result": "REFUSE_UNSATISFIED_PRECONDITION",
+      "expected": "Missing address or unsupported transfer requirement"
+    },
+    {
+      "id": "PROJECTION-023-positive",
+      "target": "ASAM OSI",
+      "kind": "positive",
+      "result": "DECLARATIVE_MAPPING_RECORDED",
+      "expected": "The projection record is structurally complete and its preconditions are stated."
+    },
+    {
+      "id": "PROJECTION-023-negative",
+      "target": "ASAM OSI",
+      "kind": "negative",
+      "result": "REFUSE_UNSATISFIED_PRECONDITION",
+      "expected": "Missing frame or ambiguous object IDs"
+    },
+    {
+      "id": "PROJECTION-024-positive",
+      "target": "DBC",
+      "kind": "positive",
+      "result": "DECLARATIVE_MAPPING_RECORDED",
+      "expected": "The projection record is structurally complete and its preconditions are stated."
+    },
+    {
+      "id": "PROJECTION-024-negative",
+      "target": "DBC",
+      "kind": "negative",
+      "result": "REFUSE_UNSATISFIED_PRECONDITION",
+      "expected": "Signal overlaps another slot or scale lacks an exact representation"
+    },
+    {
+      "id": "PROJECTION-025-positive",
+      "target": "FIBEX",
+      "kind": "positive",
+      "result": "DECLARATIVE_MAPPING_RECORDED",
+      "expected": "The projection record is structurally complete and its preconditions are stated."
+    },
+    {
+      "id": "PROJECTION-025-negative",
+      "target": "FIBEX",
+      "kind": "negative",
+      "result": "REFUSE_UNSATISFIED_PRECONDITION",
+      "expected": "Missing PDU reference or overlapping bit positions"
+    }
+  ]
+}

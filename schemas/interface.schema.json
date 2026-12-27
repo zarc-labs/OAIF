@@ -678,7 +678,21 @@
             "kind",
             "type"
           ],
-          "additionalProperties": false
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "required": [
+                  "unit"
+                ]
+              },
+              "then": {
+                "required": [
+                  "range"
+                ]
+              }
+            }
+          ]
         },
         {
           "type": "object",
@@ -718,7 +732,21 @@
             "kind",
             "type"
           ],
-          "additionalProperties": false
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "required": [
+                  "unit"
+                ]
+              },
+              "then": {
+                "required": [
+                  "range"
+                ]
+              }
+            }
+          ]
         }
       ]
     },
