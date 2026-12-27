@@ -49,7 +49,8 @@
         "R2-positive"
       ],
       "negative_vectors": [
-        "R2-negative"
+        "R2-negative",
+        "R2-unit-negative"
       ],
       "tests": [
         "tests/test_contract_semantics.py",
@@ -95,7 +96,9 @@
         "R4-positive"
       ],
       "negative_vectors": [
-        "R4-negative"
+        "R4-negative",
+        "R4-event-unit-negative",
+        "R4-stream-unit-negative"
       ],
       "tests": [
         "tests/test_outcome.py",
@@ -598,7 +601,13 @@
       "checks": [
         "tests/test_contract.py::test_cli"
       ],
-      "review": "external"
+      "review": "external",
+      "responsible_role": "realization_owner",
+      "verification_role": "external_assessor",
+      "required_evidence": "external applicability assessment or implementation evidence",
+      "applicability_condition": "Only when the corresponding external realization or advertised claim exists",
+      "release_effect": "NON_BLOCKING_FOR_CONTRACT_ONLY_RELEASE_UNLESS_CLAIMED",
+      "status": "EXTERNAL_REVIEW_REQUIRED"
     },
     {
       "id": "OAIF2-028",
@@ -606,7 +615,13 @@
       "applicability": "external",
       "clause": "specification/core.md#oaif2-028",
       "checks": [],
-      "review": "external"
+      "review": "external",
+      "responsible_role": "realization_owner",
+      "verification_role": "external_assessor",
+      "required_evidence": "external applicability assessment or implementation evidence",
+      "applicability_condition": "Only when the corresponding external realization or advertised claim exists",
+      "release_effect": "NON_BLOCKING_FOR_CONTRACT_ONLY_RELEASE_UNLESS_CLAIMED",
+      "status": "EXTERNAL_REVIEW_REQUIRED"
     },
     {
       "id": "OAIF2-029",
@@ -720,7 +735,13 @@
       "checks": [
         "tests/test_wire_encoding.py::test_we_round_trips_every_declared_profile_across_the_domain"
       ],
-      "review": "external"
+      "review": "external",
+      "responsible_role": "realization_owner",
+      "verification_role": "external_assessor",
+      "required_evidence": "external applicability assessment or implementation evidence",
+      "applicability_condition": "Only when the corresponding external realization or advertised claim exists",
+      "release_effect": "NON_BLOCKING_FOR_CONTRACT_ONLY_RELEASE_UNLESS_CLAIMED",
+      "status": "EXTERNAL_REVIEW_REQUIRED"
     },
     {
       "id": "OAIF2-039",
@@ -728,7 +749,13 @@
       "applicability": "external",
       "clause": "specification/core.md#oaif2-039",
       "checks": [],
-      "review": "external"
+      "review": "external",
+      "responsible_role": "realization_owner",
+      "verification_role": "external_assessor",
+      "required_evidence": "external applicability assessment or implementation evidence",
+      "applicability_condition": "Only when the corresponding external realization or advertised claim exists",
+      "release_effect": "NON_BLOCKING_FOR_CONTRACT_ONLY_RELEASE_UNLESS_CLAIMED",
+      "status": "EXTERNAL_REVIEW_REQUIRED"
     },
     {
       "id": "OAIF2-040",
@@ -747,7 +774,13 @@
       "applicability": "external",
       "clause": "specification/core.md#oaif2-041",
       "checks": [],
-      "review": "external"
+      "review": "external",
+      "responsible_role": "realization_owner",
+      "verification_role": "external_assessor",
+      "required_evidence": "external applicability assessment or implementation evidence",
+      "applicability_condition": "Only when the corresponding external realization or advertised claim exists",
+      "release_effect": "NON_BLOCKING_FOR_CONTRACT_ONLY_RELEASE_UNLESS_CLAIMED",
+      "status": "EXTERNAL_REVIEW_REQUIRED"
     },
     {
       "id": "OAIF2-042",
@@ -755,7 +788,13 @@
       "applicability": "external",
       "clause": "specification/core.md#oaif2-042",
       "checks": [],
-      "review": "external"
+      "review": "external",
+      "responsible_role": "realization_owner",
+      "verification_role": "external_assessor",
+      "required_evidence": "external applicability assessment or implementation evidence",
+      "applicability_condition": "Only when the corresponding external realization or advertised claim exists",
+      "release_effect": "NON_BLOCKING_FOR_CONTRACT_ONLY_RELEASE_UNLESS_CLAIMED",
+      "status": "EXTERNAL_REVIEW_REQUIRED"
     },
     {
       "id": "OAIF2-043",
@@ -763,7 +802,13 @@
       "applicability": "external",
       "clause": "specification/core.md#oaif2-043",
       "checks": [],
-      "review": "external"
+      "review": "external",
+      "responsible_role": "realization_owner",
+      "verification_role": "external_assessor",
+      "required_evidence": "external applicability assessment or implementation evidence",
+      "applicability_condition": "Only when the corresponding external realization or advertised claim exists",
+      "release_effect": "NON_BLOCKING_FOR_CONTRACT_ONLY_RELEASE_UNLESS_CLAIMED",
+      "status": "EXTERNAL_REVIEW_REQUIRED"
     },
     {
       "id": "OAIF2-044",
@@ -782,7 +827,13 @@
       "applicability": "external",
       "clause": "specification/core.md#oaif2-045",
       "checks": [],
-      "review": "external"
+      "review": "external",
+      "responsible_role": "realization_owner",
+      "verification_role": "external_assessor",
+      "required_evidence": "external applicability assessment or implementation evidence",
+      "applicability_condition": "Only when the corresponding external realization or advertised claim exists",
+      "release_effect": "NON_BLOCKING_FOR_CONTRACT_ONLY_RELEASE_UNLESS_CLAIMED",
+      "status": "EXTERNAL_REVIEW_REQUIRED"
     },
     {
       "id": "OAIF2-046",
@@ -801,7 +852,13 @@
       "applicability": "external",
       "clause": "specification/core.md#oaif2-047",
       "checks": [],
-      "review": "external"
+      "review": "external",
+      "responsible_role": "realization_owner",
+      "verification_role": "external_assessor",
+      "required_evidence": "external applicability assessment or implementation evidence",
+      "applicability_condition": "Only when the corresponding external realization or advertised claim exists",
+      "release_effect": "NON_BLOCKING_FOR_CONTRACT_ONLY_RELEASE_UNLESS_CLAIMED",
+      "status": "EXTERNAL_REVIEW_REQUIRED"
     },
     {
       "id": "OAIF2-048",
@@ -809,7 +866,13 @@
       "applicability": "external",
       "clause": "specification/core.md#oaif2-048",
       "checks": [],
-      "review": "external"
+      "review": "external",
+      "responsible_role": "realization_owner",
+      "verification_role": "external_assessor",
+      "required_evidence": "external applicability assessment or implementation evidence",
+      "applicability_condition": "Only when the corresponding external realization or advertised claim exists",
+      "release_effect": "NON_BLOCKING_FOR_CONTRACT_ONLY_RELEASE_UNLESS_CLAIMED",
+      "status": "EXTERNAL_REVIEW_REQUIRED"
     },
     {
       "id": "OAIF2-049",
@@ -817,7 +880,13 @@
       "applicability": "external",
       "clause": "specification/core.md#oaif2-049",
       "checks": [],
-      "review": "external"
+      "review": "external",
+      "responsible_role": "realization_owner",
+      "verification_role": "external_assessor",
+      "required_evidence": "external applicability assessment or implementation evidence",
+      "applicability_condition": "Only when the corresponding external realization or advertised claim exists",
+      "release_effect": "NON_BLOCKING_FOR_CONTRACT_ONLY_RELEASE_UNLESS_CLAIMED",
+      "status": "EXTERNAL_REVIEW_REQUIRED"
     },
     {
       "id": "OAIF2-050",
@@ -836,7 +905,13 @@
       "applicability": "external",
       "clause": "specification/core.md#oaif2-051",
       "checks": [],
-      "review": "external"
+      "review": "external",
+      "responsible_role": "realization_owner",
+      "verification_role": "external_assessor",
+      "required_evidence": "external applicability assessment or implementation evidence",
+      "applicability_condition": "Only when the corresponding external realization or advertised claim exists",
+      "release_effect": "NON_BLOCKING_FOR_CONTRACT_ONLY_RELEASE_UNLESS_CLAIMED",
+      "status": "EXTERNAL_REVIEW_REQUIRED"
     },
     {
       "id": "OAIF2-052",
@@ -852,7 +927,13 @@
       "applicability": "external",
       "clause": "specification/core.md#oaif2-053",
       "checks": [],
-      "review": "external"
+      "review": "external",
+      "responsible_role": "realization_owner",
+      "verification_role": "external_assessor",
+      "required_evidence": "external applicability assessment or implementation evidence",
+      "applicability_condition": "Only when the corresponding external realization or advertised claim exists",
+      "release_effect": "NON_BLOCKING_FOR_CONTRACT_ONLY_RELEASE_UNLESS_CLAIMED",
+      "status": "EXTERNAL_REVIEW_REQUIRED"
     },
     {
       "id": "OAIF2-054",
@@ -860,7 +941,13 @@
       "applicability": "external",
       "clause": "specification/core.md#oaif2-054",
       "checks": [],
-      "review": "external"
+      "review": "external",
+      "responsible_role": "realization_owner",
+      "verification_role": "external_assessor",
+      "required_evidence": "external applicability assessment or implementation evidence",
+      "applicability_condition": "Only when the corresponding external realization or advertised claim exists",
+      "release_effect": "NON_BLOCKING_FOR_CONTRACT_ONLY_RELEASE_UNLESS_CLAIMED",
+      "status": "EXTERNAL_REVIEW_REQUIRED"
     },
     {
       "id": "OAIF2-055",
@@ -868,7 +955,13 @@
       "applicability": "external",
       "clause": "specification/core.md#oaif2-055",
       "checks": [],
-      "review": "external"
+      "review": "external",
+      "responsible_role": "realization_owner",
+      "verification_role": "external_assessor",
+      "required_evidence": "external applicability assessment or implementation evidence",
+      "applicability_condition": "Only when the corresponding external realization or advertised claim exists",
+      "release_effect": "NON_BLOCKING_FOR_CONTRACT_ONLY_RELEASE_UNLESS_CLAIMED",
+      "status": "EXTERNAL_REVIEW_REQUIRED"
     },
     {
       "id": "OAIF2-056",
@@ -876,7 +969,13 @@
       "applicability": "external",
       "clause": "specification/core.md#oaif2-056",
       "checks": [],
-      "review": "external"
+      "review": "external",
+      "responsible_role": "realization_owner",
+      "verification_role": "external_assessor",
+      "required_evidence": "external applicability assessment or implementation evidence",
+      "applicability_condition": "Only when the corresponding external realization or advertised claim exists",
+      "release_effect": "NON_BLOCKING_FOR_CONTRACT_ONLY_RELEASE_UNLESS_CLAIMED",
+      "status": "EXTERNAL_REVIEW_REQUIRED"
     },
     {
       "id": "OAIF2-057",
@@ -884,7 +983,13 @@
       "applicability": "external",
       "clause": "specification/core.md#oaif2-057",
       "checks": [],
-      "review": "external"
+      "review": "external",
+      "responsible_role": "realization_owner",
+      "verification_role": "external_assessor",
+      "required_evidence": "external applicability assessment or implementation evidence",
+      "applicability_condition": "Only when the corresponding external realization or advertised claim exists",
+      "release_effect": "NON_BLOCKING_FOR_CONTRACT_ONLY_RELEASE_UNLESS_CLAIMED",
+      "status": "EXTERNAL_REVIEW_REQUIRED"
     },
     {
       "id": "OAIF2-058",
@@ -892,7 +997,13 @@
       "applicability": "external",
       "clause": "specification/core.md#oaif2-058",
       "checks": [],
-      "review": "external"
+      "review": "external",
+      "responsible_role": "realization_owner",
+      "verification_role": "external_assessor",
+      "required_evidence": "external applicability assessment or implementation evidence",
+      "applicability_condition": "Only when the corresponding external realization or advertised claim exists",
+      "release_effect": "NON_BLOCKING_FOR_CONTRACT_ONLY_RELEASE_UNLESS_CLAIMED",
+      "status": "EXTERNAL_REVIEW_REQUIRED"
     },
     {
       "id": "OAIF2-059",
@@ -900,7 +1011,13 @@
       "applicability": "external",
       "clause": "specification/core.md#oaif2-059",
       "checks": [],
-      "review": "external"
+      "review": "external",
+      "responsible_role": "realization_owner",
+      "verification_role": "external_assessor",
+      "required_evidence": "external applicability assessment or implementation evidence",
+      "applicability_condition": "Only when the corresponding external realization or advertised claim exists",
+      "release_effect": "NON_BLOCKING_FOR_CONTRACT_ONLY_RELEASE_UNLESS_CLAIMED",
+      "status": "EXTERNAL_REVIEW_REQUIRED"
     },
     {
       "id": "OAIF2-060",
@@ -908,7 +1025,13 @@
       "applicability": "external",
       "clause": "specification/core.md#oaif2-060",
       "checks": [],
-      "review": "external"
+      "review": "external",
+      "responsible_role": "realization_owner",
+      "verification_role": "external_assessor",
+      "required_evidence": "external applicability assessment or implementation evidence",
+      "applicability_condition": "Only when the corresponding external realization or advertised claim exists",
+      "release_effect": "NON_BLOCKING_FOR_CONTRACT_ONLY_RELEASE_UNLESS_CLAIMED",
+      "status": "EXTERNAL_REVIEW_REQUIRED"
     },
     {
       "id": "OAIF2-061",
@@ -916,7 +1039,13 @@
       "applicability": "external",
       "clause": "specification/core.md#oaif2-061",
       "checks": [],
-      "review": "external"
+      "review": "external",
+      "responsible_role": "realization_owner",
+      "verification_role": "external_assessor",
+      "required_evidence": "external applicability assessment or implementation evidence",
+      "applicability_condition": "Only when the corresponding external realization or advertised claim exists",
+      "release_effect": "NON_BLOCKING_FOR_CONTRACT_ONLY_RELEASE_UNLESS_CLAIMED",
+      "status": "EXTERNAL_REVIEW_REQUIRED"
     },
     {
       "id": "OAIF2-062",
@@ -924,7 +1053,13 @@
       "applicability": "external",
       "clause": "specification/core.md#oaif2-062",
       "checks": [],
-      "review": "external"
+      "review": "external",
+      "responsible_role": "realization_owner",
+      "verification_role": "external_assessor",
+      "required_evidence": "external applicability assessment or implementation evidence",
+      "applicability_condition": "Only when the corresponding external realization or advertised claim exists",
+      "release_effect": "NON_BLOCKING_FOR_CONTRACT_ONLY_RELEASE_UNLESS_CLAIMED",
+      "status": "EXTERNAL_REVIEW_REQUIRED"
     },
     {
       "id": "OAIF2-063",
@@ -932,7 +1067,13 @@
       "applicability": "external",
       "clause": "specification/core.md#oaif2-063",
       "checks": [],
-      "review": "external"
+      "review": "external",
+      "responsible_role": "realization_owner",
+      "verification_role": "external_assessor",
+      "required_evidence": "external applicability assessment or implementation evidence",
+      "applicability_condition": "Only when the corresponding external realization or advertised claim exists",
+      "release_effect": "NON_BLOCKING_FOR_CONTRACT_ONLY_RELEASE_UNLESS_CLAIMED",
+      "status": "EXTERNAL_REVIEW_REQUIRED"
     },
     {
       "id": "OAIF2-064",
@@ -940,7 +1081,13 @@
       "applicability": "external",
       "clause": "specification/core.md#oaif2-064",
       "checks": [],
-      "review": "external"
+      "review": "external",
+      "responsible_role": "realization_owner",
+      "verification_role": "external_assessor",
+      "required_evidence": "external applicability assessment or implementation evidence",
+      "applicability_condition": "Only when the corresponding external realization or advertised claim exists",
+      "release_effect": "NON_BLOCKING_FOR_CONTRACT_ONLY_RELEASE_UNLESS_CLAIMED",
+      "status": "EXTERNAL_REVIEW_REQUIRED"
     },
     {
       "id": "OAIF2-065",
@@ -948,7 +1095,13 @@
       "applicability": "external",
       "clause": "specification/core.md#oaif2-065",
       "checks": [],
-      "review": "external"
+      "review": "external",
+      "responsible_role": "realization_owner",
+      "verification_role": "external_assessor",
+      "required_evidence": "external applicability assessment or implementation evidence",
+      "applicability_condition": "Only when the corresponding external realization or advertised claim exists",
+      "release_effect": "NON_BLOCKING_FOR_CONTRACT_ONLY_RELEASE_UNLESS_CLAIMED",
+      "status": "EXTERNAL_REVIEW_REQUIRED"
     },
     {
       "id": "OAIF2-066",
@@ -956,7 +1109,13 @@
       "applicability": "external",
       "clause": "specification/core.md#oaif2-066",
       "checks": [],
-      "review": "external"
+      "review": "external",
+      "responsible_role": "realization_owner",
+      "verification_role": "external_assessor",
+      "required_evidence": "external applicability assessment or implementation evidence",
+      "applicability_condition": "Only when the corresponding external realization or advertised claim exists",
+      "release_effect": "NON_BLOCKING_FOR_CONTRACT_ONLY_RELEASE_UNLESS_CLAIMED",
+      "status": "EXTERNAL_REVIEW_REQUIRED"
     },
     {
       "id": "OAIF2-067",
@@ -994,7 +1153,13 @@
       "applicability": "external",
       "clause": "specification/core.md#oaif2-070",
       "checks": [],
-      "review": "external"
+      "review": "external",
+      "responsible_role": "realization_owner",
+      "verification_role": "external_assessor",
+      "required_evidence": "external applicability assessment or implementation evidence",
+      "applicability_condition": "Only when the corresponding external realization or advertised claim exists",
+      "release_effect": "NON_BLOCKING_FOR_CONTRACT_ONLY_RELEASE_UNLESS_CLAIMED",
+      "status": "EXTERNAL_REVIEW_REQUIRED"
     },
     {
       "id": "OAIF2-071",
@@ -1002,7 +1167,13 @@
       "applicability": "external",
       "clause": "specification/core.md#oaif2-071",
       "checks": [],
-      "review": "external"
+      "review": "external",
+      "responsible_role": "realization_owner",
+      "verification_role": "external_assessor",
+      "required_evidence": "external applicability assessment or implementation evidence",
+      "applicability_condition": "Only when the corresponding external realization or advertised claim exists",
+      "release_effect": "NON_BLOCKING_FOR_CONTRACT_ONLY_RELEASE_UNLESS_CLAIMED",
+      "status": "EXTERNAL_REVIEW_REQUIRED"
     },
     {
       "id": "OAIF2-072",
@@ -1010,7 +1181,13 @@
       "applicability": "external",
       "clause": "specification/core.md#oaif2-072",
       "checks": [],
-      "review": "external"
+      "review": "external",
+      "responsible_role": "realization_owner",
+      "verification_role": "external_assessor",
+      "required_evidence": "external applicability assessment or implementation evidence",
+      "applicability_condition": "Only when the corresponding external realization or advertised claim exists",
+      "release_effect": "NON_BLOCKING_FOR_CONTRACT_ONLY_RELEASE_UNLESS_CLAIMED",
+      "status": "EXTERNAL_REVIEW_REQUIRED"
     },
     {
       "id": "OAIF2-073",
@@ -1018,7 +1195,13 @@
       "applicability": "external",
       "clause": "specification/core.md#oaif2-073",
       "checks": [],
-      "review": "external"
+      "review": "external",
+      "responsible_role": "realization_owner",
+      "verification_role": "external_assessor",
+      "required_evidence": "external applicability assessment or implementation evidence",
+      "applicability_condition": "Only when the corresponding external realization or advertised claim exists",
+      "release_effect": "NON_BLOCKING_FOR_CONTRACT_ONLY_RELEASE_UNLESS_CLAIMED",
+      "status": "EXTERNAL_REVIEW_REQUIRED"
     },
     {
       "id": "OAIF2-074",
@@ -1144,7 +1327,13 @@
       "applicability": "external",
       "clause": "specification/core.md#oaif2-085",
       "checks": [],
-      "review": "external"
+      "review": "external",
+      "responsible_role": "realization_owner",
+      "verification_role": "external_assessor",
+      "required_evidence": "external applicability assessment or implementation evidence",
+      "applicability_condition": "Only when the corresponding external realization or advertised claim exists",
+      "release_effect": "NON_BLOCKING_FOR_CONTRACT_ONLY_RELEASE_UNLESS_CLAIMED",
+      "status": "EXTERNAL_REVIEW_REQUIRED"
     },
     {
       "id": "OAIF2-086",
@@ -1152,7 +1341,13 @@
       "applicability": "external",
       "clause": "specification/core.md#oaif2-086",
       "checks": [],
-      "review": "external"
+      "review": "external",
+      "responsible_role": "realization_owner",
+      "verification_role": "external_assessor",
+      "required_evidence": "external applicability assessment or implementation evidence",
+      "applicability_condition": "Only when the corresponding external realization or advertised claim exists",
+      "release_effect": "NON_BLOCKING_FOR_CONTRACT_ONLY_RELEASE_UNLESS_CLAIMED",
+      "status": "EXTERNAL_REVIEW_REQUIRED"
     },
     {
       "id": "OAIF2-087",
@@ -1160,7 +1355,13 @@
       "applicability": "external",
       "clause": "specification/core.md#oaif2-087",
       "checks": [],
-      "review": "external"
+      "review": "external",
+      "responsible_role": "realization_owner",
+      "verification_role": "external_assessor",
+      "required_evidence": "external applicability assessment or implementation evidence",
+      "applicability_condition": "Only when the corresponding external realization or advertised claim exists",
+      "release_effect": "NON_BLOCKING_FOR_CONTRACT_ONLY_RELEASE_UNLESS_CLAIMED",
+      "status": "EXTERNAL_REVIEW_REQUIRED"
     },
     {
       "id": "OAIF2-088",
@@ -1243,7 +1444,13 @@
       "applicability": "external",
       "clause": "specification/core.md#oaif2-094",
       "checks": [],
-      "review": "external"
+      "review": "external",
+      "responsible_role": "realization_owner",
+      "verification_role": "external_assessor",
+      "required_evidence": "external applicability assessment or implementation evidence",
+      "applicability_condition": "Only when the corresponding external realization or advertised claim exists",
+      "release_effect": "NON_BLOCKING_FOR_CONTRACT_ONLY_RELEASE_UNLESS_CLAIMED",
+      "status": "EXTERNAL_REVIEW_REQUIRED"
     },
     {
       "id": "OAIF2-095",
@@ -1251,7 +1458,13 @@
       "applicability": "external",
       "clause": "specification/core.md#oaif2-095",
       "checks": [],
-      "review": "external"
+      "review": "external",
+      "responsible_role": "realization_owner",
+      "verification_role": "external_assessor",
+      "required_evidence": "external applicability assessment or implementation evidence",
+      "applicability_condition": "Only when the corresponding external realization or advertised claim exists",
+      "release_effect": "NON_BLOCKING_FOR_CONTRACT_ONLY_RELEASE_UNLESS_CLAIMED",
+      "status": "EXTERNAL_REVIEW_REQUIRED"
     },
     {
       "id": "OAIF2-096",
@@ -1283,7 +1496,13 @@
       "applicability": "external",
       "clause": "specification/core.md#oaif2-098",
       "checks": [],
-      "review": "external"
+      "review": "external",
+      "responsible_role": "realization_owner",
+      "verification_role": "external_assessor",
+      "required_evidence": "external applicability assessment or implementation evidence",
+      "applicability_condition": "Only when the corresponding external realization or advertised claim exists",
+      "release_effect": "NON_BLOCKING_FOR_CONTRACT_ONLY_RELEASE_UNLESS_CLAIMED",
+      "status": "EXTERNAL_REVIEW_REQUIRED"
     },
     {
       "id": "OAIF2-099",
@@ -1291,7 +1510,13 @@
       "applicability": "external",
       "clause": "specification/core.md#oaif2-099",
       "checks": [],
-      "review": "external"
+      "review": "external",
+      "responsible_role": "realization_owner",
+      "verification_role": "external_assessor",
+      "required_evidence": "external applicability assessment or implementation evidence",
+      "applicability_condition": "Only when the corresponding external realization or advertised claim exists",
+      "release_effect": "NON_BLOCKING_FOR_CONTRACT_ONLY_RELEASE_UNLESS_CLAIMED",
+      "status": "EXTERNAL_REVIEW_REQUIRED"
     },
     {
       "id": "OAIF2-100",
@@ -1313,7 +1538,13 @@
       "applicability": "external",
       "clause": "specification/core.md#oaif2-101",
       "checks": [],
-      "review": "external"
+      "review": "external",
+      "responsible_role": "realization_owner",
+      "verification_role": "external_assessor",
+      "required_evidence": "external applicability assessment or implementation evidence",
+      "applicability_condition": "Only when the corresponding external realization or advertised claim exists",
+      "release_effect": "NON_BLOCKING_FOR_CONTRACT_ONLY_RELEASE_UNLESS_CLAIMED",
+      "status": "EXTERNAL_REVIEW_REQUIRED"
     },
     {
       "id": "OAIF2-102",
@@ -1321,7 +1552,13 @@
       "applicability": "external",
       "clause": "specification/core.md#oaif2-102",
       "checks": [],
-      "review": "external"
+      "review": "external",
+      "responsible_role": "realization_owner",
+      "verification_role": "external_assessor",
+      "required_evidence": "external applicability assessment or implementation evidence",
+      "applicability_condition": "Only when the corresponding external realization or advertised claim exists",
+      "release_effect": "NON_BLOCKING_FOR_CONTRACT_ONLY_RELEASE_UNLESS_CLAIMED",
+      "status": "EXTERNAL_REVIEW_REQUIRED"
     },
     {
       "id": "OAIF2-103",
@@ -1329,7 +1566,13 @@
       "applicability": "external",
       "clause": "specification/core.md#oaif2-103",
       "checks": [],
-      "review": "external"
+      "review": "external",
+      "responsible_role": "realization_owner",
+      "verification_role": "external_assessor",
+      "required_evidence": "external applicability assessment or implementation evidence",
+      "applicability_condition": "Only when the corresponding external realization or advertised claim exists",
+      "release_effect": "NON_BLOCKING_FOR_CONTRACT_ONLY_RELEASE_UNLESS_CLAIMED",
+      "status": "EXTERNAL_REVIEW_REQUIRED"
     },
     {
       "id": "OAIF2-104",
@@ -1345,7 +1588,13 @@
       "applicability": "external",
       "clause": "specification/core.md#oaif2-105",
       "checks": [],
-      "review": "external"
+      "review": "external",
+      "responsible_role": "realization_owner",
+      "verification_role": "external_assessor",
+      "required_evidence": "external applicability assessment or implementation evidence",
+      "applicability_condition": "Only when the corresponding external realization or advertised claim exists",
+      "release_effect": "NON_BLOCKING_FOR_CONTRACT_ONLY_RELEASE_UNLESS_CLAIMED",
+      "status": "EXTERNAL_REVIEW_REQUIRED"
     },
     {
       "id": "OAIF2-106",
@@ -1364,5 +1613,9 @@
       "OPEN_EXTERNAL_APPLICABILITY"
     ],
     "non_claim": "No disposition in this object is independent review, legal clearance, interoperability evidence or release authorization."
+  },
+  "trace_policy": {
+    "case_rule": "Each requirement must have at least one positive and one negative case; additional boundary cases are permitted.",
+    "external_rule": "External obligations carry individual ownership and applicability fields and never pass by absence of evidence."
   }
 }
