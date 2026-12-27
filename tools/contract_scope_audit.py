@@ -18,7 +18,7 @@ sys.path.insert(0, str(ROOT))
 LOCAL_TESTS = ("test_contract.py", "test_contract_semantics.py", "test_future_interoperability.py",
                "test_release_gates.py")
 REQUIRED = ("specification/requirements.md", "bindings/catalog.json", "conformance/manifest.json",
-            "conformance/statement-index.json", "schemas/interface.schema.json", "VERSION")
+            "schemas/interface.schema.json", "VERSION")
 
 
 def command(*args: str) -> tuple[bool, str]:

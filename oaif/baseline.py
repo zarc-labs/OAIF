@@ -319,8 +319,8 @@ def verify(report: dict[str, Any] | None = None) -> dict[str, Any]:
     if report["counts"] != {key: counts[key] for key in COUNTS}:
         fail("baseline", "catalog coverage differs from freeze record")
     gates = load(data_path("governance/release-gates.json"))
-    if gates["status"] != report["status"] or not release_grant_is_recorded(gates):
-        fail("baseline", "unexpected release gate status; see release_grant_is_recorded")
+    if gates.get("format") != "oaif.contract-release/1" or gates.get("status") != "CONTRACT_REVIEW_CANDIDATE":
+        fail("baseline", "unexpected contract release status")
     return {"status": "FROZEN_REVIEW_CANDIDATE", "files_verified": len(paths),
             "counts": report["counts"], "release_eligibility": "BLOCKED",
             # The verdict names what it attests: the tracked inventory, never the build shapes

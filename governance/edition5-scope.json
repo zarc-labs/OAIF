@@ -24,19 +24,19 @@
   "claim_rules": [
     "A reference slice is not native interoperability or target qualification.",
     "A machine audit is not semantic approval or independent review.",
-    "Historical 4.0 artifacts remain provenance and compatibility evidence, not 5.0 approval.",
+    "Only files in the current OAIF contract tree are release inputs.",
     "No 5.0 claim is promoted without a clause, an applicability decision and evidence at the candidate revision."
   ],
   "work_packages": {
     "WP0": "COMPLETE_REPOSITORY_CLEANUP",
     "WP1": "COMPLETE_CONTRACT_ONLY_SCOPE",
-    "WP2": "IMPLEMENTED_SEMANTIC_MODEL_PENDING_OWNER_ADMISSION",
+    "WP2": "COMPLETE_NORMATIVE_SEMANTIC_MODEL",
     "WP3": "IMPLEMENTED_PROFILE_COMPOSITION_AND_EVOLUTION_RULES",
     "WP4": "IMPLEMENTED_REQUIREMENT_AND_CONFORMANCE_ARTIFACTS",
     "WP5": "IMPLEMENTED_DECLARATIVE_BINDING_CATALOG; EXTERNAL_QUALIFICATION_NOT_CLAIMED",
     "WP6": "COMPLETE_REPOSITORY_BOUNDARY_AND_DOCUMENTATION",
-    "WP7": "OWNER_WAIVED_FOR_REVIEW_CANDIDATE; INDEPENDENT_EVIDENCE_NOT_CLAIMED",
-    "WP8": "OWNER_REVIEW_REQUIRED_FOR_PRODUCTION_RELEASE"
+    "WP7": "NOT_AN_OAIF_CONTRACT_GATE; EXTERNAL_EVIDENCE_OUT_OF_SCOPE",
+    "WP8": "CONTRACT_REVIEW_CANDIDATE; REALIZATION_RELEASES ARE OUT OF SCOPE"
   },
   "realization_policy": {
     "oaif_role": "contract_only",

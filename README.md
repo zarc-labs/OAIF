@@ -8,7 +8,7 @@ It defines:
 - identifiers, types, units, interactions, composition and evolution;
 - declarative technology mappings and explicit limitations;
 - portable conformance vectors and evidence vocabulary;
-- provenance, governance and release records.
+- scope, governance and reproducible release records.
 
 OAIF does not contain production runtimes, middleware, drivers, deployment systems, generated SDKs, hardware integration or product qualification. Those realizations belong in ZARC, ZARC-Studio, OAIF-verification or another explicitly named implementation repository.
 
@@ -30,11 +30,13 @@ OAIF does not contain production runtimes, middleware, drivers, deployment syste
 
 A passing OAIF validator proves only that a declaration satisfies the OAIF contract rules checked by that validator. It does not prove runtime behavior, protocol interoperability, hardware behavior, safety certification, security certification or product acceptance.
 
-External implementation evidence is required only when OAIF promotes a claim about a named implementation, native binding, protocol compatibility or qualification.
+Claims about a named implementation, native binding, protocol compatibility or qualification are out of
+scope for this repository and must be made, if needed, by the realization or verification repository.
 
 ## Status
 
-This branch is the OAIF 5.0.0 contract-only cleanup candidate. It is not a release authorization. The release gates and evidence records in `governance/` are authoritative for publication status.
+This branch is the OAIF 5.0.0 contract-only release candidate. Its local gates authorize contract review
+of this repository only; they are not production authorization for any realization.
 
 ## Local authoring
 

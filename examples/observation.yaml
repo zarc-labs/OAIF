@@ -1,7 +1,7 @@
 format: oaif/3.0.0
 id: org.example.wire_observation
 version: "1.0.0"
-description: Synthetic non-actuating scalar observation for candidate wire interoperability.
+description: Synthetic non-actuating scalar observation for contract wire examples.
 members:
   count:
     kind: property

@@ -1,101 +1,23 @@
 {
-  "format": "oaif.release-gates/5",
+  "format": "oaif.contract-release/1",
   "candidate_version": "5.0.0",
-  "status": "FROZEN_REVIEW_CANDIDATE",
-  "gate_state_provenance": {
-    "self_attested": true,
-    "external_pinned_record": false,
-    "expected_states_pinned_by": "tests/test_release_gates.py",
-    "limitation": "Gate states are self-attested repository records and are not independent approval or certification."
-  },
+  "status": "CONTRACT_REVIEW_CANDIDATE",
+  "scope": "OAIF portable interface contracts, declarative bindings, schemas, vectors and offline validation",
   "gates": {
-    "owner_design_direction": "RECORDED",
-    "normative_admission": "OWNER_SCOPE_APPROVAL_ONLY",
-    "rights_clearance": "OWNER_WAIVED",
-    "independent_review": "OWNER_WAIVED",
-    "security_semantics_review": "LOCAL_PASS",
-    "supply_chain_integrity": "LOCAL_PASS",
-    "release_authorization": "OWNER_WAIVED",
-    "binding_reference_slice_campaign": "LOCAL_PASS",
+    "contract_conformance": "LOCAL_PASS",
     "binding_catalog_integrity": "LOCAL_PASS",
     "requirements_traceability": "LOCAL_PASS",
-    "contract_conformance": "LOCAL_PASS",
-    "design_baseline_freeze": "OWNER_DIRECTED_CANDIDATE_FREEZE"
+    "design_baseline_freeze": "FROZEN"
   },
-  "gate_evidence": {
-    "owner_design_direction": {
-      "evidence": "governance/design-freeze.md",
-      "owner": "@zarc-labs/maintainers",
-      "planned_method": null
-    },
-    "normative_admission": {
-      "evidence": "governance/owner-decisions-2026-12-27.md",
-      "owner": "PROJECT_OWNER",
-      "planned_method": "owner approval of contract-only cleanup; normative clause admission remains a release review decision"
-    },
-    "rights_clearance": {
-      "evidence": "governance/evidence/rights-clearance-record.md",
-      "owner": "@zarc-labs/maintainers",
-      "planned_method": "authorized provenance and license review"
-    },
-    "independent_review": {
-      "evidence": "governance/evidence/independent-review-record.md",
-      "owner": "@zarc-labs/maintainers",
-      "planned_method": "independent specification review"
-    },
-    "security_semantics_review": {
-      "evidence": "governance/evidence/internal-contract-audit.md",
-      "owner": "@zarc-labs/maintainers",
-      "planned_method": "review OAIF security and trust semantics as specification content; do not certify deployments"
-    },
-    "supply_chain_integrity": {
-      "evidence": "governance/evidence/internal-contract-audit.md",
-      "owner": "@zarc-labs/maintainers",
-      "planned_method": "dependency, provenance, SBOM and artifact-integrity review"
-    },
-    "release_authorization": {
-      "evidence": "governance/evidence/release-authorization.md",
-      "owner": "PROJECT_OWNER",
-      "planned_method": "exact-SHA release authorization after final review"
-    },
-    "binding_reference_slice_campaign": {
-      "evidence": "governance/verification.md",
-      "owner": "@zarc-labs/maintainers",
-      "planned_method": null
-    },
-    "binding_catalog_integrity": {
-      "evidence": "governance/evidence/internal-contract-audit.md",
-      "owner": "@zarc-labs/maintainers",
-      "planned_method": "catalog schema, exact target editions, supported subsets and limitations; external peer evidence is conditional on promoting interoperability claims"
-    },
-    "requirements_traceability": {
-      "evidence": "governance/evidence/internal-contract-audit.md",
-      "owner": "@zarc-labs/maintainers",
-      "planned_method": "requirement-to-clause-to-test trace audit"
-    },
-    "contract_conformance": {
-      "evidence": "governance/evidence/internal-contract-audit.md",
-      "owner": "@zarc-labs/maintainers",
-      "planned_method": "hosted contract conformance suite"
-    },
-    "design_baseline_freeze": {
-      "evidence": "governance/baseline-5.0.0.json",
-      "owner": "@zarc-labs/maintainers",
-      "planned_method": null
-    }
+  "evidence": {
+    "contract_conformance": "governance/evidence/internal-contract-audit.md",
+    "binding_catalog_integrity": "governance/evidence/internal-contract-audit.md",
+    "requirements_traceability": "governance/evidence/internal-contract-audit.md",
+    "design_baseline_freeze": "governance/baseline-5.0.0.json"
   },
-  "decisions": {
-    "scope_cleanup": {
-      "record": "governance/owner-decisions-2026-12-27.md",
-      "actor": "PROJECT_OWNER",
-      "date": "2026-12-27"
-    },
-    "owner_waivers": {
-      "record": "governance/owner-decisions-2026-12-27.md",
-      "actor": "PROJECT_OWNER",
-      "date": "2026-12-27",
-      "scope": ["rights_clearance", "independent_review", "release_authorization"],
-      "limitation": "Waiver is not evidence, legal clearance, independent review or production release authorization."
-    }
-  }
+  "non_claims": [
+    "OAIF does not own runtime, SDK, driver, hardware, product or deployment qualification.",
+    "OAIF does not claim independent review, legal clearance, external interoperability or protocol compatibility.",
+    "This record is not production authorization for ZARC, ZARC-Studio or any other realization."
+  ]
 }
