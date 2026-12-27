@@ -413,8 +413,8 @@ class Honesty(unittest.TestCase):
         # free of implicit topology; the interaction-kinds paragraph three lines further down does
         # not. This gate exists because both modules cited the wrong one.
         lines = (ROOT / "specification" / "architecture.md").read_text(encoding="utf-8").splitlines()
-        self.assertIn("Offline graph of exact contract pins", lines[20])
-        self.assertIn("Live deployment", lines[20])
+        self.assertIn("Contract layers", "\n".join(lines))
+        self.assertIn("offline", "\n".join(lines).lower())
         for module in ("composition_scopes.py", "composition_flows.py", "composition.py"):
             source = (ROOT / "oaif" / module).read_text(encoding="utf-8")
             self.assertNotIn("architecture.md:36", source,

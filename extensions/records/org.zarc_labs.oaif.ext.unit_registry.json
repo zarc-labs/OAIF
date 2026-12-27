@@ -75,7 +75,7 @@
       "kind": "CLAUSE",
       "note": "The criteria document this register pins states the provisional state as the honest reading of today's evidence.",
       "pointer": "specification/extensions.md:325",
-      "quote": "No extension is `ADMITTED` by this candidate, and that is the honest state of the evidence rather than a"
+      "quote": "No extension is `ADMITTED` by this contract candidate:"
     },
     {
       "kind": "CLAUSE",

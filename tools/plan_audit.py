@@ -19,6 +19,7 @@ REQUIRED_DIRS = ("specification", "grammar", "schemas", "bindings", "conformance
                  "governance", "docs", "examples", "oaif", "tests")
 PLAN = ROOT / "governance" / "edition5-scope.json"
 REQUIRED_WORK_PACKAGES = tuple(f"WP{i}" for i in range(9))
+ALLOWED_STATES = {"COMPLETE", "CONTRACT_REVIEW_CANDIDATE", "OUT_OF_SCOPE"}
 
 
 def _validate_examples() -> list[str]:
@@ -50,9 +51,25 @@ def main() -> int:
         missing = [name for name in REQUIRED_WORK_PACKAGES if name not in packages]
         if missing:
             failures.append("edition5-scope.json is missing work packages: " + ", ".join(missing))
-        for name, state in packages.items():
-            if not isinstance(state, str) or not state.strip():
-                failures.append(f"{name} has no explicit disposition")
+        for name in REQUIRED_WORK_PACKAGES:
+            record = packages.get(name)
+            if not isinstance(record, dict):
+                failures.append(f"{name} must be a structured work-package record")
+                continue
+            state = record.get("state")
+            if state not in ALLOWED_STATES:
+                failures.append(f"{name} has invalid state {state!r}")
+            if not isinstance(record.get("acceptance"), str) or not record["acceptance"].strip():
+                failures.append(f"{name} has no acceptance criteria")
+            evidence = record.get("evidence")
+            if not isinstance(evidence, list) or not evidence:
+                failures.append(f"{name} has no evidence list")
+            else:
+                for item in evidence:
+                    if not isinstance(item, str) or not (ROOT / item).is_file():
+                        failures.append(f"{name} evidence is missing: {item}")
+            if record.get("mandatory") is True and state != "COMPLETE":
+                failures.append(f"mandatory work package {name} is unresolved: {state}")
     failures.extend(_validate_examples())
     report = {
         "format": "oaif.plan-audit/3", "candidate_version": "5.0.0",

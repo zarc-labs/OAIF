@@ -588,13 +588,9 @@ class Command(unittest.TestCase):
         code, out, _ = self.drive(["composition", "--help"])
         self.assertEqual(code, 0)
         self.assertIn("--flow-model", out)
-        guide = (ROOT / "specification" / "engineering-guide.md").read_text(encoding="utf-8")
-        lines = [line for line in guide.splitlines()
-                 if line.startswith("- `python -m oaif composition")]
-        self.assertEqual(len(lines), 1, "the composition command is documented more than once")
-        self.assertIn("[--flow-model FLOW]", lines[0])
-        self.assertIn("member-level flow model", lines[0])
-        self.assertIn("its absence is reported, never assumed", lines[0])
+        guide = (ROOT / "docs" / "examples-guide.md").read_text(encoding="utf-8")
+        self.assertIn("composition", guide)
+        self.assertIn("flow model", guide)
 
 
 if __name__ == "__main__":

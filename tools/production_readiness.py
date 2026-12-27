@@ -49,9 +49,22 @@ def main() -> int:
     if result.returncode or audit.get("status") != "LOCAL_PASS":
         failures.append("contract scope audit is not passing")
 
+    baseline = {}
+    result = subprocess.run([sys.executable, "-m", "oaif", "baseline-verify"], cwd=ROOT,
+                            capture_output=True, text=True)
+    try:
+        baseline = json.loads(result.stdout)
+    except ValueError:
+        failures.append("baseline verification did not emit valid JSON")
+    if result.returncode or baseline.get("status") != "FROZEN_REVIEW_CANDIDATE":
+        failures.append("frozen baseline verification failed")
+
     files = tracked_files()
     forbidden = [path for path in files if path.lower().endswith((".pem", ".key"))]
     failures.extend(f"forbidden release content is tracked: {path}" for path in forbidden)
+    expected_pinned = len(files) - 1 if "governance/baseline-5.0.0.json" in files else len(files)
+    if baseline.get("files_verified") != expected_pinned:
+        failures.append("frozen baseline does not cover the complete tracked inventory")
     report = {
         "format": "oaif.contract-readiness-report/1",
         "candidate_version": version,
@@ -59,6 +72,7 @@ def main() -> int:
         "tracked_file_count": len(files),
         "release_gates": gates.get("gates", {}),
         "contract_scope_audit": audit,
+        "baseline_verification": baseline,
         "status": "BLOCKED" if failures else "READY_FOR_CONTRACT_REVIEW",
         "failures": failures,
         "non_scope_note": "Runtime, SDK, native, protocol, hardware, product, legal, independent-review and production-authorization decisions are outside OAIF.",

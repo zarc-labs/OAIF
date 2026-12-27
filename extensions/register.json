@@ -4,8 +4,8 @@
   "criteria": {
     "media_type": "text/markdown",
     "path": "specification/extensions.md",
-    "sha256": "56d1f9120e828abec9e9c0344f53735081b339eb6fd5a558791f5a7e5eab8e85",
-    "size": 27108,
+    "sha256": "c636aded56af72f14fd3c644290f722f02f6d2181aea26e5c97767c56022b6ec",
+    "size": 26719,
     "uri": "oaif:artifact/specification/extensions.md",
     "version": "4.0.0"
   },
@@ -160,11 +160,11 @@
       "version": "1.0.0"
     },
     {
-      "canonical_sha256": "02dfdfeaab3131da0ba235cf39b16f51a79ebec925e7564486472526e5865b84",
+      "canonical_sha256": "b5b14363c5a00338c9f9d1cba65121f354d11d34f7a1161f380d05c6e8d81f14",
       "id": "org.zarc_labs.oaif.ext.unit_registry",
       "path": "extensions/records/org.zarc_labs.oaif.ext.unit_registry.json",
       "refusals": [],
-      "sha256": "5c2782eb8302d519fb2ff54c56a1dcad008b5f3cfe4f9daec1199f1b062ce0f0",
+      "sha256": "edeeb733c5ee4e5a5707ebd9dff710047d86932e1c43b0c1373791b8a1a6fecc",
       "state": "PROVISIONAL",
       "uri": "oaif:artifact/extensions/records/org.zarc_labs.oaif.ext.unit_registry.json",
       "version": "1.0.0"

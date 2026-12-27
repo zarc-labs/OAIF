@@ -1,48 +1,26 @@
 # OAIF 5.0.0 contract requirements
 
-This compact traceability index contains only requirements owned by OAIF. It does not assign work to
-runtimes, SDKs, suppliers, products or deployment projects.
+Every mandatory OAIF obligation has one stable identifier and a machine-readable trace in
+`governance/requirements-traceability.json`. A trace records the normative clause, applicable profile,
+structural schema, positive and negative portable vectors, executable repository checks and expected
+result. The trace is an integrity index; passing a repository check does not qualify an external
+implementation.
 
-## R1 — Contract structure
-
-An OAIF declaration MUST use the published interface schema, contain a stable identifier and version,
-and reject unknown fields, duplicate keys, malformed values and unresolved references.
-
-## R2 — Semantic model
-
-Types, members, interactions, outcomes, units, ranges, composition and evolution MUST follow the
-normative rules in `specification/core.md`, `specification/semantics.md`, `specification/profiles.md`
-and `specification/extensions.md`.
-
-## R3 — Canonical representation
-
-The canonical representation MUST be deterministic, UTF-8, independently digestible and covered by the
-portable accept/refuse vectors in `conformance/vectors/`.
-
-## R4 — Declarative bindings
-
-The binding catalog MUST contain only declarative wire mappings with a stated scope. A catalog row is
-not a runtime, native binding, protocol-compatibility assertion or qualification result.
-
-## R5 — Reproducible review
-
-The repository MUST provide offline validation, normalization, inspection and baseline verification
-without contacting a device, broker, service, supplier system or external implementation.
-
-## R6 — Release boundary
-
-The release candidate MUST pass the local contract audit, binding-catalog integrity check, requirements
-traceability check and frozen-baseline verification. These checks authorize contract review only. They
-do not constitute independent review, legal clearance, external interoperability, product qualification
-or production authorization.
-
-## Traceability
-
-| Requirement | Primary source | Repository check |
+| ID | Normative obligation | Primary clause |
 | --- | --- | --- |
-| R1 | `schemas/interface.schema.json`, `specification/core.md` | `test_contract.py` |
-| R2 | `specification/core.md`, `specification/semantics.md`, `specification/profiles.md` | `test_contract_semantics.py`, `test_future_interoperability.py` |
-| R3 | `specification/core.md`, `conformance/manifest.json` | `test_wire_encoding.py` |
-| R4 | `bindings/catalog.json`, `schemas/binding-catalog.schema.json` | `tools/contract_scope_audit.py` |
-| R5 | `oaif/__main__.py`, `tools/` | `test_release_gates.py` |
-| R6 | `governance/release-gates.json`, `governance/baseline-5.0.0.json` | `tools/production_readiness.py`, `python -m oaif baseline-verify` |
+| R1 | Contract structure, identity, parsing and unknown-field refusal | `specification/core.md` §1 |
+| R2 | Bounded types, references, ranges and value semantics | `specification/core.md` §3 |
+| R3 | Deterministic canonical representation and source limits | `specification/core.md` §2 |
+| R4 | Interaction kinds, outcomes and facet obligations | `specification/core.md` §4 |
+| R5 | Profile applicability and conflict refusal | `specification/profiles.md` |
+| R6 | Composition dimensions, seams and scope | `specification/semantics.md` |
+| R7 | Evolution, compatibility and refusal of unsafe changes | `specification/semantics.md` |
+| R8 | Namespaced extension admission and non-executable semantics | `specification/extensions.md` |
+| R9 | Composition and migration declarations | `specification/core.md` §5 |
+| R10 | Declarative binding mappings and explicit information limits | `specification/core.md` §6 |
+| R11 | Review-value payload identity and bounded validation | `specification/review-values.md` |
+| R12 | Contract-only release gates and frozen inventory | `governance/release-gates.json` |
+
+The machine-readable trace is authoritative for coverage. A requirement without a trace, a trace with
+a missing source, test, schema or vector, or a vector whose manifest entry is absent is a release audit
+failure.
