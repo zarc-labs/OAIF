@@ -10,13 +10,15 @@
     "external_binding_qualification"
   ],
   "retained_release_gates": [
-    "rights_clearance",
-    "independent_review",
     "security_semantics_review",
     "supply_chain_integrity",
     "binding_catalog_integrity",
     "requirements_traceability",
-    "contract_conformance",
+    "contract_conformance"
+  ],
+  "owner_waived_gates": [
+    "rights_clearance",
+    "independent_review",
     "release_authorization"
   ],
   "required_internal_state": [
@@ -28,7 +30,7 @@
     "governance/edition5-scope.json exists and each work package has an explicit disposition",
     "independent implementation evidence is required only for promoted interoperability, native binding or qualification claims"
   ],
-  "release_rule": "An OAIF specification release requires one admitted contract language, resolved internal contract obligations, retained release gates, exact owner authorization, and real evidence for every promoted claim. Runtime, hardware, product, consumer-cutover and native qualification are separate scopes.",
+  "release_rule": "For this contract-only candidate, the project owner may explicitly waive rights clearance, independent review and release authorization as release gates. OWNER_WAIVED is not evidence, certification or legal clearance; it records that the candidate is published for review only and makes no corresponding claim. Runtime, hardware, product, consumer-cutover and native qualification remain separate scopes.",
   "historical_evidence": "Historical material may remain in Git history, but must not be silently treated as current-edition evidence.",
   "report_command": "python tools/production_readiness.py"
 }
