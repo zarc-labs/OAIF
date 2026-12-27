@@ -22,7 +22,7 @@ grammar, and the version-authority suite reports any identity site that disagree
 See ``docs/versioning.md`` for the full category table, the bump procedure, and the limits of what
 this declaration claims.
 """
-__version__ = "4.0.0"
+__version__ = "5.0.0"
 
 # Normative grammar identity, declared exactly once. Every ``oaif.<kind>/<identity>`` format token,
 # every schema ``$id`` major segment and every ``profile_version`` in this candidate reads this
