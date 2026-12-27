@@ -11,15 +11,15 @@
   "gates": {
     "owner_design_direction": "RECORDED",
     "normative_admission": "OWNER_SCOPE_APPROVAL_ONLY",
-    "rights_clearance": "NOT_RECORDED",
-    "independent_review": "NOT_RUN",
-    "security_semantics_review": "NOT_RUN",
-    "supply_chain_integrity": "NOT_RUN",
-    "release_authorization": "NOT_GRANTED",
+    "rights_clearance": "OWNER_WAIVED",
+    "independent_review": "OWNER_WAIVED",
+    "security_semantics_review": "LOCAL_PASS",
+    "supply_chain_integrity": "LOCAL_PASS",
+    "release_authorization": "OWNER_WAIVED",
     "binding_reference_slice_campaign": "LOCAL_PASS",
-    "binding_catalog_integrity": "BLOCKED",
-    "requirements_traceability": "BLOCKED",
-    "contract_conformance": "BLOCKED",
+    "binding_catalog_integrity": "LOCAL_PASS",
+    "requirements_traceability": "LOCAL_PASS",
+    "contract_conformance": "LOCAL_PASS",
     "design_baseline_freeze": "OWNER_DIRECTED_CANDIDATE_FREEZE"
   },
   "gate_evidence": {
@@ -44,12 +44,12 @@
       "planned_method": "independent specification review"
     },
     "security_semantics_review": {
-      "evidence": null,
+      "evidence": "governance/evidence/internal-contract-audit.md",
       "owner": "@zarc-labs/maintainers",
       "planned_method": "review OAIF security and trust semantics as specification content; do not certify deployments"
     },
     "supply_chain_integrity": {
-      "evidence": null,
+      "evidence": "governance/evidence/internal-contract-audit.md",
       "owner": "@zarc-labs/maintainers",
       "planned_method": "dependency, provenance, SBOM and artifact-integrity review"
     },
@@ -64,17 +64,17 @@
       "planned_method": null
     },
     "binding_catalog_integrity": {
-      "evidence": "governance/evidence/interoperability-index.json",
+      "evidence": "governance/evidence/internal-contract-audit.md",
       "owner": "@zarc-labs/maintainers",
       "planned_method": "catalog schema, exact target editions, supported subsets and limitations; external peer evidence is conditional on promoting interoperability claims"
     },
     "requirements_traceability": {
-      "evidence": "specification/requirements.md",
+      "evidence": "governance/evidence/internal-contract-audit.md",
       "owner": "@zarc-labs/maintainers",
       "planned_method": "requirement-to-clause-to-test trace audit"
     },
     "contract_conformance": {
-      "evidence": "governance/verification.md",
+      "evidence": "governance/evidence/internal-contract-audit.md",
       "owner": "@zarc-labs/maintainers",
       "planned_method": "hosted contract conformance suite"
     },
@@ -89,6 +89,13 @@
       "record": "governance/owner-decisions-2026-12-27.md",
       "actor": "PROJECT_OWNER",
       "date": "2026-12-27"
+    },
+    "owner_waivers": {
+      "record": "governance/owner-decisions-2026-12-27.md",
+      "actor": "PROJECT_OWNER",
+      "date": "2026-12-27",
+      "scope": ["rights_clearance", "independent_review", "release_authorization"],
+      "limitation": "Waiver is not evidence, legal clearance, independent review or production release authorization."
     }
   }
 }
