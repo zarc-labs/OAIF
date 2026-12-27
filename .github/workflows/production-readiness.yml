@@ -1,4 +1,4 @@
-name: OAIF production readiness
+name: OAIF contract candidate verification
 
 on:
   push:
