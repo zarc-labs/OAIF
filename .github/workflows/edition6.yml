@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: zarc-labs/OAIF-verification
-          ref: 76465ed6bd0a8af7e1a7983cb819622304cf775b
+          ref: baf32ba864f6984fefad5e73969731ed0fa67ba2
           path: verifier
           persist-credentials: false
       - run: python -m pip install jsonschema==4.23.0 rfc8785==0.1.4
@@ -32,3 +32,26 @@ jobs:
           persist-credentials: false
       - run: python -m pip install PyYAML==6.0.2
       - run: python verifier/edition6/kuksa.py edition6 vss
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: eclipse-uprotocol/up-spec
+          ref: 681e31b94530a3fd12cd4d690261e1ead6219a4d
+          path: up
+          persist-credentials: false
+      - run: python -m pip install grpcio-tools==1.71.0
+      - name: Rehearse migrations and run cross-language codecs
+        run: |
+          set -eo pipefail
+          mkdir generated evidence
+          python -m grpc_tools.protoc -Iup/up-core-api --python_out=generated up/up-core-api/uprotocol/v1/{ucode,uri,uuid,uattributes,umessage}.proto
+          python verifier/edition6/lifecycle.py edition6 | tee evidence/lifecycle.json
+          PYTHONPATH=generated python verifier/edition6/wire.py edition6 | tee evidence/wire.json
+          git rev-parse HEAD > evidence/subject
+          git -C verifier rev-parse HEAD > evidence/verifier
+          git -C up rev-parse HEAD > evidence/up-spec
+          git -C vss rev-parse HEAD > evidence/vss
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: edition6-bench
+          path: evidence/
+          if-no-files-found: error
