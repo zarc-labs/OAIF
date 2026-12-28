@@ -2,7 +2,7 @@
 
 Status: experimental, independent of the frozen [edition 5 source](https://github.com/zarc-labs/OAIF/tree/f449a24253748631d7f4e4328a13a9897238bc16). No publication decision, protocol certification or product authorization follows from these examples.
 
-Start with [speed.json](speed.json), then [vehicle.json](vehicle.json) and [perception.json](perception.json). The latter two contain fictional evidence identifiers. The [work register](work.json) tracks edition 6 work only. Partial means an initial representation or check exists. Open includes earlier capabilities awaiting port or reassessment.
+Start with [speed.json](speed.json), then [vehicle.json](vehicle.json) and [perception.json](perception.json). The latter two contain fictional evidence identifiers. The [work register](work.json) tracks edition 6 work only. See the [integrated profile](PROFILE.md). Profile-implemented means a scoped rule with a schema, example and refusal test. External evidence and full qualification remain separate.
 
 ## Authoring and compatibility
 
@@ -28,6 +28,7 @@ The [workflow](../.github/workflows/edition6.yml) checks out the pinned external
 
 ```sh
 python verifier/edition6/check.py test edition6
+python verifier/edition6/integrated.py edition6
 python verifier/edition6/check.py validate edition6 edition6/vehicle.json
 python verifier/edition6/check.py diff edition6 edition6/speed.json edition6/vehicle.json
 ```

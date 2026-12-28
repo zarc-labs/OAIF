@@ -18,11 +18,12 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: zarc-labs/OAIF-verification
-          ref: be80e0f01ed19c3f73d3ac7fae0eaae3d8b3b40b
+          ref: 76465ed6bd0a8af7e1a7983cb819622304cf775b
           path: verifier
           persist-credentials: false
       - run: python -m pip install jsonschema==4.23.0 rfc8785==0.1.4
       - run: python verifier/edition6/check.py test edition6
+      - run: python verifier/edition6/integrated.py edition6
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: COVESA/vehicle_signal_specification

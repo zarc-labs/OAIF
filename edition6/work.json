@@ -3,525 +3,675 @@
     "id": "OA-01",
     "title": "Minimal contract",
     "priority": 0,
-    "status": "partial",
-    "surface": "contract"
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-01",
+    "rule": "Require an existing vehicle member with read access.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-02",
     "title": "Canonical representation",
     "priority": 0,
-    "status": "partial",
-    "surface": "RFC8785 digest"
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-02",
+    "rule": "Bind the complete contract by canonical digest.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-03",
     "title": "Global namespaces",
     "priority": 0,
-    "status": "partial",
-    "surface": "registry"
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-03",
+    "rule": "Delegate only complete namespace labels to the registered publisher.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-04",
     "title": "Compatibility",
     "priority": 0,
-    "status": "partial",
-    "surface": "diff"
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-04",
+    "rule": "Admit only compatible consumers within the specified major and inclusive minor interval.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-05",
     "title": "Profiles",
     "priority": 0,
-    "status": "open",
-    "surface": null
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-05",
+    "rule": "Resolve required profiles against the local edition vocabulary and their prerequisites.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-06",
     "title": "Extensions",
     "priority": 0,
-    "status": "open",
-    "surface": null
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-06",
+    "rule": "Required extensions must be recognized at their exact edition. Unknown informational extensions cannot change meaning.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-07",
     "title": "Equivalence and loss",
     "priority": 0,
-    "status": "partial",
-    "surface": "mapping"
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-07",
+    "rule": "Reject mandatory losses and a changed physical quantity.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-08",
     "title": "Dependencies",
     "priority": 0,
-    "status": "open",
-    "surface": null
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-08",
+    "rule": "Resolve declared dependencies in dependency-first order with no duplicates or dangling edges.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-09",
     "title": "Composition",
     "priority": 0,
-    "status": "open",
-    "surface": null
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-09",
+    "rule": "Connect a consumer only to an exact type, unit and semantic identity.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-10",
     "title": "Edition migration",
     "priority": 0,
-    "status": "open",
-    "surface": null
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-10",
+    "rule": "Migrate only the documented scalar property subset and preserve source identity, type and unit.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-11",
     "title": "Topology",
     "priority": 0,
-    "status": "partial",
-    "surface": "node"
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-11",
+    "rule": "Resolve a unique node and its zone in the declared vehicle.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-12",
     "title": "ECU and HPC",
     "priority": 0,
-    "status": "partial",
-    "surface": "node"
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-12",
+    "rule": "Require a recognized controller class and compatible CPU platform.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-13",
     "title": "Hardware abstraction",
     "priority": 0,
-    "status": "open",
-    "surface": null
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-13",
+    "rule": "Resolve every hardware capability against the selected platform.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-14",
     "title": "Resource budgets",
     "priority": 0,
-    "status": "partial",
-    "surface": "deployment"
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-14",
+    "rule": "Aggregate all selected placements with platform reservations before admission.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-15",
     "title": "Accelerators",
     "priority": 1,
-    "status": "open",
-    "surface": null
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-15",
+    "rule": "Require compatible accelerator precision and sufficient local memory.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-16",
     "title": "Thermal and energy",
     "priority": 1,
-    "status": "open",
-    "surface": null
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-16",
+    "rule": "Respect simultaneous thermal, power and energy budgets in milli-units.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-17",
     "title": "Virtualization",
     "priority": 1,
-    "status": "open",
-    "surface": null
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-17",
+    "rule": "Bind the guest to an available isolation mode and fit its placement inside the host.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-18",
     "title": "Network paths",
     "priority": 0,
-    "status": "open",
-    "surface": null
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-18",
+    "rule": "Require a loop-free routed path with per-hop capacity and bounded total latency.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-19",
     "title": "Partitioning",
     "priority": 1,
-    "status": "open",
-    "surface": null
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-19",
+    "rule": "Separate critical and noncritical memory using disjoint half-open byte ranges.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-20",
     "title": "Admission",
     "priority": 0,
-    "status": "partial",
-    "surface": "deployment"
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-20",
+    "rule": "Require a pinned deployment at or above the requested evidence grade.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-21",
     "title": "Synchronous calls",
     "priority": 0,
-    "status": "open",
-    "surface": null
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-21",
+    "rule": "Match synchronous responses to a request within the timeout.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-22",
     "title": "Async calls",
     "priority": 0,
-    "status": "open",
-    "surface": null
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-22",
+    "rule": "Accept each asynchronous completion at most once and only after submission.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-23",
     "title": "Events",
     "priority": 0,
-    "status": "partial",
-    "surface": "mapping"
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-23",
+    "rule": "Validate unique event IDs and strictly increasing per-source sequence numbers.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-24",
     "title": "Streams",
     "priority": 0,
-    "status": "partial",
-    "surface": "delivery"
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-24",
+    "rule": "Check stream continuity with explicit gap intervals and no duplicate deliveries.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-25",
     "title": "State",
     "priority": 0,
-    "status": "open",
-    "surface": null
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-25",
+    "rule": "Allow only reachable transitions from idle through active or degraded states.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-26",
     "title": "Sessions",
     "priority": 0,
-    "status": "partial",
-    "surface": "delivery"
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-26",
+    "rule": "Admit only legal subscription transitions during a live lease.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-27",
     "title": "Discovery",
     "priority": 0,
-    "status": "partial",
-    "surface": "service"
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-27",
+    "rule": "Negotiate the highest common edition with an explicitly discovered provider.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-28",
     "title": "Buffer ownership",
     "priority": 1,
-    "status": "partial",
-    "surface": "delivery"
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-28",
+    "rule": "Require exclusive producer-to-consumer transfer before read and exactly one final release.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-29",
     "title": "Retry and cancellation",
     "priority": 0,
-    "status": "open",
-    "surface": null
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-29",
+    "rule": "Preserve the idempotency key across bounded retries and acknowledge cancellation.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-30",
     "title": "Offline recovery",
     "priority": 0,
-    "status": "open",
-    "surface": null
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-30",
+    "rule": "Resume after the checkpoint with contiguous unique replay through the high watermark.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-31",
     "title": "Clock domains",
     "priority": 0,
-    "status": "partial",
-    "surface": "timing"
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-31",
+    "rule": "Correct clock offset and include uncertainty in a bounded synchronization error.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-32",
     "title": "Timing budgets",
     "priority": 0,
-    "status": "partial",
-    "surface": "timing"
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-32",
+    "rule": "Bound processing, queue, transport and synchronization latency together.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-33",
     "title": "Backpressure",
     "priority": 0,
-    "status": "open",
-    "surface": null
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-33",
+    "rule": "Account for all arrivals and report exactly the overflow for a drop-oldest queue.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-34",
     "title": "Degradation",
     "priority": 0,
-    "status": "partial",
-    "surface": "timing"
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-34",
+    "rule": "Apply the declared miss action at deadline violation.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-35",
     "title": "Transport preservation",
     "priority": 0,
-    "status": "partial",
-    "surface": "mapping"
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-35",
+    "rule": "Require delivery of mandatory transport properties or an explicit refusal.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-36",
     "title": "Package identity",
     "priority": 0,
-    "status": "partial",
-    "surface": "package"
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-36",
+    "rule": "Pin a unique package version and artifact digest for the selected campaign.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-37",
     "title": "Dependency closure",
     "priority": 0,
-    "status": "partial",
-    "surface": "package"
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-37",
+    "rule": "Verify dependency-first installation of the complete post-update set.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-38",
     "title": "Inventory",
     "priority": 0,
-    "status": "partial",
-    "surface": "inventory"
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-38",
+    "rule": "Match the declared starting inventory exactly, without duplicates.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-39",
     "title": "Campaigns",
     "priority": 0,
-    "status": "partial",
-    "surface": "update"
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-39",
+    "rule": "Permit successive rollout cohorts only after consent and health checks.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-40",
     "title": "Mixed versions",
     "priority": 0,
-    "status": "partial",
-    "surface": "update"
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-40",
+    "rule": "Prove pairwise co-existence for old, retained and new packages in both directions.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-41",
     "title": "Migration",
     "priority": 0,
-    "status": "partial",
-    "surface": "update"
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-41",
+    "rule": "Bind migration to the update and conserve each state field by injective rename.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-42",
     "title": "Rollback",
     "priority": 0,
-    "status": "partial",
-    "surface": "update"
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-42",
+    "rule": "Restore both inventory and original state after a failed health gate.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-43",
     "title": "Configuration",
     "priority": 1,
-    "status": "open",
-    "surface": null
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-43",
+    "rule": "Use compare-and-swap revision order and validate the parameter range.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-44",
     "title": "Entitlements",
     "priority": 1,
-    "status": "open",
-    "surface": null
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-44",
+    "rule": "Bind activation to an unexpired entitlement for the requested feature and vehicle.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-45",
     "title": "Retirement",
     "priority": 1,
-    "status": "open",
-    "surface": null
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-45",
+    "rule": "Retire only removed packages after the rollback support window.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-46",
     "title": "Safety trace",
     "priority": 0,
-    "status": "partial",
-    "surface": "assurance"
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-46",
+    "rule": "Trace a hazard to a requirement, verification case and referenced evidence.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-47",
     "title": "Assumptions",
     "priority": 0,
-    "status": "open",
-    "surface": null
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-47",
+    "rule": "Discharge timing assumptions and check the promised response.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-48",
     "title": "Containment",
     "priority": 0,
-    "status": "open",
-    "surface": null
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-48",
+    "rule": "Contain a fault inside the declared domain before its response bound.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-49",
     "title": "Authorization",
     "priority": 0,
-    "status": "partial",
-    "surface": "service"
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-49",
+    "rule": "Require a nonrevoked grant for this exact provider, member and operation.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-50",
     "title": "Trust boundaries",
     "priority": 0,
-    "status": "partial",
-    "surface": "assurance"
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-50",
+    "rule": "Require an explicit policy pin when crossing a trust boundary.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-51",
     "title": "Credentials",
     "priority": 1,
-    "status": "open",
-    "surface": null
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-51",
+    "rule": "Enforce credential validity and revocation at the decision instant.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-52",
     "title": "Attestation",
     "priority": 1,
-    "status": "open",
-    "surface": null
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-52",
+    "rule": "Match the expected measurement and reject stale attestation references.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-53",
     "title": "Evidence",
     "priority": 0,
-    "status": "partial",
-    "surface": "assurance"
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-53",
+    "rule": "Require evidence scoped to this contract and traced artifact.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-54",
     "title": "Privacy",
     "priority": 1,
-    "status": "partial",
-    "surface": "privacy"
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-54",
+    "rule": "Respect purpose, residency, retention and export constraints.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-55",
     "title": "Independent assurance",
     "priority": 0,
-    "status": "open",
-    "surface": null
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-55",
+    "rule": "Separate submitter and reviewer identifiers and bind the review reference. Identity is externally verified.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-56",
     "title": "Model contracts",
     "priority": 1,
-    "status": "partial",
-    "surface": "model"
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-56",
+    "rule": "Bind inference to the perception example model and runtime digests.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-57",
     "title": "Tensors",
     "priority": 1,
-    "status": "partial",
-    "surface": "model"
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-57",
+    "rule": "Compute dense tensor storage from shape, scalar precision and layout.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-58",
     "title": "Provenance",
     "priority": 1,
-    "status": "partial",
-    "surface": "model"
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-58",
+    "rule": "Link distinct training and evaluation datasets and their license references.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-59",
     "title": "Uncertainty",
     "priority": 1,
-    "status": "partial",
-    "surface": "model"
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-59",
+    "rule": "Admit only when the lower confidence bound meets the declared threshold.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-60",
     "title": "Fallback",
     "priority": 1,
-    "status": "partial",
-    "surface": "model"
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-60",
+    "rule": "Enforce fallback for out-of-domain or low-confidence input.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-61",
     "title": "Fusion",
     "priority": 1,
-    "status": "open",
-    "surface": null
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-61",
+    "rule": "Fuse distinct sources only within the skew bound.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-62",
     "title": "Frames",
     "priority": 0,
-    "status": "partial",
-    "surface": "model"
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-62",
+    "rule": "Transform millimetre positions into the vehicle frame with a right-handed signed axis permutation and translation.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-63",
     "title": "Autonomy",
     "priority": 1,
-    "status": "open",
-    "surface": null
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-63",
+    "rule": "Exit autonomous mode when outside the declared operating envelope.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-64",
     "title": "Robotics",
     "priority": 2,
-    "status": "open",
-    "surface": null
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-64",
+    "rule": "Keep each robot joint within position and velocity limits per sample.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-65",
     "title": "Digital twin",
     "priority": 1,
-    "status": "open",
-    "surface": null
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-65",
+    "rule": "Compare paired digital twin samples in the same unit within an absolute tolerance.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-66",
     "title": "Bidirectional mappings",
     "priority": 0,
-    "status": "open",
-    "surface": null
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-66",
+    "rule": "Require an unambiguous inverse for the supported VSS property mapping.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-67",
     "title": "Fidelity",
     "priority": 0,
-    "status": "partial",
-    "surface": "mapping"
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-67",
+    "rule": "Classify each projection with a declared limitation and no mandatory loss.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-68",
     "title": "Conversions",
     "priority": 0,
-    "status": "open",
-    "surface": null
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-68",
+    "rule": "Convert km/h to m/s and back using the exact rational factor 5/18.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-69",
     "title": "Independent tests",
     "priority": 0,
-    "status": "open",
-    "surface": null
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-69",
+    "rule": "Require different implementation identifiers and an identical wire sample. Organizational independence is external.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-70",
     "title": "Cross-language",
     "priority": 0,
-    "status": "open",
-    "surface": null
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-70",
+    "rule": "Match big-endian IEEE binary32 bytes to the declared centi-km/h value.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-71",
     "title": "Federation",
     "priority": 1,
-    "status": "partial",
-    "surface": "registry"
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-71",
+    "rule": "Resolve a federated namespace to one publisher with strictly advancing revision.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-72",
     "title": "Diff reports",
     "priority": 0,
-    "status": "partial",
-    "surface": "diff"
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-72",
+    "rule": "Match reported member removals to the baseline and classify the change.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-73",
     "title": "Interop evidence",
     "priority": 0,
-    "status": "partial",
-    "surface": "KUKSA smoke harness"
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-73",
+    "rule": "Bind the sample transcript to the contract and exact signal path.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-74",
     "title": "Compatibility matrix",
     "priority": 1,
-    "status": "open",
-    "surface": null
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-74",
+    "rule": "Permit only demonstrated subset claims in the compatibility matrix.",
+    "externalEvidence": "unassessed"
   },
   {
     "id": "OA-75",
     "title": "Governance",
     "priority": 0,
-    "status": "open",
-    "surface": null
+    "status": "profile-implemented",
+    "surface": "profile.json#/OA-75",
+    "rule": "Enforce distinct reviewers, quorum and separation from the proposer on a draft decision.",
+    "externalEvidence": "unassessed"
   }
 ]
