@@ -9,6 +9,4 @@ schemas, explicit trust and authority facets, deterministic canonicalization,
 and refusal of unsupported declarations. These checks do not certify the
 security of an external implementation.
 
-Report specification or validator issues through the repository’s supported
-security contact. Do not include secrets, proprietary supplier documents, or
-real vehicle data in an issue.
+Report suspected vulnerabilities using [GitHub private vulnerability reporting](https://github.com/zarc-labs/OAIF/security/advisories/new) when enabled. If it is unavailable, request a private contact from the maintainers through the public issue tracker without including vulnerability details. Ordinary specification questions can use the issue tracker. Do not include secrets, proprietary supplier documents or real vehicle data in public issues.
