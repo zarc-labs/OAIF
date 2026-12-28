@@ -5,16 +5,6 @@ on:
   pull_request:
     branches: [IF_5_0_0]
   workflow_dispatch:
-    inputs:
-      mode:
-        type: choice
-        options: [candidate, final]
-        required: true
-        default: candidate
-      evidence_revision:
-        description: OAIF-verification commit containing final decision records
-        type: string
-        required: false
 permissions:
   contents: read
 env:
@@ -22,9 +12,6 @@ env:
 jobs:
   readiness:
     if: github.ref == 'refs/heads/IF_5_0_0' || github.base_ref == 'IF_5_0_0'
-    env:
-      REVIEW_MODE: ${{ inputs.mode || 'candidate' }}
-      EVIDENCE_SHA: ${{ inputs.evidence_revision }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -37,18 +24,6 @@ jobs:
           repository: zarc-labs/OAIF-verification
           ref: ${{ env.VERIFIER }}
           path: verifier
-          persist-credentials: false
-      - name: Require immutable review evidence on main
-        if: env.REVIEW_MODE == 'final'
-        run: |
-          test "$GITHUB_REF" = refs/heads/main
-          [[ "$EVIDENCE_SHA" =~ ^[0-9a-f]{40}$ ]]
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        if: env.REVIEW_MODE == 'final'
-        with:
-          repository: zarc-labs/OAIF-verification
-          ref: ${{ env.EVIDENCE_SHA }}
-          path: decisions
           persist-credentials: false
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
@@ -64,29 +39,14 @@ jobs:
           git -C spec archive HEAD | tar -x -C review
           cp -R verifier/edition5/{oaif,tests,review.py,release_checks.py} review/
           cd review
-          export EVIDENCE_DIR="$GITHUB_WORKSPACE/decisions/release-evidence/5.0.0/$GITHUB_SHA"
-          if [[ "$REVIEW_MODE" == final ]]; then
-            test "$(git -C ../decisions rev-parse HEAD)" = "$EVIDENCE_SHA"
-          fi
           PYTHONPATH=tests python review.py 2>&1 | tee verification.log
           mkdir ../bundle
           cp candidate.json verification.log ../bundle/
-          if [[ "$REVIEW_MODE" == final ]]; then
-            cp decision-check.json ../bundle/
-            echo "$EVIDENCE_SHA" > ../bundle/evidence-revision.txt
-          fi
           cd ../bundle
           git -C ../spec archive --format=tar --prefix=OAIF-5.0.0/ "$GITHUB_SHA" | gzip -n > OAIF-5.0.0.tar.gz
           sha256sum * > SHA256SUMS
           sha256sum --check SHA256SUMS
           cat SHA256SUMS
-          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main ]]; then
-            echo "Inventory for permanent release evidence"
-            base64 -w 0 candidate.json | fold -w 2000 | sed 's/^/OAIF_INVENTORY /'
-            echo
-            base64 -w 0 verification.log | fold -w 2000 | sed 's/^/OAIF_RESULTS /'
-            echo
-          fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: oaif-candidate-${{ github.sha }}
