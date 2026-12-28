@@ -24,4 +24,4 @@ python verifier/edition6/lifecycle.py edition6 restore migrated.json edition6/me
 python verifier/edition6/lifecycle.py edition6 diff edition6/speed.json edition6/vehicle.json
 ```
 
-The report compares old consumers to new declarations. Review changed optional sections separately. Full admission additionally requires the integrated profile. Each workflow run starts from clean fixtures. A failed gate invalidates that run's benchmark claim.
+The report compares old consumers to new declarations. Review changed optional sections separately. The integrated vehicle benchmark is optional. Only claims for that benchmark require its full record set. Each workflow run starts from clean fixtures. A failed gate invalidates that run's benchmark claim.

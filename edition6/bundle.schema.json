@@ -120,7 +120,8 @@
           "streaming",
           "stateful",
           "privacy",
-          "energy"
+          "energy",
+          "sessions"
         ]
       },
       "minItems": 1,
@@ -301,6 +302,208 @@
           "ceilingMc"
         ],
         "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "session": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "member": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "provider": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "consumer": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "required": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "uniqueItems": true
+          },
+          "offered": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "uniqueItems": true
+          },
+          "clientMajors": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "serverMajors": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "selected": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "startNs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "nowNs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "leaseNs": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "trace": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "created",
+                "open",
+                "paused",
+                "offline",
+                "closed"
+              ]
+            },
+            "minItems": 1
+          },
+          "checkpoint": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "sequence": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "resume": {
+            "enum": [
+              "reject",
+              "replay",
+              "snapshot"
+            ]
+          },
+          "onFailure": {
+            "enum": [
+              "abort",
+              "degrade",
+              "retry"
+            ]
+          },
+          "attempt": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "maxRetries": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "member",
+          "provider",
+          "consumer",
+          "required",
+          "offered",
+          "clientMajors",
+          "serverMajors",
+          "selected",
+          "startNs",
+          "nowNs",
+          "leaseNs",
+          "trace",
+          "checkpoint",
+          "sequence",
+          "resume",
+          "onFailure",
+          "attempt",
+          "maxRetries"
+        ]
+      },
+      "minItems": 1
+    },
+    "link": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "producer": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "consumer": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "scaleNumerator": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "scaleDenominator": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "mandatory": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "uniqueItems": true
+          },
+          "loss": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "uniqueItems": true
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "producer",
+          "consumer",
+          "scaleNumerator",
+          "scaleDenominator",
+          "mandatory",
+          "loss"
+        ]
       },
       "minItems": 1
     }
@@ -1739,6 +1942,10 @@
     ],
     "energy": [
       "power"
+    ],
+    "sessions": [
+      "session",
+      "service"
     ]
   },
   "x-oaif-mappings": [
@@ -2436,6 +2643,26 @@
       "then": {
         "required": [
           "power"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "profiles"
+        ],
+        "properties": {
+          "profiles": {
+            "contains": {
+              "const": "sessions"
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "session",
+          "service"
         ]
       }
     }

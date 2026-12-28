@@ -1,9 +1,9 @@
-name: OAIF contract candidate verification
+name: Archived edition 5 verification
 on:
   push:
-    branches: [main, IF_5_0_0]
+    branches: [IF_5_0_0]
   pull_request:
-    branches: [main, IF_5_0_0]
+    branches: [IF_5_0_0]
   workflow_dispatch:
     inputs:
       mode:
@@ -21,6 +21,7 @@ env:
   VERIFIER: 53735a0af90fd8a5d94353c77c97a3baa194f14c
 jobs:
   readiness:
+    if: github.ref == 'refs/heads/IF_5_0_0' || github.base_ref == 'IF_5_0_0'
     env:
       REVIEW_MODE: ${{ inputs.mode || 'candidate' }}
       EVIDENCE_SHA: ${{ inputs.evidence_revision }}

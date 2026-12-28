@@ -1831,5 +1831,355 @@
         }
       ]
     }
+  },
+  {
+    "id": "links-ok",
+    "example": "links.json",
+    "expect": "PASS",
+    "set": {}
+  },
+  {
+    "id": "sessions-ok",
+    "example": "sessions.json",
+    "expect": "PASS",
+    "set": {}
+  },
+  {
+    "id": "SESSION-selected",
+    "example": "sessions.json",
+    "expect": "NEGOTIATION",
+    "set": {
+      "session/0/selected": 2
+    }
+  },
+  {
+    "id": "SESSION-nowNs",
+    "example": "sessions.json",
+    "expect": "LEASE",
+    "set": {
+      "session/0/nowNs": 200
+    }
+  },
+  {
+    "id": "SESSION-trace",
+    "example": "sessions.json",
+    "expect": "SESSION_STATE",
+    "set": {
+      "session/0/trace": [
+        "created",
+        "paused"
+      ]
+    }
+  },
+  {
+    "id": "SESSION-attempt",
+    "example": "sessions.json",
+    "expect": "RETRY_BUDGET",
+    "set": {
+      "session/0/attempt": 3
+    }
+  },
+  {
+    "id": "SESSION-sequence",
+    "example": "sessions.json",
+    "expect": "RESUME",
+    "set": {
+      "session/0/sequence": 4
+    }
+  },
+  {
+    "id": "SESSION-provider",
+    "example": "sessions.json",
+    "expect": "PROVIDER",
+    "set": {
+      "session/0/provider": "absent"
+    }
+  },
+  {
+    "id": "SESSION-offered",
+    "example": "sessions.json",
+    "expect": "NEGOTIATION",
+    "set": {
+      "session/0/offered": []
+    }
+  },
+  {
+    "id": "LINK-scale",
+    "example": "links.json",
+    "expect": "CONVERSION",
+    "set": {
+      "link/0/scaleNumerator": 6
+    }
+  },
+  {
+    "id": "LINK-loss",
+    "example": "links.json",
+    "expect": "LINK_LOSS",
+    "set": {
+      "link/0/loss": [
+        "frame"
+      ]
+    }
+  },
+  {
+    "id": "LINK-meaning",
+    "example": "links.json",
+    "expect": "LINK_TYPE",
+    "set": {
+      "contract/members/3/meaning": "wheel-speed"
+    }
+  },
+  {
+    "id": "EDGE-3-0",
+    "example": "mappings.json",
+    "expect": "PASS",
+    "set": {
+      "mapping/3/selector": "59:48:16"
+    }
+  },
+  {
+    "id": "EDGE-3-1",
+    "example": "mappings.json",
+    "expect": "PACKING",
+    "set": {
+      "mapping/3/selector": "60:48:16"
+    }
+  },
+  {
+    "id": "EDGE-2-0",
+    "example": "mappings.json",
+    "expect": "PASS",
+    "set": {
+      "mapping/2/selector": "2047:496:16"
+    }
+  },
+  {
+    "id": "EDGE-2-1",
+    "example": "mappings.json",
+    "expect": "PACKING",
+    "set": {
+      "mapping/2/selector": "2047:497:16"
+    }
+  },
+  {
+    "id": "EDGE-25-0",
+    "example": "mappings.json",
+    "expect": "PASS",
+    "set": {
+      "mapping/25/selector": "2047:48:16"
+    }
+  },
+  {
+    "id": "EDGE-25-1",
+    "example": "mappings.json",
+    "expect": "PACKING",
+    "set": {
+      "mapping/25/selector": "2048:48:16"
+    }
+  },
+  {
+    "id": "EDGE-30-0",
+    "example": "mappings.json",
+    "expect": "PASS",
+    "set": {
+      "mapping/30/selector": "536870911"
+    }
+  },
+  {
+    "id": "EDGE-30-1",
+    "example": "mappings.json",
+    "expect": "PROTO",
+    "set": {
+      "mapping/30/selector": "19000"
+    }
+  },
+  {
+    "id": "SIGNED-0",
+    "example": "speed.json",
+    "expect": "PASS",
+    "set": {
+      "contract/members/0/type": "int8",
+      "contract/members/0/range": [
+        "-128",
+        "127"
+      ]
+    }
+  },
+  {
+    "id": "SIGNED-1",
+    "example": "speed.json",
+    "expect": "RANGE",
+    "set": {
+      "contract/members/0/type": "int8",
+      "contract/members/0/range": [
+        "-128",
+        "128"
+      ]
+    }
+  },
+  {
+    "id": "UNSIGNED-0",
+    "example": "speed.json",
+    "expect": "PASS",
+    "set": {
+      "contract/members/0/type": "uint64",
+      "contract/members/0/range": [
+        "0",
+        "18446744073709551615"
+      ]
+    }
+  },
+  {
+    "id": "UNSIGNED-1",
+    "example": "speed.json",
+    "expect": "RANGE",
+    "set": {
+      "contract/members/0/type": "uint64",
+      "contract/members/0/range": [
+        "0",
+        "18446744073709551616"
+      ]
+    }
+  },
+  {
+    "id": "FLOAT-0",
+    "example": "speed.json",
+    "expect": "PASS",
+    "set": {
+      "contract/members/0/type": "float16",
+      "contract/members/0/range": [
+        "-65504",
+        "65504"
+      ]
+    }
+  },
+  {
+    "id": "FLOAT-1",
+    "example": "speed.json",
+    "expect": "RANGE",
+    "set": {
+      "contract/members/0/type": "float16",
+      "contract/members/0/range": [
+        "-65504",
+        "65505"
+      ]
+    }
+  },
+  {
+    "id": "BAD-FIELD",
+    "example": "typed.json",
+    "expect": "DUPLICATE_ID",
+    "set": {
+      "contract/types/3/fields/1/name": "temp"
+    }
+  },
+  {
+    "id": "BAD-ARRAY",
+    "example": "typed.json",
+    "expect": "SCHEMA",
+    "set": {
+      "contract/types/6/bound": 0
+    }
+  },
+  {
+    "id": "BAD-OPAQUE",
+    "example": "typed.json",
+    "expect": "SCHEMA",
+    "set": {
+      "contract/types/10/bound": 0
+    }
+  },
+  {
+    "id": "BAD-QUANTITY",
+    "example": "typed.json",
+    "expect": "SCHEMA",
+    "set": {
+      "contract/members/0/quantity/resolutionDenominator": 0
+    }
+  },
+  {
+    "id": "BAD-FLOW",
+    "example": "typed.json",
+    "expect": "SCHEMA",
+    "set": {
+      "contract/members/2/flow/lifetimeNs": 0
+    }
+  },
+  {
+    "id": "BAD-ORDER",
+    "example": "typed.json",
+    "expect": "SCHEMA",
+    "set": {
+      "contract/members/0/wire/order": "unspecified"
+    }
+  },
+  {
+    "id": "BAD-QUALITY",
+    "example": "typed.json",
+    "expect": "SCHEMA",
+    "set": {
+      "contract/members/0/quality": [
+        "valid",
+        "valid"
+      ]
+    }
+  },
+  {
+    "id": "BAD-SIGNATURE",
+    "example": "typed.json",
+    "expect": "VOID",
+    "set": {
+      "contract/members/1/call/inputs/0/type": "void"
+    }
+  },
+  {
+    "id": "BAD-ERROR",
+    "example": "typed.json",
+    "expect": "UNRESOLVED",
+    "set": {
+      "contract/members/1/call/errors/0/type": "@Absent"
+    }
+  },
+  {
+    "id": "BAD-ATOMIC",
+    "example": "typed.json",
+    "expect": "SCHEMA",
+    "set": {
+      "contract/members/1/call/atomicity": "partial"
+    }
+  },
+  {
+    "id": "BAD-TIME",
+    "example": "typed.json",
+    "expect": "SCHEMA",
+    "set": {
+      "contract/members/1/call/timeoutNs": 0
+    }
+  },
+  {
+    "id": "OLD-FORMAT",
+    "example": "speed.json",
+    "expect": "SCHEMA",
+    "set": {
+      "format": "oaif/6.0.0-dev"
+    }
+  },
+  {
+    "id": "UNKNOWN-TYPE",
+    "example": "speed.json",
+    "expect": "SCHEMA",
+    "set": {
+      "contract/members/0/type": "invalid"
+    }
+  },
+  {
+    "id": "UNKNOWN-PROFILE",
+    "example": "speed.json",
+    "expect": "SCHEMA",
+    "set": {
+      "profiles": [
+        "unknown"
+      ]
+    }
   }
 ]
