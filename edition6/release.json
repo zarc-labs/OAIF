@@ -7,7 +7,7 @@
     "owner": "pending"
   },
   "dependencies": {
-    "verifier": "158db7b642ae22fdc9d1659512df105545f25e05",
+    "verifier": "e3abfa19259351655c8884bd89a5faec5eea93ac",
     "vss": "249dc03f3d75f96218c95483df0a32a2c3535964",
     "broker": "92855fc390566f28bf60fe193b82be7a624777b2",
     "up": "681e31b94530a3fd12cd4d690261e1ead6219a4d"
