@@ -2,7 +2,7 @@
 
 **6.0.1 · specification candidate · publication pending**
 
-Define a portable interface, state which profile constraints apply and reject conversions that lose required meaning. This repository contains declarations, specification text and portable vectors. The [external verifier](https://github.com/zarc-labs/OAIF-verification/tree/e3abfa19259351655c8884bd89a5faec5eea93ac/edition6) implements the checks.
+Define a portable interface, state which profile constraints apply and reject conversions that lose required meaning. This repository contains declarations, specification text and portable vectors. The [external verifier](https://github.com/zarc-labs/OAIF-verification/tree/e46f7f6dbc4040c0819d9e005172fd458fe095f4/edition6) implements the checks.
 
 See the [release notes](RELEASE_NOTES.md) for scope, migration and verification. The version identifies the proposed payload. Publication remains pending.
 
