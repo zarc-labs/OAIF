@@ -18,8 +18,8 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: zarc-labs/OAIF-verification
-          ref: 2d1fd39ad5b9eed827eccdb28f147cf18abd891b
+          ref: 7416b268d9e768ab6ecf6e0363c6cf4cab17ea27
           path: verifier
           persist-credentials: false
       - run: python -m pip install jsonschema==4.23.0 rfc8785==0.1.4
-      - run: git -C verifier rev-parse HEAD
+      - run: python verifier/edition6/check.py test edition6

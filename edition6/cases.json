@@ -1,0 +1,280 @@
+[
+  {
+    "id": "E6-1",
+    "example": "speed.json",
+    "expect": "PASS",
+    "set": {}
+  },
+  {
+    "id": "E6-2",
+    "example": "vehicle.json",
+    "expect": "PASS",
+    "set": {}
+  },
+  {
+    "id": "E6-3",
+    "example": "perception.json",
+    "expect": "PASS",
+    "set": {}
+  },
+  {
+    "id": "E6-4",
+    "example": "vehicle.json",
+    "expect": "SCHEMA",
+    "set": {
+      "format": "oaif/3.0.0"
+    }
+  },
+  {
+    "id": "E6-5",
+    "example": "vehicle.json",
+    "expect": "SEMANTIC_DRIFT",
+    "set": {
+      "contract/members/0/meaning": "wheel-speed"
+    }
+  },
+  {
+    "id": "E6-6",
+    "example": "vehicle.json",
+    "expect": "KIND",
+    "set": {
+      "contract/members/0/kind": "stream"
+    }
+  },
+  {
+    "id": "E6-7",
+    "example": "vehicle.json",
+    "expect": "LEAF_MISMATCH",
+    "set": {
+      "mapping/0/unit": "m/s"
+    }
+  },
+  {
+    "id": "E6-8",
+    "example": "vehicle.json",
+    "expect": "UNKNOWN_LEAF",
+    "set": {
+      "mapping/0/selector": "Vehicle"
+    }
+  },
+  {
+    "id": "E6-9",
+    "example": "vehicle.json",
+    "expect": "MANDATORY_LOSS",
+    "set": {
+      "mapping/0/mandatory": [
+        "authorization"
+      ]
+    }
+  },
+  {
+    "id": "E6-10",
+    "example": "vehicle.json",
+    "expect": "UNKNOWN_MEMBER",
+    "set": {
+      "mapping/0/member": "x"
+    }
+  },
+  {
+    "id": "E6-11",
+    "example": "vehicle.json",
+    "expect": "DENIED",
+    "set": {
+      "service/0/revoked": true
+    }
+  },
+  {
+    "id": "E6-12",
+    "example": "vehicle.json",
+    "expect": "DENIED",
+    "set": {
+      "service/0/authorized": false
+    }
+  },
+  {
+    "id": "E6-13",
+    "example": "vehicle.json",
+    "expect": "CAPABILITY",
+    "set": {
+      "service/0/required": [
+        "write"
+      ]
+    }
+  },
+  {
+    "id": "E6-14",
+    "example": "vehicle.json",
+    "expect": "STALE",
+    "set": {
+      "timing/0/age_ns": 191
+    }
+  },
+  {
+    "id": "E6-15",
+    "example": "vehicle.json",
+    "expect": "DEADLINE",
+    "set": {
+      "timing/0/stages_ns": [
+        91
+      ]
+    }
+  },
+  {
+    "id": "E6-16",
+    "example": "vehicle.json",
+    "expect": "CAPACITY",
+    "set": {
+      "deployment/0/memory": 4097
+    }
+  },
+  {
+    "id": "E6-17",
+    "example": "vehicle.json",
+    "expect": "PLACEMENT",
+    "set": {
+      "deployment/0/contract": "sha256:9999999999999999999999999999999999999999999999999999999999999999"
+    }
+  },
+  {
+    "id": "E6-18",
+    "example": "vehicle.json",
+    "expect": "INVENTORY",
+    "set": {
+      "inventory/0/installed": [
+        "x"
+      ]
+    }
+  },
+  {
+    "id": "E6-19",
+    "example": "vehicle.json",
+    "expect": "DEPENDENCY",
+    "set": {
+      "package/1/dependencies": [
+        "new"
+      ]
+    }
+  },
+  {
+    "id": "E6-20",
+    "example": "vehicle.json",
+    "expect": "MISSING_DEP",
+    "set": {
+      "package/1/dependencies": [
+        "old"
+      ]
+    }
+  },
+  {
+    "id": "E6-21",
+    "example": "vehicle.json",
+    "expect": "TARGET",
+    "set": {
+      "package/1/hardware": "x"
+    }
+  },
+  {
+    "id": "E6-22",
+    "example": "vehicle.json",
+    "expect": "MIXED_VERSION",
+    "set": {
+      "update/0/compatible": []
+    }
+  },
+  {
+    "id": "E6-23",
+    "example": "vehicle.json",
+    "expect": "HOLD",
+    "set": {
+      "update/0/healthy": false
+    }
+  },
+  {
+    "id": "E6-24",
+    "example": "vehicle.json",
+    "expect": "UPDATE",
+    "set": {
+      "update/0/from": "other"
+    }
+  },
+  {
+    "id": "E6-25",
+    "example": "vehicle.json",
+    "expect": "EXPORT",
+    "set": {
+      "privacy/0/export": true
+    }
+  },
+  {
+    "id": "E6-26",
+    "example": "vehicle.json",
+    "expect": "REGISTRY",
+    "set": {
+      "registry/0/namespace": "other"
+    }
+  },
+  {
+    "id": "E6-27",
+    "example": "vehicle.json",
+    "expect": "SCHEMA",
+    "set": {
+      "assurance/0/evidence": "abc"
+    }
+  },
+  {
+    "id": "E6-28",
+    "example": "perception.json",
+    "expect": "REPLAY",
+    "set": {
+      "delivery/0/sequence": 1
+    }
+  },
+  {
+    "id": "E6-29",
+    "example": "perception.json",
+    "expect": "GAP",
+    "set": {
+      "delivery/0/sequence": 3
+    }
+  },
+  {
+    "id": "E6-30",
+    "example": "perception.json",
+    "expect": "INACTIVE",
+    "set": {
+      "delivery/0/released": true
+    }
+  },
+  {
+    "id": "E6-31",
+    "example": "perception.json",
+    "expect": "FALLBACK",
+    "set": {
+      "model/0/confidence_ppm": 1
+    }
+  },
+  {
+    "id": "E6-32",
+    "example": "perception.json",
+    "expect": "MODEL",
+    "set": {
+      "model/0/threshold_ppm": 1000001
+    }
+  },
+  {
+    "id": "E6-33",
+    "example": "perception.json",
+    "expect": "EVENT_LOSS",
+    "set": {
+      "mapping/0/loss": []
+    }
+  },
+  {
+    "id": "E6-34",
+    "example": "perception.json",
+    "expect": "EVENT",
+    "set": {
+      "mapping/0/member": "frames"
+    }
+  }
+]

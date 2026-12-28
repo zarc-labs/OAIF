@@ -31,9 +31,13 @@ A passing OAIF validator proves only that a declaration satisfies the OAIF contr
 Claims about a named implementation, native binding, protocol compatibility or qualification are out of
 scope for this repository and must be made, if needed, by the realization or verification repository.
 
-## Status
+## Edition 6 development
 
-This branch is the OAIF 5.0.0 contract-only release candidate. Its local gates authorize contract review
+Start with the [experimental edition 6 bundle](edition6/README.md). Files outside edition6 retain the edition 5 baseline except for this orientation and the development workflow. Edition 5 inventory and release checks do not authorize this branch.
+
+## Edition 5 baseline
+
+The original baseline is the OAIF 5.0.0 contract-only release candidate. Its local gates authorize contract review
 of this repository only; they are not production authorization for any realization.
 
 ## Verification
