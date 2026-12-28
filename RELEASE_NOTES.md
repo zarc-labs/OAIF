@@ -1,0 +1,19 @@
+# OAIF 6.0.0 release notes
+
+Prepared for review. The proposed tag is v6.0.0. No publication or product approval is implied.
+
+## Scope
+
+Edition 6 defines a JSON interface language with named types, typed operations, streaming and explicit refusal rules. Profiles are composable. The core [speed example](edition6/speed.json) has no deployment or governance dependency. The [mapping catalogue](edition6/bundle.schema.json) identifies 32 limited projection subsets. These descriptions do not promise native stacks or full specification equivalence.
+
+The distribution includes schemas, normative text, portable vectors, integration boundaries, trace records and one legacy migration fixture. The 75-record integrated profile is an optional benchmark. Its safety, reviewer, approval and evidence values are fictional. The [work register](edition6/work.json) preserves open implementation and independent evidence needs.
+
+## Migration
+
+Use the exact format oaif/6.0.0. Do not change only the version field on older contracts. Member identities, units, meaning, constraints, extension dependencies and mapping losses must be checked again. The supported migration handles a read-only float32 property with explicit meanings and range. Unsupported fields stop conversion. See [migration commands](edition6/INTEGRATION.md). Keep the original documents and deployment in place until the new consumer accepts the migrated contract. Roll back by restoring the original artifacts.
+
+## Evidence and limits
+
+The release workflow verifies declaration vectors and an isolated synthetic bench. It covers a VSS vehicle-speed leaf, KUKSA readback, local ROS 2 delivery, selected serialized messages and in-memory update recovery. It does not establish independent supplier interoperability, full vehicle behavior, safety certification, regulatory compliance or rights clearance.
+
+Verify the ZIP against its adjacent SHA-256 file from the same trusted run. After extraction, run sha256sum -c SHA256SUMS from the OAIF-6.0.0 directory. File checksums establish byte agreement only. Review [provenance](edition6/provenance.json) and the [release checklist](RELEASE_CHECKLIST.md) separately.

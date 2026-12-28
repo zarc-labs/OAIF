@@ -52,3 +52,7 @@ Digital twin arrays use aligned sample order, identical units, equal lengths and
 ## Change rules
 
 Compare the same contract identity in the old-consumer direction. Existing member changes, including signature, constraints and named type definition changes, are breaking. Pure member additions are compatible at that scope. A changed deployment, profile, extension, mapping or other side section requires explicit reassessment even when the member result is compatible. Version numbers do not bypass admission. Unsupported historical fields must cause migration refusal. See INTEGRATION.md for the reversible subset.
+
+## Release clarifications
+
+Require unique member/provider pairs, unique installed package IDs and an initially closed dependency set on the correct hardware. Check every offline-to-open reconnection, including when a later transition closes the session. Local links form an acyclic directed graph. For frame selectors compare each decimal component numerically when detecting duplicates, so leading zeros cannot create a distinct mapping.

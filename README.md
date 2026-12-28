@@ -1,8 +1,10 @@
 # OAIF · Open Automotive Interface Framework
 
-**6.0.0-rc.1 · specification candidate · publication pending**
+**6.0.0 · specification candidate · publication pending**
 
-Define a portable interface, state which profile constraints apply and reject conversions that lose required meaning. This repository contains declarations, specification text and portable vectors. The [external verifier](https://github.com/zarc-labs/OAIF-verification/tree/db5d0a421dfd52457816a9bf2b4f13b4819bde63/edition6) implements the checks.
+Define a portable interface, state which profile constraints apply and reject conversions that lose required meaning. This repository contains declarations, specification text and portable vectors. The [external verifier](https://github.com/zarc-labs/OAIF-verification/tree/158db7b642ae22fdc9d1659512df105545f25e05/edition6) implements the checks.
+
+See the [release notes](RELEASE_NOTES.md) for scope, migration and verification. The version identifies the proposed payload. Publication remains pending.
 
 ## Start small
 
@@ -14,7 +16,7 @@ Define a portable interface, state which profile constraints apply and reject co
 | Define composite data or calls | [Typed sensor example](edition6/typed.json) |
 | Compose signals or reconnect a session | [Links](edition6/links.json) and [sessions](edition6/sessions.json) |
 | Inspect target subsets | [Mapping examples](edition6/mappings.json) and [tested limits](edition6/INTEGRATION.md) |
-| Run conformance checks | [Commands](edition6/README.md) and [CI](.github/workflows/edition6.yml) |
+| Run conformance checks | [Commands](edition6/README.md) and [CI](https://github.com/zarc-labs/OAIF/actions/workflows/edition6.yml) |
 | Audit coverage | [Requirement trace](edition6/trace.json) and [75-item register](edition6/work.json) |
 | Review release status | [Manifest](edition6/release.json) and [checklist](RELEASE_CHECKLIST.md) |
 

@@ -2181,5 +2181,154 @@
         "unknown"
       ]
     }
+  },
+  {
+    "id": "RELEASE-PROVIDER",
+    "example": "vehicle.json",
+    "expect": "DUPLICATE_PROVIDER",
+    "set": {
+      "service": [
+        {
+          "member": "speed",
+          "provider": "bench",
+          "discovered": true,
+          "authorized": true,
+          "revoked": false,
+          "supported": [
+            "read"
+          ],
+          "required": [
+            "read"
+          ]
+        },
+        {
+          "member": "speed",
+          "provider": "bench",
+          "discovered": true,
+          "authorized": true,
+          "revoked": false,
+          "supported": [
+            "read"
+          ],
+          "required": [
+            "read"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "RELEASE-DUPLICATE",
+    "example": "vehicle.json",
+    "expect": "DUPLICATE_INSTALL",
+    "set": {
+      "inventory/0/installed": [
+        "old",
+        "old"
+      ]
+    }
+  },
+  {
+    "id": "RELEASE-PLATFORM",
+    "example": "vehicle.json",
+    "expect": "INITIAL_PLATFORM",
+    "set": {
+      "package/0/hardware": "other"
+    }
+  },
+  {
+    "id": "RELEASE-DEPENDENCY",
+    "example": "vehicle.json",
+    "expect": "INITIAL_DEP",
+    "set": {
+      "package/0/dependencies": [
+        "new"
+      ]
+    }
+  },
+  {
+    "id": "RELEASE-CYCLE",
+    "example": "links.json",
+    "expect": "LINK_CYCLE",
+    "set": {
+      "link": [
+        {
+          "producer": "speed",
+          "consumer": "converted",
+          "scaleNumerator": 5,
+          "scaleDenominator": 18,
+          "mandatory": [
+            "meaning",
+            "frame"
+          ],
+          "loss": []
+        },
+        {
+          "producer": "converted",
+          "consumer": "speed",
+          "scaleNumerator": 18,
+          "scaleDenominator": 5,
+          "mandatory": [
+            "meaning",
+            "frame"
+          ],
+          "loss": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "RELEASE-RECONNECT",
+    "example": "sessions.json",
+    "expect": "RESUME",
+    "set": {
+      "session/0/trace": [
+        "created",
+        "open",
+        "offline",
+        "open",
+        "closed"
+      ],
+      "session/0/sequence": 7
+    }
+  },
+  {
+    "id": "RELEASE-SELECTOR",
+    "example": "mappings.json",
+    "expect": "COLLISION",
+    "set": {
+      "mapping": [
+        {
+          "target": "CAN",
+          "edition": "OAIF CAN subset 1",
+          "member": "property",
+          "selector": "291:0:16",
+          "loss": [
+            "identity"
+          ],
+          "mandatory": [
+            "meaning"
+          ],
+          "datatype": "uint16",
+          "meaning": "sample",
+          "unit": "1"
+        },
+        {
+          "target": "CAN",
+          "edition": "OAIF CAN subset 1",
+          "member": "property",
+          "selector": "0291:0:16",
+          "loss": [
+            "identity"
+          ],
+          "mandatory": [
+            "meaning"
+          ],
+          "datatype": "uint16",
+          "meaning": "sample",
+          "unit": "1"
+        }
+      ]
+    }
   }
 ]

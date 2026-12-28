@@ -1,5 +1,4 @@
 {
-  "candidate": "6.0.0-rc.1",
   "format": "oaif/6.0.0",
   "publication": "blocked",
   "decisions": {
@@ -8,7 +7,7 @@
     "owner": "pending"
   },
   "dependencies": {
-    "verifier": "db5d0a421dfd52457816a9bf2b4f13b4819bde63",
+    "verifier": "158db7b642ae22fdc9d1659512df105545f25e05",
     "vss": "249dc03f3d75f96218c95483df0a32a2c3535964",
     "broker": "92855fc390566f28bf60fe193b82be7a624777b2",
     "up": "681e31b94530a3fd12cd4d690261e1ead6219a4d"
@@ -38,6 +37,18 @@
     "edition6/vehicle.json": "informative",
     "edition6/work.json": "informative",
     "edition6/result.schema.json": "normative",
-    "edition6/result-cases.json": "conformance"
-  }
+    "edition6/result-cases.json": "conformance",
+    "edition6/provenance.json": "control"
+  },
+  "version": "6.0.0",
+  "proposedTag": "v6.0.0",
+  "distribution": [
+    "LICENSE",
+    "NOTICE",
+    "README.md",
+    "VERSION",
+    "RELEASE_CHECKLIST.md",
+    "RELEASE_NOTES.md",
+    "examples/temperature.json"
+  ]
 }
