@@ -1,5 +1,5 @@
 {
-  "format": "oaif/6.0.0-dev",
+  "format": "oaif/6.0.0",
   "contract": {
     "id": "org.example.perception",
     "version": "1.0.0",
