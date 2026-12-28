@@ -2330,5 +2330,69 @@
         }
       ]
     }
+  },
+  {
+    "id": "SAFE-OFFSET-HIGH",
+    "example": "typed.json",
+    "set": {
+      "contract/types/2/offset": 9007199254740992
+    },
+    "expect": "SCHEMA"
+  },
+  {
+    "id": "SAFE-OFFSET-LOW",
+    "example": "typed.json",
+    "set": {
+      "contract/types/2/offset": -9007199254740992
+    },
+    "expect": "SCHEMA"
+  },
+  {
+    "id": "SAFE-OFFSET-EDGE",
+    "example": "typed.json",
+    "set": {
+      "contract/types/2/offset": 9007199254740991
+    },
+    "expect": "PASS"
+  },
+  {
+    "id": "SAFE-TIME",
+    "example": "vehicle.json",
+    "set": {
+      "timing/0/age_ns": 9007199254740992
+    },
+    "expect": "SCHEMA"
+  },
+  {
+    "id": "SAFE-CAPACITY",
+    "example": "vehicle.json",
+    "set": {
+      "node/0/cpu": 9007199254740992
+    },
+    "expect": "SCHEMA"
+  },
+  {
+    "id": "SAFE-SEQUENCE",
+    "example": "perception.json",
+    "set": {
+      "delivery/0/sequence": 9007199254740992
+    },
+    "expect": "SCHEMA"
+  },
+  {
+    "id": "SAFE-REVISION",
+    "example": "vehicle.json",
+    "set": {
+      "registry/0/revision": 9007199254740992
+    },
+    "expect": "SCHEMA"
+  },
+  {
+    "id": "SAFE-MODEL",
+    "example": "perception.json",
+    "set": {
+      "model/0/threshold_ppm": 9007199254740992
+    },
+    "expect": "SCHEMA"
   }
 ]
