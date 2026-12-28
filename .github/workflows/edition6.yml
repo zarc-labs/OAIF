@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: zarc-labs/OAIF-verification
-          ref: e3abfa19259351655c8884bd89a5faec5eea93ac
+          ref: e46f7f6dbc4040c0819d9e005172fd458fe095f4
           path: verifier
           persist-credentials: false
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
@@ -108,6 +108,6 @@ jobs:
       - run: python verifier/edition6/distribute.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: OAIF-6.0.0-review
+          name: OAIF-6.0.1-review
           path: evidence/
           if-no-files-found: error

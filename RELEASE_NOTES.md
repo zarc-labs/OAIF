@@ -1,6 +1,10 @@
-# OAIF 6.0.0 release notes
+# OAIF 6.0.1 release notes
 
-Published as v6.0.0 by owner direction. The standard review process remains blocked: no independent review, rights clearance or product approval is recorded or implied. The tag assets predate the later integer-bound and operator-guidance corrections on main, so compare the archive with this repository before implementing a boundary rule from the bundle alone.
+Release 6.0.1 carries the specification documents as they stand on `main`, including the integer-bound corrections and the later fixtures that the published `v6.0.0` archive predates. The contract format is unchanged at `oaif/6.0.0`, so consumers validate the same format; only the release version moved.
+
+`v6.0.0` remains published and is superseded by `v6.0.1`. Its assets were built from an older `main` revision and are not rewritten in place; compare the archive with this repository before implementing a boundary rule from it alone.
+
+Publication is owner-directed. The standard review process remains blocked: no independent review, rights clearance or product approval is recorded or implied, and these documents are not evidence that any untested implementation is functionally verified.
 
 ## Scope
 
@@ -16,4 +20,4 @@ Use the exact format oaif/6.0.0. Do not change only the version field on older c
 
 The release workflow verifies declaration vectors and an isolated synthetic bench. It covers a VSS vehicle-speed leaf, KUKSA readback, local ROS 2 delivery, selected serialized messages and in-memory update recovery. It does not establish independent supplier interoperability, full vehicle behavior, safety certification, regulatory compliance or rights clearance.
 
-Verify the ZIP against its adjacent SHA-256 file from the same trusted run. After extraction, run sha256sum -c SHA256SUMS from the OAIF-6.0.0 directory. File checksums establish byte agreement only. Review [provenance](edition6/provenance.json) and the [release checklist](RELEASE_CHECKLIST.md) separately.
+Verify the ZIP against its adjacent SHA-256 file from the same trusted run. After extraction, run sha256sum -c SHA256SUMS from the OAIF-6.0.1 directory. File checksums establish byte agreement only. Review [provenance](edition6/provenance.json) and the [release checklist](RELEASE_CHECKLIST.md) separately.

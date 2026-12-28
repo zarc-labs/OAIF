@@ -1,5 +1,5 @@
 name: Bug report
-description: Report a defect in the OAIF 6.0.0 candidate. Suspected vulnerabilities must NOT be filed here; see SECURITY.md.
+description: Report a defect in the OAIF 6.0.1 candidate. Suspected vulnerabilities must NOT be filed here; see SECURITY.md.
 title: "[bug]: "
 labels: []
 body:
@@ -21,7 +21,7 @@ body:
     attributes:
       label: Contract version
       description: The candidate contract version the defect was observed on.
-      placeholder: 6.0.0
+      placeholder: 6.0.1
     validations:
       required: true
   - type: input

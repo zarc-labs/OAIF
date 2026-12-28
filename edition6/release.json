@@ -7,7 +7,7 @@
     "owner": "pending"
   },
   "dependencies": {
-    "verifier": "e3abfa19259351655c8884bd89a5faec5eea93ac",
+    "verifier": "e46f7f6dbc4040c0819d9e005172fd458fe095f4",
     "vss": "249dc03f3d75f96218c95483df0a32a2c3535964",
     "broker": "92855fc390566f28bf60fe193b82be7a624777b2",
     "up": "681e31b94530a3fd12cd4d690261e1ead6219a4d"
@@ -42,8 +42,8 @@
     "edition6/genesis-zonal.json": "informative",
     "edition6/migrated-temperature.json": "informative"
   },
-  "version": "6.0.0",
-  "proposedTag": "v6.0.0",
+  "version": "6.0.1",
+  "proposedTag": "v6.0.1",
   "distribution": [
     "LICENSE",
     "NOTICE",

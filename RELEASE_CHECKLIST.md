@@ -8,7 +8,7 @@
 
 ## Review packet
 
-Download OAIF-6.0.0-review from a successful push on main at the proposed revision. Verify its SHA256SUMS and the ZIP's inner checksums. Compare candidate.json with Git and confirm source and verifier revisions. Review vectors.json, matrix.json, result.json, integration transcripts, open limitations and the referenced licenses. Keep the downloaded packet immutable.
+Download OAIF-6.0.1-review from a successful push on main at the proposed revision. Verify its SHA256SUMS and the ZIP's inner checksums. Compare candidate.json with Git and confirm source and verifier revisions. Review vectors.json, matrix.json, result.json, integration transcripts, open limitations and the referenced licenses. Keep the downloaded packet immutable.
 
 Copy review-request.json outside the evidence directory. Keep subject unchanged and record the real independentReview entries, rights record and finally owner record. Each record requires identity, organization, date, authority, evidence reference, decision and subjectDigest. Use the sha256: digest of RFC 8785 canonical JSON for the subject. Require two distinct non-author independent reviewers, each with conflictFree true. Record unresolved objections. An owner approval must bind reviewsDigest to the canonical array [independentReview, rights]. An approved decision uses the literal approved. Keep dissent and review history independently available.
 

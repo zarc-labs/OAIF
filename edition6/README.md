@@ -1,12 +1,12 @@
 # OAIF 6 admission rules
 
-Status: 6.0.0 candidate, independent of the frozen [edition 5 source](https://github.com/zarc-labs/OAIF/tree/f449a24253748631d7f4e4328a13a9897238bc16). No publication decision, protocol certification or product authorization follows from these examples.
+Status: 6.0.1 candidate, independent of the frozen [edition 5 source](https://github.com/zarc-labs/OAIF/tree/f449a24253748631d7f4e4328a13a9897238bc16). No publication decision, protocol certification or product authorization follows from these examples.
 
 Start with [speed.json](speed.json), then [vehicle.json](vehicle.json) and [perception.json](perception.json). The latter two contain fictional evidence identifiers. The [work register](work.json) tracks edition 6 work only. See the [integrated profile](PROFILE.md). Profile-implemented means a scoped rule with a schema, example and refusal test. External evidence and full qualification remain separate.
 
 ## Evidence and scope
 
-Read the [profile rules](PROFILE.md), [tested integration subsets](INTEGRATION.md), [work register](work.json) and [draft governance procedure](GOVERNANCE.md). The OAIF-6.0.0-review workflow artifact contains matrix.json and its supporting transcripts. Declaration checks cover all 75 items. The bench array names narrower demonstration evidence where available. Empty arrays mean declaration coverage only. The remaining field identifies the next evidence or implementation dependency, not an assertion of qualification.
+Read the [profile rules](PROFILE.md), [tested integration subsets](INTEGRATION.md), [work register](work.json) and [draft governance procedure](GOVERNANCE.md). The OAIF-6.0.1-review workflow artifact contains matrix.json and its supporting transcripts. Declaration checks cover all 75 items. The bench array names narrower demonstration evidence where available. Empty arrays mean declaration coverage only. The remaining field identifies the next evidence or implementation dependency, not an assertion of qualification.
 
 ## Authoring and compatibility
 
@@ -51,7 +51,7 @@ Use [result.schema.json](result.schema.json) for a scoped report. Every result n
 
 Level requirements accumulate. L1 requires contract evidence. L2 adds projection evidence and the exact target edition and direction. L3 adds wire evidence and distinct implementation and organization identifiers. L4 adds deployment evidence and a review of the bundle digest. A passing L4 report requires an accepted decision. The identity, independence, scope and substance of every external claim require separate review.
 
-The OAIF-6.0.0-review artifact includes result.json and speed.json for a single L1 core example. After unpacking to evidence, verify the references with the pinned verifier.
+The OAIF-6.0.1-review artifact includes result.json and speed.json for a single L1 core example. After unpacking to evidence, verify the references with the pinned verifier.
 
 ```sh
 python verifier/edition6/results.py edition6 evidence/result.json evidence/speed.json evidence
