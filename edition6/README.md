@@ -44,3 +44,17 @@ python verifier/edition6/check.py diff edition6 edition6/speed.json edition6/veh
 L1 requires a named edition, profile and reproducible contract results. L2 additionally requires mapping fidelity and target-specific refusal evidence. L3 requires independent producer and consumer results with wire evidence and versions. L4 requires deployment-specific measurements, traceable safety and security evidence and independent review. No level is awarded by this draft.
 
 For each change submit scope, ownership, normative rule, schema, canonical form, migration, positive and refusal cases, external implementation and rights provenance. Record reviewed evidence for the exact revision and any outstanding limitations before closing a work item. Keep runtime code outside OAIF.
+
+## Portable results
+
+Use [result.schema.json](result.schema.json) for a scoped report. Every result names an exact subject, revision, verifier and attempt. Profiles include core. Each check has a unique ID and a passing report requires the expected and observed outcomes to match. Supply JSON evidence under the selected evidence directory. Each digest covers canonical JSON. The checker rejects paths outside that directory. A report alone grants no release or certification authority.
+
+Level requirements accumulate. L1 requires contract evidence. L2 adds projection evidence and the exact target edition and direction. L3 adds wire evidence and distinct implementation and organization identifiers. L4 adds deployment evidence and a review of the bundle digest. A passing L4 report requires an accepted decision. The identity, independence, scope and substance of every external claim require separate review.
+
+The edition6-bench artifact includes result.json and speed.json for a single L1 core example. After unpacking to evidence, verify the references with the pinned verifier.
+
+```sh
+python verifier/edition6/results.py edition6 evidence/result.json evidence/speed.json evidence
+```
+
+[Trace entries](trace.json) link R01–R55 and the mapping subsets to illustrative positive and negative cases. Review-and-CI entries also require inspection of the named artifact or process. The portable examples do not establish completeness of a standard or substitute for human decisions.

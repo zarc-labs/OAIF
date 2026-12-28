@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: zarc-labs/OAIF-verification
-          ref: ada6ab00e472c2ba8638c6f8d36d934931b9d22d
+          ref: db5d0a421dfd52457816a9bf2b4f13b4819bde63
           path: verifier
           persist-credentials: false
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
@@ -70,6 +70,7 @@ jobs:
           docker image inspect --format '{{index .RepoDigests 0}}' ros@sha256:87607f86c5b50042f4f0c966554e0e0b8ebf31b95834b7fd37855a81995be363 | tee evidence/ros-image
           docker run --rm --network none -e ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST -v "$PWD/evidence:/results:ro" -v "$PWD/verifier/edition6:/bench:ro" "$(cat evidence/ros-image)" python3 /bench/ros.py | tee evidence/ros.log
       - run: python verifier/edition6/evidence.py
+      - run: python verifier/edition6/results.py edition6
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: edition6-bench

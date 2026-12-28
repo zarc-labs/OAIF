@@ -8,7 +8,7 @@
     "owner": "pending"
   },
   "dependencies": {
-    "verifier": "ada6ab00e472c2ba8638c6f8d36d934931b9d22d",
+    "verifier": "db5d0a421dfd52457816a9bf2b4f13b4819bde63",
     "vss": "249dc03f3d75f96218c95483df0a32a2c3535964",
     "broker": "92855fc390566f28bf60fe193b82be7a624777b2",
     "up": "681e31b94530a3fd12cd4d690261e1ead6219a4d"
@@ -36,6 +36,8 @@
     "edition6/trace.json": "informative",
     "edition6/typed.json": "informative",
     "edition6/vehicle.json": "informative",
-    "edition6/work.json": "informative"
+    "edition6/work.json": "informative",
+    "edition6/result.schema.json": "normative",
+    "edition6/result-cases.json": "conformance"
   }
 }

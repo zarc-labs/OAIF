@@ -526,7 +526,13 @@
       "sessions-ok",
       "UNKNOWN-PROFILE"
     ],
-    "method": "review-and-ci"
+    "method": "review-and-ci",
+    "additionalChecks": [
+      "RESULT-1",
+      "RESULT-2",
+      "RESULT-3",
+      "RESULT-6"
+    ]
   },
   {
     "id": "R53",
@@ -536,7 +542,13 @@
       "E6-2",
       "E6-27"
     ],
-    "method": "review-and-ci"
+    "method": "review-and-ci",
+    "additionalChecks": [
+      "RESULT-4",
+      "RESULT-5",
+      "RESULT-7",
+      "RESULT-8"
+    ]
   },
   {
     "id": "R54",
