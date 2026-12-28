@@ -19,3 +19,19 @@ python verifier/edition6/review.py evidence decisions.json "$EXPECTED_REVISION" 
 ```
 
 This checks record consistency only. Confirm identity, authority, successful main run and substantive evidence separately. The frozen manifest deliberately remains blocked. Never replace its pending fields with invented decisions. Publication requires a separate authorized operation.
+
+## Archive inventory
+
+The published ZIP carries every tracked `edition6/` path, the top-level notice documents, `examples/temperature.json` and a generated `SHA256SUMS`. `release.json:distribution` names only the core documents that accompany the bundle and is not an archive inventory: never derive the file set of an archive from it. Compare `candidate.json` artifacts for the exact revision instead, and treat a mismatch between the array and the archive as expected rather than as a defect.
+
+## Evidence provenance
+
+A packet is admissible only when it came from a successful `push` run on `main` at the subject revision. Download the artifact from that run identifier and record the run identifier, the attempt, the source revision, the verifier revision and the archive digest alongside the decision records. Do not build a packet locally, from a pull request run, from a development branch, or from an archive re-packed by any other route: identical bytes assembled elsewhere carry no evidence value. Record which download command was used so a later reviewer can reproduce the retrieval.
+
+## Publication route
+
+Only a separately authorized operation may create a tag or a release, and no workflow on `main` needs write content permissions. A workflow committed on a development branch that can tag or publish is not the sanctioned route: before any further publication, such a workflow must be removed or gated behind a recorded approval environment, and the creating run identifier and archive digest must be cited in the release body. The pinned verifier accepts only the subject declared in its own `SCOPE` test, so a version or tag change requires a verifier change in the same integration; a release that cannot be described by the pinned verifier cannot be reviewed.
+
+## Agent records
+
+An agent session may gather measurements, prepare skeletons and run consistency checks. An agent may not supply a reviewer identity, a rights decision, an approval or a review date, and may not submit the approving review on a release pull request. Records that a human did not supply are fabricated regardless of whether a consistency check accepts them.
