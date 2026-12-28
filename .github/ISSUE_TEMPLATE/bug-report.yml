@@ -1,5 +1,5 @@
 name: Bug report
-description: Report a defect in the OAIF 4.0.0 candidate. Suspected vulnerabilities must NOT be filed here; see SECURITY.md.
+description: Report a defect in the OAIF 6.0.0 candidate. Suspected vulnerabilities must NOT be filed here; see SECURITY.md.
 title: "[bug]: "
 labels: []
 body:
@@ -14,14 +14,14 @@ body:
         (`@zarc-labs/maintainers`).
 
         **Security:** suspected vulnerabilities go through the repository's private vulnerability
-        reporting feature if available, or the maintainer contact channel published per
+        reporting feature if available, or the reporting instructions in
         `SECURITY.md` — never through a public issue.
   - type: input
     id: contract-version
     attributes:
       label: Contract version
       description: The candidate contract version the defect was observed on.
-      placeholder: 4.0.0
+      placeholder: 6.0.0
     validations:
       required: true
   - type: input
