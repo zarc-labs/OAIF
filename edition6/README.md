@@ -32,7 +32,7 @@ python verifier/edition6/check.py validate edition6 edition6/vehicle.json
 python verifier/edition6/check.py diff edition6 edition6/speed.json edition6/vehicle.json
 ```
 
-[Cases](cases.json) start from a fresh example and replace fields by slash-separated paths with zero-based array indices. Compare the exact expected outcome. PASS means admission under these rules only. The KUKSA test uses isolated loopback and synthetic 42.25 km/h, logs resolved image digests and requires readback. Image tags are mutable. A same-vendor CLI round trip cannot establish independent interoperability.
+[Cases](cases.json) start from a fresh example and replace fields by slash-separated paths with zero-based array indices. Compare the exact expected outcome. PASS means admission under these rules only. The KUKSA test uses isolated loopback and synthetic 42.25 km/h, logs resolved image digests and requires readback. The harness pins both 0.6.0 images by digest. A same-vendor CLI round trip cannot establish independent interoperability.
 
 ## Claims and change control
 
