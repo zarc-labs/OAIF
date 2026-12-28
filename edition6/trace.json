@@ -1,0 +1,957 @@
+[
+  {
+    "id": "R01",
+    "title": "Edition identity",
+    "schema": "/properties/format",
+    "examples": [
+      "E6-1",
+      "OLD-FORMAT"
+    ],
+    "method": "review-and-ci"
+  },
+  {
+    "id": "R02",
+    "title": "Canonical tree",
+    "schema": "/properties/contract",
+    "examples": [
+      "E6-1",
+      "E6-4"
+    ],
+    "method": "review-and-ci"
+  },
+  {
+    "id": "R03",
+    "title": "Versioned vocabulary",
+    "schema": "/properties/format",
+    "examples": [
+      "E6-1",
+      "OLD-FORMAT"
+    ],
+    "method": "review-and-ci"
+  },
+  {
+    "id": "R04",
+    "title": "Closed structural grammar",
+    "schema": "/properties/contract",
+    "examples": [
+      "TYPE-OK",
+      "UNKNOWN-TYPE"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "R05",
+    "title": "Semantic references",
+    "schema": "/properties/contract",
+    "examples": [
+      "TYPE-OK",
+      "TYPE-UNRESOLVED"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "R06",
+    "title": "Trace coverage",
+    "schema": "/properties/contract",
+    "examples": [
+      "E6-1",
+      "E6-4"
+    ],
+    "method": "review-and-ci"
+  },
+  {
+    "id": "R07",
+    "title": "Profile prerequisites",
+    "schema": "/properties/profiles",
+    "examples": [
+      "POWER-PASS",
+      "TYPE-SCHEMA"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "R08",
+    "title": "Extension admission",
+    "schema": "/properties/extensions",
+    "examples": [
+      "TYPE-OK",
+      "TYPE-EXTENSION"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "R09",
+    "title": "Compatibility and migration",
+    "schema": "/properties/contract",
+    "examples": [
+      "TYPE-OK",
+      "OLD-FORMAT"
+    ],
+    "method": "review-and-ci"
+  },
+  {
+    "id": "R10",
+    "title": "Single active authority",
+    "schema": "/properties/format",
+    "examples": [
+      "E6-1",
+      "OLD-FORMAT"
+    ],
+    "method": "review-and-ci"
+  },
+  {
+    "id": "R11",
+    "title": "Integer width",
+    "schema": "/properties/contract",
+    "examples": [
+      "SIGNED-0",
+      "SIGNED-1",
+      "UNSIGNED-0",
+      "UNSIGNED-1"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "R12",
+    "title": "Floating and fixed point",
+    "schema": "/properties/contract",
+    "examples": [
+      "FLOAT-0",
+      "FLOAT-1",
+      "TYPE-FIXED"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "R13",
+    "title": "Enumeration and flags",
+    "schema": "/properties/contract",
+    "examples": [
+      "TYPE-OK",
+      "TYPE-SYMBOL"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "R14",
+    "title": "Record fields",
+    "schema": "/properties/contract",
+    "examples": [
+      "TYPE-OK",
+      "BAD-FIELD"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "R15",
+    "title": "Arrays and sequences",
+    "schema": "/properties/contract",
+    "examples": [
+      "TYPE-OK",
+      "BAD-ARRAY"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "R16",
+    "title": "Optional and variant",
+    "schema": "/properties/contract",
+    "examples": [
+      "TYPE-OK",
+      "TYPE-VARIANT",
+      "TYPE-RECURSION"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "R17",
+    "title": "Map keys",
+    "schema": "/properties/contract",
+    "examples": [
+      "TYPE-OK",
+      "TYPE-MAP_KEY"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "R18",
+    "title": "Opaque payload",
+    "schema": "/properties/contract",
+    "examples": [
+      "TYPE-OK",
+      "BAD-OPAQUE"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "R19",
+    "title": "Temporal scalars",
+    "schema": "/properties/contract",
+    "examples": [
+      "ATOM-timestamp",
+      "ATOM-duration",
+      "BAD-TIME"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "R20",
+    "title": "Tensor shape and storage",
+    "schema": "/properties/contract",
+    "examples": [
+      "TYPE-OK",
+      "TYPE-TENSOR",
+      "TYPE-WIRE_SIZE"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "R21",
+    "title": "Physical quantities",
+    "schema": "/properties/contract",
+    "examples": [
+      "links-ok",
+      "BAD-QUANTITY"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "R22",
+    "title": "Frame preservation",
+    "schema": "/properties/link",
+    "examples": [
+      "links-ok",
+      "LINK-loss"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "R23",
+    "title": "Conversion and rounding",
+    "schema": "/properties/link",
+    "examples": [
+      "links-ok",
+      "LINK-scale"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "R24",
+    "title": "Wire order and alignment",
+    "schema": "/properties/contract",
+    "examples": [
+      "TYPE-OK",
+      "BAD-ORDER"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "R25",
+    "title": "Quality states",
+    "schema": "/properties/contract",
+    "examples": [
+      "TYPE-OK",
+      "BAD-QUALITY"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "R26",
+    "title": "Call parameters",
+    "schema": "/properties/contract",
+    "examples": [
+      "TYPE-OK",
+      "BAD-SIGNATURE"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "R27",
+    "title": "Error alternatives",
+    "schema": "/properties/contract",
+    "examples": [
+      "TYPE-OK",
+      "BAD-ERROR"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "R28",
+    "title": "Request and reply",
+    "schema": "/properties/contract",
+    "examples": [
+      "CALL-async",
+      "TYPE-RETRY"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "R29",
+    "title": "One-way operation",
+    "schema": "/properties/contract",
+    "examples": [
+      "CALL-oneway",
+      "TYPE-RETURN"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "R30",
+    "title": "Event delivery",
+    "schema": "/properties/mapping",
+    "examples": [
+      "E6-3",
+      "E6-33"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "R31",
+    "title": "Streaming call directions",
+    "schema": "/properties/contract",
+    "examples": [
+      "CALL-duplex",
+      "CALL-client-stream",
+      "CALL-server-stream",
+      "TYPE-DIRECTION"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "R32",
+    "title": "State and lease",
+    "schema": "/properties/session",
+    "examples": [
+      "sessions-ok",
+      "SESSION-nowNs",
+      "TYPE-UNREACHABLE"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "R33",
+    "title": "Cancellation and retries",
+    "schema": "/properties/session",
+    "examples": [
+      "sessions-ok",
+      "SESSION-attempt"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "R34",
+    "title": "Atomicity",
+    "schema": "/properties/contract",
+    "examples": [
+      "TYPE-OK",
+      "BAD-ATOMIC"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "R35",
+    "title": "Ordering guarantees",
+    "schema": "/properties/contract",
+    "examples": [
+      "TYPE-OK",
+      "TYPE-LOSS"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "R36",
+    "title": "Queue limits",
+    "schema": "/properties/delivery",
+    "examples": [
+      "E6-3",
+      "E6-28"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "R37",
+    "title": "Lifetime",
+    "schema": "/properties/contract",
+    "examples": [
+      "TYPE-OK",
+      "BAD-FLOW"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "R38",
+    "title": "Negotiation",
+    "schema": "/properties/session",
+    "examples": [
+      "sessions-ok",
+      "SESSION-selected"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "R39",
+    "title": "Clock uncertainty",
+    "schema": "/properties/timing",
+    "examples": [
+      "E6-2",
+      "E6-14"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "R40",
+    "title": "Recovery",
+    "schema": "/properties/session",
+    "examples": [
+      "sessions-ok",
+      "SESSION-sequence"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "R41",
+    "title": "Stable identifiers",
+    "schema": "/properties/contract",
+    "examples": [
+      "E6-1",
+      "BAD-FIELD"
+    ],
+    "method": "review-and-ci"
+  },
+  {
+    "id": "R42",
+    "title": "Schema references",
+    "schema": "/properties/contract",
+    "examples": [
+      "TYPE-OK",
+      "TYPE-UNRESOLVED"
+    ],
+    "method": "review-and-ci"
+  },
+  {
+    "id": "R43",
+    "title": "Vector references",
+    "schema": "/properties/contract",
+    "examples": [
+      "TYPE-OK",
+      "TYPE-RECURSION"
+    ],
+    "method": "review-and-ci"
+  },
+  {
+    "id": "R44",
+    "title": "Positive coverage",
+    "schema": "/properties/contract",
+    "examples": [
+      "E6-1",
+      "UNKNOWN-TYPE"
+    ],
+    "method": "review-and-ci"
+  },
+  {
+    "id": "R45",
+    "title": "Refusal coverage",
+    "schema": "/properties/contract",
+    "examples": [
+      "E6-1",
+      "UNKNOWN-TYPE"
+    ],
+    "method": "review-and-ci"
+  },
+  {
+    "id": "R46",
+    "title": "Integer boundaries",
+    "schema": "/properties/contract",
+    "examples": [
+      "UNSIGNED-0",
+      "UNSIGNED-1"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "R47",
+    "title": "Profile composition",
+    "schema": "/properties/profiles",
+    "examples": [
+      "POWER-PASS",
+      "TYPE-SCHEMA"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "R48",
+    "title": "Edition refusal",
+    "schema": "/properties/format",
+    "examples": [
+      "E6-1",
+      "OLD-FORMAT"
+    ],
+    "method": "review-and-ci"
+  },
+  {
+    "id": "R49",
+    "title": "Physical equivalence",
+    "schema": "/properties/link",
+    "examples": [
+      "links-ok",
+      "LINK-meaning"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "R50",
+    "title": "Canonical input",
+    "schema": "/properties/format",
+    "examples": [
+      "E6-1",
+      "E6-4"
+    ],
+    "method": "review-and-ci"
+  },
+  {
+    "id": "R51",
+    "title": "Projection subsets",
+    "schema": "/properties/mapping",
+    "examples": [
+      "MAP-ALL",
+      "MAP-01-loss"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "R52",
+    "title": "Conformance scope",
+    "schema": "/properties/profiles",
+    "examples": [
+      "sessions-ok",
+      "UNKNOWN-PROFILE"
+    ],
+    "method": "review-and-ci",
+    "additionalChecks": [
+      "RESULT-1",
+      "RESULT-2",
+      "RESULT-3",
+      "RESULT-6"
+    ]
+  },
+  {
+    "id": "R53",
+    "title": "Evidence links",
+    "schema": "/properties/assurance",
+    "examples": [
+      "E6-2",
+      "E6-27"
+    ],
+    "method": "review-and-ci",
+    "additionalChecks": [
+      "RESULT-4",
+      "RESULT-5",
+      "RESULT-7",
+      "RESULT-8"
+    ]
+  },
+  {
+    "id": "R54",
+    "title": "Dependency checks",
+    "schema": "/properties/profiles",
+    "examples": [
+      "POWER-PASS",
+      "TYPE-SCHEMA"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "R55",
+    "title": "Inventory completeness",
+    "schema": "/properties/format",
+    "examples": [
+      "E6-1",
+      "OLD-FORMAT"
+    ],
+    "method": "review-and-ci"
+  },
+  {
+    "id": "MAP-01",
+    "title": "SOME/IP",
+    "schema": "/x-oaif-mappings/0",
+    "examples": [
+      "MAP-ALL",
+      "MAP-01-edition",
+      "MAP-01-loss",
+      "MAP-01-selector"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "MAP-02",
+    "title": "SOME/IP-SD",
+    "schema": "/x-oaif-mappings/1",
+    "examples": [
+      "MAP-ALL",
+      "MAP-02-edition",
+      "MAP-02-loss",
+      "MAP-02-selector"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "MAP-03",
+    "title": "CAN FD",
+    "schema": "/x-oaif-mappings/2",
+    "examples": [
+      "MAP-ALL",
+      "MAP-03-edition",
+      "MAP-03-loss",
+      "MAP-03-selector"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "MAP-04",
+    "title": "LIN",
+    "schema": "/x-oaif-mappings/3",
+    "examples": [
+      "MAP-ALL",
+      "MAP-04-edition",
+      "MAP-04-loss",
+      "MAP-04-selector"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "MAP-05",
+    "title": "DDS",
+    "schema": "/x-oaif-mappings/4",
+    "examples": [
+      "MAP-ALL",
+      "MAP-05-edition",
+      "MAP-05-loss",
+      "MAP-05-selector"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "MAP-06",
+    "title": "DDS-XTypes",
+    "schema": "/x-oaif-mappings/5",
+    "examples": [
+      "MAP-ALL",
+      "MAP-06-edition",
+      "MAP-06-loss",
+      "MAP-06-selector"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "MAP-07",
+    "title": "ROS 2",
+    "schema": "/x-oaif-mappings/6",
+    "examples": [
+      "MAP-ALL",
+      "MAP-07-edition",
+      "MAP-07-loss",
+      "MAP-07-selector"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "MAP-08",
+    "title": "UDS",
+    "schema": "/x-oaif-mappings/7",
+    "examples": [
+      "MAP-ALL",
+      "MAP-08-edition",
+      "MAP-08-loss",
+      "MAP-08-selector"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "MAP-09",
+    "title": "DoIP",
+    "schema": "/x-oaif-mappings/8",
+    "examples": [
+      "MAP-ALL",
+      "MAP-09-edition",
+      "MAP-09-loss",
+      "MAP-09-selector"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "MAP-10",
+    "title": "VSS",
+    "schema": "/x-oaif-mappings/9",
+    "examples": [
+      "MAP-ALL",
+      "MAP-10-edition",
+      "MAP-10-loss",
+      "MAP-10-selector"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "MAP-11",
+    "title": "OPC UA",
+    "schema": "/x-oaif-mappings/10",
+    "examples": [
+      "MAP-ALL",
+      "MAP-11-edition",
+      "MAP-11-loss",
+      "MAP-11-selector"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "MAP-12",
+    "title": "gRPC",
+    "schema": "/x-oaif-mappings/11",
+    "examples": [
+      "MAP-ALL",
+      "MAP-12-edition",
+      "MAP-12-loss",
+      "MAP-12-selector"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "MAP-13",
+    "title": "AsyncAPI",
+    "schema": "/x-oaif-mappings/12",
+    "examples": [
+      "MAP-ALL",
+      "MAP-13-edition",
+      "MAP-13-loss",
+      "MAP-13-selector"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "MAP-14",
+    "title": "GraphQL",
+    "schema": "/x-oaif-mappings/13",
+    "examples": [
+      "MAP-ALL",
+      "MAP-14-edition",
+      "MAP-14-loss",
+      "MAP-14-selector"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "MAP-15",
+    "title": "FMI",
+    "schema": "/x-oaif-mappings/14",
+    "examples": [
+      "MAP-ALL",
+      "MAP-15-edition",
+      "MAP-15-loss",
+      "MAP-15-selector"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "MAP-16",
+    "title": "ASAM MDF",
+    "schema": "/x-oaif-mappings/15",
+    "examples": [
+      "MAP-ALL",
+      "MAP-16-edition",
+      "MAP-16-loss",
+      "MAP-16-selector"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "MAP-17",
+    "title": "AUTOSAR Classic",
+    "schema": "/x-oaif-mappings/16",
+    "examples": [
+      "MAP-ALL",
+      "MAP-17-edition",
+      "MAP-17-loss",
+      "MAP-17-selector"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "MAP-18",
+    "title": "AUTOSAR Adaptive",
+    "schema": "/x-oaif-mappings/17",
+    "examples": [
+      "MAP-ALL",
+      "MAP-18-edition",
+      "MAP-18-loss",
+      "MAP-18-selector"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "MAP-19",
+    "title": "Automotive Ethernet",
+    "schema": "/x-oaif-mappings/18",
+    "examples": [
+      "MAP-ALL",
+      "MAP-19-edition",
+      "MAP-19-loss",
+      "MAP-19-selector"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "MAP-20",
+    "title": "uProtocol",
+    "schema": "/x-oaif-mappings/19",
+    "examples": [
+      "MAP-ALL",
+      "MAP-20-edition",
+      "MAP-20-loss",
+      "MAP-20-selector"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "MAP-21",
+    "title": "Sparkplug",
+    "schema": "/x-oaif-mappings/20",
+    "examples": [
+      "MAP-ALL",
+      "MAP-21-edition",
+      "MAP-21-loss",
+      "MAP-21-selector"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "MAP-22",
+    "title": "AMQP",
+    "schema": "/x-oaif-mappings/21",
+    "examples": [
+      "MAP-ALL",
+      "MAP-22-edition",
+      "MAP-22-loss",
+      "MAP-22-selector"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "MAP-23",
+    "title": "ASAM OSI",
+    "schema": "/x-oaif-mappings/22",
+    "examples": [
+      "MAP-ALL",
+      "MAP-23-edition",
+      "MAP-23-loss",
+      "MAP-23-selector"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "MAP-24",
+    "title": "DBC",
+    "schema": "/x-oaif-mappings/23",
+    "examples": [
+      "MAP-ALL",
+      "MAP-24-edition",
+      "MAP-24-loss",
+      "MAP-24-selector"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "MAP-25",
+    "title": "FIBEX",
+    "schema": "/x-oaif-mappings/24",
+    "examples": [
+      "MAP-ALL",
+      "MAP-25-edition",
+      "MAP-25-loss",
+      "MAP-25-selector"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "MAP-26",
+    "title": "CAN",
+    "schema": "/x-oaif-mappings/25",
+    "examples": [
+      "MAP-ALL",
+      "MAP-26-edition",
+      "MAP-26-loss",
+      "MAP-26-selector"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "MAP-27",
+    "title": "OpenAPI",
+    "schema": "/x-oaif-mappings/26",
+    "examples": [
+      "MAP-ALL",
+      "MAP-27-edition",
+      "MAP-27-loss",
+      "MAP-27-selector"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "MAP-28",
+    "title": "MQTT",
+    "schema": "/x-oaif-mappings/27",
+    "examples": [
+      "MAP-ALL",
+      "MAP-28-edition",
+      "MAP-28-loss",
+      "MAP-28-selector"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "MAP-29",
+    "title": "SHM",
+    "schema": "/x-oaif-mappings/28",
+    "examples": [
+      "MAP-ALL",
+      "MAP-29-edition",
+      "MAP-29-loss",
+      "MAP-29-selector"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "MAP-30",
+    "title": "TSN",
+    "schema": "/x-oaif-mappings/29",
+    "examples": [
+      "MAP-ALL",
+      "MAP-30-edition",
+      "MAP-30-loss",
+      "MAP-30-selector"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "MAP-31",
+    "title": "Protobuf",
+    "schema": "/x-oaif-mappings/30",
+    "examples": [
+      "MAP-ALL",
+      "MAP-31-edition",
+      "MAP-31-loss",
+      "MAP-31-selector"
+    ],
+    "method": "vector"
+  },
+  {
+    "id": "MAP-32",
+    "title": "KUKSA",
+    "schema": "/x-oaif-mappings/31",
+    "examples": [
+      "MAP-ALL",
+      "MAP-32-edition",
+      "MAP-32-loss",
+      "MAP-32-selector"
+    ],
+    "method": "vector"
+  }
+]

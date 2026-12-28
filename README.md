@@ -1,41 +1,27 @@
-# OAIF — Open Automotive Interface Framework
+# OAIF · Open Automotive Interface Framework
 
-OAIF is a contract-only specification repository for portable automotive and cyber-physical interfaces.
+**6.0.0 · specification candidate · publication pending**
 
-It defines:
+Define a portable interface, state which profile constraints apply and reject conversions that lose required meaning. This repository contains declarations, specification text and portable vectors. The [external verifier](https://github.com/zarc-labs/OAIF-verification/tree/158db7b642ae22fdc9d1659512df105545f25e05/edition6) implements the checks.
 
-- normative contract language, grammar, schemas and semantic rules;
-- identifiers, types, units, interactions, composition and evolution;
-- declarative technology mappings and explicit limitations;
-- portable conformance vectors and evidence vocabulary;
-- scope, governance and reproducible release records.
+See the [release notes](RELEASE_NOTES.md) for scope, migration and verification. The version identifies the proposed payload. Publication remains pending.
 
-OAIF does not contain production runtimes, middleware, drivers, deployment systems, generated SDKs, hardware integration or product qualification. Those realizations belong in ZARC, ZARC-Studio, OAIF-verification or another explicitly named implementation repository.
+## Start small
 
-## Repository map
+[Speed](edition6/speed.json) is a complete core declaration. No deployment, AI model or governance record is required.
 
-| Area | Purpose |
+| Task | Start here |
 | --- | --- |
-| `grammar/` | Contract grammar and language decisions |
-| `specification/` | Normative and explanatory specification text |
-| `schemas/` | Machine-readable structural schemas |
-| `conformance/` | Portable vectors and conformance statements |
-| `bindings/` | Declarative mapping catalog and limitations |
-| `examples/` | Small contract-authoring examples |
-| `governance/` | Scope, provenance, release gates and evidence records |
+| Author a contract | [Language](edition6/LANGUAGE.md) and [schema](edition6/bundle.schema.json) |
+| Define composite data or calls | [Typed sensor example](edition6/typed.json) |
+| Compose signals or reconnect a session | [Links](edition6/links.json) and [sessions](edition6/sessions.json) |
+| Inspect target subsets | [Mapping examples](edition6/mappings.json) and [tested limits](edition6/INTEGRATION.md) |
+| Run conformance checks | [Commands](edition6/README.md) and [CI](https://github.com/zarc-labs/OAIF/actions/workflows/edition6.yml) |
+| Audit coverage | [Requirement trace](edition6/trace.json) and [75-item register](edition6/work.json) |
+| Review release status | [Manifest](edition6/release.json) and [checklist](RELEASE_CHECKLIST.md) |
 
-## Boundary
+## Authority
 
-A passing OAIF validator proves only that a declaration satisfies the OAIF contract rules checked by that validator. It does not prove runtime behavior, protocol interoperability, hardware behavior, safety certification, security certification or product acceptance.
+Only the artifacts designated normative in the [edition manifest](edition6/release.json) define edition 6. The 75-record vehicle profile is an optional benchmark. Its governance, safety and approval examples are synthetic. Test results are scoped to their fixtures and revisions.
 
-Claims about a named implementation, native binding, protocol compatibility or qualification are out of
-scope for this repository and must be made, if needed, by the realization or verification repository.
-
-## Status
-
-This branch is the OAIF 5.0.0 contract-only release candidate. Its local gates authorize contract review
-of this repository only; they are not production authorization for any realization.
-
-## Verification
-
-GitHub Actions uses [OAIF-verification](https://github.com/zarc-labs/OAIF-verification) at an immutable revision. See [verification](governance/verification.md) and [edition identities](grammar/identity-token-model.md).
+Earlier root-level grammar, specifications, bindings, examples, schemas, conformance, extensions and governance data are retained as [edition 5 reference material](https://github.com/zarc-labs/OAIF/tree/f449a24253748631d7f4e4328a13a9897238bc16). They have no edition 6 authority. The migration test reads the legacy temperature example. No published release, independent implementation, certification or hardware qualification is implied.

@@ -16,7 +16,7 @@ Do not add production runtimes, middleware, drivers, hardware integration, deplo
 
 ## Release inventory
 
-GitHub Actions derives candidate.json from every tracked blob at the checked revision. See governance/verification.md.
+GitHub Actions derives candidate.json from every tracked blob at the checked revision. See [the edition 6 manifest](edition6/release.json). Classify every new edition6 path and add a passing and a refusal example for each normative rule.
 
 ## Review standard
 

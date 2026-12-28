@@ -1,0 +1,81 @@
+name: Edition 6 contract checks
+on:
+  push:
+    branches: [IF_6_0_0, main]
+  pull_request:
+    branches: [IF_6_0_0, main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: zarc-labs/OAIF-verification
+          ref: 158db7b642ae22fdc9d1659512df105545f25e05
+          path: verifier
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: python -m pip install jsonschema==4.23.0 rfc8785==0.1.4
+      - run: mkdir evidence
+      - run: python verifier/edition6/check.py test edition6 evidence/vectors.json
+      - run: python verifier/edition6/review.py test
+      - run: python verifier/edition6/integrated.py edition6
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: COVESA/vehicle_signal_specification
+          ref: 249dc03f3d75f96218c95483df0a32a2c3535964
+          path: vss
+          persist-credentials: false
+      - run: python -m pip install PyYAML==6.0.2
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: eclipse-kuksa/kuksa-databroker
+          ref: 92855fc390566f28bf60fe193b82be7a624777b2
+          path: broker
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: eclipse-uprotocol/up-spec
+          ref: 681e31b94530a3fd12cd4d690261e1ead6219a4d
+          path: up
+          persist-credentials: false
+      - run: 'python -m pip install --only-binary=:all: grpcio-tools==1.71.0'
+      - name: Rehearse migrations and run cross-language codecs
+        run: |
+          set -eo pipefail
+          mkdir generated
+          python verifier/edition6/candidate.py
+          python -m grpc_tools.protoc -Ibroker/proto --python_out=generated --grpc_python_out=generated broker/proto/kuksa/val/v1/{types,val}.proto
+          touch generated/kuksa/__init__.py
+          PYTHONPATH=generated python verifier/edition6/kuksa.py edition6 vss
+          git -C broker rev-parse HEAD > evidence/broker
+          python -m grpc_tools.protoc -Iup/up-core-api --python_out=generated up/up-core-api/uprotocol/v1/{ucode,uri,uuid,uattributes,umessage}.proto
+          python verifier/edition6/lifecycle.py edition6 | tee evidence/lifecycle.json
+          PYTHONPATH=generated python verifier/edition6/wire.py edition6 | tee evidence/wire.json
+          git rev-parse HEAD > evidence/subject
+          git -C verifier rev-parse HEAD > evidence/verifier
+          git -C up rev-parse HEAD > evidence/up-spec
+          git -C vss rev-parse HEAD > evidence/vss
+      - name: Verify sensor delivery in isolated ROS 2 Jazzy
+        run: |
+          set -eo pipefail
+          docker pull ros@sha256:87607f86c5b50042f4f0c966554e0e0b8ebf31b95834b7fd37855a81995be363
+          docker image inspect --format '{{index .RepoDigests 0}}' ros@sha256:87607f86c5b50042f4f0c966554e0e0b8ebf31b95834b7fd37855a81995be363 | tee evidence/ros-image
+          docker run --rm --network none -e ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST -v "$PWD/evidence:/results:ro" -v "$PWD/verifier/edition6:/bench:ro" "$(cat evidence/ros-image)" python3 /bench/ros.py | tee evidence/ros.log
+      - run: python verifier/edition6/evidence.py
+      - run: python verifier/edition6/results.py edition6
+      - run: python verifier/edition6/distribute.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: OAIF-6.0.0-review
+          path: evidence/
+          if-no-files-found: error
