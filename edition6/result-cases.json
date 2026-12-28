@@ -48,5 +48,11 @@
     "path": "evidence/0/digest",
     "value": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
     "expect": "EVIDENCE_DIGEST"
+  },
+  {
+    "id": "RESULT-SAFE-ATTEMPT",
+    "path": "attempt",
+    "value": 9007199254740992,
+    "expect": "RESULT_SCHEMA"
   }
 ]
