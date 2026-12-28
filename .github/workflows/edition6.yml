@@ -12,10 +12,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: zarc-labs/OAIF-verification
           ref: e46f7f6dbc4040c0819d9e005172fd458fe095f4
@@ -61,20 +61,20 @@ jobs:
       - run: python verifier/edition6/check.py test edition6 evidence/vectors.json
       - run: python verifier/edition6/review.py test
       - run: python verifier/edition6/integrated.py edition6
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: COVESA/vehicle_signal_specification
           ref: 249dc03f3d75f96218c95483df0a32a2c3535964
           path: vss
           persist-credentials: false
       - run: python -m pip install PyYAML==6.0.2
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: eclipse-kuksa/kuksa-databroker
           ref: 92855fc390566f28bf60fe193b82be7a624777b2
           path: broker
           persist-credentials: false
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: eclipse-uprotocol/up-spec
           ref: 681e31b94530a3fd12cd4d690261e1ead6219a4d
