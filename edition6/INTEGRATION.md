@@ -4,15 +4,15 @@ All results below apply to the pinned bench only. The workflow records exact Git
 
 | Boundary | Supported subset | Exclusions |
 | --- | --- | --- |
-| Vehicle.Speed | COVESA VSS 4.0 leaf, KUKSA VAL v1 gRPC, 42.25 km/h | Other signals, credentials and production deployment |
+| Vehicle.Speed | COVESA VSS 4.0 leaf, KUKSA CLI and separately generated Python VAL v1 gRPC, 42.25 km/h | Other signals, credentials and production deployment |
 | SOME/IP | Single notification, service 0x1234, event 0x8001, session 1, big-endian float | Discovery, network delivery, E2E and vendor stack certification |
-| DDS / ROS 2 | Serialized little-endian CDR scalar with 00010000 prefix | No discovery, QoS or ROS graph claim |
+| DDS / ROS 2 | Serialized little-endian CDR scalar with 00010000 prefix | Two local ROS 2 Jazzy processes with sensor QoS only. No timing guarantees |
 | uProtocol | Pinned up-spec UMessage publish schema, four opaque big-endian bytes | No transport, routing or 1.0 release equivalence |
 | Migration | Read-only float32 property with explicit meaning, decimal range and description | Reject extra metadata and unsupported kinds |
 | OTA | In-memory rename and replacement with health failure at each cohort | No package execution or physical installation |
 | Twin | Timestamp-aligned scalar samples supplied in order, same unit | No physics or validation of a real vehicle |
 
-The stream-to-property boundary requires an explicit producer. For this bench the producer samples one vehicle property and emits a notification. Authorization, delivery and sample time are not carried in the four bytes. Refuse use when any of these is mandatory. The independent Node reader rejects truncation, inconsistent length, invalid message kind and nonfinite values. Both codecs belong to the same project.
+The stream-to-property boundary requires an explicit producer. For this bench the producer samples one vehicle property and emits a notification. Authorization, delivery and sample time are not carried in the four bytes. Refuse use when any of these is mandatory. The independent Node reader rejects truncation, inconsistent length, invalid message kind and nonfinite values. Both codecs belong to the same project. A Python VAL client reads the CLI publication on runner loopback. A separate ROS 2 reader compares three samples to the Node encoding in an isolated container.
 
 ## Operator commands
 
