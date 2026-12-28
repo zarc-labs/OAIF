@@ -1,6 +1,6 @@
 # OAIF 6.0.0 release notes
 
-Prepared for review. The proposed tag is v6.0.0. No publication or product approval is implied.
+Published as v6.0.0 by owner direction. The standard review process remains blocked: no independent review, rights clearance or product approval is recorded or implied. The tag assets predate the later integer-bound and operator-guidance corrections on main, so compare the archive with this repository before implementing a boundary rule from the bundle alone.
 
 ## Scope
 
