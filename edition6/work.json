@@ -1,0 +1,527 @@
+[
+  {
+    "id": "OA-01",
+    "title": "Minimal contract",
+    "priority": 0,
+    "status": "partial",
+    "surface": "contract"
+  },
+  {
+    "id": "OA-02",
+    "title": "Canonical representation",
+    "priority": 0,
+    "status": "partial",
+    "surface": "RFC8785 digest"
+  },
+  {
+    "id": "OA-03",
+    "title": "Global namespaces",
+    "priority": 0,
+    "status": "partial",
+    "surface": "registry"
+  },
+  {
+    "id": "OA-04",
+    "title": "Compatibility",
+    "priority": 0,
+    "status": "partial",
+    "surface": "diff"
+  },
+  {
+    "id": "OA-05",
+    "title": "Profiles",
+    "priority": 0,
+    "status": "open",
+    "surface": null
+  },
+  {
+    "id": "OA-06",
+    "title": "Extensions",
+    "priority": 0,
+    "status": "open",
+    "surface": null
+  },
+  {
+    "id": "OA-07",
+    "title": "Equivalence and loss",
+    "priority": 0,
+    "status": "partial",
+    "surface": "mapping"
+  },
+  {
+    "id": "OA-08",
+    "title": "Dependencies",
+    "priority": 0,
+    "status": "open",
+    "surface": null
+  },
+  {
+    "id": "OA-09",
+    "title": "Composition",
+    "priority": 0,
+    "status": "open",
+    "surface": null
+  },
+  {
+    "id": "OA-10",
+    "title": "Edition migration",
+    "priority": 0,
+    "status": "open",
+    "surface": null
+  },
+  {
+    "id": "OA-11",
+    "title": "Topology",
+    "priority": 0,
+    "status": "partial",
+    "surface": "node"
+  },
+  {
+    "id": "OA-12",
+    "title": "ECU and HPC",
+    "priority": 0,
+    "status": "partial",
+    "surface": "node"
+  },
+  {
+    "id": "OA-13",
+    "title": "Hardware abstraction",
+    "priority": 0,
+    "status": "open",
+    "surface": null
+  },
+  {
+    "id": "OA-14",
+    "title": "Resource budgets",
+    "priority": 0,
+    "status": "partial",
+    "surface": "deployment"
+  },
+  {
+    "id": "OA-15",
+    "title": "Accelerators",
+    "priority": 1,
+    "status": "open",
+    "surface": null
+  },
+  {
+    "id": "OA-16",
+    "title": "Thermal and energy",
+    "priority": 1,
+    "status": "open",
+    "surface": null
+  },
+  {
+    "id": "OA-17",
+    "title": "Virtualization",
+    "priority": 1,
+    "status": "open",
+    "surface": null
+  },
+  {
+    "id": "OA-18",
+    "title": "Network paths",
+    "priority": 0,
+    "status": "open",
+    "surface": null
+  },
+  {
+    "id": "OA-19",
+    "title": "Partitioning",
+    "priority": 1,
+    "status": "open",
+    "surface": null
+  },
+  {
+    "id": "OA-20",
+    "title": "Admission",
+    "priority": 0,
+    "status": "partial",
+    "surface": "deployment"
+  },
+  {
+    "id": "OA-21",
+    "title": "Synchronous calls",
+    "priority": 0,
+    "status": "open",
+    "surface": null
+  },
+  {
+    "id": "OA-22",
+    "title": "Async calls",
+    "priority": 0,
+    "status": "open",
+    "surface": null
+  },
+  {
+    "id": "OA-23",
+    "title": "Events",
+    "priority": 0,
+    "status": "partial",
+    "surface": "mapping"
+  },
+  {
+    "id": "OA-24",
+    "title": "Streams",
+    "priority": 0,
+    "status": "partial",
+    "surface": "delivery"
+  },
+  {
+    "id": "OA-25",
+    "title": "State",
+    "priority": 0,
+    "status": "open",
+    "surface": null
+  },
+  {
+    "id": "OA-26",
+    "title": "Sessions",
+    "priority": 0,
+    "status": "partial",
+    "surface": "delivery"
+  },
+  {
+    "id": "OA-27",
+    "title": "Discovery",
+    "priority": 0,
+    "status": "partial",
+    "surface": "service"
+  },
+  {
+    "id": "OA-28",
+    "title": "Buffer ownership",
+    "priority": 1,
+    "status": "partial",
+    "surface": "delivery"
+  },
+  {
+    "id": "OA-29",
+    "title": "Retry and cancellation",
+    "priority": 0,
+    "status": "open",
+    "surface": null
+  },
+  {
+    "id": "OA-30",
+    "title": "Offline recovery",
+    "priority": 0,
+    "status": "open",
+    "surface": null
+  },
+  {
+    "id": "OA-31",
+    "title": "Clock domains",
+    "priority": 0,
+    "status": "partial",
+    "surface": "timing"
+  },
+  {
+    "id": "OA-32",
+    "title": "Timing budgets",
+    "priority": 0,
+    "status": "partial",
+    "surface": "timing"
+  },
+  {
+    "id": "OA-33",
+    "title": "Backpressure",
+    "priority": 0,
+    "status": "open",
+    "surface": null
+  },
+  {
+    "id": "OA-34",
+    "title": "Degradation",
+    "priority": 0,
+    "status": "partial",
+    "surface": "timing"
+  },
+  {
+    "id": "OA-35",
+    "title": "Transport preservation",
+    "priority": 0,
+    "status": "partial",
+    "surface": "mapping"
+  },
+  {
+    "id": "OA-36",
+    "title": "Package identity",
+    "priority": 0,
+    "status": "partial",
+    "surface": "package"
+  },
+  {
+    "id": "OA-37",
+    "title": "Dependency closure",
+    "priority": 0,
+    "status": "partial",
+    "surface": "package"
+  },
+  {
+    "id": "OA-38",
+    "title": "Inventory",
+    "priority": 0,
+    "status": "partial",
+    "surface": "inventory"
+  },
+  {
+    "id": "OA-39",
+    "title": "Campaigns",
+    "priority": 0,
+    "status": "partial",
+    "surface": "update"
+  },
+  {
+    "id": "OA-40",
+    "title": "Mixed versions",
+    "priority": 0,
+    "status": "partial",
+    "surface": "update"
+  },
+  {
+    "id": "OA-41",
+    "title": "Migration",
+    "priority": 0,
+    "status": "partial",
+    "surface": "update"
+  },
+  {
+    "id": "OA-42",
+    "title": "Rollback",
+    "priority": 0,
+    "status": "partial",
+    "surface": "update"
+  },
+  {
+    "id": "OA-43",
+    "title": "Configuration",
+    "priority": 1,
+    "status": "open",
+    "surface": null
+  },
+  {
+    "id": "OA-44",
+    "title": "Entitlements",
+    "priority": 1,
+    "status": "open",
+    "surface": null
+  },
+  {
+    "id": "OA-45",
+    "title": "Retirement",
+    "priority": 1,
+    "status": "open",
+    "surface": null
+  },
+  {
+    "id": "OA-46",
+    "title": "Safety trace",
+    "priority": 0,
+    "status": "partial",
+    "surface": "assurance"
+  },
+  {
+    "id": "OA-47",
+    "title": "Assumptions",
+    "priority": 0,
+    "status": "open",
+    "surface": null
+  },
+  {
+    "id": "OA-48",
+    "title": "Containment",
+    "priority": 0,
+    "status": "open",
+    "surface": null
+  },
+  {
+    "id": "OA-49",
+    "title": "Authorization",
+    "priority": 0,
+    "status": "partial",
+    "surface": "service"
+  },
+  {
+    "id": "OA-50",
+    "title": "Trust boundaries",
+    "priority": 0,
+    "status": "partial",
+    "surface": "assurance"
+  },
+  {
+    "id": "OA-51",
+    "title": "Credentials",
+    "priority": 1,
+    "status": "open",
+    "surface": null
+  },
+  {
+    "id": "OA-52",
+    "title": "Attestation",
+    "priority": 1,
+    "status": "open",
+    "surface": null
+  },
+  {
+    "id": "OA-53",
+    "title": "Evidence",
+    "priority": 0,
+    "status": "partial",
+    "surface": "assurance"
+  },
+  {
+    "id": "OA-54",
+    "title": "Privacy",
+    "priority": 1,
+    "status": "partial",
+    "surface": "privacy"
+  },
+  {
+    "id": "OA-55",
+    "title": "Independent assurance",
+    "priority": 0,
+    "status": "open",
+    "surface": null
+  },
+  {
+    "id": "OA-56",
+    "title": "Model contracts",
+    "priority": 1,
+    "status": "partial",
+    "surface": "model"
+  },
+  {
+    "id": "OA-57",
+    "title": "Tensors",
+    "priority": 1,
+    "status": "partial",
+    "surface": "model"
+  },
+  {
+    "id": "OA-58",
+    "title": "Provenance",
+    "priority": 1,
+    "status": "partial",
+    "surface": "model"
+  },
+  {
+    "id": "OA-59",
+    "title": "Uncertainty",
+    "priority": 1,
+    "status": "partial",
+    "surface": "model"
+  },
+  {
+    "id": "OA-60",
+    "title": "Fallback",
+    "priority": 1,
+    "status": "partial",
+    "surface": "model"
+  },
+  {
+    "id": "OA-61",
+    "title": "Fusion",
+    "priority": 1,
+    "status": "open",
+    "surface": null
+  },
+  {
+    "id": "OA-62",
+    "title": "Frames",
+    "priority": 0,
+    "status": "partial",
+    "surface": "model"
+  },
+  {
+    "id": "OA-63",
+    "title": "Autonomy",
+    "priority": 1,
+    "status": "open",
+    "surface": null
+  },
+  {
+    "id": "OA-64",
+    "title": "Robotics",
+    "priority": 2,
+    "status": "open",
+    "surface": null
+  },
+  {
+    "id": "OA-65",
+    "title": "Digital twin",
+    "priority": 1,
+    "status": "open",
+    "surface": null
+  },
+  {
+    "id": "OA-66",
+    "title": "Bidirectional mappings",
+    "priority": 0,
+    "status": "open",
+    "surface": null
+  },
+  {
+    "id": "OA-67",
+    "title": "Fidelity",
+    "priority": 0,
+    "status": "partial",
+    "surface": "mapping"
+  },
+  {
+    "id": "OA-68",
+    "title": "Conversions",
+    "priority": 0,
+    "status": "open",
+    "surface": null
+  },
+  {
+    "id": "OA-69",
+    "title": "Independent tests",
+    "priority": 0,
+    "status": "open",
+    "surface": null
+  },
+  {
+    "id": "OA-70",
+    "title": "Cross-language",
+    "priority": 0,
+    "status": "open",
+    "surface": null
+  },
+  {
+    "id": "OA-71",
+    "title": "Federation",
+    "priority": 1,
+    "status": "partial",
+    "surface": "registry"
+  },
+  {
+    "id": "OA-72",
+    "title": "Diff reports",
+    "priority": 0,
+    "status": "partial",
+    "surface": "diff"
+  },
+  {
+    "id": "OA-73",
+    "title": "Interop evidence",
+    "priority": 0,
+    "status": "partial",
+    "surface": "KUKSA smoke harness"
+  },
+  {
+    "id": "OA-74",
+    "title": "Compatibility matrix",
+    "priority": 1,
+    "status": "open",
+    "surface": null
+  },
+  {
+    "id": "OA-75",
+    "title": "Governance",
+    "priority": 0,
+    "status": "open",
+    "surface": null
+  }
+]
