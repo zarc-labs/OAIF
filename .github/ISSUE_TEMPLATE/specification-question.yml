@@ -1,5 +1,5 @@
 name: Specification question
-description: Ask a question about the OAIF 4.0.0 candidate specification. Identity fields mirror .github/pull_request_template.md and SUPPORT.md.
+description: Ask a question about the OAIF 6.0.0 candidate specification. Identity fields mirror .github/pull_request_template.md and SUPPORT.md.
 title: "[spec]: "
 labels: []
 body:
@@ -12,14 +12,14 @@ body:
         **Known gap:** this repository records no maintainer mailbox, no on-call role and no response
         SLA. Intake is the public issue tracker only, routed for review by `CODEOWNERS`
         (`@zarc-labs/maintainers`). Suspected vulnerabilities must never be filed here; use the
-        private vulnerability reporting feature or the maintainer contact channel named in
+        private vulnerability reporting feature or the reporting instructions in
         `SECURITY.md`.
   - type: input
     id: contract-version
     attributes:
       label: Contract version
       description: The candidate contract version this question is about.
-      placeholder: 4.0.0
+      placeholder: 6.0.0
     validations:
       required: true
   - type: input
