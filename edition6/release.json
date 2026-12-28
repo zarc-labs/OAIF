@@ -38,7 +38,9 @@
     "edition6/work.json": "informative",
     "edition6/result.schema.json": "normative",
     "edition6/result-cases.json": "conformance",
-    "edition6/provenance.json": "control"
+    "edition6/provenance.json": "control",
+    "edition6/genesis-zonal.json": "informative",
+    "edition6/migrated-temperature.json": "informative"
   },
   "version": "6.0.0",
   "proposedTag": "v6.0.0",

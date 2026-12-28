@@ -25,3 +25,20 @@ python verifier/edition6/lifecycle.py edition6 diff edition6/speed.json edition6
 ```
 
 The report compares old consumers to new declarations. Review changed optional sections separately. The integrated vehicle benchmark is optional. Only claims for that benchmark require its full record set. Each workflow run starts from clean fixtures. A failed gate invalidates that run's benchmark claim.
+
+## Genesis reference exchange (informative)
+
+[genesis-zonal.json](genesis-zonal.json) is a reusable six-node example for the virtual lab: one central provider and five physical zones. It declares typed signals, a diagnostic operation, a health stream, scoped mappings, a shared virtual clock, resource budgets and a reconnect sequence. The contract identity pins all declared placements. The platform labels are abstract and do not identify tested hardware. The service rows describe intended provider/member pairs; they do not prove authentication or prescribe deployment at member granularity. Consumer bindings, actual node allocation, physical links, firmware, timing, actuation and fault handling belong to external realization repositories.
+
+The brake and warning members are simulation-only declarations, not real vehicle control requirements. Mapping rows preserve unit and meaning and explicitly declare their lost obligation. They describe only the normative catalogue subset; the CAN selectors are illustrative unsigned signals, not an allocated vehicle bus schedule. No mapping here proves delivery, authorization, deadline enforcement or interoperability. If those obligations are mandatory, the relevant projection must refuse or be replaced by an independently admitted realization. The sample time budget and stream/session state are illustrative declarations, not measurements.
+
+[migrated-temperature.json](migrated-temperature.json) is the corresponding edition 6 candidate for the historical temperature declaration in [examples/temperature.json](../examples/temperature.json). It retains contract identity, version, description, member type, unit, access and bounds; its explicit meaning comes from [meanings.json](meanings.json). This does not migrate arbitrary edition 5 semantics. Keep the original bytes for rollback; the pinned reversible subset restores the semantic object, not its original JSON formatting.
+
+The existing pinned verifier can be used to admit both declarations and restore the legacy object. These commands are operator instructions, not new verification evidence:
+
+```sh
+python verifier/edition6/check.py validate edition6 edition6/genesis-zonal.json edition6/migrated-temperature.json
+python verifier/edition6/lifecycle.py edition6 restore edition6/migrated-temperature.json edition6/meanings.json
+```
+
+GEN-WP-04/05/08: native consumer implementations, broader migration and independently realized producer/consumer exchange require work in the external verifier and realization repositories. Do not equate admission of an example with closure of those work packages.
