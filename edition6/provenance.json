@@ -6,9 +6,9 @@
   "references": {
     "verifier": {
       "repository": "zarc-labs/OAIF-verification",
-      "revision": "158db7b642ae22fdc9d1659512df105545f25e05",
+      "revision": "e3abfa19259351655c8884bd89a5faec5eea93ac",
       "distributed": false,
-      "licenseSource": "https://github.com/zarc-labs/OAIF-verification/blob/158db7b642ae22fdc9d1659512df105545f25e05/LICENSE",
+      "licenseSource": "https://github.com/zarc-labs/OAIF-verification/blob/e3abfa19259351655c8884bd89a5faec5eea93ac/LICENSE",
       "licenseBlob": "349cd42133645709a52eade61afa34f82dbee9b8",
       "licenseHeading": "Apache License Version 2.0"
     },
