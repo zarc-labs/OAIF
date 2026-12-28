@@ -6,7 +6,9 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-01",
     "rule": "Require an existing vehicle member with read access.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Independent parser conformance",
+    "bench": []
   },
   {
     "id": "OA-02",
@@ -15,7 +17,11 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-02",
     "rule": "Bind the complete contract by canonical digest.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Cross-platform canonical hashes",
+    "bench": [
+      "lifecycle.json"
+    ]
   },
   {
     "id": "OA-03",
@@ -24,7 +30,9 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-03",
     "rule": "Delegate only complete namespace labels to the registered publisher.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Namespace ownership review",
+    "bench": []
   },
   {
     "id": "OA-04",
@@ -33,7 +41,11 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-04",
     "rule": "Admit only compatible consumers within the specified major and inclusive minor interval.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Supplier compatibility corpus",
+    "bench": [
+      "lifecycle.json"
+    ]
   },
   {
     "id": "OA-05",
@@ -42,7 +54,9 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-05",
     "rule": "Resolve required profiles against the local edition vocabulary and their prerequisites.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Independent profile implementation",
+    "bench": []
   },
   {
     "id": "OA-06",
@@ -51,7 +65,9 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-06",
     "rule": "Required extensions must be recognized at their exact edition. Unknown informational extensions cannot change meaning.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Extension publisher review",
+    "bench": []
   },
   {
     "id": "OA-07",
@@ -60,7 +76,9 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-07",
     "rule": "Reject mandatory losses and a changed physical quantity.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Independent fidelity analysis",
+    "bench": []
   },
   {
     "id": "OA-08",
@@ -69,7 +87,9 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-08",
     "rule": "Resolve declared dependencies in dependency-first order with no duplicates or dangling edges.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "External dependency graph",
+    "bench": []
   },
   {
     "id": "OA-09",
@@ -78,7 +98,11 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-09",
     "rule": "Connect a consumer only to an exact type, unit and semantic identity.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Multi-provider composition trial",
+    "bench": [
+      "measurement.json"
+    ]
   },
   {
     "id": "OA-10",
@@ -87,7 +111,11 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-10",
     "rule": "Migrate only the documented scalar property subset and preserve source identity, type and unit.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Additional legacy formats and reviewed meanings",
+    "bench": [
+      "lifecycle.json"
+    ]
   },
   {
     "id": "OA-11",
@@ -96,7 +124,9 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-11",
     "rule": "Resolve a unique node and its zone in the declared vehicle.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Vehicle topology export",
+    "bench": []
   },
   {
     "id": "OA-12",
@@ -105,7 +135,9 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-12",
     "rule": "Require a recognized controller class and compatible CPU platform.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Controller capability inventory",
+    "bench": []
   },
   {
     "id": "OA-13",
@@ -114,7 +146,9 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-13",
     "rule": "Resolve every hardware capability against the selected platform.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Platform supplier capability proof",
+    "bench": []
   },
   {
     "id": "OA-14",
@@ -123,7 +157,9 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-14",
     "rule": "Aggregate all selected placements with platform reservations before admission.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Measured load on target",
+    "bench": []
   },
   {
     "id": "OA-15",
@@ -132,7 +168,9 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-15",
     "rule": "Require compatible accelerator precision and sufficient local memory.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Accelerator execution records",
+    "bench": []
   },
   {
     "id": "OA-16",
@@ -141,7 +179,9 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-16",
     "rule": "Respect simultaneous thermal, power and energy budgets in milli-units.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Measured thermal and energy envelope",
+    "bench": []
   },
   {
     "id": "OA-17",
@@ -150,7 +190,9 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-17",
     "rule": "Bind the guest to an available isolation mode and fit its placement inside the host.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Hypervisor deployment evidence",
+    "bench": []
   },
   {
     "id": "OA-18",
@@ -159,7 +201,9 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-18",
     "rule": "Require a loop-free routed path with per-hop capacity and bounded total latency.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Network measurement under load",
+    "bench": []
   },
   {
     "id": "OA-19",
@@ -168,7 +212,9 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-19",
     "rule": "Separate critical and noncritical memory using disjoint half-open byte ranges.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Partition isolation assessment",
+    "bench": []
   },
   {
     "id": "OA-20",
@@ -177,7 +223,9 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-20",
     "rule": "Require a pinned deployment at or above the requested evidence grade.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Admission on target hardware",
+    "bench": []
   },
   {
     "id": "OA-21",
@@ -186,7 +234,9 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-21",
     "rule": "Match synchronous responses to a request within the timeout.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Runtime request and response timing",
+    "bench": []
   },
   {
     "id": "OA-22",
@@ -195,7 +245,9 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-22",
     "rule": "Accept each asynchronous completion at most once and only after submission.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Concurrent completion and cancellation trace",
+    "bench": []
   },
   {
     "id": "OA-23",
@@ -204,7 +256,12 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-23",
     "rule": "Validate unique event IDs and strictly increasing per-source sequence numbers.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Producer event lineage",
+    "bench": [
+      "measurement.json",
+      "wire.json"
+    ]
   },
   {
     "id": "OA-24",
@@ -213,7 +270,11 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-24",
     "rule": "Check stream continuity with explicit gap intervals and no duplicate deliveries.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Real stream loss and restart trace",
+    "bench": [
+      "ros.log"
+    ]
   },
   {
     "id": "OA-25",
@@ -222,7 +283,9 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-25",
     "rule": "Allow only reachable transitions from idle through active or degraded states.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Runtime state recovery",
+    "bench": []
   },
   {
     "id": "OA-26",
@@ -231,7 +294,9 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-26",
     "rule": "Admit only legal subscription transitions during a live lease.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Lease renewal across nodes",
+    "bench": []
   },
   {
     "id": "OA-27",
@@ -240,7 +305,9 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-27",
     "rule": "Negotiate the highest common edition with an explicitly discovered provider.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Discovery over a native transport",
+    "bench": []
   },
   {
     "id": "OA-28",
@@ -249,7 +316,9 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-28",
     "rule": "Require exclusive producer-to-consumer transfer before read and exactly one final release.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Buffer lifetime instrumentation",
+    "bench": []
   },
   {
     "id": "OA-29",
@@ -258,7 +327,9 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-29",
     "rule": "Preserve the idempotency key across bounded retries and acknowledge cancellation.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Runtime cancellation and retry trace",
+    "bench": []
   },
   {
     "id": "OA-30",
@@ -267,7 +338,9 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-30",
     "rule": "Resume after the checkpoint with contiguous unique replay through the high watermark.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Persistent replay log",
+    "bench": []
   },
   {
     "id": "OA-31",
@@ -276,7 +349,9 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-31",
     "rule": "Correct clock offset and include uncertainty in a bounded synchronization error.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Cross-clock calibration",
+    "bench": []
   },
   {
     "id": "OA-32",
@@ -285,7 +360,9 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-32",
     "rule": "Bound processing, queue, transport and synchronization latency together.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Target latency distribution and worst case",
+    "bench": []
   },
   {
     "id": "OA-33",
@@ -294,7 +371,9 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-33",
     "rule": "Account for all arrivals and report exactly the overflow for a drop-oldest queue.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Overload experiment",
+    "bench": []
   },
   {
     "id": "OA-34",
@@ -303,7 +382,9 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-34",
     "rule": "Apply the declared miss action at deadline violation.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Degradation under injected faults",
+    "bench": []
   },
   {
     "id": "OA-35",
@@ -312,7 +393,12 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-35",
     "rule": "Require delivery of mandatory transport properties or an explicit refusal.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Native transport guarantee evidence",
+    "bench": [
+      "wire.json",
+      "ros.log"
+    ]
   },
   {
     "id": "OA-36",
@@ -321,7 +407,9 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-36",
     "rule": "Pin a unique package version and artifact digest for the selected campaign.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Publisher provenance and package verification",
+    "bench": []
   },
   {
     "id": "OA-37",
@@ -330,7 +418,9 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-37",
     "rule": "Verify dependency-first installation of the complete post-update set.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Platform dependency inventory",
+    "bench": []
   },
   {
     "id": "OA-38",
@@ -339,7 +429,9 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-38",
     "rule": "Match the declared starting inventory exactly, without duplicates.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Actual inventory reconciliation",
+    "bench": []
   },
   {
     "id": "OA-39",
@@ -348,7 +440,11 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-39",
     "rule": "Permit successive rollout cohorts only after consent and health checks.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Fleet rollout evidence",
+    "bench": [
+      "lifecycle.json"
+    ]
   },
   {
     "id": "OA-40",
@@ -357,7 +453,9 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-40",
     "rule": "Prove pairwise co-existence for old, retained and new packages in both directions.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Mixed-release vehicle trials",
+    "bench": []
   },
   {
     "id": "OA-41",
@@ -366,7 +464,11 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-41",
     "rule": "Bind migration to the update and conserve each state field by injective rename.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Persistent state migration trial",
+    "bench": [
+      "lifecycle.json"
+    ]
   },
   {
     "id": "OA-42",
@@ -375,7 +477,11 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-42",
     "rule": "Restore both inventory and original state after a failed health gate.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Target power-loss recovery",
+    "bench": [
+      "lifecycle.json"
+    ]
   },
   {
     "id": "OA-43",
@@ -384,7 +490,9 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-43",
     "rule": "Use compare-and-swap revision order and validate the parameter range.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Configuration storage recovery",
+    "bench": []
   },
   {
     "id": "OA-44",
@@ -393,7 +501,9 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-44",
     "rule": "Bind activation to an unexpired entitlement for the requested feature and vehicle.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Entitlement authority evidence",
+    "bench": []
   },
   {
     "id": "OA-45",
@@ -402,7 +512,9 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-45",
     "rule": "Retire only removed packages after the rollback support window.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Retirement and archival approval",
+    "bench": []
   },
   {
     "id": "OA-46",
@@ -411,7 +523,9 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-46",
     "rule": "Trace a hazard to a requirement, verification case and referenced evidence.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Reviewed safety trace",
+    "bench": []
   },
   {
     "id": "OA-47",
@@ -420,7 +534,9 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-47",
     "rule": "Discharge timing assumptions and check the promised response.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Measured guarantee confirmation",
+    "bench": []
   },
   {
     "id": "OA-48",
@@ -429,7 +545,9 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-48",
     "rule": "Contain a fault inside the declared domain before its response bound.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Independent fault containment evidence",
+    "bench": []
   },
   {
     "id": "OA-49",
@@ -438,7 +556,9 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-49",
     "rule": "Require a nonrevoked grant for this exact provider, member and operation.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Runtime policy enforcement",
+    "bench": []
   },
   {
     "id": "OA-50",
@@ -447,7 +567,9 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-50",
     "rule": "Require an explicit policy pin when crossing a trust boundary.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Trust boundary review",
+    "bench": []
   },
   {
     "id": "OA-51",
@@ -456,7 +578,9 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-51",
     "rule": "Enforce credential validity and revocation at the decision instant.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Credential authority evidence",
+    "bench": []
   },
   {
     "id": "OA-52",
@@ -465,7 +589,9 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-52",
     "rule": "Match the expected measurement and reject stale attestation references.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Independent attestation verification",
+    "bench": []
   },
   {
     "id": "OA-53",
@@ -474,7 +600,9 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-53",
     "rule": "Require evidence scoped to this contract and traced artifact.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Review of referenced evidence contents",
+    "bench": []
   },
   {
     "id": "OA-54",
@@ -483,7 +611,9 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-54",
     "rule": "Respect purpose, residency, retention and export constraints.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Privacy and data owner review",
+    "bench": []
   },
   {
     "id": "OA-55",
@@ -492,7 +622,9 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-55",
     "rule": "Separate submitter and reviewer identifiers and bind the review reference. Identity is externally verified.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Verified independent assessment",
+    "bench": []
   },
   {
     "id": "OA-56",
@@ -501,7 +633,9 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-56",
     "rule": "Bind inference to the perception example model and runtime digests.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Target model execution",
+    "bench": []
   },
   {
     "id": "OA-57",
@@ -510,7 +644,9 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-57",
     "rule": "Compute dense tensor storage from shape, scalar precision and layout.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Accelerator layout conformance",
+    "bench": []
   },
   {
     "id": "OA-58",
@@ -519,7 +655,9 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-58",
     "rule": "Link distinct training and evaluation datasets and their license references.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Dataset licensing review",
+    "bench": []
   },
   {
     "id": "OA-59",
@@ -528,7 +666,9 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-59",
     "rule": "Admit only when the lower confidence bound meets the declared threshold.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Calibration study",
+    "bench": []
   },
   {
     "id": "OA-60",
@@ -537,7 +677,9 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-60",
     "rule": "Enforce fallback for out-of-domain or low-confidence input.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Out-of-domain scenario results",
+    "bench": []
   },
   {
     "id": "OA-61",
@@ -546,7 +688,9 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-61",
     "rule": "Fuse distinct sources only within the skew bound.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Multisensor timing trial",
+    "bench": []
   },
   {
     "id": "OA-62",
@@ -555,7 +699,9 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-62",
     "rule": "Transform millimetre positions into the vehicle frame with a right-handed signed axis permutation and translation.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Calibrated frame transforms",
+    "bench": []
   },
   {
     "id": "OA-63",
@@ -564,7 +710,9 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-63",
     "rule": "Exit autonomous mode when outside the declared operating envelope.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Operational envelope validation",
+    "bench": []
   },
   {
     "id": "OA-64",
@@ -573,7 +721,9 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-64",
     "rule": "Keep each robot joint within position and velocity limits per sample.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Physical robot evaluation",
+    "bench": []
   },
   {
     "id": "OA-65",
@@ -582,7 +732,9 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-65",
     "rule": "Compare paired digital twin samples in the same unit within an absolute tolerance.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Vehicle and twin correlation data",
+    "bench": []
   },
   {
     "id": "OA-66",
@@ -591,7 +743,11 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-66",
     "rule": "Require an unambiguous inverse for the supported VSS property mapping.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Independent inverse mappings",
+    "bench": [
+      "measurement.json"
+    ]
   },
   {
     "id": "OA-67",
@@ -600,7 +756,9 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-67",
     "rule": "Classify each projection with a declared limitation and no mandatory loss.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Per-transport fidelity reports",
+    "bench": []
   },
   {
     "id": "OA-68",
@@ -609,7 +767,9 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-68",
     "rule": "Convert km/h to m/s and back using the exact rational factor 5/18.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Conversion precision review",
+    "bench": []
   },
   {
     "id": "OA-69",
@@ -618,7 +778,12 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-69",
     "rule": "Require different implementation identifiers and an identical wire sample. Organizational independence is external.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Unrelated implementation team",
+    "bench": [
+      "measurement.json",
+      "wire.json"
+    ]
   },
   {
     "id": "OA-70",
@@ -627,7 +792,12 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-70",
     "rule": "Match big-endian IEEE binary32 bytes to the declared centi-km/h value.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Additional independently maintained codecs",
+    "bench": [
+      "wire.json",
+      "ros.log"
+    ]
   },
   {
     "id": "OA-71",
@@ -636,7 +806,9 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-71",
     "rule": "Resolve a federated namespace to one publisher with strictly advancing revision.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Federated registry operators",
+    "bench": []
   },
   {
     "id": "OA-72",
@@ -645,7 +817,11 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-72",
     "rule": "Match reported member removals to the baseline and classify the change.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Downstream consumer review",
+    "bench": [
+      "lifecycle.json"
+    ]
   },
   {
     "id": "OA-73",
@@ -654,7 +830,12 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-73",
     "rule": "Bind the sample transcript to the contract and exact signal path.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "External witness of wire exchange",
+    "bench": [
+      "wire.json",
+      "ros.log"
+    ]
   },
   {
     "id": "OA-74",
@@ -663,7 +844,9 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-74",
     "rule": "Permit only demonstrated subset claims in the compatibility matrix.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Vendor compatibility submissions",
+    "bench": []
   },
   {
     "id": "OA-75",
@@ -672,6 +855,8 @@
     "status": "profile-implemented",
     "surface": "profile.json#/OA-75",
     "rule": "Enforce distinct reviewers, quorum and separation from the proposer on a draft decision.",
-    "externalEvidence": "unassessed"
+    "externalEvidence": "unassessed",
+    "remaining": "Appointed steering group and public votes",
+    "bench": []
   }
 ]

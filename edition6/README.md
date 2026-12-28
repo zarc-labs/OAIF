@@ -4,6 +4,10 @@ Status: experimental, independent of the frozen [edition 5 source](https://githu
 
 Start with [speed.json](speed.json), then [vehicle.json](vehicle.json) and [perception.json](perception.json). The latter two contain fictional evidence identifiers. The [work register](work.json) tracks edition 6 work only. See the [integrated profile](PROFILE.md). Profile-implemented means a scoped rule with a schema, example and refusal test. External evidence and full qualification remain separate.
 
+## Evidence and scope
+
+Read the [profile rules](PROFILE.md), [tested integration subsets](INTEGRATION.md), [work register](work.json) and [draft governance procedure](GOVERNANCE.md). The edition6-bench workflow artifact contains matrix.json and its supporting transcripts. Declaration checks cover all 75 items. The bench array names narrower demonstration evidence where available. Empty arrays mean declaration coverage only. The remaining field identifies the next evidence or implementation dependency, not an assertion of qualification.
+
 ## Authoring and compatibility
 
 The [schema](bundle.schema.json) defines the closed JSON vocabulary. A bundle MUST contain format oaif/6.0.0-dev and one contract. All other sections are optional arrays of records. Reject duplicate keys, unknown fields and unresolved member references. Use RFC 8785 canonical JSON and SHA-256, prefixed with sha256: and lowercase hex. Hash the contract object alone for placements, targets and registry links. Hash the entire document for bundle identity. Array order affects identity. Use finite interoperable JSON numbers and exact safe integers. No edition 5 object may be silently relabelled.
