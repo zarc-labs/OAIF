@@ -25,6 +25,38 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install jsonschema==4.23.0 rfc8785==0.1.4
+      - name: Check interoperable integer boundaries
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from jsonschema import Draft202012Validator
+
+          limit = 2**53 - 1
+          checked = 0
+
+          def visit(value):
+              global checked
+              if isinstance(value, dict):
+                  if value.get("type") == "integer" and value.get("maximum") == limit:
+                      validator = Draft202012Validator(value)
+                      assert validator.is_valid(limit)
+                      assert not validator.is_valid(limit + 1)
+                      if value.get("minimum") == -limit:
+                          assert validator.is_valid(-limit)
+                          assert not validator.is_valid(-limit - 1)
+                      checked += 1
+                  for child in value.values():
+                      visit(child)
+              elif isinstance(value, list):
+                  for child in value:
+                      visit(child)
+
+          for name in ("bundle.schema.json", "result.schema.json"):
+              visit(json.loads((Path("edition6") / name).read_text()))
+          assert checked >= 20
+          print("Checked", checked, "integer schemas")
+          PY
       - run: mkdir evidence
       - run: python verifier/edition6/check.py test edition6 evidence/vectors.json
       - run: python verifier/edition6/review.py test
