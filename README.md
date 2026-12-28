@@ -15,6 +15,7 @@ See the [release notes](RELEASE_NOTES.md) for scope, migration and verification.
 | Author a contract | [Language](edition6/LANGUAGE.md) and [schema](edition6/bundle.schema.json) |
 | Define composite data or calls | [Typed sensor example](edition6/typed.json) |
 | Compose signals or reconnect a session | [Links](edition6/links.json) and [sessions](edition6/sessions.json) |
+| Explore the virtual zonal reference | [Genesis contract](edition6/genesis-zonal.json) and [migration example](edition6/migrated-temperature.json) |
 | Inspect target subsets | [Mapping examples](edition6/mappings.json) and [tested limits](edition6/INTEGRATION.md) |
 | Run conformance checks | [Commands](edition6/README.md) and [CI](https://github.com/zarc-labs/OAIF/actions/workflows/edition6.yml) |
 | Audit coverage | [Requirement trace](edition6/trace.json) and [75-item register](edition6/work.json) |
