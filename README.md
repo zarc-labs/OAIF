@@ -2,6 +2,12 @@
 
 **6.0.1 · specification candidate · publication pending**
 
+OAIF is a contract-only specification repository. It owns the portable interface
+contract, its declarative mappings, portable conformance vectors, documentation and
+governance records. It owns no runtime, SDK, middleware, driver, hardware, deployment
+or product qualification; those belong to the realizing project. See
+`governance/contract-only-scope.md`.
+
 Define a portable interface, state which profile constraints apply and reject conversions that lose required meaning. This repository contains declarations, specification text and portable vectors. The [external verifier](https://github.com/zarc-labs/OAIF-verification/tree/e46f7f6dbc4040c0819d9e005172fd458fe095f4/edition6) implements the checks.
 
 See the [release notes](RELEASE_NOTES.md) for scope, migration and verification. The version identifies the proposed payload. Publication remains pending.
