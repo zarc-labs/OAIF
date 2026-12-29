@@ -8,7 +8,7 @@
 - wire-plan.schema.json: exact per-member versioned executable slice plan, cross-checked semantically against the source.
 - binding-catalog.schema.json: declarative wire mapping catalog; no qualified state asserted.
 - value.schema.json and review-payload.schema.json: portable review value and exact contract-pinned envelope structure; semantic checking against the contract is also required.
-- release-gates.schema.json: required candidate states and evidence policies.
+- release-gates.schema.json: required gate set, state vocabulary and evidence-path policy. It asserts no gate outcome: which state each gate holds is verified by the release verifier against this tree (`VERSION`, the evidence files), because a schema that copies the record it validates only proves the two files were edited together.
 - baseline.schema.json: file inventory and digest manifest for the non-normative candidate freeze.
 - Semantic rules in specification/core.md and profiles.md are additional to these schemas. A schema pass is not semantic or runtime conformance.
 
