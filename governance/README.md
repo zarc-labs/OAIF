@@ -3,7 +3,9 @@
 OAIF governance covers the contract specification, declarative mappings,
 portable vectors, documentation, and the reproducible candidate baseline.
 
-The release record is `release-gates.json`. It contains only OAIF-owned checks;
+The release record for the edition 5 baseline is `release-gates.json`
+(`candidate_version` 5.0.0). The edition 6 candidate manifest is
+`../edition6/release.json`. It contains only OAIF-owned checks;
 runtime qualification, external interoperability, legal clearance, independent
 review, and production authorization belong to the realizing project or owner.
 
@@ -32,6 +34,22 @@ which must print `177 177 []`.
 Each obligation lists applicable test methods or the review route. Regression checks
 are partial evidence. Manual and external reviews require separate decisions and are
 never inferred from CI.
+
+Link integrity is not CI-enforced here. The only workflow gate that resolves relative
+Markdown links is the edition 6 archive builder, which walks the 34 paths listed in
+`edition6/release.json` (`artifacts` plus `distribution`) and refuses an unresolved
+target as `BROKEN_LINK_<target>`. Paths outside that set — including every file in this
+directory and in `specification/` — are not read by it, so a relative link that breaks in
+one of those trees fails review, not CI. Reference-style links, angle-bracket targets and
+non-`.md` carriers are outside the regular expression the gate uses and are likewise
+review-only. Do not cite the CI archive step as evidence of link integrity for a document
+it does not open. Re-derive the gate scope and the current state from the repository root
+with `python -c "import json,posixpath,re;r=json.load(open('edition6/release.json'));paths=set(r['artifacts'])|set(r['distribution']);md=[p for p in sorted(paths) if p.endswith('.md')];links=[(p,l) for p in md for l in re.findall(r'\]\(([^)]+)\)',open(p,encoding='utf-8').read()) if not l.startswith(('http','#'))];print(len(paths),len(md),len(links),[t for t in links if posixpath.normpath(posixpath.join(posixpath.dirname(t[0]),t[1].split('#')[0])) not in paths])"`,
+which must print `34 8 49 []`. Dated 2026-12-30, the 13 Markdown files under
+`governance/` and `specification/` hold 8 relative links and all of them resolve against
+the tracked tree; re-derive with
+`python -c "import json,posixpath,re,subprocess;t=set(subprocess.run(['git','ls-files'],capture_output=True,text=True).stdout.split());g=[p for p in t if p.startswith(('governance/','specification/'))and p.endswith('.md')];l=[(p,x) for p in g for x in re.findall(r'\]\(([^)]+)\)',open(p,encoding='utf-8').read()) if not x.startswith(('http','#'))];print(len(g),len(l),[u[1] for u in [(p,x,posixpath.normpath(posixpath.join(posixpath.dirname(p),x.split('#')[0]))) for p,x in l] if u[2] not in t])"`,
+which must print `13 8 []`. That second figure is a review finding, not a gate result.
 
 ## Manual review criteria
 
