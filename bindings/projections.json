@@ -241,6 +241,14 @@
       ],
       "additionalProperties": false
     },
+    "consistency_rules": [
+      {
+        "rule": "span_fits_bytes",
+        "offset_field": "start_bit",
+        "width_field": "bit_width",
+        "extent_field": "payload_bytes"
+      }
+    ],
     "fidelity_basis": "Projecting bounded sample cannot carry all source guarantees. Frame ID omits contract identity."
   },
   {
@@ -329,6 +337,14 @@
       ],
       "additionalProperties": false
     },
+    "consistency_rules": [
+      {
+        "rule": "span_fits_bytes",
+        "offset_field": "signal_offset",
+        "width_field": "signal_width",
+        "extent_field": "payload_bytes"
+      }
+    ],
     "fidelity_basis": "Projecting property cannot carry all source guarantees. Scheduling is external."
   },
   {
@@ -427,6 +443,13 @@
       ],
       "additionalProperties": false
     },
+    "consistency_rules": [
+      {
+        "rule": "at_most",
+        "lower_field": "history_depth",
+        "upper_field": "samples_per_instance"
+      }
+    ],
     "fidelity_basis": "Projecting stream cannot carry all source guarantees. History does not encode application acknowledgement."
   },
   {
@@ -663,6 +686,13 @@
       ],
       "additionalProperties": false
     },
+    "consistency_rules": [
+      {
+        "rule": "member_of",
+        "member_field": "session",
+        "allowed_field": "permitted_sessions"
+      }
+    ],
     "fidelity_basis": "Projecting read-only property cannot carry all source guarantees. Session requirements stay external."
   },
   {
@@ -1544,6 +1574,13 @@
       ],
       "additionalProperties": false
     },
+    "consistency_rules": [
+      {
+        "rule": "at_most",
+        "lower_field": "payload_bytes",
+        "upper_field": "mtu_bytes"
+      }
+    ],
     "fidelity_basis": "Projecting bounded frame cannot carry all source guarantees. Physical timing and link availability are excluded."
   },
   {
@@ -1965,6 +2002,14 @@
       ],
       "additionalProperties": false
     },
+    "consistency_rules": [
+      {
+        "rule": "span_fits_bytes",
+        "offset_field": "start_bit",
+        "width_field": "width",
+        "extent_field": "frame_bytes"
+      }
+    ],
     "fidelity_basis": "Projecting integer signal cannot carry all source guarantees. Multiplexing excluded."
   },
   {
@@ -2060,6 +2105,14 @@
       ],
       "additionalProperties": false
     },
+    "consistency_rules": [
+      {
+        "rule": "span_fits_bytes",
+        "offset_field": "bit_position",
+        "width_field": "signal_width",
+        "extent_field": "pdu_bytes"
+      }
+    ],
     "fidelity_basis": "Projecting signal cannot carry all source guarantees. Topology and scheduling remain external."
   }
 ]

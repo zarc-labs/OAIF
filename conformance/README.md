@@ -14,6 +14,6 @@ Each semantic-cases.json row pairs an operation and input with an exact result. 
 
 ## Projection metadata
 
-For each case in projection-cases.json, select the unique target in bindings/projections.json and validate input against its metadata_schema using JSON Schema Draft 2020-12. ACCEPT_METADATA means all declared input constraints hold. REFUSE_METADATA means validation fails. A verifier must also refuse omission of any required field from a positive input.
+For each case in projection-cases.json, select the unique target in bindings/projections.json and validate input against its metadata_schema using JSON Schema Draft 2020-12. When the target declares consistency_rules, every rule must also hold for the input; the field names a rule references are metadata field names of that same target. ACCEPT_METADATA means the input is schema-valid and every declared consistency rule holds. REFUSE_METADATA means schema validation fails or some consistency rule is violated. A verifier must also refuse omission of any required field from a positive input.
 
 Semantic case identifiers are stable. Add cases to the corresponding requirement's positive_vectors or negative_vectors list. Each case belongs to exactly one list and its result must match both the declared operation and the expected outcome for that side.

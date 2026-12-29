@@ -144,6 +144,119 @@
           }
         },
         "additionalProperties": false
+      },
+      "consistency_rules": {
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": true,
+        "items": {
+          "type": "object",
+          "required": [
+            "rule"
+          ],
+          "properties": {
+            "rule": {
+              "enum": [
+                "span_fits_bytes",
+                "at_most",
+                "member_of"
+              ]
+            },
+            "offset_field": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "width_field": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "extent_field": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "lower_field": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "upper_field": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "member_field": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "allowed_field": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "rule": {
+                    "const": "span_fits_bytes"
+                  }
+                },
+                "required": [
+                  "rule"
+                ]
+              },
+              "then": {
+                "required": [
+                  "offset_field",
+                  "width_field",
+                  "extent_field"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "rule": {
+                    "const": "at_most"
+                  }
+                },
+                "required": [
+                  "rule"
+                ]
+              },
+              "then": {
+                "required": [
+                  "lower_field",
+                  "upper_field"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "rule": {
+                    "const": "member_of"
+                  }
+                },
+                "required": [
+                  "rule"
+                ]
+              },
+              "then": {
+                "required": [
+                  "member_field",
+                  "allowed_field"
+                ]
+              }
+            }
+          ],
+          "additionalProperties": false
+        }
       }
     },
     "additionalProperties": false
