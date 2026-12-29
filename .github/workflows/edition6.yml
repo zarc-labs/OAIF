@@ -52,7 +52,7 @@ jobs:
                   for child in value:
                       visit(child)
 
-          for name in ("bundle.schema.json", "result.schema.json"):
+          for name in ("bundle.schema.json", "result.schema.json", "profile.schema.json"):
               visit(json.loads((Path("edition6") / name).read_text()))
           assert checked >= 20
           print("Checked", checked, "integer schemas")
