@@ -44,6 +44,7 @@
   },
   "version": "6.0.1",
   "proposedTag": "v6.0.1",
+  "publicationStatusNote": "Dated note, 2026-12-29, added without changing any decision value. Measured on the remote in that session: `git ls-remote --tags origin` in OAIF lists refs/tags/v6.0.1 -> 1114e5a2ac7ad6d445b9a4d613cb460302673de8 (also v4.0.0 453a1732, v5.0.0 f449a242, v6.0.0 b78f3865), and `gh api repos/zarc-labs/OAIF/releases --jq '.[]|{id,tag_name,published_at,assets:(.assets|length)}'` lists three releases: v6.0.1 id 501442517 published 2026-12-28T20:37:20Z with 2 assets, v6.0.0 id 500282239 with 2 assets, v4.0.0 id 498169164 with 0 assets. So a tag and a GitHub Release named v6.0.1 already exist while this manifest keeps `publication` blocked, `proposedTag` as the key name, and every entry under `decisions` pending. Those fields describe the review process this record governs, not the availability of an artifact on the remote; whether the published tag was authorised is an owner question and no owner decision is recorded or implied here. The key names are load-bearing and were deliberately not renamed: OAIF-verification `edition6/candidate.py:22,25` and `.github/workflows/reference-verification.yml:131,144` read `proposedTag`, `publication` and `decisions`, so a rename breaks the verifier rather than recording a fact.",
   "distribution": [
     "LICENSE",
     "NOTICE",
