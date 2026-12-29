@@ -1,6 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Edition 5 review gate record",
+  "title": "Edition 5 contract-release gate record — structural schema",
+  "description": "Structural constraints for an edition 5 gate record: record identity tokens, field types, the required gate set and the admissible state vocabulary per gate. This schema deliberately asserts NO gate outcome. The asserted claim (which state each gate actually holds, and that it agrees with VERSION and with the evidence files on disk) is enforced by the verifier in OAIF-verification `edition5/review.py` `gates()` and by `edition5/tests/test_release_gates.py`. A schema must not be a copy of the record it validates: an equality check between two files in the same tree proves only that they were edited together, so a false claim could be made green by editing both. Splitting vocabulary (this file) from value (the verifier) is what makes a lone edit to either one detectable.",
   "type": "object",
   "required": [
     "format",
@@ -14,12 +15,16 @@
   "additionalProperties": false,
   "properties": {
     "format": {
+      "description": "Record identity token. Const is appropriate here: this is the discriminator the schema is keyed on, not a measured outcome.",
       "const": "oaif.contract-release/1"
     },
     "candidate_version": {
-      "const": "5.0.0"
+      "description": "Semantic version string only. Which version the candidate is is a fact about the tree, so it is pinned against the VERSION file by the verifier, never duplicated here.",
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
     },
     "status": {
+      "description": "Record lifecycle token, not a gate outcome.",
       "const": "CONTRACT_REVIEW_CANDIDATE"
     },
     "scope": {
@@ -27,27 +32,76 @@
       "minLength": 1
     },
     "gates": {
-      "const": {
-        "contract_conformance": "LOCAL_PASS",
-        "binding_catalog_integrity": "LOCAL_PASS",
-        "requirements_traceability": "LOCAL_PASS",
-        "design_baseline_freeze": "FROZEN"
+      "description": "The four required contract-release checks, each carrying a state from that gate's own vocabulary. `additionalProperties: false` means no fifth gate — for example a `release_authorization` gate — can be introduced into this record without an explicit, reviewable change to this schema.",
+      "type": "object",
+      "required": [
+        "contract_conformance",
+        "binding_catalog_integrity",
+        "requirements_traceability",
+        "design_baseline_freeze"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "contract_conformance": { "$ref": "#/$defs/conformanceState" },
+        "binding_catalog_integrity": { "$ref": "#/$defs/conformanceState" },
+        "requirements_traceability": { "$ref": "#/$defs/conformanceState" },
+        "design_baseline_freeze": { "$ref": "#/$defs/freezeState" }
       }
     },
     "evidence": {
-      "const": {
-        "contract_conformance": "governance/evidence/internal-contract-audit.md",
-        "binding_catalog_integrity": "governance/evidence/internal-contract-audit.md",
-        "requirements_traceability": "governance/evidence/internal-contract-audit.md",
-        "design_baseline_freeze": "governance/inventory-policy.json"
+      "description": "One relative repository path per gate. Paths must stay relative so an entry cannot point outside the pinned candidate tree; existence of the named file is a verifier concern.",
+      "type": "object",
+      "required": [
+        "contract_conformance",
+        "binding_catalog_integrity",
+        "requirements_traceability",
+        "design_baseline_freeze"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "contract_conformance": { "$ref": "#/$defs/evidencePath" },
+        "binding_catalog_integrity": { "$ref": "#/$defs/evidencePath" },
+        "requirements_traceability": { "$ref": "#/$defs/evidencePath" },
+        "design_baseline_freeze": { "$ref": "#/$defs/evidencePath" }
       }
     },
     "non_claims": {
       "type": "array",
       "minItems": 1,
       "items": {
-        "type": "string"
+        "type": "string",
+        "minLength": 1
       }
+    }
+  },
+  "$defs": {
+    "evidencePath": {
+      "description": "A relative repository path whose every segment starts with an alphanumeric character. Rejects absolute paths, `.`/`..` traversal, backslashes and URLs, so a gate record cannot cite anything outside the pinned candidate tree. Whether the file exists is a verifier check.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*(/[A-Za-z0-9][A-Za-z0-9._-]*)*$"
+    },
+    "conformanceState": {
+      "description": "Admissible outcomes for a locally checkable contract gate. A pass is only ever claimed by the verifier; the vocabulary records what a legal answer looks like.",
+      "enum": [
+        "LOCAL_PASS",
+        "PASS",
+        "FAIL",
+        "BLOCKED",
+        "PENDING",
+        "NOT_RUN",
+        "NOT_PROVEN",
+        "NOT_ASSESSED_BY_REFERENCE_TOOL"
+      ]
+    },
+    "freezeState": {
+      "description": "Admissible outcomes for the design baseline freeze gate.",
+      "enum": [
+        "FROZEN",
+        "UNFROZEN",
+        "BLOCKED",
+        "PENDING",
+        "NOT_RUN"
+      ]
     }
   },
   "$id": "https://zarc-labs.github.io/OAIF/schemas/4/release-gates.schema.json"
