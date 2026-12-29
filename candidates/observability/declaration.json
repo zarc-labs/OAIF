@@ -1,0 +1,138 @@
+{
+  "format": "oaif/6.0.0",
+  "contract": {
+    "id": "org.example.synthetic.observations",
+    "version": "1.0.0",
+    "types": [
+      {
+        "name": "Coverage",
+        "kind": "enum",
+        "bits": 8,
+        "symbols": [
+          {
+            "name": "synthetic",
+            "value": 0
+          },
+          {
+            "name": "unavailable",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "name": "Severity",
+        "kind": "enum",
+        "bits": 8,
+        "symbols": [
+          {
+            "name": "info",
+            "value": 0
+          },
+          {
+            "name": "warning",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "name": "SourceDescriptor",
+        "kind": "record",
+        "fields": [
+          {
+            "name": "sourceId",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "platformLabel",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "runtimeLabel",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "coverage",
+            "type": "@Coverage",
+            "optional": false
+          }
+        ]
+      },
+      {
+        "name": "ObservationRecord",
+        "kind": "record",
+        "fields": [
+          {
+            "name": "sequence",
+            "type": "uint32",
+            "optional": false
+          },
+          {
+            "name": "sourceSequence",
+            "type": "uint32",
+            "optional": false
+          },
+          {
+            "name": "sourceId",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "formatLabel",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "severity",
+            "type": "@Severity",
+            "optional": false
+          },
+          {
+            "name": "scenarioLabel",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "message",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "logicalTick",
+            "type": "uint32",
+            "optional": false
+          }
+        ]
+      }
+    ],
+    "members": [
+      {
+        "name": "sourceDescriptor",
+        "kind": "property",
+        "access": "read",
+        "type": "@SourceDescriptor",
+        "meaning": "fictional source descriptor",
+        "unit": "1"
+      },
+      {
+        "name": "observation",
+        "kind": "stream",
+        "access": "read",
+        "type": "@ObservationRecord",
+        "meaning": "authored synthetic laboratory scenario observation",
+        "unit": "1",
+        "flow": {
+          "direction": "out",
+          "delivery": "best-effort",
+          "ordering": "source",
+          "capacity": 100,
+          "overflow": "drop-oldest",
+          "ownership": "copy",
+          "lifetimeNs": 1000000000
+        }
+      }
+    ]
+  }
+}
