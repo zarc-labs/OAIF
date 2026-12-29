@@ -1,0 +1,61 @@
+[
+  {
+    "id": "valid-declaration",
+    "patch": [],
+    "expected": "accept"
+  },
+  {
+    "id": "unknown-member-field",
+    "patch": [
+      {
+        "op": "add",
+        "path": "/contract/members/1/unrecognized",
+        "value": true
+      }
+    ],
+    "expected": "refuse"
+  },
+  {
+    "id": "zero-capacity",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/contract/members/1/flow/capacity",
+        "value": 0
+      }
+    ],
+    "expected": "refuse"
+  },
+  {
+    "id": "unknown-direction",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/contract/members/1/flow/direction",
+        "value": "unknown"
+      }
+    ],
+    "expected": "refuse"
+  },
+  {
+    "id": "invalid-type",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/contract/types/3/fields/0/type",
+        "value": "number"
+      }
+    ],
+    "expected": "refuse"
+  },
+  {
+    "id": "missing-flow-field",
+    "patch": [
+      {
+        "op": "remove",
+        "path": "/contract/members/1/flow/overflow"
+      }
+    ],
+    "expected": "refuse"
+  }
+]
