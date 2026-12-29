@@ -42,4 +42,24 @@ python verifier/edition6/check.py validate edition6 edition6/migrated-temperatur
 python verifier/edition6/lifecycle.py edition6 restore edition6/migrated-temperature.json edition6/meanings.json
 ```
 
-GEN-WP-04/05/08: native consumer implementations, broader migration and independently realized producer/consumer exchange require work in the external verifier and realization repositories. Do not equate admission of an example with closure of those work packages.
+Three obligations stay open beyond the admission of these two declarations: native consumer
+implementations, broader migration and independently realized producer/consumer exchange. They are
+tracked in the edition 6 work register [work.json](work.json) as `OA-35` (remaining: native
+transport guarantee evidence), `OA-72` (remaining: downstream consumer review), `OA-10` (remaining:
+additional legacy formats and reviewed meanings) and `OA-73` (remaining: external witness of wire
+exchange). Do not equate admission of an example with closure of those work items.
+
+Dated 2026-12-30: this paragraph previously opened with the label `GEN-WP-04/05/08`, introduced by
+commit `eb09cf1`. That label is named here as a superseded reference, not as a live identifier. No
+`GEN-WP-*` register exists in this repository: every occurrence of the token in the tree is this
+file's own discussion of it. The work-package register that does exist for edition 5 is
+`work_packages` in `../governance/edition5-scope.json` (`WP01`–`WP12`); edition 6 uses `work.json`
+(`OA-01`–`OA-75`). Re-derive the dangling-identifier result from the repository root with
+`git grep -l "GEN-WP" -- . ':(exclude)edition6/INTEGRATION.md'` → no output, while the same probe
+shape for a live identifier, `git grep -l "WP01" -- . ':(exclude)governance/edition5-scope.json'` →
+`edition6/INTEGRATION.md`, confirms the predicate is not silently empty.
+Re-derive the register mapping with
+`node -e "const w=require('./edition6/work.json');['OA-10','OA-35','OA-72','OA-73'].forEach(i=>console.log(i,w.find(e=>e.id===i).remaining))"`.
+Note that `../governance/edition5-scope.json` is named as inline code rather than as a link on
+purpose: it is outside the review-archive path set defined by `release.json`, and a relative link
+from this file to it would fail the archive link check in the verifier's `distribute.py`.
