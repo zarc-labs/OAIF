@@ -1,6 +1,6 @@
 # OAIF · Open Automotive Interface Framework
 
-**6.0.1 · specification candidate · publication pending**
+**6.0.1 · specification candidate · publication decision pending**
 
 OAIF is a contract-only specification repository. It owns the portable interface
 contract, its declarative mappings, portable conformance vectors, documentation and
@@ -10,7 +10,7 @@ or product qualification; those belong to the realizing project. See
 
 Define a portable interface, state which profile constraints apply and reject conversions that lose required meaning. This repository contains declarations, specification text and portable vectors. The [external verifier](https://github.com/zarc-labs/OAIF-verification/tree/e46f7f6dbc4040c0819d9e005172fd458fe095f4/edition6) implements the checks.
 
-See the [release notes](RELEASE_NOTES.md) for scope, migration and verification. The version identifies the proposed payload. Publication remains pending.
+See the [release notes](RELEASE_NOTES.md) for scope, migration and verification. The [manifest](edition6/release.json) records the publication decision as blocked. A [GitHub release](https://github.com/zarc-labs/OAIF/releases) may exist independently of that decision. The version identifies the proposed payload.
 
 ## Start small
 
@@ -31,4 +31,4 @@ See the [release notes](RELEASE_NOTES.md) for scope, migration and verification.
 
 Only the artifacts designated normative in the [edition manifest](edition6/release.json) define edition 6. The 75-record vehicle profile is an optional benchmark. Its governance, safety and approval examples are synthetic. Test results are scoped to their fixtures and revisions.
 
-Earlier root-level grammar, specifications, bindings, examples, schemas, conformance, extensions and governance data are retained as [edition 5 reference material](https://github.com/zarc-labs/OAIF/tree/f449a24253748631d7f4e4328a13a9897238bc16). They have no edition 6 authority. The migration test reads the legacy temperature example. No published release, independent implementation, certification or hardware qualification is implied.
+Earlier root-level grammar, specifications, bindings, examples, schemas, conformance, extensions and governance data are retained as [edition 5 reference material](https://github.com/zarc-labs/OAIF/tree/f449a24253748631d7f4e4328a13a9897238bc16). They have no edition 6 authority. The migration test reads the legacy temperature example. A tag or GitHub release does not establish an independent implementation, certification or hardware qualification.
