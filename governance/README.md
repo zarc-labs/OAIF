@@ -35,14 +35,16 @@ Each obligation lists applicable test methods or the review route. Regression ch
 are partial evidence. Manual and external reviews require separate decisions and are
 never inferred from CI.
 
-Link integrity is not CI-enforced here. The only workflow gate that resolves relative
-Markdown links is the edition 6 archive builder, which walks the 34 paths listed in
+The edition 6 workflow also checks inline relative links across tracked Markdown files.
+It skips fenced code and does not resolve reference-style links or validate anchors.
+The archive builder independently resolves relative links within its distribution scope,
+which walks the 34 paths listed in
 `edition6/release.json` (`artifacts` plus `distribution`) and refuses an unresolved
 target as `BROKEN_LINK_<target>`. Paths outside that set — including every file in this
 directory and in `specification/` — are not read by it, so a relative link that breaks in
-one of those trees fails review, not CI. Reference-style links, angle-bracket targets and
+one of those trees is outside the archive check, although inline links are checked by the workflow. Reference-style links, angle-bracket targets and
 non-`.md` carriers are outside the regular expression the gate uses and are likewise
-review-only. Do not cite the CI archive step as evidence of link integrity for a document
+outside the archive check. Do not cite the CI archive step as evidence of link integrity for a document
 it does not open. Re-derive the gate scope and the current state from the repository root
 with `python -c "import json,posixpath,re;r=json.load(open('edition6/release.json'));paths=set(r['artifacts'])|set(r['distribution']);md=[p for p in sorted(paths) if p.endswith('.md')];links=[(p,l) for p in md for l in re.findall(r'\]\(([^)]+)\)',open(p,encoding='utf-8').read()) if not l.startswith(('http','#'))];print(len(paths),len(md),len(links),[t for t in links if posixpath.normpath(posixpath.join(posixpath.dirname(t[0]),t[1].split('#')[0])) not in paths])"`,
 which must print `34 8 49 []`. Dated 2026-12-30, the 13 Markdown files under
