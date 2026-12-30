@@ -39,7 +39,8 @@
     "schema": "/properties/contract",
     "examples": [
       "TYPE-OK",
-      "UNKNOWN-TYPE"
+      "UNKNOWN-TYPE",
+      "VEH-ACCESS"
     ],
     "method": "vector"
   },
@@ -285,7 +286,8 @@
     "schema": "/properties/contract",
     "examples": [
       "CALL-async",
-      "TYPE-RETRY"
+      "TYPE-RETRY",
+      "MAP-UNARY"
     ],
     "method": "vector"
   },
@@ -328,7 +330,9 @@
     "examples": [
       "sessions-ok",
       "SESSION-nowNs",
-      "TYPE-UNREACHABLE"
+      "TYPE-UNREACHABLE",
+      "TYP-STATE",
+      "TYP-TRANSITION"
     ],
     "method": "vector"
   },
@@ -368,7 +372,8 @@
     "schema": "/properties/delivery",
     "examples": [
       "E6-3",
-      "E6-28"
+      "E6-28",
+      "PER-STREAM"
     ],
     "method": "vector"
   },
@@ -398,7 +403,8 @@
     "schema": "/properties/timing",
     "examples": [
       "E6-2",
-      "E6-14"
+      "E6-14",
+      "VEH-CLOCK"
     ],
     "method": "vector"
   },
@@ -484,7 +490,8 @@
     "schema": "/properties/profiles",
     "examples": [
       "POWER-PASS",
-      "TYPE-SCHEMA"
+      "TYPE-SCHEMA",
+      "SPD-EMBEDDED"
     ],
     "method": "vector"
   },
@@ -524,7 +531,9 @@
     "schema": "/properties/mapping",
     "examples": [
       "MAP-ALL",
-      "MAP-01-loss"
+      "MAP-01-loss",
+      "VEH-TYPE",
+      "MAP-READONLY"
     ],
     "method": "vector"
   },

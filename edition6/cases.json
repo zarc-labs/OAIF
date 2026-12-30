@@ -2431,5 +2431,86 @@
     "example": "migrated-temperature.json",
     "set": {},
     "expect": "PASS"
+  },
+  {
+    "id": "VEH-ACCESS",
+    "example": "vehicle.json",
+    "set": {
+      "contract/members/0/access": "invoke"
+    },
+    "expect": "ACCESS"
+  },
+  {
+    "id": "VEH-TYPE",
+    "example": "vehicle.json",
+    "set": {
+      "contract/members/0/type": "float64"
+    },
+    "expect": "TYPE"
+  },
+  {
+    "id": "PER-STREAM",
+    "example": "perception.json",
+    "set": {
+      "delivery/0/member": "result"
+    },
+    "expect": "STREAM"
+  },
+  {
+    "id": "TYP-STATE",
+    "example": "typed.json",
+    "set": {
+      "machine/0/member": "nope"
+    },
+    "expect": "STATE"
+  },
+  {
+    "id": "TYP-TRANSITION",
+    "example": "typed.json",
+    "set": {
+      "machine/0/transitions/1/from": "idle",
+      "machine/0/transitions/1/trigger": "start"
+    },
+    "expect": "TRANSITION"
+  },
+  {
+    "id": "SPD-EMBEDDED",
+    "example": "speed.json",
+    "set": {
+      "profiles": [
+        "embedded"
+      ]
+    },
+    "expect": "EMBEDDED"
+  },
+  {
+    "id": "VEH-CLOCK",
+    "example": "vehicle.json",
+    "set": {
+      "extensions": [
+        {
+          "id": "oaif.clock/1",
+          "value": "bogus",
+          "required": false
+        }
+      ]
+    },
+    "expect": "CLOCK"
+  },
+  {
+    "id": "MAP-UNARY",
+    "example": "mappings.json",
+    "set": {
+      "contract/members/1/call/mode": "async"
+    },
+    "expect": "UNARY"
+  },
+  {
+    "id": "MAP-READONLY",
+    "example": "mappings.json",
+    "set": {
+      "contract/members/4/access": "write"
+    },
+    "expect": "READ_ONLY"
   }
 ]
