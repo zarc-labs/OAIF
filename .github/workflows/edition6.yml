@@ -25,6 +25,45 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install jsonschema==4.23.0 rfc8785==0.1.4
+      - name: Check tracked Markdown relative links
+        run: |
+          python - <<'PY'
+          import posixpath
+          import re
+          import subprocess
+          from pathlib import Path
+          from urllib.parse import unquote, urlsplit
+
+          paths = set(subprocess.check_output(["git", "ls-files", "-z"]).decode().split("\0")) - {""}
+          assert paths, "empty tracked inventory"
+          directories = {str(parent) for path in paths for parent in Path(path).parents}
+
+          def resolve(source, target):
+              url = urlsplit(target)
+              if url.scheme or url.netloc or not url.path:
+                  return None
+              return posixpath.normpath(posixpath.join(posixpath.dirname(source), unquote(url.path)))
+
+          assert resolve("docs/a.md", "../b.md#section") == "b.md"
+          assert resolve("docs/a.md", "https://example.org") is None
+          assert resolve("docs/a.md", "../missing.md") not in paths
+          errors = []
+          for path in sorted(p for p in paths if p.endswith(".md")):
+              fenced = False
+              for line in Path(path).read_text(encoding="utf-8").splitlines():
+                  if re.match(r"^\s*`{3,}|^\s*~{3,}", line):
+                      fenced = not fenced
+                      continue
+                  if fenced:
+                      continue
+                  for target in re.findall(r"!?\[[^\]\n]+\]\(([^\s)]+)(?:\s+[^)]*)?\)", line):
+                      dest = resolve(path, target.strip("<>"))
+                      if dest is not None and dest not in paths and dest not in directories:
+                          errors.append((path, target))
+          if errors:
+              raise SystemExit("Broken inline relative links: " + repr(errors))
+          print("Tracked Markdown inline relative links resolve.")
+          PY
       - name: Check interoperable integer boundaries
         run: |
           python - <<'PY'
@@ -38,7 +77,9 @@ jobs:
           def visit(value):
               global checked
               if isinstance(value, dict):
-                  if value.get("type") == "integer" and value.get("maximum") == limit:
+                  if value.get("type") == "integer":
+                      assert value.get("maximum") == limit, value
+                      assert type(value.get("minimum")) is int and -limit <= value["minimum"] <= limit, value
                       validator = Draft202012Validator(value)
                       assert validator.is_valid(limit)
                       assert not validator.is_valid(limit + 1)

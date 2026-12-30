@@ -42,7 +42,7 @@ python verifier/edition6/check.py validate edition6 edition6/migrated-temperatur
 python verifier/edition6/lifecycle.py edition6 restore edition6/migrated-temperature.json edition6/meanings.json
 ```
 
-Three obligations stay open beyond the admission of these two declarations: native consumer
+Four work items stay open beyond the admission of these two declarations: native consumer
 implementations, broader migration and independently realized producer/consumer exchange. They are
 tracked in the edition 6 work register [work.json](work.json) as `OA-35` (remaining: native
 transport guarantee evidence), `OA-72` (remaining: downstream consumer review), `OA-10` (remaining:
