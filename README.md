@@ -2,53 +2,143 @@
 
 **6.0.1 · specification candidate · publication decision pending**
 
-OAIF is a contract-only specification repository. It owns the portable interface
-contract, its declarative mappings, portable conformance vectors, documentation and
-governance records. It owns no runtime, SDK, middleware, driver, hardware, deployment
-or product qualification; those belong to the realizing project. See
-`governance/contract-only-scope.md`.
+## What this is
 
-Define a portable interface, state which profile constraints apply and reject conversions that lose required meaning. This repository contains declarations, specification text and portable vectors. The [external verifier](https://github.com/zarc-labs/OAIF-verification/tree/e46f7f6dbc4040c0819d9e005172fd458fe095f4/edition6) implements the checks.
+OAIF is a **contract-only specification** repository for portable automotive and cyber-physical interface
+contracts. It owns the portable interface contract language, its declarative mappings, portable conformance
+vectors, specification text and governance records. It owns no runtime, SDK, middleware, driver, hardware,
+deployment or product qualification; those belong to the realizing project
+([governance/contract-only-scope.md](governance/contract-only-scope.md)).
 
-See the [release notes](RELEASE_NOTES.md) for scope, migration and verification. The [manifest](edition6/release.json) records the publication decision as blocked. A [GitHub release](https://github.com/zarc-labs/OAIF/releases) may exist independently of that decision. The version identifies the proposed payload.
+The purpose of an OAIF contract is narrow and concrete: define a portable interface, state which profile
+constraints apply, and **reject conversions that lose required meaning**. A passing check here means a
+declaration is admitted by the declared rules — not that any consumer, broker, bus or ECU behaves
+accordingly.
 
-## Start small
+## Intended audience
 
-[Speed](edition6/speed.json) is a complete core declaration. No deployment, AI model or governance record is required.
-
-| Task | Start here |
+| Reader | Start here |
 | --- | --- |
-| Author a contract | [Language](edition6/LANGUAGE.md) and [schema](edition6/bundle.schema.json) |
-| Define composite data or calls | [Typed sensor example](edition6/typed.json) |
-| Compose signals or reconnect a session | [Links](edition6/links.json) and [sessions](edition6/sessions.json) |
-| Explore the virtual zonal reference | [Genesis contract](edition6/genesis-zonal.json) and [migration example](edition6/migrated-temperature.json) |
-| Inspect target subsets | [Mapping examples](edition6/mappings.json) and [tested limits](edition6/INTEGRATION.md) |
-| Run conformance checks | [Commands](edition6/README.md) and [CI](https://github.com/zarc-labs/OAIF/actions/workflows/edition6.yml) |
-| Audit coverage | [Requirement trace](edition6/trace.json) and [75-item register](edition6/work.json) |
-| Review release status | [Manifest](edition6/release.json) and [checklist](RELEASE_CHECKLIST.md) |
+| Specification author writing an edition 6 contract | [edition6/LANGUAGE.md](edition6/LANGUAGE.md) and [edition6/bundle.schema.json](edition6/bundle.schema.json); smallest complete example [edition6/speed.json](edition6/speed.json) |
+| Independent implementer of a reader/writer/validator | [docs/implementation-guide.md](docs/implementation-guide.md) |
+| Team moving existing contracts to edition 6 | [docs/migration-5-to-6.md](docs/migration-5-to-6.md) |
+| Consumer deciding whether an OAIF version is compatible with theirs | [docs/compatibility-matrix.md](docs/compatibility-matrix.md) |
+| Reviewer, evaluator or acquirer forming a judgement | [docs/known-limitations.md](docs/known-limitations.md), then [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) |
+| Person or system producing a specification archive | [distribution/README.md](distribution/README.md) |
+| Contributor | [CONTRIBUTING.md](CONTRIBUTING.md), [edition6/GOVERNANCE.md](edition6/GOVERNANCE.md), [SUPPORT.md](SUPPORT.md) |
 
-## Genesis virtual-reference evaluation
+## Actual supported capabilities
 
-The [Genesis declaration](edition6/genesis-zonal.json) is an informative six-node zonal
-example, not a runtime or a deployed vehicle. It defines a shared virtual clock, typed
-signals, a diagnostic operation and an illustrative reconnect sequence. Start with the
-core declaration before selecting the optional integrated benchmark.
+Capabilities are declarations plus the checks that exercise them. Measured at this revision:
 
-Use the [integration guide](edition6/INTEGRATION.md) for admission and migration commands
-against the exact verifier revision named in the [edition manifest](edition6/release.json).
-Scope any resulting verdict to its revision, fixture and documented subset. External
-consumer realization and measurement of physical nodes belong to the realizing projects,
-not OAIF. The work register retains broader migration, native consumer and external
-exchange dependencies; declaration admission alone does not close them.
+| Capability | Carrier | Evidence state |
+| --- | --- | --- |
+| Identity, types, units, ranges, profiles | [edition6/bundle.schema.json](edition6/bundle.schema.json) (draft 2020-12, 17 definitions), [edition6/LANGUAGE.md](edition6/LANGUAGE.md) | machine-checked in CI |
+| Composite types and typed calls | [edition6/typed.json](edition6/typed.json) | declared; `informative` in the manifest |
+| Links, streams, session recovery | [edition6/links.json](edition6/links.json), [edition6/sessions.json](edition6/sessions.json) | declared; exercised only on the pinned bench |
+| Declarative mapping with explicit loss | [edition6/mappings.json](edition6/mappings.json) (32 subsets), [bindings/projections.json](bindings/projections.json) (25 rows, all `LOSSY`/`CONDITIONAL`) | declarations, not implementations |
+| Binding targets | [bindings/catalog.json](bindings/catalog.json) (15 entries) | every entry is `EXECUTABLE_SLICE` / `HOST_BINDING_ONLY`; none is device-qualified |
+| Portable conformance vectors | [edition6/cases.json](edition6/cases.json) (219 records; 37 `PASS`, 182 refusals), `profile-cases.json` (75), `result-cases.json` (8) | machine-checked by the pinned external verifier |
+| Canonical JSON corpus | [conformance/manifest.json](conformance/manifest.json) (`oaif-canonical-json/1`, 37 vectors, all digest pins verified) | earlier edition; canonicalisation only, not semantics |
+| Genesis virtual reference | [edition6/genesis-zonal.json](edition6/genesis-zonal.json), [edition6/migrated-temperature.json](edition6/migrated-temperature.json) | informative six-node example; not a runtime or a deployed vehicle |
+| Obligation traceability | [governance/enforcement.json](governance/enforcement.json) (106 rows: 56 `SEMANTIC`, 41 `EXTERNAL`, 7 `MANUAL`, 2 `STRUCTURAL`), [governance/requirements-traceability.json](governance/requirements-traceability.json) | the 48 `EXTERNAL`/`MANUAL` rows require an act outside this repository |
 
-The published versioned archive and the moving candidate branch are separate subjects.
-For download and evaluation, record which exact release tag or source revision supplied
-the files; do not treat a tag as an authorization or apply a historical result to later bytes.
-See the [release checklist](RELEASE_CHECKLIST.md) for the applicable decision and evidence
-boundaries.
+Only the artifacts designated `normative` in [edition6/release.json](edition6/release.json) define edition 6.
+The 75-record vehicle profile is an optional benchmark and its governance, safety and approval examples are
+synthetic. Test results are scoped to their fixtures and revisions.
 
-## Authority
+## How to consume the specification
 
-Only the artifacts designated normative in the [edition manifest](edition6/release.json) define edition 6. The 75-record vehicle profile is an optional benchmark. Its governance, safety and approval examples are synthetic. Test results are scoped to their fixtures and revisions.
+1. **Choose a revision, not a branch.** Record the tag commit or the full SHA that supplied your bytes.
+2. Either check out that revision, or use a GitHub Release asset and verify it:
+   `sha256sum -c OAIF-6.0.1.zip.sha256`, then `sha256sum -c SHA256SUMS` from inside the extracted directory.
+3. Know the limit of the asset you chose: the published `OAIF-6.0.1.zip` carries 34 files; **143 tracked
+   paths — including all of `schemas/`, `conformance/`, `specification/`, `governance/` and 19 of 20
+   `examples/` — are in no published bundle.** Details and evidence:
+   [distribution/audit-2026-12-30.md](distribution/audit-2026-12-30.md).
+4. Run the checks with the **pinned external verifier** named in `edition6/release.json`; OAIF contains no
+   checker of its own. Commands: [edition6/README.md](edition6/README.md) and
+   [edition6/INTEGRATION.md](edition6/INTEGRATION.md).
 
-Earlier root-level grammar, specifications, bindings, examples, schemas, conformance, extensions and governance data are retained as [edition 5 reference material](https://github.com/zarc-labs/OAIF/tree/f449a24253748631d7f4e4328a13a9897238bc16). They have no edition 6 authority. The migration test reads the legacy temperature example. A tag or GitHub release does not establish an independent implementation, certification or hardware qualification.
+## Version compatibility
+
+The contract format identity and the release version are different identifiers. Both published bundles
+declare `format: "oaif/6.0.0"` while carrying release versions `6.0.0` and `6.0.1`; no schema `$id`
+(`urn:oaif:bundle:6.0.0`, `urn:oaif:result:6.0.0`) changed between them. A contract document's own
+`version` is the producer's number and never moves because OAIF released. Nine identifier categories, the
+measured cross-release table, and the consumer statements that are and are not permitted are in
+[docs/compatibility-matrix.md](docs/compatibility-matrix.md).
+
+## Verification status
+
+- CI definition: [.github/workflows/edition6.yml](.github/workflows/edition6.yml), triggered on `push` and
+  `pull_request` for `main` and `IF_6_0_0`. It validates the vectors, the integrated profile, the migration
+  rehearsal, cross-language codecs, an isolated ROS 2 leg, and builds the archive. A green run is
+  engineering evidence about the checks that ran at a revision. It is not production readiness and it
+  satisfies no human decision.
+- Governance state measured **inside** both published bundles: `publication: blocked`, with
+  `independentReview`, `rights` and `owner` all `pending`. [RELEASE_NOTES.md](RELEASE_NOTES.md) records that
+  publication proceeded by owner direction without independent-review or rights records.
+- Open blockers this README does not resolve: **#513** (reconcile the published 6.0.0 release with the
+  blocked manifest), **#514** (the published Pages surface asserts `normative_admission APPROVED` and
+  `release_authorization GRANTED` citing `governance/adr/normative-admission-2026-12-24.md`, a path that is
+  not tracked here — measured 2026-12-30; treat Pages as non-authoritative), **#366** (rights and licensing
+  strategy; two extension records state `EXTERNAL_SOURCE_UNVERIFIED`), **#362** (external-evidence campaign;
+  its cited `research/` and `oaif/` paths are not tracked at this revision), **#519** (`main` protection
+  requires a status check no workflow on `main` can report).
+
+## Repository relationships
+
+| Repository | Relationship to OAIF |
+| --- | --- |
+| [OAIF-verification](https://github.com/zarc-labs/OAIF-verification) | The external checker, pinned by revision in `edition6/release.json`. Executes edition 6 admission, codecs and the archive builder. |
+| [ZARC](https://github.com/zarc-labs/ZARC) | A realizing project. Independently scoped; OAIF records no qualification for it. |
+| [ZARC-Studio](https://github.com/zarc-labs/ZARC-Studio) | A realizing project. Independently scoped; OAIF records no qualification for it. |
+| zarc-master-srs | Requirements lineage, separately versioned and separately owned. |
+
+External checkouts used by CI (COVESA VSS, Eclipse Kuksa databroker, uProtocol up-spec) are pinned by
+revision in `edition6/release.json` `dependencies`. Referencing a standard in a declarative mapping is not
+compatibility with it, endorsement by it, or clearance of its rights.
+
+## Known limitations
+
+[docs/known-limitations.md](docs/known-limitations.md) is the single entry point: scope boundary, which
+obligations cannot be closed here, open edition 6 work items (`OA-35`, `OA-72`, `OA-10`, `OA-73`), the bounds
+of the conformance corpora, unrecorded decisions, rights status, distribution coverage gaps, and the
+Pages-surface contradiction. Read it before quoting any capability table from this repository.
+
+## Licensing
+
+Apache-2.0 ([LICENSE](LICENSE)) with the attribution terms in [NOTICE](NOTICE); per-file provenance for the
+specification archive in [edition6/provenance.json](edition6/provenance.json). External standards,
+technologies, names and trademarks referenced by a declarative mapping remain their owners' property, and
+OAIF neither redistributes their specifications nor claims endorsement, certification or compatibility.
+**No REUSE or SPDX completeness statement exists for this repository**, deliberately: two extension records
+state that an external table they transcribe has unreadable rights terms, and `CODE_OF_CONDUCT.md` is
+Contributor Covenant text without a separate licence notice here. Issue #366 tracks the rights strategy.
+
+## Authority and history
+
+Only the artifacts designated normative in [edition6/release.json](edition6/release.json) define edition 6.
+The root-level `grammar/`, `specification/`, `bindings/`, `examples/`, `schemas/`, `conformance/` and
+`extensions/` trees are earlier-edition reference material with **no edition 6 authority**; the edition 5
+baseline is preserved at tag [`v5.0.0`](https://github.com/zarc-labs/OAIF/tree/v5.0.0) and the 4.0.0 baseline
+at [`v4.0.0`](https://github.com/zarc-labs/OAIF/tree/v4.0.0). Documents removed from `docs/` during the
+4.0.0 → 5.0.0 consolidation (glossary, mapping guide, non-goals, versioning, known limitations) remain
+readable in that tagged tree rather than being restated as current. A tag or a GitHub release does not
+establish an independent implementation, certification or hardware qualification.
+
+## Roadmap (open obligations, not commitments)
+
+Derived from what the registers actually record as unfinished:
+
+- Reconcile published releases with the blocked publication state (#513) — owner decision, not a document edit.
+- Correct or withdraw the approval assertions on the Pages surface (#514).
+- Complete a rights and licensing position, then decide on REUSE coverage (#366).
+- Close the distribution coverage gap so a published bundle carries the full specification set
+  ([distribution/README.md](distribution/README.md)).
+- Edition 6 register items still open beyond example admission: `OA-35`, `OA-72`, `OA-10`, `OA-73`
+  ([edition6/INTEGRATION.md](edition6/INTEGRATION.md)); the full 75-item register is
+  [edition6/work.json](edition6/work.json).
+- Broaden the binding catalog beyond 15 `EXECUTABLE_SLICE` rows, and give 41 `EXTERNAL` and 7 `MANUAL`
+  obligations their required external or human evidence.
