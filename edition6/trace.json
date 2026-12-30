@@ -5,7 +5,9 @@
     "schema": "/properties/format",
     "examples": [
       "E6-1",
-      "OLD-FORMAT"
+      "OLD-FORMAT",
+      "ID-FORMAT-RELEASE",
+      "ID-CONTRACT-VERSION-RELEASE"
     ],
     "method": "review-and-ci"
   },
@@ -25,7 +27,9 @@
     "schema": "/properties/format",
     "examples": [
       "E6-1",
-      "OLD-FORMAT"
+      "OLD-FORMAT",
+      "ID-FORMAT-BAND",
+      "ID-FORMAT-BAND-NEXT"
     ],
     "method": "review-and-ci"
   },
@@ -414,7 +418,8 @@
     "schema": "/properties/contract",
     "examples": [
       "E6-1",
-      "BAD-FIELD"
+      "BAD-FIELD",
+      "NODE-DUPLICATE"
     ],
     "method": "review-and-ci"
   },
@@ -444,7 +449,9 @@
     "schema": "/properties/contract",
     "examples": [
       "E6-1",
-      "UNKNOWN-TYPE"
+      "UNKNOWN-TYPE",
+      "GENESIS-ZONAL",
+      "GENESIS-ZONAL-MIGRATED"
     ],
     "method": "review-and-ci"
   },
@@ -454,7 +461,9 @@
     "schema": "/properties/contract",
     "examples": [
       "E6-1",
-      "UNKNOWN-TYPE"
+      "UNKNOWN-TYPE",
+      "NODE-CAPACITY",
+      "NODE-PLATFORM"
     ],
     "method": "review-and-ci"
   },
@@ -464,7 +473,8 @@
     "schema": "/properties/contract",
     "examples": [
       "UNSIGNED-0",
-      "UNSIGNED-1"
+      "UNSIGNED-1",
+      "NODE-BOUNDARY"
     ],
     "method": "vector"
   },

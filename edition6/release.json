@@ -6,6 +6,163 @@
     "rights": "pending",
     "owner": "pending"
   },
+  "identity": {
+    "format": "oaif.identity/1",
+    "measuredAt": "2026-12-30",
+    "measuredBy": "internal engineering lane L2-oaif-normative; every value below was read from this tree or quoted from a dated record, none is inferred",
+    "axes": {
+      "specificationEdition": {
+        "value": "6",
+        "definedBy": "the edition6/ artifact set and its classifications in this manifest",
+        "meaning": "Which revision of the normative interface language a reader is being shown. Not a downloadable artifact identity."
+      },
+      "interfaceFormat": {
+        "value": "oaif/6.0.0",
+        "definedBy": "edition6/bundle.schema.json#/properties/format/const",
+        "carriedBy": [
+          "candidates/observability/declaration.json",
+          "edition6/genesis-zonal.json",
+          "edition6/links.json",
+          "edition6/mappings.json",
+          "edition6/migrated-temperature.json",
+          "edition6/perception.json",
+          "edition6/release.json",
+          "edition6/sessions.json",
+          "edition6/speed.json",
+          "edition6/typed.json",
+          "edition6/vehicle.json"
+        ],
+        "measured": "11 tracked JSON documents carry this exact format member, 10 of them under edition6/; changing the token means changing the schema const and all 11 documents in one change",
+        "meaning": "Wire/document syntax token in the format member of every bundle. Syntax identity, independent of any release."
+      },
+      "releaseVersion": {
+        "value": "6.0.1",
+        "definedBy": "root VERSION file and this manifest's version member",
+        "meaning": "Identity of the published payload (this file set), not of the grammar it describes."
+      },
+      "proposedTag": {
+        "value": "v6.0.1",
+        "definedBy": "this manifest's proposedTag member; derived as the letter v prefixed to releaseVersion",
+        "coupling": "deliberately derived; verifier/edition6/candidate.py:22 refuses any other pairing"
+      },
+      "declarationVersion": {
+        "value": "per contract, 1.0.0 in the shipped reference declarations",
+        "definedBy": "edition6/bundle.schema.json#/$defs/contract/properties/version",
+        "meaning": "Version of one interface declaration. Carries no relation to the release or format identity; compare() treats a member-field change here as the compatibility signal."
+      },
+      "schemaIdentity": {
+        "value": {
+          "bundle": "urn:oaif:bundle:6.0.0",
+          "result": "urn:oaif:result:6.0.0",
+          "profile": "no $id member (edition6/profile.schema.json)"
+        },
+        "definedBy": "edition6/bundle.schema.json and edition6/result.schema.json $id members",
+        "meaning": "Document-type identity used by resolvers. Shares the format band by convention only; nothing derives it from releaseVersion."
+      },
+      "bindingGrammar": {
+        "value": {
+          "catalog": "oaif.binding-catalog/4.0.0",
+          "binding": "oaif.binding/4.0.0",
+          "composition": "oaif.composition/4.0.0",
+          "value": "oaif.value/4.0.0",
+          "extensionRecord": "oaif.extension-record/4.0.0",
+          "extensionRegister": "oaif.extension-register/4.0.0",
+          "extensionVectors": "oaif.extension-vectors/4.0.0"
+        },
+        "definedBy": "bindings/, examples/ and extensions/ document format members; schemas/ $id values resolve under /OAIF/schemas/4/",
+        "meaning": "Edition 5 reference grammars retained for the migration path. They carry no edition 6 authority."
+      },
+      "canonicalizationProfile": {
+        "value": "oaif-canonical-json/1",
+        "profileVersion": "4.0.0",
+        "definedBy": "conformance/manifest.json (profile, profile_version, normalization_rules)",
+        "implementedBy": "RFC 8785 as shipped by the pinned verifier dependency rfc8785==0.1.4",
+        "digestScheme": "sha256: lowercase hex over the canonical bytes with no trailing newline",
+        "meaning": "The rule set that makes a declaration digest stable across key order. Its own version is a grammar version, not a release version."
+      },
+      "candidateStatus": {
+        "value": "6.0.1 specification candidate",
+        "definedBy": "edition6/work.json (75 records, all status profile-implemented, all externalEvidence unassessed) and edition6/trace.json (87 rows)",
+        "meaning": "Profile-level implementation is asserted; independent realization is not."
+      },
+      "publishedRelease": {
+        "value": "tag v6.0.1 and GitHub Release id 501442517 exist on the remote",
+        "recordedOn": "2026-12-29 by the author of publicationStatusNote; not re-measured by this lane",
+        "definedBy": "this manifest's publicationStatusNote",
+        "meaning": "Availability of an artifact on a host. Records no authorization and grants no qualification."
+      },
+      "publicationAuthorization": {
+        "value": "blocked",
+        "decisions": "independentReview, rights and owner all pending",
+        "definedBy": "this manifest's publication and decisions members; verifier/edition6/candidate.py:25 refuses any other state",
+        "openBlockers": ["OAIF #513 reconcile the published 6.0.0 and 6.0.1 releases with this blocked decision (owner direction)", "OAIF #514 published Pages asserts APPROVED and GRANTED records that do not exist in the tree", "OAIF #366 rights clearance", "OAIF #519 branch protection requires a status check that no workflow on main can report"]
+      }
+    },
+    "deliberateNonEquality": [
+      {
+        "pair": ["interfaceFormat", "releaseVersion"],
+        "values": ["oaif/6.0.0", "6.0.1"],
+        "why": "A patch release republishes the same syntax with corrected documents. Unifying the two would make every patch release read as a grammar break.",
+        "status": "intentional; do not reconcile",
+        "guard": "edition6/cases.json#ID-FORMAT-RELEASE expects SCHEMA"
+      },
+      {
+        "pair": ["schemaIdentity", "releaseVersion"],
+        "values": ["urn:oaif:bundle:6.0.0", "6.0.1"],
+        "why": "Resolver identity follows the format band for the same reason as interfaceFormat.",
+        "status": "intentional; do not reconcile",
+        "guard": "edition6/bundle.schema.json $id and format const share one band, asserted together by verifier/edition6/candidate.py:24"
+      },
+      {
+        "pair": ["canonicalizationProfile.profileVersion", "releaseVersion"],
+        "values": ["4.0.0", "6.0.1"],
+        "why": "The canonicalization rule set predates edition 6 and is carried unchanged; bumping it would invalidate the 37 pinned digests in conformance/manifest.json.",
+        "status": "intentional; bump only with a re-pinned corpus",
+        "guard": "conformance/manifest.json octets and sha256 pins, verified by the edition 5 harness (edition5/review.py:125-135)"
+      },
+      {
+        "pair": ["bindingGrammar", "interfaceFormat"],
+        "values": ["4.0.0 grammars", "oaif/6.0.0"],
+        "why": "bindings/, examples/ values and extensions/ are edition 5 reference material kept for the migration path; they are not edition 6 normative surface.",
+        "status": "intentional; edition 6 bindings are declared through the mapping and x-oaif-mappings sections instead",
+        "guard": "edition6/cases.json#E6-4 refuses oaif/3.0.0 on an edition 6 bundle"
+      },
+      {
+        "pair": ["declarationVersion", "releaseVersion"],
+        "values": ["1.0.0", "6.0.1"],
+        "why": "A declaration's own version is the compatibility signal for compare(); pinning it to the release would report every release as a breaking change.",
+        "status": "intentional; do not reconcile",
+        "guard": "edition6/cases.json#ID-CONTRACT-VERSION-RELEASE expects PASS"
+      },
+      {
+        "pair": ["publishedRelease", "publicationAuthorization"],
+        "values": ["v6.0.1 exists", "blocked"],
+        "why": "Publication happened on the remote without a recorded authorization; that is an open governance defect, not a field to overwrite.",
+        "status": "open (OAIF #513, #514)",
+        "guard": "verifier/edition6/candidate.py:25 refuses any decisions value other than pending"
+      },
+      {
+        "pair": ["candidateStatus", "qualification"],
+        "values": ["profile-implemented", "externalEvidence unassessed"],
+        "why": "Only the optional vehicle profile is implemented in-tree. No independent implementation, hardware or production qualification is claimed.",
+        "status": "permanent boundary",
+        "guard": "edition6/work.json externalEvidence field; conformance/manifest.json disclaimer"
+      }
+    ],
+    "antiDriftRules": [
+      "Only two derivations exist in the whole identity surface: proposedTag equals v plus releaseVersion, and the release band equals the first two components of interfaceFormat. No other axis may be computed from another.",
+      "Changing interfaceFormat requires changing the bundle schema const, every edition6 bundle document carrying the token, and the cases that refuse other tokens, in one change.",
+      "Changing releaseVersion requires changing root VERSION and this manifest together; root VERSION is outside this lane and outside the edition6 artifact inventory.",
+      "Changing canonicalizationProfile or its profile_version requires re-pinning every file in conformance/vectors and conformance/manifest.json.",
+      "publishedRelease may change without touching publicationAuthorization, and never licenses relaxing publicationAuthorization."
+    ],
+    "executable": [
+      {"vector": "ID-FORMAT-RELEASE", "expect": "SCHEMA", "command": "python verifier/edition6/check.py test edition6 evidence/vectors.json"},
+      {"vector": "ID-FORMAT-BAND", "expect": "SCHEMA", "command": "python verifier/edition6/check.py test edition6 evidence/vectors.json"},
+      {"vector": "ID-FORMAT-BAND-NEXT", "expect": "SCHEMA", "command": "python verifier/edition6/check.py test edition6 evidence/vectors.json"},
+      {"vector": "ID-CONTRACT-VERSION-RELEASE", "expect": "PASS", "command": "python verifier/edition6/check.py test edition6 evidence/vectors.json"}
+    ]
+  },
   "dependencies": {
     "verifier": "e46f7f6dbc4040c0819d9e005172fd458fe095f4",
     "vss": "249dc03f3d75f96218c95483df0a32a2c3535964",
