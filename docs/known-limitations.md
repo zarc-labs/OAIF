@@ -82,8 +82,8 @@ rights strategy; it remains open.
 
 ## 7. Distribution completeness limits (published artifacts)
 
-The published `OAIF-6.0.1.zip` carries 34 files. 143 of the 177 tracked paths at this revision are not in
-it, including every file under `conformance/`, `schemas/`, `specification/`, `governance/`, `extensions/`,
+The published `OAIF-6.0.1.zip` carries 34 files. 143 of the 177 tracked paths at `9d48210b6fa6`, the
+revision this audit was measured against, are not in it, including every file under `conformance/`, `schemas/`, `specification/`, `governance/`, `extensions/`,
 `bindings/`, `candidates/`, `grammar/` and `docs/`, plus `SUPPORT.md` and `SECURITY.md`. The published
 bundles contain no migration guide, no compatibility matrix, no implementation guide and no known
 limitations document. Details and the exact asset inventory:

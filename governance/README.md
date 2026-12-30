@@ -29,7 +29,11 @@ vectors `conformance/vectors/OAIF-CAN-023.json` and
 `conformance/vectors/OAIF-REF-014.json` added on 2026-12-29, and the three
 `candidates/observability/` paths. Re-derive both figures from the repository root
 with `python -c "import json,subprocess;t=set(subprocess.run(['git','ls-files'],capture_output=True,text=True).stdout.split());r=set(json.load(open('governance/artifact-status.json')));print(len(r),len(t),sorted(t-r))"`,
-which must print `177 177 []`.
+which printed `177 177 []` at that date.
+
+Dated 2026-12-31: the Genesis distribution lane added seven tracked paths, four under `docs/` and three
+under `distribution/`, so the same command now prints `184 184 []`. The 177 figure above is retained as
+the state it measured, not corrected in place.
 
 Each obligation lists applicable test methods or the review route. Regression checks
 are partial evidence. Manual and external reviews require separate decisions and are
