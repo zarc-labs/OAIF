@@ -67,16 +67,28 @@ Release identity and formal publication authorization are eleven distinct axes. 
 where each is defined, and which pairs are deliberately not equal are recorded in
 `../edition6/release.json#/identity`. Format identity `oaif/6.0.0` while the release is `6.0.1`
 is intentional and is not a defect to reconcile.
-
 ### Boundary against future work
 
 `../edition6/work.json` holds 75 records, all `status: profile-implemented` with
 `externalEvidence: unassessed` and a `remaining` field naming what is still open, for example
 `Independent parser conformance`, `Cross-platform canonical hashes`, `Namespace ownership
 review`, `Supplier compatibility corpus`, `Independent profile implementation`, `Extension
-publisher review`. Nothing in this matrix promotes any of those to delivered. The OAIF issues
-numbered #399 through #410 are future work packages; this lane did not re-measure them against
-the tracker and records no completion of any of them.
+publisher review`. Nothing in this matrix promotes any of those to delivered.
+
+Measured on the tracker at 2026-12-31, OAIF issues #399 through #410 are all **open** and all
+titled `[FUT-WP-OA-01]` through `[FUT-WP-OA-12]`: general semantic type and payload bindings,
+service/actions/property/outcome contracts, streaming/timing/QoS interoperability,
+state/lifecycle/compatibility negotiation, provider discovery and composition contracts, native
+format import/export, multilingual SDK and code generation, complete global binding catalogue,
+independent native conformance and physical qualification, formal semantic contract and knowledge
+graph, embodied AI/humanoid/accelerator contracts, and digital twin/assurance/evolution
+contracts. Every `implemented` cell above means the edition 6 **declaration grammar is
+schema-bound and vectorised in this repository**. It never means the interoperability named by a
+future work package exists: services and actions remain `#402`, streaming/timing/QoS remain `#403`,
+state transitions/lifecycle/negotiation remain `#404`, composition and discovery remain `#401`,
+typed data and units remain `#399`, binding declarations remain `#406`, compatibility and
+evolution remain `#404` and `#410`, simulation twin and assurance remain `#410`, and no cell here
+speaks to `#407` physical qualification.
 
 ### Enforcement caveat
 
