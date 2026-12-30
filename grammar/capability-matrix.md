@@ -75,7 +75,7 @@ is intentional and is not a defect to reconcile.
 review`, `Supplier compatibility corpus`, `Independent profile implementation`, `Extension
 publisher review`. Nothing in this matrix promotes any of those to delivered.
 
-Measured on the tracker at 2026-12-31, OAIF issues #399 through #410 are all **open** and all
+Measured on the tracker at 2026-12-30T23:10Z UTC, OAIF issues #399 through #410 are all **open** and all
 titled `[FUT-WP-OA-01]` through `[FUT-WP-OA-12]`: general semantic type and payload bindings,
 service/actions/property/outcome contracts, streaming/timing/QoS interoperability,
 state/lifecycle/compatibility negotiation, provider discovery and composition contracts, native
