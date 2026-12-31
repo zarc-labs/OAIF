@@ -66,20 +66,24 @@
     "release.json": "repository-control",
     "SECURITY.md": "repository-control",
     "SUPPORT.md": "repository-control",
-    "VERSION": "release-identity"
+    "VERSION": "release-identity",
+    "contract/DOMAIN-CATALOG.md": "normative",
+    "contract/domain-catalog.schema.json": "normative",
+    "contract/domain-catalog.example.json": "informative",
+    "contract/domain-catalog.cases.json": "conformance"
   },
   "evidence": {
     "structuralRegression": {
-      "observedMatches": 353,
-      "expected": 353,
+      "observedMatches": 395,
+      "expected": 395,
       "scope": "Same-author development-time structural checks of contract files; hosted results are associated separately with the exact source revision."
     },
     "semanticRegression": {
-      "declarationMatches": 353,
-      "declarationCases": 353,
+      "declarationMatches": 395,
+      "declarationCases": 395,
       "valueMatches": 29,
       "valueCases": 29,
-      "scope": "Same-author companion checker over native portable corpus; independent semantic coverage is not asserted."
+      "scope": "Same-author checker over portable declarations and values; independent semantic coverage not asserted."
     },
     "independentImplementation": "NOT RUN",
     "consumerAcceptance": "NOT CLAIMED; NOT RUN",
@@ -89,9 +93,9 @@
       "scope": "Same-author development-time parsing cases; hosted results are associated separately with the exact source revision."
     },
     "traceability": {
-      "cases": 392,
-      "rules": 83,
-      "positiveAndRefusalRules": 83
+      "cases": 434,
+      "rules": 91,
+      "positiveAndRefusalRules": 91
     },
     "engineeringPackage": {
       "expected": 36,
@@ -110,7 +114,7 @@
     },
     "interactionPatterns": {
       "expected": 28,
-      "observedMatches": 28,
+      "observedMatches": null,
       "scope": "Engineering interaction declaration and finite history admission only."
     },
     "architectureConfigurations": {
@@ -130,7 +134,7 @@
     },
     "moduleProfileIntegration": {
       "expected": 15,
-      "observedMatches": 15,
+      "observedMatches": null,
       "scope": "Portable shared-context value and measurement profile admission."
     },
     "checkerBoundaryRegression": {
@@ -140,12 +144,17 @@
     },
     "extendedEngineeringContracts": {
       "expected": 44,
-      "observedMatches": 44,
+      "observedMatches": null,
       "scope": "Same-author portable declaration and refusal vectors for bounded maps, numeric tensors, rationals, properties, lifecycle histories, stream QoS targets and eligible provider selection."
+    },
+    "domainCatalog": {
+      "expected": 24,
+      "observedMatches": 24,
+      "scope": "Standalone engineering domain catalog and cross-library record admission; external qualification not claimed."
     }
   },
   "dependencies": {
-    "verifierRevision": "1b0f1c029b7ff7cb2d24f3aa1362b91452c4c395"
+    "verifierRevision": "ac342ae95d9a9179cc6d30787c3b04515723db5b"
   },
   "releaseScope": {
     "claim": "contract-only portable engineering declarations and explicitly specified admission semantics",

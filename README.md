@@ -17,6 +17,7 @@ Use a [module set](contract/MODULE-SET.md) to assemble one semantic library and 
 | Representation classification | [Representations](contract/REPRESENTATIONS.md) | [Schema](contract/representations.schema.json) | [Example](contract/representations.example.json), [cases](contract/representations.cases.json) |
 | Typed values | [Value documents](contract/VALUE-DOCUMENT.md) | [Schema](contract/value-document.schema.json) | [Example](contract/value-document.example.json), [cases](contract/value-document.cases.json) |
 | Physical measurements | [Measurement documents](contract/MEASUREMENT-DOCUMENT.md) | [Schema](contract/measurement-document.schema.json) | [Example](contract/measurement-document.example.json), [cases](contract/measurement-document.cases.json) |
+| Engineering domain catalog | [Domain catalog](contract/DOMAIN-CATALOG.md) | [Schema](contract/domain-catalog.schema.json) | [Example](contract/domain-catalog.example.json), [cases](contract/domain-catalog.cases.json) |
 | Engineering package | [Package and passport](contract/ENGINEERING-PACKAGE.md) | [Schema](contract/engineering-package.schema.json) | [Example](contract/engineering-package.example.json), [cases](contract/engineering-package.cases.json) |
 
 The [trace index](contract/trace.json) connects normative rule identifiers to their conformance cases. Read normative text as well as schema: schema admission alone is insufficient.
@@ -34,7 +35,7 @@ Check the output for zero failures and agreement with the release inventory. The
 
 ## Scope
 
-The contract defines engineering declarations and their admission rules. It does not provide a runtime, middleware, device drivers, SDK, deployment system, physical safety qualification, or technology-specific interoperability guarantee. Cross-library named-type resolution, operational control and named technology mappings are outside the defined language. Consumers must refuse unsupported documents rather than infer meanings.
+The contract defines engineering declarations and their admission rules. It does not provide a runtime, middleware, device drivers, SDK, deployment system, physical safety qualification, or technology-specific interoperability guarantee. The standalone domain catalog supports explicit cross-library record composition and declared external mapping relationships; cross-library imports within a semantic library, operational control and validated technology interoperability remain outside the defined language. Consumers must refuse unsupported documents rather than infer meanings.
 
 No ZARC or ZARC-Studio consumer interoperability, physical qualification or runtime realization is asserted by this contract-only release candidate. Those would require evidence of the corresponding implementation, and are separate adoption milestones.
 
@@ -43,3 +44,7 @@ The companion verifier exercises the portable declaration, exact-value and JSON 
 ## Project governance
 
 [Contributing](CONTRIBUTING.md) · [Governance](GOVERNANCE.md) · [Release checklist](RELEASE_CHECKLIST.md) · [Support](SUPPORT.md) · [Security reporting](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [License](LICENSE) · [Notice](NOTICE)
+
+## Independent language interpretation
+
+Independent evaluators in C++, Rust, Python, TypeScript, Java and C# should use the exact same pinned specification and corpus, and report implementation identity and revision, toolchain version, case-by-case observed outcomes, differences and reproducibility instructions. Compare complete declaration, exact-value and encoding outcomes, including unsigned 64-bit symbols, reduced rational arithmetic, IEEE finite bit patterns, Unicode scalar encoding and exact canonical document identity. No evaluator is deemed independent because it translates the companion checker or because it passes JSON Schema alone. Reports belong outside OAIF proper; no language-specific implementation is normative here. No independent language results are currently recorded.

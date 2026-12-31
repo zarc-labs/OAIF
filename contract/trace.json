@@ -464,7 +464,9 @@
       "MX-004",
       "MX-005",
       "MX-007",
-      "MX-009"
+      "MX-009",
+      "MX-025",
+      "MX-026"
     ],
     "document": "MODULE-SET.md",
     "schemaFile": "module-set.schema.json"
@@ -789,7 +791,9 @@
       "IQ-024",
       "IQ-025",
       "IQ-027",
-      "IQ-032"
+      "IQ-032",
+      "MX-025",
+      "MX-026"
     ]
   },
   {
@@ -986,7 +990,13 @@
       "IQ-054",
       "IQ-055",
       "IQ-056",
-      "IQ-057"
+      "IQ-057",
+      "IQ-082",
+      "IQ-083",
+      "IQ-084",
+      "IQ-085",
+      "IQ-086",
+      "IQ-087"
     ]
   },
   {
@@ -1013,6 +1023,110 @@
       "IQ-069",
       "IQ-070",
       "IQ-071"
+    ]
+  },
+  {
+    "rule": "IQ-R14",
+    "document": "INTERACTION.md",
+    "schemaFile": "interaction.schema.json",
+    "schema": "/$defs/queryHistory",
+    "cases": [
+      "IQ-072",
+      "IQ-073",
+      "IQ-074",
+      "IQ-075",
+      "IQ-076",
+      "IQ-077",
+      "IQ-078",
+      "IQ-079",
+      "IQ-080",
+      "IQ-081"
+    ]
+  },
+  {
+    "rule": "DC-R01",
+    "document": "DOMAIN-CATALOG.md",
+    "schemaFile": "domain-catalog.schema.json",
+    "schema": "/$defs/library",
+    "cases": [
+      "DC-001",
+      "DC-002",
+      "DC-003",
+      "DC-023"
+    ]
+  },
+  {
+    "rule": "DC-R02",
+    "document": "DOMAIN-CATALOG.md",
+    "schemaFile": "domain-catalog.schema.json",
+    "schema": "/$defs/composedRecord",
+    "cases": [
+      "DC-001",
+      "DC-004",
+      "DC-005",
+      "DC-006",
+      "DC-007",
+      "DC-022"
+    ]
+  },
+  {
+    "rule": "DC-R03",
+    "document": "DOMAIN-CATALOG.md",
+    "schemaFile": "domain-catalog.schema.json",
+    "schema": "/$defs/transform",
+    "cases": [
+      "DC-001",
+      "DC-008",
+      "DC-009",
+      "DC-010"
+    ]
+  },
+  {
+    "rule": "DC-R04",
+    "document": "DOMAIN-CATALOG.md",
+    "schemaFile": "domain-catalog.schema.json",
+    "schema": "/$defs/connection",
+    "cases": [
+      "DC-001",
+      "DC-011",
+      "DC-012",
+      "DC-013"
+    ]
+  },
+  {
+    "rule": "DC-R05",
+    "document": "DOMAIN-CATALOG.md",
+    "schemaFile": "domain-catalog.schema.json",
+    "schema": "/$defs/resource",
+    "cases": [
+      "DC-001",
+      "DC-014",
+      "DC-015",
+      "DC-016",
+      "DC-017",
+      "DC-024"
+    ]
+  },
+  {
+    "rule": "DC-R06",
+    "document": "DOMAIN-CATALOG.md",
+    "schemaFile": "domain-catalog.schema.json",
+    "schema": "/$defs/model",
+    "cases": [
+      "DC-001",
+      "DC-018",
+      "DC-019"
+    ]
+  },
+  {
+    "rule": "DC-R07",
+    "document": "DOMAIN-CATALOG.md",
+    "schemaFile": "domain-catalog.schema.json",
+    "schema": "/$defs/mapping",
+    "cases": [
+      "DC-001",
+      "DC-020",
+      "DC-021"
     ]
   }
 ]
