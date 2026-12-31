@@ -376,5 +376,124 @@
       "MS-001",
       "MS-015"
     ]
+  },
+  {
+    "rule": "IQ-R01",
+    "schema": "/properties/library",
+    "cases": [
+      "IQ-001",
+      "IQ-002"
+    ]
+  },
+  {
+    "rule": "IQ-R02",
+    "schema": "/$defs/query",
+    "cases": [
+      "IQ-001",
+      "IQ-003",
+      "IQ-009",
+      "IQ-014"
+    ]
+  },
+  {
+    "rule": "IQ-R03",
+    "schema": "/$defs/outcome",
+    "cases": [
+      "IQ-001",
+      "IQ-007",
+      "IQ-008",
+      "IQ-010"
+    ]
+  },
+  {
+    "rule": "IQ-R04",
+    "schema": "/$defs/outcome",
+    "cases": [
+      "IQ-001",
+      "IQ-004",
+      "IQ-005",
+      "IQ-006"
+    ]
+  },
+  {
+    "rule": "IQ-R05",
+    "schema": "/properties",
+    "cases": [
+      "IQ-001",
+      "IQ-011",
+      "IQ-012",
+      "IQ-013"
+    ]
+  },
+  {
+    "rule": "BM-R01",
+    "schema": "/properties/library",
+    "cases": [
+      "BM-001",
+      "BM-002"
+    ]
+  },
+  {
+    "rule": "BM-R02",
+    "schema": "/$defs/mapping",
+    "cases": [
+      "BM-001",
+      "BM-004",
+      "BM-005"
+    ]
+  },
+  {
+    "rule": "BM-R03",
+    "schema": "/$defs/mapping",
+    "cases": [
+      "BM-001",
+      "BM-003"
+    ]
+  },
+  {
+    "rule": "BM-R04",
+    "schema": "/$defs/mapping",
+    "cases": [
+      "BM-001",
+      "BM-006",
+      "BM-008",
+      "BM-009",
+      "BM-012"
+    ]
+  },
+  {
+    "rule": "BM-R05",
+    "schema": "/$defs/mapping",
+    "cases": [
+      "BM-001",
+      "BM-007",
+      "BM-010",
+      "BM-011",
+      "BM-013"
+    ]
+  },
+  {
+    "rule": "MS-R06",
+    "schema": "/allOf/3",
+    "cases": [
+      "MX-001",
+      "MX-002",
+      "MX-004",
+      "MX-005",
+      "MX-007",
+      "MX-009"
+    ]
+  },
+  {
+    "rule": "MS-R07",
+    "schema": "/allOf/4",
+    "cases": [
+      "MX-001",
+      "MX-003",
+      "MX-004",
+      "MX-006",
+      "MX-008",
+      "MX-009"
+    ]
   }
 ]

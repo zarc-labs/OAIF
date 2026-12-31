@@ -1,0 +1,30 @@
+{
+  "format": "oaif.interaction-contract/1",
+  "id": "org.example.measurementQueries",
+  "version": "1.0.0",
+  "library": {
+    "id": "org.example.vehicleMeasurements",
+    "version": "1.0.0"
+  },
+  "queries": [
+    {
+      "id": "sampleQuery",
+      "requestType": "Label",
+      "outcomes": [
+        {
+          "id": "sample",
+          "kind": "success",
+          "payloadType": "VehicleObservation"
+        },
+        {
+          "id": "noSample",
+          "kind": "unavailable"
+        },
+        {
+          "id": "notApplicable",
+          "kind": "declined"
+        }
+      ]
+    }
+  ]
+}

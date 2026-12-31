@@ -1,0 +1,39 @@
+{
+  "format": "oaif.representation-mappings/1",
+  "id": "org.example.measurementRepresentations",
+  "version": "1.0.0",
+  "library": {
+    "id": "org.example.vehicleMeasurements",
+    "version": "1.0.0"
+  },
+  "mappings": [
+    {
+      "id": "enumDecimal",
+      "type": "ObservationClass",
+      "representation": "decimal-integer-text",
+      "classification": "exact",
+      "reason": "exact-value-domain"
+    },
+    {
+      "id": "labelText",
+      "type": "Label",
+      "representation": "utf8-text",
+      "classification": "exact",
+      "reason": "exact-value-domain"
+    },
+    {
+      "id": "sampleOctets",
+      "type": "OpaqueSample",
+      "representation": "octets",
+      "classification": "exact",
+      "reason": "exact-value-domain"
+    },
+    {
+      "id": "recordText",
+      "type": "VehicleObservation",
+      "representation": "utf8-text",
+      "classification": "unsupported",
+      "reason": "kind-mismatch"
+    }
+  ]
+}

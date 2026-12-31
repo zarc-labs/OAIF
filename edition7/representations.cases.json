@@ -1,0 +1,140 @@
+[
+  {
+    "id": "BM-001",
+    "expect": "ADMIT",
+    "set": []
+  },
+  {
+    "id": "BM-002",
+    "expect": "BM_LIBRARY",
+    "set": [
+      {
+        "path": "/library/id",
+        "value": "unknown"
+      }
+    ]
+  },
+  {
+    "id": "BM-003",
+    "expect": "BM_TYPE",
+    "set": [
+      {
+        "path": "/mappings/0/type",
+        "value": "Unknown"
+      }
+    ]
+  },
+  {
+    "id": "BM-004",
+    "expect": "BM_ID",
+    "set": [
+      {
+        "path": "/mappings/1/id",
+        "value": "enumDecimal"
+      }
+    ]
+  },
+  {
+    "id": "BM-005",
+    "expect": "BM_PAIR",
+    "set": [
+      {
+        "path": "/mappings/1",
+        "value": {
+          "id": "duplicatePair",
+          "type": "ObservationClass",
+          "representation": "decimal-integer-text",
+          "classification": "exact",
+          "reason": "exact-value-domain"
+        }
+      }
+    ]
+  },
+  {
+    "id": "BM-006",
+    "expect": "BM_CLASSIFICATION",
+    "set": [
+      {
+        "path": "/mappings/3/classification",
+        "value": "exact"
+      }
+    ]
+  },
+  {
+    "id": "BM-007",
+    "expect": "BM_REASON",
+    "set": [
+      {
+        "path": "/mappings/0/reason",
+        "value": "kind-mismatch"
+      }
+    ]
+  },
+  {
+    "id": "BM-008",
+    "expect": "BM_CLASSIFICATION",
+    "set": [
+      {
+        "path": "/mappings/0/classification",
+        "value": "unsupported"
+      }
+    ]
+  },
+  {
+    "id": "BM-009",
+    "expect": "BM_CLASSIFICATION",
+    "set": [
+      {
+        "path": "/mappings/0/representation",
+        "value": "octets"
+      }
+    ]
+  },
+  {
+    "id": "BM-010",
+    "expect": "SCHEMA",
+    "set": [
+      {
+        "path": "/mappings/0/representation",
+        "value": "vendor-binary"
+      }
+    ]
+  },
+  {
+    "id": "BM-011",
+    "expect": "SCHEMA",
+    "set": [
+      {
+        "path": "/mappings/0/classification",
+        "value": "lossy"
+      }
+    ]
+  },
+  {
+    "id": "BM-012",
+    "expect": "ADMIT",
+    "set": [
+      {
+        "path": "/mappings/0/type",
+        "value": "ObservationFlags"
+      }
+    ]
+  },
+  {
+    "id": "BM-013",
+    "expect": "SCHEMA",
+    "set": [
+      {
+        "path": "/mappings/0",
+        "value": {
+          "id": "enumDecimal",
+          "type": "ObservationClass",
+          "representation": "decimal-integer-text",
+          "classification": "exact",
+          "reason": "exact-value-domain",
+          "extra": true
+        }
+      }
+    ]
+  }
+]

@@ -22,7 +22,9 @@
         "enum": [
           "semantic-core",
           "static-assembly",
-          "local-timing"
+          "local-timing",
+          "query-outcomes",
+          "representation-classification"
         ]
       },
       "minItems": 1,
@@ -36,6 +38,12 @@
     },
     "timing": {
       "$ref": "urn:oaif:timing-domain:7-candidate.1"
+    },
+    "interaction": {
+      "$ref": "urn:oaif:interaction-contract:7-candidate.1"
+    },
+    "representations": {
+      "$ref": "urn:oaif:representation-mappings:7-candidate.1"
     }
   },
   "required": [
@@ -97,6 +105,52 @@
         "not": {
           "required": [
             "timing"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profiles": {
+            "contains": {
+              "const": "query-outcomes"
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "interaction"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "interaction"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profiles": {
+            "contains": {
+              "const": "representation-classification"
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "representations"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "representations"
           ]
         }
       }

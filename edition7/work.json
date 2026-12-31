@@ -32,8 +32,8 @@
   {
     "id": "OAIF7-WP06",
     "title": "Interaction and outcome semantics",
-    "status": "OPEN",
-    "remaining": "Existing edition 6 baseline unchanged."
+    "status": "PARTIAL",
+    "remaining": "Read-only query and typed terminal outcome declarations specified and exercised; interaction histories, broader patterns and full Edition 6 integration remain open."
   },
   {
     "id": "OAIF7-WP07",
@@ -45,13 +45,13 @@
     "id": "OAIF7-WP08",
     "title": "Profile composition",
     "status": "PARTIAL",
-    "remaining": "Three candidate profiles and exact optional-module applicability specified; complete Edition 6/7 profile disposition open."
+    "remaining": "Five candidate profiles and exact optional-module applicability specified; complete Edition 6/7 profile disposition open."
   },
   {
     "id": "OAIF7-WP09",
     "title": "Binding classifications",
-    "status": "OPEN",
-    "remaining": "No new target mapping or external interoperability claimed."
+    "status": "PARTIAL",
+    "remaining": "Abstract exact/unsupported representation matrix and explicit refusal cases specified; named technology bindings and independent round trips remain open."
   },
   {
     "id": "OAIF7-WP10",
@@ -63,7 +63,7 @@
     "id": "OAIF7-WP11",
     "title": "Portable conformance corpus",
     "status": "PARTIAL",
-    "remaining": "122 focused expected outcomes across candidate modules; full external verifier and independent execution outstanding."
+    "remaining": "158 portable cases; focused same-author evidence recorded in candidate manifest; full regression and external verification remain outstanding."
   },
   {
     "id": "OAIF7-WP12",
@@ -93,7 +93,7 @@
     "id": "OAIF7-WP16",
     "title": "Implementer documentation",
     "status": "PARTIAL",
-    "remaining": "Candidate library/composition/timing/module-set specifications and explicit implementer/release gates; complete edition guide outstanding."
+    "remaining": "Candidate library, composition, timing, query, representation and integrated profiles documented; complete edition guide outstanding."
   },
   {
     "id": "OAIF7-WP17",

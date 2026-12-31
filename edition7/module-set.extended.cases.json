@@ -1,0 +1,95 @@
+[
+  {
+    "id": "MX-001",
+    "set": [],
+    "expect": "ADMIT"
+  },
+  {
+    "id": "MX-002",
+    "set": [],
+    "remove": [
+      "/interaction"
+    ],
+    "expect": "SCHEMA"
+  },
+  {
+    "id": "MX-003",
+    "set": [],
+    "remove": [
+      "/representations"
+    ],
+    "expect": "SCHEMA"
+  },
+  {
+    "id": "MX-004",
+    "set": [
+      {
+        "path": "/profiles",
+        "value": [
+          "semantic-core",
+          "static-assembly",
+          "local-timing"
+        ]
+      }
+    ],
+    "expect": "SCHEMA"
+  },
+  {
+    "id": "MX-005",
+    "set": [
+      {
+        "path": "/interaction/library/version",
+        "value": "9.0.0"
+      }
+    ],
+    "expect": "IQ_LIBRARY"
+  },
+  {
+    "id": "MX-006",
+    "set": [
+      {
+        "path": "/representations/library/version",
+        "value": "9.0.0"
+      }
+    ],
+    "expect": "BM_LIBRARY"
+  },
+  {
+    "id": "MX-007",
+    "set": [
+      {
+        "path": "/interaction/queries/0/requestType",
+        "value": "Unknown"
+      }
+    ],
+    "expect": "IQ_TYPE"
+  },
+  {
+    "id": "MX-008",
+    "set": [
+      {
+        "path": "/representations/mappings/0/classification",
+        "value": "unsupported"
+      }
+    ],
+    "expect": "BM_CLASSIFICATION"
+  },
+  {
+    "id": "MX-009",
+    "set": [
+      {
+        "path": "/profiles",
+        "value": [
+          "semantic-core",
+          "static-assembly",
+          "local-timing"
+        ]
+      }
+    ],
+    "remove": [
+      "/interaction",
+      "/representations"
+    ],
+    "expect": "ADMIT"
+  }
+]
