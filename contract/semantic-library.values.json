@@ -82,22 +82,22 @@
     "kind": "fixed-encode",
     "type": "TemperatureFixed",
     "input": {
-      "numerator": "-13",
+      "numerator": "-11",
       "denominator": "20"
     },
     "rounding": "nearest-even",
-    "expect": "-2"
+    "expect": "0"
   },
   {
     "id": "SV-008",
     "kind": "fixed-encode",
     "type": "TemperatureFixed",
     "input": {
-      "numerator": "-13",
+      "numerator": "-11",
       "denominator": "20"
     },
     "rounding": "floor",
-    "expect": "-2"
+    "expect": "-1"
   },
   {
     "id": "SV-009",
