@@ -179,5 +179,15 @@
       }
     ],
     "expect": "CMP_QUANTITY_REFERENCE"
+  },
+  {
+    "id": "MS-017",
+    "expect": "SCHEMA",
+    "set": [
+      {
+        "path": "/version",
+        "value": "1.0.0\n"
+      }
+    ]
   }
 ]

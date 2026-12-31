@@ -2,20 +2,35 @@
 
 OAIF is a contract-only specification for portable engineering information. The sole product release identity is [VERSION](VERSION). Format identifiers and declaration versions identify their own grammar or object; they are independent of the product release identity.
 
-## Normative specification
+## Start with the specification
 
-- [Engineering package and component passport](contract/ENGINEERING-PACKAGE.md) — [schema](contract/engineering-package.schema.json) and [example](contract/engineering-package.example.json).
-- [JSON encoding](contract/ENCODING.md).
-- [Contract entry point and profile selection](contract/MODULE-SET.md) — [module-set schema](contract/module-set.schema.json).
-- [Typed value documents](contract/VALUE-DOCUMENT.md) — [schema](contract/value-document.schema.json) and [value cases](contract/value-document.cases.json).
-- [Semantic library](contract/SEMANTICS.md) — named types, exact numerical values, quantities, units and frames.
-- [Typed composition](contract/COMPOSITION.md) — static engineering assembly, port cardinality, configuration baselines and viewpoints.
-- [Physical measurement documents](contract/MEASUREMENT-DOCUMENT.md) — exact quantities, uncertainty, source and observation status.
-- [Timing](contract/TIMING.md) — clock domains, directed correspondences and exact engineering timing budgets.
-- [Interaction](contract/INTERACTION.md) — queries, engineering tasks, events, streams and recorded typed histories.
-- [Representation classifications](contract/REPRESENTATIONS.md) — exact, conditional, lossy and unsupported domains with portable value trials.
+Use a [module set](contract/MODULE-SET.md) to assemble one semantic library and selected engineering profiles. Begin with the [complete reference example](contract/module-set.extended.example.json); for exchange between organizations, see the [engineering package and component passport](contract/ENGINEERING-PACKAGE.md). Synthetic examples demonstrate admission only, not actual supplier approval or deployed behavior.
 
-The [complete reference module set](contract/module-set.extended.example.json) demonstrates the seven selectable profiles. Portable declaration and value cases are indexed in [contract/trace.json](contract/trace.json).
+| Contract | Normative text | Schema | Examples and conformance |
+|---|---|---|---|
+| JSON encoding | [Encoding](contract/ENCODING.md) | — | [Parsing cases](contract/encoding.cases.json) |
+| Module set | [Profiles](contract/MODULE-SET.md) | [Schema](contract/module-set.schema.json) | [Minimal example](contract/module-set.example.json), [minimal cases](contract/module-set.cases.json), [complete example](contract/module-set.extended.example.json), [complete cases](contract/module-set.extended.cases.json) |
+| Semantic library | [Semantics](contract/SEMANTICS.md) | [Schema](contract/semantic-library.schema.json) | [Example](contract/semantic-library.example.json), [declaration cases](contract/semantic-library.cases.json), [exact-value cases](contract/semantic-library.values.json) |
+| Composition | [Typed assembly](contract/COMPOSITION.md) | [Schema](contract/composition.schema.json) | [Example](contract/composition.example.json), [cases](contract/composition.cases.json) |
+| Engineering interactions | [Interaction](contract/INTERACTION.md) | [Schema](contract/interaction.schema.json) | [Example](contract/interaction.example.json), [cases](contract/interaction.cases.json) |
+| Timing | [Time domains](contract/TIMING.md) | [Schema](contract/timing.schema.json) | [Example](contract/timing.example.json), [declaration cases](contract/timing.cases.json), [exact-value cases](contract/timing.values.json) |
+| Representation classification | [Representations](contract/REPRESENTATIONS.md) | [Schema](contract/representations.schema.json) | [Example](contract/representations.example.json), [cases](contract/representations.cases.json) |
+| Typed values | [Value documents](contract/VALUE-DOCUMENT.md) | [Schema](contract/value-document.schema.json) | [Example](contract/value-document.example.json), [cases](contract/value-document.cases.json) |
+| Physical measurements | [Measurement documents](contract/MEASUREMENT-DOCUMENT.md) | [Schema](contract/measurement-document.schema.json) | [Example](contract/measurement-document.example.json), [cases](contract/measurement-document.cases.json) |
+| Engineering package | [Package and passport](contract/ENGINEERING-PACKAGE.md) | [Schema](contract/engineering-package.schema.json) | [Example](contract/engineering-package.example.json), [cases](contract/engineering-package.cases.json) |
+
+The [trace index](contract/trace.json) connects normative rule identifiers to their conformance cases. Read normative text as well as schema: schema admission alone is insufficient.
+
+## Verify the specification
+
+Retrieve the exact OAIF source revision and the companion [OAIF-verification repository](https://github.com/zarc-labs/OAIF-verification) at the `dependencies.verifierRevision` recorded in [release.json](release.json). From that verifier checkout, install its pinned requirements and run:
+
+```sh
+python -m pip install -r clean-release/requirements.txt
+python -B clean-release/contract_regression.py /path/to/oaif
+```
+
+Check the output for zero failures and agreement with the release inventory. The portable corpus and synthetic checker probes do not establish independent implementation, consumer acceptance or actual release authorization.
 
 ## Scope
 
@@ -24,3 +39,7 @@ The contract defines engineering declarations and their admission rules. It does
 No ZARC or ZARC-Studio consumer interoperability, physical qualification or runtime realization is asserted by this contract-only release candidate. Those would require evidence of the corresponding implementation, and are separate adoption milestones.
 
 The companion verifier exercises the portable declaration, exact-value and JSON encoding cases. Publication requires the actual evidence and decisions described in [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md). See [release.json](release.json) for the tracked artifact inventory and current decision state.
+
+## Project governance
+
+[Contributing](CONTRIBUTING.md) · [Governance](GOVERNANCE.md) · [Release checklist](RELEASE_CHECKLIST.md) · [Support](SUPPORT.md) · [Security reporting](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [License](LICENSE) · [Notice](NOTICE)

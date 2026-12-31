@@ -9,11 +9,11 @@
     },
     "id": {
       "type": "string",
-      "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+      "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
     },
     "version": {
       "type": "string",
-      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?![\\s\\S])"
     },
     "library": {
       "$ref": "#/$defs/library"
@@ -81,22 +81,22 @@
   "$defs": {
     "id": {
       "type": "string",
-      "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+      "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
     },
     "version": {
       "type": "string",
-      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?![\\s\\S])"
     },
     "library": {
       "type": "object",
       "properties": {
         "id": {
           "type": "string",
-          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
         },
         "version": {
           "type": "string",
-          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?![\\s\\S])"
         }
       },
       "required": [
@@ -129,7 +129,7 @@
         },
         {
           "type": "string",
-          "pattern": "^@[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+          "pattern": "^@[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
         }
       ]
     },
@@ -138,7 +138,7 @@
       "properties": {
         "id": {
           "type": "string",
-          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
         },
         "direction": {
           "enum": [
@@ -151,15 +151,15 @@
         },
         "quantity": {
           "type": "string",
-          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
         },
         "unit": {
           "type": "string",
-          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
         },
         "frame": {
           "type": "string",
-          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
         },
         "cardinality": {
           "type": "object",
@@ -194,11 +194,11 @@
       "properties": {
         "id": {
           "type": "string",
-          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
         },
         "version": {
           "type": "string",
-          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?![\\s\\S])"
         },
         "ports": {
           "type": "array",
@@ -221,11 +221,11 @@
       "properties": {
         "id": {
           "type": "string",
-          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
         },
         "parent": {
           "type": "string",
-          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
         }
       },
       "required": [
@@ -238,19 +238,19 @@
       "properties": {
         "id": {
           "type": "string",
-          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
         },
         "component": {
           "type": "string",
-          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
         },
         "version": {
           "type": "string",
-          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?![\\s\\S])"
         },
         "group": {
           "type": "string",
-          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
         }
       },
       "required": [
@@ -266,11 +266,11 @@
       "properties": {
         "instance": {
           "type": "string",
-          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
         },
         "port": {
           "type": "string",
-          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
         }
       },
       "required": [
@@ -284,7 +284,7 @@
       "properties": {
         "id": {
           "type": "string",
-          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
         },
         "source": {
           "$ref": "#/$defs/endpoint"

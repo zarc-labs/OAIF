@@ -431,5 +431,25 @@
       }
     ],
     "expect": "ADMIT"
+  },
+  {
+    "id": "CP-038",
+    "expect": "SCHEMA",
+    "set": [
+      {
+        "path": "/id",
+        "value": "org.example.vehicleObservations\n"
+      }
+    ]
+  },
+  {
+    "id": "CP-039",
+    "expect": "SCHEMA",
+    "set": [
+      {
+        "path": "/library/version",
+        "value": "1.0.0\n"
+      }
+    ]
   }
 ]

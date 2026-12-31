@@ -10,11 +10,11 @@
     },
     "id": {
       "type": "string",
-      "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+      "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
     },
     "version": {
       "type": "string",
-      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?![\\s\\S])"
     },
     "library": {
       "$ref": "#/$defs/library"
@@ -74,6 +74,62 @@
       },
       "minItems": 1,
       "maxItems": 4096
+    },
+    "properties": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/property"
+      },
+      "minItems": 1,
+      "maxItems": 4096
+    },
+    "propertySamples": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/propertySample"
+      },
+      "minItems": 1,
+      "maxItems": 4096
+    },
+    "lifecycles": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/lifecycle"
+      },
+      "minItems": 1,
+      "maxItems": 4096
+    },
+    "lifecycleHistories": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/lifecycleHistory"
+      },
+      "minItems": 1,
+      "maxItems": 4096
+    },
+    "providers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/provider"
+      },
+      "minItems": 1,
+      "maxItems": 4096
+    },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/requirement"
+      },
+      "minItems": 1,
+      "maxItems": 4096
+    },
+    "selections": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/selection"
+      },
+      "minItems": 1,
+      "maxItems": 4096
     }
   },
   "required": [
@@ -89,11 +145,11 @@
       "properties": {
         "id": {
           "type": "string",
-          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
         },
         "version": {
           "type": "string",
-          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?![\\s\\S])"
         }
       },
       "required": [
@@ -103,7 +159,7 @@
     },
     "id": {
       "type": "string",
-      "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+      "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
     },
     "query": {
       "type": "object",
@@ -111,11 +167,11 @@
       "properties": {
         "id": {
           "type": "string",
-          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
         },
         "requestType": {
           "type": "string",
-          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
         },
         "outcomes": {
           "type": "array",
@@ -137,7 +193,7 @@
       "properties": {
         "id": {
           "type": "string",
-          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
         },
         "kind": {
           "enum": [
@@ -148,7 +204,7 @@
         },
         "payloadType": {
           "type": "string",
-          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
         }
       },
       "required": [
@@ -218,6 +274,9 @@
             "contiguous",
             "gaps-allowed"
           ]
+        },
+        "qos": {
+          "$ref": "#/$defs/qos"
         }
       },
       "required": [
@@ -303,7 +362,11 @@
           "minimum": 0,
           "maximum": 9007199254740991
         },
-        "payload": {}
+        "payload": {},
+        "elapsedNs": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})(?![\\s\\S])"
+        }
       },
       "required": [
         "sequence",
@@ -339,6 +402,305 @@
         "samples"
       ],
       "additionalProperties": false
+    },
+    "qos": {
+      "type": "object",
+      "properties": {
+        "reliability": {
+          "enum": [
+            "best-effort",
+            "reliable"
+          ]
+        },
+        "bufferDepth": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1048576
+        },
+        "overflow": {
+          "enum": [
+            "block",
+            "reject-newest",
+            "drop-oldest"
+          ]
+        },
+        "maxInterSampleNs": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{0,19}(?![\\s\\S])"
+        }
+      },
+      "required": [
+        "reliability",
+        "bufferDepth",
+        "overflow",
+        "maxInterSampleNs"
+      ],
+      "additionalProperties": false
+    },
+    "property": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "valueType": {
+          "$ref": "#/$defs/id"
+        },
+        "access": {
+          "enum": [
+            "read-only",
+            "read-write"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "valueType",
+        "access"
+      ],
+      "additionalProperties": false
+    },
+    "propertySample": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "property": {
+          "$ref": "#/$defs/id"
+        },
+        "observation": {
+          "enum": [
+            "read",
+            "accepted-write",
+            "declined-write"
+          ]
+        },
+        "value": {}
+      },
+      "required": [
+        "id",
+        "property",
+        "observation",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "transition": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "from": {
+          "$ref": "#/$defs/id"
+        },
+        "to": {
+          "$ref": "#/$defs/id"
+        },
+        "trigger": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "id",
+        "from",
+        "to",
+        "trigger"
+      ],
+      "additionalProperties": false
+    },
+    "lifecycle": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "states": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1,
+          "maxItems": 4096,
+          "uniqueItems": true
+        },
+        "initial": {
+          "$ref": "#/$defs/id"
+        },
+        "terminal": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1,
+          "maxItems": 4096,
+          "uniqueItems": true
+        },
+        "transitions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/transition"
+          },
+          "minItems": 0,
+          "maxItems": 4096
+        }
+      },
+      "required": [
+        "id",
+        "states",
+        "initial",
+        "terminal",
+        "transitions"
+      ],
+      "additionalProperties": false
+    },
+    "lifecycleHistory": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "lifecycle": {
+          "$ref": "#/$defs/id"
+        },
+        "initial": {
+          "$ref": "#/$defs/id"
+        },
+        "transitions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 0,
+          "maxItems": 4096
+        },
+        "complete": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "lifecycle",
+        "initial",
+        "transitions",
+        "complete"
+      ],
+      "additionalProperties": false
+    },
+    "offer": {
+      "type": "object",
+      "properties": {
+        "pattern": {
+          "$ref": "#/$defs/id"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?![\\s\\S])"
+        },
+        "features": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "pattern",
+        "version",
+        "features"
+      ],
+      "additionalProperties": false
+    },
+    "provider": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "offers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/offer"
+          },
+          "minItems": 1,
+          "maxItems": 4096
+        }
+      },
+      "required": [
+        "id",
+        "offers"
+      ],
+      "additionalProperties": false
+    },
+    "requirement": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "pattern": {
+          "$ref": "#/$defs/id"
+        },
+        "minimumVersion": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?![\\s\\S])"
+        },
+        "maximumVersion": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?![\\s\\S])"
+        },
+        "features": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "pattern",
+        "minimumVersion",
+        "maximumVersion",
+        "features"
+      ],
+      "additionalProperties": false
+    },
+    "selection": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "requirement": {
+          "$ref": "#/$defs/id"
+        },
+        "outcome": {
+          "enum": [
+            "selected",
+            "no-match"
+          ]
+        },
+        "provider": {
+          "$ref": "#/$defs/id"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?![\\s\\S])"
+        }
+      },
+      "required": [
+        "id",
+        "requirement",
+        "outcome"
+      ],
+      "additionalProperties": false
     }
   },
   "anyOf": [
@@ -360,6 +722,16 @@
     {
       "required": [
         "streams"
+      ]
+    },
+    {
+      "required": [
+        "properties"
+      ]
+    },
+    {
+      "required": [
+        "lifecycles"
       ]
     }
   ]

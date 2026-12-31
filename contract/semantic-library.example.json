@@ -68,7 +68,7 @@
     },
     {
       "id": "celsius",
-      "symbol": "°C",
+      "symbol": "\u00b0C",
       "dimension": [
         0,
         0,
@@ -209,6 +209,26 @@
       "id": "OpaqueSample",
       "kind": "boundedBytes",
       "maxBytes": 1024
+    },
+    {
+      "id": "LabelMap",
+      "kind": "map",
+      "valueType": "@Label",
+      "maxEntries": 2,
+      "maxKeyUtf8Bytes": 8
+    },
+    {
+      "id": "VectorGrid",
+      "kind": "tensor",
+      "element": "int16",
+      "shape": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "ExactRatio",
+      "kind": "rational"
     }
   ]
 }

@@ -9,11 +9,11 @@
     },
     "id": {
       "type": "string",
-      "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+      "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
     },
     "version": {
       "type": "string",
-      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?![\\s\\S])"
     },
     "clocks": {
       "type": "array",
@@ -63,7 +63,7 @@
       "properties": {
         "id": {
           "type": "string",
-          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
         },
         "kind": {
           "enum": [
@@ -74,18 +74,18 @@
         },
         "epoch": {
           "type": "string",
-          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
         },
         "tickNs": {
           "type": "object",
           "properties": {
             "numerator": {
               "type": "string",
-              "pattern": "^[1-9][0-9]{0,19}$"
+              "pattern": "^[1-9][0-9]{0,19}(?![\\s\\S])"
             },
             "denominator": {
               "type": "string",
-              "pattern": "^[1-9][0-9]{0,19}$"
+              "pattern": "^[1-9][0-9]{0,19}(?![\\s\\S])"
             }
           },
           "required": [
@@ -108,19 +108,19 @@
       "properties": {
         "id": {
           "type": "string",
-          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
         },
         "clock": {
           "type": "string",
-          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
         },
         "ticks": {
           "type": "string",
-          "pattern": "^(0|-?[1-9][0-9]{0,19})$"
+          "pattern": "^(0|-?[1-9][0-9]{0,19})(?![\\s\\S])"
         },
         "uncertaintyNs": {
           "type": "string",
-          "pattern": "^(0|[1-9][0-9]{0,19})$"
+          "pattern": "^(0|[1-9][0-9]{0,19})(?![\\s\\S])"
         }
       },
       "required": [
@@ -136,19 +136,19 @@
       "properties": {
         "id": {
           "type": "string",
-          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
         },
         "clock": {
           "type": "string",
-          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
         },
         "deadlineNs": {
           "type": "string",
-          "pattern": "^[1-9][0-9]{0,19}$"
+          "pattern": "^[1-9][0-9]{0,19}(?![\\s\\S])"
         },
         "freshnessNs": {
           "type": "string",
-          "pattern": "^[1-9][0-9]{0,19}$"
+          "pattern": "^[1-9][0-9]{0,19}(?![\\s\\S])"
         },
         "stages": {
           "type": "array",
@@ -157,11 +157,11 @@
             "properties": {
               "id": {
                 "type": "string",
-                "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+                "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
               },
               "durationNs": {
                 "type": "string",
-                "pattern": "^(0|[1-9][0-9]{0,19})$"
+                "pattern": "^(0|[1-9][0-9]{0,19})(?![\\s\\S])"
               }
             },
             "required": [
@@ -175,7 +175,7 @@
         },
         "uncertaintyNs": {
           "type": "string",
-          "pattern": "^(0|[1-9][0-9]{0,19})$"
+          "pattern": "^(0|[1-9][0-9]{0,19})(?![\\s\\S])"
         }
       },
       "required": [
@@ -193,26 +193,26 @@
       "properties": {
         "id": {
           "type": "string",
-          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
         },
         "sourceClock": {
           "type": "string",
-          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
         },
         "targetClock": {
           "type": "string",
-          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
         },
         "rate": {
           "type": "object",
           "properties": {
             "numerator": {
               "type": "string",
-              "pattern": "^[1-9][0-9]{0,19}$"
+              "pattern": "^[1-9][0-9]{0,19}(?![\\s\\S])"
             },
             "denominator": {
               "type": "string",
-              "pattern": "^[1-9][0-9]{0,19}$"
+              "pattern": "^[1-9][0-9]{0,19}(?![\\s\\S])"
             }
           },
           "required": [
@@ -226,11 +226,11 @@
           "properties": {
             "numerator": {
               "type": "string",
-              "pattern": "^(0|-?[1-9][0-9]{0,19})$"
+              "pattern": "^(0|-?[1-9][0-9]{0,19})(?![\\s\\S])"
             },
             "denominator": {
               "type": "string",
-              "pattern": "^[1-9][0-9]{0,19}$"
+              "pattern": "^[1-9][0-9]{0,19}(?![\\s\\S])"
             }
           },
           "required": [
@@ -241,15 +241,15 @@
         },
         "minimumSourceTick": {
           "type": "string",
-          "pattern": "^(0|-?[1-9][0-9]{0,19})$"
+          "pattern": "^(0|-?[1-9][0-9]{0,19})(?![\\s\\S])"
         },
         "maximumSourceTick": {
           "type": "string",
-          "pattern": "^(0|-?[1-9][0-9]{0,19})$"
+          "pattern": "^(0|-?[1-9][0-9]{0,19})(?![\\s\\S])"
         },
         "uncertaintyNs": {
           "type": "string",
-          "pattern": "^(0|[1-9][0-9]{0,19})$"
+          "pattern": "^(0|[1-9][0-9]{0,19})(?![\\s\\S])"
         }
       },
       "required": [

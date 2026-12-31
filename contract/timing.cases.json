@@ -253,5 +253,25 @@
       }
     ],
     "expect": "SCHEMA"
+  },
+  {
+    "id": "TM-026",
+    "expect": "SCHEMA",
+    "set": [
+      {
+        "path": "/observations/0/ticks",
+        "value": "0\n"
+      }
+    ]
+  },
+  {
+    "id": "TM-027",
+    "expect": "SCHEMA",
+    "set": [
+      {
+        "path": "/id",
+        "value": "org.example.virtualTime\n"
+      }
+    ]
   }
 ]

@@ -81,7 +81,7 @@
       },
       {
         "id": "celsius",
-        "symbol": "°C",
+        "symbol": "\u00b0C",
         "dimension": [
           0,
           0,
@@ -222,6 +222,26 @@
         "id": "OpaqueSample",
         "kind": "boundedBytes",
         "maxBytes": 1024
+      },
+      {
+        "id": "LabelMap",
+        "kind": "map",
+        "valueType": "@Label",
+        "maxEntries": 2,
+        "maxKeyUtf8Bytes": 8
+      },
+      {
+        "id": "VectorGrid",
+        "kind": "tensor",
+        "element": "int16",
+        "shape": [
+          2,
+          3
+        ]
+      },
+      {
+        "id": "ExactRatio",
+        "kind": "rational"
       }
     ]
   },
@@ -452,7 +472,13 @@
       {
         "id": "recordedSequence",
         "itemType": "VehicleObservation",
-        "sequencePolicy": "contiguous"
+        "sequencePolicy": "contiguous",
+        "qos": {
+          "reliability": "reliable",
+          "bufferDepth": 16,
+          "overflow": "block",
+          "maxInterSampleNs": "1000000000"
+        }
       }
     ],
     "taskHistories": [
@@ -503,16 +529,150 @@
             "payload": {
               "speed": "4039000000000000",
               "flags": "1"
-            }
+            },
+            "elapsedNs": "0"
           },
           {
             "sequence": 1,
             "payload": {
               "speed": "4039000000000000",
               "flags": "1"
-            }
+            },
+            "elapsedNs": "100000000"
           }
         ]
+      }
+    ],
+    "properties": [
+      {
+        "id": "sampleLabel",
+        "valueType": "Label",
+        "access": "read-write"
+      },
+      {
+        "id": "sensorReport",
+        "valueType": "VehicleObservation",
+        "access": "read-only"
+      }
+    ],
+    "propertySamples": [
+      {
+        "id": "labelWrite",
+        "property": "sampleLabel",
+        "observation": "accepted-write",
+        "value": "new label"
+      },
+      {
+        "id": "sensorRead",
+        "property": "sensorReport",
+        "observation": "read",
+        "value": {
+          "speed": "4039000000000000",
+          "flags": "1"
+        }
+      }
+    ],
+    "lifecycles": [
+      {
+        "id": "analysisLifecycle",
+        "states": [
+          "idle",
+          "working",
+          "failed",
+          "complete"
+        ],
+        "initial": "idle",
+        "terminal": [
+          "complete"
+        ],
+        "transitions": [
+          {
+            "id": "start",
+            "from": "idle",
+            "to": "working",
+            "trigger": "start"
+          },
+          {
+            "id": "failure",
+            "from": "working",
+            "to": "failed",
+            "trigger": "error"
+          },
+          {
+            "id": "recover",
+            "from": "failed",
+            "to": "idle",
+            "trigger": "recover"
+          },
+          {
+            "id": "finish",
+            "from": "working",
+            "to": "complete",
+            "trigger": "done"
+          }
+        ]
+      }
+    ],
+    "lifecycleHistories": [
+      {
+        "id": "lifecycle1",
+        "lifecycle": "analysisLifecycle",
+        "initial": "idle",
+        "transitions": [
+          "start",
+          "failure",
+          "recover",
+          "start",
+          "finish"
+        ],
+        "complete": true
+      }
+    ],
+    "providers": [
+      {
+        "id": "providerA",
+        "offers": [
+          {
+            "pattern": "recordedSequence",
+            "version": "1.2.0",
+            "features": [
+              "buffered",
+              "ordered"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "providerB",
+        "offers": [
+          {
+            "pattern": "recordedSequence",
+            "version": "1.0.0",
+            "features": [
+              "ordered"
+            ]
+          }
+        ]
+      }
+    ],
+    "requirements": [
+      {
+        "id": "consumerStream",
+        "pattern": "recordedSequence",
+        "minimumVersion": "1.1.0",
+        "maximumVersion": "1.3.0",
+        "features": [
+          "ordered"
+        ]
+      }
+    ],
+    "selections": [
+      {
+        "id": "streamSelection",
+        "requirement": "consumerStream",
+        "outcome": "selected",
+        "provider": "providerA",
+        "version": "1.2.0"
       }
     ]
   },
@@ -590,6 +750,34 @@
       "value": {
         "speed": "4039000000000000",
         "flags": "1"
+      }
+    },
+    {
+      "id": "metadataMap",
+      "type": "@LabelMap",
+      "value": {
+        "name": "sensor",
+        "role": "test"
+      }
+    },
+    {
+      "id": "gridTensor",
+      "type": "@VectorGrid",
+      "value": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ]
+    },
+    {
+      "id": "exactRatio",
+      "type": "@ExactRatio",
+      "value": {
+        "numerator": "-1",
+        "denominator": "3"
       }
     }
   ],

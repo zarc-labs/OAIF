@@ -11,7 +11,7 @@ Apply the JSON parsing conventions in ENCODING.md and JSON Schema 2020-12 agains
 | SL-IDENTITY | The format token shall match the semantic library schema and shall not be inferred from a product release version. | SCHEMA |
 | SL-R01 | IDs are unique separately in units, quantities, frames and types. | SEM_DUPLICATE_ID |
 | SL-R02 | Symbol values are unique, symbol names unique, and values lie in [0, 2^bits - 1]. A flag value has exactly one set bit. The decimal string denotes the integer exactly, including values above 2^53. | SEM_DUPLICATE_SYMBOL_VALUE, SEM_DUPLICATE_SYMBOL_NAME, SEM_SYMBOL_BOUND, SEM_FLAG_BIT |
-| SL-R03 | A rational signed numerator lies in signed 64-bit range; positive numerator and denominator lie within unsigned 64-bit range. Denominator is positive. Reduce the ratio to lowest terms; canonical zero is 0/1. Apply the same rules to unit scale/offset and fixed scale/offset. | SEM_RATIONAL_BOUND, SEM_RATIONAL_REDUCED |
+| SL-R03 | For a signed rational (offset), its numerator is in the signed 64-bit range; for a positive rational (scale), its numerator is in the positive unsigned 64-bit range. Every denominator is positive and in the unsigned 64-bit range. Reduce the ratio to lowest terms; canonical zero is 0/1. Apply the same rules to unit scale/offset and fixed scale/offset. | SEM_RATIONAL_BOUND, SEM_RATIONAL_REDUCED |
 | SL-R04 | Physical dimensions are ordered exponents of length, mass, time, electric current, thermodynamic temperature, amount of substance, luminous intensity. A quantity's canonical unit must resolve locally and have its exact dimension vector. | SEM_UNRESOLVED_UNIT, SEM_QUANTITY_DIMENSION |
 | SL-R05 | A record field's quantity and unit occur together or neither occurs. Each resolves in its local table and their dimensions match. A quantity-bearing field must be a numeric primitive or a locally resolved fixed type. Frames, if present, resolve locally. Equal dimension or unit spelling does not imply equal quantity meaning. | SEM_FIELD_QUANTITY_PAIR, SEM_UNRESOLVED_QUANTITY, SEM_UNRESOLVED_UNIT, SEM_FIELD_DIMENSION, SEM_FIELD_TYPE, SEM_UNRESOLVED_FRAME |
 | SL-R06 | Record field names are unique in their record. All named type references resolve within this library and the named composite-type dependency graph is acyclic. | SEM_DUPLICATE_FIELD, SEM_UNRESOLVED_TYPE, SEM_TYPE_CYCLE |
@@ -29,3 +29,11 @@ semantic-library.cases.json applies each set or remove operation to a fresh copy
 
 ## Portable value cases
 semantic-library.values.json defines exact rational inputs and outputs. A case may replace the example's rounding or bound for that one trial; do not modify the source example. For boundedBytes, octets are integers 0 through 255. VALUE_LENGTH indicates a declared maximum exceeded; VALUE_DIMENSION indicates a dimensional mismatch; VALUE_FRACTION indicates exact conversion cannot be represented; VALUE_OVERFLOW indicates integer storage overflow. These cases are separate from declaration admission. They use the fictional local library only and establish neither device behavior nor independent interoperability.
+
+## Bounded maps, tensors and exact rational types
+
+| Rule | Normative requirement | Refusal |
+|---|---|---|
+| SL-R11 | A map has a locally resolved valueType, positive maxEntries and maxKeyUtf8Bytes. Keys are nonempty Unicode scalar strings. A tensor has a shape of one to eight positive dimensions and an element type that is a numeric primitive or a locally resolved fixed type. The exact product of dimensions shall not exceed 1048576. A rational type denotes reduced signed-rational values as specified in VALUE-DOCUMENT.md. Map values and tensor elements participate in the same acyclic named-type dependency graph as other composed types. | SEM_UNRESOLVED_TYPE, SEM_TYPE_CYCLE, SEM_TENSOR_ELEMENT, SEM_TENSOR_SIZE, SCHEMA |
+
+These declarations define logical content only; tensor values do not prescribe hardware memory addresses, strides, accelerator placement, inference or device behavior.

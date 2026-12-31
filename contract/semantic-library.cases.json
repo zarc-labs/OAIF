@@ -488,5 +488,106 @@
       }
     ],
     "expect": "SEM_RATIONAL_BOUND"
+  },
+  {
+    "id": "SL-044",
+    "expect": "SCHEMA",
+    "set": [
+      {
+        "path": "/types/0/symbols/1/value",
+        "value": "18446744073709551615\n"
+      }
+    ]
+  },
+  {
+    "id": "SL-045",
+    "expect": "SCHEMA",
+    "set": [
+      {
+        "path": "/units/0/scale/numerator",
+        "value": "1\n"
+      }
+    ]
+  },
+  {
+    "id": "SL-046",
+    "expect": "SCHEMA",
+    "set": [
+      {
+        "path": "/library",
+        "value": "org.example.vehicleMeasurements\n"
+      }
+    ]
+  },
+  {
+    "id": "SL-047",
+    "expect": "ADMIT",
+    "set": []
+  },
+  {
+    "id": "SL-048",
+    "expect": "SEM_UNRESOLVED_TYPE",
+    "set": [
+      {
+        "path": "/types/6/valueType",
+        "value": "@NoType"
+      }
+    ]
+  },
+  {
+    "id": "SL-049",
+    "expect": "SEM_TYPE_CYCLE",
+    "set": [
+      {
+        "path": "/types/6/valueType",
+        "value": "@LabelMap"
+      }
+    ]
+  },
+  {
+    "id": "SL-050",
+    "expect": "SEM_TENSOR_ELEMENT",
+    "set": [
+      {
+        "path": "/types/7/element",
+        "value": "string"
+      }
+    ]
+  },
+  {
+    "id": "SL-051",
+    "expect": "SEM_TENSOR_SIZE",
+    "set": [
+      {
+        "path": "/types/7/shape",
+        "value": [
+          1024,
+          1025
+        ]
+      }
+    ]
+  },
+  {
+    "id": "SL-052",
+    "expect": "SCHEMA",
+    "set": [
+      {
+        "path": "/types/7/shape",
+        "value": [
+          0,
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "id": "SL-053",
+    "expect": "SCHEMA",
+    "set": [
+      {
+        "path": "/types/6/maxKeyUtf8Bytes",
+        "value": 0
+      }
+    ]
   }
 ]

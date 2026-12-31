@@ -4,7 +4,8 @@
     "schema": "/properties",
     "cases": [
       "SL-001",
-      "SL-016"
+      "SL-016",
+      "SL-046"
     ],
     "document": "SEMANTICS.md",
     "schemaFile": "semantic-library.schema.json"
@@ -23,7 +24,8 @@
       "SL-026",
       "SL-028",
       "SL-029",
-      "SL-031"
+      "SL-031",
+      "SL-044"
     ],
     "document": "SEMANTICS.md",
     "schemaFile": "semantic-library.schema.json"
@@ -39,7 +41,8 @@
       "SL-025",
       "SL-027",
       "SL-042",
-      "SL-043"
+      "SL-043",
+      "SL-045"
     ],
     "document": "SEMANTICS.md",
     "schemaFile": "semantic-library.schema.json"
@@ -141,7 +144,8 @@
     "document": "COMPOSITION.md",
     "cases": [
       "CP-001",
-      "CP-002"
+      "CP-002",
+      "CP-039"
     ]
   },
   {
@@ -150,7 +154,8 @@
     "cases": [
       "CP-001",
       "CP-017",
-      "CP-021"
+      "CP-021",
+      "CP-038"
     ]
   },
   {
@@ -214,7 +219,8 @@
       "TM-004",
       "TM-005",
       "TM-010",
-      "TM-011"
+      "TM-011",
+      "TM-027"
     ]
   },
   {
@@ -229,7 +235,8 @@
       "TM-008",
       "TM-012",
       "TM-013",
-      "TM-015"
+      "TM-015",
+      "TM-026"
     ]
   },
   {
@@ -327,7 +334,8 @@
     "document": "MODULE-SET.md",
     "cases": [
       "MS-001",
-      "MS-015"
+      "MS-015",
+      "MS-017"
     ]
   },
   {
@@ -383,7 +391,8 @@
       "IQ-001",
       "IQ-011",
       "IQ-012",
-      "IQ-013"
+      "IQ-013",
+      "IQ-043"
     ],
     "document": "INTERACTION.md",
     "schemaFile": "interaction.schema.json"
@@ -404,7 +413,8 @@
     "cases": [
       "BM-001",
       "BM-004",
-      "BM-005"
+      "BM-005",
+      "BM-028"
     ],
     "document": "REPRESENTATIONS.md",
     "schemaFile": "representations.schema.json"
@@ -502,7 +512,8 @@
     "cases": [
       "EP-001",
       "EP-002",
-      "EP-024"
+      "EP-024",
+      "EP-033"
     ]
   },
   {
@@ -514,7 +525,8 @@
       "EP-004",
       "EP-020",
       "EP-021",
-      "EP-023"
+      "EP-023",
+      "EP-034"
     ]
   },
   {
@@ -590,7 +602,9 @@
     "cases": [
       "EP-001",
       "EP-004",
-      "EP-021"
+      "EP-021",
+      "EP-035",
+      "EP-036"
     ]
   },
   {
@@ -616,7 +630,8 @@
       "VD-001",
       "VD-015",
       "VD-016",
-      "VD-019"
+      "VD-019",
+      "VD-023"
     ]
   },
   {
@@ -666,7 +681,11 @@
     "document": "VALUE-DOCUMENT.md",
     "cases": [
       "VD-001",
-      "VD-018"
+      "VD-018",
+      "VD-024",
+      "VD-025",
+      "VD-026",
+      "VD-027"
     ]
   },
   {
@@ -712,7 +731,8 @@
       "MD-011",
       "MD-012",
       "MD-018",
-      "MD-019"
+      "MD-019",
+      "MD-022"
     ]
   },
   {
@@ -897,7 +917,8 @@
       "MX-015",
       "MX-021",
       "MX-022",
-      "MX-023"
+      "MX-023",
+      "MX-024"
     ]
   },
   {
@@ -912,6 +933,86 @@
       "MX-018",
       "MX-019",
       "MX-020"
+    ]
+  },
+  {
+    "rule": "SL-R11",
+    "document": "SEMANTICS.md",
+    "cases": [
+      "SL-047",
+      "SL-048",
+      "SL-049",
+      "SL-050",
+      "SL-051",
+      "SL-052",
+      "SL-053"
+    ]
+  },
+  {
+    "rule": "VD-R08",
+    "document": "VALUE-DOCUMENT.md",
+    "cases": [
+      "VD-028",
+      "VD-029",
+      "VD-030",
+      "VD-031",
+      "VD-032",
+      "VD-033",
+      "VD-034",
+      "VD-035",
+      "VD-036"
+    ]
+  },
+  {
+    "rule": "IQ-R10",
+    "document": "INTERACTION.md",
+    "cases": [
+      "IQ-044",
+      "IQ-045",
+      "IQ-046",
+      "IQ-047",
+      "IQ-048",
+      "IQ-049"
+    ]
+  },
+  {
+    "rule": "IQ-R11",
+    "document": "INTERACTION.md",
+    "cases": [
+      "IQ-050",
+      "IQ-051",
+      "IQ-052",
+      "IQ-053",
+      "IQ-054",
+      "IQ-055",
+      "IQ-056",
+      "IQ-057"
+    ]
+  },
+  {
+    "rule": "IQ-R12",
+    "document": "INTERACTION.md",
+    "cases": [
+      "IQ-058",
+      "IQ-059",
+      "IQ-060",
+      "IQ-061",
+      "IQ-062",
+      "IQ-063"
+    ]
+  },
+  {
+    "rule": "IQ-R13",
+    "document": "INTERACTION.md",
+    "cases": [
+      "IQ-064",
+      "IQ-065",
+      "IQ-066",
+      "IQ-067",
+      "IQ-068",
+      "IQ-069",
+      "IQ-070",
+      "IQ-071"
     ]
   }
 ]
