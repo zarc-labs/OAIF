@@ -44,8 +44,8 @@
   {
     "id": "OAIF7-WP08",
     "title": "Profile composition",
-    "status": "OPEN",
-    "remaining": "Edition 7 profile integration is not yet specified."
+    "status": "PARTIAL",
+    "remaining": "Three candidate profiles and exact optional-module applicability specified; complete Edition 6/7 profile disposition open."
   },
   {
     "id": "OAIF7-WP09",
@@ -63,7 +63,7 @@
     "id": "OAIF7-WP11",
     "title": "Portable conformance corpus",
     "status": "PARTIAL",
-    "remaining": "60 prior focused cases plus 46 composition/timing cases matched in same-author diagnostics; consolidated external verifier integration not run."
+    "remaining": "122 focused expected outcomes across candidate modules; full external verifier and independent execution outstanding."
   },
   {
     "id": "OAIF7-WP12",
@@ -86,14 +86,14 @@
   {
     "id": "OAIF7-WP15",
     "title": "Normative distribution",
-    "status": "OPEN",
-    "remaining": "No complete 7.0.0 distribution exists."
+    "status": "PARTIAL",
+    "remaining": "Candidate module artifact inventory classified; complete Edition 7 distribution and verified archive outstanding."
   },
   {
     "id": "OAIF7-WP16",
     "title": "Implementer documentation",
     "status": "PARTIAL",
-    "remaining": "Semantic, compatibility, composition and timing module specifications provided; full edition guide and independent review outstanding."
+    "remaining": "Candidate library/composition/timing/module-set specifications and explicit implementer/release gates; complete edition guide outstanding."
   },
   {
     "id": "OAIF7-WP17",

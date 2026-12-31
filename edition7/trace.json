@@ -319,5 +319,62 @@
       "TV-008",
       "TV-009"
     ]
+  },
+  {
+    "rule": "MS-R01",
+    "document": "MODULE-SET.md",
+    "cases": [
+      "MS-001",
+      "MS-002",
+      "MS-005",
+      "MS-008",
+      "MS-014"
+    ]
+  },
+  {
+    "rule": "MS-R02",
+    "document": "MODULE-SET.md",
+    "cases": [
+      "MS-001",
+      "MS-003",
+      "MS-006",
+      "MS-011",
+      "MS-012",
+      "MS-016"
+    ]
+  },
+  {
+    "rule": "MS-R03",
+    "document": "MODULE-SET.md",
+    "cases": [
+      "MS-001",
+      "MS-004",
+      "MS-007",
+      "MS-013"
+    ]
+  },
+  {
+    "rule": "MS-R04",
+    "document": "MODULE-SET.md",
+    "cases": [
+      "MS-005",
+      "MS-006",
+      "MS-007",
+      "MS-009",
+      "MS-010",
+      "MS-011",
+      "MS-012",
+      "MS-013",
+      "MS-014",
+      "MS-016"
+    ]
+  },
+  {
+    "rule": "MS-R05",
+    "document": "MODULE-SET.md",
+    "cases": [
+      "MS-001",
+      "MS-015"
+    ]
   }
 ]
