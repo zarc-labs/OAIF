@@ -19,7 +19,9 @@ Use a [module set](contract/MODULE-SET.md) to assemble one semantic library and 
 | Physical measurements | [Measurement documents](contract/MEASUREMENT-DOCUMENT.md) | [Schema](contract/measurement-document.schema.json) | [Example](contract/measurement-document.example.json), [cases](contract/measurement-document.cases.json) |
 | Engineering package | [Package and passport](contract/ENGINEERING-PACKAGE.md) | [Schema](contract/engineering-package.schema.json) | [Example](contract/engineering-package.example.json), [cases](contract/engineering-package.cases.json) |
 
-The [trace index](contract/trace.json) connects normative rule identifiers to their conformance cases. Read normative text as well as schema: schema admission alone is insufficient.
+In this table, *complete* means the fixture selects all seven profiles in one admitted document; it is not a demonstration of every member feature. Architecture configurations, viewpoints, directed clock correspondences and representation trials appear only in the standalone example of their own module.
+
+The [trace index](contract/trace.json) connects normative rule identifiers to their conformance cases and records the refusal codes each rule asserts. It declares no format of its own: the pinned verifier requires a bare array with one row per rule, and its row shape is defined in [CONTRIBUTING.md](CONTRIBUTING.md). Read normative text as well as schema: schema admission alone is insufficient.
 
 ## Verify the specification
 
