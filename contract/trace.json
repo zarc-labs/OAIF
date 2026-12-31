@@ -885,5 +885,33 @@
       "BM-025",
       "BM-026"
     ]
+  },
+  {
+    "rule": "MS-R08",
+    "document": "MODULE-SET.md",
+    "cases": [
+      "MX-001",
+      "MX-010",
+      "MX-012",
+      "MX-014",
+      "MX-015",
+      "MX-021",
+      "MX-022",
+      "MX-023"
+    ]
+  },
+  {
+    "rule": "MS-R09",
+    "document": "MODULE-SET.md",
+    "cases": [
+      "MX-001",
+      "MX-011",
+      "MX-013",
+      "MX-016",
+      "MX-017",
+      "MX-018",
+      "MX-019",
+      "MX-020"
+    ]
   }
 ]

@@ -15,7 +15,7 @@ OAIF is a contract-only specification for portable engineering information. The 
 - [Interaction](contract/INTERACTION.md) — queries, engineering tasks, events, streams and recorded typed histories.
 - [Representation classifications](contract/REPRESENTATIONS.md) — exact, conditional, lossy and unsupported domains with portable value trials.
 
-The [complete reference module set](contract/module-set.extended.example.json) demonstrates the five selectable profiles. Portable declaration and value cases are indexed in [contract/trace.json](contract/trace.json).
+The [complete reference module set](contract/module-set.extended.example.json) demonstrates the seven selectable profiles. Portable declaration and value cases are indexed in [contract/trace.json](contract/trace.json).
 
 ## Scope
 

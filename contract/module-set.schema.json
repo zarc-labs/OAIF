@@ -24,7 +24,9 @@
           "static-assembly",
           "local-timing",
           "engineering-interactions",
-          "representation-classification"
+          "representation-classification",
+          "typed-values",
+          "physical-measurements"
         ]
       },
       "minItems": 1,
@@ -44,6 +46,12 @@
     },
     "representations": {
       "$ref": "urn:oaif:representation-mappings:1"
+    },
+    "values": {
+      "$ref": "urn:oaif:value-document:1#/properties/entries"
+    },
+    "measurements": {
+      "$ref": "urn:oaif:measurement-document:1#/properties/measurements"
     }
   },
   "required": [
@@ -151,6 +159,53 @@
         "not": {
           "required": [
             "representations"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profiles": {
+            "contains": {
+              "const": "typed-values"
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "values"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "values"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profiles": {
+            "contains": {
+              "const": "physical-measurements"
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "measurements",
+          "timing"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "measurements"
           ]
         }
       }

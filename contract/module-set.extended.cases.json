@@ -88,7 +88,243 @@
     ],
     "remove": [
       "/interaction",
-      "/representations"
+      "/representations",
+      "/values",
+      "/measurements"
+    ],
+    "expect": "ADMIT"
+  },
+  {
+    "id": "MX-010",
+    "remove": [
+      "/values"
+    ],
+    "expect": "SCHEMA"
+  },
+  {
+    "id": "MX-011",
+    "remove": [
+      "/measurements"
+    ],
+    "expect": "SCHEMA"
+  },
+  {
+    "id": "MX-012",
+    "set": [
+      {
+        "path": "/profiles",
+        "value": [
+          "semantic-core",
+          "static-assembly",
+          "local-timing",
+          "engineering-interactions",
+          "representation-classification",
+          "physical-measurements"
+        ]
+      }
+    ],
+    "expect": "SCHEMA"
+  },
+  {
+    "id": "MX-013",
+    "set": [
+      {
+        "path": "/profiles",
+        "value": [
+          "semantic-core",
+          "static-assembly",
+          "local-timing",
+          "engineering-interactions",
+          "representation-classification",
+          "typed-values"
+        ]
+      }
+    ],
+    "expect": "SCHEMA"
+  },
+  {
+    "id": "MX-014",
+    "set": [
+      {
+        "path": "/values/0/type",
+        "value": "@Unknown"
+      }
+    ],
+    "expect": "VALUE_TYPE"
+  },
+  {
+    "id": "MX-015",
+    "set": [
+      {
+        "path": "/values/0/value",
+        "value": "not-a-float"
+      }
+    ],
+    "expect": "VALUE_FLOAT"
+  },
+  {
+    "id": "MX-016",
+    "set": [
+      {
+        "path": "/measurements/0/quantity",
+        "value": "unknown"
+      }
+    ],
+    "expect": "MEAS_QUANTITY"
+  },
+  {
+    "id": "MX-017",
+    "set": [
+      {
+        "path": "/measurements/0/observation",
+        "value": "unknown"
+      }
+    ],
+    "expect": "MEAS_OBSERVATION"
+  },
+  {
+    "id": "MX-018",
+    "set": [
+      {
+        "path": "/measurements/0/canonicalValue",
+        "value": {
+          "numerator": "11",
+          "denominator": "1"
+        }
+      }
+    ],
+    "expect": "MEAS_CANONICAL_VALUE"
+  },
+  {
+    "id": "MX-019",
+    "set": [
+      {
+        "path": "/profiles",
+        "value": [
+          "semantic-core",
+          "static-assembly",
+          "engineering-interactions",
+          "representation-classification",
+          "typed-values",
+          "physical-measurements"
+        ]
+      }
+    ],
+    "remove": [
+      "/timing"
+    ],
+    "expect": "SCHEMA"
+  },
+  {
+    "id": "MX-020",
+    "set": [
+      {
+        "path": "/profiles",
+        "value": [
+          "semantic-core",
+          "static-assembly",
+          "local-timing",
+          "engineering-interactions",
+          "representation-classification",
+          "typed-values"
+        ]
+      }
+    ],
+    "remove": [
+      "/measurements"
+    ],
+    "expect": "ADMIT"
+  },
+  {
+    "id": "MX-021",
+    "set": [
+      {
+        "path": "/profiles",
+        "value": [
+          "semantic-core",
+          "static-assembly",
+          "local-timing",
+          "engineering-interactions",
+          "representation-classification",
+          "physical-measurements"
+        ]
+      }
+    ],
+    "remove": [
+      "/values"
+    ],
+    "expect": "ADMIT"
+  },
+  {
+    "id": "MX-022",
+    "set": [
+      {
+        "path": "/profiles",
+        "value": [
+          "semantic-core",
+          "static-assembly",
+          "engineering-interactions",
+          "representation-classification",
+          "typed-values"
+        ]
+      }
+    ],
+    "remove": [
+      "/measurements",
+      "/timing"
+    ],
+    "expect": "VALUE_CLOCK"
+  },
+  {
+    "id": "MX-023",
+    "set": [
+      {
+        "path": "/profiles",
+        "value": [
+          "semantic-core",
+          "static-assembly",
+          "engineering-interactions",
+          "representation-classification",
+          "typed-values"
+        ]
+      },
+      {
+        "path": "/values",
+        "value": [
+          {
+            "id": "speed",
+            "type": "float64",
+            "value": "4039000000000000"
+          },
+          {
+            "id": "status",
+            "type": "@ObservationClass",
+            "value": "0"
+          },
+          {
+            "id": "flags",
+            "type": "@ObservationFlags",
+            "value": "1"
+          },
+          {
+            "id": "duration",
+            "type": "duration",
+            "value": "25000000"
+          },
+          {
+            "id": "record",
+            "type": "@VehicleObservation",
+            "value": {
+              "speed": "4039000000000000",
+              "flags": "1"
+            }
+          }
+        ]
+      }
+    ],
+    "remove": [
+      "/measurements",
+      "/timing"
     ],
     "expect": "ADMIT"
   }
