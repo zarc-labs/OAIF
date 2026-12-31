@@ -848,5 +848,42 @@
       "TV-014",
       "TV-015"
     ]
+  },
+  {
+    "rule": "BM-R06",
+    "document": "REPRESENTATIONS.md",
+    "cases": [
+      "BM-001",
+      "BM-014",
+      "BM-015",
+      "BM-025"
+    ]
+  },
+  {
+    "rule": "BM-R07",
+    "document": "REPRESENTATIONS.md",
+    "cases": [
+      "BM-001",
+      "BM-016",
+      "BM-017",
+      "BM-018",
+      "BM-026",
+      "BM-027"
+    ]
+  },
+  {
+    "rule": "BM-R08",
+    "document": "REPRESENTATIONS.md",
+    "cases": [
+      "BM-001",
+      "BM-019",
+      "BM-020",
+      "BM-021",
+      "BM-022",
+      "BM-023",
+      "BM-024",
+      "BM-025",
+      "BM-026"
+    ]
   }
 ]

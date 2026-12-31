@@ -13,7 +13,7 @@ OAIF is a contract-only specification for portable engineering information. The 
 - [Physical measurement documents](contract/MEASUREMENT-DOCUMENT.md) — exact quantities, uncertainty, source and observation status.
 - [Timing](contract/TIMING.md) — clock domains, directed correspondences and exact engineering timing budgets.
 - [Interaction](contract/INTERACTION.md) — queries, engineering tasks, events, streams and recorded typed histories.
-- [Representation classifications](contract/REPRESENTATIONS.md) — explicit admitted and unsupported type/representation pairs.
+- [Representation classifications](contract/REPRESENTATIONS.md) — exact, conditional, lossy and unsupported domains with portable value trials.
 
 The [complete reference module set](contract/module-set.extended.example.json) demonstrates the five selectable profiles. Portable declaration and value cases are indexed in [contract/trace.json](contract/trace.json).
 

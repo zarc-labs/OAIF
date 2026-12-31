@@ -70,13 +70,13 @@
   },
   "evidence": {
     "structuralRegression": {
-      "observedMatches": 260,
-      "expected": 260,
+      "observedMatches": 274,
+      "expected": 274,
       "scope": "Same-author development-time structural checks of contract files; hosted results are associated separately with the exact source revision."
     },
     "semanticRegression": {
-      "declarationMatches": 260,
-      "declarationCases": 260,
+      "declarationMatches": 274,
+      "declarationCases": 274,
       "valueMatches": 29,
       "valueCases": 29,
       "scope": "Same-author companion checker over native portable corpus; independent semantic coverage is not asserted."
@@ -89,9 +89,9 @@
       "scope": "Same-author development-time parsing cases; hosted results are associated separately with the exact source revision."
     },
     "traceability": {
-      "cases": 299,
-      "rules": 72,
-      "positiveAndRefusalRules": 72
+      "cases": 313,
+      "rules": 75,
+      "positiveAndRefusalRules": 75
     },
     "engineeringPackage": {
       "expected": 32,
@@ -122,10 +122,15 @@
       "expected": 16,
       "observedMatches": 16,
       "scope": "Exact directed clock conversion and declared uncertainty only; physical calibration not established."
+    },
+    "representationDomains": {
+      "expected": 14,
+      "observedMatches": 14,
+      "scope": "Portable representation declaration and example transformation admission, not external technology interoperability."
     }
   },
   "dependencies": {
-    "verifierRevision": "10a443efebe661938826da839ed164e6c79bebca"
+    "verifierRevision": "c6e533ad093e62ad00f15f6bcf33e347f12b57ba"
   },
   "releaseScope": {
     "claim": "contract-only portable engineering declarations and explicitly specified admission semantics",

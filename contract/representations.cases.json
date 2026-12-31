@@ -102,7 +102,7 @@
   },
   {
     "id": "BM-011",
-    "expect": "SCHEMA",
+    "expect": "BM_CLASSIFICATION",
     "set": [
       {
         "path": "/mappings/0/classification",
@@ -136,5 +136,166 @@
         }
       }
     ]
+  },
+  {
+    "id": "BM-014",
+    "set": [
+      {
+        "path": "/mappings/4/classification",
+        "value": "exact"
+      }
+    ],
+    "expect": "BM_CLASSIFICATION"
+  },
+  {
+    "id": "BM-015",
+    "set": [
+      {
+        "path": "/mappings/4/reason",
+        "value": "exact-value-domain"
+      }
+    ],
+    "expect": "BM_REASON"
+  },
+  {
+    "id": "BM-016",
+    "set": [
+      {
+        "path": "/mappings/5/classification",
+        "value": "conditional"
+      }
+    ],
+    "expect": "BM_CLASSIFICATION"
+  },
+  {
+    "id": "BM-017",
+    "set": [
+      {
+        "path": "/mappings/4/maxUtf8Bytes",
+        "value": 4
+      }
+    ],
+    "expect": "BM_PARAMETER"
+  },
+  {
+    "id": "BM-018",
+    "remove": [
+      "/mappings/5/maxUtf8Bytes"
+    ],
+    "expect": "BM_PARAMETER"
+  },
+  {
+    "id": "BM-019",
+    "set": [
+      {
+        "path": "/trials/0/mapping",
+        "value": "unknown"
+      }
+    ],
+    "expect": "BM_TRIAL_REFERENCE"
+  },
+  {
+    "id": "BM-020",
+    "set": [
+      {
+        "path": "/trials/1/id",
+        "value": "safeZero"
+      }
+    ],
+    "expect": "BM_TRIAL_ID"
+  },
+  {
+    "id": "BM-021",
+    "set": [
+      {
+        "path": "/trials/0/input",
+        "value": "2"
+      }
+    ],
+    "expect": "VALUE_ENUM"
+  },
+  {
+    "id": "BM-022",
+    "set": [
+      {
+        "path": "/trials/0/output",
+        "value": false
+      }
+    ],
+    "expect": "BM_TRIAL_OUTPUT"
+  },
+  {
+    "id": "BM-023",
+    "set": [
+      {
+        "path": "/trials/2/output",
+        "value": "aé猫"
+      }
+    ],
+    "expect": "BM_TRIAL_OUTPUT"
+  },
+  {
+    "id": "BM-024",
+    "set": [
+      {
+        "path": "/trials/2/loss",
+        "value": false
+      }
+    ],
+    "expect": "BM_TRIAL_LOSS"
+  },
+  {
+    "id": "BM-025",
+    "set": [
+      {
+        "path": "/trials/1/outcome",
+        "value": "represented"
+      },
+      {
+        "path": "/trials/1/output",
+        "value": 9007199254740991
+      },
+      {
+        "path": "/trials/1/loss",
+        "value": true
+      }
+    ],
+    "expect": "BM_TRIAL_OUTCOME"
+  },
+  {
+    "id": "BM-026",
+    "set": [
+      {
+        "path": "/mappings/5/maxUtf8Bytes",
+        "value": 128
+      },
+      {
+        "path": "/mappings/5/classification",
+        "value": "exact"
+      },
+      {
+        "path": "/mappings/5/reason",
+        "value": "exact-value-domain"
+      },
+      {
+        "path": "/trials/2/output",
+        "value": "aé猫"
+      },
+      {
+        "path": "/trials/2/loss",
+        "value": false
+      }
+    ],
+    "expect": "ADMIT"
+  },
+  {
+    "id": "BM-027",
+    "set": [
+      {
+        "path": "/mappings/5/maxUtf8Bytes",
+        "value": 0
+      }
+    ],
+    "expect": "SCHEMA"
   }
 ]

@@ -34,6 +34,53 @@
       "representation": "utf8-text",
       "classification": "unsupported",
       "reason": "kind-mismatch"
+    },
+    {
+      "id": "enumJsonInteger",
+      "type": "ObservationClass",
+      "representation": "json-integer-53",
+      "classification": "conditional",
+      "reason": "restricted-integer-domain"
+    },
+    {
+      "id": "labelPrefix",
+      "type": "Label",
+      "representation": "utf8-prefix",
+      "classification": "lossy",
+      "reason": "explicit-prefix-loss",
+      "maxUtf8Bytes": 4
+    }
+  ],
+  "trials": [
+    {
+      "id": "safeZero",
+      "mapping": "enumJsonInteger",
+      "input": "0",
+      "outcome": "represented",
+      "output": 0,
+      "loss": false
+    },
+    {
+      "id": "unsafeUint64",
+      "mapping": "enumJsonInteger",
+      "input": "18446744073709551615",
+      "outcome": "refused"
+    },
+    {
+      "id": "wholeScalarPrefix",
+      "mapping": "labelPrefix",
+      "input": "aé猫",
+      "outcome": "represented",
+      "output": "aé",
+      "loss": true
+    },
+    {
+      "id": "fits",
+      "mapping": "labelPrefix",
+      "input": "é",
+      "outcome": "represented",
+      "output": "é",
+      "loss": false
     }
   ]
 }
