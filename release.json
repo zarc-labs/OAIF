@@ -70,15 +70,15 @@
   },
   "evidence": {
     "structuralRegression": {
-      "observedMatches": 250,
-      "expected": 250,
+      "observedMatches": 260,
+      "expected": 260,
       "scope": "same-author development-time structural checks of contract files; hosted CI pending"
     },
     "semanticRegression": {
-      "declarationMatches": 250,
-      "declarationCases": 250,
-      "valueMatches": 23,
-      "valueCases": 23,
+      "declarationMatches": 260,
+      "declarationCases": 260,
+      "valueMatches": 29,
+      "valueCases": 29,
       "scope": "same-author companion checker over native portable corpus; independent semantic coverage and hosted execution not asserted"
     },
     "independentImplementation": "NOT RUN",
@@ -89,8 +89,8 @@
       "scope": "same-author development-time parsing cases; hosted CI pending"
     },
     "traceability": {
-      "cases": 283,
-      "rules": 70
+      "cases": 299,
+      "rules": 72
     },
     "engineeringPackage": {
       "expected": 32,
@@ -116,9 +116,14 @@
       "expected": 15,
       "observedMatches": 15,
       "scope": "Static configuration subset, declared port cardinality and viewpoint admission."
+    },
+    "clockCorrespondence": {
+      "expected": 16,
+      "observedMatches": 16,
+      "scope": "Exact directed clock conversion and declared uncertainty only; physical calibration not established."
     }
   },
   "dependencies": {
-    "verifierRevision": "0cdaeda82bf1d468f96f029242531d4ffb619eb1"
+    "verifierRevision": "2f671a246d28310deb15cb411084a74b3404a007"
   }
 }

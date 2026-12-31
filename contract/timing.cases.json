@@ -150,5 +150,108 @@
       }
     ],
     "expect": "SCHEMA"
+  },
+  {
+    "id": "TM-016",
+    "set": [
+      {
+        "path": "/correspondences/1/id",
+        "value": "syntheticAlignment"
+      }
+    ],
+    "expect": "TIME_DUPLICATE"
+  },
+  {
+    "id": "TM-017",
+    "set": [
+      {
+        "path": "/correspondences/0/sourceClock",
+        "value": "unknown"
+      }
+    ],
+    "expect": "TIME_CLOCK"
+  },
+  {
+    "id": "TM-018",
+    "set": [
+      {
+        "path": "/correspondences/0/targetClock",
+        "value": "unknown"
+      }
+    ],
+    "expect": "TIME_CLOCK"
+  },
+  {
+    "id": "TM-019",
+    "set": [
+      {
+        "path": "/correspondences/0/targetClock",
+        "value": "simulation"
+      }
+    ],
+    "expect": "TIME_CORRESPONDENCE"
+  },
+  {
+    "id": "TM-020",
+    "set": [
+      {
+        "path": "/correspondences/0/offsetNs/numerator",
+        "value": "9223372036854775808"
+      }
+    ],
+    "expect": "TIME_BOUND"
+  },
+  {
+    "id": "TM-021",
+    "set": [
+      {
+        "path": "/correspondences/0/rate",
+        "value": {
+          "numerator": "2",
+          "denominator": "2"
+        }
+      }
+    ],
+    "expect": "TIME_RATIONAL"
+  },
+  {
+    "id": "TM-022",
+    "set": [
+      {
+        "path": "/correspondences/0/minimumSourceTick",
+        "value": "26"
+      }
+    ],
+    "expect": "TIME_INTERVAL"
+  },
+  {
+    "id": "TM-023",
+    "set": [
+      {
+        "path": "/correspondences/0/uncertaintyNs",
+        "value": "18446744073709551616"
+      }
+    ],
+    "expect": "TIME_BOUND"
+  },
+  {
+    "id": "TM-024",
+    "set": [
+      {
+        "path": "/correspondences/0/maximumSourceTick",
+        "value": "9223372036854775808"
+      }
+    ],
+    "expect": "TIME_BOUND"
+  },
+  {
+    "id": "TM-025",
+    "set": [
+      {
+        "path": "/correspondences/0/rate/numerator",
+        "value": "0"
+      }
+    ],
+    "expect": "SCHEMA"
   }
 ]

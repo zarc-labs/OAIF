@@ -76,5 +76,65 @@
     "to": "halfTick",
     "budget": "sampleBudget",
     "expect": "TIME_CROSS_CLOCK"
+  },
+  {
+    "id": "TV-010",
+    "kind": "correspondence",
+    "observation": "start",
+    "correspondence": "syntheticAlignment",
+    "expect": {
+      "targetTicks": {
+        "numerator": "20",
+        "denominator": "1"
+      },
+      "uncertaintyNs": {
+        "numerator": "1005",
+        "denominator": "1"
+      }
+    }
+  },
+  {
+    "id": "TV-011",
+    "kind": "correspondence",
+    "observation": "finish",
+    "correspondence": "syntheticAlignment",
+    "expect": {
+      "targetTicks": {
+        "numerator": "50000020",
+        "denominator": "1"
+      },
+      "uncertaintyNs": {
+        "numerator": "2005",
+        "denominator": "1"
+      }
+    }
+  },
+  {
+    "id": "TV-012",
+    "kind": "correspondence",
+    "observation": "halfTick",
+    "correspondence": "syntheticAlignment",
+    "expect": "TIME_CROSS_CLOCK"
+  },
+  {
+    "id": "TV-013",
+    "kind": "correspondence",
+    "observation": "finish",
+    "correspondence": "boundedAlignment",
+    "expect": "TIME_INTERVAL"
+  },
+  {
+    "id": "TV-014",
+    "kind": "correspondence",
+    "observation": "start",
+    "correspondence": "unknown",
+    "expect": "TIME_CORRESPONDENCE"
+  },
+  {
+    "id": "TV-015",
+    "kind": "correspondence",
+    "observation": "unknown",
+    "correspondence": "syntheticAlignment",
+    "expect": "TIME_CLOCK"
   }
 ]

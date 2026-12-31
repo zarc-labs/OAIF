@@ -60,5 +60,39 @@
       ],
       "uncertaintyNs": "1000"
     }
+  ],
+  "correspondences": [
+    {
+      "id": "syntheticAlignment",
+      "sourceClock": "simulation",
+      "targetClock": "other",
+      "rate": {
+        "numerator": "1",
+        "denominator": "1"
+      },
+      "offsetNs": {
+        "numerator": "10",
+        "denominator": "1"
+      },
+      "minimumSourceTick": "0",
+      "maximumSourceTick": "25",
+      "uncertaintyNs": "5"
+    },
+    {
+      "id": "boundedAlignment",
+      "sourceClock": "simulation",
+      "targetClock": "other",
+      "rate": {
+        "numerator": "3",
+        "denominator": "2"
+      },
+      "offsetNs": {
+        "numerator": "-1",
+        "denominator": "2"
+      },
+      "minimumSourceTick": "1",
+      "maximumSourceTick": "24",
+      "uncertaintyNs": "7"
+    }
   ]
 }

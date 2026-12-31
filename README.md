@@ -11,7 +11,7 @@ OAIF is a contract-only specification for portable engineering information. The 
 - [Semantic library](contract/SEMANTICS.md) — named types, exact numerical values, quantities, units and frames.
 - [Typed composition](contract/COMPOSITION.md) — static engineering assembly, port cardinality, configuration baselines and viewpoints.
 - [Physical measurement documents](contract/MEASUREMENT-DOCUMENT.md) — exact quantities, uncertainty, source and observation status.
-- [Timing](contract/TIMING.md) — local clock domains and exact engineering timing budgets.
+- [Timing](contract/TIMING.md) — clock domains, directed correspondences and exact engineering timing budgets.
 - [Interaction](contract/INTERACTION.md) — queries, engineering tasks, events, streams and recorded typed histories.
 - [Representation classifications](contract/REPRESENTATIONS.md) — explicit admitted and unsupported type/representation pairs.
 
@@ -19,6 +19,6 @@ The [complete reference module set](contract/module-set.extended.example.json) d
 
 ## Scope
 
-The contract defines engineering declarations and their admission rules. It does not provide a runtime, middleware, device drivers, SDK, deployment system, physical safety qualification, or technology-specific interoperability guarantee. Cross-library named-type resolution, cross-clock conversion, operational control and named technology mappings are outside the defined language. Consumers must refuse unsupported documents rather than infer meanings.
+The contract defines engineering declarations and their admission rules. It does not provide a runtime, middleware, device drivers, SDK, deployment system, physical safety qualification, or technology-specific interoperability guarantee. Cross-library named-type resolution, operational control and named technology mappings are outside the defined language. Consumers must refuse unsupported documents rather than infer meanings.
 
 The companion verifier exercises the portable declaration, exact-value and JSON encoding cases. Publication requires the actual evidence and decisions described in [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md). See [release.json](release.json) for the tracked artifact inventory and current decision state.

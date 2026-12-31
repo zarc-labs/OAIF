@@ -38,6 +38,14 @@
       },
       "minItems": 0,
       "maxItems": 4096
+    },
+    "correspondences": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4096,
+      "items": {
+        "$ref": "#/$defs/correspondence"
+      }
     }
   },
   "required": [
@@ -176,6 +184,82 @@
         "deadlineNs",
         "freshnessNs",
         "stages",
+        "uncertaintyNs"
+      ],
+      "additionalProperties": false
+    },
+    "correspondence": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+        },
+        "sourceClock": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+        },
+        "targetClock": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+        },
+        "rate": {
+          "type": "object",
+          "properties": {
+            "numerator": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]{0,19}$"
+            },
+            "denominator": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]{0,19}$"
+            }
+          },
+          "required": [
+            "numerator",
+            "denominator"
+          ],
+          "additionalProperties": false
+        },
+        "offsetNs": {
+          "type": "object",
+          "properties": {
+            "numerator": {
+              "type": "string",
+              "pattern": "^(0|-?[1-9][0-9]{0,19})$"
+            },
+            "denominator": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]{0,19}$"
+            }
+          },
+          "required": [
+            "numerator",
+            "denominator"
+          ],
+          "additionalProperties": false
+        },
+        "minimumSourceTick": {
+          "type": "string",
+          "pattern": "^(0|-?[1-9][0-9]{0,19})$"
+        },
+        "maximumSourceTick": {
+          "type": "string",
+          "pattern": "^(0|-?[1-9][0-9]{0,19})$"
+        },
+        "uncertaintyNs": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$"
+        }
+      },
+      "required": [
+        "id",
+        "sourceClock",
+        "targetClock",
+        "rate",
+        "offsetNs",
+        "minimumSourceTick",
+        "maximumSourceTick",
         "uncertaintyNs"
       ],
       "additionalProperties": false
