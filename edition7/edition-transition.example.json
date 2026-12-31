@@ -1,0 +1,23 @@
+{
+  "format": "oaif.edition-transition/1",
+  "sourceFormat": "oaif/6.0.0",
+  "sourceSpecification": "6.0.1",
+  "sourceBundle": {
+    "format": "oaif/6.0.0",
+    "contract": {
+      "id": "org.example.vehicle",
+      "members": [
+        {
+          "access": "read",
+          "kind": "property",
+          "meaning": "vehicle-ground-speed",
+          "name": "speed",
+          "type": "float32",
+          "unit": "km/h"
+        }
+      ],
+      "version": "1.0.0"
+    }
+  },
+  "relationship": "independent"
+}

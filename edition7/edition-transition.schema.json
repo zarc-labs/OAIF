@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:oaif:edition-transition:7-candidate.1",
+  "title": "OAIF candidate edition transition carrier",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "oaif.edition-transition/1"
+    },
+    "sourceFormat": {
+      "const": "oaif/6.0.0"
+    },
+    "sourceSpecification": {
+      "const": "6.0.1"
+    },
+    "sourceBundle": {
+      "$ref": "urn:oaif:bundle:6.0.0"
+    },
+    "candidateModules": {
+      "$ref": "urn:oaif:module-set:7-candidate.1"
+    },
+    "relationship": {
+      "const": "independent"
+    }
+  },
+  "required": [
+    "format",
+    "sourceFormat",
+    "sourceSpecification",
+    "sourceBundle",
+    "relationship"
+  ]
+}

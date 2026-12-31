@@ -57,13 +57,13 @@
     "id": "OAIF7-WP10",
     "title": "Edition 6 to 7 compatibility and migration",
     "status": "PARTIAL",
-    "remaining": "Semantic-library old-consumer comparison rules and 13 structural comparison vectors; Edition 6 to Edition 7 bundle migration remains open."
+    "remaining": "Explicit transition carrier preserves Edition 6 JSON values and enumerates every source field/artifact; native conversion and independent acceptance remain open."
   },
   {
     "id": "OAIF7-WP11",
     "title": "Portable conformance corpus",
     "status": "PARTIAL",
-    "remaining": "158 portable cases; focused same-author evidence recorded in candidate manifest; full regression and external verification remain outstanding."
+    "remaining": "170 portable cases with complete local trace linkage; structural regression and independent semantic verification remain separate."
   },
   {
     "id": "OAIF7-WP12",
@@ -87,7 +87,7 @@
     "id": "OAIF7-WP15",
     "title": "Normative distribution",
     "status": "PARTIAL",
-    "remaining": "Candidate module artifact inventory classified; complete Edition 7 distribution and verified archive outstanding."
+    "remaining": "Candidate inventory includes explicit Edition 6 field and artifact disposition; verified distribution archive remains outstanding."
   },
   {
     "id": "OAIF7-WP16",

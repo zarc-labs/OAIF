@@ -495,5 +495,43 @@
       "MX-008",
       "MX-009"
     ]
+  },
+  {
+    "rule": "ET-R01",
+    "schema": "/properties/format",
+    "cases": [
+      "ET-001",
+      "ET-002",
+      "ET-003",
+      "ET-004",
+      "ET-011",
+      "ET-012"
+    ]
+  },
+  {
+    "rule": "ET-R02",
+    "schema": "/properties/sourceBundle",
+    "cases": [
+      "ET-001",
+      "ET-006",
+      "ET-007",
+      "ET-008"
+    ]
+  },
+  {
+    "rule": "ET-R03",
+    "schema": "/properties/candidateModules",
+    "cases": [
+      "ET-009",
+      "ET-010"
+    ]
+  },
+  {
+    "rule": "ET-R04",
+    "schema": "/properties/relationship",
+    "cases": [
+      "ET-001",
+      "ET-005"
+    ]
   }
 ]
