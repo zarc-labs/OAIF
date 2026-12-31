@@ -265,7 +265,7 @@
         "path": "/libraries/-",
         "value": {
           "id": "anotherAlias",
-          "digest": "b4fe72ae566c706a9c11ae2213bbcc4b8856555d0b806e4d6ce44ea57b3634b7",
+          "digest": "bd5bc580142606708af3319afb3526e9d22a4513bf3733253e4fa945fcb0f05d",
           "document": {
             "format": "oaif.semantic-library/1",
             "library": "org.example.geometry",
@@ -319,6 +319,22 @@
                 "id": "Name",
                 "kind": "boundedText",
                 "maxUtf8Bytes": 32
+              },
+              {
+                "id": "SourceRecord",
+                "kind": "record",
+                "fields": [
+                  {
+                    "name": "label",
+                    "type": "string",
+                    "optional": false
+                  },
+                  {
+                    "name": "count",
+                    "type": "uint32",
+                    "optional": false
+                  }
+                ]
               }
             ]
           }
@@ -333,6 +349,170 @@
       {
         "path": "/resources/0/memoryBytes",
         "value": "18446744073709551616"
+      }
+    ]
+  },
+  {
+    "id": "DC-025",
+    "expect": "DOMAIN_TRANSFORM_RESULT",
+    "set": [
+      {
+        "path": "/transformTrials/0/output/0/numerator",
+        "value": "5"
+      }
+    ]
+  },
+  {
+    "id": "DC-026",
+    "expect": "DOMAIN_TRANSFORM_TRIAL",
+    "set": [
+      {
+        "path": "/transformTrials/0/transform",
+        "value": "unknown"
+      }
+    ]
+  },
+  {
+    "id": "DC-027",
+    "expect": "DOMAIN_TRANSFORM_TRIAL",
+    "set": [
+      {
+        "path": "/transformTrials/0/input",
+        "value": [
+          {
+            "numerator": "1",
+            "denominator": "1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "DC-028",
+    "expect": "DOMAIN_EXCHANGE_VALUE",
+    "set": [
+      {
+        "path": "/exchangeTrials/0/target/number",
+        "value": "18"
+      }
+    ]
+  },
+  {
+    "id": "DC-029",
+    "expect": "DOMAIN_EXCHANGE_FIELDS",
+    "set": [
+      {
+        "path": "/exchangeTrials/0/fields/1/target",
+        "value": "description"
+      }
+    ]
+  },
+  {
+    "id": "DC-030",
+    "expect": "DOMAIN_EXCHANGE_TYPE",
+    "set": [
+      {
+        "path": "/exchangeTrials/0/sourceType/member",
+        "value": "Name"
+      }
+    ]
+  },
+  {
+    "id": "DC-031",
+    "expect": "DOMAIN_EXCHANGE_TYPE",
+    "set": [
+      {
+        "path": "/exchangeTrials/0/fields",
+        "value": [
+          {
+            "source": "label",
+            "target": "number"
+          },
+          {
+            "source": "count",
+            "target": "description"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "DC-032",
+    "expect": "VALUE_INTEGER",
+    "set": [
+      {
+        "path": "/exchangeTrials/0/source/count",
+        "value": "4294967296"
+      }
+    ]
+  },
+  {
+    "id": "DC-033",
+    "expect": "ADMIT",
+    "set": [
+      {
+        "path": "/exchangeTrials/0/source/count",
+        "value": "4294967295"
+      },
+      {
+        "path": "/exchangeTrials/0/target/number",
+        "value": "4294967295"
+      }
+    ]
+  },
+  {
+    "id": "DC-034",
+    "expect": "DOMAIN_EXCHANGE_FIELDS",
+    "set": [
+      {
+        "path": "/exchangeTrials/0/fields",
+        "value": [
+          {
+            "source": "label",
+            "target": "description"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "DC-035",
+    "expect": "DOMAIN_DUPLICATE",
+    "set": [
+      {
+        "path": "/transformTrials/-",
+        "value": {
+          "id": "sampleTransform",
+          "transform": "sensorToBase",
+          "input": [
+            {
+              "numerator": "2",
+              "denominator": "1"
+            },
+            {
+              "numerator": "3",
+              "denominator": "1"
+            },
+            {
+              "numerator": "4",
+              "denominator": "1"
+            }
+          ],
+          "output": [
+            {
+              "numerator": "4",
+              "denominator": "1"
+            },
+            {
+              "numerator": "-2",
+              "denominator": "1"
+            },
+            {
+              "numerator": "4",
+              "denominator": "1"
+            }
+          ]
+        }
       }
     ]
   }

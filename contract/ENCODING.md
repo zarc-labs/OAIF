@@ -9,4 +9,4 @@ Object property order has no semantic significance; array order has semantic sig
 | EN-R01 | Decode exactly one UTF-8 JSON object and refuse a byte-order mark or trailing non-whitespace. |
 | EN-R02 | Refuse duplicate object names, unpaired surrogates and non-finite numeric tokens. |
 
-encoding.cases.json contains synthetic UTF-8 text strings and portable expected parsing outcomes. PARSE_ADMIT means only that the encoding is well formed; it does not mean the result is a schema-valid OAIF document.
+encoding.cases.json contains synthetic UTF-8 text strings and portable expected parsing outcomes. PARSE_ADMIT means only that the encoding is well formed; it does not mean the result is a schema-valid OAIF document. PARSE_REFUSE means the text is not one well-formed UTF-8 JSON object under the rules above. An encoding outcome refuses only as PARSE_REFUSE: EN-R01 and EN-R02 are both decided at parse time, so no EN_* refusal code exists and no module-specific code applies to an encoding failure.

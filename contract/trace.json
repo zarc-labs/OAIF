@@ -8,7 +8,11 @@
       "SL-046"
     ],
     "document": "SEMANTICS.md",
-    "schemaFile": "semantic-library.schema.json"
+    "schemaFile": "semantic-library.schema.json",
+    "codes": [
+      "SCHEMA",
+      "SEM_DUPLICATE_ID"
+    ]
   },
   {
     "rule": "SL-R02",
@@ -28,7 +32,14 @@
       "SL-044"
     ],
     "document": "SEMANTICS.md",
-    "schemaFile": "semantic-library.schema.json"
+    "schemaFile": "semantic-library.schema.json",
+    "codes": [
+      "SCHEMA",
+      "SEM_DUPLICATE_SYMBOL_NAME",
+      "SEM_DUPLICATE_SYMBOL_VALUE",
+      "SEM_FLAG_BIT",
+      "SEM_SYMBOL_BOUND"
+    ]
   },
   {
     "rule": "SL-R03",
@@ -45,7 +56,12 @@
       "SL-045"
     ],
     "document": "SEMANTICS.md",
-    "schemaFile": "semantic-library.schema.json"
+    "schemaFile": "semantic-library.schema.json",
+    "codes": [
+      "SCHEMA",
+      "SEM_RATIONAL_BOUND",
+      "SEM_RATIONAL_REDUCED"
+    ]
   },
   {
     "rule": "SL-R04",
@@ -53,10 +69,18 @@
     "cases": [
       "SL-001",
       "SL-009",
-      "SL-022"
+      "SL-022",
+      "SL-054",
+      "SL-055",
+      "SL-056"
     ],
     "document": "SEMANTICS.md",
-    "schemaFile": "semantic-library.schema.json"
+    "schemaFile": "semantic-library.schema.json",
+    "codes": [
+      "SEM_CANONICAL_UNIT",
+      "SEM_QUANTITY_DIMENSION",
+      "SEM_UNRESOLVED_UNIT"
+    ]
   },
   {
     "rule": "SL-R05",
@@ -71,7 +95,14 @@
       "SL-032"
     ],
     "document": "SEMANTICS.md",
-    "schemaFile": "semantic-library.schema.json"
+    "schemaFile": "semantic-library.schema.json",
+    "codes": [
+      "SEM_FIELD_DIMENSION",
+      "SEM_FIELD_QUANTITY_PAIR",
+      "SEM_FIELD_TYPE",
+      "SEM_UNRESOLVED_FRAME",
+      "SEM_UNRESOLVED_QUANTITY"
+    ]
   },
   {
     "rule": "SL-R06",
@@ -83,7 +114,12 @@
       "SL-017"
     ],
     "document": "SEMANTICS.md",
-    "schemaFile": "semantic-library.schema.json"
+    "schemaFile": "semantic-library.schema.json",
+    "codes": [
+      "SEM_DUPLICATE_FIELD",
+      "SEM_TYPE_CYCLE",
+      "SEM_UNRESOLVED_TYPE"
+    ]
   },
   {
     "rule": "SL-R07",
@@ -95,7 +131,12 @@
       "SL-033"
     ],
     "document": "SEMANTICS.md",
-    "schemaFile": "semantic-library.schema.json"
+    "schemaFile": "semantic-library.schema.json",
+    "codes": [
+      "SEM_DUPLICATE_AXIS",
+      "SEM_FRAME_CYCLE",
+      "SEM_UNRESOLVED_FRAME"
+    ]
   },
   {
     "rule": "SL-R08",
@@ -109,7 +150,11 @@
       "SV-014"
     ],
     "document": "SEMANTICS.md",
-    "schemaFile": "semantic-library.schema.json"
+    "schemaFile": "semantic-library.schema.json",
+    "codes": [
+      "SCHEMA",
+      "VALUE_LENGTH"
+    ]
   },
   {
     "rule": "SL-R09",
@@ -124,10 +169,17 @@
       "SV-007",
       "SV-008",
       "SV-009",
-      "SV-010"
+      "SV-010",
+      "SV-015",
+      "SV-016"
     ],
     "document": "SEMANTICS.md",
-    "schemaFile": "semantic-library.schema.json"
+    "schemaFile": "semantic-library.schema.json",
+    "codes": [
+      "VALUE_DIMENSION",
+      "VALUE_FRACTION",
+      "VALUE_OVERFLOW"
+    ]
   },
   {
     "rule": "SL-IDENTITY",
@@ -137,7 +189,10 @@
       "SL-021"
     ],
     "document": "SEMANTICS.md",
-    "schemaFile": "semantic-library.schema.json"
+    "schemaFile": "semantic-library.schema.json",
+    "codes": [
+      "SCHEMA"
+    ]
   },
   {
     "rule": "CP-R01",
@@ -146,6 +201,10 @@
       "CP-001",
       "CP-002",
       "CP-039"
+    ],
+    "codes": [
+      "CMP_LIBRARY",
+      "SCHEMA"
     ]
   },
   {
@@ -156,6 +215,11 @@
       "CP-017",
       "CP-021",
       "CP-038"
+    ],
+    "codes": [
+      "CMP_DUPLICATE_ID",
+      "CMP_DUPLICATE_PORT",
+      "SCHEMA"
     ]
   },
   {
@@ -168,6 +232,11 @@
       "CP-005",
       "CP-006",
       "CP-007"
+    ],
+    "codes": [
+      "CMP_COMPONENT_REFERENCE",
+      "CMP_GROUP_CYCLE",
+      "CMP_GROUP_REFERENCE"
     ]
   },
   {
@@ -181,6 +250,14 @@
       "CP-019",
       "CP-020",
       "CP-022"
+    ],
+    "codes": [
+      "CMP_DIMENSION",
+      "CMP_FRAME",
+      "CMP_QUANTITY_PAIR",
+      "CMP_QUANTITY_TYPE",
+      "CMP_TYPE",
+      "SCHEMA"
     ]
   },
   {
@@ -191,6 +268,11 @@
       "CP-008",
       "CP-009",
       "CP-015"
+    ],
+    "codes": [
+      "CMP_DIRECTION",
+      "CMP_ENDPOINT",
+      "CMP_SELF_LINK"
     ]
   },
   {
@@ -200,6 +282,9 @@
       "CP-001",
       "CP-010",
       "CP-011"
+    ],
+    "codes": [
+      "CMP_LINK_SEMANTICS"
     ]
   },
   {
@@ -209,6 +294,10 @@
       "CP-001",
       "CP-014",
       "CP-016"
+    ],
+    "codes": [
+      "CMP_LINK_CYCLE",
+      "CMP_MULTIPLE_PRODUCERS"
     ]
   },
   {
@@ -221,6 +310,11 @@
       "TM-010",
       "TM-011",
       "TM-027"
+    ],
+    "codes": [
+      "SCHEMA",
+      "TIME_CLOCK",
+      "TIME_DUPLICATE"
     ]
   },
   {
@@ -237,6 +331,11 @@
       "TM-013",
       "TM-015",
       "TM-026"
+    ],
+    "codes": [
+      "SCHEMA",
+      "TIME_BOUND",
+      "TIME_RATIONAL"
     ]
   },
   {
@@ -247,6 +346,11 @@
       "TM-002",
       "TM-003",
       "TM-013"
+    ],
+    "codes": [
+      "SCHEMA",
+      "TIME_BOUND",
+      "TIME_RATIONAL"
     ]
   },
   {
@@ -256,6 +360,9 @@
       "TM-001",
       "TM-009",
       "TM-014"
+    ],
+    "codes": [
+      "TIME_DEADLINE"
     ]
   },
   {
@@ -266,6 +373,9 @@
       "TV-002",
       "TV-003",
       "TV-004"
+    ],
+    "codes": [
+      "TIME_CROSS_CLOCK"
     ]
   },
   {
@@ -277,6 +387,11 @@
       "TV-007",
       "TV-008",
       "TV-009"
+    ],
+    "codes": [
+      "TIME_CROSS_CLOCK",
+      "TIME_NEGATIVE_AGE",
+      "TIME_STALE"
     ]
   },
   {
@@ -288,6 +403,10 @@
       "MS-005",
       "MS-008",
       "MS-014"
+    ],
+    "codes": [
+      "SCHEMA",
+      "SEM_SYMBOL_BOUND"
     ]
   },
   {
@@ -300,6 +419,11 @@
       "MS-011",
       "MS-012",
       "MS-016"
+    ],
+    "codes": [
+      "CMP_LIBRARY",
+      "CMP_QUANTITY_REFERENCE",
+      "SCHEMA"
     ]
   },
   {
@@ -310,6 +434,10 @@
       "MS-004",
       "MS-007",
       "MS-013"
+    ],
+    "codes": [
+      "SCHEMA",
+      "TIME_DEADLINE"
     ]
   },
   {
@@ -327,6 +455,13 @@
       "MS-014",
       "MS-016",
       "MS-001"
+    ],
+    "codes": [
+      "CMP_LIBRARY",
+      "CMP_QUANTITY_REFERENCE",
+      "SCHEMA",
+      "SEM_SYMBOL_BOUND",
+      "TIME_DEADLINE"
     ]
   },
   {
@@ -336,6 +471,9 @@
       "MS-001",
       "MS-015",
       "MS-017"
+    ],
+    "codes": [
+      "SCHEMA"
     ]
   },
   {
@@ -346,7 +484,10 @@
       "IQ-002"
     ],
     "document": "INTERACTION.md",
-    "schemaFile": "interaction.schema.json"
+    "schemaFile": "interaction.schema.json",
+    "codes": [
+      "IQ_LIBRARY"
+    ]
   },
   {
     "rule": "IQ-R02",
@@ -358,7 +499,11 @@
       "IQ-014"
     ],
     "document": "INTERACTION.md",
-    "schemaFile": "interaction.schema.json"
+    "schemaFile": "interaction.schema.json",
+    "codes": [
+      "IQ_QUERY_ID",
+      "IQ_TYPE"
+    ]
   },
   {
     "rule": "IQ-R03",
@@ -370,7 +515,11 @@
       "IQ-010"
     ],
     "document": "INTERACTION.md",
-    "schemaFile": "interaction.schema.json"
+    "schemaFile": "interaction.schema.json",
+    "codes": [
+      "IQ_OUTCOME_ID",
+      "IQ_OUTCOME_KIND"
+    ]
   },
   {
     "rule": "IQ-R04",
@@ -382,7 +531,11 @@
       "IQ-006"
     ],
     "document": "INTERACTION.md",
-    "schemaFile": "interaction.schema.json"
+    "schemaFile": "interaction.schema.json",
+    "codes": [
+      "IQ_PAYLOAD",
+      "IQ_TYPE"
+    ]
   },
   {
     "rule": "IQ-R05",
@@ -395,7 +548,10 @@
       "IQ-043"
     ],
     "document": "INTERACTION.md",
-    "schemaFile": "interaction.schema.json"
+    "schemaFile": "interaction.schema.json",
+    "codes": [
+      "SCHEMA"
+    ]
   },
   {
     "rule": "BM-R01",
@@ -405,7 +561,10 @@
       "BM-002"
     ],
     "document": "REPRESENTATIONS.md",
-    "schemaFile": "representations.schema.json"
+    "schemaFile": "representations.schema.json",
+    "codes": [
+      "BM_LIBRARY"
+    ]
   },
   {
     "rule": "BM-R02",
@@ -417,7 +576,12 @@
       "BM-028"
     ],
     "document": "REPRESENTATIONS.md",
-    "schemaFile": "representations.schema.json"
+    "schemaFile": "representations.schema.json",
+    "codes": [
+      "BM_ID",
+      "BM_PAIR",
+      "SCHEMA"
+    ]
   },
   {
     "rule": "BM-R03",
@@ -427,7 +591,10 @@
       "BM-003"
     ],
     "document": "REPRESENTATIONS.md",
-    "schemaFile": "representations.schema.json"
+    "schemaFile": "representations.schema.json",
+    "codes": [
+      "BM_TYPE"
+    ]
   },
   {
     "rule": "BM-R04",
@@ -440,7 +607,10 @@
       "BM-012"
     ],
     "document": "REPRESENTATIONS.md",
-    "schemaFile": "representations.schema.json"
+    "schemaFile": "representations.schema.json",
+    "codes": [
+      "BM_CLASSIFICATION"
+    ]
   },
   {
     "rule": "BM-R05",
@@ -453,7 +623,12 @@
       "BM-013"
     ],
     "document": "REPRESENTATIONS.md",
-    "schemaFile": "representations.schema.json"
+    "schemaFile": "representations.schema.json",
+    "codes": [
+      "BM_CLASSIFICATION",
+      "BM_REASON",
+      "SCHEMA"
+    ]
   },
   {
     "rule": "MS-R06",
@@ -469,7 +644,13 @@
       "MX-026"
     ],
     "document": "MODULE-SET.md",
-    "schemaFile": "module-set.schema.json"
+    "schemaFile": "module-set.schema.json",
+    "codes": [
+      "IQ_LIBRARY",
+      "IQ_TYPE",
+      "SCHEMA",
+      "VALUE_CLOCK"
+    ]
   },
   {
     "rule": "MS-R07",
@@ -483,7 +664,12 @@
       "MX-009"
     ],
     "document": "MODULE-SET.md",
-    "schemaFile": "module-set.schema.json"
+    "schemaFile": "module-set.schema.json",
+    "codes": [
+      "BM_CLASSIFICATION",
+      "BM_LIBRARY",
+      "SCHEMA"
+    ]
   },
   {
     "rule": "EN-R01",
@@ -494,6 +680,9 @@
       "EN-008",
       "EN-009",
       "EN-010"
+    ],
+    "codes": [
+      "PARSE_REFUSE"
     ]
   },
   {
@@ -506,6 +695,9 @@
       "EN-004",
       "EN-005",
       "EN-006"
+    ],
+    "codes": [
+      "PARSE_REFUSE"
     ]
   },
   {
@@ -516,6 +708,10 @@
       "EP-002",
       "EP-024",
       "EP-033"
+    ],
+    "codes": [
+      "EP_NAMESPACE",
+      "SCHEMA"
     ]
   },
   {
@@ -528,7 +724,15 @@
       "EP-020",
       "EP-021",
       "EP-023",
-      "EP-034"
+      "EP-034",
+      "EP-037"
+    ],
+    "codes": [
+      "EP_ARTIFACT_IDENTITY",
+      "EP_DIGEST",
+      "EP_DUPLICATE",
+      "EP_MODULE",
+      "SCHEMA"
     ]
   },
   {
@@ -542,6 +746,11 @@
       "EP-028",
       "EP-029",
       "EP-032"
+    ],
+    "codes": [
+      "EP_ARTIFACT_REFERENCE",
+      "EP_DEPENDENCY_CYCLE",
+      "EP_DUPLICATE"
     ]
   },
   {
@@ -555,6 +764,14 @@
       "EP-010",
       "EP-022",
       "EP-023"
+    ],
+    "codes": [
+      "EP_CAPABILITY_ID",
+      "EP_COMPONENT",
+      "EP_DIRECTION",
+      "EP_DUPLICATE",
+      "EP_PORT",
+      "SCHEMA"
     ]
   },
   {
@@ -564,6 +781,10 @@
       "EP-001",
       "EP-011",
       "EP-012"
+    ],
+    "codes": [
+      "EP_REQUIREMENT_CAPABILITY",
+      "EP_REQUIREMENT_SUBJECT"
     ]
   },
   {
@@ -574,6 +795,11 @@
       "EP-013",
       "EP-014",
       "EP-031"
+    ],
+    "codes": [
+      "EP_ASSESSMENT_ARTIFACT",
+      "EP_ASSESSMENT_REQUIREMENT",
+      "EP_ASSESSMENT_SUBJECT"
     ]
   },
   {
@@ -585,6 +811,12 @@
       "EP-016",
       "EP-017",
       "EP-030"
+    ],
+    "codes": [
+      "EP_EVIDENCE_ARTIFACT",
+      "EP_EVIDENCE_ASSESSMENT",
+      "EP_EVIDENCE_OUTCOME",
+      "EP_PASSPORT_EVIDENCE"
     ]
   },
   {
@@ -596,6 +828,11 @@
       "EP-019",
       "EP-026",
       "EP-027"
+    ],
+    "codes": [
+      "EP_DECISION_ACCEPTANCE",
+      "EP_DECISION_EVIDENCE",
+      "EP_DECISION_SUBJECT"
     ]
   },
   {
@@ -607,6 +844,11 @@
       "EP-021",
       "EP-035",
       "EP-036"
+    ],
+    "codes": [
+      "EP_CANONICAL_DOMAIN",
+      "EP_DIGEST",
+      "SCHEMA"
     ]
   },
   {
@@ -623,6 +865,12 @@
       "SL-039",
       "SL-040",
       "SL-041"
+    ],
+    "codes": [
+      "SCHEMA",
+      "SEM_DUPLICATE_ALTERNATIVE",
+      "SEM_TYPE_CYCLE",
+      "SEM_UNRESOLVED_TYPE"
     ]
   },
   {
@@ -634,6 +882,11 @@
       "VD-016",
       "VD-019",
       "VD-023"
+    ],
+    "codes": [
+      "SCHEMA",
+      "VALUE_DUPLICATE",
+      "VALUE_TYPE"
     ]
   },
   {
@@ -645,6 +898,9 @@
       "VD-012",
       "VD-017",
       "VD-020"
+    ],
+    "codes": [
+      "VALUE_INTEGER"
     ]
   },
   {
@@ -653,6 +909,9 @@
     "cases": [
       "VD-001",
       "VD-007"
+    ],
+    "codes": [
+      "VALUE_FLOAT"
     ]
   },
   {
@@ -662,6 +921,10 @@
       "VD-001",
       "VD-008",
       "VD-009"
+    ],
+    "codes": [
+      "VALUE_ENUM",
+      "VALUE_FLAGS"
     ]
   },
   {
@@ -676,6 +939,11 @@
       "VD-013",
       "VD-014",
       "VD-021"
+    ],
+    "codes": [
+      "VALUE_LENGTH",
+      "VALUE_RECORD",
+      "VALUE_VARIANT"
     ]
   },
   {
@@ -688,6 +956,10 @@
       "VD-025",
       "VD-026",
       "VD-027"
+    ],
+    "codes": [
+      "VALUE_LENGTH",
+      "VALUE_TYPE"
     ]
   },
   {
@@ -699,6 +971,10 @@
       "VD-011",
       "VD-012",
       "VD-022"
+    ],
+    "codes": [
+      "VALUE_CLOCK",
+      "VALUE_INTEGER"
     ]
   },
   {
@@ -712,6 +988,14 @@
       "MD-005",
       "MD-006",
       "MD-007"
+    ],
+    "codes": [
+      "MEAS_DIMENSION",
+      "MEAS_DUPLICATE",
+      "MEAS_FRAME",
+      "MEAS_OBSERVATION",
+      "MEAS_QUANTITY",
+      "MEAS_UNIT"
     ]
   },
   {
@@ -723,6 +1007,11 @@
       "MD-009",
       "MD-017",
       "MD-020"
+    ],
+    "codes": [
+      "MEAS_CANONICAL_UNCERTAINTY",
+      "MEAS_CANONICAL_VALUE",
+      "SEM_CANONICAL_UNIT"
     ]
   },
   {
@@ -735,6 +1024,11 @@
       "MD-018",
       "MD-019",
       "MD-022"
+    ],
+    "codes": [
+      "MEAS_BOUND",
+      "MEAS_RATIONAL",
+      "SCHEMA"
     ]
   },
   {
@@ -748,6 +1042,9 @@
       "MD-015",
       "MD-016",
       "MD-021"
+    ],
+    "codes": [
+      "SCHEMA"
     ]
   },
   {
@@ -763,6 +1060,12 @@
       "IQ-028",
       "IQ-041",
       "IQ-042"
+    ],
+    "codes": [
+      "IQ_HISTORY_ID",
+      "IQ_HISTORY_REFERENCE",
+      "IQ_PATTERN_ID",
+      "IQ_TYPE"
     ]
   },
   {
@@ -780,6 +1083,12 @@
       "IQ-038",
       "IQ-039",
       "IQ-040"
+    ],
+    "codes": [
+      "IQ_CANCELLATION",
+      "IQ_COMPLETE",
+      "IQ_TERMINAL",
+      "IQ_TRANSITION"
     ]
   },
   {
@@ -794,6 +1103,11 @@
       "IQ-032",
       "MX-025",
       "MX-026"
+    ],
+    "codes": [
+      "IQ_PAYLOAD",
+      "VALUE_CLOCK",
+      "VALUE_RECORD"
     ]
   },
   {
@@ -806,6 +1120,10 @@
       "IQ-031",
       "IQ-033",
       "IQ-034"
+    ],
+    "codes": [
+      "IQ_SEQUENCE",
+      "SCHEMA"
     ]
   },
   {
@@ -817,6 +1135,9 @@
       "CP-024",
       "CP-025",
       "CP-029"
+    ],
+    "codes": [
+      "CMP_CARDINALITY"
     ]
   },
   {
@@ -829,6 +1150,12 @@
       "CP-028",
       "CP-034",
       "CP-036"
+    ],
+    "codes": [
+      "CMP_CONFIGURATION_CLOSURE",
+      "CMP_CONFIGURATION_REFERENCE",
+      "CMP_DUPLICATE_ID",
+      "SCHEMA"
     ]
   },
   {
@@ -842,6 +1169,11 @@
       "CP-033",
       "CP-035",
       "CP-037"
+    ],
+    "codes": [
+      "CMP_DUPLICATE_ID",
+      "CMP_VIEW_CLOSURE",
+      "CMP_VIEW_REFERENCE"
     ]
   },
   {
@@ -859,6 +1191,15 @@
       "TM-023",
       "TM-024",
       "TM-025"
+    ],
+    "codes": [
+      "SCHEMA",
+      "TIME_BOUND",
+      "TIME_CLOCK",
+      "TIME_CORRESPONDENCE",
+      "TIME_DUPLICATE",
+      "TIME_INTERVAL",
+      "TIME_RATIONAL"
     ]
   },
   {
@@ -871,6 +1212,12 @@
       "TV-013",
       "TV-014",
       "TV-015"
+    ],
+    "codes": [
+      "TIME_CLOCK",
+      "TIME_CORRESPONDENCE",
+      "TIME_CROSS_CLOCK",
+      "TIME_INTERVAL"
     ]
   },
   {
@@ -881,6 +1228,11 @@
       "BM-014",
       "BM-015",
       "BM-025"
+    ],
+    "codes": [
+      "BM_CLASSIFICATION",
+      "BM_REASON",
+      "BM_TRIAL_OUTCOME"
     ]
   },
   {
@@ -893,6 +1245,11 @@
       "BM-018",
       "BM-026",
       "BM-027"
+    ],
+    "codes": [
+      "BM_CLASSIFICATION",
+      "BM_PARAMETER",
+      "SCHEMA"
     ]
   },
   {
@@ -908,6 +1265,14 @@
       "BM-024",
       "BM-025",
       "BM-026"
+    ],
+    "codes": [
+      "BM_TRIAL_ID",
+      "BM_TRIAL_LOSS",
+      "BM_TRIAL_OUTCOME",
+      "BM_TRIAL_OUTPUT",
+      "BM_TRIAL_REFERENCE",
+      "VALUE_ENUM"
     ]
   },
   {
@@ -923,6 +1288,12 @@
       "MX-022",
       "MX-023",
       "MX-024"
+    ],
+    "codes": [
+      "SCHEMA",
+      "VALUE_CLOCK",
+      "VALUE_FLOAT",
+      "VALUE_TYPE"
     ]
   },
   {
@@ -937,6 +1308,12 @@
       "MX-018",
       "MX-019",
       "MX-020"
+    ],
+    "codes": [
+      "MEAS_CANONICAL_VALUE",
+      "MEAS_OBSERVATION",
+      "MEAS_QUANTITY",
+      "SCHEMA"
     ]
   },
   {
@@ -950,6 +1327,13 @@
       "SL-051",
       "SL-052",
       "SL-053"
+    ],
+    "codes": [
+      "SCHEMA",
+      "SEM_TENSOR_ELEMENT",
+      "SEM_TENSOR_SIZE",
+      "SEM_TYPE_CYCLE",
+      "SEM_UNRESOLVED_TYPE"
     ]
   },
   {
@@ -965,6 +1349,12 @@
       "VD-034",
       "VD-035",
       "VD-036"
+    ],
+    "codes": [
+      "VALUE_INTEGER",
+      "VALUE_LENGTH",
+      "VALUE_MAP",
+      "VALUE_RATIONAL"
     ]
   },
   {
@@ -977,6 +1367,13 @@
       "IQ-047",
       "IQ-048",
       "IQ-049"
+    ],
+    "codes": [
+      "IQ_HISTORY_REFERENCE",
+      "IQ_PATTERN_ID",
+      "IQ_PROPERTY_WRITE",
+      "IQ_TYPE",
+      "VALUE_LENGTH"
     ]
   },
   {
@@ -997,6 +1394,10 @@
       "IQ-085",
       "IQ-086",
       "IQ-087"
+    ],
+    "codes": [
+      "IQ_LIFECYCLE",
+      "IQ_LIFECYCLE_HISTORY"
     ]
   },
   {
@@ -1009,6 +1410,10 @@
       "IQ-061",
       "IQ-062",
       "IQ-063"
+    ],
+    "codes": [
+      "IQ_QOS",
+      "IQ_QOS_HISTORY"
     ]
   },
   {
@@ -1023,6 +1428,11 @@
       "IQ-069",
       "IQ-070",
       "IQ-071"
+    ],
+    "codes": [
+      "IQ_OFFER",
+      "IQ_REQUIREMENT",
+      "IQ_SELECTION"
     ]
   },
   {
@@ -1041,6 +1451,15 @@
       "IQ-079",
       "IQ-080",
       "IQ-081"
+    ],
+    "codes": [
+      "IQ_COMPLETE",
+      "IQ_HISTORY_ID",
+      "IQ_HISTORY_REFERENCE",
+      "IQ_PAYLOAD",
+      "IQ_QUERY_OUTCOME",
+      "VALUE_LENGTH",
+      "VALUE_RECORD"
     ]
   },
   {
@@ -1053,6 +1472,10 @@
       "DC-002",
       "DC-003",
       "DC-023"
+    ],
+    "codes": [
+      "DOMAIN_LIBRARY_DIGEST",
+      "DOMAIN_LIBRARY_ID"
     ]
   },
   {
@@ -1067,6 +1490,12 @@
       "DC-006",
       "DC-007",
       "DC-022"
+    ],
+    "codes": [
+      "DOMAIN_DUPLICATE",
+      "DOMAIN_RECORD",
+      "DOMAIN_REFERENCE",
+      "VALUE_INTEGER"
     ]
   },
   {
@@ -1079,6 +1508,10 @@
       "DC-008",
       "DC-009",
       "DC-010"
+    ],
+    "codes": [
+      "DOMAIN_TRANSFORM",
+      "SEM_RATIONAL_REDUCED"
     ]
   },
   {
@@ -1091,6 +1524,10 @@
       "DC-011",
       "DC-012",
       "DC-013"
+    ],
+    "codes": [
+      "DOMAIN_JOINT",
+      "DOMAIN_TOPOLOGY"
     ]
   },
   {
@@ -1105,6 +1542,10 @@
       "DC-016",
       "DC-017",
       "DC-024"
+    ],
+    "codes": [
+      "DOMAIN_CAPACITY",
+      "DOMAIN_RESOURCE"
     ]
   },
   {
@@ -1116,6 +1557,9 @@
       "DC-001",
       "DC-018",
       "DC-019"
+    ],
+    "codes": [
+      "DOMAIN_MODEL"
     ]
   },
   {
@@ -1127,6 +1571,74 @@
       "DC-001",
       "DC-020",
       "DC-021"
+    ],
+    "codes": [
+      "DOMAIN_REFERENCE",
+      "SCHEMA"
+    ]
+  },
+  {
+    "rule": "DC-R08",
+    "document": "DOMAIN-CATALOG.md",
+    "schemaFile": "domain-catalog.schema.json",
+    "schema": "/$defs/transformTrial",
+    "cases": [
+      "DC-001",
+      "DC-025",
+      "DC-026",
+      "DC-027",
+      "DC-035",
+      "MC-006"
+    ],
+    "codes": [
+      "DOMAIN_DUPLICATE",
+      "DOMAIN_TRANSFORM_RESULT",
+      "DOMAIN_TRANSFORM_TRIAL"
+    ]
+  },
+  {
+    "rule": "DC-R09",
+    "document": "DOMAIN-CATALOG.md",
+    "schemaFile": "domain-catalog.schema.json",
+    "schema": "/$defs/exchangeTrial",
+    "cases": [
+      "DC-001",
+      "DC-028",
+      "DC-029",
+      "DC-030",
+      "DC-031",
+      "DC-032",
+      "DC-033",
+      "DC-034",
+      "MC-007"
+    ],
+    "codes": [
+      "DOMAIN_EXCHANGE_FIELDS",
+      "DOMAIN_EXCHANGE_TYPE",
+      "DOMAIN_EXCHANGE_VALUE",
+      "VALUE_INTEGER"
+    ]
+  },
+  {
+    "rule": "MS-R10",
+    "document": "MODULE-SET.md",
+    "schemaFile": "module-set.schema.json",
+    "schema": "/properties/domainCatalog",
+    "cases": [
+      "MC-001",
+      "MC-002",
+      "MC-003",
+      "MC-004",
+      "MC-005",
+      "MC-006",
+      "MC-007",
+      "MC-008"
+    ],
+    "codes": [
+      "DOMAIN_EXCHANGE_VALUE",
+      "DOMAIN_TRANSFORM_RESULT",
+      "MODULE_CATALOG_LIBRARY",
+      "SCHEMA"
     ]
   }
 ]

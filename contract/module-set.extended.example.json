@@ -1,7 +1,7 @@
 {
   "format": "oaif.module-set/1",
   "id": "org.example.virtualEngineering",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "profiles": [
     "semantic-core",
     "static-assembly",

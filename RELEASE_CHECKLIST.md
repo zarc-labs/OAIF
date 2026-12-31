@@ -32,3 +32,13 @@ The product's sole version source is VERSION. Neither a green CI result nor a ve
 
 A candidate with pending decisions remains a candidate, even when its portable
 corpus passes. A repository cleanup or closed issue is not release authorization.
+
+## Freeze and scope record
+
+Before freezing the main source revision, check the following:
+
+- The tracked tree is exactly the manifest inventory. Normative contract texts and schemas, informative fixtures, portable conformance cases and the trace index remain under contract/. Root files document usage, governance, licensing and release control. No consumer implementation or executable verifier is shipped by this repository.
+- VERSION contains the sole product identity as a canonical three-component release string. Documentation and automation read this source rather than copying the version. Local format tokens and independent declaration versions retain their distinct meanings.
+- The integrated module profiles, exact value domains, finite interaction histories, normalized canonical units, explicitly composed libraries, coordinate and lossless record exchange witnesses all pass the portable corpus.
+- Confirm the exact approved scope before making a publication claim: the portable declarations and their admission rules, not independent language implementation, deployed consumer interoperability or vendor conformance. Record external mappings as unverified design claims unless corresponding external evidence has actually been obtained.
+- A frozen source revision is not a publication decision. Keep publication blocked until the independent verifier, independent review, rights and exact-revision owner authorization have been recorded. Do not tag an unapproved revision as an official release.

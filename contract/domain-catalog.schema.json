@@ -113,6 +113,22 @@
       },
       "minItems": 0,
       "maxItems": 4096
+    },
+    "transformTrials": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/transformTrial"
+      },
+      "minItems": 0,
+      "maxItems": 4096
+    },
+    "exchangeTrials": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/exchangeTrial"
+      },
+      "minItems": 0,
+      "maxItems": 4096
     }
   },
   "required": [
@@ -129,7 +145,9 @@
     "resources",
     "allocations",
     "models",
-    "mappings"
+    "mappings",
+    "transformTrials",
+    "exchangeTrials"
   ],
   "additionalProperties": false,
   "$defs": {
@@ -569,6 +587,123 @@
         "externalItem",
         "relation",
         "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "transformTrial": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "transform": {
+          "$ref": "#/$defs/id"
+        },
+        "input": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "numerator": {
+                "type": "string",
+                "pattern": "^(0|-?[1-9][0-9]{0,19})(?![\\s\\S])"
+              },
+              "denominator": {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,19}(?![\\s\\S])"
+              }
+            },
+            "required": [
+              "numerator",
+              "denominator"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 3
+        },
+        "output": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "numerator": {
+                "type": "string",
+                "pattern": "^(0|-?[1-9][0-9]{0,19})(?![\\s\\S])"
+              },
+              "denominator": {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,19}(?![\\s\\S])"
+              }
+            },
+            "required": [
+              "numerator",
+              "denominator"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 3
+        }
+      },
+      "required": [
+        "id",
+        "transform",
+        "input",
+        "output"
+      ],
+      "additionalProperties": false
+    },
+    "fieldPair": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/id"
+        },
+        "target": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "source",
+        "target"
+      ],
+      "additionalProperties": false
+    },
+    "exchangeTrial": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "sourceType": {
+          "$ref": "#/$defs/localRef"
+        },
+        "targetType": {
+          "$ref": "#/$defs/localRef"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/fieldPair"
+          },
+          "minItems": 1,
+          "maxItems": 4096
+        },
+        "source": {
+          "type": "object"
+        },
+        "target": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "sourceType",
+        "targetType",
+        "fields",
+        "source",
+        "target"
       ],
       "additionalProperties": false
     }

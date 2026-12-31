@@ -11,8 +11,8 @@ Apply timing.schema.json under JSON Schema 2020-12 prior to the semantic pass.
 | Rule | Requirement | Refusal |
 |---|---|---|
 | TM-R01 | IDs are unique in each of the clocks, observations and budgets tables; stage IDs are unique within each budget. Every observation and budget references a declared clock. | TIME_DUPLICATE, TIME_CLOCK |
-| TM-R02 | Observation tick counts are exact signed 64-bit decimal strings; all other numerical strings are unsigned 64-bit integers. Tick numerator and denominator are positive and in lowest terms; deadline and freshness are positive. | TIME_BOUND, TIME_RATIONAL |
-| TM-R03 | A clock has a local identity, declared kind, epoch label and positive rational nanoseconds per tick. Epoch is a descriptive identity, not a calendar conversion. Equal epoch labels do not establish clock equivalence. | declaration admission only |
+| TM-R02 | Observation tick counts are exact signed 64-bit decimal strings. Every other numerical string in a timing document is an unsigned 64-bit integer except where TM-R03 declares a positive rational nanoseconds per tick or TM-R07 declares a signed numerator; those statements govern over this one. Tick numerator and denominator are positive and in lowest terms; deadline and freshness are positive. | TIME_BOUND, TIME_RATIONAL |
+| TM-R03 | A clock has a local identity, declared kind, epoch label and positive rational nanoseconds per tick. Epoch is a descriptive identity, not a calendar conversion. Equal epoch labels do not establish clock equivalence. | TIME_RATIONAL, TIME_BOUND |
 | TM-R04 | Each budget's exact stage-duration sum plus uncertainty must not exceed its deadline (equality admits). Use arbitrary precision arithmetic for derived sums, without wraparound or saturation. | TIME_DEADLINE |
 
 ## Value interpretation
@@ -25,7 +25,7 @@ Apply timing.schema.json under JSON Schema 2020-12 prior to the semantic pass.
 No implicit conversion between distinct clocks, epochs, civil time scales or devices follows from these records. The following explicit correspondence defines a bounded mathematical relationship, not physical synchronization evidence.
 
 ## Portable cases
-timing.cases.json applies operations to fresh timing.example.json. Use JSON Pointer syntax, including optional member addition and "-" array append. SCHEMA indicates structural refusal; TIME_* semantic refusal; ADMIT means both passes. timing.values.json uses the admitted example as its source; elapsed and time-from-epoch cases produce exact reduced rational results. A freshness case may override the budget freshness limit for that trial only; the override must be a positive admitted unsigned 64-bit decimal string. No external timing measurement, physical calibration or implementation qualification is claimed.
+timing.cases.json applies operations to fresh timing.example.json. Use JSON Pointer syntax, including optional member addition and "-" array append. SCHEMA indicates structural refusal; TIME_* semantic refusal; ADMIT means both passes. timing.values.json uses the admitted example as its source; elapsed and time-from-epoch cases produce exact reduced rational results. A freshness case may override the budget freshness limit for that trial only; the override must be a positive admitted unsigned 64-bit decimal string. The multiplication and subtraction signs written in the value-interpretation rules are typographic; they denote the ordinary `*` and `-` operations and are not JSON tokens. No external timing measurement, physical calibration or implementation qualification is claimed.
 
 ## Explicit directed clock correspondence
 

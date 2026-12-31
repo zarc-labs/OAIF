@@ -12,7 +12,7 @@
   "libraries": [
     {
       "id": "geometry",
-      "digest": "b4fe72ae566c706a9c11ae2213bbcc4b8856555d0b806e4d6ce44ea57b3634b7",
+      "digest": "bd5bc580142606708af3319afb3526e9d22a4513bf3733253e4fa945fcb0f05d",
       "document": {
         "format": "oaif.semantic-library/1",
         "library": "org.example.geometry",
@@ -66,13 +66,29 @@
             "id": "Name",
             "kind": "boundedText",
             "maxUtf8Bytes": 32
+          },
+          {
+            "id": "SourceRecord",
+            "kind": "record",
+            "fields": [
+              {
+                "name": "label",
+                "type": "string",
+                "optional": false
+              },
+              {
+                "name": "count",
+                "type": "uint32",
+                "optional": false
+              }
+            ]
           }
         ]
       }
     },
     {
       "id": "analytics",
-      "digest": "a95bbe2502fd8be54f59e2beeed015afbb305eeccdb23500df64c947e5cbcc9b",
+      "digest": "92bd1d2d5c18da57e628110a5518a6d567e0c89fb3a97a15c4760b65a6f71b34",
       "document": {
         "format": "oaif.semantic-library/1",
         "library": "org.example.analytics",
@@ -94,6 +110,22 @@
               "denominator": "1"
             },
             "rounding": "nearest-even"
+          },
+          {
+            "id": "TargetRecord",
+            "kind": "record",
+            "fields": [
+              {
+                "name": "description",
+                "type": "string",
+                "optional": false
+              },
+              {
+                "name": "number",
+                "type": "uint32",
+                "optional": false
+              }
+            ]
           }
         ]
       }
@@ -266,6 +298,71 @@
       "externalItem": "score",
       "relation": "related",
       "evidence": "Synthetic design note; no interoperability asserted"
+    }
+  ],
+  "transformTrials": [
+    {
+      "id": "sampleTransform",
+      "transform": "sensorToBase",
+      "input": [
+        {
+          "numerator": "2",
+          "denominator": "1"
+        },
+        {
+          "numerator": "3",
+          "denominator": "1"
+        },
+        {
+          "numerator": "4",
+          "denominator": "1"
+        }
+      ],
+      "output": [
+        {
+          "numerator": "4",
+          "denominator": "1"
+        },
+        {
+          "numerator": "-2",
+          "denominator": "1"
+        },
+        {
+          "numerator": "4",
+          "denominator": "1"
+        }
+      ]
+    }
+  ],
+  "exchangeTrials": [
+    {
+      "id": "sampleExchange",
+      "sourceType": {
+        "library": "geometry",
+        "member": "SourceRecord"
+      },
+      "targetType": {
+        "library": "analytics",
+        "member": "TargetRecord"
+      },
+      "fields": [
+        {
+          "source": "label",
+          "target": "description"
+        },
+        {
+          "source": "count",
+          "target": "number"
+        }
+      ],
+      "source": {
+        "label": "example",
+        "count": "17"
+      },
+      "target": {
+        "description": "example",
+        "number": "17"
+      }
     }
   ]
 }

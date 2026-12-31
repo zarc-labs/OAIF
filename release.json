@@ -70,20 +70,22 @@
     "contract/DOMAIN-CATALOG.md": "normative",
     "contract/domain-catalog.schema.json": "normative",
     "contract/domain-catalog.example.json": "informative",
-    "contract/domain-catalog.cases.json": "conformance"
+    "contract/domain-catalog.cases.json": "conformance",
+    "contract/module-set.domain.example.json": "informative",
+    "contract/module-set.domain.cases.json": "conformance"
   },
   "evidence": {
     "structuralRegression": {
-      "observedMatches": 395,
-      "expected": 395,
-      "scope": "Same-author development-time structural checks of contract files; hosted results are associated separately with the exact source revision."
+      "observedMatches": 418,
+      "expected": 418,
+      "scope": "Same-author development-time structural checks of the candidate; hosted evidence belongs to the exact source revision."
     },
     "semanticRegression": {
-      "declarationMatches": 395,
-      "declarationCases": 395,
-      "valueMatches": 29,
-      "valueCases": 29,
-      "scope": "Same-author checker over portable declarations and values; independent semantic coverage not asserted."
+      "declarationMatches": 418,
+      "declarationCases": 418,
+      "valueMatches": 31,
+      "valueCases": 31,
+      "scope": "Same-author portable declaration and exact-value checks; independent semantic coverage not asserted."
     },
     "independentImplementation": "NOT RUN",
     "consumerAcceptance": "NOT CLAIMED; NOT RUN",
@@ -93,71 +95,81 @@
       "scope": "Same-author development-time parsing cases; hosted results are associated separately with the exact source revision."
     },
     "traceability": {
-      "cases": 434,
-      "rules": 91,
-      "positiveAndRefusalRules": 91
+      "cases": 459,
+      "rules": 94,
+      "positiveAndRefusalRules": 94
     },
     "engineeringPackage": {
-      "expected": 36,
-      "observedMatches": 36,
       "scope": "Same-author portable declaration corpus; actual supplier evidence, independent acceptance and product realization not established."
     },
     "compositeAndTypedValues": {
-      "expected": 30,
-      "observedMatches": 30,
       "scope": "Portable declaration and typed value-document admission; external implementation and product behavior not established"
     },
     "physicalMeasurements": {
-      "expected": 22,
-      "observedMatches": 22,
       "scope": "Portable scalar measurement admission; physical validity and independent implementation not established."
     },
     "interactionPatterns": {
-      "expected": 28,
-      "observedMatches": null,
       "scope": "Engineering interaction declaration and finite history admission only."
     },
     "architectureConfigurations": {
-      "expected": 15,
-      "observedMatches": 15,
       "scope": "Static configuration subset, declared port cardinality and viewpoint admission."
     },
     "clockCorrespondence": {
-      "expected": 16,
-      "observedMatches": 16,
       "scope": "Exact directed clock conversion and declared uncertainty only; physical calibration not established."
     },
     "representationDomains": {
-      "expected": 14,
-      "observedMatches": 14,
       "scope": "Portable representation declaration and example transformation admission, not external technology interoperability."
     },
     "moduleProfileIntegration": {
-      "expected": 15,
-      "observedMatches": null,
       "scope": "Portable shared-context value and measurement profile admission."
     },
     "checkerBoundaryRegression": {
-      "graphSize": 4096,
-      "outcome": "All local synthetic boundary checks matched",
       "scope": "Pinned checker probes for maximum-size acyclic frame and type graphs, cycles and deep optional typed-value admission/refusal; separate from the portable trace corpus and independent implementation."
     },
     "extendedEngineeringContracts": {
-      "expected": 44,
-      "observedMatches": null,
       "scope": "Same-author portable declaration and refusal vectors for bounded maps, numeric tensors, rationals, properties, lifecycle histories, stream QoS targets and eligible provider selection."
     },
     "domainCatalog": {
-      "expected": 24,
-      "observedMatches": 24,
-      "scope": "Standalone engineering domain catalog and cross-library record admission; external qualification not claimed."
-    }
+      "scope": "Domain catalog and exact finite exchange and coordinate transformation witnesses."
+    },
+    "integratedDomainCatalog": {
+      "scope": "Explicit catalog module selection and core-library equivalence."
+    },
+    "scope": "Evidence is limited to the exact portable corpus; independent consumer implementation remains pending.",
+    "machineChecked": [
+      "structuralRegression",
+      "semanticRegression",
+      "encodingRegression",
+      "traceability",
+      "corpusCounts"
+    ],
+    "corpusCounts": {
+      "contract/domain-catalog.cases.json": 35,
+      "contract/composition.cases.json": 39,
+      "contract/engineering-package.cases.json": 37,
+      "contract/measurement-document.cases.json": 22,
+      "contract/encoding.cases.json": 10,
+      "contract/interaction.cases.json": 87,
+      "contract/module-set.cases.json": 17,
+      "contract/representations.cases.json": 28,
+      "contract/module-set.extended.cases.json": 26,
+      "contract/timing.cases.json": 27,
+      "contract/semantic-library.cases.json": 56,
+      "contract/semantic-library.values.json": 16,
+      "contract/timing.values.json": 15,
+      "contract/value-document.cases.json": 36,
+      "contract/module-set.domain.cases.json": 8
+    },
+    "notMachineChecked": "Descriptions outside machineChecked are scope notes rather than independently verified counts.",
+    "producer": "Pinned companion checker revision in dependencies.verifierRevision."
   },
   "dependencies": {
-    "verifierRevision": "ac342ae95d9a9179cc6d30787c3b04515723db5b"
+    "verifierRevision": "04c013ba1fe64e01b67a2aa0e8c2cfe3cf241bb4",
+    "verifierRef": "refs/heads/oaif-contract-domain-catalog",
+    "verifierNote": "Retain this exact pinned companion revision on its named branch; it is a release dependency."
   },
   "releaseScope": {
-    "claim": "contract-only portable engineering declarations and explicitly specified admission semantics",
+    "claim": "Contract-only portable engineering declarations, integrated domain catalogs, finite exchange witnesses and explicitly specified admission semantics",
     "consumerInteroperability": "not-claimed",
     "physicalQualification": "not-claimed",
     "runtimeRealization": "not-claimed"

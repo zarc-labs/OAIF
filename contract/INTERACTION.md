@@ -2,7 +2,7 @@
 
 Normative declarations and finite observation histories for engineering queries, analysis tasks, events, sample streams, properties and lifecycle/selection declarations. These are engineering information contracts, not runtime control interfaces.
 
-Validate interaction.schema.json under JSON Schema 2020-12, then evaluate the following rules in order against a fully admitted semantic library. When integrated, the library is the actual embedded semanticLibrary member. Query and outcome IDs are case-sensitive within their respective scopes.
+Validate interaction.schema.json under JSON Schema 2020-12, then evaluate the following rules in order against a fully admitted semantic library. When integrated, the library is the actual embedded semanticLibrary member. Query and outcome IDs are case-sensitive within their respective scopes. Every requestType, payloadType and history type is the bare named-type id of the admitted semantic library; the @ sigil used by value-document type references is not admitted here.
 
 | Rule | Requirement and refusal |
 |---|---|

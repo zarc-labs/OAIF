@@ -4,12 +4,12 @@ OAIF is a contract-only specification for portable engineering information. The 
 
 ## Start with the specification
 
-Use a [module set](contract/MODULE-SET.md) to assemble one semantic library and selected engineering profiles. Begin with the [complete reference example](contract/module-set.extended.example.json); for exchange between organizations, see the [engineering package and component passport](contract/ENGINEERING-PACKAGE.md). Synthetic examples demonstrate admission only, not actual supplier approval or deployed behavior.
+Use a [module set](contract/MODULE-SET.md) to assemble one authoritative semantic library and selected engineering profiles; explicitly selected domain catalogs may compose additional exact libraries. Begin with the [complete reference example](contract/module-set.extended.example.json); for exchange between organizations, see the [engineering package and component passport](contract/ENGINEERING-PACKAGE.md). Synthetic examples demonstrate admission only, not actual supplier approval or deployed behavior.
 
 | Contract | Normative text | Schema | Examples and conformance |
 |---|---|---|---|
 | JSON encoding | [Encoding](contract/ENCODING.md) | — | [Parsing cases](contract/encoding.cases.json) |
-| Module set | [Profiles](contract/MODULE-SET.md) | [Schema](contract/module-set.schema.json) | [Minimal example](contract/module-set.example.json), [minimal cases](contract/module-set.cases.json), [complete example](contract/module-set.extended.example.json), [complete cases](contract/module-set.extended.cases.json) |
+| Module set | [Profiles](contract/MODULE-SET.md) | [Schema](contract/module-set.schema.json) | [Minimal example](contract/module-set.example.json), [minimal cases](contract/module-set.cases.json), [complete example](contract/module-set.extended.example.json), [complete cases](contract/module-set.extended.cases.json), [integrated domain example](contract/module-set.domain.example.json), [integrated domain cases](contract/module-set.domain.cases.json) |
 | Semantic library | [Semantics](contract/SEMANTICS.md) | [Schema](contract/semantic-library.schema.json) | [Example](contract/semantic-library.example.json), [declaration cases](contract/semantic-library.cases.json), [exact-value cases](contract/semantic-library.values.json) |
 | Composition | [Typed assembly](contract/COMPOSITION.md) | [Schema](contract/composition.schema.json) | [Example](contract/composition.example.json), [cases](contract/composition.cases.json) |
 | Engineering interactions | [Interaction](contract/INTERACTION.md) | [Schema](contract/interaction.schema.json) | [Example](contract/interaction.example.json), [cases](contract/interaction.cases.json) |
@@ -20,7 +20,7 @@ Use a [module set](contract/MODULE-SET.md) to assemble one semantic library and 
 | Engineering domain catalog | [Domain catalog](contract/DOMAIN-CATALOG.md) | [Schema](contract/domain-catalog.schema.json) | [Example](contract/domain-catalog.example.json), [cases](contract/domain-catalog.cases.json) |
 | Engineering package | [Package and passport](contract/ENGINEERING-PACKAGE.md) | [Schema](contract/engineering-package.schema.json) | [Example](contract/engineering-package.example.json), [cases](contract/engineering-package.cases.json) |
 
-The [trace index](contract/trace.json) connects normative rule identifiers to their conformance cases. Read normative text as well as schema: schema admission alone is insufficient.
+The [trace index](contract/trace.json) connects normative rule identifiers to their conformance cases and the refusal codes those cases assert. The examples demonstrate selected feature sets rather than every member feature. Read normative text as well as schema: schema admission alone is insufficient.
 
 ## Verify the specification
 
@@ -35,7 +35,7 @@ Check the output for zero failures and agreement with the release inventory. The
 
 ## Scope
 
-The contract defines engineering declarations and their admission rules. It does not provide a runtime, middleware, device drivers, SDK, deployment system, physical safety qualification, or technology-specific interoperability guarantee. The standalone domain catalog supports explicit cross-library record composition and declared external mapping relationships; cross-library imports within a semantic library, operational control and validated technology interoperability remain outside the defined language. Consumers must refuse unsupported documents rather than infer meanings.
+The contract defines engineering declarations and their admission rules. It does not provide a runtime, middleware, device drivers, SDK, deployment system, physical safety qualification, or technology-specific interoperability guarantee. The domain catalog supports explicit cross-library records, finite lossless record exchange witnesses, coordinate transformation witnesses and declared external mapping relationships. It can be admitted independently or with an explicitly selected module-set profile. Cross-library imports within a semantic library, runtime control and validated external technology interoperability remain outside the defined language. Consumers must refuse unsupported documents rather than infer meanings.
 
 No ZARC or ZARC-Studio consumer interoperability, physical qualification or runtime realization is asserted by this contract-only release candidate. Those would require evidence of the corresponding implementation, and are separate adoption milestones.
 

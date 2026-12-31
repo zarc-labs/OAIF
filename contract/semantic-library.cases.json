@@ -589,5 +589,41 @@
         "value": 0
       }
     ]
+  },
+  {
+    "id": "SL-054",
+    "expect": "SEM_CANONICAL_UNIT",
+    "set": [
+      {
+        "path": "/units/0/scale",
+        "value": {
+          "numerator": "2",
+          "denominator": "1"
+        }
+      }
+    ]
+  },
+  {
+    "id": "SL-055",
+    "expect": "SEM_CANONICAL_UNIT",
+    "set": [
+      {
+        "path": "/units/0/offset",
+        "value": {
+          "numerator": "1",
+          "denominator": "1"
+        }
+      }
+    ]
+  },
+  {
+    "id": "SL-056",
+    "expect": "SEM_CANONICAL_UNIT",
+    "set": [
+      {
+        "path": "/quantities/0/unit",
+        "value": "kilometresPerHour"
+      }
+    ]
   }
 ]

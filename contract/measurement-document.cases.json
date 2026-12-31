@@ -176,7 +176,7 @@
         }
       }
     ],
-    "expect": "MEAS_CANONICAL_UNIT"
+    "expect": "SEM_CANONICAL_UNIT"
   },
   {
     "id": "MD-018",
