@@ -70,7 +70,7 @@
       },
       {
         "id": "celsius",
-        "symbol": "\\u00b0C",
+        "symbol": "\u00b0C",
         "dimension": [
           0,
           0,
