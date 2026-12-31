@@ -6,12 +6,12 @@
   "artifacts": [
     {
       "id": "org.example.virtualEngineering",
-      "version": "1.0.0",
-      "digest": "30a2ea6907840eafbf0d84d2c789018d4a9e015a9210c4be1450d16ed8f64c77",
+      "version": "1.2.0",
+      "digest": "868cb14bed19692318c8d101ba12ce3de519a65b76c05374bfc14c1f540fb749",
       "document": {
         "format": "oaif.module-set/1",
         "id": "org.example.virtualEngineering",
-        "version": "1.0.0",
+        "version": "1.2.0",
         "profiles": [
           "semantic-core",
           "static-assembly",
@@ -808,8 +808,8 @@
       "component": {
         "artifact": {
           "id": "org.example.virtualEngineering",
-          "version": "1.0.0",
-          "digest": "30a2ea6907840eafbf0d84d2c789018d4a9e015a9210c4be1450d16ed8f64c77"
+          "version": "1.2.0",
+          "digest": "868cb14bed19692318c8d101ba12ce3de519a65b76c05374bfc14c1f540fb749"
         },
         "id": "SampleSource",
         "version": "1.0.0"
@@ -839,8 +839,8 @@
       "models": [
         {
           "id": "org.example.virtualEngineering",
-          "version": "1.0.0",
-          "digest": "30a2ea6907840eafbf0d84d2c789018d4a9e015a9210c4be1450d16ed8f64c77"
+          "version": "1.2.0",
+          "digest": "868cb14bed19692318c8d101ba12ce3de519a65b76c05374bfc14c1f540fb749"
         },
         {
           "id": "org.partner.semanticCatalog",
@@ -868,8 +868,8 @@
       "subject": "org.example.sample-source",
       "artifact": {
         "id": "org.example.virtualEngineering",
-        "version": "1.0.0",
-        "digest": "30a2ea6907840eafbf0d84d2c789018d4a9e015a9210c4be1450d16ed8f64c77"
+        "version": "1.2.0",
+        "digest": "868cb14bed19692318c8d101ba12ce3de519a65b76c05374bfc14c1f540fb749"
       },
       "expected": "satisfied",
       "configuration": "Virtual sample configuration",
@@ -882,8 +882,8 @@
       "assessment": "CHECK-SAMPLE",
       "artifact": {
         "id": "org.example.virtualEngineering",
-        "version": "1.0.0",
-        "digest": "30a2ea6907840eafbf0d84d2c789018d4a9e015a9210c4be1450d16ed8f64c77"
+        "version": "1.2.0",
+        "digest": "868cb14bed19692318c8d101ba12ce3de519a65b76c05374bfc14c1f540fb749"
       },
       "observed": "satisfied",
       "outcome": "matched",
