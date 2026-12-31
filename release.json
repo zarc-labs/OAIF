@@ -72,25 +72,26 @@
     "structuralRegression": {
       "observedMatches": 260,
       "expected": 260,
-      "scope": "same-author development-time structural checks of contract files; hosted CI pending"
+      "scope": "Same-author development-time structural checks of contract files; hosted results are associated separately with the exact source revision."
     },
     "semanticRegression": {
       "declarationMatches": 260,
       "declarationCases": 260,
       "valueMatches": 29,
       "valueCases": 29,
-      "scope": "same-author companion checker over native portable corpus; independent semantic coverage and hosted execution not asserted"
+      "scope": "Same-author companion checker over native portable corpus; independent semantic coverage is not asserted."
     },
     "independentImplementation": "NOT RUN",
-    "consumerAcceptance": "NOT RUN",
+    "consumerAcceptance": "NOT CLAIMED; NOT RUN",
     "encodingRegression": {
       "observedMatches": 10,
       "expected": 10,
-      "scope": "same-author development-time parsing cases; hosted CI pending"
+      "scope": "Same-author development-time parsing cases; hosted results are associated separately with the exact source revision."
     },
     "traceability": {
       "cases": 299,
-      "rules": 72
+      "rules": 72,
+      "positiveAndRefusalRules": 72
     },
     "engineeringPackage": {
       "expected": 32,
@@ -124,6 +125,12 @@
     }
   },
   "dependencies": {
-    "verifierRevision": "2f671a246d28310deb15cb411084a74b3404a007"
+    "verifierRevision": "10a443efebe661938826da839ed164e6c79bebca"
+  },
+  "releaseScope": {
+    "claim": "contract-only portable engineering declarations and explicitly specified admission semantics",
+    "consumerInteroperability": "not-claimed",
+    "physicalQualification": "not-claimed",
+    "runtimeRealization": "not-claimed"
   }
 }
