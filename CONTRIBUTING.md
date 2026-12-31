@@ -8,3 +8,7 @@ Preserve the contract-only boundary. OAIF owns normative language, schemas, exac
 - Resolve normative schema references from the local distribution.
 - Describe unsupported behavior explicitly and reject unsupported inputs.
 - Do not claim independent review, interoperability, or release approval based on an author check.
+
+## Inventory and trace shape
+
+A rule is declared in the first cell of its normative table row. contract/trace.json is an array containing one row per rule, with document, cases, exact refusal codes derived from those cases, and optional schema plus schemaFile pointers. Cases may support more than one rule; every case must appear in at least one row. Register each new declaration corpus in the pinned verifier and release inventory together. Product identity remains only in VERSION; local format and example-declaration identities are independent. Distinct example bodies with the same semantic-library or module-set identity must have distinct declaration versions. File classification and schema-reference closure are verified.

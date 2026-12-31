@@ -1,0 +1,711 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:oaif:domain-catalog:1",
+  "title": "Portable engineering domain catalog",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "oaif.domain-catalog/1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?![\\s\\S])"
+    },
+    "domains": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "automotive",
+          "robotics",
+          "aerospace",
+          "industrial",
+          "ai",
+          "hpc",
+          "simulation",
+          "embedded",
+          "hil-sil"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 9,
+      "uniqueItems": true
+    },
+    "libraries": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/library"
+      },
+      "minItems": 1,
+      "maxItems": 4096
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/composedRecord"
+      },
+      "minItems": 0,
+      "maxItems": 4096
+    },
+    "transforms": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/transform"
+      },
+      "minItems": 0,
+      "maxItems": 4096
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/node"
+      },
+      "minItems": 0,
+      "maxItems": 4096
+    },
+    "connections": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/connection"
+      },
+      "minItems": 0,
+      "maxItems": 4096
+    },
+    "joints": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/joint"
+      },
+      "minItems": 0,
+      "maxItems": 4096
+    },
+    "resources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/resource"
+      },
+      "minItems": 0,
+      "maxItems": 4096
+    },
+    "allocations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/allocation"
+      },
+      "minItems": 0,
+      "maxItems": 4096
+    },
+    "models": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/model"
+      },
+      "minItems": 0,
+      "maxItems": 4096
+    },
+    "mappings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/mapping"
+      },
+      "minItems": 0,
+      "maxItems": 4096
+    },
+    "transformTrials": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/transformTrial"
+      },
+      "minItems": 0,
+      "maxItems": 4096
+    },
+    "exchangeTrials": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/exchangeTrial"
+      },
+      "minItems": 0,
+      "maxItems": 4096
+    }
+  },
+  "required": [
+    "format",
+    "id",
+    "version",
+    "domains",
+    "libraries",
+    "records",
+    "transforms",
+    "nodes",
+    "connections",
+    "joints",
+    "resources",
+    "allocations",
+    "models",
+    "mappings",
+    "transformTrials",
+    "exchangeTrials"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
+    },
+    "artifact": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?![\\s\\S])"
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "digest"
+      ],
+      "additionalProperties": false
+    },
+    "localRef": {
+      "type": "object",
+      "properties": {
+        "library": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
+        },
+        "member": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
+        }
+      },
+      "required": [
+        "library",
+        "member"
+      ],
+      "additionalProperties": false
+    },
+    "library": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+        },
+        "document": {
+          "$ref": "urn:oaif:semantic-library:1"
+        }
+      },
+      "required": [
+        "id",
+        "digest",
+        "document"
+      ],
+      "additionalProperties": false
+    },
+    "field": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
+        },
+        "type": {
+          "$ref": "#/$defs/localRef"
+        }
+      },
+      "required": [
+        "id",
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    "composedRecord": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/field"
+          },
+          "minItems": 1,
+          "maxItems": 4096
+        },
+        "value": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "fields",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "transform": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
+        },
+        "from": {
+          "$ref": "#/$defs/localRef"
+        },
+        "to": {
+          "$ref": "#/$defs/localRef"
+        },
+        "unit": {
+          "$ref": "#/$defs/localRef"
+        },
+        "axisMap": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": -3,
+            "maximum": 3
+          },
+          "minItems": 1,
+          "maxItems": 3
+        },
+        "translation": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "numerator": {
+                "type": "string",
+                "pattern": "^(0|-?[1-9][0-9]{0,19})(?![\\s\\S])"
+              },
+              "denominator": {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,19}(?![\\s\\S])"
+              }
+            },
+            "required": [
+              "numerator",
+              "denominator"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 3
+        }
+      },
+      "required": [
+        "id",
+        "from",
+        "to",
+        "unit",
+        "axisMap",
+        "translation"
+      ],
+      "additionalProperties": false
+    },
+    "node": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
+        },
+        "kind": {
+          "enum": [
+            "assembly",
+            "device",
+            "sensor",
+            "actuator",
+            "link",
+            "compute",
+            "environment"
+          ]
+        },
+        "ports": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
+          },
+          "minItems": 1,
+          "maxItems": 4096,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "ports"
+      ],
+      "additionalProperties": false
+    },
+    "endpoint": {
+      "type": "object",
+      "properties": {
+        "node": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
+        },
+        "port": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
+        }
+      },
+      "required": [
+        "node",
+        "port"
+      ],
+      "additionalProperties": false
+    },
+    "connection": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
+        },
+        "from": {
+          "$ref": "#/$defs/endpoint"
+        },
+        "to": {
+          "$ref": "#/$defs/endpoint"
+        },
+        "kind": {
+          "enum": [
+            "mechanical",
+            "electrical",
+            "fluid",
+            "thermal",
+            "information"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "from",
+        "to",
+        "kind"
+      ],
+      "additionalProperties": false
+    },
+    "joint": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
+        },
+        "parent": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
+        },
+        "child": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
+        },
+        "kind": {
+          "enum": [
+            "fixed",
+            "revolute",
+            "prismatic"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "parent",
+        "child",
+        "kind"
+      ],
+      "additionalProperties": false
+    },
+    "resource": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
+        },
+        "node": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
+        },
+        "kind": {
+          "enum": [
+            "cpu",
+            "gpu",
+            "accelerator",
+            "virtual"
+          ]
+        },
+        "slots": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "memoryBytes": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{0,19}(?![\\s\\S])"
+        }
+      },
+      "required": [
+        "id",
+        "node",
+        "kind",
+        "slots",
+        "memoryBytes"
+      ],
+      "additionalProperties": false
+    },
+    "allocation": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
+        },
+        "resource": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
+        },
+        "slots": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "memoryBytes": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{0,19}(?![\\s\\S])"
+        }
+      },
+      "required": [
+        "id",
+        "resource",
+        "slots",
+        "memoryBytes"
+      ],
+      "additionalProperties": false
+    },
+    "model": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
+        },
+        "artifact": {
+          "$ref": "#/$defs/artifact"
+        },
+        "input": {
+          "$ref": "#/$defs/localRef"
+        },
+        "output": {
+          "$ref": "#/$defs/localRef"
+        },
+        "state": {
+          "enum": [
+            "declared",
+            "evaluated",
+            "retired"
+          ]
+        },
+        "evidence": {
+          "$ref": "#/$defs/artifact"
+        }
+      },
+      "required": [
+        "id",
+        "artifact",
+        "input",
+        "output",
+        "state"
+      ],
+      "additionalProperties": false
+    },
+    "mapping": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
+        },
+        "source": {
+          "$ref": "#/$defs/localRef"
+        },
+        "externalStandard": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "externalEdition": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "externalItem": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "relation": {
+          "enum": [
+            "related",
+            "candidate-equivalent",
+            "candidate-narrower",
+            "candidate-broader"
+          ]
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        }
+      },
+      "required": [
+        "id",
+        "source",
+        "externalStandard",
+        "externalEdition",
+        "externalItem",
+        "relation",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "transformTrial": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "transform": {
+          "$ref": "#/$defs/id"
+        },
+        "input": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "numerator": {
+                "type": "string",
+                "pattern": "^(0|-?[1-9][0-9]{0,19})(?![\\s\\S])"
+              },
+              "denominator": {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,19}(?![\\s\\S])"
+              }
+            },
+            "required": [
+              "numerator",
+              "denominator"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 3
+        },
+        "output": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "numerator": {
+                "type": "string",
+                "pattern": "^(0|-?[1-9][0-9]{0,19})(?![\\s\\S])"
+              },
+              "denominator": {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,19}(?![\\s\\S])"
+              }
+            },
+            "required": [
+              "numerator",
+              "denominator"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 3
+        }
+      },
+      "required": [
+        "id",
+        "transform",
+        "input",
+        "output"
+      ],
+      "additionalProperties": false
+    },
+    "fieldPair": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/id"
+        },
+        "target": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "source",
+        "target"
+      ],
+      "additionalProperties": false
+    },
+    "exchangeTrial": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "sourceType": {
+          "$ref": "#/$defs/localRef"
+        },
+        "targetType": {
+          "$ref": "#/$defs/localRef"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/fieldPair"
+          },
+          "minItems": 1,
+          "maxItems": 4096
+        },
+        "source": {
+          "type": "object"
+        },
+        "target": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "sourceType",
+        "targetType",
+        "fields",
+        "source",
+        "target"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

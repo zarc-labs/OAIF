@@ -337,5 +337,139 @@
         "value": "array\n"
       }
     ]
+  },
+  {
+    "id": "MX-025",
+    "expect": "ADMIT",
+    "set": [
+      {
+        "path": "/semanticLibrary/types/-",
+        "value": {
+          "id": "ClockStamp",
+          "kind": "record",
+          "fields": [
+            {
+              "name": "at",
+              "type": "timestamp",
+              "optional": false
+            }
+          ]
+        }
+      },
+      {
+        "path": "/interaction/queries/-",
+        "value": {
+          "id": "timedQuery",
+          "requestType": "ClockStamp",
+          "outcomes": [
+            {
+              "id": "success",
+              "kind": "success",
+              "payloadType": "ClockStamp"
+            },
+            {
+              "id": "unavailable",
+              "kind": "unavailable"
+            },
+            {
+              "id": "declined",
+              "kind": "declined"
+            }
+          ]
+        }
+      },
+      {
+        "path": "/interaction/queryHistories",
+        "value": [
+          {
+            "id": "timedRecord",
+            "query": "timedQuery",
+            "request": {
+              "at": {
+                "clock": "simulation",
+                "ticks": "25"
+              }
+            },
+            "complete": true,
+            "outcome": "success",
+            "payload": {
+              "at": {
+                "clock": "simulation",
+                "ticks": "26"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "MX-026",
+    "expect": "VALUE_CLOCK",
+    "set": [
+      {
+        "path": "/semanticLibrary/types/-",
+        "value": {
+          "id": "ClockStamp",
+          "kind": "record",
+          "fields": [
+            {
+              "name": "at",
+              "type": "timestamp",
+              "optional": false
+            }
+          ]
+        }
+      },
+      {
+        "path": "/interaction/queries/-",
+        "value": {
+          "id": "timedQuery",
+          "requestType": "ClockStamp",
+          "outcomes": [
+            {
+              "id": "success",
+              "kind": "success",
+              "payloadType": "ClockStamp"
+            },
+            {
+              "id": "unavailable",
+              "kind": "unavailable"
+            },
+            {
+              "id": "declined",
+              "kind": "declined"
+            }
+          ]
+        }
+      },
+      {
+        "path": "/interaction/queryHistories",
+        "value": [
+          {
+            "id": "timedRecord",
+            "query": "timedQuery",
+            "request": {
+              "at": {
+                "clock": "simulation",
+                "ticks": "25"
+              }
+            },
+            "complete": true,
+            "outcome": "success",
+            "payload": {
+              "at": {
+                "clock": "simulation",
+                "ticks": "26"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "path": "/interaction/queryHistories/0/request/at/clock",
+        "value": "unknown"
+      }
+    ]
   }
 ]

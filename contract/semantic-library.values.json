@@ -160,5 +160,27 @@
     ],
     "maxBytes": 3,
     "expect": "ADMIT"
+  },
+  {
+    "id": "SV-015",
+    "kind": "fixed-encode",
+    "type": "TemperatureFixed",
+    "input": {
+      "numerator": "-11",
+      "denominator": "20"
+    },
+    "rounding": "nearest-even",
+    "expect": "0"
+  },
+  {
+    "id": "SV-016",
+    "kind": "fixed-encode",
+    "type": "TemperatureFixed",
+    "input": {
+      "numerator": "-11",
+      "denominator": "20"
+    },
+    "rounding": "floor",
+    "expect": "-1"
   }
 ]

@@ -816,5 +816,350 @@
         }
       }
     ]
+  },
+  {
+    "id": "IQ-072",
+    "expect": "ADMIT",
+    "set": [
+      {
+        "path": "/queryHistories",
+        "value": [
+          {
+            "id": "queryRecord1",
+            "query": "sampleQuery",
+            "request": "sample-1",
+            "outcome": "sample",
+            "payload": {
+              "speed": "4039000000000000",
+              "flags": "1"
+            },
+            "complete": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "IQ-073",
+    "expect": "ADMIT",
+    "set": [
+      {
+        "path": "/queryHistories",
+        "value": [
+          {
+            "id": "queryRecord1",
+            "query": "sampleQuery",
+            "request": "sample-1",
+            "complete": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "IQ-074",
+    "expect": "ADMIT",
+    "set": [
+      {
+        "path": "/queryHistories",
+        "value": [
+          {
+            "id": "queryRecord1",
+            "query": "sampleQuery",
+            "request": "sample-1",
+            "complete": true,
+            "outcome": "noSample"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "IQ-075",
+    "expect": "IQ_QUERY_OUTCOME",
+    "set": [
+      {
+        "path": "/queryHistories",
+        "value": [
+          {
+            "id": "queryRecord1",
+            "query": "sampleQuery",
+            "request": "sample-1",
+            "outcome": "unknown",
+            "payload": {
+              "speed": "4039000000000000",
+              "flags": "1"
+            },
+            "complete": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "IQ-076",
+    "expect": "IQ_PAYLOAD",
+    "set": [
+      {
+        "path": "/queryHistories",
+        "value": [
+          {
+            "id": "queryRecord1",
+            "query": "sampleQuery",
+            "request": "sample-1",
+            "outcome": "noSample",
+            "payload": {
+              "speed": "4039000000000000",
+              "flags": "1"
+            },
+            "complete": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "IQ-077",
+    "expect": "IQ_COMPLETE",
+    "set": [
+      {
+        "path": "/queryHistories",
+        "value": [
+          {
+            "id": "queryRecord1",
+            "query": "sampleQuery",
+            "request": "sample-1",
+            "outcome": "sample",
+            "payload": {
+              "speed": "4039000000000000",
+              "flags": "1"
+            },
+            "complete": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "IQ-078",
+    "expect": "IQ_HISTORY_ID",
+    "set": [
+      {
+        "path": "/queryHistories",
+        "value": [
+          {
+            "id": "analysis1",
+            "query": "sampleQuery",
+            "request": "sample-1",
+            "outcome": "sample",
+            "payload": {
+              "speed": "4039000000000000",
+              "flags": "1"
+            },
+            "complete": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "IQ-079",
+    "expect": "IQ_HISTORY_REFERENCE",
+    "set": [
+      {
+        "path": "/queryHistories",
+        "value": [
+          {
+            "id": "queryRecord1",
+            "query": "unknown",
+            "request": "sample-1",
+            "outcome": "sample",
+            "payload": {
+              "speed": "4039000000000000",
+              "flags": "1"
+            },
+            "complete": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "IQ-080",
+    "expect": "VALUE_LENGTH",
+    "set": [
+      {
+        "path": "/queryHistories",
+        "value": [
+          {
+            "id": "queryRecord1",
+            "query": "sampleQuery",
+            "request": 12,
+            "outcome": "sample",
+            "payload": {
+              "speed": "4039000000000000",
+              "flags": "1"
+            },
+            "complete": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "IQ-081",
+    "expect": "VALUE_RECORD",
+    "set": [
+      {
+        "path": "/queryHistories",
+        "value": [
+          {
+            "id": "queryRecord1",
+            "query": "sampleQuery",
+            "request": "sample-1",
+            "outcome": "sample",
+            "payload": {},
+            "complete": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "IQ-082",
+    "expect": "ADMIT",
+    "set": [
+      {
+        "path": "/lifecycles/0/terminationPolicy",
+        "value": "finite"
+      }
+    ]
+  },
+  {
+    "id": "IQ-083",
+    "expect": "IQ_LIFECYCLE",
+    "set": [
+      {
+        "path": "/lifecycles/0/transitions/2",
+        "value": {
+          "id": "recover",
+          "from": "failed",
+          "to": "failed",
+          "trigger": "recover"
+        }
+      },
+      {
+        "path": "/lifecycleHistories/0/transitions",
+        "value": [
+          "start",
+          "finish"
+        ]
+      },
+      {
+        "path": "/lifecycles/0/terminationPolicy",
+        "value": "finite"
+      }
+    ]
+  },
+  {
+    "id": "IQ-084",
+    "expect": "ADMIT",
+    "set": [
+      {
+        "path": "/lifecycles/0/transitions/2",
+        "value": {
+          "id": "recover",
+          "from": "failed",
+          "to": "failed",
+          "trigger": "recover"
+        }
+      },
+      {
+        "path": "/lifecycleHistories/0/transitions",
+        "value": [
+          "start",
+          "finish"
+        ]
+      },
+      {
+        "path": "/lifecycles/0/terminationPolicy",
+        "value": "mixed"
+      },
+      {
+        "path": "/lifecycles/0/nonterminatingStates",
+        "value": [
+          "failed"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "IQ-085",
+    "expect": "IQ_LIFECYCLE",
+    "set": [
+      {
+        "path": "/lifecycles/0/transitions/2",
+        "value": {
+          "id": "recover",
+          "from": "failed",
+          "to": "failed",
+          "trigger": "recover"
+        }
+      },
+      {
+        "path": "/lifecycleHistories/0/transitions",
+        "value": [
+          "start",
+          "finish"
+        ]
+      },
+      {
+        "path": "/lifecycles/0/terminationPolicy",
+        "value": "mixed"
+      },
+      {
+        "path": "/lifecycles/0/nonterminatingStates",
+        "value": [
+          "idle"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "IQ-086",
+    "expect": "ADMIT",
+    "set": [
+      {
+        "path": "/lifecycles/0/terminationPolicy",
+        "value": "continuous"
+      },
+      {
+        "path": "/lifecycles/0/terminal",
+        "value": []
+      },
+      {
+        "path": "/lifecycleHistories/0/complete",
+        "value": false
+      },
+      {
+        "path": "/lifecycles/0/transitions/-",
+        "value": {
+          "id": "restart",
+          "from": "complete",
+          "to": "idle",
+          "trigger": "restart"
+        }
+      }
+    ]
+  },
+  {
+    "id": "IQ-087",
+    "expect": "IQ_LIFECYCLE",
+    "set": [
+      {
+        "path": "/lifecycles/0/terminationPolicy",
+        "value": "continuous"
+      }
+    ]
   }
 ]

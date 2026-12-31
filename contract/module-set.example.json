@@ -10,7 +10,7 @@
   "semanticLibrary": {
     "format": "oaif.semantic-library/1",
     "library": "org.example.vehicleMeasurements",
-    "version": "1.0.0",
+    "version": "1.3.0",
     "units": [
       {
         "id": "metresPerSecond",
@@ -227,7 +227,7 @@
     "version": "1.0.0",
     "library": {
       "id": "org.example.vehicleMeasurements",
-      "version": "1.0.0"
+      "version": "1.3.0"
     },
     "groups": [
       {
