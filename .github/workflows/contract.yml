@@ -18,10 +18,14 @@ jobs:
         with:
           path: specification
           persist-credentials: false
+      - name: Read verifier revision from release inventory
+        id: verifier
+        run: |
+          python3 -c 'import json; print("revision=" + json.load(open("specification/release.json"))["dependencies"]["verifierRevision"])' >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: zarc-labs/OAIF-verification
-          ref: 19d4a6b31eef0c9dc74fa9625af7a383de87bf92
+          ref: ${{ steps.verifier.outputs.revision }}
           path: verification
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0

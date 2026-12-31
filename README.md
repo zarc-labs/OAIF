@@ -18,4 +18,4 @@ The [complete reference module set](contract/module-set.extended.example.json) d
 
 The contract defines engineering declarations and their admission rules. It does not provide a runtime, middleware, device drivers, SDK, deployment system, physical safety qualification, or technology-specific interoperability guarantee. Cross-library resolution, cross-clock conversion, operational interaction histories, and named technology mappings are outside the defined language. Consumers must refuse unsupported documents rather than infer meanings.
 
-Publication requires the actual evidence and decisions described in [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md). See [release.json](release.json) for the tracked artifact inventory and current decision state.
+The companion verifier exercises the portable declaration, exact-value and JSON encoding cases. Publication requires the actual evidence and decisions described in [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md). See [release.json](release.json) for the tracked artifact inventory and current decision state.

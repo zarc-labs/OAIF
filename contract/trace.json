@@ -5,7 +5,9 @@
     "cases": [
       "SL-001",
       "SL-016"
-    ]
+    ],
+    "document": "SEMANTICS.md",
+    "schemaFile": "semantic-library.schema.json"
   },
   {
     "rule": "SL-R02",
@@ -22,7 +24,9 @@
       "SL-028",
       "SL-029",
       "SL-031"
-    ]
+    ],
+    "document": "SEMANTICS.md",
+    "schemaFile": "semantic-library.schema.json"
   },
   {
     "rule": "SL-R03",
@@ -34,7 +38,9 @@
       "SL-018",
       "SL-025",
       "SL-027"
-    ]
+    ],
+    "document": "SEMANTICS.md",
+    "schemaFile": "semantic-library.schema.json"
   },
   {
     "rule": "SL-R04",
@@ -43,7 +49,9 @@
       "SL-001",
       "SL-009",
       "SL-022"
-    ]
+    ],
+    "document": "SEMANTICS.md",
+    "schemaFile": "semantic-library.schema.json"
   },
   {
     "rule": "SL-R05",
@@ -56,7 +64,9 @@
       "SL-019",
       "SL-030",
       "SL-032"
-    ]
+    ],
+    "document": "SEMANTICS.md",
+    "schemaFile": "semantic-library.schema.json"
   },
   {
     "rule": "SL-R06",
@@ -66,7 +76,9 @@
       "SL-012",
       "SL-013",
       "SL-017"
-    ]
+    ],
+    "document": "SEMANTICS.md",
+    "schemaFile": "semantic-library.schema.json"
   },
   {
     "rule": "SL-R07",
@@ -76,7 +88,9 @@
       "SL-020",
       "SL-023",
       "SL-033"
-    ]
+    ],
+    "document": "SEMANTICS.md",
+    "schemaFile": "semantic-library.schema.json"
   },
   {
     "rule": "SL-R08",
@@ -88,7 +102,9 @@
       "SV-012",
       "SV-013",
       "SV-014"
-    ]
+    ],
+    "document": "SEMANTICS.md",
+    "schemaFile": "semantic-library.schema.json"
   },
   {
     "rule": "SL-R09",
@@ -104,7 +120,9 @@
       "SV-008",
       "SV-009",
       "SV-010"
-    ]
+    ],
+    "document": "SEMANTICS.md",
+    "schemaFile": "semantic-library.schema.json"
   },
   {
     "rule": "SL-IDENTITY",
@@ -112,7 +130,9 @@
     "cases": [
       "SL-001",
       "SL-021"
-    ]
+    ],
+    "document": "SEMANTICS.md",
+    "schemaFile": "semantic-library.schema.json"
   },
   {
     "rule": "CP-R01",
@@ -313,7 +333,9 @@
     "cases": [
       "IQ-001",
       "IQ-002"
-    ]
+    ],
+    "document": "INTERACTION.md",
+    "schemaFile": "interaction.schema.json"
   },
   {
     "rule": "IQ-R02",
@@ -323,7 +345,9 @@
       "IQ-003",
       "IQ-009",
       "IQ-014"
-    ]
+    ],
+    "document": "INTERACTION.md",
+    "schemaFile": "interaction.schema.json"
   },
   {
     "rule": "IQ-R03",
@@ -333,7 +357,9 @@
       "IQ-007",
       "IQ-008",
       "IQ-010"
-    ]
+    ],
+    "document": "INTERACTION.md",
+    "schemaFile": "interaction.schema.json"
   },
   {
     "rule": "IQ-R04",
@@ -343,7 +369,9 @@
       "IQ-004",
       "IQ-005",
       "IQ-006"
-    ]
+    ],
+    "document": "INTERACTION.md",
+    "schemaFile": "interaction.schema.json"
   },
   {
     "rule": "IQ-R05",
@@ -353,7 +381,9 @@
       "IQ-011",
       "IQ-012",
       "IQ-013"
-    ]
+    ],
+    "document": "INTERACTION.md",
+    "schemaFile": "interaction.schema.json"
   },
   {
     "rule": "BM-R01",
@@ -361,7 +391,9 @@
     "cases": [
       "BM-001",
       "BM-002"
-    ]
+    ],
+    "document": "REPRESENTATIONS.md",
+    "schemaFile": "representations.schema.json"
   },
   {
     "rule": "BM-R02",
@@ -370,7 +402,9 @@
       "BM-001",
       "BM-004",
       "BM-005"
-    ]
+    ],
+    "document": "REPRESENTATIONS.md",
+    "schemaFile": "representations.schema.json"
   },
   {
     "rule": "BM-R03",
@@ -378,7 +412,9 @@
     "cases": [
       "BM-001",
       "BM-003"
-    ]
+    ],
+    "document": "REPRESENTATIONS.md",
+    "schemaFile": "representations.schema.json"
   },
   {
     "rule": "BM-R04",
@@ -389,7 +425,9 @@
       "BM-008",
       "BM-009",
       "BM-012"
-    ]
+    ],
+    "document": "REPRESENTATIONS.md",
+    "schemaFile": "representations.schema.json"
   },
   {
     "rule": "BM-R05",
@@ -400,7 +438,9 @@
       "BM-010",
       "BM-011",
       "BM-013"
-    ]
+    ],
+    "document": "REPRESENTATIONS.md",
+    "schemaFile": "representations.schema.json"
   },
   {
     "rule": "MS-R06",
@@ -412,7 +452,9 @@
       "MX-005",
       "MX-007",
       "MX-009"
-    ]
+    ],
+    "document": "MODULE-SET.md",
+    "schemaFile": "module-set.schema.json"
   },
   {
     "rule": "MS-R07",
@@ -424,7 +466,9 @@
       "MX-006",
       "MX-008",
       "MX-009"
-    ]
+    ],
+    "document": "MODULE-SET.md",
+    "schemaFile": "module-set.schema.json"
   },
   {
     "rule": "EN-R01",

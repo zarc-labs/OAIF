@@ -8,6 +8,7 @@ Apply the JSON parsing conventions in ENCODING.md and JSON Schema 2020-12 agains
 
 | Rule | Normative requirement | Refusal |
 |---|---|---|
+| SL-IDENTITY | The format token shall match the semantic library schema and shall not be inferred from a product release version. | SCHEMA |
 | SL-R01 | IDs are unique separately in units, quantities, frames and types. | SEM_DUPLICATE_ID |
 | SL-R02 | Symbol values are unique, symbol names unique, and values lie in [0, 2^bits - 1]. A flag value has exactly one set bit. The decimal string denotes the integer exactly, including values above 2^53. | SEM_DUPLICATE_SYMBOL_VALUE, SEM_DUPLICATE_SYMBOL_NAME, SEM_SYMBOL_BOUND, SEM_FLAG_BIT |
 | SL-R03 | A rational signed numerator lies in signed 64-bit range; positive numerator and denominator lie within unsigned 64-bit range. Denominator is positive. Reduce the ratio to lowest terms; canonical zero is 0/1. Apply the same rules to unit scale/offset and fixed scale/offset. | SEM_RATIONAL_BOUND, SEM_RATIONAL_REDUCED |
