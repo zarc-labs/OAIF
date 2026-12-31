@@ -492,5 +492,102 @@
       "EN-005",
       "EN-006"
     ]
+  },
+  {
+    "rule": "EP-R01",
+    "document": "ENGINEERING-PACKAGE.md",
+    "cases": [
+      "EP-001",
+      "EP-002",
+      "EP-024"
+    ]
+  },
+  {
+    "rule": "EP-R02",
+    "document": "ENGINEERING-PACKAGE.md",
+    "cases": [
+      "EP-001",
+      "EP-003",
+      "EP-004",
+      "EP-020",
+      "EP-021",
+      "EP-023"
+    ]
+  },
+  {
+    "rule": "EP-R03",
+    "document": "ENGINEERING-PACKAGE.md",
+    "cases": [
+      "EP-001",
+      "EP-005",
+      "EP-006",
+      "EP-025",
+      "EP-028",
+      "EP-029",
+      "EP-032"
+    ]
+  },
+  {
+    "rule": "EP-R04",
+    "document": "ENGINEERING-PACKAGE.md",
+    "cases": [
+      "EP-001",
+      "EP-007",
+      "EP-008",
+      "EP-009",
+      "EP-010",
+      "EP-022",
+      "EP-023"
+    ]
+  },
+  {
+    "rule": "EP-R05",
+    "document": "ENGINEERING-PACKAGE.md",
+    "cases": [
+      "EP-001",
+      "EP-011",
+      "EP-012"
+    ]
+  },
+  {
+    "rule": "EP-R06",
+    "document": "ENGINEERING-PACKAGE.md",
+    "cases": [
+      "EP-001",
+      "EP-013",
+      "EP-014",
+      "EP-031"
+    ]
+  },
+  {
+    "rule": "EP-R07",
+    "document": "ENGINEERING-PACKAGE.md",
+    "cases": [
+      "EP-001",
+      "EP-015",
+      "EP-016",
+      "EP-017",
+      "EP-030"
+    ]
+  },
+  {
+    "rule": "EP-R08",
+    "document": "ENGINEERING-PACKAGE.md",
+    "cases": [
+      "EP-001",
+      "EP-018",
+      "EP-019",
+      "EP-026",
+      "EP-027"
+    ]
+  },
+  {
+    "rule": "EP-R09",
+    "document": "ENGINEERING-PACKAGE.md",
+    "cases": [
+      "EP-001",
+      "EP-004",
+      "EP-021"
+    ]
   }
 ]

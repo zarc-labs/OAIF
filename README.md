@@ -4,6 +4,7 @@ OAIF is a contract-only specification for portable engineering information. The 
 
 ## Normative specification
 
+- [Engineering package and component passport](contract/ENGINEERING-PACKAGE.md) — [schema](contract/engineering-package.schema.json) and [example](contract/engineering-package.example.json).
 - [JSON encoding](contract/ENCODING.md).
 - [Contract entry point and profile selection](contract/MODULE-SET.md) — [module-set schema](contract/module-set.schema.json).
 - [Semantic library](contract/SEMANTICS.md) — named types, exact numerical values, quantities, units and frames.
@@ -16,6 +17,6 @@ The [complete reference module set](contract/module-set.extended.example.json) d
 
 ## Scope
 
-The contract defines engineering declarations and their admission rules. It does not provide a runtime, middleware, device drivers, SDK, deployment system, physical safety qualification, or technology-specific interoperability guarantee. Cross-library resolution, cross-clock conversion, operational interaction histories, and named technology mappings are outside the defined language. Consumers must refuse unsupported documents rather than infer meanings.
+The contract defines engineering declarations and their admission rules. It does not provide a runtime, middleware, device drivers, SDK, deployment system, physical safety qualification, or technology-specific interoperability guarantee. Cross-library named-type resolution, cross-clock conversion, operational interaction histories, and named technology mappings are outside the defined language. Consumers must refuse unsupported documents rather than infer meanings.
 
 The companion verifier exercises the portable declaration, exact-value and JSON encoding cases. Publication requires the actual evidence and decisions described in [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md). See [release.json](release.json) for the tracked artifact inventory and current decision state.

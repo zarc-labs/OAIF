@@ -1,0 +1,370 @@
+[
+  {
+    "id": "EP-001",
+    "set": [],
+    "expect": "ADMIT"
+  },
+  {
+    "id": "EP-002",
+    "set": [
+      {
+        "path": "/id",
+        "value": "org.other.lab"
+      }
+    ],
+    "expect": "EP_NAMESPACE"
+  },
+  {
+    "id": "EP-003",
+    "set": [
+      {
+        "path": "/artifacts/0/id",
+        "value": "org.example.other"
+      }
+    ],
+    "expect": "EP_ARTIFACT_IDENTITY"
+  },
+  {
+    "id": "EP-004",
+    "set": [
+      {
+        "path": "/artifacts/0/digest",
+        "value": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    ],
+    "expect": "EP_DIGEST"
+  },
+  {
+    "id": "EP-005",
+    "set": [
+      {
+        "path": "/passports/0/component/artifact/digest",
+        "value": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    ],
+    "expect": "EP_ARTIFACT_REFERENCE"
+  },
+  {
+    "id": "EP-006",
+    "set": [
+      {
+        "path": "/artifacts/0/dependsOn",
+        "value": [
+          {
+            "id": "org.example.virtualEngineering",
+            "version": "1.0.0",
+            "digest": "3486f642222dff976010c186ceaf543e1b1334dfe05ddfcf79763f9ebbd87758"
+          }
+        ]
+      }
+    ],
+    "expect": "EP_DEPENDENCY_CYCLE"
+  },
+  {
+    "id": "EP-007",
+    "set": [
+      {
+        "path": "/passports/0/component/id",
+        "value": "Unknown"
+      }
+    ],
+    "expect": "EP_COMPONENT"
+  },
+  {
+    "id": "EP-008",
+    "set": [
+      {
+        "path": "/passports/0/capabilities/0/port",
+        "value": "Unknown"
+      }
+    ],
+    "expect": "EP_PORT"
+  },
+  {
+    "id": "EP-009",
+    "set": [
+      {
+        "path": "/passports/0/capabilities/0/direction",
+        "value": "required"
+      }
+    ],
+    "expect": "EP_DIRECTION"
+  },
+  {
+    "id": "EP-010",
+    "set": [
+      {
+        "path": "/passports/0/capabilities",
+        "value": [
+          {
+            "id": "sample-speed",
+            "description": "Supplies a synthetic speed sample",
+            "port": "speed",
+            "direction": "provided"
+          },
+          {
+            "id": "sample-speed",
+            "description": "Supplies a synthetic speed sample",
+            "port": "speed",
+            "direction": "provided"
+          }
+        ]
+      }
+    ],
+    "expect": "EP_CAPABILITY_ID"
+  },
+  {
+    "id": "EP-011",
+    "set": [
+      {
+        "path": "/requirements/0/subject",
+        "value": "org.example.unknown"
+      }
+    ],
+    "expect": "EP_REQUIREMENT_SUBJECT"
+  },
+  {
+    "id": "EP-012",
+    "set": [
+      {
+        "path": "/requirements/0/capability",
+        "value": "unknown"
+      }
+    ],
+    "expect": "EP_REQUIREMENT_CAPABILITY"
+  },
+  {
+    "id": "EP-013",
+    "set": [
+      {
+        "path": "/assessments/0/requirement",
+        "value": "unknown"
+      }
+    ],
+    "expect": "EP_ASSESSMENT_REQUIREMENT"
+  },
+  {
+    "id": "EP-014",
+    "set": [
+      {
+        "path": "/assessments/0/subject",
+        "value": "org.example.unknown"
+      }
+    ],
+    "expect": "EP_ASSESSMENT_SUBJECT"
+  },
+  {
+    "id": "EP-015",
+    "set": [
+      {
+        "path": "/evidence/0/assessment",
+        "value": "unknown"
+      }
+    ],
+    "expect": "EP_EVIDENCE_ASSESSMENT"
+  },
+  {
+    "id": "EP-016",
+    "set": [
+      {
+        "path": "/evidence/0/observed",
+        "value": "not-satisfied"
+      }
+    ],
+    "expect": "EP_EVIDENCE_OUTCOME"
+  },
+  {
+    "id": "EP-017",
+    "set": [
+      {
+        "path": "/passports/0/evidence",
+        "value": [
+          "unknown"
+        ]
+      }
+    ],
+    "expect": "EP_PASSPORT_EVIDENCE"
+  },
+  {
+    "id": "EP-018",
+    "set": [
+      {
+        "path": "/decisions/0/evidence",
+        "value": "unknown"
+      }
+    ],
+    "expect": "EP_DECISION_EVIDENCE"
+  },
+  {
+    "id": "EP-019",
+    "set": [
+      {
+        "path": "/decisions/0/outcome",
+        "value": "accepted"
+      }
+    ],
+    "expect": "EP_DECISION_ACCEPTANCE"
+  },
+  {
+    "id": "EP-020",
+    "set": [
+      {
+        "path": "/format",
+        "value": "oaif.unknown/1"
+      }
+    ],
+    "expect": "SCHEMA"
+  },
+  {
+    "id": "EP-021",
+    "set": [
+      {
+        "path": "/artifacts/0/digest",
+        "value": "not-a-digest"
+      }
+    ],
+    "expect": "SCHEMA"
+  },
+  {
+    "id": "EP-022",
+    "set": [],
+    "remove": [
+      "/passports/0/assumptions"
+    ],
+    "expect": "SCHEMA"
+  },
+  {
+    "id": "EP-023",
+    "set": [
+      {
+        "path": "/requirements/-",
+        "value": {
+          "id": "REQ-SAMPLE",
+          "subject": "org.example.sample-source",
+          "statement": "The fictional sample source shall provide the declared speed observation capability.",
+          "capability": "sample-speed"
+        }
+      }
+    ],
+    "expect": "EP_DUPLICATE"
+  },
+  {
+    "id": "EP-024",
+    "set": [
+      {
+        "path": "/passports/0/id",
+        "value": "org.other.source"
+      }
+    ],
+    "expect": "EP_NAMESPACE"
+  },
+  {
+    "id": "EP-025",
+    "set": [
+      {
+        "path": "/passports/0/models",
+        "value": [
+          {
+            "id": "org.example.virtualEngineering",
+            "version": "2.0.0",
+            "digest": "3486f642222dff976010c186ceaf543e1b1334dfe05ddfcf79763f9ebbd87758"
+          }
+        ]
+      }
+    ],
+    "expect": "EP_ARTIFACT_REFERENCE"
+  },
+  {
+    "id": "EP-026",
+    "set": [
+      {
+        "path": "/decisions/0/subject",
+        "value": "org.example.unknown"
+      }
+    ],
+    "expect": "EP_DECISION_SUBJECT"
+  },
+  {
+    "id": "EP-027",
+    "set": [
+      {
+        "path": "/decisions",
+        "value": []
+      }
+    ],
+    "expect": "ADMIT"
+  },
+  {
+    "id": "EP-028",
+    "set": [
+      {
+        "path": "/artifacts/1/dependsOn",
+        "value": [
+          {
+            "id": "org.example.virtualEngineering",
+            "version": "1.0.0",
+            "digest": "3486f642222dff976010c186ceaf543e1b1334dfe05ddfcf79763f9ebbd87758"
+          }
+        ]
+      }
+    ],
+    "expect": "EP_DEPENDENCY_CYCLE"
+  },
+  {
+    "id": "EP-029",
+    "set": [],
+    "remove": [
+      "/artifacts/1"
+    ],
+    "expect": "EP_ARTIFACT_REFERENCE"
+  },
+  {
+    "id": "EP-030",
+    "set": [
+      {
+        "path": "/evidence/0/artifact",
+        "value": {
+          "id": "org.partner.semanticCatalog",
+          "version": "1.0.0",
+          "digest": "dc889c955565ead2be6e2776bc8940eabb6c2b2d1b88b9fc6abc9c5f436c7ee2"
+        }
+      }
+    ],
+    "expect": "EP_EVIDENCE_ARTIFACT"
+  },
+  {
+    "id": "EP-031",
+    "set": [
+      {
+        "path": "/assessments/0/artifact",
+        "value": {
+          "id": "org.partner.semanticCatalog",
+          "version": "1.0.0",
+          "digest": "dc889c955565ead2be6e2776bc8940eabb6c2b2d1b88b9fc6abc9c5f436c7ee2"
+        }
+      }
+    ],
+    "expect": "EP_ASSESSMENT_ARTIFACT"
+  },
+  {
+    "id": "EP-032",
+    "set": [
+      {
+        "path": "/artifacts/0/dependsOn",
+        "value": [
+          {
+            "id": "org.partner.semanticCatalog",
+            "version": "1.0.0",
+            "digest": "dc889c955565ead2be6e2776bc8940eabb6c2b2d1b88b9fc6abc9c5f436c7ee2"
+          },
+          {
+            "id": "org.partner.semanticCatalog",
+            "version": "1.0.0",
+            "digest": "dc889c955565ead2be6e2776bc8940eabb6c2b2d1b88b9fc6abc9c5f436c7ee2"
+          }
+        ]
+      }
+    ],
+    "expect": "EP_DUPLICATE"
+  }
+]

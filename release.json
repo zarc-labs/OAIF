@@ -20,6 +20,10 @@
     "contract/composition.schema.json": "normative",
     "contract/encoding.cases.json": "conformance",
     "contract/ENCODING.md": "normative",
+    "contract/engineering-package.cases.json": "conformance",
+    "contract/engineering-package.example.json": "informative",
+    "contract/ENGINEERING-PACKAGE.md": "normative",
+    "contract/engineering-package.schema.json": "normative",
     "contract/interaction.cases.json": "conformance",
     "contract/interaction.example.json": "informative",
     "contract/INTERACTION.md": "normative",
@@ -58,16 +62,16 @@
   },
   "evidence": {
     "structuralRegression": {
-      "observedMatches": 122,
-      "expected": 122,
+      "observedMatches": 154,
+      "expected": 154,
       "scope": "same-author development-time structural checks of contract files; hosted CI pending"
     },
     "semanticRegression": {
-      "declarationMatches": 122,
-      "declarationCases": 122,
+      "declarationMatches": 154,
+      "declarationCases": 154,
       "valueMatches": 23,
       "valueCases": 23,
-      "scope": "same-author companion checker over the native portable corpus; independent semantic coverage and hosted execution not asserted"
+      "scope": "same-author companion checker over native portable corpus; independent semantic coverage and hosted execution not asserted"
     },
     "independentImplementation": "NOT RUN",
     "consumerAcceptance": "NOT RUN",
@@ -77,11 +81,16 @@
       "scope": "same-author development-time parsing cases; hosted CI pending"
     },
     "traceability": {
-      "cases": 155,
-      "rules": 42
+      "cases": 187,
+      "rules": 51
+    },
+    "engineeringPackage": {
+      "expected": 32,
+      "observedMatches": 32,
+      "scope": "Same-author portable declaration corpus; actual supplier evidence, independent acceptance and product realization not established."
     }
   },
   "dependencies": {
-    "verifierRevision": "d818646d12b13d2d8e169b29655c485bc33780ad"
+    "verifierRevision": "c1c589ff69bfc08af67e5dce51a0f02bd8856d51"
   }
 }

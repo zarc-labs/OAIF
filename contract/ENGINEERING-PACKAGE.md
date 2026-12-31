@@ -1,0 +1,29 @@
+# Engineering package and component passport
+
+The engineering package is a native portable contract format. It brings complete module-set documents, component passports, requirements, assessments, evidence declarations and recorded engineering decisions together. It is not a runtime, repository service, global identity authority, supplier approval, or distribution of executable software.
+
+Validate engineering-package.schema.json and resolve its module-set reference from the same supplied specification. Then apply the following rules in order. All embedded module sets remain subject to every rule of MODULE-SET.md. References identify admitted contents, not mutable paths.
+
+| Rule | Requirement |
+|---|---|
+| EP-R01 | Package ID shall begin with its declared organization namespace followed by a dot. Passport ID shall likewise begin with its declared organization namespace followed by a dot (EP_NAMESPACE). Namespace ownership is a declaration, not proof of organizational authority. |
+| EP-R02 | Each artifact shall have a unique (ID, version) pair. Its ID and version shall equal those of its embedded module set (EP_DUPLICATE, EP_ARTIFACT_IDENTITY). Its digest shall equal the canonical document digest defined below (EP_DIGEST). Apply complete module-set admission (EP_MODULE). |
+| EP-R03 | Every artifact reference shall resolve by the exact (ID, version, digest) triple to an admitted embedded artifact (EP_ARTIFACT_REFERENCE). Dependency references shall be unique and acyclic (EP_DUPLICATE, EP_DEPENDENCY_CYCLE). Dependency relationships do not import named types implicitly across semantic libraries. |
+| EP-R04 | Passport, requirement, assessment, evidence and decision IDs shall be unique within their respective tables (EP_DUPLICATE). A passport shall reference an exact component ID and version in the admitted composition of its selected artifact (EP_COMPONENT). Its capability IDs shall be unique and their ports shall resolve to the component's declared ports (EP_CAPABILITY_ID, EP_PORT). A provided capability references an out port and a required capability references an in port (EP_DIRECTION). Model references resolve as artifact references under EP-R03. |
+| EP-R05 | Each requirement shall identify a passport and one of its declared capabilities (EP_REQUIREMENT_SUBJECT, EP_REQUIREMENT_CAPABILITY). Statements and assumptions/guarantees are descriptive, not executable predicates. |
+| EP-R06 | Each assessment shall reference a requirement and exactly its subject passport and component artifact (EP_ASSESSMENT_REQUIREMENT, EP_ASSESSMENT_SUBJECT, EP_ASSESSMENT_ARTIFACT). Its expected outcome is explicit. Configuration and method are descriptive; no reproducible test run follows automatically. |
+| EP-R07 | Each evidence declaration shall reference an assessment and its exact artifact (EP_EVIDENCE_ASSESSMENT, EP_EVIDENCE_ARTIFACT). Outcome shall match the equality of expected and observed values (EP_EVIDENCE_OUTCOME). A passport's evidence references shall resolve to assessments of that passport (EP_PASSPORT_EVIDENCE). Provenance basis distinguishes synthetic from measured declarations; neither is independently verified by admission. |
+| EP-R08 | A decision shall reference a matching subject, assessment and evidence item (EP_DECISION_SUBJECT, EP_DECISION_EVIDENCE). Accepted requires a recorded-review basis, measured evidence, expected and observed satisfied, and matched outcome (EP_DECISION_ACCEPTANCE). A synthetically described or structurally admitted decision is not independently authorized. Reviewer identity and the underlying act require evidence outside this language. |
+| EP-R09 | Canonical artifact identity is defined for the restricted document value domain below; unsupported value forms refuse (EP_CANONICAL_DOMAIN). Identity is not proof of provenance or permission. |
+
+## Canonical artifact identity
+
+The canonical domain is a JSON value consisting only of objects with unique Unicode scalar-string keys, arrays, Unicode scalar strings, booleans, null, and exact integer numbers within the inclusive interval from negative 9007199254740991 to positive 9007199254740991. Larger integer semantics use decimal string fields as already defined. Non-integer numbers are outside this module's canonical artifact domain.
+
+Serialize recursively: sort object keys by Unicode scalar sequence, preserve array order, omit insignificant whitespace, use lowercase true/false/null, and decimal integer spelling without leading zeroes or negative zero. Quote strings using double quotes; escape quotation marks, backslashes, the standard short escapes for U+0008, U+0009, U+000A, U+000C and U+000D. Encode other control characters and all characters above U+007E as lowercase four-digit Unicode escapes (supplementary scalars as surrogate pairs). Do not escape a solidus. The canonical bytes are ASCII, with no trailing newline. The artifact digest is the lowercase hexadecimal SHA-256 digest of these bytes. This rule specifies content identity for this module; it does not canonicalize arbitrary artifacts or establish authenticity.
+
+## Scope of the example
+
+engineering-package.example.json contains two synthetic module-set artifacts, a declared cross-artifact dependency, one virtual component passport, a descriptive requirement and assessment, synthetic evidence and a deferred synthetic decision. No actual supplier, measured result, or independent reviewer is represented. engineering-package.cases.json applies JSON Pointer set operations followed by removes to the example. SCHEMA is structural refusal; EP_* is semantic refusal; ADMIT means both passes. A declared evidence match is not a test execution.
+
+No cross-library named-type linking, physical model attachment format, quantified assume-guarantee calculus, actual measurement, automated decision, or product release authorization is specified here.
