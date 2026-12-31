@@ -12,3 +12,23 @@ Required before publishing:
 - Publication owner authorizes the exact revision and distribution.
 
 The product's sole version source is VERSION. Neither a green CI result nor a version declaration alone constitutes publication permission. Unimplemented future extensions are not a claim of the current specification. Unsupported documents are refused rather than interpreted using undocumented behavior.
+
+## Candidate promotion
+
+1. Reconcile all tracked paths against the artifact inventory, validate the
+   local schema references and run the pinned companion verifier against the
+   exact proposed source. Do not treat an earlier revision's results as evidence
+   of this candidate.
+2. Submit the proposed revision for the required repository review and CI
+   checks. Integrate it into main and confirm the hosted checks on the final
+   revision. If pre-main is retained, synchronize it to that same commit.
+3. Record the separate independent implementation and review, rights decision
+   and exact-subject owner authorization required above. Do not convert an
+   absent or deferred decision into approval.
+4. Only after every required gate is satisfied, create the release tag for the
+   identity in VERSION on that exact approved main revision. Verify the tag
+   and the distributed files against the approved inventory. Preserve historical
+   tags and publication evidence; do not silently replace an older release.
+
+A candidate with pending decisions remains a candidate, even when its portable
+corpus passes. A repository cleanup or closed issue is not release authorization.

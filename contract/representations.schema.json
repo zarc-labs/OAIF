@@ -10,11 +10,11 @@
     },
     "id": {
       "type": "string",
-      "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+      "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
     },
     "version": {
       "type": "string",
-      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?![\\s\\S])"
     },
     "library": {
       "$ref": "#/$defs/library"
@@ -49,11 +49,11 @@
       "properties": {
         "id": {
           "type": "string",
-          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
         },
         "version": {
           "type": "string",
-          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?![\\s\\S])"
         }
       },
       "required": [
@@ -63,7 +63,7 @@
     },
     "id": {
       "type": "string",
-      "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+      "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
     },
     "mapping": {
       "type": "object",
@@ -71,11 +71,11 @@
       "properties": {
         "id": {
           "type": "string",
-          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
         },
         "type": {
           "type": "string",
-          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
         },
         "representation": {
           "enum": [
@@ -121,11 +121,11 @@
       "properties": {
         "id": {
           "type": "string",
-          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
         },
         "mapping": {
           "type": "string",
-          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
         },
         "input": {},
         "outcome": {

@@ -488,5 +488,35 @@
       }
     ],
     "expect": "SEM_RATIONAL_BOUND"
+  },
+  {
+    "id": "SL-044",
+    "expect": "SCHEMA",
+    "set": [
+      {
+        "path": "/types/0/symbols/1/value",
+        "value": "18446744073709551615\n"
+      }
+    ]
+  },
+  {
+    "id": "SL-045",
+    "expect": "SCHEMA",
+    "set": [
+      {
+        "path": "/units/0/scale/numerator",
+        "value": "1\n"
+      }
+    ]
+  },
+  {
+    "id": "SL-046",
+    "expect": "SCHEMA",
+    "set": [
+      {
+        "path": "/library",
+        "value": "org.example.vehicleMeasurements\n"
+      }
+    ]
   }
 ]

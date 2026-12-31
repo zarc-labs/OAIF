@@ -9,17 +9,17 @@
     },
     "namespace": {
       "type": "string",
-      "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*){1,15}$",
+      "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*){1,15}(?![\\s\\S])",
       "maxLength": 192
     },
     "id": {
       "type": "string",
-      "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*){1,15}$",
+      "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*){1,15}(?![\\s\\S])",
       "maxLength": 192
     },
     "version": {
       "type": "string",
-      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?![\\s\\S])"
     },
     "artifacts": {
       "type": "array",
@@ -89,15 +89,15 @@
       "properties": {
         "id": {
           "type": "string",
-          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
         },
         "version": {
           "type": "string",
-          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?![\\s\\S])"
         },
         "digest": {
           "type": "string",
-          "pattern": "^[0-9a-f]{64}$"
+          "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
         }
       },
       "required": [
@@ -112,15 +112,15 @@
       "properties": {
         "id": {
           "type": "string",
-          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
         },
         "version": {
           "type": "string",
-          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?![\\s\\S])"
         },
         "digest": {
           "type": "string",
-          "pattern": "^[0-9a-f]{64}$"
+          "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
         },
         "document": {
           "$ref": "urn:oaif:module-set:1"
@@ -151,11 +151,11 @@
         },
         "id": {
           "type": "string",
-          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
         },
         "version": {
           "type": "string",
-          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?![\\s\\S])"
         }
       },
       "required": [
@@ -170,7 +170,7 @@
       "properties": {
         "id": {
           "type": "string",
-          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
         },
         "description": {
           "type": "string",
@@ -179,7 +179,7 @@
         },
         "port": {
           "type": "string",
-          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
         },
         "direction": {
           "enum": [
@@ -201,19 +201,19 @@
       "properties": {
         "id": {
           "type": "string",
-          "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*){1,15}$",
+          "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*){1,15}(?![\\s\\S])",
           "maxLength": 192
         },
         "version": {
           "type": "string",
-          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?![\\s\\S])"
         },
         "component": {
           "$ref": "#/$defs/component"
         },
         "organization": {
           "type": "string",
-          "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*){1,15}$",
+          "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*){1,15}(?![\\s\\S])",
           "maxLength": 192
         },
         "maturity": {
@@ -283,7 +283,7 @@
           "type": "array",
           "items": {
             "type": "string",
-            "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+            "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
           },
           "minItems": 0,
           "maxItems": 4096
@@ -310,11 +310,11 @@
       "properties": {
         "id": {
           "type": "string",
-          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
         },
         "subject": {
           "type": "string",
-          "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*){1,15}$",
+          "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*){1,15}(?![\\s\\S])",
           "maxLength": 192
         },
         "statement": {
@@ -324,7 +324,7 @@
         },
         "capability": {
           "type": "string",
-          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
         }
       },
       "required": [
@@ -340,15 +340,15 @@
       "properties": {
         "id": {
           "type": "string",
-          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
         },
         "requirement": {
           "type": "string",
-          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
         },
         "subject": {
           "type": "string",
-          "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*){1,15}$",
+          "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*){1,15}(?![\\s\\S])",
           "maxLength": 192
         },
         "artifact": {
@@ -387,11 +387,11 @@
       "properties": {
         "id": {
           "type": "string",
-          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
         },
         "assessment": {
           "type": "string",
-          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
         },
         "artifact": {
           "$ref": "#/$defs/artifactRef"
@@ -413,7 +413,7 @@
           "properties": {
             "producer": {
               "type": "string",
-              "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*){1,15}$",
+              "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*){1,15}(?![\\s\\S])",
               "maxLength": 192
             },
             "tool": {
@@ -468,20 +468,20 @@
       "properties": {
         "id": {
           "type": "string",
-          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
         },
         "subject": {
           "type": "string",
-          "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*){1,15}$",
+          "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*){1,15}(?![\\s\\S])",
           "maxLength": 192
         },
         "assessment": {
           "type": "string",
-          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
         },
         "evidence": {
           "type": "string",
-          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}(?![\\s\\S])"
         },
         "outcome": {
           "enum": [
@@ -492,7 +492,7 @@
         },
         "reviewer": {
           "type": "string",
-          "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*){1,15}$",
+          "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*){1,15}(?![\\s\\S])",
           "maxLength": 192
         },
         "rationale": {

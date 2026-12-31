@@ -70,13 +70,13 @@
   },
   "evidence": {
     "structuralRegression": {
-      "observedMatches": 288,
-      "expected": 288,
+      "observedMatches": 303,
+      "expected": 303,
       "scope": "Same-author development-time structural checks of contract files; hosted results are associated separately with the exact source revision."
     },
     "semanticRegression": {
-      "declarationMatches": 288,
-      "declarationCases": 288,
+      "declarationMatches": 303,
+      "declarationCases": 303,
       "valueMatches": 29,
       "valueCases": 29,
       "scope": "Same-author companion checker over native portable corpus; independent semantic coverage is not asserted."
@@ -89,13 +89,13 @@
       "scope": "Same-author development-time parsing cases; hosted results are associated separately with the exact source revision."
     },
     "traceability": {
-      "cases": 327,
+      "cases": 342,
       "rules": 77,
       "positiveAndRefusalRules": 77
     },
     "engineeringPackage": {
-      "expected": 32,
-      "observedMatches": 32,
+      "expected": 34,
+      "observedMatches": 34,
       "scope": "Same-author portable declaration corpus; actual supplier evidence, independent acceptance and product realization not established."
     },
     "compositeAndTypedValues": {
@@ -104,8 +104,8 @@
       "scope": "Portable declaration and typed value-document admission; external implementation and product behavior not established"
     },
     "physicalMeasurements": {
-      "expected": 21,
-      "observedMatches": 21,
+      "expected": 22,
+      "observedMatches": 22,
       "scope": "Portable scalar measurement admission; physical validity and independent implementation not established."
     },
     "interactionPatterns": {
@@ -129,8 +129,8 @@
       "scope": "Portable representation declaration and example transformation admission, not external technology interoperability."
     },
     "moduleProfileIntegration": {
-      "expected": 14,
-      "observedMatches": 14,
+      "expected": 15,
+      "observedMatches": 15,
       "scope": "Portable shared-context value and measurement profile admission."
     }
   },

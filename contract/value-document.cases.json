@@ -184,7 +184,7 @@
     "set": [
       {
         "path": "/entries/2/value",
-        "value": "ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"
+        "value": "\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9"
       }
     ],
     "expect": "VALUE_LENGTH"
@@ -234,5 +234,15 @@
       }
     ],
     "expect": "VALUE_CLOCK"
+  },
+  {
+    "id": "VD-023",
+    "expect": "SCHEMA",
+    "set": [
+      {
+        "path": "/entries/0/id",
+        "value": "array\n"
+      }
+    ]
   }
 ]

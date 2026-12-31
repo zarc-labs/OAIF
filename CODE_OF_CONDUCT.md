@@ -44,30 +44,16 @@ records suspected security defects, so a conduct complaint sent there is tracked
 as though it were one. Reserve it for suspected vulnerabilities, as
 [SECURITY.md](SECURITY.md) describes.
 
-A conduct complaint should go to [GitHub abuse
-reporting](https://github.com/contact/report-abuse). GitHub operates that route
-independently of this project, which is why it is also the correct choice when
-the complaint concerns the maintainers themselves: they would otherwise receive
-and judge a report about themselves. Measured on 2026-12-20, `gh api
-repos/zarc-labs/OAIF/community/profile --jq .content_reports_enabled` returns
-`true`. Reports filed with GitHub are handled by GitHub staff, so this project
-may never see them and promises no outcome on them here.
-
-This repository publishes no private conduct inbox of its own. As measured on
-the same date, none of `README.md`, `SECURITY.md`, `SUPPORT.md`,
-`CONTRIBUTING.md` or `CODEOWNERS` names a conduct address or an escalation role;
-`CODEOWNERS` carries only `* @zarc-labs/maintainers`, a closed review-routing
-team. Mentioning that team in an issue or pull request reaches the maintainers,
-but it is public and therefore is only a route for a concern that does not need
-privacy. The absence of a project-operated private intake is a known gap pending
-an owner decision, stated here rather than filled with a channel nobody has
-authorised.
+A conduct complaint that requires private escalation may be submitted through
+[GitHub abuse reporting](https://github.com/contact/report-abuse). GitHub handles
+that route independently of this project. The project publishes no private
+conduct inbox of its own. For non-confidential concerns, use the public issue
+tracker and mention the maintainer team identified in [CODEOWNERS](CODEOWNERS).
 
 Include the people involved, what happened, when it happened, and any supporting
 material. Do not post confidential complaints in public issues. Complaints this
-project does receive will be reviewed and investigated fairly; this review
-candidate commits to no response-time window, for the reason recorded in
-[SECURITY.md](SECURITY.md).
+project receives will be reviewed and investigated fairly. No response-time
+commitment is made.
 
 All community leaders are obligated to respect the privacy and security of the reporter of any incident.
 
@@ -112,4 +98,3 @@ For answers to common questions about this code of conduct, see the FAQ at [http
 [Mozilla CoC]: https://github.com/mozilla/diversity
 [FAQ]: https://www.contributor-covenant.org/faq
 [translations]: https://www.contributor-covenant.org/translations
-

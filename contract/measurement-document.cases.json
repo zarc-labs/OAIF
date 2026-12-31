@@ -226,5 +226,15 @@
       }
     ],
     "expect": "SCHEMA"
+  },
+  {
+    "id": "MD-022",
+    "expect": "SCHEMA",
+    "set": [
+      {
+        "path": "/measurements/0/value/numerator",
+        "value": "100\n"
+      }
+    ]
   }
 ]

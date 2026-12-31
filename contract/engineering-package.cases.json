@@ -366,5 +366,25 @@
       }
     ],
     "expect": "EP_DUPLICATE"
+  },
+  {
+    "id": "EP-033",
+    "expect": "SCHEMA",
+    "set": [
+      {
+        "path": "/namespace",
+        "value": "org.example\n"
+      }
+    ]
+  },
+  {
+    "id": "EP-034",
+    "expect": "SCHEMA",
+    "set": [
+      {
+        "path": "/artifacts/0/digest",
+        "value": "30a2ea6907840eafbf0d84d2c789018d4a9e015a9210c4be1450d16ed8f64c77\n"
+      }
+    ]
   }
 ]

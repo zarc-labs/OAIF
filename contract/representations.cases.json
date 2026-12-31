@@ -229,7 +229,7 @@
     "set": [
       {
         "path": "/trials/2/output",
-        "value": "aé猫"
+        "value": "a\u00e9\u732b"
       }
     ],
     "expect": "BM_TRIAL_OUTPUT"
@@ -279,7 +279,7 @@
       },
       {
         "path": "/trials/2/output",
-        "value": "aé猫"
+        "value": "a\u00e9\u732b"
       },
       {
         "path": "/trials/2/loss",
@@ -297,5 +297,15 @@
       }
     ],
     "expect": "SCHEMA"
+  },
+  {
+    "id": "BM-028",
+    "expect": "SCHEMA",
+    "set": [
+      {
+        "path": "/mappings/0/id",
+        "value": "enumDecimal\n"
+      }
+    ]
   }
 ]

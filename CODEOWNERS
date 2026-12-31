@@ -1,2 +1,2 @@
-# Preserve maintainer-team review routing for every path in the replacement tree.
+# Route review of every tracked path to the maintainer team.
 * @zarc-labs/maintainers

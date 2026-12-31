@@ -2,7 +2,7 @@
 
 An OAIF JSON document is one UTF-8 JSON text representing an object. Parse exactly one complete text, allowing only JSON whitespace outside its value. No byte-order mark, duplicate object property name, unpaired Unicode surrogate, non-finite numeric token or trailing non-whitespace content is admitted. JSON numbers used in declarations must be interpreted consistently with the schema and the exact-value rules of the applicable module. Values requiring unrestricted integer precision are encoded by the decimal-string fields specified in SEMANTICS.md.
 
-Object property order has no semantic significance; array order has semantic significance. JSON text spelling is distinct from its decoded value; this language does not specify a byte-level canonical serialization algorithm. A producer shall not require consumers to infer information from whitespace or object member order.
+Object property order has no semantic significance; array order has semantic significance. JSON text spelling is distinct from its decoded value; this encoding module does not define a general byte-level canonical serialization algorithm. The restricted artifact-identity serialization is specified separately in ENGINEERING-PACKAGE.md. Schema lexical patterns consume the entire string; a trailing line terminator is not accepted as part of an identifier, version, digest or decimal string. A producer shall not require consumers to infer information from whitespace or object member order.
 
 | Rule | Requirement |
 |---|---|

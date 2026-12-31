@@ -327,5 +327,15 @@
       "/timing"
     ],
     "expect": "ADMIT"
+  },
+  {
+    "id": "MX-024",
+    "expect": "SCHEMA",
+    "set": [
+      {
+        "path": "/values/0/id",
+        "value": "array\n"
+      }
+    ]
   }
 ]

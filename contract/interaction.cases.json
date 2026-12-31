@@ -515,5 +515,15 @@
       "/queries"
     ],
     "expect": "ADMIT"
+  },
+  {
+    "id": "IQ-043",
+    "expect": "SCHEMA",
+    "set": [
+      {
+        "path": "/queries/0/id",
+        "value": "sampleQuery\n"
+      }
+    ]
   }
 ]
