@@ -1,0 +1,179 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:oaif:measurement-document:1",
+  "title": "OAIF physical measurement document",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "oaif.measurement-document/1"
+    },
+    "semanticLibrary": {
+      "$ref": "urn:oaif:semantic-library:1"
+    },
+    "timing": {
+      "$ref": "urn:oaif:timing-domain:1"
+    },
+    "measurements": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4096,
+      "items": {
+        "$ref": "#/$defs/measurement"
+      }
+    }
+  },
+  "required": [
+    "format",
+    "semanticLibrary",
+    "timing",
+    "measurements"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "measurement": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "urn:oaif:semantic-library:1#/$defs/id"
+        },
+        "quantity": {
+          "$ref": "urn:oaif:semantic-library:1#/$defs/id"
+        },
+        "unit": {
+          "$ref": "urn:oaif:semantic-library:1#/$defs/id"
+        },
+        "referenceFrame": {
+          "oneOf": [
+            {
+              "$ref": "urn:oaif:semantic-library:1#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "observation": {
+          "$ref": "urn:oaif:semantic-library:1#/$defs/id"
+        },
+        "quality": {
+          "enum": [
+            "measured",
+            "estimated",
+            "unavailable"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "value": {
+          "$ref": "urn:oaif:semantic-library:1#/$defs/rational"
+        },
+        "absoluteUncertainty": {
+          "type": "object",
+          "properties": {
+            "numerator": {
+              "$ref": "urn:oaif:semantic-library:1#/$defs/unsignedDecimal"
+            },
+            "denominator": {
+              "$ref": "urn:oaif:semantic-library:1#/$defs/positiveDecimal"
+            }
+          },
+          "required": [
+            "numerator",
+            "denominator"
+          ],
+          "additionalProperties": false
+        },
+        "canonicalValue": {
+          "$ref": "urn:oaif:semantic-library:1#/$defs/rational"
+        },
+        "canonicalUncertainty": {
+          "type": "object",
+          "properties": {
+            "numerator": {
+              "$ref": "urn:oaif:semantic-library:1#/$defs/unsignedDecimal"
+            },
+            "denominator": {
+              "$ref": "urn:oaif:semantic-library:1#/$defs/positiveDecimal"
+            }
+          },
+          "required": [
+            "numerator",
+            "denominator"
+          ],
+          "additionalProperties": false
+        },
+        "unavailableReason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        }
+      },
+      "required": [
+        "id",
+        "quantity",
+        "unit",
+        "referenceFrame",
+        "observation",
+        "quality",
+        "source"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "quality": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "unavailableReason"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "value"
+                  ]
+                },
+                {
+                  "required": [
+                    "absoluteUncertainty"
+                  ]
+                },
+                {
+                  "required": [
+                    "canonicalValue"
+                  ]
+                },
+                {
+                  "required": [
+                    "canonicalUncertainty"
+                  ]
+                }
+              ]
+            }
+          },
+          "else": {
+            "required": [
+              "value",
+              "absoluteUncertainty",
+              "canonicalValue",
+              "canonicalUncertainty"
+            ],
+            "not": {
+              "required": [
+                "unavailableReason"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

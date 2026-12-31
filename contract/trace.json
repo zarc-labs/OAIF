@@ -676,5 +676,53 @@
       "VD-012",
       "VD-022"
     ]
+  },
+  {
+    "rule": "MD-R01",
+    "document": "MEASUREMENT-DOCUMENT.md",
+    "cases": [
+      "MD-001",
+      "MD-002",
+      "MD-003",
+      "MD-004",
+      "MD-005",
+      "MD-006",
+      "MD-007"
+    ]
+  },
+  {
+    "rule": "MD-R02",
+    "document": "MEASUREMENT-DOCUMENT.md",
+    "cases": [
+      "MD-001",
+      "MD-008",
+      "MD-009",
+      "MD-017",
+      "MD-020"
+    ]
+  },
+  {
+    "rule": "MD-R03",
+    "document": "MEASUREMENT-DOCUMENT.md",
+    "cases": [
+      "MD-001",
+      "MD-011",
+      "MD-012",
+      "MD-018",
+      "MD-019"
+    ]
+  },
+  {
+    "rule": "MD-R04",
+    "document": "MEASUREMENT-DOCUMENT.md",
+    "cases": [
+      "MD-001",
+      "MD-010",
+      "MD-013",
+      "MD-014",
+      "MD-015",
+      "MD-016",
+      "MD-021"
+    ]
   }
 ]

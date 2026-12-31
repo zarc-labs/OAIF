@@ -28,6 +28,10 @@
     "contract/interaction.example.json": "informative",
     "contract/INTERACTION.md": "normative",
     "contract/interaction.schema.json": "normative",
+    "contract/measurement-document.cases.json": "conformance",
+    "contract/measurement-document.example.json": "informative",
+    "contract/MEASUREMENT-DOCUMENT.md": "normative",
+    "contract/measurement-document.schema.json": "normative",
     "contract/module-set.cases.json": "conformance",
     "contract/module-set.example.json": "informative",
     "contract/module-set.extended.cases.json": "conformance",
@@ -66,13 +70,13 @@
   },
   "evidence": {
     "structuralRegression": {
-      "observedMatches": 184,
-      "expected": 184,
+      "observedMatches": 205,
+      "expected": 205,
       "scope": "same-author development-time structural checks of contract files; hosted CI pending"
     },
     "semanticRegression": {
-      "declarationMatches": 184,
-      "declarationCases": 184,
+      "declarationMatches": 205,
+      "declarationCases": 205,
       "valueMatches": 23,
       "valueCases": 23,
       "scope": "same-author companion checker over native portable corpus; independent semantic coverage and hosted execution not asserted"
@@ -85,8 +89,8 @@
       "scope": "same-author development-time parsing cases; hosted CI pending"
     },
     "traceability": {
-      "cases": 217,
-      "rules": 59
+      "cases": 238,
+      "rules": 63
     },
     "engineeringPackage": {
       "expected": 32,
@@ -97,9 +101,14 @@
       "expected": 30,
       "observedMatches": 30,
       "scope": "Portable declaration and typed value-document admission; external implementation and product behavior not established"
+    },
+    "physicalMeasurements": {
+      "expected": 21,
+      "observedMatches": 21,
+      "scope": "Portable scalar measurement admission; physical validity and independent implementation not established."
     }
   },
   "dependencies": {
-    "verifierRevision": "972c11c13a9fbcb13948e9b903b8920109775949"
+    "verifierRevision": "920855b49c93f58ad8b24c1134d81f59dd338788"
   }
 }

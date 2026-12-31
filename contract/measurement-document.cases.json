@@ -1,0 +1,230 @@
+[
+  {
+    "id": "MD-001",
+    "expect": "ADMIT"
+  },
+  {
+    "id": "MD-002",
+    "set": [
+      {
+        "path": "/measurements/1/id",
+        "value": "Speed"
+      }
+    ],
+    "expect": "MEAS_DUPLICATE"
+  },
+  {
+    "id": "MD-003",
+    "set": [
+      {
+        "path": "/measurements/0/quantity",
+        "value": "unknown"
+      }
+    ],
+    "expect": "MEAS_QUANTITY"
+  },
+  {
+    "id": "MD-004",
+    "set": [
+      {
+        "path": "/measurements/0/unit",
+        "value": "unknown"
+      }
+    ],
+    "expect": "MEAS_UNIT"
+  },
+  {
+    "id": "MD-005",
+    "set": [
+      {
+        "path": "/measurements/0/unit",
+        "value": "celsius"
+      }
+    ],
+    "expect": "MEAS_DIMENSION"
+  },
+  {
+    "id": "MD-006",
+    "set": [
+      {
+        "path": "/measurements/0/referenceFrame",
+        "value": "unknown"
+      }
+    ],
+    "expect": "MEAS_FRAME"
+  },
+  {
+    "id": "MD-007",
+    "set": [
+      {
+        "path": "/measurements/0/observation",
+        "value": "unknown"
+      }
+    ],
+    "expect": "MEAS_OBSERVATION"
+  },
+  {
+    "id": "MD-008",
+    "set": [
+      {
+        "path": "/measurements/0/canonicalValue",
+        "value": {
+          "numerator": "11",
+          "denominator": "1"
+        }
+      }
+    ],
+    "expect": "MEAS_CANONICAL_VALUE"
+  },
+  {
+    "id": "MD-009",
+    "set": [
+      {
+        "path": "/measurements/1/canonicalUncertainty",
+        "value": {
+          "numerator": "5863",
+          "denominator": "20"
+        }
+      }
+    ],
+    "expect": "MEAS_CANONICAL_UNCERTAINTY"
+  },
+  {
+    "id": "MD-010",
+    "set": [
+      {
+        "path": "/measurements/0/absoluteUncertainty",
+        "value": {
+          "numerator": "-1",
+          "denominator": "1"
+        }
+      }
+    ],
+    "expect": "SCHEMA"
+  },
+  {
+    "id": "MD-011",
+    "set": [
+      {
+        "path": "/measurements/0/value",
+        "value": {
+          "numerator": "72",
+          "denominator": "2"
+        }
+      }
+    ],
+    "expect": "MEAS_RATIONAL"
+  },
+  {
+    "id": "MD-012",
+    "set": [
+      {
+        "path": "/measurements/0/value",
+        "value": {
+          "numerator": "9223372036854775808",
+          "denominator": "1"
+        }
+      }
+    ],
+    "expect": "MEAS_BOUND"
+  },
+  {
+    "id": "MD-013",
+    "set": [
+      {
+        "path": "/measurements/2/value",
+        "value": {
+          "numerator": "0",
+          "denominator": "1"
+        }
+      }
+    ],
+    "expect": "SCHEMA"
+  },
+  {
+    "id": "MD-014",
+    "remove": [
+      "/measurements/2/unavailableReason"
+    ],
+    "expect": "SCHEMA"
+  },
+  {
+    "id": "MD-015",
+    "remove": [
+      "/measurements/0/canonicalUncertainty"
+    ],
+    "expect": "SCHEMA"
+  },
+  {
+    "id": "MD-016",
+    "set": [
+      {
+        "path": "/measurements/0/unavailableReason",
+        "value": "not available"
+      }
+    ],
+    "expect": "SCHEMA"
+  },
+  {
+    "id": "MD-017",
+    "set": [
+      {
+        "path": "/semanticLibrary/units/0/scale",
+        "value": {
+          "numerator": "2",
+          "denominator": "1"
+        }
+      }
+    ],
+    "expect": "MEAS_CANONICAL_UNIT"
+  },
+  {
+    "id": "MD-018",
+    "set": [
+      {
+        "path": "/measurements/0/absoluteUncertainty",
+        "value": {
+          "numerator": "2",
+          "denominator": "2"
+        }
+      }
+    ],
+    "expect": "MEAS_RATIONAL"
+  },
+  {
+    "id": "MD-019",
+    "set": [
+      {
+        "path": "/measurements/0/absoluteUncertainty",
+        "value": {
+          "numerator": "18446744073709551616",
+          "denominator": "1"
+        }
+      }
+    ],
+    "expect": "MEAS_BOUND"
+  },
+  {
+    "id": "MD-020",
+    "set": [
+      {
+        "path": "/measurements/1/canonicalValue",
+        "value": {
+          "numerator": "20",
+          "denominator": "1"
+        }
+      }
+    ],
+    "expect": "MEAS_CANONICAL_VALUE"
+  },
+  {
+    "id": "MD-021",
+    "set": [
+      {
+        "path": "/measurements/1/quality",
+        "value": "valid"
+      }
+    ],
+    "expect": "SCHEMA"
+  }
+]
