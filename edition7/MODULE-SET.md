@@ -2,7 +2,7 @@
 
 Status: proposed normative increment, not a released Edition 7 bundle. Provenance: delegated engineering implementation 2026-12-31.
 
-This module supplies a single portable container for the candidate semantic library, static composition local timing, query outcome and representation classification modules. It uses its own format token oaif.module-set/1; it is not the Edition 6 bundle or a complete oaif/7.0.0 replacement. It provides the minimum explicitly scoped engineer-facing profile assembly, not deployed behavior.
+This module supplies a single portable container for the candidate semantic library, static composition, local timing, query outcome and representation classification modules. It uses its own format token oaif.module-set/1; it is not the Edition 6 bundle or a complete oaif/7.0.0 replacement. It provides the minimum explicitly scoped engineer-facing profile assembly, not deployed behavior.
 
 ## Normative assembly
 Apply module-set.schema.json under JSON Schema 2020-12. Its five URN references are exact local references to semantic-library.schema.json, composition.schema.json, timing.schema.json, interaction.schema.json and representations.schema.json, respectively. Resolve them from the supplied candidate distribution, not an implicit network or substituted schema. Then validate all embedded documents in this order.
@@ -14,7 +14,6 @@ Apply module-set.schema.json under JSON Schema 2020-12. Its five URN references 
 | MS-R03 | local-timing is selected exactly when a timing document is present. Apply TIMING.md. Clock identities do not refer to component instances without an explicit future relationship specification. |
 | MS-R04 | Unknown and duplicate profiles refuse. Missing or unexpected modules refuse. A semantic refusal in any embedded module refuses the whole module set. Do not ignore a selected failed module or claim partial admission. |
 | MS-R05 | Module-set format, identity and version are independent of each embedded module and release version. No edition 6 bundle may be relabelled; oaif/7.0.0 is not an admitted format in this increment. |
-
 | MS-R06 | query-outcomes is selected exactly when interaction is present; apply INTERACTION.md against the actual admitted semanticLibrary member. |
 | MS-R07 | representation-classification is selected exactly when representations is present; apply REPRESENTATIONS.md against the actual admitted semanticLibrary member. |
 
