@@ -3,7 +3,7 @@
   "semanticLibrary": {
     "format": "oaif.semantic-library/1",
     "library": "org.example.vehicleMeasurements",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "units": [
       {
         "id": "metresPerSecond",
@@ -70,7 +70,7 @@
       },
       {
         "id": "celsius",
-        "symbol": "\u00b0C",
+        "symbol": "\\u00b0C",
         "dimension": [
           0,
           0,
