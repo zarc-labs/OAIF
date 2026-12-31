@@ -1,0 +1,81 @@
+[
+  {
+    "id": "MC-001",
+    "expect": "ADMIT"
+  },
+  {
+    "id": "MC-002",
+    "expect": "SCHEMA",
+    "set": [],
+    "remove": [
+      "/domainCatalog"
+    ]
+  },
+  {
+    "id": "MC-003",
+    "expect": "SCHEMA",
+    "set": [
+      {
+        "path": "/profiles",
+        "value": [
+          "semantic-core"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "MC-004",
+    "expect": "MODULE_CATALOG_LIBRARY",
+    "set": [
+      {
+        "path": "/semanticLibrary/version",
+        "value": "2.0.0"
+      }
+    ]
+  },
+  {
+    "id": "MC-005",
+    "expect": "MODULE_CATALOG_LIBRARY",
+    "set": [
+      {
+        "path": "/semanticLibrary/frames/0/description",
+        "value": "Different exact content"
+      }
+    ]
+  },
+  {
+    "id": "MC-006",
+    "expect": "DOMAIN_TRANSFORM_RESULT",
+    "set": [
+      {
+        "path": "/domainCatalog/transformTrials/0/output/0/numerator",
+        "value": "5"
+      }
+    ]
+  },
+  {
+    "id": "MC-007",
+    "expect": "DOMAIN_EXCHANGE_VALUE",
+    "set": [
+      {
+        "path": "/domainCatalog/exchangeTrials/0/target/number",
+        "value": "18"
+      }
+    ]
+  },
+  {
+    "id": "MC-008",
+    "expect": "ADMIT",
+    "set": [
+      {
+        "path": "/profiles",
+        "value": [
+          "semantic-core"
+        ]
+      }
+    ],
+    "remove": [
+      "/domainCatalog"
+    ]
+  }
+]

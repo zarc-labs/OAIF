@@ -26,7 +26,8 @@
           "engineering-interactions",
           "representation-classification",
           "typed-values",
-          "physical-measurements"
+          "physical-measurements",
+          "engineering-domain-catalog"
         ]
       },
       "minItems": 1,
@@ -52,6 +53,9 @@
     },
     "measurements": {
       "$ref": "urn:oaif:measurement-document:1#/properties/measurements"
+    },
+    "domainCatalog": {
+      "$ref": "urn:oaif:domain-catalog:1"
     }
   },
   "required": [
@@ -206,6 +210,29 @@
         "not": {
           "required": [
             "measurements"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profiles": {
+            "contains": {
+              "const": "engineering-domain-catalog"
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "domainCatalog"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "domainCatalog"
           ]
         }
       }

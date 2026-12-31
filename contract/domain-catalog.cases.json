@@ -1,0 +1,519 @@
+[
+  {
+    "id": "DC-001",
+    "expect": "ADMIT"
+  },
+  {
+    "id": "DC-002",
+    "expect": "DOMAIN_LIBRARY_DIGEST",
+    "set": [
+      {
+        "path": "/libraries/0/digest",
+        "value": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      }
+    ]
+  },
+  {
+    "id": "DC-003",
+    "expect": "DOMAIN_LIBRARY_ID",
+    "set": [
+      {
+        "path": "/libraries/1/id",
+        "value": "geometry"
+      }
+    ]
+  },
+  {
+    "id": "DC-004",
+    "expect": "DOMAIN_REFERENCE",
+    "set": [
+      {
+        "path": "/records/0/fields/0/type/library",
+        "value": "unknown"
+      }
+    ]
+  },
+  {
+    "id": "DC-005",
+    "expect": "DOMAIN_REFERENCE",
+    "set": [
+      {
+        "path": "/records/0/fields/0/type/member",
+        "value": "unknown"
+      }
+    ]
+  },
+  {
+    "id": "DC-006",
+    "expect": "DOMAIN_RECORD",
+    "set": [
+      {
+        "path": "/records/0/value",
+        "value": {
+          "name": "ok"
+        }
+      }
+    ]
+  },
+  {
+    "id": "DC-007",
+    "expect": "VALUE_INTEGER",
+    "set": [
+      {
+        "path": "/records/0/value/score",
+        "value": "65536"
+      }
+    ]
+  },
+  {
+    "id": "DC-008",
+    "expect": "DOMAIN_TRANSFORM",
+    "set": [
+      {
+        "path": "/transforms/0/axisMap",
+        "value": [
+          1,
+          1,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "id": "DC-009",
+    "expect": "DOMAIN_TRANSFORM",
+    "set": [
+      {
+        "path": "/transforms/0/to",
+        "value": {
+          "library": "geometry",
+          "member": "sensor"
+        }
+      }
+    ]
+  },
+  {
+    "id": "DC-010",
+    "expect": "SEM_RATIONAL_REDUCED",
+    "set": [
+      {
+        "path": "/transforms/0/translation/0",
+        "value": {
+          "numerator": "2",
+          "denominator": "2"
+        }
+      }
+    ]
+  },
+  {
+    "id": "DC-011",
+    "expect": "DOMAIN_TOPOLOGY",
+    "set": [
+      {
+        "path": "/connections/0/to/port",
+        "value": "unknown"
+      }
+    ]
+  },
+  {
+    "id": "DC-012",
+    "expect": "DOMAIN_TOPOLOGY",
+    "set": [
+      {
+        "path": "/connections/0/to",
+        "value": {
+          "node": "base",
+          "port": "mount"
+        }
+      }
+    ]
+  },
+  {
+    "id": "DC-013",
+    "expect": "DOMAIN_JOINT",
+    "set": [
+      {
+        "path": "/joints/-",
+        "value": {
+          "id": "reverse",
+          "parent": "sensor",
+          "child": "base",
+          "kind": "fixed"
+        }
+      }
+    ]
+  },
+  {
+    "id": "DC-014",
+    "expect": "DOMAIN_RESOURCE",
+    "set": [
+      {
+        "path": "/resources/0/node",
+        "value": "sensor"
+      }
+    ]
+  },
+  {
+    "id": "DC-015",
+    "expect": "DOMAIN_CAPACITY",
+    "set": [
+      {
+        "path": "/allocations/0/slots",
+        "value": 9
+      }
+    ]
+  },
+  {
+    "id": "DC-016",
+    "expect": "DOMAIN_CAPACITY",
+    "set": [
+      {
+        "path": "/allocations/-",
+        "value": {
+          "id": "other",
+          "resource": "processor",
+          "slots": 7,
+          "memoryBytes": "1"
+        }
+      }
+    ]
+  },
+  {
+    "id": "DC-017",
+    "expect": "DOMAIN_CAPACITY",
+    "set": [
+      {
+        "path": "/allocations/0/memoryBytes",
+        "value": "8589934593"
+      }
+    ]
+  },
+  {
+    "id": "DC-018",
+    "expect": "DOMAIN_MODEL",
+    "set": [
+      {
+        "path": "/models/0/state",
+        "value": "evaluated"
+      }
+    ]
+  },
+  {
+    "id": "DC-019",
+    "expect": "ADMIT",
+    "set": [
+      {
+        "path": "/models/0/state",
+        "value": "evaluated"
+      },
+      {
+        "path": "/models/0/evidence",
+        "value": {
+          "id": "org.example.syntheticEvaluation",
+          "version": "1.0.0",
+          "digest": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      }
+    ]
+  },
+  {
+    "id": "DC-020",
+    "expect": "DOMAIN_REFERENCE",
+    "set": [
+      {
+        "path": "/mappings/0/source/member",
+        "value": "unknown"
+      }
+    ]
+  },
+  {
+    "id": "DC-021",
+    "expect": "SCHEMA",
+    "set": [
+      {
+        "path": "/mappings/0/relation",
+        "value": "guaranteed-equivalent"
+      }
+    ]
+  },
+  {
+    "id": "DC-022",
+    "expect": "DOMAIN_DUPLICATE",
+    "set": [
+      {
+        "path": "/mappings/-",
+        "value": {
+          "id": "sampleMapping",
+          "source": {
+            "library": "analytics",
+            "member": "Score"
+          },
+          "externalStandard": "Fictional reference",
+          "externalEdition": "1",
+          "externalItem": "score",
+          "relation": "related",
+          "evidence": "Synthetic design note; no interoperability asserted"
+        }
+      }
+    ]
+  },
+  {
+    "id": "DC-023",
+    "expect": "DOMAIN_LIBRARY_ID",
+    "set": [
+      {
+        "path": "/libraries/-",
+        "value": {
+          "id": "anotherAlias",
+          "digest": "bd5bc580142606708af3319afb3526e9d22a4513bf3733253e4fa945fcb0f05d",
+          "document": {
+            "format": "oaif.semantic-library/1",
+            "library": "org.example.geometry",
+            "version": "1.0.0",
+            "units": [
+              {
+                "id": "metre",
+                "symbol": "m",
+                "dimension": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "scale": {
+                  "numerator": "1",
+                  "denominator": "1"
+                },
+                "offset": {
+                  "numerator": "0",
+                  "denominator": "1"
+                }
+              }
+            ],
+            "quantities": [],
+            "frames": [
+              {
+                "id": "base",
+                "description": "Synthetic base",
+                "axes": [
+                  "x",
+                  "y",
+                  "z"
+                ]
+              },
+              {
+                "id": "sensor",
+                "description": "Synthetic sensor",
+                "axes": [
+                  "x",
+                  "y",
+                  "z"
+                ]
+              }
+            ],
+            "types": [
+              {
+                "id": "Name",
+                "kind": "boundedText",
+                "maxUtf8Bytes": 32
+              },
+              {
+                "id": "SourceRecord",
+                "kind": "record",
+                "fields": [
+                  {
+                    "name": "label",
+                    "type": "string",
+                    "optional": false
+                  },
+                  {
+                    "name": "count",
+                    "type": "uint32",
+                    "optional": false
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "DC-024",
+    "expect": "DOMAIN_CAPACITY",
+    "set": [
+      {
+        "path": "/resources/0/memoryBytes",
+        "value": "18446744073709551616"
+      }
+    ]
+  },
+  {
+    "id": "DC-025",
+    "expect": "DOMAIN_TRANSFORM_RESULT",
+    "set": [
+      {
+        "path": "/transformTrials/0/output/0/numerator",
+        "value": "5"
+      }
+    ]
+  },
+  {
+    "id": "DC-026",
+    "expect": "DOMAIN_TRANSFORM_TRIAL",
+    "set": [
+      {
+        "path": "/transformTrials/0/transform",
+        "value": "unknown"
+      }
+    ]
+  },
+  {
+    "id": "DC-027",
+    "expect": "DOMAIN_TRANSFORM_TRIAL",
+    "set": [
+      {
+        "path": "/transformTrials/0/input",
+        "value": [
+          {
+            "numerator": "1",
+            "denominator": "1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "DC-028",
+    "expect": "DOMAIN_EXCHANGE_VALUE",
+    "set": [
+      {
+        "path": "/exchangeTrials/0/target/number",
+        "value": "18"
+      }
+    ]
+  },
+  {
+    "id": "DC-029",
+    "expect": "DOMAIN_EXCHANGE_FIELDS",
+    "set": [
+      {
+        "path": "/exchangeTrials/0/fields/1/target",
+        "value": "description"
+      }
+    ]
+  },
+  {
+    "id": "DC-030",
+    "expect": "DOMAIN_EXCHANGE_TYPE",
+    "set": [
+      {
+        "path": "/exchangeTrials/0/sourceType/member",
+        "value": "Name"
+      }
+    ]
+  },
+  {
+    "id": "DC-031",
+    "expect": "DOMAIN_EXCHANGE_TYPE",
+    "set": [
+      {
+        "path": "/exchangeTrials/0/fields",
+        "value": [
+          {
+            "source": "label",
+            "target": "number"
+          },
+          {
+            "source": "count",
+            "target": "description"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "DC-032",
+    "expect": "VALUE_INTEGER",
+    "set": [
+      {
+        "path": "/exchangeTrials/0/source/count",
+        "value": "4294967296"
+      }
+    ]
+  },
+  {
+    "id": "DC-033",
+    "expect": "ADMIT",
+    "set": [
+      {
+        "path": "/exchangeTrials/0/source/count",
+        "value": "4294967295"
+      },
+      {
+        "path": "/exchangeTrials/0/target/number",
+        "value": "4294967295"
+      }
+    ]
+  },
+  {
+    "id": "DC-034",
+    "expect": "DOMAIN_EXCHANGE_FIELDS",
+    "set": [
+      {
+        "path": "/exchangeTrials/0/fields",
+        "value": [
+          {
+            "source": "label",
+            "target": "description"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "DC-035",
+    "expect": "DOMAIN_DUPLICATE",
+    "set": [
+      {
+        "path": "/transformTrials/-",
+        "value": {
+          "id": "sampleTransform",
+          "transform": "sensorToBase",
+          "input": [
+            {
+              "numerator": "2",
+              "denominator": "1"
+            },
+            {
+              "numerator": "3",
+              "denominator": "1"
+            },
+            {
+              "numerator": "4",
+              "denominator": "1"
+            }
+          ],
+          "output": [
+            {
+              "numerator": "4",
+              "denominator": "1"
+            },
+            {
+              "numerator": "-2",
+              "denominator": "1"
+            },
+            {
+              "numerator": "4",
+              "denominator": "1"
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

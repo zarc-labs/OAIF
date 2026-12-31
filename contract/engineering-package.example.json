@@ -6,12 +6,12 @@
   "artifacts": [
     {
       "id": "org.example.virtualEngineering",
-      "version": "1.0.0",
-      "digest": "30a2ea6907840eafbf0d84d2c789018d4a9e015a9210c4be1450d16ed8f64c77",
+      "version": "1.2.0",
+      "digest": "bed4a6dfc744d2c35d1e30ddeeac2d211ee0287263512daa05cc3443f5476374",
       "document": {
         "format": "oaif.module-set/1",
         "id": "org.example.virtualEngineering",
-        "version": "1.0.0",
+        "version": "1.2.0",
         "profiles": [
           "semantic-core",
           "static-assembly",
@@ -22,7 +22,7 @@
         "semanticLibrary": {
           "format": "oaif.semantic-library/1",
           "library": "org.example.vehicleMeasurements",
-          "version": "1.0.0",
+          "version": "1.3.0",
           "units": [
             {
               "id": "metresPerSecond",
@@ -239,7 +239,7 @@
           "version": "1.0.0",
           "library": {
             "id": "org.example.vehicleMeasurements",
-            "version": "1.0.0"
+            "version": "1.3.0"
           },
           "groups": [
             {
@@ -417,7 +417,7 @@
           "version": "1.0.0",
           "library": {
             "id": "org.example.vehicleMeasurements",
-            "version": "1.0.0"
+            "version": "1.3.0"
           },
           "queries": [
             {
@@ -530,7 +530,7 @@
           "version": "1.0.0",
           "library": {
             "id": "org.example.vehicleMeasurements",
-            "version": "1.0.0"
+            "version": "1.3.0"
           },
           "mappings": [
             {
@@ -568,14 +568,14 @@
         {
           "id": "org.partner.semanticCatalog",
           "version": "1.0.0",
-          "digest": "dc889c955565ead2be6e2776bc8940eabb6c2b2d1b88b9fc6abc9c5f436c7ee2"
+          "digest": "4296f8bbfd91e5b18f2c8efc88b80d2d9c4350177e24dc6fd152851afa82802a"
         }
       ]
     },
     {
       "id": "org.partner.semanticCatalog",
       "version": "1.0.0",
-      "digest": "dc889c955565ead2be6e2776bc8940eabb6c2b2d1b88b9fc6abc9c5f436c7ee2",
+      "digest": "4296f8bbfd91e5b18f2c8efc88b80d2d9c4350177e24dc6fd152851afa82802a",
       "document": {
         "format": "oaif.module-set/1",
         "id": "org.partner.semanticCatalog",
@@ -586,7 +586,7 @@
         "semanticLibrary": {
           "format": "oaif.semantic-library/1",
           "library": "org.example.vehicleMeasurements",
-          "version": "1.0.0",
+          "version": "1.3.0",
           "units": [
             {
               "id": "metresPerSecond",
@@ -808,8 +808,8 @@
       "component": {
         "artifact": {
           "id": "org.example.virtualEngineering",
-          "version": "1.0.0",
-          "digest": "30a2ea6907840eafbf0d84d2c789018d4a9e015a9210c4be1450d16ed8f64c77"
+          "version": "1.2.0",
+          "digest": "bed4a6dfc744d2c35d1e30ddeeac2d211ee0287263512daa05cc3443f5476374"
         },
         "id": "SampleSource",
         "version": "1.0.0"
@@ -839,13 +839,13 @@
       "models": [
         {
           "id": "org.example.virtualEngineering",
-          "version": "1.0.0",
-          "digest": "30a2ea6907840eafbf0d84d2c789018d4a9e015a9210c4be1450d16ed8f64c77"
+          "version": "1.2.0",
+          "digest": "bed4a6dfc744d2c35d1e30ddeeac2d211ee0287263512daa05cc3443f5476374"
         },
         {
           "id": "org.partner.semanticCatalog",
           "version": "1.0.0",
-          "digest": "dc889c955565ead2be6e2776bc8940eabb6c2b2d1b88b9fc6abc9c5f436c7ee2"
+          "digest": "4296f8bbfd91e5b18f2c8efc88b80d2d9c4350177e24dc6fd152851afa82802a"
         }
       ],
       "evidence": [
@@ -868,8 +868,8 @@
       "subject": "org.example.sample-source",
       "artifact": {
         "id": "org.example.virtualEngineering",
-        "version": "1.0.0",
-        "digest": "30a2ea6907840eafbf0d84d2c789018d4a9e015a9210c4be1450d16ed8f64c77"
+        "version": "1.2.0",
+        "digest": "bed4a6dfc744d2c35d1e30ddeeac2d211ee0287263512daa05cc3443f5476374"
       },
       "expected": "satisfied",
       "configuration": "Virtual sample configuration",
@@ -882,8 +882,8 @@
       "assessment": "CHECK-SAMPLE",
       "artifact": {
         "id": "org.example.virtualEngineering",
-        "version": "1.0.0",
-        "digest": "30a2ea6907840eafbf0d84d2c789018d4a9e015a9210c4be1450d16ed8f64c77"
+        "version": "1.2.0",
+        "digest": "bed4a6dfc744d2c35d1e30ddeeac2d211ee0287263512daa05cc3443f5476374"
       },
       "observed": "satisfied",
       "outcome": "matched",

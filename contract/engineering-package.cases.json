@@ -52,8 +52,8 @@
         "value": [
           {
             "id": "org.example.virtualEngineering",
-            "version": "1.0.0",
-            "digest": "30a2ea6907840eafbf0d84d2c789018d4a9e015a9210c4be1450d16ed8f64c77"
+            "version": "1.2.0",
+            "digest": "bed4a6dfc744d2c35d1e30ddeeac2d211ee0287263512daa05cc3443f5476374"
           }
         ]
       }
@@ -302,8 +302,8 @@
         "value": [
           {
             "id": "org.example.virtualEngineering",
-            "version": "1.0.0",
-            "digest": "30a2ea6907840eafbf0d84d2c789018d4a9e015a9210c4be1450d16ed8f64c77"
+            "version": "1.2.0",
+            "digest": "bed4a6dfc744d2c35d1e30ddeeac2d211ee0287263512daa05cc3443f5476374"
           }
         ]
       }
@@ -326,7 +326,7 @@
         "value": {
           "id": "org.partner.semanticCatalog",
           "version": "1.0.0",
-          "digest": "dc889c955565ead2be6e2776bc8940eabb6c2b2d1b88b9fc6abc9c5f436c7ee2"
+          "digest": "4296f8bbfd91e5b18f2c8efc88b80d2d9c4350177e24dc6fd152851afa82802a"
         }
       }
     ],
@@ -340,7 +340,7 @@
         "value": {
           "id": "org.partner.semanticCatalog",
           "version": "1.0.0",
-          "digest": "dc889c955565ead2be6e2776bc8940eabb6c2b2d1b88b9fc6abc9c5f436c7ee2"
+          "digest": "4296f8bbfd91e5b18f2c8efc88b80d2d9c4350177e24dc6fd152851afa82802a"
         }
       }
     ],
@@ -355,12 +355,12 @@
           {
             "id": "org.partner.semanticCatalog",
             "version": "1.0.0",
-            "digest": "dc889c955565ead2be6e2776bc8940eabb6c2b2d1b88b9fc6abc9c5f436c7ee2"
+            "digest": "4296f8bbfd91e5b18f2c8efc88b80d2d9c4350177e24dc6fd152851afa82802a"
           },
           {
             "id": "org.partner.semanticCatalog",
             "version": "1.0.0",
-            "digest": "dc889c955565ead2be6e2776bc8940eabb6c2b2d1b88b9fc6abc9c5f436c7ee2"
+            "digest": "4296f8bbfd91e5b18f2c8efc88b80d2d9c4350177e24dc6fd152851afa82802a"
           }
         ]
       }
@@ -404,6 +404,20 @@
       {
         "path": "/artifacts/0/document/interaction/eventSamples/0/payload",
         "value": 9007199254740992
+      }
+    ]
+  },
+  {
+    "id": "EP-037",
+    "expect": "EP_MODULE",
+    "set": [
+      {
+        "path": "/artifacts/0/document/timing/clocks/1/id",
+        "value": "simulation"
+      },
+      {
+        "path": "/artifacts/0/digest",
+        "value": "aca2dc701b8dcdb7a2be0fe61271d6288a734b48acd7fe598e06605ea3351e72"
       }
     ]
   }

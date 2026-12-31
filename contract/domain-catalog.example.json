@@ -1,0 +1,368 @@
+{
+  "format": "oaif.domain-catalog/1",
+  "id": "org.example.syntheticDomain",
+  "version": "1.0.0",
+  "domains": [
+    "automotive",
+    "robotics",
+    "ai",
+    "hpc",
+    "simulation"
+  ],
+  "libraries": [
+    {
+      "id": "geometry",
+      "digest": "bd5bc580142606708af3319afb3526e9d22a4513bf3733253e4fa945fcb0f05d",
+      "document": {
+        "format": "oaif.semantic-library/1",
+        "library": "org.example.geometry",
+        "version": "1.0.0",
+        "units": [
+          {
+            "id": "metre",
+            "symbol": "m",
+            "dimension": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "scale": {
+              "numerator": "1",
+              "denominator": "1"
+            },
+            "offset": {
+              "numerator": "0",
+              "denominator": "1"
+            }
+          }
+        ],
+        "quantities": [],
+        "frames": [
+          {
+            "id": "base",
+            "description": "Synthetic base",
+            "axes": [
+              "x",
+              "y",
+              "z"
+            ]
+          },
+          {
+            "id": "sensor",
+            "description": "Synthetic sensor",
+            "axes": [
+              "x",
+              "y",
+              "z"
+            ]
+          }
+        ],
+        "types": [
+          {
+            "id": "Name",
+            "kind": "boundedText",
+            "maxUtf8Bytes": 32
+          },
+          {
+            "id": "SourceRecord",
+            "kind": "record",
+            "fields": [
+              {
+                "name": "label",
+                "type": "string",
+                "optional": false
+              },
+              {
+                "name": "count",
+                "type": "uint32",
+                "optional": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "analytics",
+      "digest": "92bd1d2d5c18da57e628110a5518a6d567e0c89fb3a97a15c4760b65a6f71b34",
+      "document": {
+        "format": "oaif.semantic-library/1",
+        "library": "org.example.analytics",
+        "version": "2.1.0",
+        "units": [],
+        "quantities": [],
+        "frames": [],
+        "types": [
+          {
+            "id": "Score",
+            "kind": "fixed",
+            "storage": "uint16",
+            "scale": {
+              "numerator": "1",
+              "denominator": "100"
+            },
+            "offset": {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            "rounding": "nearest-even"
+          },
+          {
+            "id": "TargetRecord",
+            "kind": "record",
+            "fields": [
+              {
+                "name": "description",
+                "type": "string",
+                "optional": false
+              },
+              {
+                "name": "number",
+                "type": "uint32",
+                "optional": false
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "records": [
+    {
+      "id": "crossLibraryObservation",
+      "fields": [
+        {
+          "id": "name",
+          "type": {
+            "library": "geometry",
+            "member": "Name"
+          }
+        },
+        {
+          "id": "score",
+          "type": {
+            "library": "analytics",
+            "member": "Score"
+          }
+        }
+      ],
+      "value": {
+        "name": "synthetic observation",
+        "score": "125"
+      }
+    }
+  ],
+  "transforms": [
+    {
+      "id": "sensorToBase",
+      "from": {
+        "library": "geometry",
+        "member": "sensor"
+      },
+      "to": {
+        "library": "geometry",
+        "member": "base"
+      },
+      "unit": {
+        "library": "geometry",
+        "member": "metre"
+      },
+      "axisMap": [
+        2,
+        -1,
+        3
+      ],
+      "translation": [
+        {
+          "numerator": "1",
+          "denominator": "1"
+        },
+        {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        {
+          "numerator": "0",
+          "denominator": "1"
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "base",
+      "kind": "assembly",
+      "ports": [
+        "mount"
+      ]
+    },
+    {
+      "id": "sensor",
+      "kind": "sensor",
+      "ports": [
+        "mount",
+        "output"
+      ]
+    },
+    {
+      "id": "computer",
+      "kind": "compute",
+      "ports": [
+        "input"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "mounting",
+      "from": {
+        "node": "base",
+        "port": "mount"
+      },
+      "to": {
+        "node": "sensor",
+        "port": "mount"
+      },
+      "kind": "mechanical"
+    },
+    {
+      "id": "reading",
+      "from": {
+        "node": "sensor",
+        "port": "output"
+      },
+      "to": {
+        "node": "computer",
+        "port": "input"
+      },
+      "kind": "information"
+    }
+  ],
+  "joints": [
+    {
+      "id": "mountJoint",
+      "parent": "base",
+      "child": "sensor",
+      "kind": "fixed"
+    }
+  ],
+  "resources": [
+    {
+      "id": "processor",
+      "node": "computer",
+      "kind": "cpu",
+      "slots": 8,
+      "memoryBytes": "8589934592"
+    }
+  ],
+  "allocations": [
+    {
+      "id": "sampleAnalysis",
+      "resource": "processor",
+      "slots": 2,
+      "memoryBytes": "1073741824"
+    }
+  ],
+  "models": [
+    {
+      "id": "scoreModel",
+      "artifact": {
+        "id": "org.example.syntheticModel",
+        "version": "1.0.0",
+        "digest": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "input": {
+        "library": "geometry",
+        "member": "Name"
+      },
+      "output": {
+        "library": "analytics",
+        "member": "Score"
+      },
+      "state": "declared"
+    }
+  ],
+  "mappings": [
+    {
+      "id": "sampleMapping",
+      "source": {
+        "library": "analytics",
+        "member": "Score"
+      },
+      "externalStandard": "Fictional reference",
+      "externalEdition": "1",
+      "externalItem": "score",
+      "relation": "related",
+      "evidence": "Synthetic design note; no interoperability asserted"
+    }
+  ],
+  "transformTrials": [
+    {
+      "id": "sampleTransform",
+      "transform": "sensorToBase",
+      "input": [
+        {
+          "numerator": "2",
+          "denominator": "1"
+        },
+        {
+          "numerator": "3",
+          "denominator": "1"
+        },
+        {
+          "numerator": "4",
+          "denominator": "1"
+        }
+      ],
+      "output": [
+        {
+          "numerator": "4",
+          "denominator": "1"
+        },
+        {
+          "numerator": "-2",
+          "denominator": "1"
+        },
+        {
+          "numerator": "4",
+          "denominator": "1"
+        }
+      ]
+    }
+  ],
+  "exchangeTrials": [
+    {
+      "id": "sampleExchange",
+      "sourceType": {
+        "library": "geometry",
+        "member": "SourceRecord"
+      },
+      "targetType": {
+        "library": "analytics",
+        "member": "TargetRecord"
+      },
+      "fields": [
+        {
+          "source": "label",
+          "target": "description"
+        },
+        {
+          "source": "count",
+          "target": "number"
+        }
+      ],
+      "source": {
+        "label": "example",
+        "count": "17"
+      },
+      "target": {
+        "description": "example",
+        "number": "17"
+      }
+    }
+  ]
+}

@@ -130,6 +130,14 @@
       },
       "minItems": 1,
       "maxItems": 4096
+    },
+    "queryHistories": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/queryHistory"
+      },
+      "minItems": 1,
+      "maxItems": 4096
     }
   },
   "required": [
@@ -533,7 +541,7 @@
           "items": {
             "$ref": "#/$defs/id"
           },
-          "minItems": 1,
+          "minItems": 0,
           "maxItems": 4096,
           "uniqueItems": true
         },
@@ -544,6 +552,23 @@
           },
           "minItems": 0,
           "maxItems": 4096
+        },
+        "terminationPolicy": {
+          "type": "string",
+          "enum": [
+            "finite",
+            "continuous",
+            "mixed"
+          ]
+        },
+        "nonterminatingStates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1,
+          "maxItems": 4096,
+          "uniqueItems": true
         }
       },
       "required": [
@@ -699,6 +724,32 @@
         "id",
         "requirement",
         "outcome"
+      ],
+      "additionalProperties": false
+    },
+    "queryHistory": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "query": {
+          "$ref": "#/$defs/id"
+        },
+        "request": {},
+        "outcome": {
+          "$ref": "#/$defs/id"
+        },
+        "payload": {},
+        "complete": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "query",
+        "request",
+        "complete"
       ],
       "additionalProperties": false
     }
