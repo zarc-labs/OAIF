@@ -10,6 +10,7 @@ declaration and an audit. It is not a build output, not a published artifact, an
 | --- | --- |
 | [genesis-distribution.json](genesis-distribution.json) | Machine-readable manifest of the required distribution items, each mapped to concrete repository paths with `tracked_at_base`, a byte digest, and whether that path is inside the published `OAIF-6.0.1.zip`. `format: "oaif.distribution-manifest/1"`, `status: "DECLARATION_ONLY_NOT_A_PUBLISHED_ARTIFACT"`. |
 | [audit-2026-12-30.md](audit-2026-12-30.md) | Empirical audit of the published releases `v6.0.0`, `v6.0.1`, `v4.0.0`: asset listings, digest verification, per-bundle file inventory, and a claim-by-claim check of what each release body advertises versus what its own ZIP contains. |
+| [genesis-evaluation-scope.json](genesis-evaluation-scope.json) | Explicit allowlist for a reproducible local evaluation archive, distinct from the existing 34-path publication archive; not a clearance or release decision. |
 | this file | Scope, production route, verification procedure, and the boundary rules for anyone consuming or producing a distribution. |
 
 ## Why a manifest and not an archive
@@ -58,3 +59,84 @@ lane's ownership. It is recorded in
   [../edition6/provenance.json](../edition6/provenance.json). No REUSE or SPDX completeness statement is
   made, because the tree records unverified external transcriptions. See
   [../docs/known-limitations.md](../docs/known-limitations.md) §6.
+
+## Reproduce the local Genesis evaluation archive
+
+The source checkout can provide more evaluation context than the historical 34-file bundle without
+changing that bundle's *closed* scope. The additional allowlist
+[`genesis-evaluation-scope.json`](genesis-evaluation-scope.json) is a local engineering review aid.
+It includes edition 6's full designated artifact set, supporting guides, selected governance context,
+and the separate earlier-edition canonicalisation corpus. It excludes the entire extensions tree and
+`CODE_OF_CONDUCT.md` because those contain or describe materials with unverified third-party rights
+or incomplete attribution. It is not a general rights determination: publication and all three decisions
+remain pending, and an external or public distribution of this additional archive requires an actual
+rights and owner decision. Do not copy external dependencies or expand the allowlist automatically.
+
+From an authorized OAIF source checkout containing the candidate commit, use Git and Python 3
+(standard library only). Choose the commit explicitly, not a moving branch. This recipe produces a
+deterministic uncompressed ZIP from the exact commit object, refusing missing, duplicate, unsafe or
+non-regular paths. It checks every archived byte against its source Git blob and writes SHA-256
+transport integrity metadata. It modifies neither the source checkout nor any GitHub release.
+
+```bash
+revision=$(git rev-parse --verify 'HEAD^{commit}')
+python3 - "$revision" <<'PY'
+import hashlib, io, json, re, subprocess, sys, zipfile
+from pathlib import Path, PurePosixPath
+
+def git(*args):
+    return subprocess.check_output(["git", *args])
+
+rev = sys.argv[1]
+if not re.fullmatch(r"[0-9a-f]{40}", rev) or git("rev-parse", "--verify", rev+"^{commit}").decode().strip() != rev:
+    raise SystemExit("use a full commit object ID")
+scope = json.loads(git("show", rev+":distribution/genesis-evaluation-scope.json"))
+if scope["status"] != "LOCAL_EVALUATION_ONLY_NOT_AUTHORIZED_FOR_PUBLICATION":
+    raise SystemExit("unexpected disposition")
+paths = scope["includedPaths"]
+tree = {}
+for rec in git("ls-tree", "-r", "-z", rev).split(b"\0"):
+    if rec:
+        meta, name = rec.split(b"\t", 1)
+        mode, kind, oid = meta.decode().split()
+        tree[name.decode()] = (mode, kind, oid)
+for p in paths:
+    if (str(PurePosixPath(p)) != p or PurePosixPath(p).is_absolute()
+            or ".." in PurePosixPath(p).parts or "\\" in p or p.startswith("-")
+            or p.startswith("extensions/") or p == "CODE_OF_CONDUCT.md"
+            or tree.get(p, (None, None))[0:2] != ("100644", "blob")):
+        raise SystemExit("refused archive path: " + p)
+if paths != sorted(set(paths)):
+    raise SystemExit("scope must be sorted and unique")
+release = json.loads(git("show", rev+":edition6/release.json"))
+if not (set(release["artifacts"]) | set(release["distribution"])) <= set(paths):
+    raise SystemExit("scope omits an edition 6 release path")
+prefix = "OAIF-genesis-candidate/"
+archive = git("archive", "--format=zip", "-0", "--prefix=" + prefix, rev, "--", *paths)
+with zipfile.ZipFile(io.BytesIO(archive)) as z:
+    names = [entry.filename for entry in z.infolist() if not entry.is_dir()]
+    if sorted(names) != sorted(prefix + p for p in paths):
+        raise SystemExit("archive inventory mismatch")
+    for p in paths:
+        if z.read(prefix + p) != git("show", rev + ":" + p):
+            raise SystemExit("archive byte mismatch: " + p)
+name = f"OAIF-genesis-local-evaluation-{rev}.zip"
+out = Path(name)
+checksum = Path(name + ".sha256")
+if out.exists() or checksum.exists():
+    raise SystemExit("refusing to overwrite an existing output")
+digest = hashlib.sha256(archive).hexdigest()
+out.write_bytes(archive)
+checksum.write_text(f"{digest}  {name}\n", encoding="ascii")
+print(f"{name}: {len(paths)} exact tracked files; SHA256 {digest}")
+PY
+```
+
+Running the recipe twice from the same commit with the same Git archive implementation should produce
+the same SHA-256 (move the first output aside before repeating). The archive identifies the exact
+source revision in its filename. It does not contain verification evidence generated outside that
+commit; resolve the pinned verifier and exact candidate CI run separately. Some historical guide
+cross-references intentionally point outside the allowlist and require the source checkout at that
+revision. For the published, independently scoped `OAIF-6.0.1.zip`, continue to use its original
+checksum and packaged inventory; this supplementary archive neither replaces it nor is an official
+release asset.

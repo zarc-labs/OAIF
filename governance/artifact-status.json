@@ -74,6 +74,7 @@
   "distribution/README.md": "informative",
   "distribution/audit-2026-12-30.md": "informative",
   "distribution/genesis-distribution.json": "governance",
+  "distribution/genesis-evaluation-scope.json": "governance",
   "docs/compatibility-matrix.md": "informative",
   "docs/examples-guide.md": "informative",
   "docs/implementation-guide.md": "informative",

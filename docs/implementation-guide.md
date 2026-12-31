@@ -73,18 +73,18 @@ and attempt binding is not schema-valid.
 
 ## 4. Conformance corpus mechanics
 
-[../edition6/cases.json](../edition6/cases.json) holds 219 records shaped
+[../edition6/cases.json](../edition6/cases.json) holds 238 records shaped
 `{id, example, expect, set}`:
 
 - `example` names a base document in `edition6/` (for instance `speed.json`),
-- `set` is a path→value override map such as `{"contract/members/0/type": …}` (7 records override nothing),
-- `expect` is a verdict token. Only **37 of 219** expect `PASS`; the other 182 expect a named refusal or
-  limitation class across 71 further tokens (`EDITION` 32, `MISSING_LOSS` 31, `SELECTOR` 30, `SCHEMA` 14,
+- `set` is a path→value override map such as `{"contract/members/0/type": …}` (9 records override nothing),
+- `expect` is a verdict token. Only **40 of 238** expect `PASS`; the other 198 expect a named refusal or
+  limitation class across 77 further tokens (`EDITION` 32, `MISSING_LOSS` 31, `SELECTOR` 30, `SCHEMA` 18,
   plus `UNKNOWN_LEAF`, `RANGE`, `DENIED`, `RESUME`, `SEMANTIC_DRIFT`, `DEADLINE`, `CAPACITY`, `REPLAY`,
   `LINK_CYCLE`, `SESSION_STATE`, …).
 
 **Corpus shape is a deliberate signal: the specification is mostly about refusing things.** An
-implementation that accepts everything is wrong on 182 of 219 records. Build your harness to report the
+implementation that accepts everything is wrong on 198 of 238 records. Build your harness to report the
 expected token, not merely accept/reject; a generic "invalid" is not a pass. Companion corpora:
 `edition6/profile-cases.json` (75 records, matching the 75-record `edition6/profile.json`) and
 `edition6/result-cases.json` (8 records).

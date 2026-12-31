@@ -33,7 +33,9 @@ which printed `177 177 []` at that date.
 
 Dated 2026-12-31: the Genesis distribution lane added seven tracked paths, four under `docs/` and three
 under `distribution/`, so the same command now prints `184 184 []`. The 177 figure above is retained as
-the state it measured, not corrected in place.
+the state it measured, not corrected in place. The follow-up local evaluation scope declaration adds one
+tracked governance path; re-derive the exact inventory from the candidate revision rather than treating
+184 as a permanent count.
 
 Each obligation lists applicable test methods or the review route. Regression checks
 are partial evidence. Manual and external reviews require separate decisions and are

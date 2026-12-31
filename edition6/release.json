@@ -95,7 +95,7 @@
         "value": "blocked",
         "decisions": "independentReview, rights and owner all pending",
         "definedBy": "this manifest's publication and decisions members; verifier/edition6/candidate.py:25 refuses any other state",
-        "openBlockers": ["OAIF #513 reconcile the published 6.0.0 and 6.0.1 releases with this blocked decision (owner direction)", "OAIF #514 published Pages asserts APPROVED and GRANTED records that do not exist in the tree", "OAIF #366 rights clearance", "OAIF #519 branch protection requires a status check that no workflow on main can report"]
+        "openBlockers": ["OAIF #513 reconcile the published 6.0.0 and 6.0.1 releases with this blocked decision (owner direction)", "OAIF #366 rights clearance", "OAIF #519 branch protection requires a status check that no workflow on main can report"]
       }
     },
     "deliberateNonEquality": [
@@ -138,7 +138,7 @@
         "pair": ["publishedRelease", "publicationAuthorization"],
         "values": ["v6.0.1 exists", "blocked"],
         "why": "Publication happened on the remote without a recorded authorization; that is an open governance defect, not a field to overwrite.",
-        "status": "open (OAIF #513, #514)",
+        "status": "open (OAIF #513); stale Pages finding #514 closed after owner-directed unpublication on 2026-12-31",
         "guard": "verifier/edition6/candidate.py:25 refuses any decisions value other than pending"
       },
       {

@@ -19,7 +19,7 @@ revision of the edition 5 files.
 | Member collection | JSON **object** keyed by member name | JSON **array** of member objects, each carrying an explicit `name` |
 | Semantic declaration | not a required member field | `meaning` per member, sourced from an operator-supplied meaning map (`edition6/meanings.json`), never inferred from the name |
 | Schema identity | `$id` under `https://zarc-labs.github.io/OAIF/schemas/4/…` (12 documents in `schemas/`) | `urn:oaif:bundle:6.0.0` ([../edition6/bundle.schema.json](../edition6/bundle.schema.json)) and `urn:oaif:result:6.0.0` ([../edition6/result.schema.json](../edition6/result.schema.json)); `edition6/profile.schema.json` declares no `$id` |
-| Conformance corpus | `conformance/` (canonicalisation only; `oaif-canonical-json/1`, 37 vectors) | `edition6/cases.json` (219 records), `edition6/profile-cases.json`, `edition6/result-cases.json` |
+| Conformance corpus | `conformance/` (canonicalisation only; `oaif-canonical-json/1`, 37 vectors) | `edition6/cases.json` (238 records), `edition6/profile-cases.json`, `edition6/result-cases.json` |
 | Normative designation | `governance/artifact-status.json` register | `edition6/release.json` `artifacts` map (`normative` / `informative` / `conformance` / `control`) |
 
 ## 2. The one migration path this tree demonstrates

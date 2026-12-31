@@ -39,7 +39,7 @@ four stay open here as a limitation, not as completed work.
 
 ## 4. Conformance evidence is bounded, and edition-scoped
 
-- The edition 6 vector set is `edition6/cases.json` (219 records), `edition6/profile-cases.json` and
+- The edition 6 vector set is `edition6/cases.json` (238 records in the integrated candidate: 40 PASS, 198 expected refusals), `edition6/profile-cases.json` and
   `edition6/result-cases.json`. They exercise the pinned bench. Results are scoped to their fixture and
   revision; see [../edition6/README.md](../edition6/README.md).
 - The root [../conformance/manifest.json](../conformance/manifest.json) corpus is a **canonicalisation**
@@ -89,17 +89,22 @@ bundles contain no migration guide, no compatibility matrix, no implementation g
 limitations document. Details and the exact asset inventory:
 [../distribution/audit-2026-12-30.md](../distribution/audit-2026-12-30.md).
 
-## 8. Published Pages surface contradicts the tree
+## 8. Historical Pages contradiction; surface unpublished
 
-`https://zarc-labs.github.io/OAIF/` (HTTP 200, 76 704 bytes measured 2026-12-30) serves a page titled
+`https://zarc-labs.github.io/OAIF/` (HTTP 200, 76 704 bytes measured 2026-12-30) served a page titled
 "OAIF 4.0.0 candidate surface" whose gate table asserts `normative_admission APPROVED`,
 `release_authorization GRANTED` and `owner_design_direction RECORDED`, and cites
 `governance/adr/normative-admission-2026-12-24.md` as the supporting record. No `governance/adr/` path is
 tracked at this revision, and `governance/release-gates.json` here defines only four gates
 (`contract_conformance`, `binding_catalog_integrity`, `requirements_traceability`,
 `design_baseline_freeze`) — it contains no `normative_admission`, `release_authorization`,
-`rights_clearance` or `independent_review` key at all. Until issue #514 is resolved, treat the Pages
-surface as **not** an authority for any approval state, and do not link it from a compliance argument.
+`rights_clearance` or `independent_review` key at all.
+
+Dated update, 2026-12-31: [issue #514 was closed](https://github.com/zarc-labs/OAIF/issues/514#issuecomment-8239280205) after the owner directed
+unpublication. Its closure record reports independent HTTP rechecks returning 404 and no stale decision tokens;
+this statement records that evidence rather than claiming a new present-session HTTP measurement. The removed
+site is not an approval authority, and its takedown does not satisfy rights, independent review or publication
+gates. Re-enabling Pages requires fresh generated content bound to the current decision records.
 
 ## 9. Historical material without edition 6 authority
 

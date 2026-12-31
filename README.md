@@ -38,7 +38,7 @@ Capabilities are declarations plus the checks that exercise them. Measured at th
 | Links, streams, session recovery | [edition6/links.json](edition6/links.json), [edition6/sessions.json](edition6/sessions.json) | declared; exercised only on the pinned bench |
 | Declarative mapping with explicit loss | [edition6/mappings.json](edition6/mappings.json) (32 subsets), [bindings/projections.json](https://github.com/zarc-labs/OAIF/blob/main/bindings/projections.json) (25 rows, all `LOSSY`/`CONDITIONAL`) | declarations, not implementations |
 | Binding targets | [bindings/catalog.json](https://github.com/zarc-labs/OAIF/blob/main/bindings/catalog.json) (15 entries) | every entry is `EXECUTABLE_SLICE` / `HOST_BINDING_ONLY`; none is device-qualified |
-| Portable conformance vectors | [edition6/cases.json](edition6/cases.json) (219 records; 37 `PASS`, 182 refusals), `profile-cases.json` (75), `result-cases.json` (8) | machine-checked by the pinned external verifier |
+| Portable conformance vectors | [edition6/cases.json](edition6/cases.json) (238 records; 40 `PASS`, 198 refusals), `profile-cases.json` (75), `result-cases.json` (8) | machine-checked by the pinned external verifier |
 | Canonical JSON corpus | [conformance/manifest.json](https://github.com/zarc-labs/OAIF/blob/main/conformance/manifest.json) (`oaif-canonical-json/1`, 37 vectors, all digest pins verified) | earlier edition; canonicalisation only, not semantics |
 | Genesis virtual reference | [edition6/genesis-zonal.json](edition6/genesis-zonal.json), [edition6/migrated-temperature.json](edition6/migrated-temperature.json) | informative six-node example; not a runtime or a deployed vehicle |
 | Obligation traceability | [governance/enforcement.json](https://github.com/zarc-labs/OAIF/blob/main/governance/enforcement.json) (106 rows: 56 `SEMANTIC`, 41 `EXTERNAL`, 7 `MANUAL`, 2 `STRUCTURAL`), [governance/requirements-traceability.json](https://github.com/zarc-labs/OAIF/blob/main/governance/requirements-traceability.json) | the 48 `EXTERNAL`/`MANUAL` rows require an act outside this repository |
@@ -52,11 +52,14 @@ synthetic. Test results are scoped to their fixtures and revisions.
 1. **Choose a revision, not a branch.** Record the tag commit or the full SHA that supplied your bytes.
 2. Either check out that revision, or use a GitHub Release asset and verify it:
    `sha256sum -c OAIF-6.0.1.zip.sha256`, then `sha256sum -c SHA256SUMS` from inside the extracted directory.
-3. Know the limit of the asset you chose: the published `OAIF-6.0.1.zip` carries 34 files; **143 tracked
-   paths — including all of `schemas/`, `conformance/`, `specification/`, `governance/` and 19 of 20
+3. Know the limit of the asset you chose: the published `OAIF-6.0.1.zip` carries 34 files; **143 paths tracked at the 2026-12-30 audit revision — including all of `schemas/`, `conformance/`, `specification/`, `governance/` and 19 of 20
    `examples/` — are in no published bundle.** Details and evidence:
    [distribution/audit-2026-12-30.md](https://github.com/zarc-labs/OAIF/blob/main/distribution/audit-2026-12-30.md).
-4. Run the checks with the **pinned external verifier** named in `edition6/release.json`; OAIF contains no
+4. A reproducible **local-only evaluation archive** with broader declared scope than the historical 34-path
+   release bundle can be constructed from an exact checkout; follow the
+   [evaluation archive recipe](https://github.com/zarc-labs/OAIF/blob/main/distribution/README.md).
+   This is not a new public release and does not resolve rights or authorization gates.
+5. Run the checks with the **pinned external verifier** named in `edition6/release.json`; OAIF contains no
    checker of its own. Commands: [edition6/README.md](edition6/README.md) and
    [edition6/INTEGRATION.md](edition6/INTEGRATION.md).
 
@@ -80,12 +83,14 @@ measured cross-release table, and the consumer statements that are and are not p
   `independentReview`, `rights` and `owner` all `pending`. [RELEASE_NOTES.md](RELEASE_NOTES.md) records that
   publication proceeded by owner direction without independent-review or rights records.
 - Open blockers this README does not resolve: **#513** (reconcile the published 6.0.0 release with the
-  blocked manifest), **#514** (the published Pages surface asserts `normative_admission APPROVED` and
-  `release_authorization GRANTED` citing `governance/adr/normative-admission-2026-12-24.md`, a path that is
-  not tracked here — measured 2026-12-30; treat Pages as non-authoritative), **#366** (rights and licensing
+  blocked manifest), **#366** (rights and licensing
   strategy; two extension records state `EXTERNAL_SOURCE_UNVERIFIED`), **#362** (external-evidence campaign;
   its cited `research/` and `oaif/` paths are not tracked at this revision), **#519** (`main` protection
   requires a status check no workflow on `main` can report).
+- Closed historical finding **#514**: OAIF Pages was unpublished on 2026-12-31 by owner direction; the
+  [closure record](https://github.com/zarc-labs/OAIF/issues/514#issuecomment-8239280205) reports HTTP 404 and
+  absence of the stale approval assertions. This removes that public contradiction, not the underlying
+  review or publication gates. Any future site must be generated from the current decision records.
 
 ## Repository relationships
 
@@ -105,7 +110,7 @@ compatibility with it, endorsement by it, or clearance of its rights.
 [docs/known-limitations.md](https://github.com/zarc-labs/OAIF/blob/main/docs/known-limitations.md) is the single entry point: scope boundary, which
 obligations cannot be closed here, open edition 6 work items (`OA-35`, `OA-72`, `OA-10`, `OA-73`), the bounds
 of the conformance corpora, unrecorded decisions, rights status, distribution coverage gaps, and the
-Pages-surface contradiction. Read it before quoting any capability table from this repository.
+historical Pages-surface contradiction and takedown. Read it before quoting any capability table from this repository.
 
 ## Licensing
 
@@ -133,7 +138,7 @@ establish an independent implementation, certification or hardware qualification
 Derived from what the registers actually record as unfinished:
 
 - Reconcile published releases with the blocked publication state (#513) — owner decision, not a document edit.
-- Correct or withdraw the approval assertions on the Pages surface (#514).
+- If a public Pages surface is restored, regenerate it from current decision records; the stale site was withdrawn (#514 closed).
 - Complete a rights and licensing position, then decide on REUSE coverage (#366).
 - Close the distribution coverage gap so a published bundle carries the full specification set
   ([distribution/README.md](https://github.com/zarc-labs/OAIF/blob/main/distribution/README.md)).
