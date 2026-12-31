@@ -622,7 +622,7 @@
       "SCHEMA"
     ],
     "schema": "/$defs/mapping",
-      "schemaFile": "representations.schema.json"
+    "schemaFile": "representations.schema.json"
   },
   {
     "rule": "MS-R06",
