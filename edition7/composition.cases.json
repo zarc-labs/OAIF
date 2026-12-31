@@ -1,0 +1,249 @@
+[
+  {
+    "id": "CP-001",
+    "set": [],
+    "expect": "ADMIT"
+  },
+  {
+    "id": "CP-002",
+    "set": [
+      {
+        "path": "/library/version",
+        "value": "2.0.0"
+      }
+    ],
+    "expect": "CMP_LIBRARY"
+  },
+  {
+    "id": "CP-003",
+    "set": [
+      {
+        "path": "/groups/1/parent",
+        "value": "unknown"
+      }
+    ],
+    "expect": "CMP_GROUP_REFERENCE"
+  },
+  {
+    "id": "CP-004",
+    "set": [
+      {
+        "path": "/groups/0/parent",
+        "value": "observations"
+      }
+    ],
+    "expect": "CMP_GROUP_CYCLE"
+  },
+  {
+    "id": "CP-005",
+    "set": [
+      {
+        "path": "/instances/2/component",
+        "value": "unknown"
+      }
+    ],
+    "expect": "CMP_COMPONENT_REFERENCE"
+  },
+  {
+    "id": "CP-006",
+    "set": [
+      {
+        "path": "/instances/2/version",
+        "value": "2.0.0"
+      }
+    ],
+    "expect": "CMP_COMPONENT_REFERENCE"
+  },
+  {
+    "id": "CP-007",
+    "set": [
+      {
+        "path": "/instances/2/group",
+        "value": "unknown"
+      }
+    ],
+    "expect": "CMP_GROUP_REFERENCE"
+  },
+  {
+    "id": "CP-008",
+    "set": [
+      {
+        "path": "/links/0/source/port",
+        "value": "unknown"
+      }
+    ],
+    "expect": "CMP_ENDPOINT"
+  },
+  {
+    "id": "CP-009",
+    "set": [
+      {
+        "path": "/links/0/source",
+        "value": {
+          "instance": "consumer",
+          "port": "speed"
+        }
+      }
+    ],
+    "expect": "CMP_DIRECTION"
+  },
+  {
+    "id": "CP-010",
+    "set": [
+      {
+        "path": "/components/2/ports/0/unit",
+        "value": "kilometresPerHour"
+      }
+    ],
+    "expect": "CMP_LINK_SEMANTICS"
+  },
+  {
+    "id": "CP-011",
+    "set": [
+      {
+        "path": "/components/2/ports/0/type",
+        "value": "float32"
+      }
+    ],
+    "expect": "CMP_LINK_SEMANTICS"
+  },
+  {
+    "id": "CP-012",
+    "set": [
+      {
+        "path": "/components/2/ports/0/frame",
+        "value": "unknown"
+      }
+    ],
+    "expect": "CMP_FRAME"
+  },
+  {
+    "id": "CP-013",
+    "set": [
+      {
+        "path": "/components/2/ports/0/type",
+        "value": "@Unknown"
+      }
+    ],
+    "expect": "CMP_TYPE"
+  },
+  {
+    "id": "CP-014",
+    "set": [
+      {
+        "path": "/links/1",
+        "value": {
+          "id": "duplicate-producer",
+          "source": {
+            "instance": "source",
+            "port": "speed"
+          },
+          "target": {
+            "instance": "monitor",
+            "port": "speedIn"
+          }
+        }
+      }
+    ],
+    "expect": "CMP_MULTIPLE_PRODUCERS"
+  },
+  {
+    "id": "CP-015",
+    "set": [
+      {
+        "path": "/links/0/source",
+        "value": {
+          "instance": "monitor",
+          "port": "speedOut"
+        }
+      }
+    ],
+    "expect": "CMP_SELF_LINK"
+  },
+  {
+    "id": "CP-016",
+    "set": [
+      {
+        "path": "/instances/-",
+        "value": {
+          "id": "monitor2",
+          "component": "SampleMonitor",
+          "version": "1.0.0",
+          "group": "vehicle"
+        }
+      },
+      {
+        "path": "/links/0/source",
+        "value": {
+          "instance": "monitor2",
+          "port": "speedOut"
+        }
+      },
+      {
+        "path": "/links/1/target",
+        "value": {
+          "instance": "monitor2",
+          "port": "speedIn"
+        }
+      }
+    ],
+    "expect": "CMP_LINK_CYCLE"
+  },
+  {
+    "id": "CP-017",
+    "set": [
+      {
+        "path": "/links/1/id",
+        "value": "sample-to-monitor"
+      }
+    ],
+    "expect": "CMP_DUPLICATE_ID"
+  },
+  {
+    "id": "CP-018",
+    "remove": [
+      "/components/2/ports/0/quantity"
+    ],
+    "expect": "CMP_QUANTITY_PAIR"
+  },
+  {
+    "id": "CP-019",
+    "set": [
+      {
+        "path": "/components/2/ports/0/unit",
+        "value": "kelvin"
+      }
+    ],
+    "expect": "CMP_DIMENSION"
+  },
+  {
+    "id": "CP-020",
+    "set": [
+      {
+        "path": "/components/2/ports/0/direction",
+        "value": "unknown"
+      }
+    ],
+    "expect": "SCHEMA"
+  },
+  {
+    "id": "CP-021",
+    "set": [
+      {
+        "path": "/components/2/ports/0/id",
+        "value": "speedOut"
+      }
+    ],
+    "expect": "CMP_DUPLICATE_PORT"
+  },
+  {
+    "id": "CP-022",
+    "set": [
+      {
+        "path": "/components/2/ports/0/type",
+        "value": "string"
+      }
+    ],
+    "expect": "CMP_QUANTITY_TYPE"
+  }
+]

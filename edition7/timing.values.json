@@ -1,0 +1,80 @@
+[
+  {
+    "id": "TV-001",
+    "kind": "elapsed",
+    "from": "start",
+    "to": "finish",
+    "expect": {
+      "numerator": "25000000",
+      "denominator": "1"
+    }
+  },
+  {
+    "id": "TV-002",
+    "kind": "elapsed",
+    "from": "finish",
+    "to": "start",
+    "expect": {
+      "numerator": "-25000000",
+      "denominator": "1"
+    }
+  },
+  {
+    "id": "TV-003",
+    "kind": "elapsed",
+    "from": "start",
+    "to": "halfTick",
+    "expect": "TIME_CROSS_CLOCK"
+  },
+  {
+    "id": "TV-004",
+    "kind": "time-from-epoch",
+    "observation": "halfTick",
+    "expect": {
+      "numerator": "1",
+      "denominator": "2"
+    }
+  },
+  {
+    "id": "TV-005",
+    "kind": "freshness",
+    "from": "start",
+    "to": "finish",
+    "budget": "sampleBudget",
+    "expect": "ADMIT"
+  },
+  {
+    "id": "TV-006",
+    "kind": "freshness",
+    "from": "finish",
+    "to": "start",
+    "budget": "sampleBudget",
+    "expect": "TIME_NEGATIVE_AGE"
+  },
+  {
+    "id": "TV-007",
+    "kind": "freshness",
+    "from": "start",
+    "to": "finish",
+    "budget": "sampleBudget",
+    "freshnessNs": "25003000",
+    "expect": "ADMIT"
+  },
+  {
+    "id": "TV-008",
+    "kind": "freshness",
+    "from": "start",
+    "to": "finish",
+    "budget": "sampleBudget",
+    "freshnessNs": "25002999",
+    "expect": "TIME_STALE"
+  },
+  {
+    "id": "TV-009",
+    "kind": "freshness",
+    "from": "start",
+    "to": "halfTick",
+    "budget": "sampleBudget",
+    "expect": "TIME_CROSS_CLOCK"
+  }
+]

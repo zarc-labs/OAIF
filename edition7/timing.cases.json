@@ -1,0 +1,154 @@
+[
+  {
+    "id": "TM-001",
+    "set": [],
+    "expect": "ADMIT"
+  },
+  {
+    "id": "TM-002",
+    "set": [
+      {
+        "path": "/clocks/0/tickNs/denominator",
+        "value": "0"
+      }
+    ],
+    "expect": "SCHEMA"
+  },
+  {
+    "id": "TM-003",
+    "set": [
+      {
+        "path": "/clocks/0/tickNs",
+        "value": {
+          "numerator": "2",
+          "denominator": "4"
+        }
+      }
+    ],
+    "expect": "TIME_RATIONAL"
+  },
+  {
+    "id": "TM-004",
+    "set": [
+      {
+        "path": "/clocks/1/id",
+        "value": "simulation"
+      }
+    ],
+    "expect": "TIME_DUPLICATE"
+  },
+  {
+    "id": "TM-005",
+    "set": [
+      {
+        "path": "/observations/0/clock",
+        "value": "unknown"
+      }
+    ],
+    "expect": "TIME_CLOCK"
+  },
+  {
+    "id": "TM-006",
+    "set": [
+      {
+        "path": "/observations/0/ticks",
+        "value": "9223372036854775808"
+      }
+    ],
+    "expect": "TIME_BOUND"
+  },
+  {
+    "id": "TM-007",
+    "set": [
+      {
+        "path": "/observations/0/ticks",
+        "value": "-9223372036854775808"
+      }
+    ],
+    "expect": "ADMIT"
+  },
+  {
+    "id": "TM-008",
+    "set": [
+      {
+        "path": "/observations/0/uncertaintyNs",
+        "value": "18446744073709551616"
+      }
+    ],
+    "expect": "TIME_BOUND"
+  },
+  {
+    "id": "TM-009",
+    "set": [
+      {
+        "path": "/budgets/0/stages/1/durationNs",
+        "value": "15000000"
+      }
+    ],
+    "expect": "TIME_DEADLINE"
+  },
+  {
+    "id": "TM-010",
+    "set": [
+      {
+        "path": "/budgets/0/stages/1/id",
+        "value": "sample"
+      }
+    ],
+    "expect": "TIME_DUPLICATE"
+  },
+  {
+    "id": "TM-011",
+    "set": [
+      {
+        "path": "/budgets/0/clock",
+        "value": "unknown"
+      }
+    ],
+    "expect": "TIME_CLOCK"
+  },
+  {
+    "id": "TM-012",
+    "set": [
+      {
+        "path": "/budgets/0/freshnessNs",
+        "value": "0"
+      }
+    ],
+    "expect": "SCHEMA"
+  },
+  {
+    "id": "TM-013",
+    "set": [
+      {
+        "path": "/clocks/1/tickNs/numerator",
+        "value": "18446744073709551616"
+      }
+    ],
+    "expect": "TIME_BOUND"
+  },
+  {
+    "id": "TM-014",
+    "set": [
+      {
+        "path": "/budgets/0/deadlineNs",
+        "value": "18446744073709551615"
+      },
+      {
+        "path": "/budgets/0/stages/0/durationNs",
+        "value": "18446744073709551615"
+      }
+    ],
+    "expect": "TIME_DEADLINE"
+  },
+  {
+    "id": "TM-015",
+    "set": [
+      {
+        "path": "/observations/0/ticks",
+        "value": "-0"
+      }
+    ],
+    "expect": "SCHEMA"
+  }
+]

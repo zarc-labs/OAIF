@@ -1,0 +1,64 @@
+{
+  "format": "oaif.timing-domains/1",
+  "id": "org.example.virtualTime",
+  "version": "1.0.0",
+  "clocks": [
+    {
+      "id": "simulation",
+      "kind": "logical",
+      "epoch": "referenceStart",
+      "tickNs": {
+        "numerator": "1000000",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "other",
+      "kind": "monotonic",
+      "epoch": "localStart",
+      "tickNs": {
+        "numerator": "1",
+        "denominator": "2"
+      }
+    }
+  ],
+  "observations": [
+    {
+      "id": "start",
+      "clock": "simulation",
+      "ticks": "0",
+      "uncertaintyNs": "1000"
+    },
+    {
+      "id": "finish",
+      "clock": "simulation",
+      "ticks": "25",
+      "uncertaintyNs": "2000"
+    },
+    {
+      "id": "halfTick",
+      "clock": "other",
+      "ticks": "1",
+      "uncertaintyNs": "0"
+    }
+  ],
+  "budgets": [
+    {
+      "id": "sampleBudget",
+      "clock": "simulation",
+      "deadlineNs": "25000000",
+      "freshnessNs": "30000000",
+      "stages": [
+        {
+          "id": "sample",
+          "durationNs": "10000000"
+        },
+        {
+          "id": "analyse",
+          "durationNs": "14999000"
+        }
+      ],
+      "uncertaintyNs": "1000"
+    }
+  ]
+}

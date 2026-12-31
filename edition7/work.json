@@ -26,8 +26,8 @@
   {
     "id": "OAIF7-WP05",
     "title": "Hierarchical composition",
-    "status": "OPEN",
-    "remaining": "Cross-library and whole-bundle composition still requires a specification."
+    "status": "PARTIAL",
+    "remaining": "Typed static assembly, hierarchical groups, version-specific component instances and exact local port matching specified; cross-library and full bundle composition still open."
   },
   {
     "id": "OAIF7-WP06",
@@ -38,8 +38,8 @@
   {
     "id": "OAIF7-WP07",
     "title": "Timing and clock domains",
-    "status": "OPEN",
-    "remaining": "Existing edition 6 baseline unchanged."
+    "status": "PARTIAL",
+    "remaining": "Local clock identity, exact rational tick durations, signed observations, stage deadlines and same-clock freshness specified; cross-clock correspondence and external measurement evidence not provided."
   },
   {
     "id": "OAIF7-WP08",
@@ -63,7 +63,7 @@
     "id": "OAIF7-WP11",
     "title": "Portable conformance corpus",
     "status": "PARTIAL",
-    "remaining": "33 declaration and 14 value cases; focused same-author diagnostic pass; pinned verifier integration not run."
+    "remaining": "60 prior focused cases plus 46 composition/timing cases matched in same-author diagnostics; consolidated external verifier integration not run."
   },
   {
     "id": "OAIF7-WP12",
@@ -93,7 +93,7 @@
     "id": "OAIF7-WP16",
     "title": "Implementer documentation",
     "status": "PARTIAL",
-    "remaining": "First module language and usage clearly specified; full implementation guide outstanding."
+    "remaining": "Semantic, compatibility, composition and timing module specifications provided; full edition guide and independent review outstanding."
   },
   {
     "id": "OAIF7-WP17",

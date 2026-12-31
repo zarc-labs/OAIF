@@ -1,0 +1,114 @@
+{
+  "format": "oaif.typed-composition/1",
+  "id": "org.example.vehicleObservations",
+  "version": "1.0.0",
+  "library": {
+    "id": "org.example.vehicleMeasurements",
+    "version": "1.0.0"
+  },
+  "groups": [
+    {
+      "id": "vehicle"
+    },
+    {
+      "id": "observations",
+      "parent": "vehicle"
+    }
+  ],
+  "components": [
+    {
+      "id": "SampleSource",
+      "version": "1.0.0",
+      "ports": [
+        {
+          "id": "speed",
+          "direction": "out",
+          "type": "float64",
+          "quantity": "longitudinalSpeed",
+          "unit": "metresPerSecond",
+          "frame": "vehicleBody"
+        }
+      ]
+    },
+    {
+      "id": "SampleConsumer",
+      "version": "1.0.0",
+      "ports": [
+        {
+          "id": "speed",
+          "direction": "in",
+          "type": "float64",
+          "quantity": "longitudinalSpeed",
+          "unit": "metresPerSecond",
+          "frame": "vehicleBody"
+        }
+      ]
+    },
+    {
+      "id": "SampleMonitor",
+      "version": "1.0.0",
+      "ports": [
+        {
+          "id": "speedIn",
+          "direction": "in",
+          "type": "float64",
+          "quantity": "longitudinalSpeed",
+          "unit": "metresPerSecond",
+          "frame": "vehicleBody"
+        },
+        {
+          "id": "speedOut",
+          "direction": "out",
+          "type": "float64",
+          "quantity": "longitudinalSpeed",
+          "unit": "metresPerSecond",
+          "frame": "vehicleBody"
+        }
+      ]
+    }
+  ],
+  "instances": [
+    {
+      "id": "source",
+      "component": "SampleSource",
+      "version": "1.0.0",
+      "group": "observations"
+    },
+    {
+      "id": "consumer",
+      "component": "SampleConsumer",
+      "version": "1.0.0",
+      "group": "vehicle"
+    },
+    {
+      "id": "monitor",
+      "component": "SampleMonitor",
+      "version": "1.0.0",
+      "group": "observations"
+    }
+  ],
+  "links": [
+    {
+      "id": "sample-to-monitor",
+      "source": {
+        "instance": "source",
+        "port": "speed"
+      },
+      "target": {
+        "instance": "monitor",
+        "port": "speedIn"
+      }
+    },
+    {
+      "id": "monitor-to-consumer",
+      "source": {
+        "instance": "monitor",
+        "port": "speedOut"
+      },
+      "target": {
+        "instance": "consumer",
+        "port": "speed"
+      }
+    }
+  ]
+}
