@@ -1,0 +1,467 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:oaif:semantic-library:1",
+  "title": "OAIF edition 7 candidate semantic library",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "oaif.semantic-library/1"
+    },
+    "library": {
+      "$ref": "#/$defs/id"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "units": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/unit"
+      },
+      "minItems": 0,
+      "maxItems": 4096
+    },
+    "quantities": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/quantity"
+      },
+      "minItems": 0,
+      "maxItems": 4096
+    },
+    "frames": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/frame"
+      },
+      "minItems": 0,
+      "maxItems": 4096
+    },
+    "types": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/type"
+      },
+      "minItems": 0,
+      "maxItems": 4096
+    }
+  },
+  "required": [
+    "format",
+    "library",
+    "version",
+    "units",
+    "quantities",
+    "frames",
+    "types"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+    },
+    "unsignedDecimal": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,19})$"
+    },
+    "signedDecimal": {
+      "type": "string",
+      "pattern": "^(0|-?[1-9][0-9]{0,19})$"
+    },
+    "positiveDecimal": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]{0,19}$"
+    },
+    "rational": {
+      "type": "object",
+      "properties": {
+        "numerator": {
+          "$ref": "#/$defs/signedDecimal"
+        },
+        "denominator": {
+          "$ref": "#/$defs/positiveDecimal"
+        }
+      },
+      "required": [
+        "numerator",
+        "denominator"
+      ],
+      "additionalProperties": false
+    },
+    "positiveRational": {
+      "type": "object",
+      "properties": {
+        "numerator": {
+          "$ref": "#/$defs/positiveDecimal"
+        },
+        "denominator": {
+          "$ref": "#/$defs/positiveDecimal"
+        }
+      },
+      "required": [
+        "numerator",
+        "denominator"
+      ],
+      "additionalProperties": false
+    },
+    "dimension": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": -12,
+        "maximum": 12
+      },
+      "minItems": 7,
+      "maxItems": 7
+    },
+    "unit": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "symbol": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "dimension": {
+          "$ref": "#/$defs/dimension"
+        },
+        "scale": {
+          "$ref": "#/$defs/positiveRational"
+        },
+        "offset": {
+          "$ref": "#/$defs/rational"
+        }
+      },
+      "required": [
+        "id",
+        "symbol",
+        "dimension",
+        "scale",
+        "offset"
+      ],
+      "additionalProperties": false
+    },
+    "quantity": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "meaning": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "dimension": {
+          "$ref": "#/$defs/dimension"
+        },
+        "unit": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "id",
+        "meaning",
+        "dimension",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "frame": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "parent": {
+          "$ref": "#/$defs/id"
+        },
+        "axes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "minItems": 1,
+          "maxItems": 3
+        }
+      },
+      "required": [
+        "id",
+        "description",
+        "axes"
+      ],
+      "additionalProperties": false
+    },
+    "typeName": {
+      "oneOf": [
+        {
+          "enum": [
+            "bool",
+            "int8",
+            "int16",
+            "int32",
+            "int64",
+            "uint8",
+            "uint16",
+            "uint32",
+            "uint64",
+            "float16",
+            "float32",
+            "float64",
+            "string",
+            "bytes",
+            "timestamp",
+            "duration"
+          ]
+        },
+        {
+          "type": "string",
+          "pattern": "^@[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+        }
+      ]
+    },
+    "symbol": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/id"
+        },
+        "value": {
+          "$ref": "#/$defs/unsignedDecimal"
+        }
+      },
+      "required": [
+        "name",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "field": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/id"
+        },
+        "type": {
+          "$ref": "#/$defs/typeName"
+        },
+        "optional": {
+          "type": "boolean"
+        },
+        "quantity": {
+          "$ref": "#/$defs/id"
+        },
+        "unit": {
+          "$ref": "#/$defs/id"
+        },
+        "frame": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "name",
+        "type",
+        "optional"
+      ],
+      "additionalProperties": false
+    },
+    "type": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "kind": {
+              "const": "enum"
+            },
+            "bits": {
+              "enum": [
+                8,
+                16,
+                32,
+                64
+              ]
+            },
+            "symbols": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/symbol"
+              },
+              "minItems": 1,
+              "maxItems": 4096
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "bits",
+            "symbols"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "kind": {
+              "const": "flags"
+            },
+            "bits": {
+              "enum": [
+                8,
+                16,
+                32,
+                64
+              ]
+            },
+            "symbols": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/symbol"
+              },
+              "minItems": 1,
+              "maxItems": 64
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "bits",
+            "symbols"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "kind": {
+              "const": "fixed"
+            },
+            "storage": {
+              "enum": [
+                "int8",
+                "int16",
+                "int32",
+                "int64",
+                "uint8",
+                "uint16",
+                "uint32",
+                "uint64"
+              ]
+            },
+            "scale": {
+              "$ref": "#/$defs/positiveRational"
+            },
+            "offset": {
+              "$ref": "#/$defs/rational"
+            },
+            "rounding": {
+              "enum": [
+                "nearest-even",
+                "floor",
+                "reject"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "storage",
+            "scale",
+            "offset",
+            "rounding"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "kind": {
+              "const": "record"
+            },
+            "fields": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/field"
+              },
+              "minItems": 1,
+              "maxItems": 1024
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "fields"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "kind": {
+              "const": "boundedText"
+            },
+            "maxUtf8Bytes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "maxUtf8Bytes"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "kind": {
+              "const": "boundedBytes"
+            },
+            "maxBytes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "maxBytes"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

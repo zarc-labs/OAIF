@@ -1,0 +1,40 @@
+{
+  "format": "oaif.release-candidate/1",
+  "targetReleaseVersion": "7.0.0",
+  "candidate": "7.0.0-rc.1",
+  "baseline": "cb0761963682b7a9d517b564f1bf7374a4e2c829",
+  "publication": "blocked",
+  "decisions": {
+    "independentReview": "pending",
+    "rights": "pending",
+    "owner": "pending"
+  },
+  "scope": "Proposed Edition 7 semantic-library module only. Edition 6 remains authoritative for existing bundle consumers; no Edition 7 bundle format or complete release is yet asserted.",
+  "artifacts": {
+    "README.md": "candidate-scope",
+    "SEMANTICS.md": "proposed-normative",
+    "semantic-library.schema.json": "proposed-normative",
+    "semantic-library.example.json": "reference-fixture",
+    "semantic-library.cases.json": "portable-declaration-cases",
+    "semantic-library.values.json": "portable-value-cases",
+    "trace.json": "traceability",
+    "work.json": "work-register",
+    "release-candidate.json": "candidate-governance"
+  },
+  "evidence": {
+    "declarations": {
+      "expected": 33,
+      "observedMatches": 33,
+      "method": "local same-author Python diagnostic using jsonschema 4.23.0 plus independently written-in-this-session rule checks; no executable committed"
+    },
+    "values": {
+      "expected": 14,
+      "observedMatches": 14,
+      "method": "local same-author exact rational arithmetic diagnostic; no executable committed"
+    },
+    "externalVerifier": "NOT RUN",
+    "independentImplementation": "NOT RUN",
+    "downstream": "NOT RUN",
+    "publication": "NOT AUTHORIZED"
+  }
+}

@@ -1,0 +1,117 @@
+[
+  {
+    "rule": "SL-R01",
+    "schema": "/properties",
+    "cases": [
+      "SL-001",
+      "SL-016"
+    ]
+  },
+  {
+    "rule": "SL-R02",
+    "schema": "/$defs/symbol",
+    "cases": [
+      "SL-001",
+      "SL-002",
+      "SL-003",
+      "SL-004",
+      "SL-005",
+      "SL-006",
+      "SL-024",
+      "SL-026",
+      "SL-028",
+      "SL-029",
+      "SL-031"
+    ]
+  },
+  {
+    "rule": "SL-R03",
+    "schema": "/$defs/rational",
+    "cases": [
+      "SL-001",
+      "SL-007",
+      "SL-008",
+      "SL-018",
+      "SL-025",
+      "SL-027"
+    ]
+  },
+  {
+    "rule": "SL-R04",
+    "schema": "/$defs/quantity",
+    "cases": [
+      "SL-001",
+      "SL-009",
+      "SL-022"
+    ]
+  },
+  {
+    "rule": "SL-R05",
+    "schema": "/$defs/field",
+    "cases": [
+      "SL-001",
+      "SL-010",
+      "SL-011",
+      "SL-014",
+      "SL-019",
+      "SL-030",
+      "SL-032"
+    ]
+  },
+  {
+    "rule": "SL-R06",
+    "schema": "/$defs/typeName",
+    "cases": [
+      "SL-001",
+      "SL-012",
+      "SL-013",
+      "SL-017"
+    ]
+  },
+  {
+    "rule": "SL-R07",
+    "schema": "/$defs/frame",
+    "cases": [
+      "SL-001",
+      "SL-020",
+      "SL-023",
+      "SL-033"
+    ]
+  },
+  {
+    "rule": "SL-R08",
+    "schema": "/$defs/type",
+    "cases": [
+      "SL-001",
+      "SL-015",
+      "SV-011",
+      "SV-012",
+      "SV-013",
+      "SV-014"
+    ]
+  },
+  {
+    "rule": "SL-R09",
+    "schema": "/$defs/rational",
+    "cases": [
+      "SV-001",
+      "SV-002",
+      "SV-003",
+      "SV-004",
+      "SV-005",
+      "SV-006",
+      "SV-007",
+      "SV-008",
+      "SV-009",
+      "SV-010"
+    ]
+  },
+  {
+    "rule": "SL-IDENTITY",
+    "schema": "/properties/format",
+    "cases": [
+      "SL-001",
+      "SL-021"
+    ]
+  }
+]

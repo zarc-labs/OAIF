@@ -1,0 +1,164 @@
+[
+  {
+    "id": "SV-001",
+    "kind": "unit",
+    "quantity": "longitudinalSpeed",
+    "from": "kilometresPerHour",
+    "to": "metresPerSecond",
+    "input": {
+      "numerator": "90",
+      "denominator": "1"
+    },
+    "expect": {
+      "numerator": "25",
+      "denominator": "1"
+    }
+  },
+  {
+    "id": "SV-002",
+    "kind": "unit",
+    "quantity": "cabinTemperature",
+    "from": "celsius",
+    "to": "kelvin",
+    "input": {
+      "numerator": "0",
+      "denominator": "1"
+    },
+    "expect": {
+      "numerator": "5463",
+      "denominator": "20"
+    }
+  },
+  {
+    "id": "SV-003",
+    "kind": "unit",
+    "quantity": "cabinTemperature",
+    "from": "kelvin",
+    "to": "celsius",
+    "input": {
+      "numerator": "5463",
+      "denominator": "20"
+    },
+    "expect": {
+      "numerator": "0",
+      "denominator": "1"
+    }
+  },
+  {
+    "id": "SV-004",
+    "kind": "unit",
+    "quantity": "longitudinalSpeed",
+    "from": "kilometresPerHour",
+    "to": "kelvin",
+    "input": {
+      "numerator": "90",
+      "denominator": "1"
+    },
+    "expect": "VALUE_DIMENSION"
+  },
+  {
+    "id": "SV-005",
+    "kind": "fixed-decode",
+    "type": "TemperatureFixed",
+    "raw": "15",
+    "expect": {
+      "numerator": "1",
+      "denominator": "1"
+    }
+  },
+  {
+    "id": "SV-006",
+    "kind": "fixed-encode",
+    "type": "TemperatureFixed",
+    "input": {
+      "numerator": "1",
+      "denominator": "20"
+    },
+    "rounding": "nearest-even",
+    "expect": "6"
+  },
+  {
+    "id": "SV-007",
+    "kind": "fixed-encode",
+    "type": "TemperatureFixed",
+    "input": {
+      "numerator": "-13",
+      "denominator": "20"
+    },
+    "rounding": "nearest-even",
+    "expect": "-2"
+  },
+  {
+    "id": "SV-008",
+    "kind": "fixed-encode",
+    "type": "TemperatureFixed",
+    "input": {
+      "numerator": "-13",
+      "denominator": "20"
+    },
+    "rounding": "floor",
+    "expect": "-2"
+  },
+  {
+    "id": "SV-009",
+    "kind": "fixed-encode",
+    "type": "TemperatureFixed",
+    "input": {
+      "numerator": "1",
+      "denominator": "20"
+    },
+    "rounding": "reject",
+    "expect": "VALUE_FRACTION"
+  },
+  {
+    "id": "SV-010",
+    "kind": "fixed-encode",
+    "type": "TemperatureFixed",
+    "input": {
+      "numerator": "4000",
+      "denominator": "1"
+    },
+    "rounding": "nearest-even",
+    "expect": "VALUE_OVERFLOW"
+  },
+  {
+    "id": "SV-011",
+    "kind": "boundedText",
+    "type": "Label",
+    "input": "é",
+    "maxUtf8Bytes": 1,
+    "expect": "VALUE_LENGTH"
+  },
+  {
+    "id": "SV-012",
+    "kind": "boundedText",
+    "type": "Label",
+    "input": "é",
+    "maxUtf8Bytes": 2,
+    "expect": "ADMIT"
+  },
+  {
+    "id": "SV-013",
+    "kind": "boundedBytes",
+    "type": "OpaqueSample",
+    "octets": [
+      0,
+      1,
+      255
+    ],
+    "maxBytes": 2,
+    "expect": "VALUE_LENGTH"
+  },
+  {
+    "id": "SV-014",
+    "kind": "boundedBytes",
+    "type": "OpaqueSample",
+    "octets": [
+      0,
+      1,
+      255
+    ],
+    "maxBytes": 3,
+    "expect": "ADMIT"
+  }
+]
