@@ -245,5 +245,191 @@
       }
     ],
     "expect": "CMP_QUANTITY_TYPE"
+  },
+  {
+    "id": "CP-023",
+    "set": [
+      {
+        "path": "/components/0/ports/0/cardinality",
+        "value": {
+          "minimum": 2,
+          "maximum": 1
+        }
+      }
+    ],
+    "expect": "CMP_CARDINALITY"
+  },
+  {
+    "id": "CP-024",
+    "set": [
+      {
+        "path": "/components/1/ports/0/cardinality",
+        "value": {
+          "minimum": 0,
+          "maximum": 2
+        }
+      }
+    ],
+    "expect": "CMP_CARDINALITY"
+  },
+  {
+    "id": "CP-025",
+    "set": [
+      {
+        "path": "/components/0/ports/0/cardinality",
+        "value": {
+          "minimum": 0,
+          "maximum": 0
+        }
+      }
+    ],
+    "expect": "CMP_CARDINALITY"
+  },
+  {
+    "id": "CP-026",
+    "set": [
+      {
+        "path": "/configurations/0/instances/0",
+        "value": "unknown"
+      }
+    ],
+    "expect": "CMP_CONFIGURATION_REFERENCE"
+  },
+  {
+    "id": "CP-027",
+    "set": [
+      {
+        "path": "/configurations/0/links/0",
+        "value": "unknown"
+      }
+    ],
+    "expect": "CMP_CONFIGURATION_REFERENCE"
+  },
+  {
+    "id": "CP-028",
+    "set": [
+      {
+        "path": "/configurations/0/instances",
+        "value": [
+          "source",
+          "consumer"
+        ]
+      }
+    ],
+    "expect": "CMP_CONFIGURATION_CLOSURE"
+  },
+  {
+    "id": "CP-029",
+    "set": [
+      {
+        "path": "/configurations/0/links",
+        "value": [
+          "sample-to-monitor"
+        ]
+      }
+    ],
+    "expect": "CMP_CARDINALITY"
+  },
+  {
+    "id": "CP-030",
+    "set": [
+      {
+        "path": "/viewpoints/0/groups/0",
+        "value": "unknown"
+      }
+    ],
+    "expect": "CMP_VIEW_REFERENCE"
+  },
+  {
+    "id": "CP-031",
+    "set": [
+      {
+        "path": "/viewpoints/0/instances/0",
+        "value": "unknown"
+      }
+    ],
+    "expect": "CMP_VIEW_REFERENCE"
+  },
+  {
+    "id": "CP-032",
+    "set": [
+      {
+        "path": "/viewpoints/0/links/0",
+        "value": "unknown"
+      }
+    ],
+    "expect": "CMP_VIEW_REFERENCE"
+  },
+  {
+    "id": "CP-033",
+    "set": [
+      {
+        "path": "/viewpoints/0/instances",
+        "value": [
+          "source",
+          "monitor"
+        ]
+      }
+    ],
+    "expect": "CMP_VIEW_CLOSURE"
+  },
+  {
+    "id": "CP-034",
+    "set": [
+      {
+        "path": "/configurations/1/id",
+        "value": "fullLab"
+      }
+    ],
+    "expect": "CMP_DUPLICATE_ID"
+  },
+  {
+    "id": "CP-035",
+    "set": [
+      {
+        "path": "/viewpoints/-",
+        "value": {
+          "id": "measurementFlow",
+          "purpose": "Review declared measurement connectivity",
+          "groups": [
+            "observations",
+            "vehicle"
+          ],
+          "instances": [
+            "source",
+            "monitor",
+            "consumer"
+          ],
+          "links": [
+            "sample-to-monitor",
+            "monitor-to-consumer"
+          ]
+        }
+      }
+    ],
+    "expect": "CMP_DUPLICATE_ID"
+  },
+  {
+    "id": "CP-036",
+    "set": [
+      {
+        "path": "/configurations/0/instances",
+        "value": [
+          "source",
+          "source"
+        ]
+      }
+    ],
+    "expect": "SCHEMA"
+  },
+  {
+    "id": "CP-037",
+    "set": [
+      {
+        "path": "/viewpoints/0/links",
+        "value": []
+      }
+    ],
+    "expect": "ADMIT"
   }
 ]

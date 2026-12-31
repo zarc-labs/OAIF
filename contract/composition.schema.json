@@ -49,6 +49,22 @@
       },
       "minItems": 0,
       "maxItems": 4096
+    },
+    "configurations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/configuration"
+      },
+      "minItems": 1,
+      "maxItems": 4096
+    },
+    "viewpoints": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/viewpoint"
+      },
+      "minItems": 1,
+      "maxItems": 4096
     }
   },
   "required": [
@@ -144,6 +160,26 @@
         "frame": {
           "type": "string",
           "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+        },
+        "cardinality": {
+          "type": "object",
+          "properties": {
+            "minimum": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4096
+            },
+            "maximum": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4096
+            }
+          },
+          "required": [
+            "minimum",
+            "maximum"
+          ],
+          "additionalProperties": false
         }
       },
       "required": [
@@ -261,6 +297,82 @@
         "id",
         "source",
         "target"
+      ],
+      "additionalProperties": false
+    },
+    "configuration": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "instances": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true,
+          "maxItems": 4096,
+          "minItems": 1
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true,
+          "maxItems": 4096
+        }
+      },
+      "required": [
+        "id",
+        "instances",
+        "links"
+      ],
+      "additionalProperties": false
+    },
+    "viewpoint": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "groups": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true,
+          "maxItems": 4096
+        },
+        "instances": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true,
+          "maxItems": 4096
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true,
+          "maxItems": 4096
+        }
+      },
+      "required": [
+        "id",
+        "purpose",
+        "groups",
+        "instances",
+        "links"
       ],
       "additionalProperties": false
     }

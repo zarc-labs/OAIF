@@ -468,5 +468,25 @@
       }
     ],
     "expect": "SCHEMA"
+  },
+  {
+    "id": "SL-042",
+    "set": [
+      {
+        "path": "/types/2/offset/numerator",
+        "value": "9223372036854775808"
+      }
+    ],
+    "expect": "SEM_RATIONAL_BOUND"
+  },
+  {
+    "id": "SL-043",
+    "set": [
+      {
+        "path": "/units/0/offset/numerator",
+        "value": "9223372036854775808"
+      }
+    ],
+    "expect": "SEM_RATIONAL_BOUND"
   }
 ]

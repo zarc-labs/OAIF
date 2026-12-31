@@ -9,7 +9,7 @@ OAIF is a contract-only specification for portable engineering information. The 
 - [Contract entry point and profile selection](contract/MODULE-SET.md) — [module-set schema](contract/module-set.schema.json).
 - [Typed value documents](contract/VALUE-DOCUMENT.md) — [schema](contract/value-document.schema.json) and [value cases](contract/value-document.cases.json).
 - [Semantic library](contract/SEMANTICS.md) — named types, exact numerical values, quantities, units and frames.
-- [Typed composition](contract/COMPOSITION.md) — static engineering assembly and port connections.
+- [Typed composition](contract/COMPOSITION.md) — static engineering assembly, port cardinality, configuration baselines and viewpoints.
 - [Physical measurement documents](contract/MEASUREMENT-DOCUMENT.md) — exact quantities, uncertainty, source and observation status.
 - [Timing](contract/TIMING.md) — local clock domains and exact engineering timing budgets.
 - [Interaction](contract/INTERACTION.md) — queries, engineering tasks, events, streams and recorded typed histories.

@@ -37,7 +37,9 @@
       "SL-008",
       "SL-018",
       "SL-025",
-      "SL-027"
+      "SL-027",
+      "SL-042",
+      "SL-043"
     ],
     "document": "SEMANTICS.md",
     "schemaFile": "semantic-library.schema.json"
@@ -779,6 +781,42 @@
       "IQ-031",
       "IQ-033",
       "IQ-034"
+    ]
+  },
+  {
+    "rule": "CP-R08",
+    "document": "COMPOSITION.md",
+    "cases": [
+      "CP-001",
+      "CP-023",
+      "CP-024",
+      "CP-025",
+      "CP-029"
+    ]
+  },
+  {
+    "rule": "CP-R09",
+    "document": "COMPOSITION.md",
+    "cases": [
+      "CP-001",
+      "CP-026",
+      "CP-027",
+      "CP-028",
+      "CP-034",
+      "CP-036"
+    ]
+  },
+  {
+    "rule": "CP-R10",
+    "document": "COMPOSITION.md",
+    "cases": [
+      "CP-001",
+      "CP-030",
+      "CP-031",
+      "CP-032",
+      "CP-033",
+      "CP-035",
+      "CP-037"
     ]
   }
 ]
