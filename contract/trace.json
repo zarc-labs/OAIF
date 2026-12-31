@@ -1,0 +1,452 @@
+[
+  {
+    "rule": "SL-R01",
+    "schema": "/properties",
+    "cases": [
+      "SL-001",
+      "SL-016"
+    ]
+  },
+  {
+    "rule": "SL-R02",
+    "schema": "/$defs/symbol",
+    "cases": [
+      "SL-001",
+      "SL-002",
+      "SL-003",
+      "SL-004",
+      "SL-005",
+      "SL-006",
+      "SL-024",
+      "SL-026",
+      "SL-028",
+      "SL-029",
+      "SL-031"
+    ]
+  },
+  {
+    "rule": "SL-R03",
+    "schema": "/$defs/rational",
+    "cases": [
+      "SL-001",
+      "SL-007",
+      "SL-008",
+      "SL-018",
+      "SL-025",
+      "SL-027"
+    ]
+  },
+  {
+    "rule": "SL-R04",
+    "schema": "/$defs/quantity",
+    "cases": [
+      "SL-001",
+      "SL-009",
+      "SL-022"
+    ]
+  },
+  {
+    "rule": "SL-R05",
+    "schema": "/$defs/field",
+    "cases": [
+      "SL-001",
+      "SL-010",
+      "SL-011",
+      "SL-014",
+      "SL-019",
+      "SL-030",
+      "SL-032"
+    ]
+  },
+  {
+    "rule": "SL-R06",
+    "schema": "/$defs/typeName",
+    "cases": [
+      "SL-001",
+      "SL-012",
+      "SL-013",
+      "SL-017"
+    ]
+  },
+  {
+    "rule": "SL-R07",
+    "schema": "/$defs/frame",
+    "cases": [
+      "SL-001",
+      "SL-020",
+      "SL-023",
+      "SL-033"
+    ]
+  },
+  {
+    "rule": "SL-R08",
+    "schema": "/$defs/type",
+    "cases": [
+      "SL-001",
+      "SL-015",
+      "SV-011",
+      "SV-012",
+      "SV-013",
+      "SV-014"
+    ]
+  },
+  {
+    "rule": "SL-R09",
+    "schema": "/$defs/rational",
+    "cases": [
+      "SV-001",
+      "SV-002",
+      "SV-003",
+      "SV-004",
+      "SV-005",
+      "SV-006",
+      "SV-007",
+      "SV-008",
+      "SV-009",
+      "SV-010"
+    ]
+  },
+  {
+    "rule": "SL-IDENTITY",
+    "schema": "/properties/format",
+    "cases": [
+      "SL-001",
+      "SL-021"
+    ]
+  },
+  {
+    "rule": "CP-R01",
+    "document": "COMPOSITION.md",
+    "cases": [
+      "CP-001",
+      "CP-002"
+    ]
+  },
+  {
+    "rule": "CP-R02",
+    "document": "COMPOSITION.md",
+    "cases": [
+      "CP-001",
+      "CP-017",
+      "CP-021"
+    ]
+  },
+  {
+    "rule": "CP-R03",
+    "document": "COMPOSITION.md",
+    "cases": [
+      "CP-001",
+      "CP-003",
+      "CP-004",
+      "CP-005",
+      "CP-006",
+      "CP-007"
+    ]
+  },
+  {
+    "rule": "CP-R04",
+    "document": "COMPOSITION.md",
+    "cases": [
+      "CP-001",
+      "CP-012",
+      "CP-013",
+      "CP-018",
+      "CP-019",
+      "CP-020",
+      "CP-022"
+    ]
+  },
+  {
+    "rule": "CP-R05",
+    "document": "COMPOSITION.md",
+    "cases": [
+      "CP-001",
+      "CP-008",
+      "CP-009",
+      "CP-015"
+    ]
+  },
+  {
+    "rule": "CP-R06",
+    "document": "COMPOSITION.md",
+    "cases": [
+      "CP-001",
+      "CP-010",
+      "CP-011"
+    ]
+  },
+  {
+    "rule": "CP-R07",
+    "document": "COMPOSITION.md",
+    "cases": [
+      "CP-001",
+      "CP-014",
+      "CP-016"
+    ]
+  },
+  {
+    "rule": "TM-R01",
+    "document": "TIMING.md",
+    "cases": [
+      "TM-001",
+      "TM-004",
+      "TM-005",
+      "TM-010",
+      "TM-011"
+    ]
+  },
+  {
+    "rule": "TM-R02",
+    "document": "TIMING.md",
+    "cases": [
+      "TM-001",
+      "TM-002",
+      "TM-003",
+      "TM-006",
+      "TM-007",
+      "TM-008",
+      "TM-012",
+      "TM-013",
+      "TM-015"
+    ]
+  },
+  {
+    "rule": "TM-R03",
+    "document": "TIMING.md",
+    "cases": [
+      "TM-001",
+      "TM-002",
+      "TM-003",
+      "TM-013"
+    ]
+  },
+  {
+    "rule": "TM-R04",
+    "document": "TIMING.md",
+    "cases": [
+      "TM-001",
+      "TM-009",
+      "TM-014"
+    ]
+  },
+  {
+    "rule": "TM-R05",
+    "document": "TIMING.md",
+    "cases": [
+      "TV-001",
+      "TV-002",
+      "TV-003",
+      "TV-004"
+    ]
+  },
+  {
+    "rule": "TM-R06",
+    "document": "TIMING.md",
+    "cases": [
+      "TV-005",
+      "TV-006",
+      "TV-007",
+      "TV-008",
+      "TV-009"
+    ]
+  },
+  {
+    "rule": "MS-R01",
+    "document": "MODULE-SET.md",
+    "cases": [
+      "MS-001",
+      "MS-002",
+      "MS-005",
+      "MS-008",
+      "MS-014"
+    ]
+  },
+  {
+    "rule": "MS-R02",
+    "document": "MODULE-SET.md",
+    "cases": [
+      "MS-001",
+      "MS-003",
+      "MS-006",
+      "MS-011",
+      "MS-012",
+      "MS-016"
+    ]
+  },
+  {
+    "rule": "MS-R03",
+    "document": "MODULE-SET.md",
+    "cases": [
+      "MS-001",
+      "MS-004",
+      "MS-007",
+      "MS-013"
+    ]
+  },
+  {
+    "rule": "MS-R04",
+    "document": "MODULE-SET.md",
+    "cases": [
+      "MS-005",
+      "MS-006",
+      "MS-007",
+      "MS-009",
+      "MS-010",
+      "MS-011",
+      "MS-012",
+      "MS-013",
+      "MS-014",
+      "MS-016"
+    ]
+  },
+  {
+    "rule": "MS-R05",
+    "document": "MODULE-SET.md",
+    "cases": [
+      "MS-001",
+      "MS-015"
+    ]
+  },
+  {
+    "rule": "IQ-R01",
+    "schema": "/properties/library",
+    "cases": [
+      "IQ-001",
+      "IQ-002"
+    ]
+  },
+  {
+    "rule": "IQ-R02",
+    "schema": "/$defs/query",
+    "cases": [
+      "IQ-001",
+      "IQ-003",
+      "IQ-009",
+      "IQ-014"
+    ]
+  },
+  {
+    "rule": "IQ-R03",
+    "schema": "/$defs/outcome",
+    "cases": [
+      "IQ-001",
+      "IQ-007",
+      "IQ-008",
+      "IQ-010"
+    ]
+  },
+  {
+    "rule": "IQ-R04",
+    "schema": "/$defs/outcome",
+    "cases": [
+      "IQ-001",
+      "IQ-004",
+      "IQ-005",
+      "IQ-006"
+    ]
+  },
+  {
+    "rule": "IQ-R05",
+    "schema": "/properties",
+    "cases": [
+      "IQ-001",
+      "IQ-011",
+      "IQ-012",
+      "IQ-013"
+    ]
+  },
+  {
+    "rule": "BM-R01",
+    "schema": "/properties/library",
+    "cases": [
+      "BM-001",
+      "BM-002"
+    ]
+  },
+  {
+    "rule": "BM-R02",
+    "schema": "/$defs/mapping",
+    "cases": [
+      "BM-001",
+      "BM-004",
+      "BM-005"
+    ]
+  },
+  {
+    "rule": "BM-R03",
+    "schema": "/$defs/mapping",
+    "cases": [
+      "BM-001",
+      "BM-003"
+    ]
+  },
+  {
+    "rule": "BM-R04",
+    "schema": "/$defs/mapping",
+    "cases": [
+      "BM-001",
+      "BM-006",
+      "BM-008",
+      "BM-009",
+      "BM-012"
+    ]
+  },
+  {
+    "rule": "BM-R05",
+    "schema": "/$defs/mapping",
+    "cases": [
+      "BM-001",
+      "BM-007",
+      "BM-010",
+      "BM-011",
+      "BM-013"
+    ]
+  },
+  {
+    "rule": "MS-R06",
+    "schema": "/allOf/3",
+    "cases": [
+      "MX-001",
+      "MX-002",
+      "MX-004",
+      "MX-005",
+      "MX-007",
+      "MX-009"
+    ]
+  },
+  {
+    "rule": "MS-R07",
+    "schema": "/allOf/4",
+    "cases": [
+      "MX-001",
+      "MX-003",
+      "MX-004",
+      "MX-006",
+      "MX-008",
+      "MX-009"
+    ]
+  },
+  {
+    "rule": "EN-R01",
+    "document": "ENCODING.md",
+    "cases": [
+      "EN-001",
+      "EN-007",
+      "EN-008",
+      "EN-009",
+      "EN-010"
+    ]
+  },
+  {
+    "rule": "EN-R02",
+    "document": "ENCODING.md",
+    "cases": [
+      "EN-001",
+      "EN-002",
+      "EN-003",
+      "EN-004",
+      "EN-005",
+      "EN-006"
+    ]
+  }
+]

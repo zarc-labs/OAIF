@@ -1,0 +1,41 @@
+# SPDX-License-Identifier: Apache-2.0
+name: OAIF contract checks
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  structural:
+    name: Structural, encoding and traceability
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: specification
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: zarc-labs/OAIF-verification
+          ref: 19d4a6b31eef0c9dc74fa9625af7a383de87bf92
+          path: verification
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12.16'
+      - name: Evaluate contract source
+        run: |
+          set -euo pipefail
+          python -m pip install -r verification/clean-release/requirements.txt
+          mkdir -p evidence
+          python -B verification/clean-release/contract_regression.py specification | tee evidence/report.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: OAIF-contract-evidence
+          path: evidence/
+          if-no-files-found: error

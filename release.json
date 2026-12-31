@@ -1,0 +1,81 @@
+{
+  "format": "oaif.release-control/1",
+  "versionSource": "VERSION",
+  "publication": "blocked",
+  "decisions": {
+    "independentReview": "pending",
+    "rights": "pending",
+    "owner": "pending"
+  },
+  "artifacts": {
+    ".editorconfig": "repository-control",
+    ".gitattributes": "repository-control",
+    ".github/workflows/contract.yml": "repository-control",
+    ".gitignore": "repository-control",
+    "CODE_OF_CONDUCT.md": "repository-control",
+    "CODEOWNERS": "repository-control",
+    "contract/composition.cases.json": "conformance",
+    "contract/composition.example.json": "informative",
+    "contract/COMPOSITION.md": "normative",
+    "contract/composition.schema.json": "normative",
+    "contract/encoding.cases.json": "conformance",
+    "contract/ENCODING.md": "normative",
+    "contract/interaction.cases.json": "conformance",
+    "contract/interaction.example.json": "informative",
+    "contract/INTERACTION.md": "normative",
+    "contract/interaction.schema.json": "normative",
+    "contract/module-set.cases.json": "conformance",
+    "contract/module-set.example.json": "informative",
+    "contract/module-set.extended.cases.json": "conformance",
+    "contract/module-set.extended.example.json": "informative",
+    "contract/MODULE-SET.md": "normative",
+    "contract/module-set.schema.json": "normative",
+    "contract/representations.cases.json": "conformance",
+    "contract/representations.example.json": "informative",
+    "contract/REPRESENTATIONS.md": "normative",
+    "contract/representations.schema.json": "normative",
+    "contract/semantic-library.cases.json": "conformance",
+    "contract/semantic-library.example.json": "informative",
+    "contract/semantic-library.schema.json": "normative",
+    "contract/semantic-library.values.json": "conformance",
+    "contract/SEMANTICS.md": "normative",
+    "contract/timing.cases.json": "conformance",
+    "contract/timing.example.json": "informative",
+    "contract/TIMING.md": "normative",
+    "contract/timing.schema.json": "normative",
+    "contract/timing.values.json": "conformance",
+    "contract/trace.json": "traceability",
+    "CONTRIBUTING.md": "repository-control",
+    "GOVERNANCE.md": "repository-control",
+    "LICENSE": "legal",
+    "NOTICE": "legal",
+    "README.md": "repository-control",
+    "RELEASE_CHECKLIST.md": "repository-control",
+    "release.json": "repository-control",
+    "SECURITY.md": "repository-control",
+    "SUPPORT.md": "repository-control",
+    "VERSION": "release-identity"
+  },
+  "evidence": {
+    "structuralRegression": {
+      "observedMatches": 122,
+      "expected": 122,
+      "scope": "same-author development-time structural checks of contract files; hosted CI pending"
+    },
+    "semanticRegression": "NOT RUN",
+    "independentImplementation": "NOT RUN",
+    "consumerAcceptance": "NOT RUN",
+    "encodingRegression": {
+      "observedMatches": 10,
+      "expected": 10,
+      "scope": "same-author development-time parsing cases; hosted CI pending"
+    },
+    "traceability": {
+      "cases": 155,
+      "rules": 42
+    }
+  },
+  "dependencies": {
+    "verifierRevision": "19d4a6b31eef0c9dc74fa9625af7a383de87bf92"
+  }
+}

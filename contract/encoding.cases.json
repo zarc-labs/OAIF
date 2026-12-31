@@ -1,0 +1,52 @@
+[
+  {
+    "id": "EN-001",
+    "text": "{\"format\":\"oaif.module-set/1\"}",
+    "expect": "PARSE_ADMIT"
+  },
+  {
+    "id": "EN-002",
+    "text": "{\"x\":1,\"x\":2}",
+    "expect": "PARSE_REFUSE"
+  },
+  {
+    "id": "EN-003",
+    "text": "{\"x\":NaN}",
+    "expect": "PARSE_REFUSE"
+  },
+  {
+    "id": "EN-004",
+    "text": "{\"x\":Infinity}",
+    "expect": "PARSE_REFUSE"
+  },
+  {
+    "id": "EN-005",
+    "text": "{\"x\":\"\\ud800\"}",
+    "expect": "PARSE_REFUSE"
+  },
+  {
+    "id": "EN-006",
+    "text": "{\"x\":\"\\ud83d\\ude00\"}",
+    "expect": "PARSE_ADMIT"
+  },
+  {
+    "id": "EN-007",
+    "text": "﻿{}",
+    "expect": "PARSE_REFUSE"
+  },
+  {
+    "id": "EN-008",
+    "text": "{} {}",
+    "expect": "PARSE_REFUSE"
+  },
+  {
+    "id": "EN-009",
+    "text": "[]",
+    "expect": "PARSE_REFUSE"
+  },
+  {
+    "id": "EN-010",
+    "text": "  {}\n",
+    "expect": "PARSE_ADMIT"
+  }
+]

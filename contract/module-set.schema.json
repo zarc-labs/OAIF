@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:oaif:module-set:1",
+  "title": "OAIF module set",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "oaif.module-set/1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "profiles": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "semantic-core",
+          "static-assembly",
+          "local-timing",
+          "query-outcomes",
+          "representation-classification"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "semanticLibrary": {
+      "$ref": "urn:oaif:semantic-library:1"
+    },
+    "composition": {
+      "$ref": "urn:oaif:composition:1"
+    },
+    "timing": {
+      "$ref": "urn:oaif:timing-domain:1"
+    },
+    "interaction": {
+      "$ref": "urn:oaif:interaction-contract:1"
+    },
+    "representations": {
+      "$ref": "urn:oaif:representation-mappings:1"
+    }
+  },
+  "required": [
+    "format",
+    "id",
+    "version",
+    "profiles",
+    "semanticLibrary"
+  ],
+  "allOf": [
+    {
+      "properties": {
+        "profiles": {
+          "contains": {
+            "const": "semantic-core"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profiles": {
+            "contains": {
+              "const": "static-assembly"
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "composition"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "composition"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profiles": {
+            "contains": {
+              "const": "local-timing"
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "timing"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "timing"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profiles": {
+            "contains": {
+              "const": "query-outcomes"
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "interaction"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "interaction"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profiles": {
+            "contains": {
+              "const": "representation-classification"
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "representations"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "representations"
+          ]
+        }
+      }
+    }
+  ]
+}

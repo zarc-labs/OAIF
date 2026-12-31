@@ -1,9 +1,0 @@
-{
-  "4.0": {
-    "Vehicle.Speed": {
-      "datatype": "float",
-      "meaning": "vehicle-ground-speed",
-      "unit": "km/h"
-    }
-  }
-}
