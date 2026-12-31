@@ -69,88 +69,106 @@
     "VERSION": "release-identity"
   },
   "evidence": {
+    "producer": "OAIF-verification clean-release/contract_regression.py at dependencies.verifierRevision. Only the blocks named in machineChecked are recomputed by that tool.",
+    "machineChecked": [
+      "structuralRegression",
+      "semanticRegression",
+      "encodingRegression",
+      "traceability"
+    ],
     "structuralRegression": {
-      "observedMatches": 353,
-      "expected": 353,
+      "observedMatches": 354,
+      "expected": 354,
       "scope": "Same-author development-time structural checks of contract files; hosted results are associated separately with the exact source revision."
     },
     "semanticRegression": {
-      "declarationMatches": 353,
-      "declarationCases": 353,
+      "declarationMatches": 354,
+      "declarationCases": 354,
       "valueMatches": 29,
       "valueCases": 29,
       "scope": "Same-author companion checker over native portable corpus; independent semantic coverage is not asserted."
     },
-    "independentImplementation": "NOT RUN",
-    "consumerAcceptance": "NOT CLAIMED; NOT RUN",
     "encodingRegression": {
       "observedMatches": 10,
       "expected": 10,
       "scope": "Same-author development-time parsing cases; hosted results are associated separately with the exact source revision."
     },
     "traceability": {
-      "cases": 392,
+      "cases": 393,
       "rules": 83,
       "positiveAndRefusalRules": 83
     },
     "engineeringPackage": {
-      "expected": 36,
-      "observedMatches": 36,
+      "expected": 37,
+      "observedMatches": 37,
+      "derivation": "Count of case ids in contract/engineering-package.cases.json, equal to the union of trace.json cases for EP-R01..EP-R09.",
+      "basis": "Reproducible from the corpus; not recomputed by the pinned verifier.",
       "scope": "Same-author portable declaration corpus; actual supplier evidence, independent acceptance and product realization not established."
-    },
-    "compositeAndTypedValues": {
-      "expected": 30,
-      "observedMatches": 30,
-      "scope": "Portable declaration and typed value-document admission; external implementation and product behavior not established"
     },
     "physicalMeasurements": {
       "expected": 22,
       "observedMatches": 22,
+      "derivation": "Count of case ids in contract/measurement-document.cases.json, equal to the union of trace.json cases for MD-R01..MD-R04.",
+      "basis": "Reproducible from the corpus; not recomputed by the pinned verifier.",
       "scope": "Portable scalar measurement admission; physical validity and independent implementation not established."
     },
+    "compositeAndTypedValues": {
+      "counts": "REMOVED: value-document.cases.json holds 36 ids and the VD-R01..VD-R08 traced union is 27; neither equals 30.",
+      "scope": "Portable declaration and typed value-document admission; external implementation and product behavior not established"
+    },
     "interactionPatterns": {
-      "expected": 28,
-      "observedMatches": 28,
+      "counts": "REMOVED: interaction.cases.json holds 71 ids and the IQ-R06..IQ-R09 traced union is 29; neither equals 28.",
       "scope": "Engineering interaction declaration and finite history admission only."
     },
     "architectureConfigurations": {
-      "expected": 15,
-      "observedMatches": 15,
+      "counts": "REMOVED: composition.cases.json holds 39 ids and the CP-R08..CP-R10 traced union is 16; neither equals 15.",
       "scope": "Static configuration subset, declared port cardinality and viewpoint admission."
     },
     "clockCorrespondence": {
-      "expected": 16,
-      "observedMatches": 16,
+      "counts": "REMOVED: timing.cases.json holds 15 ids and the TM-R07..TM-R08 traced union is 17; neither equals 16.",
       "scope": "Exact directed clock conversion and declared uncertainty only; physical calibration not established."
     },
     "representationDomains": {
-      "expected": 14,
-      "observedMatches": 14,
+      "counts": "REMOVED: representations.cases.json holds 28 ids and the BM-R06..BM-R08 traced union is 15; neither equals 14.",
       "scope": "Portable representation declaration and example transformation admission, not external technology interoperability."
     },
     "moduleProfileIntegration": {
-      "expected": 15,
-      "observedMatches": 15,
+      "counts": "REMOVED: module-set.extended.cases.json holds 24 ids and the MS-R08..MS-R09 traced union is 16; neither equals 15.",
       "scope": "Portable shared-context value and measurement profile admission."
+    },
+    "extendedEngineeringContracts": {
+      "counts": "REMOVED: The features named in scope span SEMANTICS.md, INTERACTION.md and VALUE-DOCUMENT.md rules; no single file count or rule union reproduces 44.",
+      "scope": "Same-author portable declaration and refusal vectors for bounded maps, numeric tensors, rationals, properties, lifecycle histories, stream QoS targets and eligible provider selection."
     },
     "checkerBoundaryRegression": {
       "graphSize": 4096,
       "outcome": "All local synthetic boundary checks matched",
+      "derivation": "The pinned verifier prints boundaryChecks (graphSize, validFrameAndTypeChains, deepOptionalValue, nullOptionalValue, invalidDeepValue, frameCycle, typeCycle) but does not compare them with this block.",
+      "basis": "Checker-internal probe, outside the portable trace corpus.",
       "scope": "Pinned checker probes for maximum-size acyclic frame and type graphs, cycles and deep optional typed-value admission/refusal; separate from the portable trace corpus and independent implementation."
     },
-    "extendedEngineeringContracts": {
-      "expected": 44,
-      "observedMatches": 44,
-      "scope": "Same-author portable declaration and refusal vectors for bounded maps, numeric tensors, rationals, properties, lifecycle histories, stream QoS targets and eligible provider selection."
-    }
+    "independentImplementation": "NOT RUN",
+    "consumerAcceptance": "NOT CLAIMED; NOT RUN",
+    "notMachineChecked": "No value outside machineChecked is recomputed by the pinned verifier. Every remaining block states either a reproducible derivation or the reason its former count was removed."
   },
   "dependencies": {
-    "verifierRevision": "1b0f1c029b7ff7cb2d24f3aa1362b91452c4c395"
+    "verifierRevision": "1b0f1c029b7ff7cb2d24f3aa1362b91452c4c395",
+    "verifierRef": "refs/heads/oaif-clean-release",
+    "verifierNote": "The pinned revision is reachable only from the branch named in verifierRef, not from the default branch of the verification repository. Deleting or rebasing that branch makes this repository unbuildable; the branch is a release dependency."
   },
   "releaseScope": {
     "claim": "contract-only portable engineering declarations and explicitly specified admission semantics",
     "consumerInteroperability": "not-claimed",
     "physicalQualification": "not-claimed",
     "runtimeRealization": "not-claimed"
+  },
+  "provenance": {
+    "authorship": "agent-delegated",
+    "note": "Substantial portions of this repository were authored by delegated agents rather than by a human contributor, including under the owning account identity in git history. Authorship of a revision is therefore not evidence of review. decisions.independentReview remains pending until two non-author human reviewers record a decision against an exact revision per GOVERNANCE.md.",
+    "reviewers": {
+      "required": 2,
+      "recorded": 0,
+      "binding": "none recorded; a reviewer statement must name the exact revision it covers"
+    }
   }
 }
