@@ -51,7 +51,13 @@ non-`.md` carriers are outside the regular expression the gate uses and are like
 outside the archive check. Do not cite the CI archive step as evidence of link integrity for a document
 it does not open. Re-derive the gate scope and the current state from the repository root
 with `python -c "import json,posixpath,re;r=json.load(open('edition6/release.json'));paths=set(r['artifacts'])|set(r['distribution']);md=[p for p in sorted(paths) if p.endswith('.md')];links=[(p,l) for p in md for l in re.findall(r'\]\(([^)]+)\)',open(p,encoding='utf-8').read()) if not l.startswith(('http','#'))];print(len(paths),len(md),len(links),[t for t in links if posixpath.normpath(posixpath.join(posixpath.dirname(t[0]),t[1].split('#')[0])) not in paths])"`,
-which must print `34 8 49 []`. Dated 2026-12-30, the 13 Markdown files under
+which printed `34 8 49 []` when that sentence was written. The middle figure is a count of relative links inside the
+bundled Markdown, so it moves whenever a bundled document gains or loses one; the load-bearing output is the empty
+fourth field, which is what `BROKEN_LINK_<target>` refuses on. Dated 2026-12-31 re-measurements of the identical
+command: `origin/main` at `1a04f4a1c650` prints `34 8 50 []`, the audit revision `9d48210b6fa6` prints `34 8 54 []`,
+and the Genesis integration tip prints `34 8 63 []`, the increase being this integration's distribution documents
+plus the rewrite of out-of-scope relative links into absolute URLs. The `49` figure is retained as the state it
+measured, not corrected in place. Dated 2026-12-30, the 13 Markdown files under
 `governance/` and `specification/` hold 8 relative links and all of them resolve against
 the tracked tree; re-derive with
 `python -c "import json,posixpath,re,subprocess;t=set(subprocess.run(['git','ls-files'],capture_output=True,text=True).stdout.split());g=[p for p in t if p.startswith(('governance/','specification/'))and p.endswith('.md')];l=[(p,x) for p in g for x in re.findall(r'\]\(([^)]+)\)',open(p,encoding='utf-8').read()) if not x.startswith(('http','#'))];print(len(g),len(l),[u[1] for u in [(p,x,posixpath.normpath(posixpath.join(posixpath.dirname(p),x.split('#')[0]))) for p,x in l] if u[2] not in t])"`,
