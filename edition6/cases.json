@@ -2338,5 +2338,179 @@
       "contract/types/2/offset": 9007199254740991
     },
     "expect": "PASS"
+  },
+  {
+    "id": "ID-FORMAT-RELEASE",
+    "example": "speed.json",
+    "set": {
+      "format": "oaif/6.0.1"
+    },
+    "expect": "SCHEMA"
+  },
+  {
+    "id": "ID-FORMAT-BAND",
+    "example": "speed.json",
+    "set": {
+      "format": "oaif/6.0"
+    },
+    "expect": "SCHEMA"
+  },
+  {
+    "id": "ID-FORMAT-BAND-NEXT",
+    "example": "speed.json",
+    "set": {
+      "format": "oaif/6.1.0"
+    },
+    "expect": "SCHEMA"
+  },
+  {
+    "id": "ID-CONTRACT-VERSION-RELEASE",
+    "example": "speed.json",
+    "set": {
+      "contract/version": "6.0.1"
+    },
+    "expect": "PASS"
+  },
+  {
+    "id": "NODE-DUPLICATE",
+    "example": "vehicle.json",
+    "set": {
+      "node": [
+        {
+          "id": "ecu",
+          "zone": "front",
+          "platform": "arm64",
+          "cpu": 1000,
+          "memory": 4096,
+          "bandwidth": 10000
+        },
+        {
+          "id": "ecu",
+          "zone": "rear",
+          "platform": "arm64",
+          "cpu": 1000,
+          "memory": 4096,
+          "bandwidth": 10000
+        }
+      ]
+    },
+    "expect": "DUPLICATE_ID"
+  },
+  {
+    "id": "NODE-CAPACITY",
+    "example": "vehicle.json",
+    "set": {
+      "node/0/memory": 2047
+    },
+    "expect": "CAPACITY"
+  },
+  {
+    "id": "NODE-PLATFORM",
+    "example": "vehicle.json",
+    "set": {
+      "node/0/platform": "x86_64"
+    },
+    "expect": "INITIAL_PLATFORM"
+  },
+  {
+    "id": "NODE-BOUNDARY",
+    "example": "vehicle.json",
+    "set": {
+      "node/0/bandwidth": 9.007199254740992e15
+    },
+    "expect": "SCHEMA"
+  },
+  {
+    "id": "GENESIS-ZONAL",
+    "example": "genesis-zonal.json",
+    "set": {},
+    "expect": "PASS"
+  },
+  {
+    "id": "GENESIS-ZONAL-MIGRATED",
+    "example": "migrated-temperature.json",
+    "set": {},
+    "expect": "PASS"
+  },
+  {
+    "id": "VEH-ACCESS",
+    "example": "vehicle.json",
+    "set": {
+      "contract/members/0/access": "invoke"
+    },
+    "expect": "ACCESS"
+  },
+  {
+    "id": "VEH-TYPE",
+    "example": "vehicle.json",
+    "set": {
+      "contract/members/0/type": "float64"
+    },
+    "expect": "TYPE"
+  },
+  {
+    "id": "PER-STREAM",
+    "example": "perception.json",
+    "set": {
+      "delivery/0/member": "result"
+    },
+    "expect": "STREAM"
+  },
+  {
+    "id": "TYP-STATE",
+    "example": "typed.json",
+    "set": {
+      "machine/0/member": "nope"
+    },
+    "expect": "STATE"
+  },
+  {
+    "id": "TYP-TRANSITION",
+    "example": "typed.json",
+    "set": {
+      "machine/0/transitions/1/from": "idle",
+      "machine/0/transitions/1/trigger": "start"
+    },
+    "expect": "TRANSITION"
+  },
+  {
+    "id": "SPD-EMBEDDED",
+    "example": "speed.json",
+    "set": {
+      "profiles": [
+        "embedded"
+      ]
+    },
+    "expect": "EMBEDDED"
+  },
+  {
+    "id": "VEH-CLOCK",
+    "example": "vehicle.json",
+    "set": {
+      "extensions": [
+        {
+          "id": "oaif.clock/1",
+          "value": "bogus",
+          "required": false
+        }
+      ]
+    },
+    "expect": "CLOCK"
+  },
+  {
+    "id": "MAP-UNARY",
+    "example": "mappings.json",
+    "set": {
+      "contract/members/1/call/mode": "async"
+    },
+    "expect": "UNARY"
+  },
+  {
+    "id": "MAP-READONLY",
+    "example": "mappings.json",
+    "set": {
+      "contract/members/4/access": "write"
+    },
+    "expect": "READ_ONLY"
   }
 ]

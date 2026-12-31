@@ -39,6 +39,61 @@ python verifier/edition6/check.py diff edition6 edition6/speed.json edition6/veh
 
 [Cases](cases.json) start from a fresh example and replace fields by slash-separated paths with zero-based array indices. Compare the exact expected outcome. PASS means admission under these rules only. The KUKSA test uses isolated loopback and synthetic 42.25 km/h, logs resolved image digests and requires readback. The harness pins both 0.6.0 images by digest. A generated gRPC reader checks the CLI publication. Organizational independence is unverified.
 
+## Identity axes
+
+Eleven identity axes exist and only two of them are allowed to be equal by construction.
+Their machine-readable record is the `identity` member of [release.json](release.json); the
+values below were read from this tree at revision 6.0.1.
+
+| Axis | Value | Where it is defined |
+| --- | --- | --- |
+| Specification edition | 6 | this directory and its classifications in the manifest |
+| Interface format | `oaif/6.0.0` | `format` const in [bundle.schema.json](bundle.schema.json) |
+| Release version | 6.0.1 | root `VERSION` file and the manifest `version` member |
+| Proposed tag | `v6.0.1` | manifest `proposedTag`, derived as `v` + release version |
+| Declaration version | 1.0.0 in the shipped reference declarations | `contract.version` in the schema |
+| Schema identity | `urn:oaif:bundle:6.0.0`, `urn:oaif:result:6.0.0` | `$id` in [bundle.schema.json](bundle.schema.json) and [result.schema.json](result.schema.json) |
+| Binding grammar | `oaif.binding-catalog/4.0.0` and other `4.0.0` tokens | `bindings/`, `examples/` values and `extensions/` documents |
+| Canonicalization profile | `oaif-canonical-json/1`, profile version 4.0.0 | `conformance/manifest.json`, RFC 8785 with `sha256:` lowercase hex |
+| Candidate status | 6.0.1 candidate, 75 records `profile-implemented` | [work.json](work.json) and [trace.json](trace.json) |
+| Published GitHub Release | tag and release `v6.0.1` exist on the remote | the dated `publicationStatusNote` in the manifest |
+| Publication authorization | `blocked`, all three decisions `pending` | the manifest `publication` and `decisions` members |
+
+The format token names the syntax; the release version names this payload of documents. A
+patch release therefore republishes `oaif/6.0.0` under 6.0.1, and that inequality is
+intentional. The same holds for schema identity, the retained edition 5 binding grammars, the
+canonicalization profile version and every declaration's own `contract.version`. Do not
+reconcile these axes: unifying the format token with the release version would make each patch
+release read as a grammar break, and pinning `contract.version` to the release would make the
+conservative member comparison report every release as breaking.
+
+Two couplings are deliberate and are enforced by the pinned verifier: `proposedTag` must be
+exactly `v` plus the release version, and the release version must start with the two-component
+band taken from the format token. Nothing else may be derived from anything else.
+
+The independence of these axes is executable, not merely stated. [cases.json](cases.json)
+carries `ID-FORMAT-RELEASE`, `ID-FORMAT-BAND` and `ID-FORMAT-BAND-NEXT`, which refuse `oaif/6.0.1`,
+`oaif/6.0` and `oaif/6.1.0` in the `format` slot, alongside `ID-CONTRACT-VERSION-RELEASE`, which
+admits the same string `6.0.1` in the `contract.version` slot. Anyone who later collapses the two
+axes reddens at least one of these four vectors.
+
+```sh
+python verifier/edition6/check.py test edition6
+```
+
+## Capability coverage
+
+The measured capability register lives at `grammar/capability-matrix.md` (outside this
+archive, so it is named rather than linked). At this revision the executed corpus is 238
+vectors over 22 top-level bundle sections, and it produces 76 of the 82 semantic refusal codes
+named in the pinned verifier. Six codes remain without an in-tree vector, and the reason for
+each is recorded there rather than hidden: `DUPLICATE_KEY` and `IDENTITY` are not reachable from
+`cases.json` mutations because they belong to the document reader and to `compare()`; `SIZE` is
+already bounded by the schema's own integer limits; `FLOW`, `ONEWAY` and `SIGNATURE` are reachable
+and remain open. Every capability area named as supported has at least one executed vector; the
+`conformance/`, `extensions/`, `bindings/` and `candidates/` corpora are declared evidence whose
+execution status is stated in `conformance/README.md` and is not implied by this document.
+
 ## Claims and change control
 
 L1 requires a named edition, profile and reproducible contract results. L2 additionally requires mapping fidelity and target-specific refusal evidence. L3 requires independent producer and consumer results with wire evidence and versions. L4 requires deployment-specific measurements, traceable safety and security evidence and independent review. No level is awarded by this draft.
@@ -58,5 +113,7 @@ python verifier/edition6/results.py edition6 evidence/result.json evidence/speed
 ```
 
 [Trace entries](trace.json) link R01–R55 and the mapping subsets to illustrative positive and negative cases. Review-and-CI entries also require inspection of the named artifact or process. The portable examples do not establish completeness of a standard or substitute for human decisions.
+
+Every file in this directory is canonicalised with RFC 8785 by the pinned verifier, so a case may not carry an integer literal outside the safe double-integer domain: `9007199254740992` as an integer raises a domain error and the whole file stops digesting. `NODE-BOUNDARY` therefore writes that value as `9.007199254740992e15`, which parses to the same number and canonicalises to the same bytes, while the schema `maximum` of `9007199254740991` still refuses it.
 
 A contract evidence file must contain the actual bundle. Its digest must equal both the supplied evidence digest and the subject bundle digest. The result checker verifies references and structure only. It cannot establish authorship or organizational independence.

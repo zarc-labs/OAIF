@@ -1,10 +1,10 @@
 # OAIF 6.0.1 release notes
 
-Release 6.0.1 carries the specification documents as they stand on `main`, including the integer-bound corrections and the later fixtures that the published `v6.0.0` archive predates. The contract format is unchanged at `oaif/6.0.0`, so consumers validate the same format; only the release version moved.
+The 6.0.1 specification candidate contains integer-bound corrections and later fixtures that the published `v6.0.0` archive predates. Its contract format is unchanged at `oaif/6.0.0`. The published tag and moving candidate branch must not be assumed byte-identical: identify the selected subject by exact revision and verify its own artifact inventory.
 
 `v6.0.0` remains published and is superseded by `v6.0.1`. Its assets were built from an older `main` revision and are not rewritten in place; compare the archive with this repository before implementing a boundary rule from it alone.
 
-Publication is owner-directed. The standard review process remains blocked: no independent review, rights clearance or product approval is recorded or implied, and these documents are not evidence that any untested implementation is functionally verified.
+Finalization direction was recorded in [issue #513](https://github.com/zarc-labs/OAIF/issues/513). That direction is not an exact-subject publication decision. The standard review process remains blocked: no independent review, rights clearance or product approval is recorded or implied, and these documents are not evidence that any untested implementation is functionally verified. The published tag's availability and the manifest's pending decision values are separate facts.
 
 ## Scope
 
