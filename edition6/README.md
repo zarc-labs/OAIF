@@ -114,4 +114,6 @@ python verifier/edition6/results.py edition6 evidence/result.json evidence/speed
 
 [Trace entries](trace.json) link R01–R55 and the mapping subsets to illustrative positive and negative cases. Review-and-CI entries also require inspection of the named artifact or process. The portable examples do not establish completeness of a standard or substitute for human decisions.
 
+Every file in this directory is canonicalised with RFC 8785 by the pinned verifier, so a case may not carry an integer literal outside the safe double-integer domain: `9007199254740992` as an integer raises a domain error and the whole file stops digesting. `NODE-BOUNDARY` therefore writes that value as `9.007199254740992e15`, which parses to the same number and canonicalises to the same bytes, while the schema `maximum` of `9007199254740991` still refuses it.
+
 A contract evidence file must contain the actual bundle. Its digest must equal both the supplied evidence digest and the subject bundle digest. The result checker verifies references and structure only. It cannot establish authorship or organizational independence.

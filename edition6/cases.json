@@ -2416,7 +2416,7 @@
     "id": "NODE-BOUNDARY",
     "example": "vehicle.json",
     "set": {
-      "node/0/bandwidth": 9007199254740992
+      "node/0/bandwidth": 9.007199254740992e15
     },
     "expect": "SCHEMA"
   },
