@@ -13,3 +13,9 @@ value-document.schema.json identifies a native document containing an admitted s
 | VD-R07 | Duration is a signed 64-bit canonical decimal string denoting nanoseconds. Timestamp is exactly clock and ticks; the clock resolves in the admitted timing module and ticks is a signed 64-bit canonical decimal string interpreted in that clock's declared tick unit (VALUE_CLOCK); invalid duration integers refuse as VALUE_INTEGER. No cross-clock conversion or civil-time inference is made. |
 
 value-document.example.json uses synthetic values only. value-document.cases.json applies JSON Pointer set operations followed by removes. SCHEMA is structural refusal; VALUE_* and any embedded module-specific refusal indicate semantic refusal. ADMIT means both passes. A document may reference its local clock identity, but the language does not interpret it as a timestamp from a physical measured device.
+
+## Map, tensor and rational values
+
+| Rule | Requirement |
+|---|---|
+| VD-R08 | A map value is a JSON object; key count shall not exceed maxEntries and each nonempty Unicode scalar key's UTF-8 byte length shall not exceed maxKeyUtf8Bytes (VALUE_MAP). Recursively admit every value by valueType. A tensor value is a flat JSON array of exactly the product of its declared shape (VALUE_LENGTH), in row-major logical order, last index varying fastest; admit each element against its numeric element type. A rational value is an object containing exactly numerator and denominator, canonical decimal strings with signed 64-bit numerator, positive unsigned 64-bit denominator, reduced to lowest terms (VALUE_RATIONAL). No implicit conversion, precision loss or layout inference is permitted. |

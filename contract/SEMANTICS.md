@@ -29,3 +29,11 @@ semantic-library.cases.json applies each set or remove operation to a fresh copy
 
 ## Portable value cases
 semantic-library.values.json defines exact rational inputs and outputs. A case may replace the example's rounding or bound for that one trial; do not modify the source example. For boundedBytes, octets are integers 0 through 255. VALUE_LENGTH indicates a declared maximum exceeded; VALUE_DIMENSION indicates a dimensional mismatch; VALUE_FRACTION indicates exact conversion cannot be represented; VALUE_OVERFLOW indicates integer storage overflow. These cases are separate from declaration admission. They use the fictional local library only and establish neither device behavior nor independent interoperability.
+
+## Bounded maps, tensors and exact rational types
+
+| Rule | Normative requirement | Refusal |
+|---|---|---|
+| SL-R11 | A map has a locally resolved valueType, positive maxEntries and maxKeyUtf8Bytes. Keys are nonempty Unicode scalar strings. A tensor has a shape of one to eight positive dimensions and an element type that is a numeric primitive or a locally resolved fixed type. The exact product of dimensions shall not exceed 1048576. A rational type denotes reduced signed-rational values as specified in VALUE-DOCUMENT.md. Map values and tensor elements participate in the same acyclic named-type dependency graph as other composed types. | SEM_UNRESOLVED_TYPE, SEM_TYPE_CYCLE, SEM_TENSOR_ELEMENT, SEM_TENSOR_SIZE, SCHEMA |
+
+These declarations define logical content only; tensor values do not prescribe hardware memory addresses, strides, accelerator placement, inference or device behavior.

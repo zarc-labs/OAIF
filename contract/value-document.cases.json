@@ -309,5 +309,110 @@
         ]
       }
     ]
+  },
+  {
+    "id": "VD-028",
+    "expect": "ADMIT",
+    "set": []
+  },
+  {
+    "id": "VD-029",
+    "expect": "VALUE_MAP",
+    "set": [
+      {
+        "path": "/entries/10/value",
+        "value": {
+          "a": "x",
+          "b": "y",
+          "c": "z"
+        }
+      }
+    ]
+  },
+  {
+    "id": "VD-030",
+    "expect": "VALUE_MAP",
+    "set": [
+      {
+        "path": "/entries/10/value",
+        "value": {
+          "abcdefgh\u00e9": "x"
+        }
+      }
+    ]
+  },
+  {
+    "id": "VD-031",
+    "expect": "VALUE_LENGTH",
+    "set": [
+      {
+        "path": "/entries/10/value",
+        "value": {
+          "a": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        }
+      }
+    ]
+  },
+  {
+    "id": "VD-032",
+    "expect": "VALUE_LENGTH",
+    "set": [
+      {
+        "path": "/entries/11/value",
+        "value": [
+          "1",
+          "2"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "VD-033",
+    "expect": "VALUE_INTEGER",
+    "set": [
+      {
+        "path": "/entries/11/value/0",
+        "value": "32768"
+      }
+    ]
+  },
+  {
+    "id": "VD-034",
+    "expect": "VALUE_RATIONAL",
+    "set": [
+      {
+        "path": "/entries/12/value",
+        "value": {
+          "numerator": "2",
+          "denominator": "4"
+        }
+      }
+    ]
+  },
+  {
+    "id": "VD-035",
+    "expect": "VALUE_RATIONAL",
+    "set": [
+      {
+        "path": "/entries/12/value",
+        "value": {
+          "numerator": "1",
+          "denominator": "0"
+        }
+      }
+    ]
+  },
+  {
+    "id": "VD-036",
+    "expect": "VALUE_RATIONAL",
+    "set": [
+      {
+        "path": "/entries/12/value",
+        "value": {
+          "numerator": "9223372036854775808",
+          "denominator": "1"
+        }
+      }
+    ]
   }
 ]
