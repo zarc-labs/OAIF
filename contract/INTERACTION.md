@@ -4,6 +4,8 @@ Normative declarations and finite observation histories for engineering queries,
 
 Validate interaction.schema.json under JSON Schema 2020-12, then evaluate the following rules in order against a fully admitted semantic library. When integrated, the library is the actual embedded semanticLibrary member. Query and outcome IDs are case-sensitive within their respective scopes.
 
+Every `requestType`, `payloadType` and history type in this module is the bare named-type id of the admitted semantic library; the `@` sigil carried by value-document type references is not admitted here. See SEMANTICS.md for both reference forms.
+
 | Rule | Requirement and refusal |
 |---|---|
 | IQ-R01 | Library ID and version shall match the admitted library exactly (IQ_LIBRARY). |
