@@ -70,13 +70,13 @@
   },
   "evidence": {
     "structuralRegression": {
-      "observedMatches": 303,
-      "expected": 303,
+      "observedMatches": 309,
+      "expected": 309,
       "scope": "Same-author development-time structural checks of contract files; hosted results are associated separately with the exact source revision."
     },
     "semanticRegression": {
-      "declarationMatches": 303,
-      "declarationCases": 303,
+      "declarationMatches": 309,
+      "declarationCases": 309,
       "valueMatches": 29,
       "valueCases": 29,
       "scope": "Same-author companion checker over native portable corpus; independent semantic coverage is not asserted."
@@ -89,13 +89,13 @@
       "scope": "Same-author development-time parsing cases; hosted results are associated separately with the exact source revision."
     },
     "traceability": {
-      "cases": 342,
+      "cases": 348,
       "rules": 77,
       "positiveAndRefusalRules": 77
     },
     "engineeringPackage": {
-      "expected": 34,
-      "observedMatches": 34,
+      "expected": 36,
+      "observedMatches": 36,
       "scope": "Same-author portable declaration corpus; actual supplier evidence, independent acceptance and product realization not established."
     },
     "compositeAndTypedValues": {
@@ -132,10 +132,15 @@
       "expected": 15,
       "observedMatches": 15,
       "scope": "Portable shared-context value and measurement profile admission."
+    },
+    "checkerBoundaryRegression": {
+      "graphSize": 4096,
+      "outcome": "All local synthetic boundary checks matched",
+      "scope": "Pinned checker probes for maximum-size acyclic frame and type graphs, cycles and deep optional typed-value admission/refusal; separate from the portable trace corpus and independent implementation."
     }
   },
   "dependencies": {
-    "verifierRevision": "fbe08554ad697e190db988c17e1986123fb8cab8"
+    "verifierRevision": "506e9c13a8da803d7d551baa2aa26b97037f1cd2"
   },
   "releaseScope": {
     "claim": "contract-only portable engineering declarations and explicitly specified admission semantics",

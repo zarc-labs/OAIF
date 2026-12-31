@@ -244,5 +244,70 @@
         "value": "array\n"
       }
     ]
+  },
+  {
+    "id": "VD-024",
+    "expect": "ADMIT",
+    "set": [
+      {
+        "path": "/entries/0/type",
+        "value": "bytes"
+      },
+      {
+        "path": "/entries/0/value",
+        "value": [
+          0,
+          255
+        ]
+      }
+    ]
+  },
+  {
+    "id": "VD-025",
+    "expect": "VALUE_TYPE",
+    "set": [
+      {
+        "path": "/entries/0/type",
+        "value": "bytes"
+      },
+      {
+        "path": "/entries/0/value",
+        "value": [
+          1.0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "VD-026",
+    "expect": "VALUE_TYPE",
+    "set": [
+      {
+        "path": "/entries/0/type",
+        "value": "bytes"
+      },
+      {
+        "path": "/entries/0/value",
+        "value": [
+          true
+        ]
+      }
+    ]
+  },
+  {
+    "id": "VD-027",
+    "expect": "VALUE_LENGTH",
+    "set": [
+      {
+        "path": "/entries/0/type",
+        "value": "@OpaqueSample"
+      },
+      {
+        "path": "/entries/0/value",
+        "value": [
+          256
+        ]
+      }
+    ]
   }
 ]
