@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:oaif:value-document:1",
+  "title": "OAIF typed engineering value document",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "oaif.value-document/1"
+    },
+    "semanticLibrary": {
+      "$ref": "urn:oaif:semantic-library:1"
+    },
+    "timing": {
+      "$ref": "urn:oaif:timing-domain:1"
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+          },
+          "type": {
+            "$ref": "urn:oaif:semantic-library:1#/$defs/typeName"
+          },
+          "value": {}
+        },
+        "required": [
+          "id",
+          "type",
+          "value"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 4096
+    }
+  },
+  "required": [
+    "format",
+    "semanticLibrary",
+    "entries"
+  ],
+  "additionalProperties": false
+}

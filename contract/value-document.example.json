@@ -1,0 +1,381 @@
+{
+  "format": "oaif.value-document/1",
+  "semanticLibrary": {
+    "format": "oaif.semantic-library/1",
+    "library": "org.example.vehicleMeasurements",
+    "version": "1.0.0",
+    "units": [
+      {
+        "id": "metresPerSecond",
+        "symbol": "m/s",
+        "dimension": [
+          1,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "scale": {
+          "numerator": "1",
+          "denominator": "1"
+        },
+        "offset": {
+          "numerator": "0",
+          "denominator": "1"
+        }
+      },
+      {
+        "id": "kilometresPerHour",
+        "symbol": "km/h",
+        "dimension": [
+          1,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "scale": {
+          "numerator": "5",
+          "denominator": "18"
+        },
+        "offset": {
+          "numerator": "0",
+          "denominator": "1"
+        }
+      },
+      {
+        "id": "kelvin",
+        "symbol": "K",
+        "dimension": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "scale": {
+          "numerator": "1",
+          "denominator": "1"
+        },
+        "offset": {
+          "numerator": "0",
+          "denominator": "1"
+        }
+      },
+      {
+        "id": "celsius",
+        "symbol": "°C",
+        "dimension": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "scale": {
+          "numerator": "1",
+          "denominator": "1"
+        },
+        "offset": {
+          "numerator": "5463",
+          "denominator": "20"
+        }
+      }
+    ],
+    "quantities": [
+      {
+        "id": "longitudinalSpeed",
+        "meaning": "Vehicle longitudinal speed relative to its local vehicle frame",
+        "dimension": [
+          1,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "unit": "metresPerSecond"
+      },
+      {
+        "id": "cabinTemperature",
+        "meaning": "Thermodynamic cabin air temperature",
+        "dimension": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "unit": "kelvin"
+      }
+    ],
+    "frames": [
+      {
+        "id": "vehicleBody",
+        "description": "Fictional reference frame: +X forward, +Y left, +Z up",
+        "axes": [
+          "forward",
+          "left",
+          "up"
+        ]
+      }
+    ],
+    "types": [
+      {
+        "id": "ObservationClass",
+        "kind": "enum",
+        "bits": 64,
+        "symbols": [
+          {
+            "name": "nominal",
+            "value": "0"
+          },
+          {
+            "name": "extendedCode",
+            "value": "18446744073709551615"
+          }
+        ]
+      },
+      {
+        "id": "ObservationFlags",
+        "kind": "flags",
+        "bits": 64,
+        "symbols": [
+          {
+            "name": "estimated",
+            "value": "1"
+          },
+          {
+            "name": "highBit",
+            "value": "9223372036854775808"
+          }
+        ]
+      },
+      {
+        "id": "TemperatureFixed",
+        "kind": "fixed",
+        "storage": "int16",
+        "scale": {
+          "numerator": "1",
+          "denominator": "10"
+        },
+        "offset": {
+          "numerator": "-1",
+          "denominator": "2"
+        },
+        "rounding": "nearest-even"
+      },
+      {
+        "id": "VehicleObservation",
+        "kind": "record",
+        "fields": [
+          {
+            "name": "speed",
+            "type": "float64",
+            "optional": false,
+            "quantity": "longitudinalSpeed",
+            "unit": "kilometresPerHour",
+            "frame": "vehicleBody"
+          },
+          {
+            "name": "temperature",
+            "type": "@TemperatureFixed",
+            "optional": true,
+            "quantity": "cabinTemperature",
+            "unit": "celsius"
+          },
+          {
+            "name": "flags",
+            "type": "@ObservationFlags",
+            "optional": false
+          }
+        ]
+      },
+      {
+        "id": "Label",
+        "kind": "boundedText",
+        "maxUtf8Bytes": 128
+      },
+      {
+        "id": "OpaqueSample",
+        "kind": "boundedBytes",
+        "maxBytes": 1024
+      },
+      {
+        "id": "SpeedArray",
+        "kind": "array",
+        "element": "uint16",
+        "length": 2
+      },
+      {
+        "id": "SpeedSequence",
+        "kind": "sequence",
+        "element": "@SpeedArray",
+        "maxLength": 3
+      },
+      {
+        "id": "OptionalLabel",
+        "kind": "optional",
+        "element": "@Label"
+      },
+      {
+        "id": "ObservationVariant",
+        "kind": "variant",
+        "alternatives": [
+          {
+            "tag": "reading",
+            "type": "@TemperatureFixed"
+          },
+          {
+            "tag": "note",
+            "type": "@OptionalLabel"
+          }
+        ]
+      }
+    ]
+  },
+  "timing": {
+    "format": "oaif.timing-domains/1",
+    "id": "org.example.virtualTime",
+    "version": "1.0.0",
+    "clocks": [
+      {
+        "id": "simulation",
+        "kind": "logical",
+        "epoch": "referenceStart",
+        "tickNs": {
+          "numerator": "1000000",
+          "denominator": "1"
+        }
+      },
+      {
+        "id": "other",
+        "kind": "monotonic",
+        "epoch": "localStart",
+        "tickNs": {
+          "numerator": "1",
+          "denominator": "2"
+        }
+      }
+    ],
+    "observations": [
+      {
+        "id": "start",
+        "clock": "simulation",
+        "ticks": "0",
+        "uncertaintyNs": "1000"
+      },
+      {
+        "id": "finish",
+        "clock": "simulation",
+        "ticks": "25",
+        "uncertaintyNs": "2000"
+      },
+      {
+        "id": "halfTick",
+        "clock": "other",
+        "ticks": "1",
+        "uncertaintyNs": "0"
+      }
+    ],
+    "budgets": [
+      {
+        "id": "sampleBudget",
+        "clock": "simulation",
+        "deadlineNs": "25000000",
+        "freshnessNs": "30000000",
+        "stages": [
+          {
+            "id": "sample",
+            "durationNs": "10000000"
+          },
+          {
+            "id": "analyse",
+            "durationNs": "14999000"
+          }
+        ],
+        "uncertaintyNs": "1000"
+      }
+    ]
+  },
+  "entries": [
+    {
+      "id": "array",
+      "type": "@SpeedArray",
+      "value": [
+        "10",
+        "20"
+      ]
+    },
+    {
+      "id": "sequence",
+      "type": "@SpeedSequence",
+      "value": [
+        [
+          "10",
+          "20"
+        ]
+      ]
+    },
+    {
+      "id": "optional",
+      "type": "@OptionalLabel",
+      "value": null
+    },
+    {
+      "id": "variant",
+      "type": "@ObservationVariant",
+      "value": {
+        "tag": "reading",
+        "value": "15"
+      }
+    },
+    {
+      "id": "speed",
+      "type": "float64",
+      "value": "4039000000000000"
+    },
+    {
+      "id": "status",
+      "type": "@ObservationClass",
+      "value": "0"
+    },
+    {
+      "id": "flags",
+      "type": "@ObservationFlags",
+      "value": "1"
+    },
+    {
+      "id": "time",
+      "type": "timestamp",
+      "value": {
+        "clock": "simulation",
+        "ticks": "25"
+      }
+    },
+    {
+      "id": "duration",
+      "type": "duration",
+      "value": "25000000"
+    },
+    {
+      "id": "record",
+      "type": "@VehicleObservation",
+      "value": {
+        "speed": "4039000000000000",
+        "flags": "1"
+      }
+    }
+  ]
+}

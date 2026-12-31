@@ -460,6 +460,116 @@
             "maxBytes"
           ],
           "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "kind": {
+              "const": "array"
+            },
+            "element": {
+              "$ref": "#/$defs/typeName"
+            },
+            "length": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1048576
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "element",
+            "length"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "kind": {
+              "const": "sequence"
+            },
+            "element": {
+              "$ref": "#/$defs/typeName"
+            },
+            "maxLength": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1048576
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "element",
+            "maxLength"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "kind": {
+              "const": "optional"
+            },
+            "element": {
+              "$ref": "#/$defs/typeName"
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "element"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "kind": {
+              "const": "variant"
+            },
+            "alternatives": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "tag": {
+                    "$ref": "#/$defs/id"
+                  },
+                  "type": {
+                    "$ref": "#/$defs/typeName"
+                  }
+                },
+                "required": [
+                  "tag",
+                  "type"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1,
+              "maxItems": 1024
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "alternatives"
+          ],
+          "additionalProperties": false
         }
       ]
     }

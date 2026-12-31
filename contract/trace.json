@@ -589,5 +589,92 @@
       "EP-004",
       "EP-021"
     ]
+  },
+  {
+    "rule": "SL-R10",
+    "document": "SEMANTICS.md",
+    "schemaFile": "semantic-library.schema.json",
+    "schema": "/$defs/type",
+    "cases": [
+      "SL-034",
+      "SL-035",
+      "SL-036",
+      "SL-037",
+      "SL-038",
+      "SL-039",
+      "SL-040",
+      "SL-041"
+    ]
+  },
+  {
+    "rule": "VD-R01",
+    "document": "VALUE-DOCUMENT.md",
+    "cases": [
+      "VD-001",
+      "VD-015",
+      "VD-016",
+      "VD-019"
+    ]
+  },
+  {
+    "rule": "VD-R02",
+    "document": "VALUE-DOCUMENT.md",
+    "cases": [
+      "VD-001",
+      "VD-006",
+      "VD-012",
+      "VD-017",
+      "VD-020"
+    ]
+  },
+  {
+    "rule": "VD-R03",
+    "document": "VALUE-DOCUMENT.md",
+    "cases": [
+      "VD-001",
+      "VD-007"
+    ]
+  },
+  {
+    "rule": "VD-R04",
+    "document": "VALUE-DOCUMENT.md",
+    "cases": [
+      "VD-001",
+      "VD-008",
+      "VD-009"
+    ]
+  },
+  {
+    "rule": "VD-R05",
+    "document": "VALUE-DOCUMENT.md",
+    "cases": [
+      "VD-001",
+      "VD-002",
+      "VD-003",
+      "VD-004",
+      "VD-005",
+      "VD-013",
+      "VD-014",
+      "VD-021"
+    ]
+  },
+  {
+    "rule": "VD-R06",
+    "document": "VALUE-DOCUMENT.md",
+    "cases": [
+      "VD-001",
+      "VD-018"
+    ]
+  },
+  {
+    "rule": "VD-R07",
+    "document": "VALUE-DOCUMENT.md",
+    "cases": [
+      "VD-001",
+      "VD-010",
+      "VD-011",
+      "VD-012",
+      "VD-022"
+    ]
   }
 ]

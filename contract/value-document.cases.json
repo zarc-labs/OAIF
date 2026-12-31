@@ -1,0 +1,238 @@
+[
+  {
+    "id": "VD-001",
+    "set": [],
+    "expect": "ADMIT"
+  },
+  {
+    "id": "VD-002",
+    "set": [
+      {
+        "path": "/entries/0/value",
+        "value": [
+          "10"
+        ]
+      }
+    ],
+    "expect": "VALUE_LENGTH"
+  },
+  {
+    "id": "VD-003",
+    "set": [
+      {
+        "path": "/entries/1/value",
+        "value": [
+          [
+            "1",
+            "2"
+          ],
+          [
+            "3",
+            "4"
+          ],
+          [
+            "5",
+            "6"
+          ],
+          [
+            "7",
+            "8"
+          ]
+        ]
+      }
+    ],
+    "expect": "VALUE_LENGTH"
+  },
+  {
+    "id": "VD-004",
+    "set": [
+      {
+        "path": "/entries/2/value",
+        "value": "label"
+      }
+    ],
+    "expect": "ADMIT"
+  },
+  {
+    "id": "VD-005",
+    "set": [
+      {
+        "path": "/entries/3/value/tag",
+        "value": "unknown"
+      }
+    ],
+    "expect": "VALUE_VARIANT"
+  },
+  {
+    "id": "VD-006",
+    "set": [
+      {
+        "path": "/entries/3/value/value",
+        "value": "32768"
+      }
+    ],
+    "expect": "VALUE_INTEGER"
+  },
+  {
+    "id": "VD-007",
+    "set": [
+      {
+        "path": "/entries/4/value",
+        "value": "7ff0000000000000"
+      }
+    ],
+    "expect": "VALUE_FLOAT"
+  },
+  {
+    "id": "VD-008",
+    "set": [
+      {
+        "path": "/entries/5/value",
+        "value": "3"
+      }
+    ],
+    "expect": "VALUE_ENUM"
+  },
+  {
+    "id": "VD-009",
+    "set": [
+      {
+        "path": "/entries/6/value",
+        "value": "2"
+      }
+    ],
+    "expect": "VALUE_FLAGS"
+  },
+  {
+    "id": "VD-010",
+    "set": [
+      {
+        "path": "/entries/7/value/clock",
+        "value": "unknown"
+      }
+    ],
+    "expect": "VALUE_CLOCK"
+  },
+  {
+    "id": "VD-011",
+    "set": [],
+    "remove": [
+      "/timing"
+    ],
+    "expect": "VALUE_CLOCK"
+  },
+  {
+    "id": "VD-012",
+    "set": [
+      {
+        "path": "/entries/8/value",
+        "value": "9223372036854775808"
+      }
+    ],
+    "expect": "VALUE_INTEGER"
+  },
+  {
+    "id": "VD-013",
+    "set": [],
+    "remove": [
+      "/entries/9/value/flags"
+    ],
+    "expect": "VALUE_RECORD"
+  },
+  {
+    "id": "VD-014",
+    "set": [
+      {
+        "path": "/entries/9/value/extra",
+        "value": "1"
+      }
+    ],
+    "expect": "VALUE_RECORD"
+  },
+  {
+    "id": "VD-015",
+    "set": [
+      {
+        "path": "/entries/0/type",
+        "value": "@Missing"
+      }
+    ],
+    "expect": "VALUE_TYPE"
+  },
+  {
+    "id": "VD-016",
+    "set": [
+      {
+        "path": "/entries/1/id",
+        "value": "array"
+      }
+    ],
+    "expect": "VALUE_DUPLICATE"
+  },
+  {
+    "id": "VD-017",
+    "set": [
+      {
+        "path": "/entries/0/value/0",
+        "value": "65536"
+      }
+    ],
+    "expect": "VALUE_INTEGER"
+  },
+  {
+    "id": "VD-018",
+    "set": [
+      {
+        "path": "/entries/2/value",
+        "value": "ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"
+      }
+    ],
+    "expect": "VALUE_LENGTH"
+  },
+  {
+    "id": "VD-019",
+    "set": [
+      {
+        "path": "/format",
+        "value": "oaif.unknown/1"
+      }
+    ],
+    "expect": "SCHEMA"
+  },
+  {
+    "id": "VD-020",
+    "set": [
+      {
+        "path": "/entries/0/value/0",
+        "value": 10
+      }
+    ],
+    "expect": "VALUE_INTEGER"
+  },
+  {
+    "id": "VD-021",
+    "set": [
+      {
+        "path": "/entries/3/value",
+        "value": {
+          "tag": "note",
+          "value": null
+        }
+      }
+    ],
+    "expect": "ADMIT"
+  },
+  {
+    "id": "VD-022",
+    "set": [
+      {
+        "path": "/entries/7/value",
+        "value": {
+          "clock": "simulation",
+          "ticks": "00"
+        }
+      }
+    ],
+    "expect": "VALUE_CLOCK"
+  }
+]

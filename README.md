@@ -7,6 +7,7 @@ OAIF is a contract-only specification for portable engineering information. The 
 - [Engineering package and component passport](contract/ENGINEERING-PACKAGE.md) — [schema](contract/engineering-package.schema.json) and [example](contract/engineering-package.example.json).
 - [JSON encoding](contract/ENCODING.md).
 - [Contract entry point and profile selection](contract/MODULE-SET.md) — [module-set schema](contract/module-set.schema.json).
+- [Typed value documents](contract/VALUE-DOCUMENT.md) — [schema](contract/value-document.schema.json) and [value cases](contract/value-document.cases.json).
 - [Semantic library](contract/SEMANTICS.md) — named types, exact numerical values, quantities, units and frames.
 - [Typed composition](contract/COMPOSITION.md) — static engineering assembly and port connections.
 - [Timing](contract/TIMING.md) — local clock domains and exact engineering timing budgets.

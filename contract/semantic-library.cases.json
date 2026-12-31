@@ -334,5 +334,139 @@
         "value": "missingFrame"
       }
     ]
+  },
+  {
+    "id": "SL-034",
+    "set": [
+      {
+        "path": "/types/-",
+        "value": {
+          "id": "SpeedArray",
+          "kind": "array",
+          "element": "uint16",
+          "length": 2
+        }
+      }
+    ],
+    "expect": "ADMIT"
+  },
+  {
+    "id": "SL-035",
+    "set": [
+      {
+        "path": "/types/-",
+        "value": {
+          "id": "SpeedSequence",
+          "kind": "sequence",
+          "element": "@Label",
+          "maxLength": 3
+        }
+      }
+    ],
+    "expect": "ADMIT"
+  },
+  {
+    "id": "SL-036",
+    "set": [
+      {
+        "path": "/types/-",
+        "value": {
+          "id": "OptionalLabel",
+          "kind": "optional",
+          "element": "@Label"
+        }
+      }
+    ],
+    "expect": "ADMIT"
+  },
+  {
+    "id": "SL-037",
+    "set": [
+      {
+        "path": "/types/-",
+        "value": {
+          "id": "ObservationVariant",
+          "kind": "variant",
+          "alternatives": [
+            {
+              "tag": "reading",
+              "type": "@TemperatureFixed"
+            },
+            {
+              "tag": "note",
+              "type": "@Label"
+            }
+          ]
+        }
+      }
+    ],
+    "expect": "ADMIT"
+  },
+  {
+    "id": "SL-038",
+    "set": [
+      {
+        "path": "/types/-",
+        "value": {
+          "id": "SpeedArray",
+          "kind": "array",
+          "element": "@Missing",
+          "length": 2
+        }
+      }
+    ],
+    "expect": "SEM_UNRESOLVED_TYPE"
+  },
+  {
+    "id": "SL-039",
+    "set": [
+      {
+        "path": "/types/-",
+        "value": {
+          "id": "OptionalLabel",
+          "kind": "optional",
+          "element": "@OptionalLabel"
+        }
+      }
+    ],
+    "expect": "SEM_TYPE_CYCLE"
+  },
+  {
+    "id": "SL-040",
+    "set": [
+      {
+        "path": "/types/-",
+        "value": {
+          "id": "ObservationVariant",
+          "kind": "variant",
+          "alternatives": [
+            {
+              "tag": "reading",
+              "type": "bool"
+            },
+            {
+              "tag": "reading",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    ],
+    "expect": "SEM_DUPLICATE_ALTERNATIVE"
+  },
+  {
+    "id": "SL-041",
+    "set": [
+      {
+        "path": "/types/-",
+        "value": {
+          "id": "SpeedArray",
+          "kind": "array",
+          "element": "uint16",
+          "length": 0
+        }
+      }
+    ],
+    "expect": "SCHEMA"
   }
 ]

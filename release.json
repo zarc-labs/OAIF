@@ -49,6 +49,10 @@
     "contract/timing.schema.json": "normative",
     "contract/timing.values.json": "conformance",
     "contract/trace.json": "traceability",
+    "contract/value-document.cases.json": "conformance",
+    "contract/value-document.example.json": "informative",
+    "contract/VALUE-DOCUMENT.md": "normative",
+    "contract/value-document.schema.json": "normative",
     "CONTRIBUTING.md": "repository-control",
     "GOVERNANCE.md": "repository-control",
     "LICENSE": "legal",
@@ -62,13 +66,13 @@
   },
   "evidence": {
     "structuralRegression": {
-      "observedMatches": 154,
-      "expected": 154,
+      "observedMatches": 184,
+      "expected": 184,
       "scope": "same-author development-time structural checks of contract files; hosted CI pending"
     },
     "semanticRegression": {
-      "declarationMatches": 154,
-      "declarationCases": 154,
+      "declarationMatches": 184,
+      "declarationCases": 184,
       "valueMatches": 23,
       "valueCases": 23,
       "scope": "same-author companion checker over native portable corpus; independent semantic coverage and hosted execution not asserted"
@@ -81,16 +85,21 @@
       "scope": "same-author development-time parsing cases; hosted CI pending"
     },
     "traceability": {
-      "cases": 187,
-      "rules": 51
+      "cases": 217,
+      "rules": 59
     },
     "engineeringPackage": {
       "expected": 32,
       "observedMatches": 32,
       "scope": "Same-author portable declaration corpus; actual supplier evidence, independent acceptance and product realization not established."
+    },
+    "compositeAndTypedValues": {
+      "expected": 30,
+      "observedMatches": 30,
+      "scope": "Portable declaration and typed value-document admission; external implementation and product behavior not established"
     }
   },
   "dependencies": {
-    "verifierRevision": "c1c589ff69bfc08af67e5dce51a0f02bd8856d51"
+    "verifierRevision": "972c11c13a9fbcb13948e9b903b8920109775949"
   }
 }
