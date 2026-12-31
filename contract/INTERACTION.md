@@ -1,6 +1,6 @@
 # Engineering interactions
 
-Normative declarations and finite observation histories for engineering queries, analysis tasks, events and sample streams. These are engineering information contracts, not runtime control interfaces.
+Normative declarations and finite observation histories for engineering queries, analysis tasks, events, sample streams, properties and lifecycle/selection declarations. These are engineering information contracts, not runtime control interfaces.
 
 Validate interaction.schema.json under JSON Schema 2020-12, then evaluate the following rules in order against a fully admitted semantic library. When integrated, the library is the actual embedded semanticLibrary member. Query and outcome IDs are case-sensitive within their respective scopes.
 
@@ -18,7 +18,7 @@ interaction.cases.json applies set replacements followed by remove operations us
 
 ## Engineering task, event and stream patterns
 
-A declaration may select any nonempty combination of queries, tasks, events and streams. Optional history collections contain observed or synthetic records, not execution instructions. Task steps are ordered by array position. Event samples are individual observations with no implicit ordering. Streams describe logical sample sequence, not transport delivery.
+A declaration may select any nonempty combination of queries, tasks, events, streams, properties and lifecycles. Optional history collections contain observed or synthetic records, not execution instructions. Task steps are ordered by array position. Event samples are individual observations with no implicit ordering. Streams describe logical sample sequence, not transport delivery.
 
 | Rule | Requirement and refusal |
 |---|---|
@@ -28,3 +28,14 @@ A declaration may select any nonempty combination of queries, tasks, events and 
 | IQ-R09 | A stream with contiguous sequence policy shall begin at zero and increment by one; a gaps-allowed stream has strictly increasing nonnegative sequence numbers. No wrap or duplicate is admitted (IQ_SEQUENCE). Complete records an asserted end of a recorded stream, not proof of completeness or delivery. |
 
 A successful admission shows that the finite recorded history conforms to its declaration. It does not show that an application can execute a task, that events were delivered, or that a physical system is safe. A complete stream can be empty, representing no recorded items before its declared end.
+
+## Engineering properties, lifecycle and quality declarations
+
+| Rule | Requirement and refusal |
+|---|---|
+| IQ-R10 | Properties have unique pattern IDs and a named value type in the local library. A property sample identifies a declared property and a read, accepted-write or declined-write observation; only a read-write declaration admits an accepted-write observation (IQ_PROPERTY_WRITE). Every sample value shall admit against its declared type. Histories and pattern IDs are unique across their respective collections (IQ_HISTORY_REFERENCE, IQ_PATTERN_ID, IQ_HISTORY_ID, IQ_TYPE). A write observation is a recorded engineering disposition, not permission to actuate anything. |
+| IQ-R11 | A lifecycle declares unique states, an initial state, terminal states and transitions with IDs, source, destination and trigger. Initial and terminal states and endpoints resolve; terminal states have no outgoing transitions; each source and trigger designates at most one transition; all states are reachable from initial (IQ_LIFECYCLE). A history starts at declared initial and each transition starts at the preceding state; complete is true exactly when the final state is terminal (IQ_LIFECYCLE_HISTORY). An explicit recovery transition may return to a previous state. No runtime execution, recovery guarantee or liveness is implied. |
+| IQ-R12 | A stream may declare QoS: reliability, finite buffer depth, overflow policy and a positive unsigned 64-bit maximum inter-sample duration in nanoseconds. Reliable requires contiguous sequence and block overflow (IQ_QOS). Each recorded sample of a QoS-declared stream carries elapsedNs as a canonical unsigned 64-bit decimal count relative to its first sample; first equals zero, subsequent times strictly increase and each difference is at most the declared maximum. Without QoS, elapsedNs is absent (IQ_QOS_HISTORY). These are declared targets and checks on finite histories, not native transport guarantees or measured delivery. |
+| IQ-R13 | Provider IDs and requirement IDs are unique; each provider offer identifies an admitted interaction pattern and a canonical three-component version, with unique feature IDs. Each provider has at most one offer per pattern and version (IQ_OFFER). A requirement identifies an admitted pattern, inclusive minimum and maximum versions compared numerically component by component, and required features, with minimum not exceeding maximum (IQ_REQUIREMENT). Every selection has a unique ID and refers to a requirement; selected names an existing provider and exact offered version whose pattern, version range and feature superset satisfy the requirement. No-match has neither provider nor version and is admissible only when no eligible offer exists (IQ_SELECTION). An explicit selection among several eligible offers is allowed. No remote discovery, authentication, deployment or standards mapping is implied. |
+
+The extended standalone and integrated fixtures demonstrate these contracts. Selection is against declarations of the same admitted document and does not infer a provider from network availability, organization ownership or actual service execution.

@@ -369,6 +369,10 @@
       {
         "path": "/streamHistories/0/samples/1/sequence",
         "value": 2
+      },
+      {
+        "path": "/streams/0/qos/reliability",
+        "value": "best-effort"
       }
     ],
     "expect": "ADMIT"
@@ -523,6 +527,293 @@
       {
         "path": "/queries/0/id",
         "value": "sampleQuery\n"
+      }
+    ]
+  },
+  {
+    "id": "IQ-044",
+    "expect": "ADMIT",
+    "set": []
+  },
+  {
+    "id": "IQ-045",
+    "expect": "IQ_TYPE",
+    "set": [
+      {
+        "path": "/properties/0/valueType",
+        "value": "UnknownType"
+      }
+    ]
+  },
+  {
+    "id": "IQ-046",
+    "expect": "IQ_PROPERTY_WRITE",
+    "set": [
+      {
+        "path": "/propertySamples/1/observation",
+        "value": "accepted-write"
+      }
+    ]
+  },
+  {
+    "id": "IQ-047",
+    "expect": "IQ_HISTORY_REFERENCE",
+    "set": [
+      {
+        "path": "/propertySamples/0/property",
+        "value": "missing"
+      }
+    ]
+  },
+  {
+    "id": "IQ-048",
+    "expect": "VALUE_LENGTH",
+    "set": [
+      {
+        "path": "/propertySamples/0/value",
+        "value": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      }
+    ]
+  },
+  {
+    "id": "IQ-049",
+    "expect": "IQ_PATTERN_ID",
+    "set": [
+      {
+        "path": "/properties/0/id",
+        "value": "sampleQuery"
+      }
+    ]
+  },
+  {
+    "id": "IQ-050",
+    "expect": "ADMIT",
+    "set": []
+  },
+  {
+    "id": "IQ-051",
+    "expect": "IQ_LIFECYCLE",
+    "set": [
+      {
+        "path": "/lifecycles/0/initial",
+        "value": "missing"
+      }
+    ]
+  },
+  {
+    "id": "IQ-052",
+    "expect": "IQ_LIFECYCLE",
+    "set": [
+      {
+        "path": "/lifecycles/0/transitions/0/to",
+        "value": "missing"
+      }
+    ]
+  },
+  {
+    "id": "IQ-053",
+    "expect": "IQ_LIFECYCLE",
+    "set": [
+      {
+        "path": "/lifecycles/0/transitions/1/trigger",
+        "value": "done"
+      }
+    ]
+  },
+  {
+    "id": "IQ-054",
+    "expect": "IQ_LIFECYCLE",
+    "set": [
+      {
+        "path": "/lifecycles/0/terminal",
+        "value": [
+          "working"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "IQ-055",
+    "expect": "IQ_LIFECYCLE_HISTORY",
+    "set": [
+      {
+        "path": "/lifecycleHistories/0/transitions",
+        "value": [
+          "finish"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "IQ-056",
+    "expect": "IQ_LIFECYCLE_HISTORY",
+    "set": [
+      {
+        "path": "/lifecycleHistories/0/complete",
+        "value": false
+      }
+    ]
+  },
+  {
+    "id": "IQ-057",
+    "expect": "IQ_LIFECYCLE",
+    "set": [
+      {
+        "path": "/lifecycles/0/states/-",
+        "value": "unreachable"
+      }
+    ]
+  },
+  {
+    "id": "IQ-058",
+    "expect": "ADMIT",
+    "set": []
+  },
+  {
+    "id": "IQ-059",
+    "expect": "IQ_QOS",
+    "set": [
+      {
+        "path": "/streams/0/qos/overflow",
+        "value": "drop-oldest"
+      }
+    ]
+  },
+  {
+    "id": "IQ-060",
+    "expect": "IQ_QOS",
+    "set": [
+      {
+        "path": "/streams/0/sequencePolicy",
+        "value": "gaps-allowed"
+      }
+    ]
+  },
+  {
+    "id": "IQ-061",
+    "expect": "IQ_QOS",
+    "set": [
+      {
+        "path": "/streams/0/qos/maxInterSampleNs",
+        "value": "18446744073709551616"
+      }
+    ]
+  },
+  {
+    "id": "IQ-062",
+    "expect": "IQ_QOS_HISTORY",
+    "set": [
+      {
+        "path": "/streamHistories/0/samples/1/elapsedNs",
+        "value": "1000000001"
+      }
+    ]
+  },
+  {
+    "id": "IQ-063",
+    "expect": "IQ_QOS_HISTORY",
+    "set": [
+      {
+        "path": "/streamHistories/0/samples/0/elapsedNs",
+        "value": "1"
+      }
+    ]
+  },
+  {
+    "id": "IQ-064",
+    "expect": "ADMIT",
+    "set": []
+  },
+  {
+    "id": "IQ-065",
+    "expect": "IQ_OFFER",
+    "set": [
+      {
+        "path": "/providers/0/offers/0/pattern",
+        "value": "missing"
+      }
+    ]
+  },
+  {
+    "id": "IQ-066",
+    "expect": "IQ_REQUIREMENT",
+    "set": [
+      {
+        "path": "/requirements/0/minimumVersion",
+        "value": "2.0.0"
+      }
+    ]
+  },
+  {
+    "id": "IQ-067",
+    "expect": "IQ_SELECTION",
+    "set": [
+      {
+        "path": "/selections/0/provider",
+        "value": "providerB"
+      },
+      {
+        "path": "/selections/0/version",
+        "value": "1.0.0"
+      }
+    ]
+  },
+  {
+    "id": "IQ-068",
+    "expect": "IQ_SELECTION",
+    "set": [
+      {
+        "path": "/selections/0/outcome",
+        "value": "no-match"
+      }
+    ]
+  },
+  {
+    "id": "IQ-069",
+    "expect": "IQ_SELECTION",
+    "set": [
+      {
+        "path": "/requirements/0/features",
+        "value": [
+          "requiredUnknown"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "IQ-070",
+    "expect": "ADMIT",
+    "set": [
+      {
+        "path": "/requirements/0/features",
+        "value": [
+          "requiredUnknown"
+        ]
+      },
+      {
+        "path": "/selections/0",
+        "value": {
+          "id": "streamSelection",
+          "requirement": "consumerStream",
+          "outcome": "no-match"
+        }
+      }
+    ]
+  },
+  {
+    "id": "IQ-071",
+    "expect": "IQ_OFFER",
+    "set": [
+      {
+        "path": "/providers/0/offers/-",
+        "value": {
+          "pattern": "recordedSequence",
+          "version": "1.2.0",
+          "features": [
+            "buffered",
+            "ordered"
+          ]
+        }
       }
     ]
   }

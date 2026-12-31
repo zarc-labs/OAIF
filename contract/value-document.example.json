@@ -70,7 +70,7 @@
       },
       {
         "id": "celsius",
-        "symbol": "°C",
+        "symbol": "\u00b0C",
         "dimension": [
           0,
           0,
@@ -242,6 +242,26 @@
             "type": "@OptionalLabel"
           }
         ]
+      },
+      {
+        "id": "LabelMap",
+        "kind": "map",
+        "valueType": "@Label",
+        "maxEntries": 2,
+        "maxKeyUtf8Bytes": 8
+      },
+      {
+        "id": "VectorGrid",
+        "kind": "tensor",
+        "element": "int16",
+        "shape": [
+          2,
+          3
+        ]
+      },
+      {
+        "id": "ExactRatio",
+        "kind": "rational"
       }
     ]
   },
@@ -375,6 +395,34 @@
       "value": {
         "speed": "4039000000000000",
         "flags": "1"
+      }
+    },
+    {
+      "id": "metadataMap",
+      "type": "@LabelMap",
+      "value": {
+        "name": "sensor",
+        "role": "test"
+      }
+    },
+    {
+      "id": "gridTensor",
+      "type": "@VectorGrid",
+      "value": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ]
+    },
+    {
+      "id": "exactRatio",
+      "type": "@ExactRatio",
+      "value": {
+        "numerator": "-1",
+        "denominator": "3"
       }
     }
   ]

@@ -2,9 +2,9 @@
 name: OAIF contract checks
 on:
   pull_request:
-    branches: [main]
+    branches: [main, pre-main]
   push:
-    branches: [main]
+    branches: [main, pre-main]
   workflow_dispatch:
 permissions:
   contents: read
