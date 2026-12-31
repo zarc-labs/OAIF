@@ -1,11 +1,11 @@
 {
   "format": "oaif.release-control/1",
   "versionSource": "VERSION",
-  "publication": "blocked",
+  "publication": "authorized",
   "decisions": {
-    "independentReview": "pending",
-    "rights": "pending",
-    "owner": "pending"
+    "independentReview": "not-performed-owner-review-accepted",
+    "rights": "approved",
+    "owner": "approved"
   },
   "artifacts": {
     ".editorconfig": "repository-control",
@@ -87,7 +87,7 @@
       "valueCases": 31,
       "scope": "Same-author portable declaration and exact-value checks; independent semantic coverage not asserted."
     },
-    "independentImplementation": "NOT RUN",
+    "independentImplementation": "NOT RUN; owner waived independent evidence for this contract-only publication",
     "consumerAcceptance": "NOT CLAIMED; NOT RUN",
     "encodingRegression": {
       "observedMatches": 10,
@@ -173,5 +173,19 @@
     "consumerInteroperability": "not-claimed",
     "physicalQualification": "not-claimed",
     "runtimeRealization": "not-claimed"
+  },
+  "releaseAuthorization": {
+    "technicalSubjectRevision": "ff5c6ba6a562542f0f7260d678a50429848af34c",
+    "technicalSubjectTree": "dd68a992f0fa523a1a2c90b334bd781189d188fc",
+    "decisionDate": "2026-12-31",
+    "decisionAuthority": "Repository publication owner",
+    "rightsDecision": "Approved for distribution",
+    "ownerDecision": "Approved for official contract-only publication",
+    "independentEvidenceException": "Owner expressly approved publication without independent verification evidence; independent implementation and independent review are not claimed. This exception is limited to this technical subject and the administrative publication record.",
+    "permittedAdministrativePaths": [
+      "release.json",
+      "RELEASE_CHECKLIST.md"
+    ],
+    "scope": "Portable contract-only specification; no independent implementation, external industrial interoperability, physical qualification or runtime realization asserted"
   }
 }
