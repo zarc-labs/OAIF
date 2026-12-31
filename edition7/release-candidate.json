@@ -19,7 +19,9 @@
     "semantic-library.values.json": "portable-value-cases",
     "trace.json": "traceability",
     "work.json": "work-register",
-    "release-candidate.json": "candidate-governance"
+    "release-candidate.json": "candidate-governance",
+    "COMPATIBILITY.md": "proposed-normative",
+    "semantic-library.compatibility-cases.json": "portable-comparison-cases"
   },
   "evidence": {
     "declarations": {
@@ -35,6 +37,11 @@
     "externalVerifier": "NOT RUN",
     "independentImplementation": "NOT RUN",
     "downstream": "NOT RUN",
-    "publication": "NOT AUTHORIZED"
+    "publication": "NOT AUTHORIZED",
+    "compatibility": {
+      "expected": 13,
+      "observedMatches": 13,
+      "method": "same-author structural comparator diagnostic using JSON Schema admission and entity comparison; not independent semantic admission or whole-bundle migration"
+    }
   }
 }

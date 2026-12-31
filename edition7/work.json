@@ -56,8 +56,8 @@
   {
     "id": "OAIF7-WP10",
     "title": "Edition 6 to 7 compatibility and migration",
-    "status": "OPEN",
-    "remaining": "New module identity distinct; no migration is claimed."
+    "status": "PARTIAL",
+    "remaining": "Semantic-library old-consumer comparison rules and 13 structural comparison vectors; Edition 6 to Edition 7 bundle migration remains open."
   },
   {
     "id": "OAIF7-WP11",
