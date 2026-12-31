@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:oaif:interaction-contract:1",
-  "title": "OAIF query and outcome declarations",
+  "title": "OAIF engineering interaction declarations and histories",
   "type": "object",
   "additionalProperties": false,
   "properties": {
@@ -24,15 +24,63 @@
       "items": {
         "$ref": "#/$defs/query"
       },
-      "minItems": 1
+      "minItems": 1,
+      "maxItems": 4096
+    },
+    "tasks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/task"
+      },
+      "minItems": 1,
+      "maxItems": 4096
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/event"
+      },
+      "minItems": 1,
+      "maxItems": 4096
+    },
+    "streams": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/stream"
+      },
+      "minItems": 1,
+      "maxItems": 4096
+    },
+    "taskHistories": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/taskHistory"
+      },
+      "minItems": 1,
+      "maxItems": 4096
+    },
+    "eventSamples": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/eventSample"
+      },
+      "minItems": 1,
+      "maxItems": 4096
+    },
+    "streamHistories": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/streamHistory"
+      },
+      "minItems": 1,
+      "maxItems": 4096
     }
   },
   "required": [
     "format",
     "id",
     "version",
-    "library",
-    "queries"
+    "library"
   ],
   "$defs": {
     "library": {
@@ -107,6 +155,212 @@
         "id",
         "kind"
       ]
+    },
+    "task": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "requestType": {
+          "$ref": "#/$defs/id"
+        },
+        "progressType": {
+          "$ref": "#/$defs/id"
+        },
+        "resultType": {
+          "$ref": "#/$defs/id"
+        },
+        "errorType": {
+          "$ref": "#/$defs/id"
+        },
+        "cancellable": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "requestType",
+        "progressType",
+        "resultType",
+        "errorType",
+        "cancellable"
+      ],
+      "additionalProperties": false
+    },
+    "event": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "payloadType": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "id",
+        "payloadType"
+      ],
+      "additionalProperties": false
+    },
+    "stream": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "itemType": {
+          "$ref": "#/$defs/id"
+        },
+        "sequencePolicy": {
+          "enum": [
+            "contiguous",
+            "gaps-allowed"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "itemType",
+        "sequencePolicy"
+      ],
+      "additionalProperties": false
+    },
+    "taskStep": {
+      "type": "object",
+      "properties": {
+        "stage": {
+          "enum": [
+            "requested",
+            "accepted",
+            "declined",
+            "progress",
+            "succeeded",
+            "failed",
+            "cancelled"
+          ]
+        },
+        "payload": {}
+      },
+      "required": [
+        "stage"
+      ],
+      "additionalProperties": false
+    },
+    "taskHistory": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "task": {
+          "$ref": "#/$defs/id"
+        },
+        "complete": {
+          "type": "boolean"
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/taskStep"
+          },
+          "minItems": 1,
+          "maxItems": 4096
+        }
+      },
+      "required": [
+        "id",
+        "task",
+        "complete",
+        "steps"
+      ],
+      "additionalProperties": false
+    },
+    "eventSample": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "event": {
+          "$ref": "#/$defs/id"
+        },
+        "payload": {}
+      },
+      "required": [
+        "id",
+        "event",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    "streamSample": {
+      "type": "object",
+      "properties": {
+        "sequence": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "payload": {}
+      },
+      "required": [
+        "sequence",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    "streamHistory": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "stream": {
+          "$ref": "#/$defs/id"
+        },
+        "complete": {
+          "type": "boolean"
+        },
+        "samples": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/streamSample"
+          },
+          "minItems": 0,
+          "maxItems": 4096
+        }
+      },
+      "required": [
+        "id",
+        "stream",
+        "complete",
+        "samples"
+      ],
+      "additionalProperties": false
     }
-  }
+  },
+  "anyOf": [
+    {
+      "required": [
+        "queries"
+      ]
+    },
+    {
+      "required": [
+        "tasks"
+      ]
+    },
+    {
+      "required": [
+        "events"
+      ]
+    },
+    {
+      "required": [
+        "streams"
+      ]
+    }
+  ]
 }

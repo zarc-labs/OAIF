@@ -70,13 +70,13 @@
   },
   "evidence": {
     "structuralRegression": {
-      "observedMatches": 205,
-      "expected": 205,
+      "observedMatches": 233,
+      "expected": 233,
       "scope": "same-author development-time structural checks of contract files; hosted CI pending"
     },
     "semanticRegression": {
-      "declarationMatches": 205,
-      "declarationCases": 205,
+      "declarationMatches": 233,
+      "declarationCases": 233,
       "valueMatches": 23,
       "valueCases": 23,
       "scope": "same-author companion checker over native portable corpus; independent semantic coverage and hosted execution not asserted"
@@ -89,8 +89,8 @@
       "scope": "same-author development-time parsing cases; hosted CI pending"
     },
     "traceability": {
-      "cases": 238,
-      "rules": 63
+      "cases": 266,
+      "rules": 67
     },
     "engineeringPackage": {
       "expected": 32,
@@ -106,9 +106,14 @@
       "expected": 21,
       "observedMatches": 21,
       "scope": "Portable scalar measurement admission; physical validity and independent implementation not established."
+    },
+    "interactionPatterns": {
+      "expected": 28,
+      "observedMatches": 28,
+      "scope": "Engineering interaction declaration and finite history admission only."
     }
   },
   "dependencies": {
-    "verifierRevision": "920855b49c93f58ad8b24c1134d81f59dd338788"
+    "verifierRevision": "792ebb078a6e35ec5aed8f117759f07fa7824a5d"
   }
 }

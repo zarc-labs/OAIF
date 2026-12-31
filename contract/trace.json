@@ -724,5 +724,61 @@
       "MD-016",
       "MD-021"
     ]
+  },
+  {
+    "rule": "IQ-R06",
+    "document": "INTERACTION.md",
+    "cases": [
+      "IQ-001",
+      "IQ-015",
+      "IQ-016",
+      "IQ-017",
+      "IQ-018",
+      "IQ-026",
+      "IQ-028",
+      "IQ-041",
+      "IQ-042"
+    ]
+  },
+  {
+    "rule": "IQ-R07",
+    "document": "INTERACTION.md",
+    "cases": [
+      "IQ-001",
+      "IQ-019",
+      "IQ-020",
+      "IQ-021",
+      "IQ-022",
+      "IQ-035",
+      "IQ-036",
+      "IQ-037",
+      "IQ-038",
+      "IQ-039",
+      "IQ-040"
+    ]
+  },
+  {
+    "rule": "IQ-R08",
+    "document": "INTERACTION.md",
+    "cases": [
+      "IQ-001",
+      "IQ-023",
+      "IQ-024",
+      "IQ-025",
+      "IQ-027",
+      "IQ-032"
+    ]
+  },
+  {
+    "rule": "IQ-R09",
+    "document": "INTERACTION.md",
+    "cases": [
+      "IQ-001",
+      "IQ-029",
+      "IQ-030",
+      "IQ-031",
+      "IQ-033",
+      "IQ-034"
+    ]
   }
 ]

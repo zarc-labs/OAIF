@@ -168,5 +168,352 @@
         "value": "VehicleObservation"
       }
     ]
+  },
+  {
+    "id": "IQ-015",
+    "set": [
+      {
+        "path": "/events/0/id",
+        "value": "sampleAnalysis"
+      }
+    ],
+    "expect": "IQ_PATTERN_ID"
+  },
+  {
+    "id": "IQ-016",
+    "set": [
+      {
+        "path": "/tasks/0/errorType",
+        "value": "unknown"
+      }
+    ],
+    "expect": "IQ_TYPE"
+  },
+  {
+    "id": "IQ-017",
+    "set": [
+      {
+        "path": "/streams/0/itemType",
+        "value": "unknown"
+      }
+    ],
+    "expect": "IQ_TYPE"
+  },
+  {
+    "id": "IQ-018",
+    "set": [
+      {
+        "path": "/taskHistories/0/task",
+        "value": "unknown"
+      }
+    ],
+    "expect": "IQ_HISTORY_REFERENCE"
+  },
+  {
+    "id": "IQ-019",
+    "set": [
+      {
+        "path": "/taskHistories/0/steps/0/stage",
+        "value": "accepted"
+      }
+    ],
+    "expect": "IQ_TRANSITION"
+  },
+  {
+    "id": "IQ-020",
+    "set": [
+      {
+        "path": "/taskHistories/0/steps/1/stage",
+        "value": "progress"
+      }
+    ],
+    "expect": "IQ_TRANSITION"
+  },
+  {
+    "id": "IQ-021",
+    "set": [
+      {
+        "path": "/taskHistories/0/steps/-",
+        "value": {
+          "stage": "progress",
+          "payload": "extra"
+        }
+      }
+    ],
+    "expect": "IQ_TERMINAL"
+  },
+  {
+    "id": "IQ-022",
+    "set": [
+      {
+        "path": "/taskHistories/0/complete",
+        "value": false
+      }
+    ],
+    "expect": "IQ_COMPLETE"
+  },
+  {
+    "id": "IQ-023",
+    "remove": [
+      "/taskHistories/0/steps/0/payload"
+    ],
+    "expect": "IQ_PAYLOAD"
+  },
+  {
+    "id": "IQ-024",
+    "set": [
+      {
+        "path": "/taskHistories/0/steps/1/payload",
+        "value": "bad"
+      }
+    ],
+    "expect": "IQ_PAYLOAD"
+  },
+  {
+    "id": "IQ-025",
+    "set": [
+      {
+        "path": "/taskHistories/0/steps/3/payload",
+        "value": "bad"
+      }
+    ],
+    "expect": "VALUE_RECORD"
+  },
+  {
+    "id": "IQ-026",
+    "set": [
+      {
+        "path": "/eventSamples/0/event",
+        "value": "unknown"
+      }
+    ],
+    "expect": "IQ_HISTORY_REFERENCE"
+  },
+  {
+    "id": "IQ-027",
+    "set": [
+      {
+        "path": "/eventSamples/0/payload",
+        "value": "bad"
+      }
+    ],
+    "expect": "VALUE_RECORD"
+  },
+  {
+    "id": "IQ-028",
+    "set": [
+      {
+        "path": "/streamHistories/0/stream",
+        "value": "unknown"
+      }
+    ],
+    "expect": "IQ_HISTORY_REFERENCE"
+  },
+  {
+    "id": "IQ-029",
+    "set": [
+      {
+        "path": "/streamHistories/0/samples/1/sequence",
+        "value": 0
+      }
+    ],
+    "expect": "IQ_SEQUENCE"
+  },
+  {
+    "id": "IQ-030",
+    "set": [
+      {
+        "path": "/streamHistories/0/samples/1/sequence",
+        "value": 2
+      }
+    ],
+    "expect": "IQ_SEQUENCE"
+  },
+  {
+    "id": "IQ-031",
+    "set": [
+      {
+        "path": "/streamHistories/0/samples/0/sequence",
+        "value": 1
+      }
+    ],
+    "expect": "IQ_SEQUENCE"
+  },
+  {
+    "id": "IQ-032",
+    "set": [
+      {
+        "path": "/streamHistories/0/samples/1/payload",
+        "value": "bad"
+      }
+    ],
+    "expect": "VALUE_RECORD"
+  },
+  {
+    "id": "IQ-033",
+    "set": [
+      {
+        "path": "/streamHistories/0/samples/0/sequence",
+        "value": -1
+      }
+    ],
+    "expect": "SCHEMA"
+  },
+  {
+    "id": "IQ-034",
+    "set": [
+      {
+        "path": "/streams/0/sequencePolicy",
+        "value": "gaps-allowed"
+      },
+      {
+        "path": "/streamHistories/0/samples/1/sequence",
+        "value": 2
+      }
+    ],
+    "expect": "ADMIT"
+  },
+  {
+    "id": "IQ-035",
+    "set": [
+      {
+        "path": "/taskHistories/0/steps",
+        "value": [
+          {
+            "stage": "requested",
+            "payload": "sample-1"
+          },
+          {
+            "stage": "accepted"
+          },
+          {
+            "stage": "cancelled"
+          }
+        ]
+      },
+      {
+        "path": "/tasks/0/cancellable",
+        "value": false
+      }
+    ],
+    "expect": "IQ_CANCELLATION"
+  },
+  {
+    "id": "IQ-036",
+    "set": [
+      {
+        "path": "/taskHistories/0/steps",
+        "value": [
+          {
+            "stage": "requested",
+            "payload": "sample-1"
+          },
+          {
+            "stage": "accepted"
+          },
+          {
+            "stage": "cancelled"
+          }
+        ]
+      }
+    ],
+    "expect": "ADMIT"
+  },
+  {
+    "id": "IQ-037",
+    "set": [
+      {
+        "path": "/taskHistories/0/steps",
+        "value": [
+          {
+            "stage": "requested",
+            "payload": "sample-1"
+          },
+          {
+            "stage": "declined"
+          }
+        ]
+      }
+    ],
+    "expect": "ADMIT"
+  },
+  {
+    "id": "IQ-038",
+    "set": [
+      {
+        "path": "/taskHistories/0/steps",
+        "value": [
+          {
+            "stage": "requested",
+            "payload": "sample-1"
+          },
+          {
+            "stage": "accepted"
+          },
+          {
+            "stage": "failed",
+            "payload": "analysis failed"
+          }
+        ]
+      }
+    ],
+    "expect": "ADMIT"
+  },
+  {
+    "id": "IQ-039",
+    "set": [
+      {
+        "path": "/taskHistories/0/steps",
+        "value": [
+          {
+            "stage": "requested",
+            "payload": "sample-1"
+          },
+          {
+            "stage": "accepted"
+          }
+        ]
+      },
+      {
+        "path": "/taskHistories/0/complete",
+        "value": false
+      }
+    ],
+    "expect": "ADMIT"
+  },
+  {
+    "id": "IQ-040",
+    "set": [
+      {
+        "path": "/taskHistories/0/steps",
+        "value": [
+          {
+            "stage": "requested",
+            "payload": "sample-1"
+          },
+          {
+            "stage": "accepted"
+          }
+        ]
+      }
+    ],
+    "expect": "IQ_COMPLETE"
+  },
+  {
+    "id": "IQ-041",
+    "set": [
+      {
+        "path": "/eventSamples/0/id",
+        "value": "analysis1"
+      }
+    ],
+    "expect": "IQ_HISTORY_ID"
+  },
+  {
+    "id": "IQ-042",
+    "remove": [
+      "/queries"
+    ],
+    "expect": "ADMIT"
   }
 ]

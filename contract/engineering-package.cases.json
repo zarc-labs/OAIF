@@ -53,7 +53,7 @@
           {
             "id": "org.example.virtualEngineering",
             "version": "1.0.0",
-            "digest": "3486f642222dff976010c186ceaf543e1b1334dfe05ddfcf79763f9ebbd87758"
+            "digest": "30a2ea6907840eafbf0d84d2c789018d4a9e015a9210c4be1450d16ed8f64c77"
           }
         ]
       }
@@ -267,7 +267,7 @@
           {
             "id": "org.example.virtualEngineering",
             "version": "2.0.0",
-            "digest": "3486f642222dff976010c186ceaf543e1b1334dfe05ddfcf79763f9ebbd87758"
+            "digest": "30a2ea6907840eafbf0d84d2c789018d4a9e015a9210c4be1450d16ed8f64c77"
           }
         ]
       }
@@ -303,7 +303,7 @@
           {
             "id": "org.example.virtualEngineering",
             "version": "1.0.0",
-            "digest": "3486f642222dff976010c186ceaf543e1b1334dfe05ddfcf79763f9ebbd87758"
+            "digest": "30a2ea6907840eafbf0d84d2c789018d4a9e015a9210c4be1450d16ed8f64c77"
           }
         ]
       }

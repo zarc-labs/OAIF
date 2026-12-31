@@ -26,5 +26,88 @@
         }
       ]
     }
+  ],
+  "tasks": [
+    {
+      "id": "sampleAnalysis",
+      "requestType": "Label",
+      "progressType": "Label",
+      "resultType": "VehicleObservation",
+      "errorType": "Label",
+      "cancellable": true
+    }
+  ],
+  "events": [
+    {
+      "id": "sampleRecorded",
+      "payloadType": "VehicleObservation"
+    }
+  ],
+  "streams": [
+    {
+      "id": "recordedSequence",
+      "itemType": "VehicleObservation",
+      "sequencePolicy": "contiguous"
+    }
+  ],
+  "taskHistories": [
+    {
+      "id": "analysis1",
+      "task": "sampleAnalysis",
+      "complete": true,
+      "steps": [
+        {
+          "stage": "requested",
+          "payload": "sample-1"
+        },
+        {
+          "stage": "accepted"
+        },
+        {
+          "stage": "progress",
+          "payload": "analysis complete"
+        },
+        {
+          "stage": "succeeded",
+          "payload": {
+            "speed": "4039000000000000",
+            "flags": "1"
+          }
+        }
+      ]
+    }
+  ],
+  "eventSamples": [
+    {
+      "id": "event1",
+      "event": "sampleRecorded",
+      "payload": {
+        "speed": "4039000000000000",
+        "flags": "1"
+      }
+    }
+  ],
+  "streamHistories": [
+    {
+      "id": "sequence1",
+      "stream": "recordedSequence",
+      "complete": true,
+      "samples": [
+        {
+          "sequence": 0,
+          "payload": {
+            "speed": "4039000000000000",
+            "flags": "1"
+          }
+        },
+        {
+          "sequence": 1,
+          "payload": {
+            "speed": "4039000000000000",
+            "flags": "1"
+          }
+        }
+      ]
+    }
   ]
 }
