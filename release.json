@@ -78,21 +78,21 @@
     "structuralRegression": {
       "observedMatches": 418,
       "expected": 418,
-      "scope": "Same-author development-time structural checks of the candidate; hosted evidence belongs to the exact source revision."
+      "scope": "Same-author structural checks recomputed from this portable corpus at the approved revision; hosted contract checks passed on that exact revision."
     },
     "semanticRegression": {
       "declarationMatches": 418,
       "declarationCases": 418,
       "valueMatches": 31,
       "valueCases": 31,
-      "scope": "Same-author portable declaration and exact-value checks; independent semantic coverage not asserted."
+      "scope": "Same-author portable declaration and exact-value checks recomputed by the pinned verifier at the approved revision; independent semantic coverage not asserted."
     },
     "independentImplementation": "NOT RUN; owner waived independent evidence for this contract-only publication",
     "consumerAcceptance": "NOT CLAIMED; NOT RUN",
     "encodingRegression": {
       "observedMatches": 10,
       "expected": 10,
-      "scope": "Same-author development-time parsing cases; hosted results are associated separately with the exact source revision."
+      "scope": "Same-author parsing cases recomputed from this portable corpus at the approved revision; the same hosted run covers them on that exact revision."
     },
     "traceability": {
       "cases": 459,
@@ -135,7 +135,7 @@
     "integratedDomainCatalog": {
       "scope": "Explicit catalog module selection and core-library equivalence."
     },
-    "scope": "Evidence is limited to the exact portable corpus; independent consumer implementation remains pending.",
+    "scope": "Evidence is limited to the exact portable corpus; independent consumer implementation is not established and remains a separate adoption milestone.",
     "machineChecked": [
       "structuralRegression",
       "semanticRegression",
