@@ -37,7 +37,7 @@ Check the output for zero failures and agreement with the release inventory. The
 
 The contract defines engineering declarations and their admission rules. It does not provide a runtime, middleware, device drivers, SDK, deployment system, physical safety qualification, or technology-specific interoperability guarantee. The domain catalog supports explicit cross-library records, finite lossless record exchange witnesses, coordinate transformation witnesses and declared external mapping relationships. It can be admitted independently or with an explicitly selected module-set profile. Cross-library imports within a semantic library, runtime control and validated external technology interoperability remain outside the defined language. Consumers must refuse unsupported documents rather than infer meanings.
 
-No ZARC or ZARC-Studio consumer interoperability, physical qualification or runtime realization is asserted by this contract-only release candidate. Those would require evidence of the corresponding implementation, and are separate adoption milestones.
+No ZARC or ZARC-Studio consumer interoperability, physical qualification or runtime realization is asserted by this contract-only publication. Those would require evidence of the corresponding implementation, and are separate adoption milestones.
 
 The companion verifier exercises the portable declaration, exact-value and JSON encoding cases. Publication requires the actual evidence and decisions described in [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md). See [release.json](release.json) for the tracked artifact inventory and current decision state.
 
